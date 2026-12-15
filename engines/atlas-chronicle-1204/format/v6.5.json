@@ -938,8 +938,8 @@
   "maks_persen_area_peta": 25.3
  },
  "legenda": {
-  "posisi": "kanan-atas",
+  "posisi": "bawah-timeline-bar",
   "maks_baris": 3,
-  "catatan": "Skipper 2026-12-15: legenda pindah kanan atas area peta supaya tidak bentrok still 560x315 kiri bawah; hanya simbol yang tergambar"
+  "catatan": "Skipper 2026-12-15: legenda di bawah timeline bar (keputusan Skipper 2026-12-15 malam, menggantikan kanan atas v0.3.57/v0.1.12) supaya tidak bentrok still 560x315 kiri bawah; hanya simbol yang tergambar"
  }
 }

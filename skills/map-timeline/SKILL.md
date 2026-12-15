@@ -3,9 +3,11 @@ name: map-timeline
 description: 'Produce a narrated world-map timeline documentary episode end to end — the condition of the whole world in one slice of the timeline (CK3/EU4-like: many rulers moving at once, some connected, some not; the title event is only a time marker, all windows equal) — from per-country event inventory and date verification through script, shot list, Helio VO, code-rendered map frames, assembly, and QC. Use when asked to make or continue a map-timeline episode in this format ("Tahun yang Mengubah Peta").'
 ---
 
-# Tahun yang Mengubah Peta — skill inti (DRAFT v0.3.57)
+# Tahun yang Mengubah Peta — skill inti (DRAFT v0.3.58)
 
-**Revisi 2026-12-15 (v0.3.57) — LEGENDA KANAN ATAS + SISA UKURAN LAMA:** legenda pindah ke **kanan atas area peta** (keputusan Skipper) supaya tidak bentrok still 560×315 kiri bawah; semua sebutan legenda kiri bawah di bawah = riwayat DIGANTIKAN. Baris zona aman dan bantalan kertas disamakan ke still 560×315 kiri bawah. Batas babak satu sumber di episode-1204.yaml (I Blok 1–7, II 8–14, III 15–18, IV 19–21).
+**Revisi 2026-12-15 malam (v0.3.58) — LEGENDA DI BAWAH TIMELINE BAR:** legenda tepat di **bawah timeline bar** (keputusan Skipper: "Legenda dimasukan ke bawah timeline bar aja"), menggantikan kanan atas v0.3.57 dan kiri bawah lama; semua sebutan posisi legenda lain di bawah = riwayat DIGANTIKAN.
+
+**[DIGANTIKAN v0.3.58 — riwayat]** **Revisi 2026-12-15 (v0.3.57) — LEGENDA KANAN ATAS + SISA UKURAN LAMA:** legenda pindah ke kanan atas area peta supaya tidak bentrok still 560×315 kiri bawah. Baris zona aman dan bantalan kertas disamakan ke still 560×315 kiri bawah. Batas babak satu sumber di episode-1204.yaml (I Blok 1–7, II 8–14, III 15–18, IV 19–21).
 
 **Revisi 2026-12-15 (v0.3.56) — PERBAIKAN AUDIT DUET:** (1) **Still panel TERKUNCI 560×315 bawah kiri** (keputusan Skipper) menggantikan SEMUA ukuran lama (830×467 v0.3.48/v0.3.50, 640×360 v0.3.52) di skill ini, format/v6.5.json, video-qa, dan map-creator — teks lama di bawah adalah riwayat, bukan aturan aktif. (2) **map-creator terdaftar** sebagai pemilik base map/DEM/mask/styling peta; konflik base map/DEM/mask/styling diputus map-creator, konflik cerita/shot/gerak diputus skill ini. (3) Berkas VERSION disinkronkan ke 0.3.56.
 
