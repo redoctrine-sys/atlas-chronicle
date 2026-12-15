@@ -3,7 +3,14 @@ name: map-creator
 description: 'Create the base maps themselves for Atlas Chronicle / map-timeline episodes: one label-free DEM (Terrarium tiles only) for region/tactical/war, historical border and location masking from a reference dataset (Cliopatria) selected by year, styled in the locked v4 watercolour wash + torn-paper language. Use when building, fixing, or QC-ing a map base, relief, territory colouring, border mask, or map style — before any episode rendering.'
 ---
 
-# Map Creator — pembuat peta dasar (v0.1.7, 2026-12-15)
+# Map Creator — pembuat peta dasar (v0.1.8, 2026-12-15)
+
+**Referensi terkunci (Skipper, 2026-12-15):** empat map acuan styling —
+world v4, region frame Blok 1 v3, taktis Seine lembut wash, war Gaillard
+lembut wash — diunggah di repo `review-image/referensi-terkunci/` supaya
+reviewer (Duet) bisa membandingkan set terbaru dengan referensi Skipper,
+bukan hanya dengan aturan teks. Set terbaru yang menyimpang dari referensi
+levelnya = perbaiki stylingnya, jangan ubah referensinya.
 
 Skill ini **membuat petanya**. `map-timeline` membuat episodenya (naskah, shot, VO, rakit, QC episode); `map-creator` menyediakan kanvas peta yang benar untuk dirender episode itu. Keputusan Skipper 2026-12-15: *"sepertinya map creator perlu dibuat skill sendiri deh? dari map dasar terrarium copernicus 30 di masking border dan location berdasarkan map acuan seperti cliopatria tergantung tahun-tahun, terus di styling menggunakan styling map kita."*
 
