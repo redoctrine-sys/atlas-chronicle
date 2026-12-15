@@ -1,0 +1,59 @@
+# episode-1204.yaml — kontrak config episode Atlas Chronicle 1204
+# Dibuat 2026-12-15 sesuai audit Duet: satu config per episode, parameter
+# terkunci tidak lagi tersebar sebagai angka hardcoded di script.
+# Path media RELATIF terhadap folder engines/atlas-chronicle-1204/.
+
+episode:
+  judul: "The World When Constantinople First Fell (1198-1215)"
+  rentang_tahun: [1198, 1215]
+  naskah: "naskah-1204-v3.19.11-stage.md"   # berkas naskah ada di paket produksi, bukan repo ini
+  shot_plan: "shot_plan.json"               # 347 shot, format blok/baris
+  format: "format/v6.5.json"
+
+panel_still:
+  ukuran_px: [560, 315]        # TERKUNCI Skipper 2026-12-15 (bukan 640x360 / 830x467)
+  posisi: "bawah-kiri"
+  area_peta_px: [1120, 623]
+  rel_timeline_px: 160
+  label_tempat_px: 14.625      # @1280, vonis mata Skipper
+  label_ai_font_px: 22
+
+audio:
+  loudness_lufs: -16.0
+  toleransi_lufs: 0.5
+  true_peak_maks_dbtp: -1.0
+  satu_gain_episode: true      # bukan gain per blok
+  vo:
+    suara: "Helio"
+    speed: 92
+    jeda_antar_baris_dtk: 0.4
+    jeda_napas_dtk: 1.2
+    manifest_prioritas:        # urutan manifest VO produksi (5 folder)
+      - "vo-prolog-terkunci-20261214"
+      - "vo-v3192"
+      - "vo-blok2-10-20261215"
+      - "vo-blok11-21-20261215"
+      - "vo-perbaikan36-20261215"
+  bgm:
+    penempatan: "audio-final/bgm-penempatan-episode.json"
+    sfx_cues: "audio-final/sfx_cues.json"
+
+peta:
+  pemilik: "map-creator"       # base map/DEM/mask/styling; cerita/shot/gerak: map-timeline
+  world: "cat-air v4 borderless (tidak diutak-atik)"
+  region_taktis_war: "DEM Terrarium (region z6-7, taktis z9, war z11), label-free"
+  border: "Cliopatria slice tahun episode, wash-edge bukan garis modern"
+  laut: "kertas"
+  arsir: "hanya tanah sengketa"
+  vasal: "wash sewarna tuan, opacity lebih rendah"
+  panah: "hanya perjalanan; dilarang di world/prolog"
+
+media:
+  still: "still/ (133 terpasang, nama per kode baris, di paket produksi)"
+  vo: "vo/ (347 berkas per kode baris, di paket produksi)"
+  kanvas: "peta/"
+  font: "peta/fonts/ (Alegreya, OFL)"
+
+gate:
+  runner: "qc.py semua"
+  false_pass_dilarang: true    # 0 baris terbaca = GAGAL, exit nonzero

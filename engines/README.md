@@ -56,3 +56,40 @@ di kepala file bila aset tidak ditemukan.
 - Batas wilayah historis: Cliopatria (Seshat, CC BY 4.0).
 - Coastline/sungai: Natural Earth (public domain).
 - Font: Alegreya / Alegreya Sans, SIL OFL 1.1.
+
+## Perbaikan audit Duet (2026-12-15)
+
+Backup sebelum perbaikan: repo `redoctrine-video-skills-backup-20261215`
+(commit 1e8ebe6, tanpa paket RAR).
+
+Sudah diperbaiki dan terverifikasi:
+- Still panel disamakan **560×315 bawah kiri** (terkunci Skipper) di
+  format/v6.5.json, map-timeline v0.3.56, video-qa v1.1.9, map-creator
+  v0.1.11. Ukuran lama 830×467/640×360 tinggal riwayat.
+- `skills/map-timeline/VERSION` disinkronkan 0.1.0 → 0.3.56.
+- Gate membaca format produksi sekarang: `naskah_cek.py` dan
+  `vo_manifest.py` mengenali kode P01/B1-01 + format bullet
+  `- **P01** [TAHUN: x] — teks`; 0 baris terbaca = exit 1 (false pass
+  dicegah). `gvo_cek.py` menerima skema manifest produksi `baris[]`.
+  `rencana_cek.py` punya adapter blok/baris shot_plan. `rakit_babak.py`
+  menurunkan babak/offset/rincian_jeda/mt dari shot_plan sekarang.
+- Runner satu pintu: `atlas-chronicle-1204/qc.py semua` (exit nonzero
+  bila ada GAGAL).
+- `map-creator` terdaftar di orchestrator `redoctrine-video` dan
+  dirujuk `map-timeline`.
+- File usang map-collage-events diarsipkan ke
+  `skills/map-collage-events/archive/` (tidak dihapus).
+- Kontrak config episode: `atlas-chronicle-1204/episode-1204.yaml`.
+
+Masih belum (jujur):
+- `rencana_cek` kini membaca shot_plan tetapi tetap GAGAL: format
+  produksi tidak menyimpan jenis_beat/kelas/rute/klaim_narasi/
+  bukti_visual per shot. Field itu harus ditambah ke shot_plan atau
+  aturannya dipindah ke config — belum diputuskan.
+- Render masih membaca shot_plan hanya untuk timing + vo.file; kamera
+  masih hardcoded di script render per blok.
+- Belum ada assembler episode penuh; `rakit_babak` baru diadaptasi
+  formatnya, belum teruji render penuh.
+- VO fisik, still, dan naskah terkunci tidak ada di repo ini (ada di
+  paket produksi), jadi gvo_cek/naskah_cek atas data asli butuh path
+  dari paket itu.

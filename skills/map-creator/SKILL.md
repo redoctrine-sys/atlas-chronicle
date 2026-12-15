@@ -3,7 +3,7 @@ name: map-creator
 description: 'Create the base maps themselves for Atlas Chronicle / map-timeline episodes: one label-free DEM (Terrarium tiles only) for region/tactical/war, historical border and location masking from a reference dataset (Cliopatria) selected by year, styled in the locked v4 watercolour wash + torn-paper language. Use when building, fixing, or QC-ing a map base, relief, territory colouring, border mask, or map style — before any episode rendering.'
 ---
 
-# Map Creator — pembuat peta dasar (v0.1.10, 2026-12-15)
+# Map Creator — pembuat peta dasar (v0.1.11, 2026-12-15)
 
 **Referensi terkunci (Skipper, 2026-12-15):** empat map acuan styling —
 world v4, region frame Blok 1 v3, taktis Seine lembut wash, war Gaillard

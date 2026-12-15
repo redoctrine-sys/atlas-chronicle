@@ -31,7 +31,7 @@ Pakai:
 import argparse, hashlib, json, os, re, struct, sys, wave
 
 WORD = re.compile(r"[^\W_]+(?:['’\-][^\W_]+)*", re.UNICODE)
-ID_BARIS = re.compile(r"^[SDNV]\d{2,3}[a-z]?$")   # kontrak ID script-forge §10 (rev. 2026-12-10: + N/V)
+ID_BARIS = re.compile(r"^([SDNV]\d{2,3}[a-z]?|P\d{2}|B\d+-\d{2})$")  # + kode produksi (audit Duet 2026-12-15)   # kontrak ID script-forge §10 (rev. 2026-12-10: + N/V)
 JEDA = re.compile(r"jeda\s*=\s*(\d+(?:[.,]\d+)?)")
 AMBANG_DBFS = -50.0
 LARI_MIN_DTK = 0.3
@@ -47,6 +47,10 @@ def parse_naskah(path):
     cols = None
     rows = []
     for line in lines:
+        mb = re.match(r"^[-*]\s+\*\*(P\d{2}|B\d+-\d{2})\*\*\s*(?:\[[^\]]*\]\s*)?[—-]\s*(.+)$", line.strip())
+        if mb:
+            rows.append((mb.group(1), mb.group(2).strip(), None))
+            continue
         if not line.strip().startswith("|"):
             continue
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
@@ -65,7 +69,7 @@ def parse_naskah(path):
         jeda = float(m.group(1).replace(",", ".")) if m else None
         rows.append((cells[0], teks, jeda))
     if not rows:
-        sys.exit("tidak ada baris S<nn>/D<nn> terbaca dari tabel naskah (kolom 'Narasi / Dialog' tidak ditemukan?)")
+        sys.exit("tidak ada baris S<nn>/D<nn>/P<nn>/B<n>-<nn> terbaca dari tabel naskah (kolom 'Narasi / Dialog' tidak ditemukan?)")
     return rows
 
 

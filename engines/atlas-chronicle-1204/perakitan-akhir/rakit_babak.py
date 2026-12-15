@@ -55,7 +55,7 @@ Perbaikan yang diterapkan:
 """
 import argparse, hashlib, json, os, re, subprocess, sys
 
-ROOT = os.path.expanduser('~/workspace/produksi-1204')
+ROOT = os.environ.get('ATLAS_ROOT', os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 OUT = os.path.join(ROOT, 'perakitan-akhir/rakit-v3192')
 VERSI_RENDER = 'jalurD-20261214-2'   # ikut kunci cache; naikkan bila filter berubah
 # Pembuka bawaan per kode baris awal rentang: (visual, durasi dtk). Sampel
@@ -568,6 +568,19 @@ def main():
 
     sp = json.load(open(os.path.join(ROOT, 'shot_plan.json')))
     B = sp['baris']
+    # Adapter format produksi sekarang (audit Duet 2026-12-15): baris produksi
+    # tidak punya babak/offset_dtk/rincian_jeda/mt; turunkan dari blok shot_plan.
+    _babak = {}
+    for _b in sp.get('blok', []):
+        for _s in _b.get('shots', []):
+            _babak[_s.get('kode')] = _b.get('babak') or _b.get('blok') or ''
+    for _r in B:
+        _r.setdefault('babak', _babak.get(_r.get('kode'), ''))
+        _r.setdefault('offset_dtk', _r.get('offset_global_dtk', 0.0))
+        _r.setdefault('rincian_jeda', [])
+        _r.setdefault('mt', {'subtitle': {'cue': [{'mulai_relatif_dtk': 0.0,
+            'durasi_dtk': (_r.get('vo') or {}).get('durasi_dtk', 0.0),
+            'baris': [_r.get('teks', '')]}]}})
     os.makedirs(OUT, exist_ok=True)
 
     # SRT semua babak + penuh (cue bertumpuk diperbaiki)

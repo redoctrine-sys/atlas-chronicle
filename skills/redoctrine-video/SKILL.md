@@ -7,7 +7,7 @@ description: Orchestrator video end to end Redoctrine — urutan pipeline terkun
 
 Skill mandiri yang menghubungkan semua skill video end to end — dari analisis niche/referensi sampai produksi dan QC — **tanpa improvisasi antar tahap**. Setiap tahap mengonsumsi keluaran TERKUNCI tahap sebelumnya, dan hanya melanjutkan bila gerbang keluarnya lolos.
 
-- **Status:** v0.1.0 [T] — belum pernah menjalankan produksi. Fondasi: 16 skill (14 fondasi + map-collage-events + orchestrator) yang sudah direview Opus dan diperbaiki (lihat `references/daftar-skill.md`).
+- **Status:** v0.1.0 [T] — belum pernah menjalankan produksi. Fondasi: 17 skill (14 fondasi + map-collage-events + map-creator + orchestrator) yang sudah direview Opus dan diperbaiki (lihat `references/daftar-skill.md`).
 - **Nama konsep:** Skipper menamai skill gabungan/orchestration ini **"Redoctrine video skill"** (id: `redoctrine-video`) — rancangan #15 (KEPUTUSAN Skipper 2026-12-06). Goal internal: `pipeline-skill` (goal_f8d3ef1b979e).
 - **Bentuk:** satu inti (`SKILL.md`) + berkas referensi terpisah — mengikuti usul rancangan #14. Spesifikasi template TIDAK diduplikasi di sini; masing-masing hidup di skill pemiliknya.
 
@@ -198,3 +198,8 @@ Daftar lengkap 16 skill (nama, versi, jalur asli, peran): `references/daftar-ski
 10. G4: QC v1 tiga lapis — catatan lengkap, TANPA regenerate.
 11. G5: Skipper meninjau v1 → revisi tertarget per butir catatan → v1.1 → G5 ulang bila perlu.
 12. Selesai hanya bila G5 lolos. Tidak ada unggahan tanpa perintah Skipper.
+
+
+## Registri map-creator (audit Duet 2026-12-15)
+
+`map-creator` adalah pemilik base map, DEM (Terrarium untuk region/taktis/war; world v4 tidak diutak-atik), mask border/lokasi per tahun, dan styling peta region/taktis/war. `map-timeline` memiliki cerita, shot, dan gerak. Konflik base map/DEM/mask/styling diputus map-creator; konflik cerita/shot/gerak diputus map-timeline. Still panel terkunci 560×315 bawah kiri di semua skill dan format/v6.5.json.

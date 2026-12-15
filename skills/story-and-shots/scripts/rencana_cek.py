@@ -1074,6 +1074,20 @@ def lint(path, rentang=None, builders=None, ledger=None, peta_dir=None, direktor
     if not isinstance(plan, dict):
         salah("-", "skema", "akar berkas harus objek JSON")
         plan = {}
+    # Adapter format produksi blok/baris (audit Duet 2026-12-15): petakan ke
+    # skema lint tanpa mengarang field yang tidak ada (kelas/rute/klaim tetap
+    # kosong dan akan dilaporkan GAGAL dengan jujur, bukan false pass).
+    if isinstance(plan.get("blok"), list) and "shots" not in plan:
+        _shots, _ids = [], []
+        for _b in plan["blok"]:
+            for _s in _b.get("shots", []):
+                _ids.append(_s.get("kode"))
+                _shots.append({"id": _s.get("kode"), "baris": [_s.get("kode")],
+                               "durasi": (_s.get("vo") or {}).get("durasi_dtk"),
+                               "teks": _s.get("teks", "")})
+        plan = dict(plan); plan["shots"] = _shots
+        plan["naskah"] = {"baris": _ids}
+        catatan.append(("-", "adapter blok/baris: %d shot dipetakan; field kelas/rute/klaim tidak ada di format produksi" % len(_shots)))
     naskah = plan.get("naskah") or {}
     baris_sah = naskah.get("baris")
     if not isinstance(baris_sah, list) or not baris_sah:

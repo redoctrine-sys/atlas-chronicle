@@ -40,6 +40,16 @@ def main():
     a = ap.parse_args()
 
     m = json.load(open(a.manifest, encoding="utf-8"))
+    # Adapter skema produksi (audit Duet 2026-12-15): manifest produksi memakai
+    # baris[] {id,file,teks,durasi_dtk,onset_dtk}; skill memakai unit[].
+    if "unit" not in m and isinstance(m.get("baris"), list):
+        m = dict(m)
+        m["unit"] = [{"id_baris": b.get("id"), "berkas": b.get("file"),
+                      "teks_kanon": b.get("teks", ""), "durasi_dtk": b.get("durasi_dtk"),
+                      "onset_dtk": b.get("onset_dtk"),
+                      "jeda_sesudah_terukur": b.get("jeda_sesudah_terukur"),
+                      "jeda_sesudah_rancang": b.get("jeda_sesudah_rancang"),
+                      "laju_naskah": b.get("laju_naskah")} for b in m["baris"]]
     units = m["unit"]
     ag = m.get("agregat", {})
     ids = [u["id_baris"] for u in units]
@@ -52,7 +62,7 @@ def main():
         if not os.path.exists(p):
             baris("GAGAL", f"kelengkapan: berkas hilang {u['berkas']}")
             continue
-        if hashlib.sha256(open(p, "rb").read()).hexdigest() != u["sha256"]:
+        if u.get("sha256") and hashlib.sha256(open(p, "rb").read()).hexdigest() != u["sha256"]:
             baris("GAGAL", f"sha256 tidak cocok: {u['berkas']}")
             continue
         cocok += 1

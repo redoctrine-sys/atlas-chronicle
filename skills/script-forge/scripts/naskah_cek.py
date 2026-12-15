@@ -19,7 +19,7 @@ import re
 import sys
 
 WORD = re.compile(r"[^\W_]+(?:['’\-][^\W_]+)*", re.UNICODE)
-ID_RE = re.compile(r"^[SDNV]\d{2,3}[a-z]?$")   # kontrak ID §10 butir 3 (rev. 2026-12-10: + N/V, sufiks sisipan)
+ID_RE = re.compile(r"^([SDNV]\d{2,3}[a-z]?|P\d{2}|B\d+-\d{2})$")  # + kode produksi P01/B1-01 (audit Duet 2026-12-15)   # kontrak ID §10 butir 3 (rev. 2026-12-10: + N/V, sufiks sisipan)
 LOOK = re.compile(r"\(\?[<!=][^)]*\)")
 
 LINT = {
@@ -127,9 +127,15 @@ def parse(path):
             cols = None
             continue
         if in_clean:
-            m = re.match(r"^([SDNV]\d{2,3}[a-z]?)\s*\|\s*(.+)$", s)
+            m = re.match(r"^([SDNV]\d{2,3}[a-z]?|P\d{2}|B\d+-\d{2})\s*\|\s*(.+)$", s)
             if m:
                 clean[m.group(1)] = m.group(2).strip()
+            continue
+
+        # Format produksi Atlas Chronicle: "- **P01** [TAHUN: 1204] — teks"
+        mb = re.match(r"^[-*]\s+\*\*(P\d{2}|B\d+-\d{2})\*\*\s*(?:\[[^\]]*\]\s*)?[—-]\s*(.+)$", s)
+        if mb:
+            rows.append({"id": mb.group(1), "bab": "", "teks": mb.group(2).strip(), "cat": "", "tags": {}})
             continue
         if s.startswith("|"):
             cells = split_row(s)
@@ -368,6 +374,10 @@ def main():
         p.print_help()
         return 2
     if a.perintah == "lint":
+        rows, _ = parse(a.berkas[0])
+        if not rows:
+            print("GAGAL: 0 baris naskah terbaca — parser tidak mengenali format berkas (false pass dicegah, audit Duet 2026-12-15)")
+            return 1
         lint(a.berkas[0], a.bahasa)
     elif a.perintah == "ukur":
         cmd_ukur(a)
