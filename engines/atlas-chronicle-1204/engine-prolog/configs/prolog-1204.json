@@ -1079,5 +1079,12 @@
    "max_per_block": 1
   },
   "notes": "limits from Kowalski/Muse advice 2026-12-15; camera may stay still on purpose during dense narration; hard cuts allowed at act curtains and climax fullscreens"
+ },
+ "legend": {
+  "position_source": "format.legenda.posisi",
+  "expected": "bawah-timeline-bar",
+  "max_rows_source": "format.legenda.maks_baris",
+  "used_in_prolog": false,
+  "note": "legend is drawn from block 1 on, in the right rail below the timeline bar (never over the left-bottom still)"
  }
 }

@@ -1,0 +1,30 @@
+{
+ "round": 1,
+ "frames_equivalence": 146,
+ "legacy_vs_original_max_diff": 0,
+ "gate_frames": 4008,
+ "gate_failures": 0,
+ "loudness": {
+  "integrated_lufs": -16.2,
+  "true_peak_dbtp": -1.8,
+  "lra_lu": 4.7,
+  "target": "-16 +-0.5 LUFS, TP<=-1.0 (episode-1204.yaml)"
+ },
+ "per_fix_diff_outside_allowed_regions": {
+  "ocean": 0,
+  "labels": 0,
+  "panel": 0
+ },
+ "camera": {
+  "max_pan_pct_per_s": 84.07,
+  "max_zoom_log_per_s": 1.714,
+  "big_moves_per_min": 4.94,
+  "label_still_window": "PASS",
+  "status": "FAIL pan/zoom/big-moves (v3 camera baseline)"
+ },
+ "england_pin": {
+  "inside_real_mask": true,
+  "depth_px": 10,
+  "note": "mask-england is identical to mask-angevin (Angevin domain incl. western France) -> England-only mask recommended"
+ }
+}

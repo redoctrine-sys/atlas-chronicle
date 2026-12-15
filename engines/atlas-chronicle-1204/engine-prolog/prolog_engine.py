@@ -49,6 +49,8 @@ IN = CFG['inputs']; FR = CFG['frame']; FIX = CFG['fixes']; FP = CFG['fix_params'
 def P(rel): return os.path.join(A, rel)
 
 FORMAT = json.load(open(P(IN['format']), encoding='utf8')); print('format', FORMAT.get('format'))
+LEG = FORMAT.get('legenda', {}); LEG_OK = LEG.get('posisi') == CFG['legend']['expected']
+if not LEG_OK: print('WARNING: format legenda.posisi =', LEG.get('posisi'), '!=', CFG['legend']['expected'])
 plan = json.load(open(P(IN['shot_plan']), encoding='utf8')); rows = plan['blok'][IN['block_index']]['shots']
 assert len(rows) == IN['expect_rows'] and rows[0]['kode'] == IN['expect_first_code']
 NR = len(rows)
@@ -461,7 +463,7 @@ if frames and len(frames) == NR:
     sh = Image.new('RGB', (W // 2 * 4, H // 2 * 3), BG)
     for j in range(NR): sh.paste(frames[j].resize((W // 2, H // 2)), ((j % 4) * W // 2, (j // 4) * H // 2))
     sh.save(os.path.join(OUT, 'lembar.jpg'), quality=90)
-json.dump(dict(camera=CAM_METRICS, label_layout_changes=LAYOUT_NOTES, ocean_boxes=OCEAN_ALL, frames={str(k): v for k, v in FRAME_REP.items()}, map_size=[MW, MH]), open(os.path.join(OUT, 'engine_report.json'), 'w'), indent=1)
+json.dump(dict(legend=dict(position=LEG.get('posisi'), expected=CFG['legend']['expected'], ok=LEG_OK, max_rows=LEG.get('maks_baris')), camera=CAM_METRICS, label_layout_changes=LAYOUT_NOTES, ocean_boxes=OCEAN_ALL, frames={str(k): v for k, v in FRAME_REP.items()}, map_size=[MW, MH]), open(os.path.join(OUT, 'engine_report.json'), 'w'), indent=1)
 
 # ---- audio (optional): VO verbatim per offset + BGM, two-pass loudnorm — needs the VO wavs (kept outside the repo)
 if args.audio and not sel:
