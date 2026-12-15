@@ -1,6 +1,9 @@
 ---
 name: video-qa
-version: 1.1.2
+version: 1.1.3
+
+Version 1.1.3 (2026-12-15, gate aturan visual Duet v3 + keputusan Skipper): **KEPUTUSAN SKIPPER MENANG (2026-12-15):** atas semua saran Duet/Opus/skill lama. Panah serangan/rute jalur asli **boleh region, taktis, pertempuran; dilarang world map/prolog**. Prolog tanpa bendera/perisai/panah. Rel timeline **penuh** selama arc (tidak menyusut jadi tahun pojok). Label tempat **14,625 px @1280** di samping pin (vonis mata Skipper mengalahkan standar ponsel ±20 px). Arsir **hanya tanah sengketa** (Normandia ya, Khwarezm tidak); vasal wash warna sama tuan opacity rendah; warna label = wash wilayah (THE CATHARS kuning). Blok region/taktis wajib **region map terkunci basis-v4**, semua wilayah berwarna. **Blok pasukan hanya di battle** (3–8 blok/pihak sebanding angka bersumber, 1 blok=1 kompi); region/taktis tanpa blok peleton, gerak ditunjukkan panah + cincin/X. Satu label aktif, tetangga redup; satu perubahan yang bisa disebut namanya per shot peta.
+Gate gagal render: panah di world/prolog, bendera prolog, blok pasukan region/taktis, rel menyusut, label ≠14,625 px atau menutup pin, arsir bukan sengketa, vasal warna sendiri, label beda wash, region bukan basis-v4 terkunci, still absen pada MANUSIA pemicu, fullscreen >12 atau >1/blok, legenda >3 baris atau simbol tak tergambar, keterangan pasukan tak bersumber, SFX >6/menit atau dalam ±0,15 dtk kata pukulan, BGM menutup VO (cek jendela 3 dtk VO ≥15 LU di atas suara lain), mix di luar −16±0,5 LUFS/TP>−1,0. Uji keyakinan ambang: vo-manifest asli, ukur referensi YouTube, render dua varian ambang, uji ponsel label terbaca 2 dtk, ukur audio FFmpeg, retensi sesudah terbit.
 description: "Review AI-generated clips like a QC department: per-shot checklists, frame evidence, continuity across joins, and honest verdicts. Use when deciding whether a clip ships, gets fixed, or gets cut."
 ---
 
