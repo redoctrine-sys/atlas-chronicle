@@ -3,14 +3,14 @@ name: map-creator
 description: 'Create the base maps themselves for Atlas Chronicle / map-timeline episodes: one label-free DEM (Terrarium tiles, or Copernicus GLO-30 converted to Terrarium) for region/tactical/war, historical border and location masking from a reference dataset (Cliopatria) selected by year, styled in the locked v4 watercolour wash + torn-paper language. Use when building, fixing, or QC-ing a map base, relief, territory colouring, border mask, or map style — before any episode rendering.'
 ---
 
-# Map Creator — pembuat peta dasar (v0.1.1, 2026-12-15)
+# Map Creator — pembuat peta dasar (v0.1.2, 2026-12-15)
 
 Skill ini **membuat petanya**. `map-timeline` membuat episodenya (naskah, shot, VO, rakit, QC episode); `map-creator` menyediakan kanvas peta yang benar untuk dirender episode itu. Keputusan Skipper 2026-12-15: *"sepertinya map creator perlu dibuat skill sendiri deh? dari map dasar terrarium copernicus 30 di masking border dan location berdasarkan map acuan seperti cliopatria tergantung tahun-tahun, terus di styling menggunakan styling map kita."*
 
 ## 0. Prinsip akar (vonis Skipper atas set image v4–v8, 2026-12-15)
 
 1. **Peta dasar wajib TANPA label.** Sumber dasar adalah data elevasi (DEM), bukan gambar peta jadi. Peta dasar yang sudah berlabel baked DILARANG — label baked memaksa hapus manual, dan hapus manual/patch gambar menimbulkan sobekan map, label dobel, dan bekas blur. **Hapus manual/patch = GAGAL.** Semua label, border, dan simbol digambar sendiri dari data, di lapisan terpisah yang bisa dinyalakan/dimatikan.
-2. **Satu DEM untuk region, taktis, war.** World boleh berbeda (cat-air v4 / Natural Earth SR_50M tetap); yang utama region–taktis–war satu bahasa relief yang sama. Zoom antar-level tidak boleh terasa ganti peta.
+2. **Satu DEM untuk region, taktis, war. WORLD TETAP v4, JANGAN DIUBAH** (vonis Skipper 2026-12-15): aset peta dunia v4 terkunci dipakai apa adanya, hanya diskalakan ke area peta — dilarang render ulang, pewarnaan ulang, wash ulang, atau overlay di atasnya. Perbaikan styling hanya region/taktis/war. Zoom antar-level region–taktis–war tidak boleh terasa ganti peta.
 3. **Topo/terrain wajib tajam terbaca di semua level.** Relief pra-render pucat (SR_50M di zoom taktis/war) dan wash di atas relief membuat topo tenggelam = GAGAL (kegagalan v7).
 4. **Peta datar, bukan 3D.** Relief hanya bayangan datar di atas kertas; perspektif/ekstrusi/tilt 3D DILARANG.
 5. **Colouring selalu wash** — termasuk nation colouring. Mengacu gaya world map cat-air v4 kita, bukan isian flat jenuh.
@@ -58,7 +58,7 @@ Skill ini **membuat petanya**. `map-timeline` membuat episodenya (naskah, shot, 
 
 ## 4. Styling map kita (cat-air v4 wash + kertas sobek)
 
-Mengacu **world map versi kita** (cat-air v4 terkunci): wash cat-air wobble/bloom/pooling, laut kertas, palet sepia-parchment, font Alegreya/Alegreya Sans dari berkas font episode (font sistem/default DILARANG, termasuk fallback diam-diam).
+Mengacu **region map basis-v4 terkunci** (`region-r1-basis-v4-persis.jpg`, vonis Skipper 2026-12-15: styling pakai style region map terkunci mulai colour, labeling, dll): kertas parchment, laut kertas krem, wash cat-air redup translusen (wine Angevin, biru Philip, oker HRE), border provinsi putus-putus sepia, label wilayah serif renggang huruf besar tinta gelap berhalo kertas, kota = cakram bintang emas + nama serif di sampingnya, perisai pihak + nama, label tahun di kanan atas peta. Font Alegreya/Alegreya Sans dari berkas font episode (font sistem/default DILARANG, termasuk fallback diam-diam).
 
 1. **Nation colouring = wash cat-air**, bukan isian flat. Densitas acuan region basis-v4: event 0,38 / latar 0,16 / vasal 0,08 (HRE oker 0,34); subjek/pelaku bold, anggota arc terkait menyala lebih redup, latar muted.
 2. **Arsir hanya tanah sengketa** — semua level termasuk world (Normandia ya; Khwarezm tidak; vasal bukan otomatis arsir).
@@ -66,7 +66,7 @@ Mengacu **world map versi kita** (cat-air v4 terkunci): wash cat-air wobble/bloo
 4. **Warna label mengikuti wash wilayah yang disebut** (THE CATHARS kuning sesuai wash-nya). Label beda keluarga warna dari wash = salah.
 5. **Label nama tempat 14,625 px @1280** (terkunci vonis mata Skipper), pelat kertas sobek menyusut sebanding, di **samping pin** tidak menutupi lokasi; satu label aktif, tetangga redup; satu nama per tempat per frame (label dasar yang sama dengan tag aktif tidak digambar — dobel = GAGAL); 0 tumpang tindih kotak label, celah ≥6 px, tag tidak menyentuh rel.
 6. **Kertas sobek semua UI tanpa garis:** still, kartu fakta (model kertas sobek atraktif: pin/segel, judul + angka besar), legenda, tag, label tahun — tepi sobek jagged + bayangan, tanpa outline lurus ≥20 px. Bantalan kertas (238,229,208); bantalan abu-abu = GAGAL; kertas kosong terlihat ≤1% frame (perluas peta dasar ±1.250 px, bukan kertas polos).
-7. **Year labeling wajib:** tahun aktif besar di rel + label tahun tick rel (1198–1215) tahun aktif terang; label region di dalam wilayahnya warna=wash; label AI generated pada still AI. Year/labeling hilang = GAGAL.
+7. **Year labeling wajib:** tahun aktif besar di rel + label tahun di kanan atas peta (gaya basis-v4, kecuali world v4 yang tidak dioverlay) + label tahun tick rel (1198–1215) tahun aktif terang; label region serif renggang di dalam wilayahnya; label AI generated pada still AI. Year/labeling hilang = GAGAL.
 8. **Still bawah kiri 560×315** (keputusan Skipper, menggantikan 640×360 dan 830×467 lama); titik kejadian dibingkai kamera ke kanan/atas still, tidak tertutup still, ≥60 px bebas dari panel.
 9. **Legenda satu saja, maks 3 baris**, hanya simbol yang benar-benar tergambar, muncul saat simbol pertama dipakai, tidak menetap, tidak tertutup still/panel, tidak menumpuk legenda lama.
 10. **Panah hanya perjalanan:** kata gerak + asal + tujuan + jalur bersumber; mengikuti jalur asli (laut menyusuri laut/selat, darat jalan/lembah/koridor historis), kepala satu siluet, gate piksel rute laut 0 sampel darat kecuali ujung pelabuhan/pengecualian tercatat. **Dilarang di world map/prolog**; boleh region/taktis/pertempuran (battle maks 2/pihak). Panggilan/perintah tanpa perjalanan (mis. Innocent memanggil crusade) tanpa panah.
