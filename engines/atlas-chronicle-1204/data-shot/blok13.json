@@ -1,0 +1,1139 @@
+{
+ "blok": "Blok 13 — Ghurid II, tamat (1200–1206)",
+ "shots": [
+  {
+   "kode": "B13-01",
+   "cam": [
+    69.0,
+    33.5,
+    34
+   ],
+   "act": [
+    "Ghurid Dynasty",
+    "Khwarezmid Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "GHOR",
+     65.25,
+     34.52,
+     [
+      150,
+      98,
+      58
+     ],
+     "l"
+    ],
+    [
+     "GHAZNI",
+     68.42,
+     33.55,
+     [
+      38,
+      102,
+      96
+     ],
+     "r"
+    ],
+    [
+     "DELHI",
+     77.21,
+     28.61,
+     [
+      36,
+      124,
+      84
+     ],
+     "r"
+    ],
+    [
+     "KHWAREZM",
+     59.5,
+     41.5,
+     [
+      146,
+      62,
+      118
+     ],
+     "l"
+    ]
+   ],
+   "shields": [
+    [
+     "Ghiyath",
+     63.8,
+     35.6,
+     [
+      [
+       38,
+       102,
+       96
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ],
+    [
+     "Muhammad",
+     69.6,
+     34.6,
+     [
+      [
+       38,
+       102,
+       96
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ],
+   "legend": [
+    "Territory wash = ruler",
+    "Shield = ruler / leader",
+    "City pin = named place"
+   ],
+   "catatan": "belum pasti: pin GHOR di Firozkoh perkiraan; lokasi persis ibu kota Ghor diperdebatkan"
+  },
+  {
+   "kode": "B13-02",
+   "cam": [
+    62.0,
+    39.5,
+    30
+   ],
+   "act": [
+    "Khwarezmid Empire",
+    "Ghurid Dynasty"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "GURGANJ",
+     59.15,
+     42.33,
+     [
+      146,
+      62,
+      118
+     ],
+     "l"
+    ],
+    [
+     "KHWAREZM",
+     59.5,
+     41.5,
+     [
+      146,
+      62,
+      118
+     ],
+     "l"
+    ],
+    [
+     "GHOR",
+     65.25,
+     34.52,
+     [
+      150,
+      98,
+      58
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Ala al-Din Muhammad",
+     60.6,
+     43.3,
+     [
+      [
+       146,
+       62,
+       118
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ]
+  },
+  {
+   "kode": "B13-03",
+   "cam": [
+    67.0,
+    40.5,
+    45
+   ],
+   "act": [
+    "Khwarezmid Empire",
+    "Kara-Khitans",
+    "Ghurid Dynasty"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "GURGANJ",
+     59.15,
+     42.33,
+     [
+      146,
+      62,
+      118
+     ],
+     "l"
+    ],
+    [
+     "SAMARKAND",
+     66.97,
+     39.65,
+     [
+      180,
+      110,
+      40
+     ],
+     "r"
+    ],
+    [
+     "QARA KHITAI",
+     75.25,
+     42.85,
+     [
+      90,
+      90,
+      150
+     ],
+     "r"
+    ]
+   ],
+   "route": [
+    "tribute",
+    [
+     [
+      59.15,
+      42.33
+     ],
+     [
+      60.36,
+      41.38
+     ],
+     [
+      64.43,
+      39.77
+     ],
+     [
+      66.97,
+      39.65
+     ],
+     [
+      69.24,
+      41.3
+     ],
+     [
+      72.5,
+      42.3
+     ],
+     [
+      75.25,
+      42.85
+     ]
+    ]
+   ],
+   "card": "tribute",
+   "shields": [
+    [
+     "Ala al-Din Muhammad",
+     60.6,
+     43.3,
+     [
+      [
+       146,
+       62,
+       118
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ],
+   "legend": [
+    "Arrow = tribute route"
+   ],
+   "catatan": "belum pasti: trase persis upeti Khwarezm ke Qara Khitai dan pin pusat Qara Khitai di Balasagun perkiraan"
+  },
+  {
+   "kode": "B13-04",
+   "cam": [
+    60.5,
+    40.8,
+    15
+   ],
+   "act": [
+    "Ghurid Dynasty",
+    "Khwarezmid Empire",
+    "Kara-Khitans"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "GURGANJ",
+     59.15,
+     42.33,
+     [
+      146,
+      62,
+      118
+     ],
+     "r"
+    ],
+    [
+     "MERV",
+     62.19,
+     37.66,
+     [
+      38,
+      102,
+      96
+     ],
+     "r"
+    ],
+    [
+     "SAMARKAND",
+     66.97,
+     39.65,
+     [
+      180,
+      110,
+      40
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "Gurganj, 1204 — the sultan besieges",
+   "siege": true,
+   "route": [
+    "march",
+    [
+     [
+      62.19,
+      37.66
+     ],
+     [
+      61.0,
+      39.0
+     ],
+     [
+      60.2,
+      40.6
+     ],
+     [
+      59.15,
+      42.33
+     ]
+    ]
+   ],
+   "shields": [
+    [
+     "Muhammad",
+     61.2,
+     41.2,
+     [
+      [
+       38,
+       102,
+       96
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ],
+    [
+     "Ala al-Din Muhammad",
+     57.9,
+     43.2,
+     [
+      [
+       146,
+       62,
+       118
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ],
+   "legend": [
+    "Arrow = land route"
+   ],
+   "catatan": "belum pasti: trase persis gerak Ghurid dari Merv ke Gurganj skematis; panah bantuan Qara Khitai dan mundur tidak digambar (satu rute per shot)"
+  },
+  {
+   "kode": "B13-05",
+   "cam": [
+    64.4,
+    37.0,
+    12
+   ],
+   "act": [
+    "Ghurid Dynasty",
+    "Khwarezmid Empire",
+    "Kara-Khitans"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "ANDKHUD",
+     65.12,
+     36.95,
+     [
+      38,
+      102,
+      96
+     ],
+     "r"
+    ],
+    [
+     "OXUS",
+     65.0,
+     37.45,
+     [
+      90,
+      90,
+      150
+     ],
+     "l"
+    ],
+    [
+     "SAMARKAND",
+     66.97,
+     39.65,
+     [
+      180,
+      110,
+      40
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "Andkhud, 1204 — the army destroyed",
+   "shields": [
+    [
+     "Muhammad",
+     64.2,
+     36.2,
+     [
+      [
+       38,
+       102,
+       96
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ],
+    [
+     "Uthman",
+     66.2,
+     38.3,
+     [
+      [
+       180,
+       110,
+       40
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ],
+   "catatan": "belum pasti: posisi persis medan Andkhud dan benteng tempat sultan berlindung perkiraan di sekitar Andkhud modern"
+  },
+  {
+   "kode": "B13-06",
+   "cam": [
+    64.6,
+    37.0,
+    10
+   ],
+   "act": [
+    "Ghurid Dynasty",
+    "Khwarezmid Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "ANDKHUD",
+     65.12,
+     36.95,
+     [
+      38,
+      102,
+      96
+     ],
+     "r"
+    ],
+    [
+     "OXUS",
+     65.0,
+     37.45,
+     [
+      146,
+      62,
+      118
+     ],
+     "l"
+    ]
+   ],
+   "shields": [
+    [
+     "Muhammad",
+     64.4,
+     36.25,
+     [
+      [
+       38,
+       102,
+       96
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ],
+   "catatan": "belum pasti: posisi persis benteng tempat sultan berlindung perkiraan di sekitar Andkhud modern"
+  },
+  {
+   "kode": "B13-07",
+   "cam": [
+    64.8,
+    37.4,
+    15
+   ],
+   "act": [
+    "Ghurid Dynasty",
+    "Khwarezmid Empire",
+    "Samarkand"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "ANDKHUD",
+     65.12,
+     36.95,
+     [
+      38,
+      102,
+      96
+     ],
+     "l"
+    ],
+    [
+     "SAMARKAND",
+     66.97,
+     39.65,
+     [
+      180,
+      110,
+      40
+     ],
+     "r"
+    ]
+   ],
+   "card": "remember-uthman",
+   "shields": [
+    [
+     "Uthman",
+     66.2,
+     38.5,
+     [
+      [
+       180,
+       110,
+       40
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ],
+    [
+     "Muhammad",
+     64.0,
+     36.2,
+     [
+      [
+       38,
+       102,
+       96
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ],
+   "catatan": "belum pasti: nama polity Samarkand tidak ada padanan persis di daftar Cliopatria"
+  },
+  {
+   "kode": "B13-08",
+   "cam": [
+    62.5,
+    36.5,
+    30
+   ],
+   "act": [
+    "Ghurid Dynasty",
+    "Khwarezmid Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "ANDKHUD",
+     65.12,
+     36.95,
+     [
+      38,
+      102,
+      96
+     ],
+     "r"
+    ],
+    [
+     "HERAT",
+     62.2,
+     34.35,
+     [
+      146,
+      62,
+      118
+     ],
+     "l"
+    ],
+    [
+     "KHURASAN",
+     59.5,
+     35.5,
+     [
+      146,
+      62,
+      118
+     ],
+     "l"
+    ],
+    [
+     "GHAZNI",
+     68.42,
+     33.55,
+     [
+      38,
+      102,
+      96
+     ],
+     "r"
+    ]
+   ],
+   "hatch": "khurasan",
+   "route": [
+    "land",
+    [
+     [
+      65.12,
+      36.95
+     ],
+     [
+      63.5,
+      35.5
+     ],
+     [
+      62.2,
+      34.35
+     ],
+     [
+      65.0,
+      33.9
+     ],
+     [
+      68.42,
+      33.55
+     ]
+    ]
+   ],
+   "legend": [
+    "Hatching = disputed / lost"
+   ],
+   "catatan": "belum pasti: batas persis Khurasan yang lepas dari Ghurid sesudah 1204 tidak digambar persis; arsir kawasan saja"
+  },
+  {
+   "kode": "B13-09",
+   "cam": [
+    72.0,
+    32.3,
+    24
+   ],
+   "act": [
+    "Ghurid Dynasty"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "LAHORE",
+     74.34,
+     31.55,
+     [
+      38,
+      102,
+      96
+     ],
+     "r"
+    ],
+    [
+     "DAMYAK",
+     73.0,
+     32.9,
+     [
+      38,
+      102,
+      96
+     ],
+     "l"
+    ],
+    [
+     "GHAZNI",
+     68.42,
+     33.55,
+     [
+      38,
+      102,
+      96
+     ],
+     "l"
+    ]
+   ],
+   "route": [
+    "land",
+    [
+     [
+      74.34,
+      31.55
+     ],
+     [
+      73.7,
+      32.3
+     ],
+     [
+      73.0,
+      32.9
+     ]
+    ]
+   ],
+   "shields": [
+    [
+     "Muhammad",
+     72.2,
+     31.6,
+     [
+      [
+       38,
+       102,
+       96
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ],
+   "catatan": "belum pasti: koordinat Damyak perkiraan di kawasan Jhelum; lokasi persisnya diperdebatkan"
+  },
+  {
+   "kode": "B13-10",
+   "cam": [
+    69.5,
+    32.5,
+    36
+   ],
+   "act": [
+    "Ghurid Dynasty",
+    "Mamluk Dynasty",
+    "Khwarezmid Empire"
+   ],
+   "grey": [
+    "Ghurid Dynasty"
+   ],
+   "pins": [
+    [
+     "GHAZNI",
+     68.42,
+     33.55,
+     [
+      38,
+      102,
+      96
+     ],
+     "l"
+    ],
+    [
+     "LAHORE",
+     74.34,
+     31.55,
+     [
+      36,
+      124,
+      84
+     ],
+     "r"
+    ],
+    [
+     "DELHI",
+     77.21,
+     28.61,
+     [
+      36,
+      124,
+      84
+     ],
+     "r"
+    ],
+    [
+     "KHWAREZM",
+     59.5,
+     41.5,
+     [
+      146,
+      62,
+      118
+     ],
+     "l"
+    ]
+   ]
+  },
+  {
+   "kode": "B13-11",
+   "cam": [
+    74.8,
+    29.8,
+    20
+   ],
+   "act": [
+    "Mamluk Dynasty",
+    "Ghurid Dynasty"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "DELHI",
+     77.21,
+     28.61,
+     [
+      36,
+      124,
+      84
+     ],
+     "r"
+    ],
+    [
+     "LAHORE",
+     74.34,
+     31.55,
+     [
+      36,
+      124,
+      84
+     ],
+     "l"
+    ]
+   ],
+   "panel": "still",
+   "caption": "Qutb al-Din Aibak — sold as a child",
+   "shields": [
+    [
+     "Aibak",
+     76.0,
+     30.3,
+     [
+      [
+       36,
+       124,
+       84
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ]
+  },
+  {
+   "kode": "B13-12",
+   "cam": [
+    73.5,
+    30.5,
+    26
+   ],
+   "act": [
+    "Mamluk Dynasty"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "LAHORE",
+     74.34,
+     31.55,
+     [
+      36,
+      124,
+      84
+     ],
+     "r"
+    ],
+    [
+     "DELHI",
+     77.21,
+     28.61,
+     [
+      36,
+      124,
+      84
+     ],
+     "r"
+    ],
+    [
+     "AJMER",
+     74.64,
+     26.45,
+     [
+      36,
+      124,
+      84
+     ],
+     "l"
+    ]
+   ],
+   "shields": [
+    [
+     "Aibak",
+     73.2,
+     32.6,
+     [
+      [
+       36,
+       124,
+       84
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ]
+  },
+  {
+   "kode": "B13-13",
+   "cam": [
+    76.0,
+    28.8,
+    22
+   ],
+   "act": [
+    "Mamluk Dynasty"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "DELHI",
+     77.21,
+     28.61,
+     [
+      36,
+      124,
+      84
+     ],
+     "r"
+    ],
+    [
+     "AJMER",
+     74.64,
+     26.45,
+     [
+      36,
+      124,
+      84
+     ],
+     "l"
+    ],
+    [
+     "GANGES",
+     79.92,
+     27.05,
+     [
+      36,
+      124,
+      84
+     ],
+     "r"
+    ],
+    [
+     "LAHORE",
+     74.34,
+     31.55,
+     [
+      36,
+      124,
+      84
+     ],
+     "l"
+    ]
+   ],
+   "shields": [
+    [
+     "Aibak",
+     75.6,
+     30.4,
+     [
+      [
+       36,
+       124,
+       84
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ]
+  },
+  {
+   "kode": "B13-14",
+   "cam": [
+    74.9,
+    29.2,
+    18
+   ],
+   "act": [
+    "Mamluk Dynasty",
+    "Ghurid Dynasty"
+   ],
+   "grey": [
+    "Ghurid Dynasty"
+   ],
+   "pins": [
+    [
+     "DELHI",
+     77.21,
+     28.61,
+     [
+      36,
+      124,
+      84
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "Delhi — mosque and victory tower",
+   "shields": [
+    [
+     "Aibak",
+     76.0,
+     30.0,
+     [
+      [
+       36,
+       124,
+       84
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ]
+  },
+  {
+   "kode": "B13-15",
+   "cam": [
+    74.9,
+    28.9,
+    18
+   ],
+   "act": [],
+   "grey": [],
+   "pins": [
+    [
+     "DELHI",
+     77.21,
+     28.61,
+     [
+      36,
+      124,
+      84
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "Delhi today — temple columns, stone bells"
+  }
+ ]
+}

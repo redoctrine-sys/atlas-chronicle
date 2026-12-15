@@ -1,0 +1,1146 @@
+{
+ "blok": "Blok 18 — Khwarezm, utuh (1204–1221, ekor family)",
+ "shots": [
+  {
+   "kode": "B18-01",
+   "cam": [
+    63.5,
+    39.5,
+    30
+   ],
+   "act": [
+    "Khwarezmid Empire",
+    "Kara-Khitans",
+    "Ghurid Dynasty"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "ANDKHUD",
+     65.12,
+     36.95,
+     [
+      146,
+      62,
+      118
+     ],
+     "r"
+    ],
+    [
+     "KHWAREZM",
+     59.16,
+     42.32,
+     [
+      146,
+      62,
+      118
+     ],
+     "l"
+    ],
+    [
+     "QARA KHITAI",
+     74.0,
+     42.5,
+     [
+      90,
+      90,
+      150
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "Andkhud, 1204 — the Qara Khitai help the shah",
+   "shields": [
+    [
+     "Muhammad of Khwarezm",
+     60.5,
+     40.8,
+     [
+      [
+       146,
+       62,
+       118
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ],
+   "legend": [
+    "Territory wash = ruler",
+    "Shield = ruler / leader",
+    "City pin = named place"
+   ]
+  },
+  {
+   "kode": "B18-02",
+   "cam": [
+    64.5,
+    35.5,
+    24
+   ],
+   "act": [
+    "Khwarezmid Empire",
+    "Ghurid Dynasty"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "HERAT",
+     62.2,
+     34.35,
+     [
+      146,
+      62,
+      118
+     ],
+     "l"
+    ],
+    [
+     "GHAZNI",
+     68.42,
+     33.55,
+     [
+      120,
+      90,
+      50
+     ],
+     "r"
+    ]
+   ],
+   "route": [
+    "land",
+    [
+     [
+      62.2,
+      34.35
+     ],
+     [
+      65.0,
+      34.6
+     ],
+     [
+      68.42,
+      33.55
+     ]
+    ]
+   ],
+   "legend": [
+    "Arrow = army / march route"
+   ]
+  },
+  {
+   "kode": "B18-03",
+   "cam": [
+    66.0,
+    40.5,
+    30
+   ],
+   "act": [
+    "Khwarezmid Empire",
+    "Kara-Khitans"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "SAMARKAND",
+     66.95,
+     39.65,
+     [
+      146,
+      62,
+      118
+     ],
+     "r"
+    ],
+    [
+     "QARA KHITAI",
+     74.0,
+     42.5,
+     [
+      90,
+      90,
+      150
+     ],
+     "r"
+    ]
+   ],
+   "route": [
+    "land",
+    [
+     [
+      66.95,
+      39.65
+     ],
+     [
+      69.0,
+      41.0
+     ],
+     [
+      71.37,
+      42.9
+     ]
+    ]
+   ],
+   "shields": [
+    [
+     "Muhammad of Khwarezm",
+     63.5,
+     41.5,
+     [
+      [
+       146,
+       62,
+       118
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ]
+  },
+  {
+   "kode": "B18-04",
+   "cam": [
+    68.5,
+    41.0,
+    15
+   ],
+   "act": [
+    "Khwarezmid Empire",
+    "Kara-Khitans"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "TALAS",
+     71.37,
+     42.9,
+     [
+      146,
+      62,
+      118
+     ],
+     "r"
+    ],
+    [
+     "OXUS RIVER",
+     66.5,
+     38.6,
+     [
+      146,
+      62,
+      118
+     ],
+     "l"
+    ]
+   ],
+   "shields": [
+    [
+     "Muhammad of Khwarezm",
+     69.5,
+     40.2,
+     [
+      [
+       146,
+       62,
+       118
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ]
+  },
+  {
+   "kode": "B18-05",
+   "cam": [
+    64.5,
+    39.0,
+    18
+   ],
+   "act": [
+    "Khwarezmid Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "SAMARKAND",
+     66.95,
+     39.65,
+     [
+      146,
+      62,
+      118
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "Samarkand, 1210 — hailed as a second Alexander",
+   "shields": [
+    [
+     "Muhammad of Khwarezm",
+     65.2,
+     40.9,
+     [
+      [
+       146,
+       62,
+       118
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ]
+  },
+  {
+   "kode": "B18-06",
+   "cam": [
+    64.8,
+    38.8,
+    16
+   ],
+   "act": [
+    "Khwarezmid Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "SAMARKAND",
+     66.95,
+     39.65,
+     [
+      146,
+      62,
+      118
+     ],
+     "r"
+    ],
+    [
+     "ANDKHUD",
+     65.12,
+     36.95,
+     [
+      146,
+      62,
+      118
+     ],
+     "l"
+    ]
+   ],
+   "panel": "still",
+   "caption": "Samarkand — Uthman marries Khan-Sultan",
+   "shields": [
+    [
+     "Uthman",
+     68.3,
+     40.6,
+     [
+      [
+       146,
+       62,
+       118
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ]
+  },
+  {
+   "kode": "B18-07",
+   "cam": [
+    66.95,
+    39.65,
+    10
+   ],
+   "act": [
+    "Khwarezmid Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "SAMARKAND",
+     66.95,
+     39.65,
+     [
+      146,
+      62,
+      118
+     ],
+     "r"
+    ]
+   ],
+   "hatch": "samarkand-revolt",
+   "shields": [
+    [
+     "Uthman",
+     68.0,
+     40.3,
+     [
+      [
+       146,
+       62,
+       118
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ],
+   "legend": [
+    "Hatching = disputed / contested"
+   ]
+  },
+  {
+   "kode": "B18-08",
+   "cam": [
+    65.6,
+    39.3,
+    11
+   ],
+   "act": [
+    "Khwarezmid Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "SAMARKAND",
+     66.95,
+     39.65,
+     [
+      146,
+      62,
+      118
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "Samarkand, 1212 — sword and burial shroud",
+   "siege": true,
+   "shields": [
+    [
+     "Uthman",
+     67.9,
+     40.2,
+     [
+      [
+       146,
+       62,
+       118
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ],
+    [
+     "Muhammad of Khwarezm",
+     64.6,
+     40.4,
+     [
+      [
+       146,
+       62,
+       118
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ]
+  },
+  {
+   "kode": "B18-09",
+   "cam": [
+    65.6,
+    39.3,
+    11
+   ],
+   "act": [
+    "Khwarezmid Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "SAMARKAND",
+     66.95,
+     39.65,
+     [
+      146,
+      62,
+      118
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "Samarkand, 1212 — Uthman executed",
+   "shields": [
+    [
+     "Khan-Sultan",
+     67.9,
+     40.2,
+     [
+      [
+       146,
+       62,
+       118
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ]
+  },
+  {
+   "kode": "B18-10",
+   "cam": [
+    66.0,
+    38.3,
+    14
+   ],
+   "act": [
+    "Khwarezmid Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "ANDKHUD",
+     65.12,
+     36.95,
+     [
+      146,
+      62,
+      118
+     ],
+     "l"
+    ],
+    [
+     "SAMARKAND",
+     66.95,
+     39.65,
+     [
+      146,
+      62,
+      118
+     ],
+     "r"
+    ]
+   ]
+  },
+  {
+   "kode": "B18-11",
+   "cam": [
+    64.8,
+    39.2,
+    17
+   ],
+   "act": [
+    "Khwarezmid Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "SAMARKAND",
+     66.95,
+     39.65,
+     [
+      146,
+      62,
+      118
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "Samarkand — Terken Khatun keeps her own court",
+   "shields": [
+    [
+     "Terken Khatun",
+     68.2,
+     40.5,
+     [
+      [
+       146,
+       62,
+       118
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ],
+    [
+     "Muhammad of Khwarezm",
+     63.8,
+     40.6,
+     [
+      [
+       146,
+       62,
+       118
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ]
+  },
+  {
+   "kode": "B18-12",
+   "cam": [
+    73.0,
+    41.5,
+    32
+   ],
+   "act": [
+    "Mongol Empire",
+    "Kara-Khitans"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "QARA KHITAI",
+     74.0,
+     42.5,
+     [
+      90,
+      90,
+      150
+     ],
+     "r"
+    ],
+    [
+     "KUCHLUG",
+     71.5,
+     36.8,
+     [
+      90,
+      90,
+      150
+     ],
+     "l"
+    ]
+   ],
+   "route": [
+    "land",
+    [
+     [
+      82.0,
+      46.0
+     ],
+     [
+      77.0,
+      44.0
+     ],
+     [
+      73.5,
+      40.5
+     ],
+     [
+      71.5,
+      36.8
+     ]
+    ]
+   ],
+   "shields": [
+    [
+     "Kuchlug",
+     73.8,
+     38.6,
+     [
+      [
+       90,
+       90,
+       150
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "star"
+    ]
+   ],
+   "catatan": "belum pasti: titik kematian Kuchlug (Badakhshan/Pamir) perkiraan; trase pengejaran Mongol skematis mengikuti koridor barat"
+  },
+  {
+   "kode": "B18-13",
+   "cam": [
+    67.2,
+    42.6,
+    11
+   ],
+   "act": [
+    "Khwarezmid Empire",
+    "Mongol Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "OTRAR",
+     68.3,
+     42.85,
+     [
+      146,
+      62,
+      118
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "Otrar, 1218 — a caravan of 450 merchants",
+   "route": [
+    "land",
+    [
+     [
+      75.0,
+      43.5
+     ],
+     [
+      72.0,
+      43.2
+     ],
+     [
+      70.0,
+      42.9
+     ],
+     [
+      68.3,
+      42.85
+     ]
+    ]
+   ],
+   "legend": [
+    "Arrow = caravan route"
+   ]
+  },
+  {
+   "kode": "B18-14",
+   "cam": [
+    67.2,
+    42.6,
+    10
+   ],
+   "act": [
+    "Khwarezmid Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "OTRAR",
+     68.3,
+     42.85,
+     [
+      146,
+      62,
+      118
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "Otrar, 1218 — the merchants seized and killed",
+   "shields": [
+    [
+     "Inalchuq",
+     69.2,
+     43.4,
+     [
+      [
+       146,
+       62,
+       118
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ]
+  },
+  {
+   "kode": "B18-15",
+   "cam": [
+    66.5,
+    41.5,
+    20
+   ],
+   "act": [
+    "Khwarezmid Empire",
+    "Mongol Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "OTRAR",
+     68.3,
+     42.85,
+     [
+      146,
+      62,
+      118
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "1218 — one envoy killed, two sent back shaved",
+   "shields": [
+    [
+     "Genghis Khan",
+     72.5,
+     44.5,
+     [
+      [
+       140,
+       32,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "sun"
+    ],
+    [
+     "Muhammad of Khwarezm",
+     63.5,
+     40.5,
+     [
+      [
+       146,
+       62,
+       118
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ]
+  },
+  {
+   "kode": "B18-16",
+   "cam": [
+    72.0,
+    43.0,
+    42
+   ],
+   "act": [
+    "Mongol Empire",
+    "Khwarezmid Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "OTRAR",
+     68.3,
+     42.85,
+     [
+      146,
+      62,
+      118
+     ],
+     "l"
+    ],
+    [
+     "KHWAREZM",
+     59.16,
+     42.32,
+     [
+      146,
+      62,
+      118
+     ],
+     "l"
+    ]
+   ],
+   "route": [
+    "land",
+    [
+     [
+      85.0,
+      48.0
+     ],
+     [
+      79.0,
+      46.0
+     ],
+     [
+      73.0,
+      44.0
+     ],
+     [
+      68.3,
+      42.85
+     ]
+    ]
+   ],
+   "shields": [
+    [
+     "Genghis Khan",
+     80.0,
+     47.5,
+     [
+      [
+       140,
+       32,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "sun"
+    ]
+   ]
+  },
+  {
+   "kode": "B18-17",
+   "cam": [
+    65.7,
+    39.7,
+    14
+   ],
+   "act": [
+    "Mongol Empire",
+    "Khwarezmid Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "BUKHARA",
+     64.43,
+     39.77,
+     [
+      140,
+      32,
+      44
+     ],
+     "l"
+    ],
+    [
+     "SAMARKAND",
+     66.95,
+     39.65,
+     [
+      140,
+      32,
+      44
+     ],
+     "r"
+    ]
+   ],
+   "siege": true,
+   "route": [
+    "land",
+    [
+     [
+      68.3,
+      42.85
+     ],
+     [
+      66.5,
+      41.0
+     ],
+     [
+      64.43,
+      39.77
+     ],
+     [
+      66.95,
+      39.65
+     ]
+    ]
+   ]
+  },
+  {
+   "kode": "B18-18",
+   "cam": [
+    58.0,
+    38.0,
+    30
+   ],
+   "act": [
+    "Khwarezmid Empire",
+    "Mongol Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "CASPIAN SEA",
+     54.05,
+     36.9,
+     [
+      146,
+      62,
+      118
+     ],
+     "l"
+    ],
+    [
+     "SAMARKAND",
+     66.95,
+     39.65,
+     [
+      140,
+      32,
+      44
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "December 1220 — a fugitive on a Caspian island",
+   "route": [
+    "land",
+    [
+     [
+      66.95,
+      39.65
+     ],
+     [
+      62.18,
+      37.66
+     ],
+     [
+      58.79,
+      36.21
+     ],
+     [
+      51.42,
+      35.6
+     ],
+     [
+      50.0,
+      36.27
+     ],
+     [
+      54.05,
+      36.9
+     ]
+    ]
+   ],
+   "shields": [
+    [
+     "Muhammad of Khwarezm",
+     55.5,
+     38.2,
+     [
+      [
+       146,
+       62,
+       118
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ],
+   "catatan": "belum pasti: pulau Abaskun di Teluk Gorgan perkiraan koordinat; trase pelarian via Merv–Nishapur–Ray–Qazvin skematis"
+  },
+  {
+   "kode": "B18-19",
+   "cam": [
+    60.0,
+    41.0,
+    26
+   ],
+   "act": [
+    "Mongol Empire"
+   ],
+   "grey": [
+    "Khwarezmid Empire"
+   ],
+   "pins": [
+    [
+     "GURGANJ",
+     59.16,
+     42.32,
+     [
+      140,
+      32,
+      44
+     ],
+     "l"
+    ],
+    [
+     "OTRAR",
+     68.3,
+     42.85,
+     [
+      140,
+      32,
+      44
+     ],
+     "r"
+    ]
+   ],
+   "siege": true
+  }
+ ]
+}

@@ -1,0 +1,1359 @@
+{
+ "blok": "Blok 19 — Las Navas–Muret (1195–1229)",
+ "shots": [
+  {
+   "kode": "B19-01",
+   "cam": [
+    15.0,
+    41.0,
+    80
+   ],
+   "act": [
+    "Kingdom of Castile",
+    "Almohad Caliphate",
+    "Papal States"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "SPAIN",
+     -3.7,
+     40.4,
+     [
+      150,
+      44,
+      84
+     ],
+     "l"
+    ],
+    [
+     "ROME",
+     12.49,
+     41.89,
+     [
+      214,
+      178,
+      84
+     ],
+     "r"
+    ]
+   ],
+   "world": true,
+   "shields": [
+    [
+     "Innocent III",
+     10.0,
+     43.5,
+     [
+      [
+       214,
+       178,
+       84
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ],
+   "legend": [
+    "Territory wash = ruler",
+    "Shield = ruler / leader",
+    "City pin = named place"
+   ],
+   "catatan": "belum pasti: cam dunia lebar 80 tidak memuat Jin/Genghis di timur jauh; keduanya hanya disebut VO, visual berjangkar Iberia"
+  },
+  {
+   "kode": "B19-02",
+   "cam": [
+    -5.5,
+    39.5,
+    20
+   ],
+   "act": [
+    "Almohad Caliphate",
+    "Kingdom of Castile"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "ALARCOS",
+     -3.96,
+     38.85,
+     [
+      20,
+      96,
+      110
+     ],
+     "r"
+    ],
+    [
+     "TOLEDO",
+     -4.02,
+     39.86,
+     [
+      150,
+      44,
+      84
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "Alarcos, 1195 — the Almohads crush Alfonso",
+   "shields": [
+    [
+     "Alfonso VIII",
+     -5.6,
+     40.6,
+     [
+      [
+       150,
+       44,
+       84
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "tower"
+    ]
+   ]
+  },
+  {
+   "kode": "B19-03",
+   "cam": [
+    -3.8,
+    39.8,
+    22
+   ],
+   "act": [
+    "Kingdom of Castile",
+    "Almohad Caliphate",
+    "Papal States"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "TOLEDO",
+     -4.02,
+     39.86,
+     [
+      150,
+      44,
+      84
+     ],
+     "l"
+    ],
+    [
+     "CASTILE",
+     -3.7,
+     41.5,
+     [
+      150,
+      44,
+      84
+     ],
+     "r"
+    ],
+    [
+     "ALMOHADS",
+     -5.5,
+     37.5,
+     [
+      20,
+      96,
+      110
+     ],
+     "l"
+    ]
+   ],
+   "shields": [
+    [
+     "Alfonso VIII",
+     -2.2,
+     40.9,
+     [
+      [
+       150,
+       44,
+       84
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "tower"
+    ]
+   ]
+  },
+  {
+   "kode": "B19-04",
+   "cam": [
+    -2.8,
+    40.3,
+    24
+   ],
+   "act": [
+    "Kingdom of Castile",
+    "Crown of Aragon",
+    "Kingdom of Navarre",
+    "Almohad Caliphate"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "CASTILE",
+     -3.7,
+     41.5,
+     [
+      150,
+      44,
+      84
+     ],
+     "l"
+    ],
+    [
+     "ARAGON",
+     -0.88,
+     41.65,
+     [
+      216,
+      164,
+      32
+     ],
+     "r"
+    ],
+    [
+     "NAVARRE",
+     -1.64,
+     42.82,
+     [
+      44,
+      128,
+      84
+     ],
+     "r"
+    ],
+    [
+     "LAS NAVAS",
+     -3.57,
+     38.35,
+     [
+      20,
+      96,
+      110
+     ],
+     "l"
+    ]
+   ],
+   "route": [
+    "land",
+    [
+     [
+      -4.02,
+      39.86
+     ],
+     [
+      -3.8,
+      39.0
+     ],
+     [
+      -3.57,
+      38.35
+     ]
+    ]
+   ],
+   "catatan": "belum pasti: struktur route satu polyline, hanya rute Alfonso Toledo–Las Navas digambar; rute Peter (Zaragoza–Cuenca) dan Sancho (Pamplona–Soria–Toledo) belum terwakili",
+   "shields": [
+    [
+     "Alfonso VIII",
+     -5.2,
+     40.8,
+     [
+      [
+       150,
+       44,
+       84
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "tower"
+    ],
+    [
+     "Peter II",
+     0.6,
+     42.3,
+     [
+      [
+       216,
+       164,
+       32
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ],
+    [
+     "Sancho VII",
+     -2.9,
+     43.4,
+     [
+      [
+       44,
+       128,
+       84
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ],
+   "legend": [
+    "Arrow = army / march route"
+   ]
+  },
+  {
+   "kode": "B19-05",
+   "cam": [
+    -4.6,
+    38.35,
+    8
+   ],
+   "act": [
+    "Kingdom of Castile",
+    "Almohad Caliphate"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "SIERRA MORENA PASS",
+     -3.5,
+     38.4,
+     [
+      20,
+      96,
+      110
+     ],
+     "r"
+    ],
+    [
+     "LAS NAVAS",
+     -3.57,
+     38.35,
+     [
+      20,
+      96,
+      110
+     ],
+     "l"
+    ]
+   ],
+   "panel": "still",
+   "caption": "Sierra Morena, 1212 — a shepherd shows another way",
+   "route": [
+    "land",
+    [
+     [
+      -3.9,
+      38.55
+     ],
+     [
+      -3.62,
+      38.42
+     ],
+     [
+      -3.57,
+      38.35
+     ]
+    ]
+   ],
+   "catatan": "belum pasti: celah penggembala (Puerto del Rey) perkiraan koordinat; trase jalan lain skematis"
+  },
+  {
+   "kode": "B19-06",
+   "cam": [
+    -3.57,
+    38.35,
+    5
+   ],
+   "act": [
+    "Kingdom of Castile",
+    "Crown of Aragon",
+    "Kingdom of Navarre",
+    "Almohad Caliphate"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "LAS NAVAS DE TOLOSA",
+     -3.57,
+     38.35,
+     [
+      150,
+      44,
+      84
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "16 July 1212 — Las Navas de Tolosa",
+   "shields": [
+    [
+     "Alfonso VIII",
+     -4.3,
+     38.75,
+     [
+      [
+       150,
+       44,
+       84
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "tower"
+    ],
+    [
+     "Peter II",
+     -3.9,
+     38.85,
+     [
+      [
+       216,
+       164,
+       32
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ],
+    [
+     "Sancho VII",
+     -3.2,
+     38.85,
+     [
+      [
+       44,
+       128,
+       84
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ],
+    [
+     "Almohads",
+     -2.9,
+     37.95,
+     [
+      [
+       20,
+       96,
+       110
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ],
+   "legend": [
+    "Shield = ruler / leader",
+    "City pin = named place"
+   ]
+  },
+  {
+   "kode": "B19-07",
+   "cam": [
+    -3.8,
+    38.9,
+    16
+   ],
+   "act": [
+    "Kingdom of Castile",
+    "Almohad Caliphate"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "ALARCOS",
+     -3.96,
+     38.85,
+     [
+      20,
+      96,
+      110
+     ],
+     "l"
+    ],
+    [
+     "LAS NAVAS",
+     -3.57,
+     38.35,
+     [
+      150,
+      44,
+      84
+     ],
+     "r"
+    ]
+   ]
+  },
+  {
+   "kode": "B19-08",
+   "cam": [
+    1.5,
+    42.3,
+    26
+   ],
+   "act": [
+    "Crown of Aragon",
+    "Papal States"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "ARAGON",
+     -0.88,
+     41.65,
+     [
+      216,
+      164,
+      32
+     ],
+     "l"
+    ],
+    [
+     "ROME",
+     12.49,
+     41.89,
+     [
+      214,
+      178,
+      84
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "Rome, 1204 — Innocent crowns Peter",
+   "shields": [
+    [
+     "Peter II",
+     0.8,
+     42.6,
+     [
+      [
+       216,
+       164,
+       32
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ],
+    [
+     "Innocent III",
+     11.0,
+     43.4,
+     [
+      [
+       214,
+       178,
+       84
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ]
+  },
+  {
+   "kode": "B19-09",
+   "cam": [
+    1.2,
+    42.9,
+    20
+   ],
+   "act": [
+    "Crown of Aragon",
+    "County of Toulouse",
+    "Kingdom of France"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "TOULOUSE",
+     1.44,
+     43.6,
+     [
+      156,
+      48,
+      84
+     ],
+     "r"
+    ],
+    [
+     "ARAGON",
+     -0.88,
+     41.65,
+     [
+      216,
+      164,
+      32
+     ],
+     "l"
+    ]
+   ],
+   "hatch": "toulouse-vassals",
+   "shields": [
+    [
+     "Simon de Montfort",
+     2.9,
+     43.9,
+     [
+      [
+       110,
+       70,
+       160
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ],
+    [
+     "Peter II",
+     -1.6,
+     42.4,
+     [
+      [
+       216,
+       164,
+       32
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ],
+   "legend": [
+    "Hatching = disputed / contested"
+   ]
+  },
+  {
+   "kode": "B19-10",
+   "cam": [
+    3.5,
+    43.2,
+    24
+   ],
+   "act": [
+    "County of Toulouse",
+    "Crown of Aragon",
+    "Papal States"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "TOULOUSE",
+     1.44,
+     43.6,
+     [
+      156,
+      48,
+      84
+     ],
+     "l"
+    ],
+    [
+     "ROME",
+     12.49,
+     41.89,
+     [
+      214,
+      178,
+      84
+     ],
+     "r"
+    ]
+   ],
+   "forbid": true,
+   "shields": [
+    [
+     "Innocent III",
+     11.0,
+     43.4,
+     [
+      [
+       214,
+       178,
+       84
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ],
+    [
+     "Peter II",
+     -0.5,
+     42.3,
+     [
+      [
+       216,
+       164,
+       32
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ]
+  },
+  {
+   "kode": "B19-11",
+   "cam": [
+    0.8,
+    42.8,
+    20
+   ],
+   "act": [
+    "Crown of Aragon",
+    "County of Toulouse"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "TOULOUSE",
+     1.44,
+     43.6,
+     [
+      156,
+      48,
+      84
+     ],
+     "r"
+    ],
+    [
+     "MURET",
+     1.33,
+     43.46,
+     [
+      156,
+      48,
+      84
+     ],
+     "l"
+    ]
+   ],
+   "hatch": "toulouse-vassals",
+   "route": [
+    "land",
+    [
+     [
+      -0.88,
+      41.65
+     ],
+     [
+      -0.41,
+      42.14
+     ],
+     [
+      0.5,
+      42.7
+     ],
+     [
+      1.33,
+      43.46
+     ]
+    ]
+   ],
+   "shields": [
+    [
+     "Peter II",
+     -0.9,
+     42.5,
+     [
+      [
+       216,
+       164,
+       32
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ],
+    [
+     "Raymond VI",
+     2.6,
+     44.1,
+     [
+      [
+       156,
+       48,
+       84
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ],
+    [
+     "Simon de Montfort",
+     2.9,
+     43.2,
+     [
+      [
+       110,
+       70,
+       160
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ]
+   ],
+   "catatan": "belum pasti: lintasan Pirenia Peter menuju Muret skematis (Zaragoza–Huesca–celah Pirenia–Muret)"
+  },
+  {
+   "kode": "B19-12",
+   "cam": [
+    1.33,
+    43.46,
+    4
+   ],
+   "act": [
+    "Crown of Aragon",
+    "County of Toulouse"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "MURET",
+     1.33,
+     43.46,
+     [
+      156,
+      48,
+      84
+     ],
+     "r"
+    ],
+    [
+     "TOULOUSE",
+     1.44,
+     43.6,
+     [
+      156,
+      48,
+      84
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "12 September 1213 — Muret",
+   "shields": [
+    [
+     "Peter II",
+     0.75,
+     43.15,
+     [
+      [
+       216,
+       164,
+       32
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ],
+    [
+     "Simon de Montfort",
+     1.95,
+     43.75,
+     [
+      [
+       110,
+       70,
+       160
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ]
+   ]
+  },
+  {
+   "kode": "B19-13",
+   "cam": [
+    1.33,
+    43.46,
+    4
+   ],
+   "act": [
+    "Crown of Aragon",
+    "County of Toulouse"
+   ],
+   "grey": [
+    "Crown of Aragon"
+   ],
+   "pins": [
+    [
+     "MURET",
+     1.33,
+     43.46,
+     [
+      110,
+      70,
+      160
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "Muret, 1213 — Peter killed",
+   "shields": [
+    [
+     "Simon de Montfort",
+     1.95,
+     43.75,
+     [
+      [
+       110,
+       70,
+       160
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ]
+   ]
+  },
+  {
+   "kode": "B19-14",
+   "cam": [
+    1.33,
+    43.46,
+    5
+   ],
+   "act": [
+    "County of Toulouse"
+   ],
+   "grey": [
+    "Crown of Aragon"
+   ],
+   "pins": [
+    [
+     "MURET",
+     1.33,
+     43.46,
+     [
+      110,
+      70,
+      160
+     ],
+     "r"
+    ]
+   ]
+  },
+  {
+   "kode": "B19-15",
+   "cam": [
+    0.2,
+    42.6,
+    20
+   ],
+   "act": [
+    "Crown of Aragon",
+    "County of Toulouse"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "ARAGON",
+     -0.88,
+     41.65,
+     [
+      216,
+      164,
+      32
+     ],
+     "l"
+    ],
+    [
+     "TOULOUSE",
+     1.44,
+     43.6,
+     [
+      156,
+      48,
+      84
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "James, aged five — already in Simon's hands",
+   "shields": [
+    [
+     "James I",
+     -1.7,
+     42.5,
+     [
+      [
+       216,
+       164,
+       32
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ],
+    [
+     "Simon de Montfort",
+     2.8,
+     43.9,
+     [
+      [
+       110,
+       70,
+       160
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ]
+   ]
+  },
+  {
+   "kode": "B19-16",
+   "cam": [
+    2.5,
+    42.8,
+    26
+   ],
+   "act": [
+    "Crown of Aragon",
+    "Papal States"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "ARAGON",
+     -0.88,
+     41.65,
+     [
+      216,
+      164,
+      32
+     ],
+     "l"
+    ],
+    [
+     "ROME",
+     12.49,
+     41.89,
+     [
+      214,
+      178,
+      84
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "James I",
+     -1.7,
+     42.5,
+     [
+      [
+       216,
+       164,
+       32
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ],
+    [
+     "Innocent III",
+     11.0,
+     43.4,
+     [
+      [
+       214,
+       178,
+       84
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ]
+  },
+  {
+   "kode": "B19-17",
+   "cam": [
+    1.2,
+    42.9,
+    20
+   ],
+   "act": [
+    "County of Toulouse",
+    "Crown of Aragon"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "TOULOUSE",
+     1.44,
+     43.6,
+     [
+      156,
+      48,
+      84
+     ],
+     "r"
+    ],
+    [
+     "ARAGON",
+     -0.88,
+     41.65,
+     [
+      216,
+      164,
+      32
+     ],
+     "l"
+    ]
+   ],
+   "hatch": "toulouse-vassals",
+   "shields": [
+    [
+     "Simon de Montfort",
+     2.9,
+     43.9,
+     [
+      [
+       110,
+       70,
+       160
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ]
+   ]
+  },
+  {
+   "kode": "B19-18",
+   "cam": [
+    2.5,
+    46.5,
+    24
+   ],
+   "act": [
+    "Kingdom of France",
+    "County of Toulouse"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "PARIS",
+     2.35,
+     48.85,
+     [
+      34,
+      74,
+      168
+     ],
+     "r"
+    ],
+    [
+     "TOULOUSE",
+     1.44,
+     43.6,
+     [
+      156,
+      48,
+      84
+     ],
+     "l"
+    ]
+   ],
+   "shields": [
+    [
+     "Louis IX",
+     3.8,
+     48.2,
+     [
+      [
+       34,
+       74,
+       168
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "fleur"
+    ]
+   ]
+  },
+  {
+   "kode": "B19-19",
+   "cam": [
+    0.5,
+    42.5,
+    32
+   ],
+   "act": [
+    "Kingdom of Castile",
+    "Crown of Aragon",
+    "Kingdom of France",
+    "Almohad Caliphate"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "LAS NAVAS",
+     -3.57,
+     38.35,
+     [
+      150,
+      44,
+      84
+     ],
+     "l"
+    ],
+    [
+     "MURET",
+     1.33,
+     43.46,
+     [
+      110,
+      70,
+      160
+     ],
+     "r"
+    ],
+    [
+     "FRANCE",
+     2.35,
+     48.85,
+     [
+      34,
+      74,
+      168
+     ],
+     "r"
+    ]
+   ]
+  }
+ ]
+}

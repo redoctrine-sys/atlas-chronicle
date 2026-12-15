@@ -1,0 +1,1036 @@
+{
+ "blok": "Blok 16 — Albigensian (1207–1209)",
+ "shots": [
+  {
+   "kode": "B16-01",
+   "cam": [
+    48,
+    40,
+    90
+   ],
+   "act": [
+    "Southern Song",
+    "Great Jin",
+    "County of Toulouse",
+    "Papal States"
+   ],
+   "pins": [
+    [
+     "LANGUEDOC",
+     2.5,
+     43.6,
+     [
+      156,
+      48,
+      84
+     ],
+     "r"
+    ],
+    [
+     "ROME",
+     12.49,
+     41.89,
+     [
+      170,
+      138,
+      50
+     ],
+     "r"
+    ],
+    [
+     "SOUTHERN SONG",
+     112,
+     28,
+     [
+      34,
+      110,
+      60
+     ],
+     "l"
+    ],
+    [
+     "JIN",
+     114,
+     37,
+     [
+      176,
+      110,
+      24
+     ],
+     "l"
+    ]
+   ],
+   "shields": [
+    [
+     "Innocent III",
+     15,
+     43.5,
+     [
+      [
+       214,
+       178,
+       84
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ],
+   "world": true,
+   "catatan": "belum pasti: shot transisi dunia China ke Prancis selatan; cam dunia tidak memuat kedua ujung sekaligus, pan mengikuti rencana visual",
+   "grey": []
+  },
+  {
+   "kode": "B16-02",
+   "cam": [
+    0.5,
+    43.6,
+    16
+   ],
+   "panel": "still",
+   "caption": "The Cathars rejected the Church's priests; the Church called it heresy",
+   "act": [
+    "County of Toulouse"
+   ],
+   "pins": [
+    [
+     "TOULOUSE",
+     1.44,
+     43.6,
+     [
+      156,
+      48,
+      84
+     ],
+     "r"
+    ]
+   ],
+   "grey": []
+  },
+  {
+   "kode": "B16-03",
+   "cam": [
+    1.5,
+    43.8,
+    16
+   ],
+   "act": [
+    "County of Toulouse",
+    "Papal States"
+   ],
+   "pins": [
+    [
+     "TOULOUSE",
+     1.44,
+     43.6,
+     [
+      156,
+      48,
+      84
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Raymond of Toulouse",
+     3.2,
+     44.6,
+     [
+      [
+       156,
+       48,
+       84
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ],
+    [
+     "Innocent III",
+     5.5,
+     42.8,
+     [
+      [
+       214,
+       178,
+       84
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ],
+   "grey": []
+  },
+  {
+   "kode": "B16-04",
+   "cam": [
+    2.2,
+    43.68,
+    15
+   ],
+   "panel": "still",
+   "caption": "January 1208 — the pope's envoy Pierre de Castelnau was murdered",
+   "act": [
+    "County of Toulouse",
+    "Papal States"
+   ],
+   "pins": [
+    [
+     "SAINT-GILLES",
+     4.43,
+     43.68,
+     [
+      156,
+      48,
+      84
+     ],
+     "r"
+    ],
+    [
+     "RHONE",
+     4.6,
+     43.55,
+     [
+      156,
+      48,
+      84
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Pierre de Castelnau",
+     5.8,
+     44.6,
+     [
+      [
+       214,
+       178,
+       84
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ],
+   "grey": []
+  },
+  {
+   "kode": "B16-05",
+   "cam": [
+    5,
+    45,
+    24
+   ],
+   "act": [
+    "Papal States",
+    "Kingdom of France",
+    "County of Toulouse"
+   ],
+   "pins": [
+    [
+     "ROME",
+     12.49,
+     41.89,
+     [
+      170,
+      138,
+      50
+     ],
+     "r"
+    ],
+    [
+     "TOULOUSE",
+     1.44,
+     43.6,
+     [
+      156,
+      48,
+      84
+     ],
+     "l"
+    ],
+    [
+     "BEZIERS",
+     3.21,
+     43.34,
+     [
+      70,
+      120,
+      170
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Innocent III",
+     14.5,
+     43.5,
+     [
+      [
+       214,
+       178,
+       84
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ],
+   "route": [
+    "call",
+    [
+     [
+      12.49,
+      41.89
+     ],
+     [
+      11.25,
+      43.77
+     ],
+     [
+      9.19,
+      45.46
+     ],
+     [
+      4.83,
+      45.76
+     ],
+     [
+      3.88,
+      43.61
+     ],
+     [
+      3.21,
+      43.34
+     ]
+    ]
+   ],
+   "legend": [
+    "Arrow = call to crusade"
+   ],
+   "catatan": "belum pasti: nama 'Trencavel lordship (pin Beziers)' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; jalur seruan Roma ke Languedoc perkiraan koridor Alpen-Rhone",
+   "grey": []
+  },
+  {
+   "kode": "B16-06",
+   "cam": [
+    18,
+    42,
+    45
+   ],
+   "act": [
+    "Kingdom of France",
+    "Ayyubid Sultanate",
+    "County of Toulouse"
+   ],
+   "pins": [
+    [
+     "FRANCE",
+     2.35,
+     48.86,
+     [
+      34,
+      74,
+      168
+     ],
+     "r"
+    ],
+    [
+     "JERUSALEM",
+     35.21,
+     31.77,
+     [
+      180,
+      160,
+      90
+     ],
+     "l"
+    ],
+    [
+     "LANGUEDOC",
+     2.5,
+     43.6,
+     [
+      156,
+      48,
+      84
+     ],
+     "r"
+    ]
+   ],
+   "grey": []
+  },
+  {
+   "kode": "B16-07",
+   "cam": [
+    2.2,
+    43.68,
+    15
+   ],
+   "panel": "still",
+   "caption": "June 1209 — whipped at Saint-Gilles, Raymond joined the crusade against him",
+   "act": [
+    "County of Toulouse",
+    "Papal States"
+   ],
+   "pins": [
+    [
+     "SAINT-GILLES",
+     4.43,
+     43.68,
+     [
+      156,
+      48,
+      84
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Raymond of Toulouse",
+     5.8,
+     44.6,
+     [
+      [
+       156,
+       48,
+       84
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ],
+   "grey": []
+  },
+  {
+   "kode": "B16-08",
+   "cam": [
+    2.5,
+    43.8,
+    17
+   ],
+   "act": [
+    "Trencavel lordship",
+    "County of Toulouse",
+    "Albigensian crusade host"
+   ],
+   "pins": [
+    [
+     "BEZIERS",
+     3.21,
+     43.34,
+     [
+      70,
+      120,
+      170
+     ],
+     "r"
+    ],
+    [
+     "CARCASSONNE",
+     2.35,
+     43.21,
+     [
+      70,
+      120,
+      170
+     ],
+     "l"
+    ],
+    [
+     "TOULOUSE",
+     1.44,
+     43.6,
+     [
+      156,
+      48,
+      84
+     ],
+     "l"
+    ]
+   ],
+   "shields": [
+    [
+     "Raymond Roger Trencavel",
+     1.2,
+     42.6,
+     [
+      [
+       70,
+       120,
+       170
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ],
+    [
+     "Arnaud Amaury",
+     5.2,
+     44.8,
+     [
+      [
+       214,
+       178,
+       84
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ],
+   "route": [
+    "land",
+    [
+     [
+      4.83,
+      45.76
+     ],
+     [
+      4.36,
+      44.93
+     ],
+     [
+      3.88,
+      43.61
+     ],
+     [
+      3.21,
+      43.34
+     ]
+    ]
+   ],
+   "catatan": "belum pasti: nama 'Trencavel lordship' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; nama 'Albigensian crusade host' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya",
+   "grey": []
+  },
+  {
+   "kode": "B16-09",
+   "cam": [
+    1.2,
+    43.34,
+    9
+   ],
+   "panel": "still",
+   "caption": "222 names, in a town of thousands — hand them over, or leave without them",
+   "act": [
+    "Trencavel lordship",
+    "Albigensian crusade host"
+   ],
+   "pins": [
+    [
+     "BEZIERS",
+     3.21,
+     43.34,
+     [
+      70,
+      120,
+      170
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Bishop of Beziers",
+     4.6,
+     44.2,
+     [
+      [
+       214,
+       178,
+       84
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ],
+   "catatan": "belum pasti: nama 'Trencavel lordship' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; nama 'Albigensian crusade host' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya",
+   "grey": []
+  },
+  {
+   "kode": "B16-10",
+   "cam": [
+    3.21,
+    43.4,
+    9
+   ],
+   "act": [
+    "Trencavel lordship",
+    "Albigensian crusade host"
+   ],
+   "pins": [
+    [
+     "BEZIERS",
+     3.21,
+     43.34,
+     [
+      70,
+      120,
+      170
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Arnaud Amaury",
+     5,
+     44.3,
+     [
+      [
+       214,
+       178,
+       84
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ],
+   "route": [
+    "land",
+    [
+     [
+      3.21,
+      43.55
+     ],
+     [
+      3.21,
+      43.34
+     ]
+    ]
+   ],
+   "legend": [
+    "Siege marker = city under attack"
+   ],
+   "siege": true,
+   "catatan": "belum pasti: nama 'Trencavel lordship' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; nama 'Albigensian crusade host' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya",
+   "grey": []
+  },
+  {
+   "kode": "B16-11",
+   "cam": [
+    1.2,
+    43.34,
+    9
+   ],
+   "panel": "still",
+   "caption": "Not only those on the list — many ran to the churches",
+   "act": [
+    "Albigensian crusade host"
+   ],
+   "pins": [
+    [
+     "BEZIERS",
+     3.21,
+     43.34,
+     [
+      34,
+      74,
+      168
+     ],
+     "r"
+    ]
+   ],
+   "siege": true,
+   "catatan": "belum pasti: nama 'Albigensian crusade host' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya",
+   "grey": []
+  },
+  {
+   "kode": "B16-12",
+   "cam": [
+    3.21,
+    43.34,
+    9
+   ],
+   "act": [
+    "Albigensian crusade host"
+   ],
+   "pins": [
+    [
+     "BEZIERS",
+     3.21,
+     43.34,
+     [
+      34,
+      74,
+      168
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Arnaud Amaury",
+     5,
+     44.3,
+     [
+      [
+       214,
+       178,
+       84
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ],
+   "card": "kill-them-all",
+   "catatan": "belum pasti: nama 'Albigensian crusade host' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya",
+   "grey": []
+  },
+  {
+   "kode": "B16-13",
+   "cam": [
+    0.8,
+    43.3,
+    15
+   ],
+   "panel": "still",
+   "caption": "Carcassonne held out — then, in August, it surrendered too",
+   "act": [
+    "Trencavel lordship",
+    "Albigensian crusade host"
+   ],
+   "pins": [
+    [
+     "CARCASSONNE",
+     2.35,
+     43.21,
+     [
+      70,
+      120,
+      170
+     ],
+     "r"
+    ],
+    [
+     "BEZIERS",
+     3.21,
+     43.34,
+     [
+      34,
+      74,
+      168
+     ],
+     "r"
+    ]
+   ],
+   "route": [
+    "land",
+    [
+     [
+      3.21,
+      43.34
+     ],
+     [
+      3.0,
+      43.18
+     ],
+     [
+      2.35,
+      43.21
+     ]
+    ]
+   ],
+   "siege": true,
+   "catatan": "belum pasti: nama 'Trencavel lordship' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; nama 'Albigensian crusade host' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya",
+   "grey": []
+  },
+  {
+   "kode": "B16-14",
+   "cam": [
+    2.5,
+    43.8,
+    16
+   ],
+   "act": [
+    "County of Toulouse"
+   ],
+   "grey": [
+    "Trencavel lordship"
+   ],
+   "pins": [
+    [
+     "CARCASSONNE",
+     2.35,
+     43.21,
+     [
+      34,
+      74,
+      168
+     ],
+     "r"
+    ],
+    [
+     "TOULOUSE",
+     1.44,
+     43.6,
+     [
+      156,
+      48,
+      84
+     ],
+     "l"
+    ]
+   ],
+   "shields": [
+    [
+     "Raymond of Toulouse",
+     0.2,
+     44.7,
+     [
+      [
+       156,
+       48,
+       84
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ],
+   "catatan": "belum pasti: nama 'Trencavel lordship' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya"
+  },
+  {
+   "kode": "B16-15",
+   "cam": [
+    0.8,
+    43.5,
+    16
+   ],
+   "panel": "still",
+   "caption": "Trencavel's lands given to Simon de Montfort — heresy war becomes conquest",
+   "act": [
+    "Simon de Montfort",
+    "County of Toulouse"
+   ],
+   "hatch": "trencavel-lands",
+   "pins": [
+    [
+     "CARCASSONNE",
+     2.35,
+     43.21,
+     [
+      34,
+      74,
+      168
+     ],
+     "r"
+    ],
+    [
+     "BEZIERS",
+     3.21,
+     43.34,
+     [
+      34,
+      74,
+      168
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Simon de Montfort",
+     4.6,
+     44.5,
+     [
+      [
+       34,
+       74,
+       168
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ]
+   ],
+   "catatan": "belum pasti: nama 'Simon de Montfort' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya",
+   "grey": []
+  },
+  {
+   "kode": "B16-16",
+   "cam": [
+    9,
+    44,
+    30
+   ],
+   "act": [
+    "Kingdom of Hungary",
+    "Republic of Venice",
+    "Simon de Montfort"
+   ],
+   "pins": [
+    [
+     "ZARA",
+     15.23,
+     44.12,
+     [
+      158,
+      44,
+      52
+     ],
+     "r"
+    ],
+    [
+     "LANGUEDOC",
+     2.35,
+     43.21,
+     [
+      34,
+      74,
+      168
+     ],
+     "l"
+    ]
+   ],
+   "shields": [
+    [
+     "Simon de Montfort",
+     0.5,
+     45.2,
+     [
+      [
+       34,
+       74,
+       168
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ]
+   ],
+   "forbid": true,
+   "catatan": "belum pasti: nama 'Simon de Montfort' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya",
+   "grey": []
+  },
+  {
+   "kode": "B16-17",
+   "cam": [
+    18,
+    40,
+    58
+   ],
+   "act": [
+    "Republic of Venice",
+    "Latin Empire",
+    "Simon de Montfort",
+    "Ayyubid Sultanate"
+   ],
+   "pins": [
+    [
+     "ZARA",
+     15.23,
+     44.12,
+     [
+      190,
+      84,
+      44
+     ],
+     "r"
+    ],
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      198,
+      96,
+      84
+     ],
+     "r"
+    ],
+    [
+     "BEZIERS",
+     3.21,
+     43.34,
+     [
+      34,
+      74,
+      168
+     ],
+     "l"
+    ],
+    [
+     "JERUSALEM",
+     35.21,
+     31.77,
+     [
+      180,
+      160,
+      90
+     ],
+     "r"
+    ]
+   ],
+   "world": true,
+   "catatan": "belum pasti: nama 'Simon de Montfort' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya",
+   "grey": []
+  }
+ ]
+}

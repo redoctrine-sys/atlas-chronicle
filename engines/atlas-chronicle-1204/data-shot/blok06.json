@@ -1,0 +1,1100 @@
+{
+ "blok": "Blok 6 — Konstantinopel 1203",
+ "shots": [
+  {
+   "kode": "B6-01",
+   "cam": [
+    22,
+    41.5,
+    30
+   ],
+   "act": [
+    "Byzantine Empire",
+    "Republic of Venice",
+    "Second Bulgarian Empire",
+    "Kingdom of Georgia"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "ZARA",
+     15.23,
+     44.12,
+     [
+      190,
+      84,
+      44
+     ],
+     "r"
+    ],
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      122,
+      52,
+      132
+     ],
+     "r"
+    ],
+    [
+     "BULGARIA",
+     25.5,
+     42.8,
+     [
+      60,
+      140,
+      70
+     ],
+     "l"
+    ],
+    [
+     "GEORGIA",
+     44.8,
+     41.7,
+     [
+      164,
+      40,
+      64
+     ],
+     "r"
+    ]
+   ],
+   "route": [
+    "sea",
+    [
+     [
+      15.23,
+      44.12
+     ],
+     [
+      16.5,
+      43.2
+     ],
+     [
+      18.5,
+      42.0
+     ],
+     [
+      19.4,
+      40.6
+     ],
+     [
+      19.0,
+      39.9
+     ],
+     [
+      20.3,
+      38.3
+     ],
+     [
+      21.3,
+      37.2
+     ],
+     [
+      22.3,
+      36.5
+     ],
+     [
+      23.6,
+      36.55
+     ],
+     [
+      24.5,
+      37.6
+     ],
+     [
+      25.8,
+      38.8
+     ],
+     [
+      26.4,
+      39.9
+     ],
+     [
+      26.55,
+      40.15
+     ],
+     [
+      26.9,
+      40.4
+     ],
+     [
+      27.7,
+      40.7
+     ],
+     [
+      28.45,
+      40.9
+     ],
+     [
+      28.9,
+      41.0
+     ]
+    ]
+   ],
+   "legend": [
+    "Territory wash = ruler",
+    "Shield = ruler / leader",
+    "Arrow = sea route"
+   ],
+   "cogs": true
+  },
+  {
+   "kode": "B6-02",
+   "cam": [
+    28.6,
+    41.2,
+    14
+   ],
+   "panel": "still",
+   "caption": "Constantinople, 1203 — the uncle on the throne",
+   "act": [
+    "Byzantine Empire",
+    "Republic of Venice"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      122,
+      52,
+      132
+     ],
+     "r"
+    ],
+    [
+     "CRUSADER FLEET",
+     28.9,
+     41.06,
+     [
+      190,
+      84,
+      44
+     ],
+     "l"
+    ]
+   ],
+   "shields": [
+    [
+     "Alexios III",
+     29.35,
+     41.35,
+     [
+      [
+       122,
+       52,
+       132
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "eagle"
+    ],
+    [
+     "Dandolo",
+     28.55,
+     41.3,
+     [
+      [
+       190,
+       84,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ]
+   ]
+  },
+  {
+   "kode": "B6-03",
+   "cam": [
+    28.8,
+    41.05,
+    8
+   ],
+   "panel": "still",
+   "caption": "June 1203 — Alexios rowed along the walls",
+   "act": [
+    "Byzantine Empire",
+    "Republic of Venice"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      122,
+      52,
+      132
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Alexios",
+     28.9,
+     41.12,
+     [
+      [
+       122,
+       52,
+       132
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "eagle"
+    ]
+   ],
+   "route": [
+    "sea",
+    [
+     [
+      28.93,
+      41.025
+     ],
+     [
+      28.96,
+      41.015
+     ],
+     [
+      28.99,
+      41.008
+     ]
+    ]
+   ]
+  },
+  {
+   "kode": "B6-04",
+   "cam": [
+    28.95,
+    41.03,
+    6
+   ],
+   "act": [
+    "Kingdom of France",
+    "Republic of Venice",
+    "Byzantine Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "BLACHERNAE",
+     28.94,
+     41.03,
+     [
+      122,
+      52,
+      132
+     ],
+     "l"
+    ],
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      122,
+      52,
+      132
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "French crusaders",
+     28.88,
+     41.1,
+     [
+      [
+       34,
+       74,
+       168
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ],
+    [
+     "Dandolo",
+     29.05,
+     41.12,
+     [
+      [
+       190,
+       84,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ]
+   ],
+   "route": [
+    "land",
+    [
+     [
+      28.96,
+      41.04
+     ],
+     [
+      28.945,
+      41.035
+     ],
+     [
+      28.935,
+      41.03
+     ]
+    ]
+   ],
+   "legend": [
+    "Block = company",
+    "Shield = leader"
+   ]
+  },
+  {
+   "kode": "B6-05",
+   "cam": [
+    28.9,
+    41.03,
+    5
+   ],
+   "panel": "still",
+   "caption": "July 1203 — Dandolo put ashore",
+   "act": [
+    "Republic of Venice",
+    "Byzantine Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      122,
+      52,
+      132
+     ],
+     "r"
+    ],
+    [
+     "GALATA",
+     28.97,
+     41.03,
+     [
+      190,
+      84,
+      44
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Dandolo",
+     29.08,
+     41.1,
+     [
+      [
+       190,
+       84,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ]
+   ],
+   "route": [
+    "sea",
+    [
+     [
+      28.97,
+      41.03
+     ],
+     [
+      28.985,
+      41.015
+     ]
+    ]
+   ]
+  },
+  {
+   "kode": "B6-06",
+   "cam": [
+    28.7,
+    41.1,
+    8
+   ],
+   "act": [
+    "Byzantine Empire",
+    "Republic of Venice"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      122,
+      52,
+      132
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Alexios III",
+     28.5,
+     41.25,
+     [
+      [
+       122,
+       52,
+       132
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "eagle"
+    ]
+   ],
+   "route": [
+    "land",
+    [
+     [
+      28.98,
+      41.01
+     ],
+     [
+      28.25,
+      41.07
+     ],
+     [
+      27.4,
+      41.25
+     ],
+     [
+      26.56,
+      41.68
+     ]
+    ]
+   ],
+   "catatan": "belum pasti: rute pelarian Alexios III ke arah Thrace/Adrianople adalah perkiraan koridor darat ke barat"
+  },
+  {
+   "kode": "B6-07",
+   "cam": [
+    28.9,
+    41.03,
+    7
+   ],
+   "panel": "still",
+   "caption": "Isaac restored — envoys ask about the promise",
+   "act": [
+    "Byzantine Empire",
+    "Republic of Venice"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      122,
+      52,
+      132
+     ],
+     "r"
+    ],
+    [
+     "CRUSADER CAMP",
+     28.96,
+     41.04,
+     [
+      190,
+      84,
+      44
+     ],
+     "l"
+    ]
+   ],
+   "shields": [
+    [
+     "Isaac II",
+     29.1,
+     41.12,
+     [
+      [
+       122,
+       52,
+       132
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "eagle"
+    ]
+   ],
+   "route": [
+    "sea",
+    [
+     [
+      28.96,
+      41.04
+     ],
+     [
+      28.975,
+      41.02
+     ],
+     [
+      28.98,
+      41.01
+     ]
+    ]
+   ]
+  },
+  {
+   "kode": "B6-08",
+   "cam": [
+    28.9,
+    41.03,
+    7
+   ],
+   "panel": "still",
+   "caption": "August 1203 — Alexios crowned beside his father",
+   "act": [
+    "Byzantine Empire",
+    "Republic of Venice"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      122,
+      52,
+      132
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Isaac II",
+     29.12,
+     41.14,
+     [
+      [
+       122,
+       52,
+       132
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "eagle"
+    ],
+    [
+     "Alexios IV",
+     28.78,
+     41.14,
+     [
+      [
+       122,
+       52,
+       132
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "eagle"
+    ]
+   ],
+   "card": "200,000 silver marks promised"
+  },
+  {
+   "kode": "B6-09",
+   "cam": [
+    28.9,
+    41.03,
+    7
+   ],
+   "panel": "still",
+   "caption": "Icons hacked apart, holy vessels melted down",
+   "act": [
+    "Byzantine Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      122,
+      52,
+      132
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Alexios IV",
+     29.1,
+     41.13,
+     [
+      [
+       122,
+       52,
+       132
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "eagle"
+    ]
+   ],
+   "card": "Niketas Choniates: no one protested"
+  },
+  {
+   "kode": "B6-10",
+   "cam": [
+    28.85,
+    41.05,
+    10
+   ],
+   "act": [
+    "Byzantine Empire",
+    "Republic of Venice"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      122,
+      52,
+      132
+     ],
+     "r"
+    ],
+    [
+     "CRUSADER CAMP",
+     28.96,
+     41.04,
+     [
+      190,
+      84,
+      44
+     ],
+     "l"
+    ]
+   ],
+   "card": "About half paid: ~100,000 of 200,000 marks"
+  },
+  {
+   "kode": "B6-11",
+   "cam": [
+    28.7,
+    41.1,
+    12
+   ],
+   "panel": "still",
+   "caption": "Alexios asks the crusaders to stay until spring",
+   "act": [
+    "Byzantine Empire",
+    "Republic of Venice",
+    "Papal States"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      122,
+      52,
+      132
+     ],
+     "r"
+    ],
+    [
+     "CRUSADER CAMP",
+     28.96,
+     41.04,
+     [
+      190,
+      84,
+      44
+     ],
+     "l"
+    ]
+   ],
+   "shields": [
+    [
+     "Alexios IV",
+     29.15,
+     41.3,
+     [
+      [
+       122,
+       52,
+       132
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "eagle"
+    ],
+    [
+     "Dandolo",
+     28.5,
+     41.3,
+     [
+      [
+       190,
+       84,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ]
+   ]
+  },
+  {
+   "kode": "B6-12",
+   "cam": [
+    28.93,
+    41.03,
+    6
+   ],
+   "panel": "still",
+   "caption": "August 1203 — a mosque plundered across the harbour",
+   "act": [
+    "Byzantine Empire",
+    "Republic of Venice"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "GALATA",
+     28.97,
+     41.03,
+     [
+      122,
+      52,
+      132
+     ],
+     "r"
+    ],
+    [
+     "CRUSADER CAMP",
+     28.96,
+     41.04,
+     [
+      190,
+      84,
+      44
+     ],
+     "l"
+    ]
+   ],
+   "route": [
+    "sea",
+    [
+     [
+      28.96,
+      41.04
+     ],
+     [
+      28.97,
+      41.032
+     ]
+    ]
+   ],
+   "catatan": "belum pasti: lokasi persis masjid di Galata tidak diketahui; pin di Galata perkiraan"
+  },
+  {
+   "kode": "B6-13",
+   "cam": [
+    28.93,
+    41.02,
+    6
+   ],
+   "panel": "still",
+   "caption": "Fires set to cover the retreat — the city burns",
+   "act": [
+    "Byzantine Empire",
+    "Republic of Venice"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      122,
+      52,
+      132
+     ],
+     "r"
+    ],
+    [
+     "CRUSADER CAMP",
+     28.96,
+     41.04,
+     [
+      190,
+      84,
+      44
+     ],
+     "l"
+    ]
+   ],
+   "route": [
+    "sea",
+    [
+     [
+      28.97,
+      41.032
+     ],
+     [
+      28.96,
+      41.04
+     ]
+    ]
+   ]
+  },
+  {
+   "kode": "B6-14",
+   "cam": [
+    28.9,
+    41.03,
+    8
+   ],
+   "act": [
+    "Byzantine Empire",
+    "Republic of Venice"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "LATINS",
+     28.975,
+     41.02,
+     [
+      190,
+      84,
+      44
+     ],
+     "r"
+    ],
+    [
+     "CRUSADER CAMP",
+     28.96,
+     41.04,
+     [
+      190,
+      84,
+      44
+     ],
+     "l"
+    ]
+   ],
+   "route": [
+    "sea",
+    [
+     [
+      28.975,
+      41.02
+     ],
+     [
+      28.96,
+      41.04
+     ]
+    ]
+   ]
+  },
+  {
+   "kode": "B6-15",
+   "cam": [
+    28.9,
+    41.03,
+    8
+   ],
+   "act": [
+    "Byzantine Empire",
+    "Republic of Venice"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      122,
+      52,
+      132
+     ],
+     "r"
+    ],
+    [
+     "CRUSADER CAMP",
+     28.96,
+     41.04,
+     [
+      190,
+      84,
+      44
+     ],
+     "l"
+    ]
+   ],
+   "route": [
+    "sea",
+    [
+     [
+      28.96,
+      41.04
+     ],
+     [
+      28.975,
+      41.02
+     ],
+     [
+      28.98,
+      41.01
+     ]
+    ]
+   ],
+   "card": "Pay what you promised. Or we will take it ourselves."
+  },
+  {
+   "kode": "B6-16",
+   "cam": [
+    28.7,
+    41.1,
+    12
+   ],
+   "panel": "still",
+   "caption": "Alexios trapped — every payment costs him his people",
+   "act": [
+    "Byzantine Empire",
+    "Republic of Venice"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      122,
+      52,
+      132
+     ],
+     "r"
+    ],
+    [
+     "CRUSADER CAMP",
+     28.96,
+     41.04,
+     [
+      190,
+      84,
+      44
+     ],
+     "l"
+    ]
+   ],
+   "shields": [
+    [
+     "Alexios IV",
+     29.15,
+     41.3,
+     [
+      [
+       122,
+       52,
+       132
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "eagle"
+    ]
+   ]
+  }
+ ]
+}

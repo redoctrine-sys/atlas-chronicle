@@ -1,0 +1,1358 @@
+{
+ "blok": "Blok 17 — Stepa III (1209–1215, ekor family)",
+ "shots": [
+  {
+   "kode": "B17-01",
+   "cam": [
+    60,
+    40,
+    90
+   ],
+   "act": [
+    "Mongol Empire",
+    "Western Xia",
+    "Great Jin"
+   ],
+   "pins": [
+    [
+     "WESTERN XIA",
+     104,
+     38.8,
+     [
+      128,
+      84,
+      140
+     ],
+     "r"
+    ],
+    [
+     "JIN",
+     114,
+     37,
+     [
+      176,
+      110,
+      24
+     ],
+     "r"
+    ],
+    [
+     "LANGUEDOC",
+     2.5,
+     43.6,
+     [
+      156,
+      48,
+      84
+     ],
+     "l"
+    ]
+   ],
+   "shields": [
+    [
+     "Genghis Khan",
+     110,
+     48.8,
+     [
+      [
+       140,
+       32,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "dragon"
+    ]
+   ],
+   "world": true,
+   "catatan": "belum pasti: shot transisi dunia Prancis ke China; cam dunia tidak memuat kedua ujung sekaligus, pan mengikuti rencana visual",
+   "grey": []
+  },
+  {
+   "kode": "B17-02",
+   "cam": [
+    100,
+    42,
+    38
+   ],
+   "panel": "still",
+   "caption": "Genghis Khan, made ruler three years before, leads the Mongols south",
+   "act": [
+    "Mongol Empire",
+    "Western Xia",
+    "Great Jin"
+   ],
+   "pins": [
+    [
+     "ZHONGXINGFU",
+     106.27,
+     38.47,
+     [
+      128,
+      84,
+      140
+     ],
+     "r"
+    ],
+    [
+     "MONGOLS",
+     110,
+     48.8,
+     [
+      140,
+      32,
+      44
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Genghis Khan",
+     113,
+     50,
+     [
+      [
+       140,
+       32,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "dragon"
+    ]
+   ],
+   "route": [
+    "land",
+    [
+     [
+      110,
+      48
+     ],
+     [
+      108,
+      44
+     ],
+     [
+      106.8,
+      40.5
+     ],
+     [
+      106.27,
+      38.47
+     ]
+    ]
+   ],
+   "grey": []
+  },
+  {
+   "kode": "B17-03",
+   "cam": [
+    108,
+    36,
+    36
+   ],
+   "act": [
+    "Western Xia",
+    "Great Jin",
+    "Southern Song"
+   ],
+   "pins": [
+    [
+     "WESTERN XIA",
+     104,
+     38.8,
+     [
+      128,
+      84,
+      140
+     ],
+     "r"
+    ],
+    [
+     "JIN",
+     114,
+     37,
+     [
+      176,
+      110,
+      24
+     ],
+     "r"
+    ],
+    [
+     "SOUTHERN SONG",
+     112,
+     28,
+     [
+      34,
+      110,
+      60
+     ],
+     "r"
+    ]
+   ],
+   "grey": []
+  },
+  {
+   "kode": "B17-04",
+   "cam": [
+    102.5,
+    38.47,
+    10
+   ],
+   "panel": "still",
+   "caption": "April 1209 — the Mongols invade Western Xia",
+   "act": [
+    "Mongol Empire",
+    "Western Xia",
+    "Great Jin"
+   ],
+   "pins": [
+    [
+     "ZHONGXINGFU",
+     106.27,
+     38.47,
+     [
+      128,
+      84,
+      140
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Genghis Khan",
+     104,
+     40.5,
+     [
+      [
+       140,
+       32,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "dragon"
+    ],
+    [
+     "Tangut emperor",
+     108.5,
+     40.3,
+     [
+      [
+       128,
+       84,
+       140
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "moon"
+    ]
+   ],
+   "route": [
+    "land",
+    [
+     [
+      106.8,
+      40.5
+     ],
+     [
+      106.27,
+      38.47
+     ]
+    ]
+   ],
+   "siege": true,
+   "grey": []
+  },
+  {
+   "kode": "B17-05",
+   "cam": [
+    112,
+    39,
+    30
+   ],
+   "act": [
+    "Great Jin",
+    "Western Xia",
+    "Mongol Empire"
+   ],
+   "pins": [
+    [
+     "ZHONGDU",
+     116.4,
+     39.9,
+     [
+      176,
+      110,
+      24
+     ],
+     "r"
+    ],
+    [
+     "ZHONGXINGFU",
+     106.27,
+     38.47,
+     [
+      128,
+      84,
+      140
+     ],
+     "l"
+    ]
+   ],
+   "shields": [
+    [
+     "Wanyan Yongji",
+     113.5,
+     41.5,
+     [
+      [
+       176,
+       110,
+       24
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "eagle"
+    ]
+   ],
+   "grey": []
+  },
+  {
+   "kode": "B17-06",
+   "cam": [
+    102.5,
+    38.47,
+    8
+   ],
+   "panel": "still",
+   "caption": "The dam broke, and flooded the Mongol camp instead",
+   "act": [
+    "Mongol Empire",
+    "Western Xia"
+   ],
+   "pins": [
+    [
+     "ZHONGXINGFU",
+     106.27,
+     38.47,
+     [
+      128,
+      84,
+      140
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Genghis Khan",
+     104,
+     40.3,
+     [
+      [
+       140,
+       32,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "dragon"
+    ]
+   ],
+   "siege": true,
+   "grey": []
+  },
+  {
+   "kode": "B17-07",
+   "cam": [
+    104,
+    38.5,
+    18
+   ],
+   "act": [
+    "Mongol Empire",
+    "Western Xia"
+   ],
+   "vassal": [
+    "Western Xia"
+   ],
+   "pins": [
+    [
+     "ZHONGXINGFU",
+     106.27,
+     38.47,
+     [
+      128,
+      84,
+      140
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Tangut emperor",
+     108.5,
+     40.3,
+     [
+      [
+       128,
+       84,
+       140
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "moon"
+    ],
+    [
+     "Genghis Khan",
+     101,
+     40.5,
+     [
+      [
+       140,
+       32,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "dragon"
+    ]
+   ],
+   "legend": [
+    "Faded wash = vassal"
+   ],
+   "grey": []
+  },
+  {
+   "kode": "B17-08",
+   "cam": [
+    102,
+    47.5,
+    32
+   ],
+   "panel": "still",
+   "caption": "Tradition said a Jin emperor nailed a Mongol khan to a wooden frame",
+   "act": [
+    "Mongol Empire",
+    "Great Jin"
+   ],
+   "pins": [
+    [
+     "MONGOLS",
+     110,
+     48.8,
+     [
+      140,
+      32,
+      44
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Ambaghai",
+     107,
+     50.2,
+     [
+      [
+       140,
+       32,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "star"
+    ]
+   ],
+   "grey": []
+  },
+  {
+   "kode": "B17-09",
+   "cam": [
+    102,
+    47.5,
+    34
+   ],
+   "panel": "still",
+   "caption": "He turned to the south, spat, and rode away",
+   "act": [
+    "Mongol Empire",
+    "Great Jin"
+   ],
+   "pins": [
+    [
+     "MONGOLS",
+     110,
+     48.8,
+     [
+      140,
+      32,
+      44
+     ],
+     "r"
+    ],
+    [
+     "JIN ENVOY",
+     108.5,
+     47.8,
+     [
+      176,
+      110,
+      24
+     ],
+     "l"
+    ]
+   ],
+   "shields": [
+    [
+     "Genghis Khan",
+     112.5,
+     50.2,
+     [
+      [
+       140,
+       32,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "dragon"
+    ]
+   ],
+   "route": [
+    "envoy",
+    [
+     [
+      116.4,
+      39.9
+     ],
+     [
+      113.3,
+      40.08
+     ],
+     [
+      111,
+      43
+     ],
+     [
+      110,
+      48.8
+     ]
+    ]
+   ],
+   "catatan": "belum pasti: lokasi kamp pertemuan utusan Jin perkiraan di stepa Mongol; jalur utusan perkiraan koridor Datong-stepa",
+   "grey": []
+  },
+  {
+   "kode": "B17-10",
+   "cam": [
+    112,
+    40.5,
+    14
+   ],
+   "act": [
+    "Mongol Empire",
+    "Great Jin"
+   ],
+   "pins": [
+    [
+     "JIN",
+     114,
+     37,
+     [
+      176,
+      110,
+      24
+     ],
+     "r"
+    ],
+    [
+     "ZHONGDU",
+     116.4,
+     39.9,
+     [
+      176,
+      110,
+      24
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Genghis Khan",
+     109,
+     42.8,
+     [
+      [
+       140,
+       32,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "dragon"
+    ]
+   ],
+   "route": [
+    "land",
+    [
+     [
+      111,
+      42.5
+     ],
+     [
+      113.3,
+      40.8
+     ],
+     [
+      114.88,
+      40.82
+     ],
+     [
+      116.07,
+      40.29
+     ],
+     [
+      116.4,
+      39.9
+     ]
+    ]
+   ],
+   "catatan": "belum pasti: titik celah pegunungan 1211 perkiraan koridor Yehuling-Zhangjiakou-Juyongguan",
+   "grey": []
+  },
+  {
+   "kode": "B17-11",
+   "cam": [
+    108,
+    37,
+    36
+   ],
+   "act": [
+    "Mongol Empire",
+    "Great Jin",
+    "Western Xia"
+   ],
+   "vassal": [
+    "Western Xia"
+   ],
+   "pins": [
+    [
+     "WESTERN XIA",
+     104,
+     38.8,
+     [
+      128,
+      84,
+      140
+     ],
+     "r"
+    ],
+    [
+     "JIN",
+     114,
+     37,
+     [
+      176,
+      110,
+      24
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Wanyan Yongji",
+     117,
+     40.5,
+     [
+      [
+       176,
+       110,
+       24
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "eagle"
+    ],
+    [
+     "Genghis Khan",
+     110,
+     48.8,
+     [
+      [
+       140,
+       32,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "dragon"
+    ]
+   ],
+   "grey": []
+  },
+  {
+   "kode": "B17-12",
+   "cam": [
+    106,
+    39,
+    32
+   ],
+   "panel": "still",
+   "caption": "Year after year, the Mongols plundered the north",
+   "act": [
+    "Mongol Empire",
+    "Great Jin"
+   ],
+   "pins": [
+    [
+     "NORTHERN JIN",
+     115,
+     38,
+     [
+      176,
+      110,
+      24
+     ],
+     "r"
+    ],
+    [
+     "ZHONGDU",
+     116.4,
+     39.9,
+     [
+      176,
+      110,
+      24
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Genghis Khan",
+     110,
+     44,
+     [
+      [
+       140,
+       32,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "dragon"
+    ],
+    [
+     "Wanyan Yongji",
+     118.5,
+     41.5,
+     [
+      [
+       176,
+       110,
+       24
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "eagle"
+    ]
+   ],
+   "grey": []
+  },
+  {
+   "kode": "B17-13",
+   "cam": [
+    112.8,
+    39.9,
+    10
+   ],
+   "panel": "still",
+   "caption": "Xuanzong bought peace with gold, silk, and Yongji's daughter",
+   "act": [
+    "Mongol Empire",
+    "Great Jin"
+   ],
+   "pins": [
+    [
+     "ZHONGDU",
+     116.4,
+     39.9,
+     [
+      176,
+      110,
+      24
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Xuanzong",
+     118.5,
+     41.3,
+     [
+      [
+       176,
+       110,
+       24
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "eagle"
+    ],
+    [
+     "Genghis Khan",
+     114,
+     42,
+     [
+      [
+       140,
+       32,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "dragon"
+    ]
+   ],
+   "route": [
+    "tribute",
+    [
+     [
+      116.4,
+      39.9
+     ],
+     [
+      115,
+      41
+     ],
+     [
+      113,
+      42.5
+     ]
+    ]
+   ],
+   "siege": true,
+   "grey": []
+  },
+  {
+   "kode": "B17-14",
+   "cam": [
+    112,
+    37,
+    24
+   ],
+   "act": [
+    "Great Jin",
+    "Mongol Empire"
+   ],
+   "pins": [
+    [
+     "ZHONGDU",
+     116.4,
+     39.9,
+     [
+      176,
+      110,
+      24
+     ],
+     "r"
+    ],
+    [
+     "KAIFENG",
+     114.35,
+     34.8,
+     [
+      176,
+      110,
+      24
+     ],
+     "l"
+    ]
+   ],
+   "shields": [
+    [
+     "Xuanzong",
+     117.5,
+     33,
+     [
+      [
+       176,
+       110,
+       24
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "eagle"
+    ],
+    [
+     "Genghis Khan",
+     110,
+     42.5,
+     [
+      [
+       140,
+       32,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "dragon"
+    ]
+   ],
+   "route": [
+    "land",
+    [
+     [
+      116.4,
+      39.9
+     ],
+     [
+      115.5,
+      38
+     ],
+     [
+      114.9,
+      36
+     ],
+     [
+      114.35,
+      34.8
+     ]
+    ]
+   ],
+   "grey": []
+  },
+  {
+   "kode": "B17-15",
+   "cam": [
+    112.8,
+    39.9,
+    10
+   ],
+   "panel": "still",
+   "caption": "31 May 1215 — Zhongdu surrendered; today, Beijing",
+   "act": [
+    "Mongol Empire",
+    "Great Jin"
+   ],
+   "pins": [
+    [
+     "ZHONGDU",
+     116.4,
+     39.9,
+     [
+      176,
+      110,
+      24
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Genghis Khan",
+     114,
+     42,
+     [
+      [
+       140,
+       32,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "dragon"
+    ]
+   ],
+   "siege": true,
+   "grey": []
+  },
+  {
+   "kode": "B17-16",
+   "cam": [
+    112,
+    33,
+    36
+   ],
+   "act": [
+    "Southern Song",
+    "Great Jin",
+    "Mongol Empire"
+   ],
+   "pins": [
+    [
+     "SOUTHERN SONG",
+     112,
+     28,
+     [
+      34,
+      110,
+      60
+     ],
+     "r"
+    ],
+    [
+     "ZHONGDU",
+     116.4,
+     39.9,
+     [
+      176,
+      110,
+      24
+     ],
+     "r"
+    ],
+    [
+     "HANGZHOU",
+     120.15,
+     30.27,
+     [
+      34,
+      110,
+      60
+     ],
+     "l"
+    ]
+   ],
+   "shields": [
+    [
+     "Genghis Khan",
+     110,
+     44,
+     [
+      [
+       140,
+       32,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "dragon"
+    ]
+   ],
+   "grey": []
+  },
+  {
+   "kode": "B17-17",
+   "cam": [
+    112,
+    34,
+    38
+   ],
+   "act": [
+    "Mongol Empire"
+   ],
+   "grey": [
+    "Great Jin",
+    "Southern Song"
+   ],
+   "pins": [
+    [
+     "ZHONGDU",
+     116.4,
+     39.9,
+     [
+      176,
+      110,
+      24
+     ],
+     "r"
+    ],
+    [
+     "HANGZHOU",
+     120.15,
+     30.27,
+     [
+      120,
+      118,
+      112
+     ],
+     "l"
+    ]
+   ],
+   "shields": [
+    [
+     "Genghis Khan",
+     110,
+     44,
+     [
+      [
+       140,
+       32,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "dragon"
+    ]
+   ],
+   "catatan": "belum pasti: ekor 1233-1279 di luar rentang mask 1204; wash Mongol menelan Jin lalu Song bertahap, mask tahun ekor perlu dicek"
+  },
+  {
+   "kode": "B17-18",
+   "cam": [
+    112,
+    39.9,
+    12
+   ],
+   "act": [
+    "Khwarezmid Empire",
+    "Mongol Empire"
+   ],
+   "pins": [
+    [
+     "ZHONGDU",
+     116.4,
+     39.9,
+     [
+      176,
+      110,
+      24
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Muhammad of Khwarezm",
+     108.5,
+     42,
+     [
+      [
+       146,
+       62,
+       118
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ],
+   "route": [
+    "envoy",
+    [
+     [
+      106,
+      40.5
+     ],
+     [
+      110,
+      40.3
+     ],
+     [
+      113.3,
+      40.08
+     ],
+     [
+      116.4,
+      39.9
+     ]
+    ]
+   ],
+   "legend": [
+    "Arrow = envoy route"
+   ],
+   "catatan": "belum pasti: jalur utusan Khwarezm ke Zhongdu perkiraan koridor Jalur Sutra-Datong; cam taktis hanya memuat ujung timur rute",
+   "grey": []
+  },
+  {
+   "kode": "B17-19",
+   "cam": [
+    112.8,
+    39.9,
+    10
+   ],
+   "panel": "still",
+   "caption": "A white hill outside the city, made of human bones",
+   "act": [
+    "Mongol Empire",
+    "Khwarezmid Empire"
+   ],
+   "pins": [
+    [
+     "ZHONGDU",
+     116.4,
+     39.9,
+     [
+      176,
+      110,
+      24
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Khwarezm envoy",
+     114,
+     42,
+     [
+      [
+       146,
+       62,
+       118
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ],
+   "grey": []
+  },
+  {
+   "kode": "B17-20",
+   "cam": [
+    112.8,
+    39.9,
+    10
+   ],
+   "panel": "still",
+   "caption": "The shah had been warned",
+   "act": [
+    "Mongol Empire",
+    "Khwarezmid Empire"
+   ],
+   "pins": [
+    [
+     "ZHONGDU",
+     116.4,
+     39.9,
+     [
+      176,
+      110,
+      24
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Muhammad of Khwarezm",
+     114,
+     42,
+     [
+      [
+       146,
+       62,
+       118
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ],
+   "catatan": "belum pasti: still_file kosong di input; panel dari visual rencana (tahan still bukit tulang B17-19)",
+   "grey": []
+  }
+ ]
+}

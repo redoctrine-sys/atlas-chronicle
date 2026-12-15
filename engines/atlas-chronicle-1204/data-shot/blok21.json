@@ -1,0 +1,1219 @@
+{
+ "blok": "Blok 21 — Epilog (1215–1261, ekor tiap family)",
+ "shots": [
+  {
+   "kode": "B21-01",
+   "cam": [
+    0.8,
+    50.3,
+    22
+   ],
+   "act": [
+    "Angevin Empire",
+    "Kingdom of France",
+    "Papal States"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "LONDON",
+     -0.13,
+     51.51,
+     [
+      128,
+      32,
+      48
+     ],
+     "l"
+    ],
+    [
+     "PARIS",
+     2.35,
+     48.85,
+     [
+      34,
+      74,
+      168
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "1215 — Innocent declares the charter void",
+   "shields": [
+    [
+     "John",
+     -1.6,
+     52.4,
+     [
+      [
+       128,
+       32,
+       48
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ],
+    [
+     "Louis",
+     3.9,
+     48.2,
+     [
+      [
+       34,
+       74,
+       168
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "fleur"
+    ]
+   ],
+   "legend": [
+    "Territory wash = ruler",
+    "Shield = ruler / leader",
+    "City pin = named place"
+   ]
+  },
+  {
+   "kode": "B21-02",
+   "cam": [
+    -1.0,
+    52.3,
+    18
+   ],
+   "act": [
+    "Angevin Empire",
+    "Papal States"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "LONDON",
+     -0.13,
+     51.51,
+     [
+      128,
+      32,
+      48
+     ],
+     "r"
+    ],
+    [
+     "ENGLAND",
+     -1.5,
+     53.5,
+     [
+      128,
+      32,
+      48
+     ],
+     "l"
+    ]
+   ],
+   "shields": [
+    [
+     "Henry III",
+     -2.2,
+     51.2,
+     [
+      [
+       128,
+       32,
+       48
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ],
+    [
+     "William Marshal",
+     0.9,
+     52.6,
+     [
+      [
+       128,
+       32,
+       48
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ]
+   ]
+  },
+  {
+   "kode": "B21-03",
+   "cam": [
+    0.8,
+    50.0,
+    26
+   ],
+   "act": [
+    "Angevin Empire",
+    "Kingdom of France"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "LINCOLN",
+     -0.54,
+     53.23,
+     [
+      128,
+      32,
+      48
+     ],
+     "l"
+    ],
+    [
+     "NORMANDY",
+     1.1,
+     49.44,
+     [
+      34,
+      74,
+      168
+     ],
+     "r"
+    ],
+    [
+     "ANJOU",
+     -0.55,
+     47.47,
+     [
+      34,
+      74,
+      168
+     ],
+     "l"
+    ],
+    [
+     "PARIS",
+     2.35,
+     48.85,
+     [
+      34,
+      74,
+      168
+     ],
+     "r"
+    ]
+   ],
+   "route": [
+    "land",
+    [
+     [
+      -0.54,
+      53.23
+     ],
+     [
+      -0.13,
+      51.51
+     ],
+     [
+      1.31,
+      51.13
+     ],
+     [
+      1.61,
+      50.73
+     ],
+     [
+      2.35,
+      48.85
+     ]
+    ]
+   ],
+   "shields": [
+    [
+     "William Marshal",
+     -1.9,
+     52.6,
+     [
+      [
+       128,
+       32,
+       48
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ],
+    [
+     "Louis VIII",
+     3.9,
+     48.2,
+     [
+      [
+       34,
+       74,
+       168
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "fleur"
+    ]
+   ],
+   "legend": [
+    "Arrow = army / march route"
+   ],
+   "catatan": "belum pasti: trase pulang Louis Lincoln–London–Dover–Boulogne–Paris skematis"
+  },
+  {
+   "kode": "B21-04",
+   "cam": [
+    -1.0,
+    52.3,
+    18
+   ],
+   "act": [
+    "Angevin Empire"
+   ],
+   "grey": [
+    "Kingdom of France"
+   ],
+   "pins": [
+    [
+     "ENGLAND",
+     -1.5,
+     53.5,
+     [
+      128,
+      32,
+      48
+     ],
+     "l"
+    ],
+    [
+     "LONDON",
+     -0.13,
+     51.51,
+     [
+      128,
+      32,
+      48
+     ],
+     "r"
+    ]
+   ],
+   "card": "english-law",
+   "caption": "Ten years after Runnymede — English law"
+  },
+  {
+   "kode": "B21-05",
+   "cam": [
+    0.9,
+    43.2,
+    15
+   ],
+   "act": [
+    "Kingdom of France",
+    "County of Toulouse"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "TOULOUSE",
+     1.44,
+     43.6,
+     [
+      156,
+      48,
+      84
+     ],
+     "r"
+    ],
+    [
+     "MONTSÉGUR",
+     1.83,
+     42.87,
+     [
+      34,
+      74,
+      168
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "1218–1244 — Montfort killed; Montségur burned",
+   "siege": true,
+   "hatch": "languedoc",
+   "shields": [
+    [
+     "Simon de Montfort",
+     2.9,
+     43.9,
+     [
+      [
+       110,
+       70,
+       160
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ]
+   ],
+   "legend": [
+    "Hatching = disputed / contested"
+   ]
+  },
+  {
+   "kode": "B21-06",
+   "cam": [
+    -2.5,
+    39.8,
+    26
+   ],
+   "act": [
+    "Crown of Aragon",
+    "Kingdom of Castile",
+    "Almohad Caliphate"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "MAJORCA",
+     2.65,
+     39.57,
+     [
+      216,
+      164,
+      32
+     ],
+     "r"
+    ],
+    [
+     "VALENCIA",
+     -0.38,
+     39.47,
+     [
+      216,
+      164,
+      32
+     ],
+     "r"
+    ],
+    [
+     "CÓRDOBA",
+     -4.77,
+     37.88,
+     [
+      150,
+      44,
+      84
+     ],
+     "l"
+    ],
+    [
+     "SEVILLE",
+     -5.99,
+     37.39,
+     [
+      150,
+      44,
+      84
+     ],
+     "l"
+    ]
+   ],
+   "shields": [
+    [
+     "James I",
+     1.2,
+     41.8,
+     [
+      [
+       216,
+       164,
+       32
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ],
+    [
+     "Ferdinand III",
+     -4.5,
+     40.2,
+     [
+      [
+       150,
+       44,
+       84
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "tower"
+    ]
+   ]
+  },
+  {
+   "kode": "B21-07",
+   "cam": [
+    11.0,
+    42.3,
+    18
+   ],
+   "act": [
+    "Papal States"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "ROME",
+     12.49,
+     41.89,
+     [
+      214,
+      178,
+      84
+     ],
+     "r"
+    ],
+    [
+     "PERUGIA",
+     12.39,
+     43.11,
+     [
+      214,
+      178,
+      84
+     ],
+     "l"
+    ]
+   ],
+   "panel": "still",
+   "caption": "1216 — Innocent dead, his body stripped in the night",
+   "shields": [
+    [
+     "Innocent III",
+     13.6,
+     42.8,
+     [
+      [
+       214,
+       178,
+       84
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ]
+  },
+  {
+   "kode": "B21-08",
+   "cam": [
+    19.0,
+    40.0,
+    30
+   ],
+   "act": [
+    "Republic of Venice",
+    "Latin Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "VENICE",
+     12.34,
+     45.44,
+     [
+      190,
+      84,
+      44
+     ],
+     "l"
+    ],
+    [
+     "ZARA",
+     15.23,
+     44.12,
+     [
+      190,
+      84,
+      44
+     ],
+     "r"
+    ],
+    [
+     "CORFU",
+     19.92,
+     39.62,
+     [
+      190,
+      84,
+      44
+     ],
+     "r"
+    ],
+    [
+     "CRETE",
+     24.9,
+     35.3,
+     [
+      190,
+      84,
+      44
+     ],
+     "r"
+    ],
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      146,
+      64,
+      110
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "Venice keeps Crete, the ports — and four bronze horses",
+   "shields": [
+    [
+     "Venice",
+     13.6,
+     46.2,
+     [
+      [
+       190,
+       84,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ]
+   ]
+  },
+  {
+   "kode": "B21-09",
+   "cam": [
+    24.5,
+    40.8,
+    26
+   ],
+   "act": [
+    "Second Bulgarian Empire",
+    "Despotate of Epirus",
+    "Nicaean Empire",
+    "Latin Empire"
+   ],
+   "grey": [
+    "Latin Empire"
+   ],
+   "pins": [
+    [
+     "EPIRUS",
+     20.99,
+     39.16,
+     [
+      70,
+      120,
+      90
+     ],
+     "l"
+    ],
+    [
+     "NICAEA",
+     29.72,
+     40.43,
+     [
+      96,
+      64,
+      150
+     ],
+     "r"
+    ],
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      96,
+      64,
+      150
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "1230–1261 — Epirus crushed; Nicaea retakes Constantinople",
+   "shields": [
+    [
+     "Ivan Asen II",
+     24.5,
+     42.8,
+     [
+      [
+       60,
+       140,
+       70
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ],
+    [
+     "Nicaea",
+     30.8,
+     39.3,
+     [
+      [
+       96,
+       64,
+       150
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "eagle"
+    ]
+   ]
+  },
+  {
+   "kode": "B21-10",
+   "cam": [
+    113.0,
+    36.0,
+    26
+   ],
+   "act": [
+    "Great Jin",
+    "Mongol Empire",
+    "Southern Song"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "KAIFENG",
+     114.31,
+     34.8,
+     [
+      176,
+      110,
+      24
+     ],
+     "r"
+    ],
+    [
+     "ZHONGDU",
+     116.4,
+     39.9,
+     [
+      176,
+      110,
+      24
+     ],
+     "r"
+    ],
+    [
+     "SOUTHERN SONG",
+     112.0,
+     30.5,
+     [
+      34,
+      110,
+      60
+     ],
+     "l"
+    ]
+   ],
+   "shields": [
+    [
+     "Mongols",
+     110.0,
+     40.5,
+     [
+      [
+       140,
+       32,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "sun"
+    ],
+    [
+     "Jin emperor",
+     117.5,
+     33.5,
+     [
+      [
+       176,
+       110,
+       24
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "star"
+    ]
+   ]
+  },
+  {
+   "kode": "B21-11",
+   "cam": [
+    104.0,
+    38.5,
+    28
+   ],
+   "act": [
+    "Mongol Empire"
+   ],
+   "grey": [
+    "Western Xia"
+   ],
+   "pins": [
+    [
+     "WESTERN XIA",
+     106.27,
+     38.47,
+     [
+      128,
+      84,
+      140
+     ],
+     "r"
+    ],
+    [
+     "MONGOL STEPPE",
+     110.0,
+     44.0,
+     [
+      140,
+      32,
+      44
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "1227 — Genghis dies at war with Western Xia; Xia destroyed",
+   "shields": [
+    [
+     "Genghis Khan",
+     111.5,
+     42.0,
+     [
+      [
+       140,
+       32,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "sun"
+    ]
+   ]
+  },
+  {
+   "kode": "B21-12",
+   "cam": [
+    73.5,
+    31.0,
+    18
+   ],
+   "act": [
+    "Khwarezmid Empire",
+    "Delhi Sultanate"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "INDUS RIVER",
+     71.55,
+     32.97,
+     [
+      146,
+      62,
+      118
+     ],
+     "l"
+    ],
+    [
+     "DELHI",
+     77.21,
+     28.61,
+     [
+      36,
+      124,
+      84
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "1221 — Jalal al-Din rides into the Indus",
+   "route": [
+    "land",
+    [
+     [
+      69.5,
+      34.0
+     ],
+     [
+      70.8,
+      33.4
+     ],
+     [
+      71.55,
+      32.97
+     ],
+     [
+      72.6,
+      32.7
+     ]
+    ]
+   ],
+   "shields": [
+    [
+     "Jalal al-Din",
+     70.0,
+     35.2,
+     [
+      [
+       146,
+       62,
+       118
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ],
+    [
+     "Iltutmish",
+     78.3,
+     29.8,
+     [
+      [
+       36,
+       124,
+       84
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ],
+   "legend": [
+    "Arrow = flight route"
+   ],
+   "catatan": "belum pasti: Delhi Sultanate tidak ada di daftar nama polity Cliopatria, nama jelas dipakai; titik seberang Indus (dekat Kalabagh) perkiraan"
+  },
+  {
+   "kode": "B21-13",
+   "cam": [
+    44.0,
+    41.0,
+    24
+   ],
+   "act": [
+    "Kingdom of Georgia"
+   ],
+   "grey": [
+    "Khwarezmid Empire"
+   ],
+   "pins": [
+    [
+     "TBILISI",
+     44.83,
+     41.72,
+     [
+      164,
+      40,
+      64
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Jalal al-Din",
+     41.5,
+     39.5,
+     [
+      [
+       146,
+       62,
+       118
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ]
+  },
+  {
+   "kode": "B21-14",
+   "cam": [
+    33.0,
+    31.5,
+    24
+   ],
+   "act": [
+    "Ayyubid Sultanate",
+    "Kingdom of Jerusalem"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "DAMIETTA",
+     31.81,
+     31.42,
+     [
+      146,
+      64,
+      110
+     ],
+     "l"
+    ],
+    [
+     "JERUSALEM",
+     35.21,
+     31.77,
+     [
+      180,
+      160,
+      90
+     ],
+     "r"
+    ],
+    [
+     "CAIRO",
+     31.24,
+     30.04,
+     [
+      200,
+      150,
+      36
+     ],
+     "l"
+    ]
+   ],
+   "panel": "still",
+   "caption": "1219 — al-Kamil offers Jerusalem for leaving Egypt",
+   "siege": true,
+   "shields": [
+    [
+     "al-Kamil",
+     29.8,
+     29.2,
+     [
+      [
+       200,
+       150,
+       36
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ],
+   "catatan": "belum pasti: act tentara salib di Damietta diwakili Kingdom of Jerusalem (polity terdekat di daftar)"
+  },
+  {
+   "kode": "B21-15",
+   "cam": [
+    31.8,
+    31.2,
+    10
+   ],
+   "act": [
+    "Ayyubid Sultanate",
+    "Kingdom of Jerusalem",
+    "Papal States"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "DAMIETTA",
+     31.81,
+     31.42,
+     [
+      146,
+      64,
+      110
+     ],
+     "r"
+    ],
+    [
+     "JERUSALEM",
+     35.21,
+     31.77,
+     [
+      180,
+      160,
+      90
+     ],
+     "r"
+    ]
+   ],
+   "siege": true,
+   "shields": [
+    [
+     "Pelagius",
+     33.2,
+     32.3,
+     [
+      [
+       214,
+       178,
+       84
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ]
+  },
+  {
+   "kode": "B21-16",
+   "cam": [
+    33.0,
+    31.3,
+    22
+   ],
+   "act": [
+    "Ayyubid Sultanate",
+    "Kingdom of Jerusalem"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "DAMIETTA",
+     31.81,
+     31.42,
+     [
+      200,
+      150,
+      36
+     ],
+     "l"
+    ],
+    [
+     "JERUSALEM",
+     35.21,
+     31.77,
+     [
+      180,
+      160,
+      90
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "1221 — Damietta handed back; home without Jerusalem",
+   "route": [
+    "sea",
+    [
+     [
+      31.81,
+      31.42
+     ],
+     [
+      30.5,
+      32.2
+     ],
+     [
+      28.0,
+      33.5
+     ]
+    ]
+   ],
+   "legend": [
+    "Arrow = sea route"
+   ]
+  }
+ ]
+}

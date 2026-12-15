@@ -1,0 +1,1003 @@
+{
+ "blok": "Blok 14 — Stepa II (1204–1206)",
+ "shots": [
+  {
+   "kode": "B14-01",
+   "cam": [
+    88,
+    43,
+    72
+   ],
+   "act": [
+    "Ghurid Dynasty",
+    "Mongol Empire",
+    "Naiman",
+    "Ongud"
+   ],
+   "pins": [
+    [
+     "STEPPE",
+     105,
+     47.5,
+     [
+      140,
+      32,
+      44
+     ],
+     "r"
+    ],
+    [
+     "GHURID",
+     67,
+     34.5,
+     [
+      150,
+      98,
+      58
+     ],
+     "l"
+    ]
+   ],
+   "legend": [
+    "Territory wash = ruler",
+    "City pin = named place"
+   ],
+   "world": true,
+   "catatan": "belum pasti: nama 'Naiman' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; nama 'Ongud' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; mask 'Mongol Empire' untuk 1204 (sebelum kurultai 1206) perlu dicek rentang tahunnya",
+   "grey": []
+  },
+  {
+   "kode": "B14-02",
+   "cam": [
+    101,
+    46.5,
+    42
+   ],
+   "act": [
+    "Mongol Empire",
+    "Naiman",
+    "Ongud",
+    "Merkit",
+    "Great Jin",
+    "Western Xia"
+   ],
+   "pins": [
+    [
+     "NAIMAN",
+     95,
+     48,
+     [
+      52,
+      110,
+      140
+     ],
+     "r"
+    ],
+    [
+     "MONGOLS",
+     110,
+     48.8,
+     [
+      140,
+      32,
+      44
+     ],
+     "r"
+    ],
+    [
+     "ONGUD",
+     112,
+     41.8,
+     [
+      190,
+      140,
+      70
+     ],
+     "r"
+    ],
+    [
+     "MERKIT",
+     104,
+     50.5,
+     [
+      100,
+      130,
+      90
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Tayang Khan",
+     92,
+     49.3,
+     [
+      [
+       52,
+       110,
+       140
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ],
+    [
+     "Temujin",
+     112.5,
+     50,
+     [
+      [
+       140,
+       32,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "star"
+    ]
+   ],
+   "legend": [
+    "Shield = ruler / leader"
+   ],
+   "catatan": "belum pasti: nama 'Naiman' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; nama 'Ongud' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; nama 'Merkit' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; batas wilayah suku stepa 1204 perkiraan",
+   "grey": []
+  },
+  {
+   "kode": "B14-03",
+   "cam": [
+    101,
+    46.5,
+    40
+   ],
+   "act": [
+    "Mongol Empire",
+    "Naiman",
+    "Ongud"
+   ],
+   "pins": [
+    [
+     "NAIMAN",
+     98,
+     47.8,
+     [
+      52,
+      110,
+      140
+     ],
+     "r"
+    ],
+    [
+     "MONGOLS",
+     110,
+     48.8,
+     [
+      140,
+      32,
+      44
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Tayang Khan",
+     95.5,
+     49.2,
+     [
+      [
+       52,
+       110,
+       140
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ],
+   "card": "temujins-enemies",
+   "catatan": "belum pasti: nama 'Naiman' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; nama 'Ongud' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; lokasi kamp Tayang perkiraan di wilayah Naiman timur",
+   "grey": []
+  },
+  {
+   "kode": "B14-04",
+   "cam": [
+    102,
+    45.5,
+    34
+   ],
+   "panel": "still",
+   "caption": "Alaqush of the Ongud warns Temujin",
+   "act": [
+    "Mongol Empire",
+    "Naiman",
+    "Ongud"
+   ],
+   "pins": [
+    [
+     "ONGUD",
+     112,
+     41.8,
+     [
+      190,
+      140,
+      70
+     ],
+     "r"
+    ],
+    [
+     "MONGOLS",
+     110,
+     48.8,
+     [
+      140,
+      32,
+      44
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Alaqush",
+     109.5,
+     40.8,
+     [
+      [
+       190,
+       140,
+       70
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ],
+    [
+     "Temujin",
+     112.5,
+     50,
+     [
+      [
+       140,
+       32,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "star"
+    ]
+   ],
+   "route": [
+    "envoy",
+    [
+     [
+      112,
+      41.8
+     ],
+     [
+      111.2,
+      44.5
+     ],
+     [
+      110.4,
+      46.8
+     ],
+     [
+      110,
+      48.8
+     ]
+    ]
+   ],
+   "legend": [
+    "Arrow = land route"
+   ],
+   "catatan": "belum pasti: nama 'Naiman' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; nama 'Ongud' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; jalur utusan Ongud ke kamp Temujin perkiraan koridor stepa",
+   "grey": []
+  },
+  {
+   "kode": "B14-05",
+   "cam": [
+    94,
+    46.8,
+    14
+   ],
+   "panel": "still",
+   "caption": "Chakirmaut, 1204 — the Naiman army destroyed",
+   "act": [
+    "Mongol Empire",
+    "Naiman"
+   ],
+   "pins": [
+    [
+     "CHAKIRMAUT",
+     100.5,
+     46.8,
+     [
+      52,
+      110,
+      140
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Temujin",
+     103.5,
+     48.2,
+     [
+      [
+       140,
+       32,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "star"
+    ],
+    [
+     "Tayang Khan",
+     98.5,
+     45.6,
+     [
+      [
+       52,
+       110,
+       140
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ],
+   "route": [
+    "land",
+    [
+     [
+      110,
+      48
+     ],
+     [
+      105,
+      47.5
+     ],
+     [
+      100.5,
+      46.8
+     ]
+    ]
+   ],
+   "catatan": "belum pasti: nama 'Naiman' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; koordinat Chakirmaut perkiraan (lokasi pertempuran tidak pasti, lereng selatan Khangai)",
+   "grey": []
+  },
+  {
+   "kode": "B14-06",
+   "cam": [
+    96,
+    47,
+    45
+   ],
+   "act": [
+    "Mongol Empire"
+   ],
+   "grey": [
+    "Naiman"
+   ],
+   "pins": [
+    [
+     "KUCHLUG",
+     88,
+     46.5,
+     [
+      52,
+      110,
+      140
+     ],
+     "r"
+    ],
+    [
+     "MONGOLS",
+     110,
+     48.8,
+     [
+      140,
+      32,
+      44
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Kuchlug",
+     85.5,
+     47.8,
+     [
+      [
+       52,
+       110,
+       140
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ],
+   "route": [
+    "land",
+    [
+     [
+      100.5,
+      46.8
+     ],
+     [
+      95,
+      47
+     ],
+     [
+      88,
+      46.5
+     ],
+     [
+      82,
+      44.5
+     ],
+     [
+      76,
+      43
+     ]
+    ]
+   ],
+   "catatan": "belum pasti: nama 'Naiman' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; jalur pelarian Kuchlug ke barat perkiraan menuju Kara-Khitans"
+  },
+  {
+   "kode": "B14-07",
+   "cam": [
+    103,
+    47,
+    38
+   ],
+   "act": [
+    "Mongol Empire"
+   ],
+   "grey": [
+    "Naiman"
+   ],
+   "pins": [
+    [
+     "MONGOLS",
+     110,
+     48.8,
+     [
+      140,
+      32,
+      44
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Temujin",
+     112.5,
+     50,
+     [
+      [
+       140,
+       32,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "star"
+    ]
+   ],
+   "catatan": "belum pasti: nama 'Naiman' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; arah lolosnya Jamukha tidak diberi pin bernama (nama ditahan sampai B14-08); lokasi tidak pasti"
+  },
+  {
+   "kode": "B14-08",
+   "cam": [
+    102,
+    47.5,
+    32
+   ],
+   "panel": "still",
+   "caption": "His name was Jamukha",
+   "act": [
+    "Mongol Empire"
+   ],
+   "pins": [
+    [
+     "MONGOLS",
+     110,
+     48.8,
+     [
+      140,
+      32,
+      44
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Jamukha",
+     107,
+     50,
+     [
+      [
+       120,
+       90,
+       160
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "moon"
+    ]
+   ],
+   "card": "jamukha",
+   "grey": []
+  },
+  {
+   "kode": "B14-09",
+   "cam": [
+    102,
+    47.5,
+    32
+   ],
+   "panel": "still",
+   "caption": "Jamukha's own followers hand him to Temujin",
+   "act": [
+    "Mongol Empire"
+   ],
+   "pins": [
+    [
+     "MONGOLS",
+     110,
+     48.8,
+     [
+      140,
+      32,
+      44
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Jamukha",
+     107,
+     50,
+     [
+      [
+       120,
+       90,
+       160
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "moon"
+    ],
+    [
+     "Temujin",
+     112.5,
+     50,
+     [
+      [
+       140,
+       32,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "star"
+    ]
+   ],
+   "catatan": "belum pasti: still_file kosong di input; panel dari visual rencana (crop still-19-jamukha); lokasi penyerahan Jamukha perkiraan di kamp Mongol",
+   "grey": []
+  },
+  {
+   "kode": "B14-10",
+   "cam": [
+    102,
+    47.5,
+    30
+   ],
+   "panel": "still",
+   "caption": "Temujin offers Jamukha his friendship again",
+   "act": [
+    "Mongol Empire"
+   ],
+   "pins": [
+    [
+     "TEMUJIN",
+     110,
+     48.8,
+     [
+      140,
+      32,
+      44
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Temujin",
+     112.5,
+     50,
+     [
+      [
+       140,
+       32,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "star"
+    ],
+    [
+     "Jamukha",
+     107,
+     50,
+     [
+      [
+       120,
+       90,
+       160
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "moon"
+    ]
+   ],
+   "grey": []
+  },
+  {
+   "kode": "B14-11",
+   "cam": [
+    102,
+    47.5,
+    28
+   ],
+   "panel": "still",
+   "caption": "Jamukha refuses — to die without his blood spilled",
+   "act": [
+    "Mongol Empire"
+   ],
+   "pins": [
+    [
+     "MONGOLS",
+     110,
+     48.8,
+     [
+      140,
+      32,
+      44
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Jamukha",
+     107,
+     50,
+     [
+      [
+       120,
+       90,
+       160
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "moon"
+    ],
+    [
+     "Temujin",
+     112.5,
+     50,
+     [
+      [
+       140,
+       32,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "star"
+    ]
+   ],
+   "grey": []
+  },
+  {
+   "kode": "B14-12",
+   "cam": [
+    103,
+    47.5,
+    40
+   ],
+   "act": [
+    "Mongol Empire"
+   ],
+   "grey": [
+    "Naiman"
+   ],
+   "pins": [
+    [
+     "TATARS",
+     115,
+     48,
+     [
+      140,
+      32,
+      44
+     ],
+     "r"
+    ],
+    [
+     "KEREIT",
+     107,
+     48.2,
+     [
+      140,
+      32,
+      44
+     ],
+     "r"
+    ],
+    [
+     "NAIMAN",
+     98,
+     47.8,
+     [
+      140,
+      32,
+      44
+     ],
+     "r"
+    ],
+    [
+     "MONGOL",
+     110,
+     49.6,
+     [
+      140,
+      32,
+      44
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Temujin",
+     112.5,
+     50.8,
+     [
+      [
+       140,
+       32,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "star"
+    ]
+   ],
+   "catatan": "belum pasti: nama 'Naiman' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; pin Tatar/Kereit/Naiman menandai bekas wilayah suku, koordinat perkiraan"
+  },
+  {
+   "kode": "B14-13",
+   "cam": [
+    104,
+    48.8,
+    28
+   ],
+   "panel": "still",
+   "caption": "Spring 1206 — the kurultai at the source of the Onon",
+   "act": [
+    "Mongol Empire"
+   ],
+   "pins": [
+    [
+     "ONON RIVER",
+     112.5,
+     48.9,
+     [
+      140,
+      32,
+      44
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Temujin",
+     114.5,
+     50.2,
+     [
+      [
+       140,
+       32,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "star"
+    ]
+   ],
+   "catatan": "belum pasti: titik sumber Sungai Onon perkiraan (Khentii)",
+   "grey": []
+  },
+  {
+   "kode": "B14-14",
+   "cam": [
+    104,
+    48.8,
+    26
+   ],
+   "panel": "still",
+   "caption": "Temujin proclaimed ruler — Genghis Khan",
+   "act": [
+    "Mongol Empire"
+   ],
+   "pins": [
+    [
+     "ONON RIVER",
+     112.5,
+     48.9,
+     [
+      140,
+      32,
+      44
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Genghis Khan",
+     114.5,
+     50.2,
+     [
+      [
+       140,
+       32,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "dragon"
+    ]
+   ],
+   "card": "genghis-khan",
+   "catatan": "belum pasti: titik sumber Sungai Onon perkiraan (Khentii)",
+   "grey": []
+  },
+  {
+   "kode": "B14-15",
+   "cam": [
+    103,
+    47.5,
+    36
+   ],
+   "panel": "still",
+   "caption": "The boy who wore a wooden collar now ruled the steppe",
+   "act": [
+    "Mongol Empire"
+   ],
+   "pins": [
+    [
+     "STEPPE",
+     110,
+     48.8,
+     [
+      140,
+      32,
+      44
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Genghis Khan",
+     112.5,
+     50.2,
+     [
+      [
+       140,
+       32,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "dragon"
+    ]
+   ],
+   "grey": []
+  }
+ ]
+}

@@ -1,0 +1,654 @@
+{
+ "blok": "Blok 9 — Georgia II, tamat (1204–sekitar 1213)",
+ "shots": [
+  {
+   "kode": "B9-01",
+   "cam": [
+    32,
+    41.5,
+    58
+   ],
+   "act": [
+    "Kingdom of Georgia",
+    "Empire of Trebizond",
+    "Nicaean Empire",
+    "Despotate of Epirus",
+    "Latin Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "NICAEA",
+     29.72,
+     40.43,
+     [
+      96,
+      64,
+      150
+     ],
+     "l"
+    ],
+    [
+     "ARTA",
+     20.99,
+     39.16,
+     [
+      70,
+      120,
+      90
+     ],
+     "l"
+    ],
+    [
+     "TREBIZOND",
+     39.72,
+     41.0,
+     [
+      44,
+      96,
+      160
+     ],
+     "r"
+    ],
+    [
+     "GEORGIA",
+     44.8,
+     41.7,
+     [
+      164,
+      40,
+      64
+     ],
+     "r"
+    ]
+   ],
+   "legend": [
+    "Territory wash = ruler",
+    "Shield = ruler / leader",
+    "City pin = named place"
+   ],
+   "world": true
+  },
+  {
+   "kode": "B9-02",
+   "cam": [
+    40.8,
+    41.3,
+    20
+   ],
+   "act": [
+    "Kingdom of Georgia",
+    "Empire of Trebizond",
+    "Sultanate of Rum"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "TREBIZOND",
+     39.72,
+     41.0,
+     [
+      44,
+      96,
+      160
+     ],
+     "l"
+    ],
+    [
+     "TBILISI",
+     44.83,
+     41.72,
+     [
+      164,
+      40,
+      64
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Tamar of Georgia",
+     44.2,
+     42.6,
+     [
+      [
+       164,
+       40,
+       64
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ],
+   "route": [
+    "land",
+    [
+     [
+      44.83,
+      41.72
+     ],
+     [
+      43.4,
+      41.9
+     ],
+     [
+      41.65,
+      41.65
+     ],
+     [
+      40.6,
+      41.35
+     ],
+     [
+      39.72,
+      41.0
+     ]
+    ]
+   ],
+   "catatan": "belum pasti: rute persis pasukan Georgia ke Trebizond perkiraan koridor pesisir Laut Hitam"
+  },
+  {
+   "kode": "B9-03",
+   "cam": [
+    40.8,
+    41.3,
+    20
+   ],
+   "act": [
+    "Kingdom of Georgia",
+    "Empire of Trebizond",
+    "Sultanate of Rum"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "TREBIZOND",
+     39.72,
+     41.0,
+     [
+      44,
+      96,
+      160
+     ],
+     "l"
+    ]
+   ],
+   "shields": [
+    [
+     "David Komnenos",
+     38.7,
+     41.8,
+     [
+      [
+       44,
+       96,
+       160
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "eagle"
+    ],
+    [
+     "Alexios Komnenos",
+     40.8,
+     41.8,
+     [
+      [
+       44,
+       96,
+       160
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "eagle"
+    ]
+   ]
+  },
+  {
+   "kode": "B9-04",
+   "cam": [
+    42.3,
+    41.6,
+    18
+   ],
+   "act": [
+    "Kingdom of Georgia",
+    "Empire of Trebizond"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "TBILISI",
+     44.83,
+     41.72,
+     [
+      164,
+      40,
+      64
+     ],
+     "r"
+    ],
+    [
+     "TREBIZOND",
+     39.72,
+     41.0,
+     [
+      44,
+      96,
+      160
+     ],
+     "l"
+    ]
+   ],
+   "shields": [
+    [
+     "Tamar of Georgia",
+     44.2,
+     42.6,
+     [
+      [
+       164,
+       40,
+       64
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ]
+  },
+  {
+   "kode": "B9-05",
+   "cam": [
+    36.3,
+    41.3,
+    34
+   ],
+   "panel": "still",
+   "caption": "Tamar's monks' money seized by the emperor",
+   "act": [
+    "Kingdom of Georgia",
+    "Empire of Trebizond",
+    "Byzantine Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "TBILISI",
+     44.83,
+     41.72,
+     [
+      164,
+      40,
+      64
+     ],
+     "r"
+    ],
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      122,
+      52,
+      132
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Tamar of Georgia",
+     44.0,
+     42.8,
+     [
+      [
+       164,
+       40,
+       64
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ],
+    [
+     "Alexios III",
+     29.6,
+     42.2,
+     [
+      [
+       122,
+       52,
+       132
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "eagle"
+    ]
+   ],
+   "route": [
+    "plan",
+    [
+     [
+      44.83,
+      41.72
+     ],
+     [
+      41.6,
+      41.6
+     ],
+     [
+      39.72,
+      41.0
+     ],
+     [
+      36.0,
+      41.3
+     ],
+     [
+      32.9,
+      40.9
+     ],
+     [
+      30.5,
+      40.8
+     ],
+     [
+      28.98,
+      41.01
+     ]
+    ]
+   ],
+   "catatan": "belum pasti: rute uang biarawan Tbilisi-Konstantinopel perkiraan koridor Anatolia utara"
+  },
+  {
+   "kode": "B9-06",
+   "cam": [
+    40.8,
+    41.4,
+    20
+   ],
+   "act": [
+    "Empire of Trebizond",
+    "Kingdom of Georgia",
+    "Sultanate of Rum"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "EMPIRE OF TREBIZOND",
+     39.72,
+     41.0,
+     [
+      44,
+      96,
+      160
+     ],
+     "l"
+    ],
+    [
+     "GEORGIA",
+     44.8,
+     41.7,
+     [
+      164,
+      40,
+      64
+     ],
+     "r"
+    ]
+   ],
+   "route": [
+    "sea",
+    [
+     [
+      39.72,
+      41.0
+     ],
+     [
+      40.6,
+      41.35
+     ],
+     [
+      41.65,
+      41.65
+     ]
+    ]
+   ]
+  },
+  {
+   "kode": "B9-07",
+   "cam": [
+    43.8,
+    41.8,
+    16
+   ],
+   "act": [
+    "Kingdom of Georgia",
+    "Empire of Trebizond"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "TBILISI",
+     44.83,
+     41.72,
+     [
+      164,
+      40,
+      64
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Tamar of Georgia",
+     44.1,
+     42.7,
+     [
+      [
+       164,
+       40,
+       64
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ]
+  },
+  {
+   "kode": "B9-08",
+   "cam": [
+    45,
+    41.5,
+    30
+   ],
+   "act": [
+    "Kingdom of Georgia",
+    "Mongol Empire",
+    "Khwarezmid Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "TBILISI",
+     44.83,
+     41.72,
+     [
+      164,
+      40,
+      64
+     ],
+     "l"
+    ],
+    [
+     "MONGOLS",
+     48.5,
+     44.0,
+     [
+      140,
+      32,
+      44
+     ],
+     "r"
+    ],
+    [
+     "KHWAREZMIANS",
+     48.5,
+     39.6,
+     [
+      146,
+      62,
+      118
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "George IV Lasha",
+     43.9,
+     42.7,
+     [
+      [
+       164,
+       40,
+       64
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ],
+    [
+     "Mongols",
+     47.5,
+     44.8,
+     [
+      [
+       140,
+       32,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "sun"
+    ],
+    [
+     "Khwarezmians",
+     47.5,
+     38.8,
+     [
+      [
+       146,
+       62,
+       118
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ],
+   "route": [
+    "plan",
+    [
+     [
+      48.5,
+      44.0
+     ],
+     [
+      46.8,
+      43.2
+     ],
+     [
+      45.6,
+      42.6
+     ]
+    ]
+   ],
+   "catatan": "belum pasti: panah masa depan Khwarezm (1225) belum terwakili karena format route tunggal; hanya panah Mongol digambar, berhenti di perbatasan Georgia"
+  },
+  {
+   "kode": "B9-09",
+   "cam": [
+    38,
+    41.3,
+    58
+   ],
+   "act": [
+    "Empire of Trebizond"
+   ],
+   "grey": [
+    "Kingdom of Georgia"
+   ],
+   "pins": [
+    [
+     "TREBIZOND",
+     39.72,
+     41.0,
+     [
+      44,
+      96,
+      160
+     ],
+     "r"
+    ],
+    [
+     "GEORGIA",
+     44.8,
+     41.7,
+     [
+      120,
+      118,
+      112
+     ],
+     "r"
+    ]
+   ],
+   "world": true
+  }
+ ]
+}

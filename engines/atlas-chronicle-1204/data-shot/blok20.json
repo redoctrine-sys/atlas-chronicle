@@ -1,0 +1,1610 @@
+{
+ "blok": "Blok 20 — Inggris III (1207–1215)",
+ "shots": [
+  {
+   "kode": "B20-01",
+   "cam": [
+    0.8,
+    49.8,
+    20
+   ],
+   "act": [
+    "Angevin Empire",
+    "Kingdom of France"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "ENGLAND",
+     -0.13,
+     51.51,
+     [
+      128,
+      32,
+      48
+     ],
+     "l"
+    ],
+    [
+     "NORMANDY",
+     1.1,
+     49.44,
+     [
+      34,
+      74,
+      168
+     ],
+     "r"
+    ],
+    [
+     "FRANCE",
+     2.35,
+     48.85,
+     [
+      34,
+      74,
+      168
+     ],
+     "r"
+    ]
+   ],
+   "hatch": "normandy",
+   "shields": [
+    [
+     "John",
+     -1.6,
+     52.2,
+     [
+      [
+       128,
+       32,
+       48
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ],
+    [
+     "Philip II",
+     3.9,
+     48.2,
+     [
+      [
+       34,
+       74,
+       168
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "fleur"
+    ]
+   ],
+   "legend": [
+    "Territory wash = ruler",
+    "Shield = ruler / leader",
+    "Hatching = disputed / contested"
+   ],
+   "catatan": "belum pasti: act Inggris memakai Angevin Empire (wash wine) untuk kontinuitas; padanan Kingdom of England juga ada di daftar"
+  },
+  {
+   "kode": "B20-02",
+   "cam": [
+    -0.5,
+    52.0,
+    16
+   ],
+   "act": [
+    "Angevin Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "CANTERBURY",
+     1.08,
+     51.28,
+     [
+      128,
+      32,
+      48
+     ],
+     "r"
+    ],
+    [
+     "LONDON",
+     -0.13,
+     51.51,
+     [
+      128,
+      32,
+      48
+     ],
+     "l"
+    ]
+   ],
+   "shields": [
+    [
+     "Stephen Langton",
+     2.2,
+     50.6,
+     [
+      [
+       214,
+       178,
+       84
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ]
+  },
+  {
+   "kode": "B20-03",
+   "cam": [
+    -0.8,
+    51.8,
+    15
+   ],
+   "act": [
+    "Angevin Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "CANTERBURY",
+     1.08,
+     51.28,
+     [
+      128,
+      32,
+      48
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "1207 — John refuses Langton entry to England",
+   "shields": [
+    [
+     "John",
+     -1.8,
+     52.4,
+     [
+      [
+       128,
+       32,
+       48
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ]
+   ]
+  },
+  {
+   "kode": "B20-04",
+   "cam": [
+    -1.0,
+    52.3,
+    17
+   ],
+   "act": [
+    "Papal States"
+   ],
+   "grey": [
+    "Angevin Empire"
+   ],
+   "pins": [
+    [
+     "ENGLAND",
+     -0.13,
+     51.51,
+     [
+      128,
+      32,
+      48
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "March 1208 — England under interdict",
+   "forbid": true,
+   "shields": [
+    [
+     "Innocent III",
+     1.8,
+     50.3,
+     [
+      [
+       214,
+       178,
+       84
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ]
+  },
+  {
+   "kode": "B20-05",
+   "cam": [
+    -1.0,
+    52.3,
+    17
+   ],
+   "act": [
+    "Papal States"
+   ],
+   "grey": [
+    "Angevin Empire"
+   ],
+   "pins": [
+    [
+     "ENGLAND",
+     -0.13,
+     51.51,
+     [
+      128,
+      32,
+      48
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "1208–1214 — the church bells silent",
+   "forbid": true
+  },
+  {
+   "kode": "B20-06",
+   "cam": [
+    0.0,
+    51.8,
+    15
+   ],
+   "act": [
+    "Angevin Empire",
+    "Papal States"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "LONDON",
+     -0.13,
+     51.51,
+     [
+      128,
+      32,
+      48
+     ],
+     "l"
+    ],
+    [
+     "CANTERBURY",
+     1.08,
+     51.28,
+     [
+      128,
+      32,
+      48
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "John",
+     -1.6,
+     52.5,
+     [
+      [
+       128,
+       32,
+       48
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ]
+   ]
+  },
+  {
+   "kode": "B20-07",
+   "cam": [
+    -1.2,
+    51.9,
+    15
+   ],
+   "act": [
+    "Angevin Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "LONDON",
+     -0.13,
+     51.51,
+     [
+      128,
+      32,
+      48
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "John grows rich on the silence",
+   "shields": [
+    [
+     "John",
+     -1.9,
+     52.5,
+     [
+      [
+       128,
+       32,
+       48
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ]
+   ]
+  },
+  {
+   "kode": "B20-08",
+   "cam": [
+    0.8,
+    50.3,
+    20
+   ],
+   "act": [
+    "Kingdom of France",
+    "Angevin Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "FRANCE",
+     2.35,
+     48.85,
+     [
+      34,
+      74,
+      168
+     ],
+     "r"
+    ],
+    [
+     "ENGLAND",
+     -0.13,
+     51.51,
+     [
+      128,
+      32,
+      48
+     ],
+     "l"
+    ],
+    [
+     "BOULOGNE",
+     1.61,
+     50.73,
+     [
+      34,
+      74,
+      168
+     ],
+     "r"
+    ]
+   ],
+   "route": [
+    "sea",
+    [
+     [
+      1.61,
+      50.73
+     ],
+     [
+      1.35,
+      50.45
+     ]
+    ]
+   ],
+   "shields": [
+    [
+     "Philip II",
+     3.9,
+     48.2,
+     [
+      [
+       34,
+       74,
+       168
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "fleur"
+    ]
+   ],
+   "legend": [
+    "Arrow = sea route"
+   ]
+  },
+  {
+   "kode": "B20-09",
+   "cam": [
+    -0.3,
+    50.9,
+    16
+   ],
+   "act": [
+    "Angevin Empire",
+    "Papal States"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "DOVER",
+     1.31,
+     51.13,
+     [
+      128,
+      32,
+      48
+     ],
+     "r"
+    ],
+    [
+     "LONDON",
+     -0.13,
+     51.51,
+     [
+      128,
+      32,
+      48
+     ],
+     "l"
+    ]
+   ],
+   "panel": "still",
+   "caption": "May 1213 — John hands England and Ireland to the pope",
+   "shields": [
+    [
+     "John",
+     -1.5,
+     52.2,
+     [
+      [
+       128,
+       32,
+       48
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ]
+   ]
+  },
+  {
+   "kode": "B20-10",
+   "cam": [
+    5.0,
+    47.5,
+    34
+   ],
+   "act": [
+    "Angevin Empire",
+    "Papal States"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "ENGLAND",
+     -0.13,
+     51.51,
+     [
+      128,
+      32,
+      48
+     ],
+     "l"
+    ],
+    [
+     "ROME",
+     12.49,
+     41.89,
+     [
+      214,
+      178,
+      84
+     ],
+     "r"
+    ]
+   ],
+   "card": "thousand-marks",
+   "caption": "The pope's vassal — a thousand marks a year",
+   "shields": [
+    [
+     "John",
+     -1.6,
+     52.4,
+     [
+      [
+       128,
+       32,
+       48
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ],
+    [
+     "Innocent III",
+     11.0,
+     43.4,
+     [
+      [
+       214,
+       178,
+       84
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ]
+  },
+  {
+   "kode": "B20-11",
+   "cam": [
+    0.8,
+    50.3,
+    20
+   ],
+   "act": [
+    "Kingdom of France",
+    "Angevin Empire",
+    "Papal States"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "BOULOGNE",
+     1.61,
+     50.73,
+     [
+      34,
+      74,
+      168
+     ],
+     "r"
+    ],
+    [
+     "ENGLAND",
+     -0.13,
+     51.51,
+     [
+      128,
+      32,
+      48
+     ],
+     "l"
+    ]
+   ],
+   "forbid": true,
+   "shields": [
+    [
+     "Philip II",
+     3.9,
+     48.2,
+     [
+      [
+       34,
+       74,
+       168
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "fleur"
+    ]
+   ]
+  },
+  {
+   "kode": "B20-12",
+   "cam": [
+    0.8,
+    50.3,
+    20
+   ],
+   "act": [
+    "Kingdom of France",
+    "Angevin Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "ENGLAND",
+     -0.13,
+     51.51,
+     [
+      128,
+      32,
+      48
+     ],
+     "l"
+    ],
+    [
+     "FRANCE",
+     2.35,
+     48.85,
+     [
+      34,
+      74,
+      168
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "John",
+     -1.6,
+     52.2,
+     [
+      [
+       128,
+       32,
+       48
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ],
+    [
+     "Philip II",
+     3.9,
+     48.2,
+     [
+      [
+       34,
+       74,
+       168
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "fleur"
+    ]
+   ]
+  },
+  {
+   "kode": "B20-13",
+   "cam": [
+    2.0,
+    49.0,
+    26
+   ],
+   "act": [
+    "Angevin Empire",
+    "Kingdom of France",
+    "Holy Roman Empire",
+    "County of Flanders",
+    "County of Boulogne",
+    "County of Poitou"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "POITOU",
+     0.34,
+     46.58,
+     [
+      128,
+      32,
+      48
+     ],
+     "l"
+    ],
+    [
+     "FLANDERS",
+     3.72,
+     51.05,
+     [
+      70,
+      110,
+      180
+     ],
+     "r"
+    ],
+    [
+     "BOULOGNE",
+     1.61,
+     50.73,
+     [
+      150,
+      110,
+      60
+     ],
+     "r"
+    ],
+    [
+     "HOLY ROMAN EMPIRE",
+     7.1,
+     50.94,
+     [
+      176,
+      150,
+      92
+     ],
+     "r"
+    ]
+   ],
+   "route": [
+    "land",
+    [
+     [
+      0.34,
+      46.58
+     ],
+     [
+      -0.55,
+      47.47
+     ]
+    ]
+   ],
+   "catatan": "belum pasti: struktur route satu polyline, hanya jepitan selatan John Poitou–Angers digambar; panah sekutu utara Flanders–Bouvines belum terwakili",
+   "shields": [
+    [
+     "John",
+     -0.9,
+     45.9,
+     [
+      [
+       128,
+       32,
+       48
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ],
+    [
+     "Otto IV",
+     7.6,
+     51.7,
+     [
+      [
+       176,
+       150,
+       92
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "eagle"
+    ],
+    [
+     "Ferrand",
+     4.7,
+     51.6,
+     [
+      [
+       70,
+       110,
+       180
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ],
+    [
+     "Renaud",
+     0.7,
+     51.5,
+     [
+      [
+       150,
+       110,
+       60
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "star"
+    ]
+   ],
+   "legend": [
+    "Arrow = army / march route"
+   ]
+  },
+  {
+   "kode": "B20-14",
+   "cam": [
+    2.6,
+    50.8,
+    10
+   ],
+   "act": [
+    "County of Flanders",
+    "Kingdom of France",
+    "Angevin Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "AIRE",
+     2.4,
+     50.64,
+     [
+      34,
+      74,
+      168
+     ],
+     "l"
+    ],
+    [
+     "SAINT-OMER",
+     2.25,
+     50.75,
+     [
+      34,
+      74,
+      168
+     ],
+     "l"
+    ],
+    [
+     "FLANDERS",
+     3.72,
+     51.05,
+     [
+      70,
+      110,
+      180
+     ],
+     "r"
+    ]
+   ],
+   "hatch": "aire-saint-omer",
+   "shields": [
+    [
+     "Ferrand",
+     4.3,
+     51.5,
+     [
+      [
+       70,
+       110,
+       180
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ],
+    [
+     "Louis",
+     1.2,
+     50.0,
+     [
+      [
+       34,
+       74,
+       168
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "fleur"
+    ]
+   ]
+  },
+  {
+   "kode": "B20-15",
+   "cam": [
+    -0.7,
+    47.45,
+    6
+   ],
+   "act": [
+    "Angevin Empire",
+    "Kingdom of France"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "LA ROCHE-AUX-MOINES",
+     -0.85,
+     47.42,
+     [
+      128,
+      32,
+      48
+     ],
+     "l"
+    ],
+    [
+     "ANGERS",
+     -0.55,
+     47.47,
+     [
+      34,
+      74,
+      168
+     ],
+     "r"
+    ]
+   ],
+   "siege": true,
+   "shields": [
+    [
+     "John",
+     -1.7,
+     46.9,
+     [
+      [
+       128,
+       32,
+       48
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ],
+    [
+     "Louis",
+     0.4,
+     48.0,
+     [
+      [
+       34,
+       74,
+       168
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "fleur"
+    ]
+   ],
+   "legend": [
+    "Shield = ruler / leader",
+    "City pin = named place"
+   ]
+  },
+  {
+   "kode": "B20-16",
+   "cam": [
+    2.7,
+    50.6,
+    5
+   ],
+   "act": [
+    "Kingdom of France",
+    "County of Flanders",
+    "County of Boulogne",
+    "Holy Roman Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "BOUVINES",
+     3.17,
+     50.58,
+     [
+      34,
+      74,
+      168
+     ],
+     "r"
+    ],
+    [
+     "LILLE",
+     3.06,
+     50.63,
+     [
+      34,
+      74,
+      168
+     ],
+     "l"
+    ]
+   ],
+   "panel": "still",
+   "caption": "27 July 1214 — Philip dragged from his horse at Bouvines",
+   "shields": [
+    [
+     "Philip II",
+     2.45,
+     50.15,
+     [
+      [
+       34,
+       74,
+       168
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "fleur"
+    ]
+   ]
+  },
+  {
+   "kode": "B20-17",
+   "cam": [
+    3.17,
+    50.58,
+    6
+   ],
+   "act": [
+    "Kingdom of France",
+    "County of Flanders",
+    "County of Boulogne",
+    "Holy Roman Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "BOUVINES",
+     3.17,
+     50.58,
+     [
+      34,
+      74,
+      168
+     ],
+     "r"
+    ],
+    [
+     "PARIS",
+     2.35,
+     48.85,
+     [
+      34,
+      74,
+      168
+     ],
+     "l"
+    ]
+   ],
+   "route": [
+    "land",
+    [
+     [
+      3.17,
+      50.58
+     ],
+     [
+      2.78,
+      50.29
+     ],
+     [
+      2.35,
+      48.85
+     ]
+    ]
+   ],
+   "shields": [
+    [
+     "Philip II",
+     2.45,
+     50.15,
+     [
+      [
+       34,
+       74,
+       168
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "fleur"
+    ],
+    [
+     "Ferrand",
+     4.0,
+     51.0,
+     [
+      [
+       70,
+       110,
+       180
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ],
+    [
+     "Renaud",
+     3.9,
+     50.1,
+     [
+      [
+       150,
+       110,
+       60
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "star"
+    ],
+    [
+     "Otto IV",
+     4.3,
+     50.6,
+     [
+      [
+       176,
+       150,
+       92
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "eagle"
+    ]
+   ]
+  },
+  {
+   "kode": "B20-18",
+   "cam": [
+    -1.0,
+    52.6,
+    18
+   ],
+   "act": [
+    "Angevin Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "LONDON",
+     -0.13,
+     51.51,
+     [
+      110,
+      110,
+      105
+     ],
+     "r"
+    ],
+    [
+     "YORK",
+     -1.08,
+     53.96,
+     [
+      110,
+      110,
+      105
+     ],
+     "l"
+    ]
+   ],
+   "route": [
+    "land",
+    [
+     [
+      -1.08,
+      53.96
+     ],
+     [
+      -0.55,
+      52.7
+     ],
+     [
+      -0.13,
+      51.51
+     ]
+    ]
+   ],
+   "shields": [
+    [
+     "John",
+     -2.2,
+     51.2,
+     [
+      [
+       128,
+       32,
+       48
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ]
+   ]
+  },
+  {
+   "kode": "B20-19",
+   "cam": [
+    -1.3,
+    51.45,
+    9
+   ],
+   "act": [
+    "Angevin Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "RUNNYMEDE",
+     -0.56,
+     51.44,
+     [
+      128,
+      32,
+      48
+     ],
+     "r"
+    ],
+    [
+     "LONDON",
+     -0.13,
+     51.51,
+     [
+      128,
+      32,
+      48
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "June 1215 — Magna Carta sealed at Runnymede",
+   "shields": [
+    [
+     "John",
+     -1.9,
+     52.0,
+     [
+      [
+       128,
+       32,
+       48
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ]
+   ]
+  },
+  {
+   "kode": "B20-20",
+   "cam": [
+    -0.4,
+    51.4,
+    11
+   ],
+   "act": [
+    "Angevin Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "RUNNYMEDE",
+     -0.56,
+     51.44,
+     [
+      128,
+      32,
+      48
+     ],
+     "l"
+    ],
+    [
+     "CANTERBURY",
+     1.08,
+     51.28,
+     [
+      128,
+      32,
+      48
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "Langton, once refused, now named adviser",
+   "shields": [
+    [
+     "Stephen Langton",
+     1.9,
+     50.8,
+     [
+      [
+       214,
+       178,
+       84
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ]
+  },
+  {
+   "kode": "B20-21",
+   "cam": [
+    -1.3,
+    51.45,
+    9
+   ],
+   "act": [
+    "Angevin Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "RUNNYMEDE",
+     -0.56,
+     51.44,
+     [
+      128,
+      32,
+      48
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "Sealed in wax — justice not sold, denied, or delayed"
+  },
+  {
+   "kode": "B20-22",
+   "cam": [
+    -0.8,
+    51.6,
+    12
+   ],
+   "act": [
+    "Angevin Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "LONDON",
+     -0.13,
+     51.51,
+     [
+      110,
+      110,
+      105
+     ],
+     "r"
+    ],
+    [
+     "WINDSOR",
+     -0.61,
+     51.48,
+     [
+      128,
+      32,
+      48
+     ],
+     "l"
+    ],
+    [
+     "RUNNYMEDE",
+     -0.56,
+     51.44,
+     [
+      128,
+      32,
+      48
+     ],
+     "l"
+    ]
+   ],
+   "shields": [
+    [
+     "The twenty-five barons",
+     1.0,
+     52.2,
+     [
+      [
+       110,
+       110,
+       105
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ],
+    [
+     "John",
+     -2.0,
+     52.2,
+     [
+      [
+       128,
+       32,
+       48
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ]
+   ],
+   "catatan": "belum pasti: pin kastel penegak skematis (London/Windsor/Runnymede), bukan daftar kastel persis piagam"
+  },
+  {
+   "kode": "B20-23",
+   "cam": [
+    -1.0,
+    52.3,
+    18
+   ],
+   "act": [
+    "Angevin Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "ENGLAND",
+     -1.5,
+     53.5,
+     [
+      128,
+      32,
+      48
+     ],
+     "l"
+    ],
+    [
+     "LONDON",
+     -0.13,
+     51.51,
+     [
+      128,
+      32,
+      48
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "John",
+     -1.9,
+     52.5,
+     [
+      [
+       128,
+       32,
+       48
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ]
+   ]
+  }
+ ]
+}

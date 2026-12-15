@@ -1,0 +1,585 @@
+{
+ "blok": "Blok 12 — Mesir (1204–1205)",
+ "shots": [
+  {
+   "kode": "B12-01",
+   "cam": [
+    33.0,
+    30.5,
+    22
+   ],
+   "act": [
+    "Ayyubid Sultanate",
+    "Kingdom of Jerusalem"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "EGYPT",
+     30.8,
+     28.5,
+     [
+      200,
+      150,
+      36
+     ],
+     "l"
+    ],
+    [
+     "CAIRO",
+     31.24,
+     30.04,
+     [
+      200,
+      150,
+      36
+     ],
+     "l"
+    ],
+    [
+     "JERUSALEM",
+     35.21,
+     31.77,
+     [
+      180,
+      160,
+      90
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "al-Adil",
+     32.3,
+     30.7,
+     [
+      [
+       200,
+       150,
+       36
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ],
+   "legend": [
+    "Territory wash = ruler",
+    "Shield = ruler / leader",
+    "City pin = named place"
+   ]
+  },
+  {
+   "kode": "B12-02",
+   "cam": [
+    29.6,
+    29.9,
+    18
+   ],
+   "act": [
+    "Ayyubid Sultanate"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "CAIRO",
+     31.24,
+     30.04,
+     [
+      200,
+      150,
+      36
+     ],
+     "r"
+    ],
+    [
+     "EGYPT",
+     30.8,
+     28.3,
+     [
+      200,
+      150,
+      36
+     ],
+     "l"
+    ]
+   ],
+   "panel": "still",
+   "caption": "Cairo — al-Adil, sultan since 1200",
+   "shields": [
+    [
+     "al-Adil",
+     32.3,
+     30.7,
+     [
+      [
+       200,
+       150,
+       36
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ]
+  },
+  {
+   "kode": "B12-03",
+   "cam": [
+    23.5,
+    38.0,
+    45
+   ],
+   "act": [
+    "Republic of Venice",
+    "Latin Empire",
+    "Ayyubid Sultanate"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "VENICE",
+     12.34,
+     45.44,
+     [
+      190,
+      84,
+      44
+     ],
+     "l"
+    ],
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      168,
+      40,
+      40
+     ],
+     "r"
+    ],
+    [
+     "EGYPT",
+     30.8,
+     28.5,
+     [
+      200,
+      150,
+      36
+     ],
+     "r"
+    ]
+   ],
+   "route": [
+    "sea",
+    [
+     [
+      12.34,
+      45.44
+     ],
+     [
+      13.5,
+      44.8
+     ],
+     [
+      14.5,
+      44.0
+     ],
+     [
+      15.5,
+      43.2
+     ],
+     [
+      16.5,
+      42.5
+     ],
+     [
+      18.0,
+      41.3
+     ],
+     [
+      19.4,
+      40.4
+     ],
+     [
+      20.0,
+      39.3
+     ],
+     [
+      21.7,
+      37.0
+     ],
+     [
+      22.5,
+      36.6
+     ],
+     [
+      23.5,
+      36.8
+     ],
+     [
+      24.0,
+      37.8
+     ],
+     [
+      25.5,
+      38.8
+     ],
+     [
+      26.2,
+      40.0
+     ],
+     [
+      26.6,
+      40.4
+     ],
+     [
+      27.4,
+      40.7
+     ],
+     [
+      28.98,
+      41.01
+     ]
+    ]
+   ],
+   "legend": [
+    "Arrow = sea route"
+   ]
+  },
+  {
+   "kode": "B12-04",
+   "cam": [
+    34.9,
+    32.6,
+    10
+   ],
+   "act": [
+    "Ayyubid Sultanate",
+    "Kingdom of Jerusalem"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "JAFFA",
+     34.75,
+     32.05,
+     [
+      200,
+      150,
+      36
+     ],
+     "l"
+    ],
+    [
+     "SIDON",
+     35.37,
+     33.56,
+     [
+      170,
+      140,
+      70
+     ],
+     "r"
+    ],
+    [
+     "RAMLA",
+     34.87,
+     31.93,
+     [
+      200,
+      150,
+      36
+     ],
+     "r"
+    ],
+    [
+     "JERUSALEM",
+     35.21,
+     31.77,
+     [
+      180,
+      160,
+      90
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "al-Adil",
+     34.2,
+     31.3,
+     [
+      [
+       200,
+       150,
+       36
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ]
+  },
+  {
+   "kode": "B12-05",
+   "cam": [
+    34.2,
+    32.5,
+    10
+   ],
+   "act": [
+    "Ayyubid Sultanate",
+    "Kingdom of Jerusalem"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "JAFFA",
+     34.75,
+     32.05,
+     [
+      170,
+      140,
+      70
+     ],
+     "r"
+    ],
+    [
+     "SIDON",
+     35.37,
+     33.56,
+     [
+      170,
+      140,
+      70
+     ],
+     "r"
+    ],
+    [
+     "RAMLA",
+     34.87,
+     31.93,
+     [
+      170,
+      140,
+      70
+     ],
+     "r"
+    ]
+   ],
+   "hatch": "sidon-ramla",
+   "panel": "still",
+   "caption": "September 1204 — the price of the truce",
+   "legend": [
+    "Hatching = disputed / partly ceded"
+   ],
+   "catatan": "belum pasti: batas persis bagian Sidon dan Ramla yang diserahkan tidak diketahui; arsir parsial saja"
+  },
+  {
+   "kode": "B12-06",
+   "cam": [
+    34.45,
+    31.95,
+    8
+   ],
+   "act": [
+    "Ayyubid Sultanate",
+    "Kingdom of Jerusalem"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "JAFFA",
+     34.75,
+     32.05,
+     [
+      170,
+      140,
+      70
+     ],
+     "l"
+    ],
+    [
+     "JERUSALEM",
+     35.21,
+     31.77,
+     [
+      180,
+      160,
+      90
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "The road to Jerusalem, opened to pilgrims",
+   "route": [
+    "land",
+    [
+     [
+      34.75,
+      32.05
+     ],
+     [
+      34.87,
+      31.93
+     ],
+     [
+      35.0,
+      31.85
+     ],
+     [
+      35.21,
+      31.77
+     ]
+    ]
+   ],
+   "legend": [
+    "Arrow = land route"
+   ],
+   "catatan": "belum pasti: trase persis jalan peziarah Jaffa–Jerusalem skematis lewat Ramla"
+  },
+  {
+   "kode": "B12-07",
+   "cam": [
+    30.5,
+    34.0,
+    32
+   ],
+   "act": [
+    "Ayyubid Sultanate",
+    "Latin Empire"
+   ],
+   "grey": [
+    "Latin Empire"
+   ],
+   "pins": [
+    [
+     "EGYPT",
+     30.8,
+     28.5,
+     [
+      200,
+      150,
+      36
+     ],
+     "l"
+    ],
+    [
+     "CAIRO",
+     31.24,
+     30.04,
+     [
+      200,
+      150,
+      36
+     ],
+     "l"
+    ],
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      120,
+      110,
+      90
+     ],
+     "l"
+    ]
+   ],
+   "shields": [
+    [
+     "al-Adil",
+     32.3,
+     30.7,
+     [
+      [
+       200,
+       150,
+       36
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ]
+  },
+  {
+   "kode": "B12-08",
+   "cam": [
+    31.5,
+    29.5,
+    20
+   ],
+   "act": [
+    "Ayyubid Sultanate"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "EGYPT",
+     30.8,
+     28.5,
+     [
+      200,
+      150,
+      36
+     ],
+     "l"
+    ],
+    [
+     "CAIRO",
+     31.24,
+     30.04,
+     [
+      200,
+      150,
+      36
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "al-Adil",
+     32.3,
+     30.7,
+     [
+      [
+       200,
+       150,
+       36
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ]
+  }
+ ]
+}

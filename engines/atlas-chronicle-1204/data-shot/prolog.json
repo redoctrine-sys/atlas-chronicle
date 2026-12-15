@@ -1,0 +1,831 @@
+{
+ "blok": "PROLOG",
+ "shots": [
+  {
+   "kode": "P01",
+   "cam": [
+    55,
+    38,
+    90
+   ],
+   "act": [],
+   "grey": [],
+   "pins": [],
+   "world": true,
+   "caption": "c. 1200 — a world coming apart",
+   "legend": [
+    "Territory wash = ruler",
+    "City pin = named place"
+   ]
+  },
+  {
+   "kode": "P02",
+   "cam": [
+    24,
+    41.5,
+    44
+   ],
+   "act": [
+    "Byzantine Empire",
+    "Republic of Venice",
+    "Second Bulgarian Empire",
+    "Kingdom of Georgia"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      122,
+      52,
+      132
+     ],
+     "r"
+    ],
+    [
+     "VENICE",
+     12.34,
+     45.44,
+     [
+      190,
+      84,
+      44
+     ],
+     "l"
+    ],
+    [
+     "BULGARIA",
+     25.62,
+     43.08,
+     [
+      60,
+      140,
+      70
+     ],
+     "r"
+    ],
+    [
+     "GEORGIA",
+     43.5,
+     42.0,
+     [
+      164,
+      40,
+      64
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "world": true,
+   "siege": true,
+   "caption": "Constantinople stormed, 1204",
+   "shields": [
+    [
+     "Venice",
+     13.6,
+     46.4,
+     [
+      [
+       190,
+       84,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ],
+    [
+     "Byzantium",
+     30.6,
+     42.4,
+     [
+      [
+       122,
+       52,
+       132
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "eagle"
+    ]
+   ],
+   "legend": [
+    "Shield = ruler / leader"
+   ]
+  },
+  {
+   "kode": "P03",
+   "cam": [
+    55,
+    38,
+    90
+   ],
+   "act": [
+    "Byzantine Empire",
+    "Republic of Venice",
+    "Second Bulgarian Empire",
+    "Kingdom of Georgia",
+    "Angevin Empire",
+    "Kingdom of France",
+    "Ayyubid Sultanate",
+    "Ghurid Dynasty",
+    "Mongol tribes (Temujin)",
+    "Southern Song",
+    "Great Jin",
+    "County of Toulouse",
+    "Khwarezmid Empire",
+    "Kara-Khitans",
+    "Almohad Caliphate"
+   ],
+   "grey": [],
+   "pins": [],
+   "world": true,
+   "caption": "One fire among many",
+   "catatan": "belum pasti: suku stepa (Mongol/Tatar/Kereit/Naiman/Merkit) tidak ada padanan polity Cliopatria; nama jelas dipakai, batas wilayah suku perkiraan"
+  },
+  {
+   "kode": "P04",
+   "cam": [
+    -2,
+    49.8,
+    36
+   ],
+   "act": [
+    "Angevin Empire",
+    "Kingdom of France"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "ENGLAND",
+     -1.5,
+     52.5,
+     [
+      172,
+      38,
+      44
+     ],
+     "l"
+    ],
+    [
+     "NORMANDY",
+     1.1,
+     49.44,
+     [
+      172,
+      38,
+      44
+     ],
+     "r"
+    ],
+    [
+     "ANJOU",
+     -0.56,
+     47.47,
+     [
+      172,
+      38,
+      44
+     ],
+     "l"
+    ],
+    [
+     "FRANCE",
+     2.35,
+     48.86,
+     [
+      34,
+      74,
+      168
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "world": true,
+   "card": "normandy-lost",
+   "caption": "John Lackland loses Normandy, 1204",
+   "shields": [
+    [
+     "John",
+     -3.2,
+     53.6,
+     [
+      [
+       172,
+       38,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ]
+   ]
+  },
+  {
+   "kode": "P05",
+   "cam": [
+    28,
+    33,
+    42
+   ],
+   "act": [
+    "Ayyubid Sultanate"
+   ],
+   "grey": [
+    "Byzantine Empire"
+   ],
+   "pins": [
+    [
+     "EGYPT",
+     30.8,
+     28.6,
+     [
+      200,
+      150,
+      36
+     ],
+     "r"
+    ],
+    [
+     "CAIRO",
+     31.24,
+     30.04,
+     [
+      200,
+      150,
+      36
+     ],
+     "l"
+    ],
+    [
+     "DAMASCUS",
+     36.29,
+     33.51,
+     [
+      200,
+      150,
+      36
+     ],
+     "r"
+    ],
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      122,
+      52,
+      132
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "world": true,
+   "caption": "Saladin's heirs fight each other",
+   "shields": [
+    [
+     "al-Adil",
+     28.6,
+     31.2,
+     [
+      [
+       200,
+       150,
+       36
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ]
+  },
+  {
+   "kode": "P06",
+   "cam": [
+    68,
+    32,
+    42
+   ],
+   "act": [
+    "Ghurid Dynasty"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "DELHI",
+     77.21,
+     28.61,
+     [
+      36,
+      124,
+      84
+     ],
+     "r"
+    ],
+    [
+     "GHOR",
+     65.5,
+     34.5,
+     [
+      150,
+      98,
+      58
+     ],
+     "l"
+    ]
+   ],
+   "panel": "still",
+   "world": true,
+   "caption": "A slave inherits Delhi, 1206",
+   "shields": [
+    [
+     "Aibak",
+     74.5,
+     30.6,
+     [
+      [
+       150,
+       98,
+       58
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ],
+   "catatan": "belum pasti: titik GHOR perkiraan wilayah Ghor/Firozkoh, ibu kota persis tidak pasti"
+  },
+  {
+   "kode": "P07",
+   "cam": [
+    103,
+    47.5,
+    45
+   ],
+   "act": [
+    "Mongol tribes (Temujin)",
+    "Tatar tribes",
+    "Kereit tribe",
+    "Naiman tribe",
+    "Merkit tribe"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "STEPPE",
+     108.0,
+     48.0,
+     [
+      46,
+      90,
+      140
+     ],
+     "r"
+    ],
+    [
+     "TEMUJIN",
+     109.5,
+     48.8,
+     [
+      140,
+      32,
+      44
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "world": true,
+   "caption": "Temujin unites the steppe tribes",
+   "shields": [
+    [
+     "Temujin",
+     106.0,
+     46.6,
+     [
+      [
+       140,
+       32,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "star"
+    ]
+   ],
+   "gather": [
+    [
+     104.5,
+     48.6
+    ],
+    [
+     106.5,
+     49.6
+    ],
+    [
+     111.0,
+     47.6
+    ],
+    [
+     112.5,
+     48.9
+    ],
+    [
+     107.5,
+     46.8
+    ]
+   ],
+   "catatan": "belum pasti: suku stepa (Mongol/Tatar/Kereit/Naiman/Merkit) tidak ada padanan polity Cliopatria; nama jelas dipakai, batas wilayah suku perkiraan"
+  },
+  {
+   "kode": "P08",
+   "cam": [
+    110,
+    34,
+    45
+   ],
+   "act": [
+    "Southern Song",
+    "Great Jin",
+    "Western Xia"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "SONG",
+     112.0,
+     30.5,
+     [
+      34,
+      110,
+      60
+     ],
+     "l"
+    ],
+    [
+     "JIN",
+     114.0,
+     38.5,
+     [
+      176,
+      110,
+      24
+     ],
+     "r"
+    ],
+    [
+     "WESTERN XIA",
+     106.23,
+     38.49,
+     [
+      128,
+      84,
+      140
+     ],
+     "l"
+    ]
+   ],
+   "panel": "still",
+   "world": true,
+   "caption": "Song chooses war with the Jin, 1206",
+   "shields": [
+    [
+     "Song",
+     118.0,
+     28.6,
+     [
+      [
+       34,
+       110,
+       60
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "sun"
+    ],
+    [
+     "Jin",
+     118.5,
+     40.6,
+     [
+      [
+       176,
+       110,
+       24
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "star"
+    ]
+   ]
+  },
+  {
+   "kode": "P09",
+   "cam": [
+    2,
+    44.5,
+    38
+   ],
+   "act": [
+    "County of Toulouse",
+    "Crown of Aragon"
+   ],
+   "grey": [
+    "Kingdom of France"
+   ],
+   "pins": [
+    [
+     "BEZIERS",
+     3.21,
+     43.34,
+     [
+      168,
+      64,
+      96
+     ],
+     "r"
+    ],
+    [
+     "TOULOUSE",
+     1.44,
+     43.6,
+     [
+      156,
+      48,
+      84
+     ],
+     "l"
+    ],
+    [
+     "SOUTHERN FRANCE",
+     4.6,
+     43.9,
+     [
+      168,
+      64,
+      96
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "world": true,
+   "caption": "Another crusade: the Cathars, 1209",
+   "shields": [
+    [
+     "Crusade",
+     5.2,
+     45.2,
+     [
+      [
+       34,
+       74,
+       168
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ],
+   "catatan": "belum pasti: Béziers/Trencavel tidak ada padanan Cliopatria; County of Toulouse dipakai sebagai proksi wilayah selatan"
+  },
+  {
+   "kode": "P10",
+   "cam": [
+    64,
+    42,
+    45
+   ],
+   "act": [
+    "Khwarezmid Empire",
+    "Kara-Khitans"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "KHWAREZM",
+     59.22,
+     42.32,
+     [
+      146,
+      62,
+      118
+     ],
+     "r"
+    ],
+    [
+     "QARA KHITAI",
+     75.25,
+     42.85,
+     [
+      90,
+      90,
+      150
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "world": true,
+   "caption": "Khwarezm under Qara Khitai overlords",
+   "shields": [
+    [
+     "Muhammad II",
+     56.5,
+     40.6,
+     [
+      [
+       28,
+       150,
+       150
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ],
+   "catatan": "belum pasti: titik QARA KHITAI di Balasagun perkiraan"
+  },
+  {
+   "kode": "P11",
+   "cam": [
+    -4,
+    39.5,
+    40
+   ],
+   "act": [
+    "Almohad Caliphate",
+    "Kingdom of Castile",
+    "Kingdom of León",
+    "Crown of Aragon",
+    "Kingdom of Navarre",
+    "Kingdom of Portugal"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "ALMOHADS",
+     -5.99,
+     37.39,
+     [
+      20,
+      96,
+      110
+     ],
+     "l"
+    ],
+    [
+     "CASTILE",
+     -4.02,
+     39.86,
+     [
+      150,
+      44,
+      84
+     ],
+     "r"
+    ],
+    [
+     "LAS NAVAS",
+     -3.58,
+     38.35,
+     [
+      196,
+      160,
+      44
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "world": true,
+   "card": "almohad-iberia-only",
+   "caption": "Almohads vs a Christian alliance in Spain",
+   "shields": [
+    [
+     "Almohads",
+     -7.2,
+     36.6,
+     [
+      [
+       20,
+       96,
+       110
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ],
+    [
+     "Castile",
+     -1.8,
+     40.9,
+     [
+      [
+       150,
+       44,
+       84
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "tower"
+    ]
+   ]
+  },
+  {
+   "kode": "P12",
+   "cam": [
+    55,
+    38,
+    90
+   ],
+   "act": [
+    "Byzantine Empire",
+    "Republic of Venice",
+    "Second Bulgarian Empire",
+    "Kingdom of Georgia",
+    "Angevin Empire",
+    "Kingdom of France",
+    "Ayyubid Sultanate",
+    "Ghurid Dynasty",
+    "Mongol tribes (Temujin)",
+    "Southern Song",
+    "Great Jin",
+    "County of Toulouse",
+    "Khwarezmid Empire",
+    "Kara-Khitans",
+    "Almohad Caliphate"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      122,
+      52,
+      132
+     ],
+     "r"
+    ]
+   ],
+   "world": true,
+   "caption": "1198–1215: from England to China",
+   "catatan": "belum pasti: suku stepa (Mongol/Tatar/Kereit/Naiman/Merkit) tidak ada padanan polity Cliopatria; nama jelas dipakai, batas wilayah suku perkiraan"
+  }
+ ]
+}

@@ -1,0 +1,756 @@
+{
+ "blok": "Blok 3 — Tawaran Alexios (1203)",
+ "shots": [
+  {
+   "kode": "B3-01",
+   "cam": [
+    17,
+    43.8,
+    26
+   ],
+   "act": [
+    "Republic of Venice",
+    "Byzantine Empire"
+   ],
+   "grey": [
+    "Kingdom of Hungary",
+    "Mongol tribes (Temujin)"
+   ],
+   "pins": [
+    [
+     "ZARA",
+     15.23,
+     44.12,
+     [
+      190,
+      84,
+      44
+     ],
+     "r"
+    ],
+    [
+     "VENICE",
+     12.34,
+     45.44,
+     [
+      190,
+      84,
+      44
+     ],
+     "l"
+    ],
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      122,
+      52,
+      132
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "January 1203: an offer reaches Zara",
+   "shields": [
+    [
+     "Venice",
+     13.4,
+     46.3,
+     [
+      [
+       190,
+       84,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ],
+    [
+     "Byzantium",
+     27.2,
+     42.3,
+     [
+      [
+       122,
+       52,
+       132
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "eagle"
+    ]
+   ],
+   "route": [
+    "sea",
+    [
+     [
+      28.98,
+      41.01
+     ],
+     [
+      28.3,
+      40.4
+     ],
+     [
+      27.0,
+      40.2
+     ],
+     [
+      26.8,
+      39.5
+     ],
+     [
+      26.0,
+      38.3
+     ],
+     [
+      24.5,
+      37.0
+     ],
+     [
+      23.2,
+      36.1
+     ],
+     [
+      22.2,
+      36.3
+     ],
+     [
+      21.0,
+      37.2
+     ],
+     [
+      19.9,
+      38.8
+     ],
+     [
+      19.5,
+      40.0
+     ],
+     [
+      18.5,
+      40.2
+     ],
+     [
+      16.8,
+      41.1
+     ],
+     [
+      15.0,
+      41.7
+     ],
+     [
+      13.9,
+      42.7
+     ],
+     [
+      14.6,
+      43.5
+     ],
+     [
+      15.23,
+      44.12
+     ]
+    ]
+   ],
+   "legend": [
+    "Territory wash = ruler",
+    "Shield = ruler / leader",
+    "Arrow = sea route"
+   ],
+   "catatan": "belum pasti: shot gabungan dunia (stepa) ke region Zara; cam = keadaan akhir Zara, Temujin hanya act awal di luar frame; rute utusan digambar dari Konstantinopel menyusuri laut, jalur historis utusan Alexios/Philip tidak pasti"
+  },
+  {
+   "kode": "B3-02",
+   "cam": [
+    23,
+    41.5,
+    30
+   ],
+   "act": [
+    "Byzantine Empire"
+   ],
+   "grey": [
+    "Republic of Venice"
+   ],
+   "pins": [
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      122,
+      52,
+      132
+     ],
+     "r"
+    ],
+    [
+     "ZARA",
+     15.23,
+     44.12,
+     [
+      190,
+      84,
+      44
+     ],
+     "l"
+    ]
+   ],
+   "panel": "still",
+   "caption": "Isaac II: deposed and blinded, 1195",
+   "shields": [
+    [
+     "Alexios",
+     27.0,
+     42.4,
+     [
+      [
+       122,
+       52,
+       132
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "eagle"
+    ]
+   ]
+  },
+  {
+   "kode": "B3-03",
+   "cam": [
+    14.5,
+    43.8,
+    26
+   ],
+   "act": [
+    "Republic of Venice",
+    "Byzantine Empire",
+    "Papal States"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "ZARA",
+     15.23,
+     44.12,
+     [
+      190,
+      84,
+      44
+     ],
+     "r"
+    ],
+    [
+     "VENICE",
+     12.34,
+     45.44,
+     [
+      190,
+      84,
+      44
+     ],
+     "l"
+    ],
+    [
+     "ROME",
+     12.49,
+     41.89,
+     [
+      214,
+      178,
+      84
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "card": "offer",
+   "caption": "200,000 marks · 10,000 soldiers · Church submits to Rome"
+  },
+  {
+   "kode": "B3-04",
+   "cam": [
+    22,
+    40.5,
+    34
+   ],
+   "act": [
+    "Republic of Venice",
+    "Byzantine Empire"
+   ],
+   "grey": [
+    "Ayyubid Sultanate"
+   ],
+   "pins": [
+    [
+     "ZARA",
+     15.23,
+     44.12,
+     [
+      190,
+      84,
+      44
+     ],
+     "l"
+    ],
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      122,
+      52,
+      132
+     ],
+     "r"
+    ]
+   ],
+   "caption": "In return: his father's throne",
+   "shields": [
+    [
+     "Alexios",
+     27.0,
+     42.4,
+     [
+      [
+       122,
+       52,
+       132
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "eagle"
+    ]
+   ],
+   "route": [
+    "sea",
+    [
+     [
+      15.23,
+      44.12
+     ],
+     [
+      14.6,
+      43.5
+     ],
+     [
+      13.9,
+      42.7
+     ],
+     [
+      15.0,
+      41.7
+     ],
+     [
+      16.8,
+      41.1
+     ],
+     [
+      18.5,
+      40.2
+     ],
+     [
+      19.5,
+      40.0
+     ],
+     [
+      19.9,
+      38.8
+     ],
+     [
+      21.0,
+      37.2
+     ],
+     [
+      22.2,
+      36.3
+     ],
+     [
+      23.2,
+      36.1
+     ],
+     [
+      24.5,
+      37.0
+     ],
+     [
+      26.0,
+      38.3
+     ],
+     [
+      26.8,
+      39.5
+     ],
+     [
+      27.0,
+      40.2
+     ],
+     [
+      28.3,
+      40.4
+     ],
+     [
+      28.98,
+      41.01
+     ]
+    ]
+   ]
+  },
+  {
+   "kode": "B3-05",
+   "cam": [
+    23,
+    37,
+    38
+   ],
+   "act": [
+    "Republic of Venice",
+    "Byzantine Empire",
+    "Ayyubid Sultanate"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      122,
+      52,
+      132
+     ],
+     "r"
+    ],
+    [
+     "EGYPT",
+     30.8,
+     28.6,
+     [
+      200,
+      150,
+      36
+     ],
+     "r"
+    ],
+    [
+     "ZARA",
+     15.23,
+     44.12,
+     [
+      190,
+      84,
+      44
+     ],
+     "l"
+    ]
+   ],
+   "caption": "Constantinople first. Egypt after.",
+   "routes": [
+    [
+     "sea",
+     [
+      [
+       15.23,
+       44.12
+      ],
+      [
+       14.6,
+       43.5
+      ],
+      [
+       13.9,
+       42.7
+      ],
+      [
+       15.0,
+       41.7
+      ],
+      [
+       16.8,
+       41.1
+      ],
+      [
+       18.5,
+       40.2
+      ],
+      [
+       19.5,
+       40.0
+      ],
+      [
+       19.9,
+       38.8
+      ],
+      [
+       21.0,
+       37.2
+      ],
+      [
+       22.2,
+       36.3
+      ],
+      [
+       23.2,
+       36.1
+      ],
+      [
+       24.5,
+       37.0
+      ],
+      [
+       26.0,
+       38.3
+      ],
+      [
+       26.8,
+       39.5
+      ],
+      [
+       27.0,
+       40.2
+      ],
+      [
+       28.3,
+       40.4
+      ],
+      [
+       28.98,
+       41.01
+      ]
+     ]
+    ],
+    [
+     "plan",
+     [
+      [
+       28.98,
+       41.01
+      ],
+      [
+       27.0,
+       40.2
+      ],
+      [
+       26.2,
+       38.8
+      ],
+      [
+       25.2,
+       36.8
+      ],
+      [
+       28.0,
+       35.6
+      ],
+      [
+       30.0,
+       32.8
+      ],
+      [
+       31.81,
+       31.42
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "kode": "B3-06",
+   "cam": [
+    13.5,
+    43.8,
+    24
+   ],
+   "act": [
+    "Papal States",
+    "Republic of Venice"
+   ],
+   "grey": [
+    "Kingdom of Hungary"
+   ],
+   "pins": [
+    [
+     "ROME",
+     12.49,
+     41.89,
+     [
+      214,
+      178,
+      84
+     ],
+     "r"
+    ],
+    [
+     "VENICE",
+     12.34,
+     45.44,
+     [
+      190,
+      84,
+      44
+     ],
+     "r"
+    ],
+    [
+     "ZARA",
+     15.23,
+     44.12,
+     [
+      190,
+      84,
+      44
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "card": "venice-excommunicated",
+   "caption": "Zara forgiven. Venice still excommunicated.",
+   "shields": [
+    [
+     "Innocent III",
+     11.2,
+     42.8,
+     [
+      [
+       214,
+       178,
+       84
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ],
+    [
+     "Venice",
+     13.6,
+     46.3,
+     [
+      [
+       190,
+       84,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ]
+   ],
+   "route": [
+    "envoy",
+    [
+     [
+      12.49,
+      41.89
+     ],
+     [
+      13.2,
+      42.7
+     ],
+     [
+      13.51,
+      43.62
+     ],
+     [
+      13.8,
+      44.4
+     ],
+     [
+      12.34,
+      45.44
+     ]
+    ]
+   ]
+  },
+  {
+   "kode": "B3-07",
+   "cam": [
+    14.2,
+    44.4,
+    18
+   ],
+   "act": [
+    "Republic of Venice"
+   ],
+   "grey": [
+    "Papal States"
+   ],
+   "pins": [
+    [
+     "ZARA",
+     15.23,
+     44.12,
+     [
+      190,
+      84,
+      44
+     ],
+     "r"
+    ],
+    [
+     "VENICE",
+     12.34,
+     45.44,
+     [
+      190,
+      84,
+      44
+     ],
+     "l"
+    ]
+   ],
+   "panel": "still",
+   "cogs": true,
+   "card": "venice-excommunicated",
+   "caption": "The leaders hid it from the army",
+   "shields": [
+    [
+     "Venice",
+     16.2,
+     45.0,
+     [
+      [
+       190,
+       84,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ]
+   ]
+  }
+ ]
+}

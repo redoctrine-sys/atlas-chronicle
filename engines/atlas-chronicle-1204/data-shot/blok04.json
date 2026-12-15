@@ -1,0 +1,1068 @@
+{
+ "blok": "Blok 4 — Georgia I (s.d. 1203)",
+ "shots": [
+  {
+   "kode": "B4-01",
+   "cam": [
+    35,
+    41.8,
+    30
+   ],
+   "act": [
+    "Kingdom of Georgia"
+   ],
+   "grey": [
+    "Byzantine Empire"
+   ],
+   "pins": [
+    [
+     "GEORGIA",
+     43.5,
+     42.2,
+     [
+      164,
+      40,
+      64
+     ],
+     "r"
+    ],
+    [
+     "TBILISI",
+     44.79,
+     41.72,
+     [
+      140,
+      52,
+      72
+     ],
+     "r"
+    ],
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      122,
+      52,
+      132
+     ],
+     "l"
+    ]
+   ],
+   "caption": "Georgia, on the Byzantine world's eastern edge",
+   "shields": [
+    [
+     "Georgia",
+     42.0,
+     43.2,
+     [
+      [
+       164,
+       40,
+       64
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ],
+   "legend": [
+    "Territory wash = ruler",
+    "Shield = ruler / leader",
+    "City pin = named place"
+   ]
+  },
+  {
+   "kode": "B4-02",
+   "cam": [
+    41.5,
+    42,
+    22
+   ],
+   "act": [
+    "Kingdom of Georgia"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "TBILISI",
+     44.79,
+     41.72,
+     [
+      140,
+      52,
+      72
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "Tamar holds her father's crown",
+   "shields": [
+    [
+     "Tamar",
+     43.0,
+     42.8,
+     [
+      [
+       164,
+       40,
+       64
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ]
+  },
+  {
+   "kode": "B4-03",
+   "cam": [
+    41.5,
+    42,
+    22
+   ],
+   "act": [
+    "Kingdom of Georgia"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "TBILISI",
+     44.79,
+     41.72,
+     [
+      140,
+      52,
+      72
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "George III crowns Tamar beside him",
+   "shields": [
+    [
+     "George III",
+     42.6,
+     42.9,
+     [
+      [
+       140,
+       52,
+       72
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ],
+    [
+     "Tamar",
+     45.8,
+     42.7,
+     [
+      [
+       164,
+       40,
+       64
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ]
+  },
+  {
+   "kode": "B4-04",
+   "cam": [
+    38,
+    45,
+    34
+   ],
+   "act": [
+    "Kingdom of Georgia",
+    "Kievan Rus'"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "TBILISI",
+     44.79,
+     41.72,
+     [
+      140,
+      52,
+      72
+     ],
+     "r"
+    ],
+    [
+     "RUS'",
+     30.52,
+     50.45,
+     [
+      90,
+      110,
+      160
+     ],
+     "l"
+    ]
+   ],
+   "panel": "still",
+   "caption": "A husband forced on her: Yuri of Rus'",
+   "shields": [
+    [
+     "Yuri",
+     33.0,
+     49.2,
+     [
+      [
+       90,
+       110,
+       160
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "star"
+    ],
+    [
+     "Tamar",
+     43.0,
+     42.8,
+     [
+      [
+       164,
+       40,
+       64
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ],
+   "route": [
+    "land",
+    [
+     [
+      30.52,
+      50.45
+     ],
+     [
+      36.0,
+      48.5
+     ],
+     [
+      41.0,
+      46.0
+     ],
+     [
+      44.0,
+      44.0
+     ],
+     [
+      44.63,
+      42.72
+     ],
+     [
+      44.79,
+      41.72
+     ]
+    ]
+   ],
+   "catatan": "belum pasti: kota asal Yuri di Rus' dan rute kedatangannya tidak pasti; pin RUS' di Kyiv dan rute darat skematik"
+  },
+  {
+   "kode": "B4-05",
+   "cam": [
+    42.5,
+    42.5,
+    20
+   ],
+   "act": [
+    "Kingdom of Georgia"
+   ],
+   "grey": [
+    "Kievan Rus'"
+   ],
+   "pins": [
+    [
+     "TBILISI",
+     44.79,
+     41.72,
+     [
+      140,
+      52,
+      72
+     ],
+     "r"
+    ],
+    [
+     "GEORGIA",
+     43.5,
+     42.2,
+     [
+      164,
+      40,
+      64
+     ],
+     "l"
+    ]
+   ],
+   "caption": "Yuri divorced and expelled, 1187",
+   "shields": [
+    [
+     "Tamar",
+     43.0,
+     42.9,
+     [
+      [
+       164,
+       40,
+       64
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ],
+   "route": [
+    "flight",
+    [
+     [
+      44.79,
+      41.72
+     ],
+     [
+      44.63,
+      42.72
+     ],
+     [
+      44.8,
+      43.8
+     ],
+     [
+      45.2,
+      44.8
+     ]
+    ]
+   ]
+  },
+  {
+   "kode": "B4-06",
+   "cam": [
+    42.5,
+    42,
+    20
+   ],
+   "act": [
+    "Kingdom of Georgia"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "GEGUTI",
+     42.71,
+     42.19,
+     [
+      140,
+      52,
+      72
+     ],
+     "r"
+    ],
+    [
+     "TBILISI",
+     44.79,
+     41.72,
+     [
+      140,
+      52,
+      72
+     ],
+     "r"
+    ]
+   ],
+   "caption": "Yuri returns with rebel nobles, 1191",
+   "shields": [
+    [
+     "Yuri",
+     41.8,
+     43.0,
+     [
+      [
+       90,
+       110,
+       160
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "star"
+    ]
+   ],
+   "route": [
+    "land",
+    [
+     [
+      41.67,
+      42.15
+     ],
+     [
+      42.2,
+      42.18
+     ],
+     [
+      42.71,
+      42.19
+     ]
+    ]
+   ],
+   "catatan": "belum pasti: rute masuk Yuri ke Georgia barat tidak pasti; panah dari pesisir Laut Hitam skematik"
+  },
+  {
+   "kode": "B4-07",
+   "cam": [
+    41.5,
+    42,
+    22
+   ],
+   "act": [
+    "Kingdom of Georgia"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "TBILISI",
+     44.79,
+     41.72,
+     [
+      140,
+      52,
+      72
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "David Soslan leads her armies",
+   "shields": [
+    [
+     "David Soslan",
+     43.0,
+     42.8,
+     [
+      [
+       140,
+       52,
+       72
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ]
+  },
+  {
+   "kode": "B4-08",
+   "cam": [
+    43.2,
+    41.9,
+    12
+   ],
+   "act": [
+    "Kingdom of Georgia"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "GEGUTI",
+     42.71,
+     42.19,
+     [
+      140,
+      52,
+      72
+     ],
+     "l"
+    ],
+    [
+     "TMOGVI",
+     43.32,
+     41.42,
+     [
+      140,
+      52,
+      72
+     ],
+     "r"
+    ],
+    [
+     "ERUSHETI",
+     43.0,
+     41.3,
+     [
+      140,
+      52,
+      72
+     ],
+     "l"
+    ]
+   ],
+   "caption": "Rebels crushed; Yuri surrenders, 1191",
+   "shields": [
+    [
+     "David Soslan",
+     44.6,
+     42.4,
+     [
+      [
+       140,
+       52,
+       72
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ],
+   "route": [
+    "land",
+    [
+     [
+      42.71,
+      42.19
+     ],
+     [
+      43.8,
+      41.95
+     ],
+     [
+      44.79,
+      41.72
+     ],
+     [
+      44.0,
+      41.5
+     ],
+     [
+      43.32,
+      41.42
+     ]
+    ]
+   ],
+   "catatan": "belum pasti: posisi persis Tmogvi/Erusheti dan rute kampanye loyalis perlu verifikasi; titik Erusheti perkiraan"
+  },
+  {
+   "kode": "B4-09",
+   "cam": [
+    42.5,
+    41.3,
+    22
+   ],
+   "act": [
+    "Kingdom of Georgia",
+    "Shirvan"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "ANI",
+     43.57,
+     40.51,
+     [
+      140,
+      52,
+      72
+     ],
+     "r"
+    ],
+    [
+     "SHAMKOR",
+     46.02,
+     40.83,
+     [
+      120,
+      140,
+      90
+     ],
+     "r"
+    ],
+    [
+     "TBILISI",
+     44.79,
+     41.72,
+     [
+      140,
+      52,
+      72
+     ],
+     "r"
+    ]
+   ],
+   "hatch": "emir-tribute-borderlands",
+   "caption": "Ani and Shamkor: emirs pay tribute",
+   "shields": [
+    [
+     "Tamar",
+     42.6,
+     42.4,
+     [
+      [
+       164,
+       40,
+       64
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ],
+   "routes": [
+    [
+     "tribute",
+     [
+      [
+       43.57,
+       40.51
+      ],
+      [
+       44.2,
+       41.1
+      ],
+      [
+       44.79,
+       41.72
+      ]
+     ]
+    ],
+    [
+     "tribute",
+     [
+      [
+       46.02,
+       40.83
+      ],
+      [
+       45.4,
+       41.3
+      ],
+      [
+       44.79,
+       41.72
+      ]
+     ]
+    ]
+   ],
+   "legend": [
+    "Hatching = disputed / tributary frontier",
+    "Arrow = tribute"
+   ],
+   "catatan": "belum pasti: emir perbatasan (Eldiguzid/Shaddadid) tidak ada padanan Cliopatria; Shirvan dipakai sebagai proksi wilayah emir"
+  },
+  {
+   "kode": "B4-10",
+   "cam": [
+    37,
+    40.5,
+    26
+   ],
+   "act": [
+    "Kingdom of Georgia",
+    "Sultanate of Rum"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "TBILISI",
+     44.79,
+     41.72,
+     [
+      140,
+      52,
+      72
+     ],
+     "r"
+    ],
+    [
+     "RUM",
+     34.5,
+     38.8,
+     [
+      70,
+      130,
+      120
+     ],
+     "l"
+    ],
+    [
+     "ERZURUM",
+     41.27,
+     39.9,
+     [
+      70,
+      130,
+      120
+     ],
+     "r"
+    ]
+   ],
+   "caption": "Suleiman II of Rum marches to stop Georgia",
+   "shields": [
+    [
+     "Suleiman II",
+     38.5,
+     40.9,
+     [
+      [
+       70,
+       130,
+       120
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ],
+    [
+     "Tamar",
+     44.0,
+     42.8,
+     [
+      [
+       164,
+       40,
+       64
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ],
+   "route": [
+    "land",
+    [
+     [
+      32.48,
+      37.87
+     ],
+     [
+      36.0,
+      38.7
+     ],
+     [
+      39.5,
+      39.6
+     ],
+     [
+      41.27,
+      39.9
+     ],
+     [
+      42.8,
+      40.6
+     ]
+    ]
+   ]
+  },
+  {
+   "kode": "B4-11",
+   "cam": [
+    42,
+    41.8,
+    20
+   ],
+   "act": [
+    "Kingdom of Georgia",
+    "Sultanate of Rum"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "TBILISI",
+     44.79,
+     41.72,
+     [
+      140,
+      52,
+      72
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "The envoy knocked to the floor",
+   "shields": [
+    [
+     "Tamar",
+     43.0,
+     42.8,
+     [
+      [
+       164,
+       40,
+       64
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ]
+  },
+  {
+   "kode": "B4-12",
+   "cam": [
+    40.8,
+    40.6,
+    14
+   ],
+   "act": [
+    "Kingdom of Georgia",
+    "Sultanate of Rum"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "BASIANI",
+     42.0,
+     40.2,
+     [
+      140,
+      52,
+      72
+     ],
+     "r"
+    ],
+    [
+     "TBILISI",
+     44.79,
+     41.72,
+     [
+      140,
+      52,
+      72
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "Basiani: the sultan's banner falls",
+   "shields": [
+    [
+     "Suleiman II",
+     40.8,
+     39.6,
+     [
+      [
+       70,
+       130,
+       120
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ],
+    [
+     "Georgia",
+     43.4,
+     41.0,
+     [
+      [
+       164,
+       40,
+       64
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ],
+   "gather": [
+    [
+     41.4,
+     40.5
+    ],
+    [
+     41.8,
+     39.9
+    ],
+    [
+     42.4,
+     40.4
+    ]
+   ],
+   "route": [
+    "land",
+    [
+     [
+      44.79,
+      41.72
+     ],
+     [
+      43.8,
+      41.2
+     ],
+     [
+      42.9,
+      40.7
+     ],
+     [
+      42.0,
+      40.2
+     ]
+    ]
+   ],
+   "catatan": "belum pasti: lokasi persis medan Basiani diperdebatkan; pin perkiraan di dataran Basiani dekat Erzurum-Sarikamis"
+  },
+  {
+   "kode": "B4-13",
+   "cam": [
+    41.5,
+    41.3,
+    24
+   ],
+   "act": [
+    "Kingdom of Georgia"
+   ],
+   "grey": [
+    "Sultanate of Rum",
+    "Byzantine Empire"
+   ],
+   "pins": [
+    [
+     "KARS",
+     43.1,
+     40.6,
+     [
+      140,
+      52,
+      72
+     ],
+     "r"
+    ],
+    [
+     "TBILISI",
+     44.79,
+     41.72,
+     [
+      140,
+      52,
+      72
+     ],
+     "r"
+    ],
+    [
+     "GEORGIA",
+     43.5,
+     42.2,
+     [
+      164,
+      40,
+      64
+     ],
+     "l"
+    ]
+   ],
+   "caption": "Kars follows; Georgia dominates the Caucasus",
+   "shields": [
+    [
+     "Tamar",
+     42.4,
+     42.6,
+     [
+      [
+       164,
+       40,
+       64
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ],
+   "route": [
+    "land",
+    [
+     [
+      44.79,
+      41.72
+     ],
+     [
+      44.0,
+      41.2
+     ],
+     [
+      43.1,
+      40.6
+     ]
+    ]
+   ],
+   "catatan": "belum pasti: tahun jatuhnya Kars diperselisihkan (c.1203-1207)"
+  }
+ ]
+}

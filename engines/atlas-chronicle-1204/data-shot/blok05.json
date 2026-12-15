@@ -1,0 +1,1033 @@
+{
+ "blok": "Blok 5 — Ghurid–India I (1173–1206)",
+ "shots": [
+  {
+   "kode": "B5-01",
+   "cam": [
+    68,
+    32.5,
+    40
+   ],
+   "act": [
+    "Ghurid Dynasty"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "GHOR",
+     65.5,
+     34.5,
+     [
+      150,
+      98,
+      58
+     ],
+     "l"
+    ],
+    [
+     "HERAT",
+     62.2,
+     34.35,
+     [
+      150,
+      98,
+      58
+     ],
+     "l"
+    ],
+    [
+     "DELHI",
+     77.21,
+     28.61,
+     [
+      36,
+      124,
+      84
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "Ghiyath the elder, Muhammad the younger",
+   "shields": [
+    [
+     "Ghiyath",
+     60.5,
+     36.2,
+     [
+      [
+       150,
+       98,
+       58
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ],
+    [
+     "Muhammad",
+     74.0,
+     31.0,
+     [
+      [
+       150,
+       98,
+       58
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ],
+   "legend": [
+    "Territory wash = ruler",
+    "Shield = ruler / leader",
+    "City pin = named place"
+   ],
+   "catatan": "belum pasti: titik GHOR perkiraan wilayah Ghor/Firozkoh, ibu kota persis tidak pasti"
+  },
+  {
+   "kode": "B5-02",
+   "cam": [
+    68,
+    32.5,
+    42
+   ],
+   "act": [
+    "Ghurid Dynasty"
+   ],
+   "grey": [
+    "Khwarezmid Empire",
+    "Chauhan Dynasty"
+   ],
+   "pins": [
+    [
+     "GHOR",
+     65.5,
+     34.5,
+     [
+      150,
+      98,
+      58
+     ],
+     "r"
+    ],
+    [
+     "HERAT",
+     62.2,
+     34.35,
+     [
+      150,
+      98,
+      58
+     ],
+     "l"
+    ],
+    [
+     "DELHI",
+     77.21,
+     28.61,
+     [
+      36,
+      124,
+      84
+     ],
+     "r"
+    ]
+   ],
+   "card": "expansion",
+   "caption": "Mountain men from Ghor",
+   "routes": [
+    [
+     "land",
+     [
+      [
+       65.5,
+       34.5
+      ],
+      [
+       62.2,
+       34.35
+      ],
+      [
+       58.8,
+       36.21
+      ]
+     ]
+    ],
+    [
+     "land",
+     [
+      [
+       65.5,
+       34.5
+      ],
+      [
+       68.42,
+       33.55
+      ],
+      [
+       71.58,
+       34.01
+      ],
+      [
+       74.34,
+       31.55
+      ],
+      [
+       77.21,
+       28.61
+      ]
+     ]
+    ]
+   ],
+   "legend": [
+    "Arrow = land campaign route"
+   ],
+   "catatan": "belum pasti: titik GHOR perkiraan; panah ekspansi mengikuti koridor Herat-Khorasan dan Ghazni-Khyber-Lahore-Delhi"
+  },
+  {
+   "kode": "B5-03",
+   "cam": [
+    68,
+    32.5,
+    42
+   ],
+   "act": [
+    "Ghurid Dynasty"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "HERAT",
+     62.2,
+     34.35,
+     [
+      150,
+      98,
+      58
+     ],
+     "r"
+    ],
+    [
+     "DELHI",
+     77.21,
+     28.61,
+     [
+      36,
+      124,
+      84
+     ],
+     "r"
+    ]
+   ],
+   "card": "two-halves",
+   "caption": "Ghiyath held the west; Muhammad pushed east",
+   "shields": [
+    [
+     "Ghiyath",
+     60.5,
+     36.2,
+     [
+      [
+       150,
+       98,
+       58
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ],
+    [
+     "Muhammad",
+     74.0,
+     31.0,
+     [
+      [
+       150,
+       98,
+       58
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ]
+  },
+  {
+   "kode": "B5-04",
+   "cam": [
+    76,
+    27.5,
+    32
+   ],
+   "act": [
+    "Ghurid Dynasty",
+    "Chauhan Dynasty",
+    "Gahadavala Dynasty",
+    "Chandela Kingdom",
+    "Sena Dynasty"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "DELHI",
+     77.21,
+     28.61,
+     [
+      36,
+      124,
+      84
+     ],
+     "r"
+    ],
+    [
+     "AJMER",
+     74.64,
+     26.45,
+     [
+      150,
+      98,
+      58
+     ],
+     "l"
+    ],
+    [
+     "KANNAUJ",
+     79.92,
+     27.05,
+     [
+      150,
+      98,
+      58
+     ],
+     "r"
+    ],
+    [
+     "VARANASI",
+     82.99,
+     25.32,
+     [
+      150,
+      98,
+      58
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "By 1203: Delhi, Ajmer, Kannauj, Varanasi",
+   "shields": [
+    [
+     "Muhammad",
+     72.5,
+     29.8,
+     [
+      [
+       150,
+       98,
+       58
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ]
+  },
+  {
+   "kode": "B5-05",
+   "cam": [
+    76,
+    27.5,
+    32
+   ],
+   "act": [
+    "Ghurid Dynasty"
+   ],
+   "grey": [
+    "Chauhan Dynasty",
+    "Gahadavala Dynasty"
+   ],
+   "pins": [
+    [
+     "DELHI",
+     77.21,
+     28.61,
+     [
+      36,
+      124,
+      84
+     ],
+     "r"
+    ],
+    [
+     "AJMER",
+     74.64,
+     26.45,
+     [
+      150,
+      98,
+      58
+     ],
+     "l"
+    ],
+    [
+     "KANNAUJ",
+     79.92,
+     27.05,
+     [
+      150,
+      98,
+      58
+     ],
+     "r"
+    ],
+    [
+     "VARANASI",
+     82.99,
+     25.32,
+     [
+      150,
+      98,
+      58
+     ],
+     "r"
+    ]
+   ],
+   "card": "slave-generals",
+   "caption": "Turkish slave generals held the cities",
+   "shields": [
+    [
+     "Aibak",
+     75.4,
+     30.2,
+     [
+      [
+       150,
+       98,
+       58
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ]
+  },
+  {
+   "kode": "B5-06",
+   "cam": [
+    60,
+    34.5,
+    26
+   ],
+   "act": [
+    "Ghurid Dynasty"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "HERAT",
+     62.2,
+     34.35,
+     [
+      150,
+      98,
+      58
+     ],
+     "r"
+    ],
+    [
+     "GHOR",
+     65.5,
+     34.5,
+     [
+      150,
+      98,
+      58
+     ],
+     "r"
+    ]
+   ],
+   "caption": "1203: Ghiyath dies at Herat",
+   "shields": [
+    [
+     "Muhammad",
+     63.8,
+     32.6,
+     [
+      [
+       150,
+       98,
+       58
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ],
+   "catatan": "belum pasti: titik GHOR perkiraan wilayah Ghor/Firozkoh"
+  },
+  {
+   "kode": "B5-07",
+   "cam": [
+    68,
+    32.5,
+    44
+   ],
+   "act": [
+    "Ghurid Dynasty"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "HERAT",
+     62.2,
+     34.35,
+     [
+      150,
+      98,
+      58
+     ],
+     "l"
+    ],
+    [
+     "DELHI",
+     77.21,
+     28.61,
+     [
+      36,
+      124,
+      84
+     ],
+     "r"
+    ]
+   ],
+   "card": "never-one-empire",
+   "caption": "One ruler, never one empire — and no son",
+   "shields": [
+    [
+     "Muhammad",
+     70.0,
+     35.8,
+     [
+      [
+       150,
+       98,
+       58
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ]
+  },
+  {
+   "kode": "B5-08",
+   "cam": [
+    71,
+    31.5,
+    32
+   ],
+   "act": [
+    "Ghurid Dynasty"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "LAHORE",
+     74.34,
+     31.55,
+     [
+      150,
+      98,
+      58
+     ],
+     "r"
+    ],
+    [
+     "GHAZNI",
+     68.42,
+     33.55,
+     [
+      150,
+      98,
+      58
+     ],
+     "l"
+    ],
+    [
+     "DELHI",
+     77.21,
+     28.61,
+     [
+      36,
+      124,
+      84
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "1206: Muhammad assassinated",
+   "shields": [
+    [
+     "Muhammad",
+     72.0,
+     33.8,
+     [
+      [
+       150,
+       98,
+       58
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ],
+   "route": [
+    "return",
+    [
+     [
+      74.34,
+      31.55
+     ],
+     [
+      73.9,
+      32.4
+     ],
+     [
+      73.7,
+      32.9
+     ]
+    ]
+   ],
+   "catatan": "belum pasti: titik berhenti rute perkiraan Damyak di Indus; lokasi pembunuhan tidak disebut VO, jangan dicaption"
+  },
+  {
+   "kode": "B5-09",
+   "cam": [
+    72,
+    31,
+    46
+   ],
+   "act": [
+    "Ghurid Dynasty",
+    "Delhi (Aibak)",
+    "Ghazni (Yildiz)",
+    "Multan (Qabacha)",
+    "Bengal (Khalji)"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "GHAZNI",
+     68.42,
+     33.55,
+     [
+      120,
+      90,
+      50
+     ],
+     "l"
+    ],
+    [
+     "DELHI",
+     77.21,
+     28.61,
+     [
+      36,
+      124,
+      84
+     ],
+     "r"
+    ],
+    [
+     "HERAT",
+     62.2,
+     34.35,
+     [
+      150,
+      98,
+      58
+     ],
+     "l"
+    ]
+   ],
+   "hatch": "india-succession",
+   "card": "succession-split",
+   "caption": "Mahmud in the west; the generals held India",
+   "shields": [
+    [
+     "Mahmud",
+     60.5,
+     36.2,
+     [
+      [
+       150,
+       98,
+       58
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ],
+   "legend": [
+    "Hatching = disputed succession"
+   ],
+   "catatan": "belum pasti: negara penerus Ghurid di India tidak ada padanan polity Cliopatria; nama jelas dipakai"
+  },
+  {
+   "kode": "B5-10",
+   "cam": [
+    78,
+    29,
+    46
+   ],
+   "act": [
+    "Delhi (Aibak)",
+    "Ghazni (Yildiz)",
+    "Multan (Qabacha)",
+    "Bengal (Khalji)"
+   ],
+   "grey": [
+    "Ghurid Dynasty"
+   ],
+   "pins": [
+    [
+     "DELHI",
+     77.21,
+     28.61,
+     [
+      36,
+      124,
+      84
+     ],
+     "r"
+    ],
+    [
+     "LAHORE",
+     74.34,
+     31.55,
+     [
+      160,
+      60,
+      44
+     ],
+     "l"
+    ],
+    [
+     "GHAZNI",
+     68.42,
+     33.55,
+     [
+      120,
+      90,
+      50
+     ],
+     "l"
+    ],
+    [
+     "MULTAN",
+     71.47,
+     30.16,
+     [
+      70,
+      140,
+      100
+     ],
+     "l"
+    ],
+    [
+     "BENGAL",
+     88.13,
+     24.87,
+     [
+      90,
+      110,
+      170
+     ],
+     "r"
+    ]
+   ],
+   "card": "each-general",
+   "caption": "Each general kept what he held",
+   "shields": [
+    [
+     "Aibak",
+     75.6,
+     27.2,
+     [
+      [
+       160,
+       60,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ],
+    [
+     "Yildiz",
+     67.0,
+     35.2,
+     [
+      [
+       120,
+       90,
+       50
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ],
+    [
+     "Qabacha",
+     69.8,
+     28.6,
+     [
+      [
+       70,
+       140,
+       100
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ],
+    [
+     "Khalji",
+     86.2,
+     26.6,
+     [
+      [
+       90,
+       110,
+       170
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "star"
+    ]
+   ],
+   "catatan": "belum pasti: negara penerus Ghurid di India tidak ada padanan polity Cliopatria; nama jelas dipakai; titik BENGAL di Gaur/Lakhnauti perkiraan ibu kota Khalji"
+  },
+  {
+   "kode": "B5-11",
+   "cam": [
+    73.5,
+    29.5,
+    14
+   ],
+   "act": [
+    "Delhi (Aibak)"
+   ],
+   "grey": [
+    "Multan (Qabacha)",
+    "Ghazni (Yildiz)"
+   ],
+   "pins": [
+    [
+     "DELHI",
+     77.21,
+     28.61,
+     [
+      36,
+      124,
+      84
+     ],
+     "r"
+    ],
+    [
+     "LAHORE",
+     74.34,
+     31.55,
+     [
+      160,
+      60,
+      44
+     ],
+     "l"
+    ]
+   ],
+   "panel": "still",
+   "caption": "1206: Slave Dynasty, Delhi",
+   "shields": [
+    [
+     "Aibak",
+     75.8,
+     30.4,
+     [
+      [
+       160,
+       60,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ],
+   "catatan": "belum pasti: negara penerus Ghurid di India tidak ada padanan polity Cliopatria; nama jelas dipakai"
+  },
+  {
+   "kode": "B5-12",
+   "cam": [
+    74,
+    31,
+    58
+   ],
+   "act": [
+    "Delhi (Aibak)",
+    "Mongol Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "DELHI",
+     77.21,
+     28.61,
+     [
+      36,
+      124,
+      84
+     ],
+     "r"
+    ],
+    [
+     "MONGOLS",
+     68.9,
+     34.5,
+     [
+      140,
+      32,
+      44
+     ],
+     "l"
+    ]
+   ],
+   "panel": "still",
+   "world": true,
+   "card": "shield-of-india",
+   "caption": "India's shield against the Mongols · Qutb Minar",
+   "shields": [
+    [
+     "Delhi Sultanate",
+     80.5,
+     30.8,
+     [
+      [
+       36,
+       124,
+       84
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "crescent"
+    ]
+   ],
+   "routes": [
+    [
+     "land",
+     [
+      [
+       66.95,
+       39.65
+      ],
+      [
+       68.9,
+       34.5
+      ],
+      [
+       70.5,
+       33.2
+      ]
+     ]
+    ],
+    [
+     "land",
+     [
+      [
+       62.2,
+       34.35
+      ],
+      [
+       68.42,
+       33.55
+      ],
+      [
+       70.8,
+       32.6
+      ]
+     ]
+    ]
+   ],
+   "catatan": "belum pasti: negara penerus Ghurid di India tidak ada padanan polity Cliopatria; nama jelas dipakai; fast-forward 1206-1526: batas Sultanate Delhi tahun tertentu jangan diklaim tanpa snapshot tahun itu, panah Mongol generik berhenti di perbatasan Indus"
+  }
+ ]
+}

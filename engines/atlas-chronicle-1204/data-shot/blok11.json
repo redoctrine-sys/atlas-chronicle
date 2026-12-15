@@ -1,0 +1,1502 @@
+{
+ "blok": "Blok 11 — Kaloyan, utuh (1204–1207)",
+ "shots": [
+  {
+   "kode": "B11-01",
+   "cam": [
+    26.5,
+    42.2,
+    20
+   ],
+   "act": [
+    "Latin Empire",
+    "Second Bulgarian Empire",
+    "Republic of Venice"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      168,
+      40,
+      40
+     ],
+     "r"
+    ],
+    [
+     "BULGARIA",
+     25.6,
+     42.8,
+     [
+      60,
+      140,
+      70
+     ],
+     "l"
+    ],
+    [
+     "TARNOVO",
+     25.62,
+     43.08,
+     [
+      60,
+      140,
+      70
+     ],
+     "l"
+    ]
+   ],
+   "shields": [
+    [
+     "Baldwin",
+     28.2,
+     40.45,
+     [
+      [
+       168,
+       40,
+       40
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ],
+    [
+     "Kaloyan",
+     24.6,
+     43.55,
+     [
+      [
+       60,
+       140,
+       70
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ]
+   ],
+   "legend": [
+    "Territory wash = ruler",
+    "Shield = ruler / leader",
+    "City pin = named place"
+   ]
+  },
+  {
+   "kode": "B11-02",
+   "cam": [
+    25.2,
+    42.2,
+    20
+   ],
+   "act": [
+    "Latin Empire",
+    "Second Bulgarian Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "BULGARIA",
+     25.6,
+     42.8,
+     [
+      60,
+      140,
+      70
+     ],
+     "r"
+    ],
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      168,
+      40,
+      40
+     ],
+     "r"
+    ],
+    [
+     "TARNOVO",
+     25.62,
+     43.08,
+     [
+      60,
+      140,
+      70
+     ],
+     "l"
+    ]
+   ],
+   "panel": "still",
+   "caption": "1204 — Kaloyan offers an alliance",
+   "shields": [
+    [
+     "Kaloyan",
+     24.6,
+     43.55,
+     [
+      [
+       60,
+       140,
+       70
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ],
+    [
+     "Baldwin",
+     28.2,
+     40.45,
+     [
+      [
+       168,
+       40,
+       40
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ]
+  },
+  {
+   "kode": "B11-03",
+   "cam": [
+    26.2,
+    41.9,
+    18
+   ],
+   "act": [
+    "Byzantine Empire",
+    "Second Bulgarian Empire"
+   ],
+   "grey": [
+    "Second Bulgarian Empire"
+   ],
+   "pins": [
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      122,
+      52,
+      132
+     ],
+     "r"
+    ],
+    [
+     "BULGARIA",
+     25.6,
+     42.8,
+     [
+      60,
+      140,
+      70
+     ],
+     "l"
+    ]
+   ],
+   "panel": "still",
+   "caption": "Years before — Kaloyan, hostage in Constantinople",
+   "shields": [
+    [
+     "Kaloyan",
+     27.9,
+     41.75,
+     [
+      [
+       60,
+       140,
+       70
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ]
+   ]
+  },
+  {
+   "kode": "B11-04",
+   "cam": [
+    26.5,
+    42.2,
+    20
+   ],
+   "act": [
+    "Latin Empire",
+    "Second Bulgarian Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      168,
+      40,
+      40
+     ],
+     "r"
+    ],
+    [
+     "BULGARIA",
+     25.6,
+     42.8,
+     [
+      60,
+      140,
+      70
+     ],
+     "l"
+    ],
+    [
+     "THRACE",
+     26.8,
+     41.9,
+     [
+      168,
+      40,
+      40
+     ],
+     "r"
+    ]
+   ],
+   "hatch": "thrace-claim",
+   "shields": [
+    [
+     "Baldwin",
+     28.2,
+     40.45,
+     [
+      [
+       168,
+       40,
+       40
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ],
+    [
+     "Kaloyan",
+     24.6,
+     43.55,
+     [
+      [
+       60,
+       140,
+       70
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ]
+   ],
+   "legend": [
+    "Hatching = disputed / claimed"
+   ]
+  },
+  {
+   "kode": "B11-05",
+   "cam": [
+    26.9,
+    41.9,
+    12
+   ],
+   "act": [
+    "Latin Empire",
+    "Second Bulgarian Empire",
+    "Byzantine Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "ADRIANOPLE",
+     26.56,
+     41.68,
+     [
+      122,
+      52,
+      132
+     ],
+     "l"
+    ],
+    [
+     "THRACE",
+     26.8,
+     41.9,
+     [
+      122,
+      52,
+      132
+     ],
+     "r"
+    ],
+    [
+     "ARCADIOPOLIS",
+     27.35,
+     41.41,
+     [
+      122,
+      52,
+      132
+     ],
+     "r"
+    ],
+    [
+     "TARNOVO",
+     25.62,
+     43.08,
+     [
+      60,
+      140,
+      70
+     ],
+     "l"
+    ]
+   ],
+   "route": [
+    "land",
+    [
+     [
+      26.56,
+      41.68
+     ],
+     [
+      26.0,
+      42.1
+     ],
+     [
+      25.63,
+      42.43
+     ],
+     [
+      25.39,
+      42.62
+     ],
+     [
+      25.32,
+      42.76
+     ],
+     [
+      25.32,
+      42.87
+     ],
+     [
+      25.62,
+      43.08
+     ]
+    ]
+   ],
+   "legend": [
+    "Arrow = land route"
+   ],
+   "catatan": "belum pasti: urutan bangkitnya kota-kota Thrace skematis, bukan urutan tanggal yang bersumber"
+  },
+  {
+   "kode": "B11-06",
+   "cam": [
+    27.6,
+    41.5,
+    12
+   ],
+   "act": [
+    "Latin Empire",
+    "Republic of Venice",
+    "Second Bulgarian Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "ADRIANOPLE",
+     26.56,
+     41.68,
+     [
+      60,
+      140,
+      70
+     ],
+     "l"
+    ],
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      168,
+      40,
+      40
+     ],
+     "r"
+    ]
+   ],
+   "route": [
+    "march",
+    [
+     [
+      28.98,
+      41.01
+     ],
+     [
+      28.2,
+      41.05
+     ],
+     [
+      27.5,
+      41.35
+     ],
+     [
+      27.0,
+      41.55
+     ],
+     [
+      26.56,
+      41.68
+     ]
+    ]
+   ],
+   "shields": [
+    [
+     "Baldwin",
+     28.45,
+     41.55,
+     [
+      [
+       168,
+       40,
+       40
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ],
+    [
+     "Louis of Blois",
+     27.85,
+     41.75,
+     [
+      [
+       34,
+       74,
+       168
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ],
+    [
+     "Dandolo",
+     29.35,
+     40.55,
+     [
+      [
+       190,
+       84,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ]
+   ]
+  },
+  {
+   "kode": "B11-07",
+   "cam": [
+    25.9,
+    41.72,
+    6
+   ],
+   "act": [
+    "Latin Empire",
+    "Second Bulgarian Empire",
+    "Cumans"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "ADRIANOPLE",
+     26.56,
+     41.68,
+     [
+      60,
+      140,
+      70
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "Adrianople, 1205 — the Cumans flee",
+   "siege": true,
+   "shields": [
+    [
+     "Baldwin",
+     26.15,
+     41.35,
+     [
+      [
+       168,
+       40,
+       40
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ],
+    [
+     "Kaloyan",
+     25.85,
+     42.05,
+     [
+      [
+       60,
+       140,
+       70
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ]
+   ],
+   "legend": [
+    "1 block = 1 company"
+   ],
+   "catatan": "belum pasti: nama polity Cumans tidak ada padanan persis di daftar Cliopatria; posisi blok pertempuran skematis"
+  },
+  {
+   "kode": "B11-08",
+   "cam": [
+    26.1,
+    41.7,
+    6
+   ],
+   "act": [
+    "Latin Empire",
+    "Second Bulgarian Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "ADRIANOPLE",
+     26.56,
+     41.68,
+     [
+      60,
+      140,
+      70
+     ],
+     "r"
+    ]
+   ],
+   "forbid": true,
+   "shields": [
+    [
+     "Baldwin",
+     26.05,
+     41.35,
+     [
+      [
+       168,
+       40,
+       40
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ],
+    [
+     "Louis of Blois",
+     26.35,
+     41.95,
+     [
+      [
+       34,
+       74,
+       168
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ]
+  },
+  {
+   "kode": "B11-09",
+   "cam": [
+    25.95,
+    41.72,
+    6
+   ],
+   "act": [
+    "Latin Empire",
+    "Second Bulgarian Empire",
+    "Cumans"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "ADRIANOPLE",
+     26.56,
+     41.68,
+     [
+      60,
+      140,
+      70
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Louis of Blois",
+     26.1,
+     42.0,
+     [
+      [
+       34,
+       74,
+       168
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ],
+    [
+     "Baldwin",
+     25.8,
+     41.4,
+     [
+      [
+       168,
+       40,
+       40
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ],
+    [
+     "Kaloyan",
+     25.55,
+     42.05,
+     [
+      [
+       60,
+       140,
+       70
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ]
+   ],
+   "catatan": "belum pasti: nama polity Cumans tidak ada padanan persis di daftar Cliopatria; posisi blok pertempuran skematis"
+  },
+  {
+   "kode": "B11-10",
+   "cam": [
+    25.9,
+    41.72,
+    6
+   ],
+   "act": [
+    "Latin Empire",
+    "Second Bulgarian Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "ADRIANOPLE",
+     26.56,
+     41.68,
+     [
+      60,
+      140,
+      70
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "Adrianople, 1205 — Louis will not leave",
+   "shields": [
+    [
+     "Louis of Blois",
+     26.1,
+     42.0,
+     [
+      [
+       34,
+       74,
+       168
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ],
+    [
+     "Baldwin",
+     25.8,
+     41.4,
+     [
+      [
+       168,
+       40,
+       40
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ]
+  },
+  {
+   "kode": "B11-11",
+   "cam": [
+    26.0,
+    41.72,
+    6
+   ],
+   "act": [
+    "Latin Empire",
+    "Second Bulgarian Empire",
+    "Cumans"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "ADRIANOPLE",
+     26.56,
+     41.68,
+     [
+      60,
+      140,
+      70
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Kaloyan",
+     25.85,
+     42.05,
+     [
+      [
+       60,
+       140,
+       70
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ],
+    [
+     "Baldwin",
+     26.15,
+     41.35,
+     [
+      [
+       168,
+       40,
+       40
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ],
+   "catatan": "belum pasti: nama polity Cumans tidak ada padanan persis di daftar Cliopatria; posisi blok pertempuran skematis"
+  },
+  {
+   "kode": "B11-12",
+   "cam": [
+    26.2,
+    41.6,
+    8
+   ],
+   "act": [
+    "Latin Empire",
+    "Second Bulgarian Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "ADRIANOPLE",
+     26.56,
+     41.68,
+     [
+      60,
+      140,
+      70
+     ],
+     "r"
+    ],
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      168,
+      40,
+      40
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Louis of Blois",
+     26.1,
+     42.05,
+     [
+      [
+       34,
+       74,
+       168
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ]
+  },
+  {
+   "kode": "B11-13",
+   "cam": [
+    25.9,
+    41.72,
+    6
+   ],
+   "act": [
+    "Latin Empire",
+    "Second Bulgarian Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "ADRIANOPLE",
+     26.56,
+     41.68,
+     [
+      60,
+      140,
+      70
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "1205 — Baldwin taken alive",
+   "shields": [
+    [
+     "Baldwin",
+     26.15,
+     41.35,
+     [
+      [
+       168,
+       40,
+       40
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ],
+    [
+     "Kaloyan",
+     25.85,
+     42.05,
+     [
+      [
+       60,
+       140,
+       70
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ]
+   ]
+  },
+  {
+   "kode": "B11-14",
+   "cam": [
+    26.0,
+    42.4,
+    15
+   ],
+   "act": [
+    "Second Bulgarian Empire",
+    "Latin Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "ADRIANOPLE",
+     26.56,
+     41.68,
+     [
+      60,
+      140,
+      70
+     ],
+     "r"
+    ],
+    [
+     "TARNOVO",
+     25.62,
+     43.08,
+     [
+      60,
+      140,
+      70
+     ],
+     "l"
+    ]
+   ],
+   "route": [
+    "land",
+    [
+     [
+      26.56,
+      41.68
+     ],
+     [
+      26.0,
+      42.1
+     ],
+     [
+      25.63,
+      42.43
+     ],
+     [
+      25.39,
+      42.62
+     ],
+     [
+      25.32,
+      42.76
+     ],
+     [
+      25.32,
+      42.87
+     ],
+     [
+      25.62,
+      43.08
+     ]
+    ]
+   ],
+   "shields": [
+    [
+     "Baldwin",
+     26.9,
+     42.55,
+     [
+      [
+       168,
+       40,
+       40
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ],
+   "catatan": "belum pasti: trase persis perjalanan tawanan Baldwin ke Tarnovo tidak diketahui; rute lewat koridor Shipka"
+  },
+  {
+   "kode": "B11-15",
+   "cam": [
+    27.0,
+    41.8,
+    24
+   ],
+   "act": [
+    "Latin Empire",
+    "Second Bulgarian Empire",
+    "Nicaean Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "BULGARIA",
+     25.6,
+     42.8,
+     [
+      60,
+      140,
+      70
+     ],
+     "l"
+    ],
+    [
+     "NICAEA",
+     29.72,
+     40.43,
+     [
+      96,
+      64,
+      150
+     ],
+     "r"
+    ],
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      168,
+      40,
+      40
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Kaloyan",
+     24.6,
+     43.55,
+     [
+      [
+       60,
+       140,
+       70
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ]
+   ]
+  },
+  {
+   "kode": "B11-16",
+   "cam": [
+    27.2,
+    41.5,
+    18
+   ],
+   "act": [
+    "Latin Empire",
+    "Republic of Venice"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      168,
+      40,
+      40
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "Constantinople, 1205 — Dandolo dies",
+   "shields": [
+    [
+     "Dandolo",
+     28.2,
+     40.5,
+     [
+      [
+       190,
+       84,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ]
+   ]
+  },
+  {
+   "kode": "B11-17",
+   "cam": [
+    21.6,
+    41.3,
+    18
+   ],
+   "act": [
+    "Kingdom of Thessalonica",
+    "Second Bulgarian Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "THESSALONICA",
+     22.94,
+     40.64,
+     [
+      190,
+      90,
+      60
+     ],
+     "r"
+    ],
+    [
+     "BULGARIA",
+     25.6,
+     42.8,
+     [
+      60,
+      140,
+      70
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "September 1207 — Boniface ambushed",
+   "shields": [
+    [
+     "Boniface",
+     22.2,
+     39.95,
+     [
+      [
+       190,
+       90,
+       60
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ],
+   "catatan": "belum pasti: lokasi persis penyergapan Boniface tidak ditandai; pin hanya Thessalonica"
+  },
+  {
+   "kode": "B11-18",
+   "cam": [
+    25.3,
+    42.0,
+    24
+   ],
+   "act": [
+    "Latin Empire",
+    "Second Bulgarian Empire",
+    "Kingdom of Thessalonica",
+    "Republic of Venice"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "TARNOVO",
+     25.62,
+     43.08,
+     [
+      60,
+      140,
+      70
+     ],
+     "l"
+    ],
+    [
+     "THESSALONICA",
+     22.94,
+     40.64,
+     [
+      190,
+      90,
+      60
+     ],
+     "l"
+    ],
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      168,
+      40,
+      40
+     ],
+     "r"
+    ]
+   ],
+   "route": [
+    "land",
+    [
+     [
+      22.94,
+      40.64
+     ],
+     [
+      23.5,
+      41.6
+     ],
+     [
+      24.3,
+      42.3
+     ],
+     [
+      25.0,
+      42.7
+     ],
+     [
+      25.62,
+      43.08
+     ]
+    ]
+   ],
+   "shields": [
+    [
+     "Baldwin",
+     28.2,
+     40.45,
+     [
+      [
+       168,
+       40,
+       40
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ],
+    [
+     "Dandolo",
+     29.35,
+     41.55,
+     [
+      [
+       190,
+       84,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ],
+    [
+     "Boniface",
+     22.2,
+     39.95,
+     [
+      [
+       190,
+       90,
+       60
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ],
+   "catatan": "belum pasti: trase persis pengiriman kepala Boniface ke Kaloyan tidak diketahui"
+  },
+  {
+   "kode": "B11-19",
+   "cam": [
+    21.8,
+    41.2,
+    18
+   ],
+   "act": [
+    "Second Bulgarian Empire",
+    "Kingdom of Thessalonica"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "THESSALONICA",
+     22.94,
+     40.64,
+     [
+      190,
+      90,
+      60
+     ],
+     "r"
+    ]
+   ],
+   "panel": "still",
+   "caption": "Thessalonica, October 1207 — Kaloyan dies",
+   "siege": true,
+   "route": [
+    "march",
+    [
+     [
+      25.62,
+      43.08
+     ],
+     [
+      25.0,
+      42.7
+     ],
+     [
+      24.3,
+      42.3
+     ],
+     [
+      23.5,
+      41.6
+     ],
+     [
+      22.94,
+      40.64
+     ]
+    ]
+   ],
+   "shields": [
+    [
+     "Kaloyan",
+     23.8,
+     41.5,
+     [
+      [
+       60,
+       140,
+       70
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ]
+   ]
+  }
+ ]
+}

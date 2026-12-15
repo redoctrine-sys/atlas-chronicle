@@ -1,0 +1,1390 @@
+{
+ "blok": "Blok 7 — Inggris–Prancis I (1199–1203)",
+ "shots": [
+  {
+   "kode": "B7-01",
+   "cam": [
+    10,
+    44.5,
+    58
+   ],
+   "panel": "still",
+   "caption": "1199 — Richard the Lionheart dies",
+   "act": [
+    "Angevin Empire",
+    "Kingdom of England",
+    "Kingdom of France"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "CHÂLUS",
+     0.98,
+     45.66,
+     [
+      196,
+      84,
+      60
+     ],
+     "r"
+    ],
+    [
+     "JERUSALEM",
+     35.21,
+     31.77,
+     [
+      180,
+      160,
+      90
+     ],
+     "l"
+    ],
+    [
+     "ROME",
+     12.49,
+     41.89,
+     [
+      214,
+      178,
+      84
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Richard",
+     1.6,
+     46.4,
+     [
+      [
+       196,
+       84,
+       60
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ]
+   ],
+   "legend": [
+    "Territory wash = ruler",
+    "Shield = ruler / leader",
+    "City pin = named place"
+   ],
+   "world": true
+  },
+  {
+   "kode": "B7-02",
+   "cam": [
+    0,
+    49.3,
+    22
+   ],
+   "act": [
+    "Kingdom of England",
+    "Angevin Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "ENGLAND",
+     -1.2,
+     52.3,
+     [
+      178,
+      34,
+      52
+     ],
+     "l"
+    ],
+    [
+     "NORMANDY",
+     0.5,
+     49.1,
+     [
+      196,
+      84,
+      60
+     ],
+     "r"
+    ],
+    [
+     "ANJOU",
+     -0.55,
+     47.47,
+     [
+      196,
+      84,
+      60
+     ],
+     "l"
+    ]
+   ],
+   "shields": [
+    [
+     "John",
+     -0.13,
+     51.9,
+     [
+      [
+       178,
+       34,
+       52
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ]
+   ]
+  },
+  {
+   "kode": "B7-03",
+   "cam": [
+    0.8,
+    48.8,
+    22
+   ],
+   "act": [
+    "Kingdom of England",
+    "Angevin Empire",
+    "Kingdom of France"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "FRANCE",
+     3.2,
+     47.6,
+     [
+      34,
+      74,
+      168
+     ],
+     "r"
+    ],
+    [
+     "NORMANDY",
+     0.5,
+     49.1,
+     [
+      196,
+      84,
+      60
+     ],
+     "l"
+    ],
+    [
+     "PARIS",
+     2.35,
+     48.85,
+     [
+      34,
+      74,
+      168
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Philip",
+     3.4,
+     49.4,
+     [
+      [
+       34,
+       74,
+       168
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "fleur"
+    ],
+    [
+     "John",
+     0.6,
+     50.1,
+     [
+      [
+       196,
+       84,
+       60
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ]
+   ]
+  },
+  {
+   "kode": "B7-04",
+   "cam": [
+    -0.8,
+    48.4,
+    20
+   ],
+   "act": [
+    "Kingdom of France",
+    "Duchy of Brittany",
+    "Angevin Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "BRITTANY",
+     -2.9,
+     48.2,
+     [
+      70,
+      70,
+      78
+     ],
+     "l"
+    ],
+    [
+     "NORMANDY",
+     0.5,
+     49.1,
+     [
+      196,
+      84,
+      60
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Arthur",
+     -3.2,
+     48.9,
+     [
+      [
+       70,
+       70,
+       78
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ],
+    [
+     "Philip",
+     2.9,
+     49.5,
+     [
+      [
+       34,
+       74,
+       168
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "fleur"
+    ]
+   ],
+   "route": [
+    "land",
+    [
+     [
+      2.35,
+      48.85
+     ],
+     [
+      1.9,
+      49.0
+     ],
+     [
+      1.6,
+      49.1
+     ]
+    ]
+   ],
+   "catatan": "belum pasti: still opsional Arthur (S7-02) belum dibuat; panel tidak dipasang"
+  },
+  {
+   "kode": "B7-05",
+   "cam": [
+    2.2,
+    48.6,
+    14
+   ],
+   "panel": "still",
+   "caption": "Philip throws out Queen Ingeborg of Denmark",
+   "act": [
+    "Kingdom of France"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "PARIS",
+     2.35,
+     48.85,
+     [
+      34,
+      74,
+      168
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Philip",
+     3.3,
+     49.4,
+     [
+      [
+       34,
+       74,
+       168
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "fleur"
+    ]
+   ],
+   "card": "Ingeborg of Denmark"
+  },
+  {
+   "kode": "B7-06",
+   "cam": [
+    2.5,
+    47.8,
+    20
+   ],
+   "panel": "still",
+   "caption": "1200 — France under interdict, churches closed",
+   "act": [
+    "Papal States"
+   ],
+   "grey": [
+    "Kingdom of France"
+   ],
+   "pins": [
+    [
+     "FRANCE",
+     2.5,
+     47.6,
+     [
+      120,
+      118,
+      112
+     ],
+     "l"
+    ],
+    [
+     "PARIS",
+     2.35,
+     48.85,
+     [
+      120,
+      118,
+      112
+     ],
+     "r"
+    ]
+   ]
+  },
+  {
+   "kode": "B7-07",
+   "cam": [
+    0.2,
+    47.6,
+    26
+   ],
+   "act": [
+    "Kingdom of France",
+    "Angevin Empire",
+    "Kingdom of Castile"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "LE GOULET",
+     1.48,
+     49.09,
+     [
+      196,
+      84,
+      60
+     ],
+     "r"
+    ],
+    [
+     "CASTILE",
+     -3.7,
+     42.34,
+     [
+      150,
+      44,
+      84
+     ],
+     "l"
+    ],
+    [
+     "NORMANDY",
+     0.5,
+     49.1,
+     [
+      196,
+      84,
+      60
+     ],
+     "l"
+    ]
+   ],
+   "shields": [
+    [
+     "John",
+     0.4,
+     50.0,
+     [
+      [
+       196,
+       84,
+       60
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ],
+    [
+     "Philip",
+     3.2,
+     49.4,
+     [
+      [
+       34,
+       74,
+       168
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "fleur"
+    ]
+   ],
+   "route": [
+    "land",
+    [
+     [
+      -3.7,
+      42.34
+     ],
+     [
+      -1.5,
+      43.2
+     ],
+     [
+      -0.58,
+      44.84
+     ],
+     [
+      0.34,
+      46.58
+     ],
+     [
+      1.0,
+      48.2
+     ],
+     [
+      1.48,
+      49.09
+     ]
+    ]
+   ],
+   "catatan": "belum pasti: pin Le Goulet perkiraan dekat Vernon; rute darat Blanche dari Castile adalah koridor perkiraan"
+  },
+  {
+   "kode": "B7-08",
+   "cam": [
+    1.1,
+    49.12,
+    8
+   ],
+   "panel": "still",
+   "caption": "1200 — the wedding held on John's land",
+   "act": [
+    "Angevin Empire"
+   ],
+   "grey": [
+    "Kingdom of France"
+   ],
+   "pins": [
+    [
+     "PORT-MORT",
+     1.58,
+     49.18,
+     [
+      196,
+      84,
+      60
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Louis & Blanche",
+     1.95,
+     49.45,
+     [
+      [
+       34,
+       74,
+       168
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "fleur"
+    ]
+   ],
+   "catatan": "belum pasti: lokasi nikah Louis-Blanche (Port-Mort/Les Andelys) perlu cek sumber sebelum render"
+  },
+  {
+   "kode": "B7-09",
+   "cam": [
+    2.5,
+    47.8,
+    20
+   ],
+   "act": [
+    "Kingdom of France"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "FRANCE",
+     2.5,
+     47.6,
+     [
+      34,
+      74,
+      168
+     ],
+     "l"
+    ],
+    [
+     "PARIS",
+     2.35,
+     48.85,
+     [
+      34,
+      74,
+      168
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Philip",
+     3.5,
+     49.4,
+     [
+      [
+       34,
+       74,
+       168
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "fleur"
+    ]
+   ]
+  },
+  {
+   "kode": "B7-10",
+   "cam": [
+    0.0,
+    46.4,
+    16
+   ],
+   "panel": "still",
+   "caption": "John marries Isabella of Angoulême",
+   "act": [
+    "Angevin Empire",
+    "Kingdom of France"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "ANGOULÊME",
+     0.16,
+     45.65,
+     [
+      196,
+      84,
+      60
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "John",
+     1.1,
+     47.3,
+     [
+      [
+       196,
+       84,
+       60
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ],
+    [
+     "Philip",
+     3.2,
+     49.3,
+     [
+      [
+       34,
+       74,
+       168
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "fleur"
+    ]
+   ]
+  },
+  {
+   "kode": "B7-11",
+   "cam": [
+    1.2,
+    47.9,
+    18
+   ],
+   "act": [
+    "Kingdom of France",
+    "Angevin Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "LUSIGNAN",
+     0.12,
+     46.44,
+     [
+      196,
+      84,
+      60
+     ],
+     "l"
+    ],
+    [
+     "PARIS",
+     2.35,
+     48.85,
+     [
+      34,
+      74,
+      168
+     ],
+     "r"
+    ],
+    [
+     "ROUEN",
+     1.1,
+     49.44,
+     [
+      196,
+      84,
+      60
+     ],
+     "l"
+    ]
+   ],
+   "shields": [
+    [
+     "Philip",
+     3.4,
+     49.5,
+     [
+      [
+       34,
+       74,
+       168
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "fleur"
+    ],
+    [
+     "John",
+     0.3,
+     50.2,
+     [
+      [
+       196,
+       84,
+       60
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ]
+   ],
+   "route": [
+    "land",
+    [
+     [
+      0.12,
+      46.44
+     ],
+     [
+      0.8,
+      47.6
+     ],
+     [
+      1.6,
+      48.3
+     ],
+     [
+      2.35,
+      48.85
+     ]
+    ]
+   ],
+   "catatan": "belum pasti: posisi John saat dipanggil (pin Rouen) perkiraan"
+  },
+  {
+   "kode": "B7-12",
+   "cam": [
+    0.8,
+    48.2,
+    22
+   ],
+   "act": [
+    "Kingdom of France",
+    "Angevin Empire",
+    "Duchy of Brittany"
+   ],
+   "grey": [],
+   "hatch": "Normandy",
+   "pins": [
+    [
+     "NORMANDY",
+     0.5,
+     49.1,
+     [
+      196,
+      84,
+      60
+     ],
+     "l"
+    ],
+    [
+     "ANJOU",
+     -0.55,
+     47.47,
+     [
+      196,
+      84,
+      60
+     ],
+     "l"
+    ],
+    [
+     "POITOU",
+     0.34,
+     46.58,
+     [
+      196,
+      84,
+      60
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Philip",
+     3.4,
+     49.5,
+     [
+      [
+       34,
+       74,
+       168
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "fleur"
+    ],
+    [
+     "Arthur",
+     -3.0,
+     48.9,
+     [
+      [
+       70,
+       70,
+       78
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ],
+   "route": [
+    "land",
+    [
+     [
+      2.35,
+      48.85
+     ],
+     [
+      1.9,
+      49.0
+     ],
+     [
+      1.6,
+      49.1
+     ]
+    ]
+   ],
+   "legend": [
+    "Hatching = disputed / forfeit land"
+   ]
+  },
+  {
+   "kode": "B7-13",
+   "cam": [
+    0.05,
+    46.8,
+    5
+   ],
+   "panel": "still",
+   "caption": "1202 — Arthur besieges Eleanor at Mirebeau",
+   "act": [
+    "Angevin Empire",
+    "Duchy of Brittany"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "MIREBEAU",
+     0.17,
+     46.78,
+     [
+      196,
+      84,
+      60
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Arthur",
+     -0.35,
+     47.15,
+     [
+      [
+       70,
+       70,
+       78
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ],
+    [
+     "John",
+     0.75,
+     47.2,
+     [
+      [
+       196,
+       84,
+       60
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ],
+    [
+     "Eleanor",
+     0.55,
+     46.45,
+     [
+      [
+       196,
+       84,
+       60
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ]
+   ],
+   "route": [
+    "land",
+    [
+     [
+      0.2,
+      48.0
+     ],
+     [
+      0.1,
+      47.4
+     ],
+     [
+      0.17,
+      46.78
+     ]
+    ]
+   ],
+   "legend": [
+    "Block = company",
+    "Shield = leader"
+   ],
+   "siege": true
+  },
+  {
+   "kode": "B7-14",
+   "cam": [
+    -0.8,
+    48.6,
+    18
+   ],
+   "act": [
+    "Duchy of Brittany",
+    "Kingdom of France",
+    "Angevin Empire"
+   ],
+   "grey": [],
+   "hatch": "Normandy",
+   "pins": [
+    [
+     "ROUEN",
+     1.1,
+     49.44,
+     [
+      196,
+      84,
+      60
+     ],
+     "r"
+    ],
+    [
+     "BRITTANY",
+     -2.9,
+     48.2,
+     [
+      70,
+      70,
+      78
+     ],
+     "l"
+    ]
+   ],
+   "shields": [
+    [
+     "Philip",
+     3.2,
+     49.5,
+     [
+      [
+       34,
+       74,
+       168
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "fleur"
+    ]
+   ],
+   "catatan": "belum pasti: Arthur hilang April 1203; pin Rouen hanya penanda, lokasi pembunuhan tidak diklaim"
+  },
+  {
+   "kode": "B7-15",
+   "cam": [
+    0.8,
+    48.6,
+    20
+   ],
+   "act": [
+    "Kingdom of France",
+    "Angevin Empire",
+    "Papal States"
+   ],
+   "grey": [],
+   "hatch": "Normandy",
+   "pins": [
+    [
+     "NORMANDY",
+     0.5,
+     49.1,
+     [
+      196,
+      84,
+      60
+     ],
+     "l"
+    ],
+    [
+     "PARIS",
+     2.35,
+     48.85,
+     [
+      34,
+      74,
+      168
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Philip",
+     3.4,
+     49.5,
+     [
+      [
+       34,
+       74,
+       168
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "fleur"
+    ]
+   ],
+   "card": "Over a marriage, he had bent. Over Normandy, he would not."
+  },
+  {
+   "kode": "B7-16",
+   "cam": [
+    1.3,
+    49.3,
+    7
+   ],
+   "act": [
+    "Kingdom of France",
+    "Angevin Empire"
+   ],
+   "grey": [],
+   "hatch": "Normandy",
+   "pins": [
+    [
+     "CHÂTEAU GAILLARD",
+     1.4,
+     49.24,
+     [
+      196,
+      84,
+      60
+     ],
+     "r"
+    ],
+    [
+     "ROUEN",
+     1.1,
+     49.44,
+     [
+      196,
+      84,
+      60
+     ],
+     "l"
+    ]
+   ],
+   "shields": [
+    [
+     "Philip",
+     2.2,
+     49.7,
+     [
+      [
+       34,
+       74,
+       168
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "fleur"
+    ],
+    [
+     "Roger de Lacy",
+     0.75,
+     48.95,
+     [
+      [
+       196,
+       84,
+       60
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ]
+   ],
+   "route": [
+    "land",
+    [
+     [
+      2.35,
+      48.85
+     ],
+     [
+      1.72,
+      49.0
+     ],
+     [
+      1.48,
+      49.09
+     ],
+     [
+      1.4,
+      49.24
+     ]
+    ]
+   ],
+   "siege": true
+  },
+  {
+   "kode": "B7-17",
+   "cam": [
+    1.3,
+    49.26,
+    4.5
+   ],
+   "panel": "still",
+   "caption": "1203-1204 — the useless mouths driven out",
+   "act": [
+    "Kingdom of France",
+    "Angevin Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "CHÂTEAU GAILLARD",
+     1.4,
+     49.24,
+     [
+      196,
+      84,
+      60
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Philip",
+     2.0,
+     49.55,
+     [
+      [
+       34,
+       74,
+       168
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "fleur"
+    ],
+    [
+     "Roger de Lacy",
+     0.85,
+     49.0,
+     [
+      [
+       196,
+       84,
+       60
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ]
+   ],
+   "siege": true
+  },
+  {
+   "kode": "B7-18",
+   "cam": [
+    1.3,
+    49.26,
+    4.5
+   ],
+   "act": [
+    "Kingdom of France",
+    "Angevin Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "CHÂTEAU GAILLARD",
+     1.4,
+     49.24,
+     [
+      196,
+      84,
+      60
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Philip",
+     2.0,
+     49.55,
+     [
+      [
+       34,
+       74,
+       168
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "fleur"
+    ]
+   ],
+   "siege": true
+  },
+  {
+   "kode": "B7-19",
+   "cam": [
+    1.3,
+    49.26,
+    4.5
+   ],
+   "act": [
+    "Kingdom of France",
+    "Angevin Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "CHÂTEAU GAILLARD",
+     1.4,
+     49.24,
+     [
+      196,
+      84,
+      60
+     ],
+     "r"
+    ]
+   ],
+   "siege": true,
+   "catatan": "belum pasti: still opsional warga kelaparan (S7-08) belum dibuat; panel tidak dipasang"
+  }
+ ]
+}

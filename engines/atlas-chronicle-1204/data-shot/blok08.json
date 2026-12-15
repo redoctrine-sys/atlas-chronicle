@@ -1,0 +1,1485 @@
+{
+ "blok": "Blok 8 — Kota jatuh (1204–1205)",
+ "shots": [
+  {
+   "kode": "B8-01",
+   "cam": [
+    27.5,
+    41.2,
+    16
+   ],
+   "act": [
+    "Byzantine Empire",
+    "Republic of Venice"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      122,
+      52,
+      132
+     ],
+     "r"
+    ],
+    [
+     "CRUSADER CAMP",
+     28.96,
+     41.04,
+     [
+      190,
+      84,
+      44
+     ],
+     "l"
+    ]
+   ],
+   "shields": [
+    [
+     "Mourtzouphlos",
+     29.4,
+     41.4,
+     [
+      [
+       122,
+       52,
+       132
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "eagle"
+    ],
+    [
+     "Dandolo",
+     28.3,
+     41.45,
+     [
+      [
+       190,
+       84,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ]
+   ],
+   "legend": [
+    "Territory wash = ruler",
+    "Shield = ruler / leader"
+   ]
+  },
+  {
+   "kode": "B8-02",
+   "cam": [
+    28.9,
+    41.03,
+    5
+   ],
+   "act": [
+    "Byzantine Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      122,
+      52,
+      132
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Mourtzouphlos",
+     29.25,
+     41.25,
+     [
+      [
+       122,
+       52,
+       132
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "eagle"
+    ]
+   ]
+  },
+  {
+   "kode": "B8-03",
+   "cam": [
+    28.9,
+    41.03,
+    8
+   ],
+   "act": [
+    "Byzantine Empire",
+    "Republic of Venice"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      122,
+      52,
+      132
+     ],
+     "r"
+    ],
+    [
+     "CRUSADER CAMP",
+     28.96,
+     41.04,
+     [
+      190,
+      84,
+      44
+     ],
+     "l"
+    ]
+   ],
+   "shields": [
+    [
+     "Crusaders",
+     28.55,
+     41.3,
+     [
+      [
+       146,
+       64,
+       110
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ],
+    [
+     "Dandolo",
+     29.25,
+     41.3,
+     [
+      [
+       190,
+       84,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ]
+   ],
+   "route": [
+    "sea",
+    [
+     [
+      28.96,
+      41.04
+     ],
+     [
+      28.975,
+      41.02
+     ],
+     [
+      28.98,
+      41.01
+     ]
+    ]
+   ]
+  },
+  {
+   "kode": "B8-04",
+   "cam": [
+    28.7,
+    41.1,
+    12
+   ],
+   "act": [
+    "Republic of Venice",
+    "Byzantine Empire"
+   ],
+   "grey": [],
+   "hatch": "Byzantine Empire",
+   "pins": [
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      122,
+      52,
+      132
+     ],
+     "r"
+    ],
+    [
+     "CRUSADER CAMP",
+     28.96,
+     41.04,
+     [
+      190,
+      84,
+      44
+     ],
+     "l"
+    ]
+   ],
+   "shields": [
+    [
+     "Dandolo",
+     28.4,
+     41.4,
+     [
+      [
+       190,
+       84,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ],
+    [
+     "Boniface",
+     29.3,
+     41.4,
+     [
+      [
+       120,
+       90,
+       160
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ],
+   "legend": [
+    "Hatching = planned partition, not yet held"
+   ],
+   "card": "March 1204: conquer and divide the empire"
+  },
+  {
+   "kode": "B8-05",
+   "cam": [
+    28.9,
+    41.03,
+    6
+   ],
+   "act": [
+    "Republic of Venice",
+    "Byzantine Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      122,
+      52,
+      132
+     ],
+     "r"
+    ],
+    [
+     "CRUSADER CAMP",
+     28.96,
+     41.04,
+     [
+      190,
+      84,
+      44
+     ],
+     "l"
+    ]
+   ],
+   "route": [
+    "sea",
+    [
+     [
+      28.96,
+      41.04
+     ],
+     [
+      28.98,
+      41.02
+     ],
+     [
+      28.99,
+      41.012
+     ]
+    ]
+   ],
+   "legend": [
+    "Cog = Venetian fleet carrying crusaders"
+   ],
+   "cogs": true,
+   "siege": true
+  },
+  {
+   "kode": "B8-06",
+   "cam": [
+    28.85,
+    41.05,
+    8
+   ],
+   "panel": "still",
+   "caption": "Innocent had forbidden attacks on Christians",
+   "act": [
+    "Republic of Venice",
+    "Byzantine Empire",
+    "Papal States"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "CRUSADER CAMP",
+     28.96,
+     41.04,
+     [
+      190,
+      84,
+      44
+     ],
+     "l"
+    ],
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      122,
+      52,
+      132
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Innocent III",
+     28.45,
+     41.35,
+     [
+      [
+       214,
+       178,
+       84
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ],
+   "forbid": true
+  },
+  {
+   "kode": "B8-07",
+   "cam": [
+    28.9,
+    41.03,
+    6
+   ],
+   "panel": "still",
+   "caption": "12 April 1204 — a north wind drives the ships in",
+   "act": [
+    "Republic of Venice",
+    "Byzantine Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      122,
+      52,
+      132
+     ],
+     "r"
+    ]
+   ],
+   "route": [
+    "sea",
+    [
+     [
+      28.95,
+      41.045
+     ],
+     [
+      28.97,
+      41.025
+     ],
+     [
+      28.985,
+      41.015
+     ]
+    ]
+   ],
+   "siege": true
+  },
+  {
+   "kode": "B8-08",
+   "cam": [
+    28.88,
+    41.03,
+    4
+   ],
+   "panel": "still",
+   "caption": "Aleaumes goes in first, on hands and knees",
+   "act": [
+    "Republic of Venice",
+    "Byzantine Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "BLACHERNAE GATE",
+     28.94,
+     41.03,
+     [
+      146,
+      64,
+      110
+     ],
+     "l"
+    ]
+   ],
+   "shields": [
+    [
+     "Crusaders",
+     28.7,
+     41.18,
+     [
+      [
+       146,
+       64,
+       110
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ]
+   ],
+   "siege": true,
+   "catatan": "belum pasti: gerbang persis yang dibuka Aleaumes perkiraan di tembok laut dekat Blachernae"
+  },
+  {
+   "kode": "B8-09",
+   "cam": [
+    28.88,
+    41.03,
+    4
+   ],
+   "act": [
+    "Republic of Venice",
+    "Byzantine Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "BLACHERNAE GATE",
+     28.94,
+     41.03,
+     [
+      146,
+      64,
+      110
+     ],
+     "l"
+    ]
+   ],
+   "route": [
+    "land",
+    [
+     [
+      28.935,
+      41.032
+     ],
+     [
+      28.945,
+      41.03
+     ]
+    ]
+   ],
+   "siege": true
+  },
+  {
+   "kode": "B8-10",
+   "cam": [
+    28.88,
+    41.03,
+    6
+   ],
+   "act": [
+    "Latin Empire",
+    "Byzantine Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "BLACHERNAE",
+     28.94,
+     41.03,
+     [
+      146,
+      64,
+      110
+     ],
+     "l"
+    ],
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      122,
+      52,
+      132
+     ],
+     "r"
+    ]
+   ]
+  },
+  {
+   "kode": "B8-11",
+   "cam": [
+    28.6,
+    41.1,
+    10
+   ],
+   "act": [
+    "Byzantine Empire",
+    "Latin Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      122,
+      52,
+      132
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Mourtzouphlos",
+     28.1,
+     41.35,
+     [
+      [
+       122,
+       52,
+       132
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "eagle"
+    ]
+   ],
+   "route": [
+    "land",
+    [
+     [
+      28.98,
+      41.01
+     ],
+     [
+      28.25,
+      41.07
+     ],
+     [
+      27.4,
+      41.25
+     ]
+    ]
+   ]
+  },
+  {
+   "kode": "B8-12",
+   "cam": [
+    28.9,
+    41.03,
+    7
+   ],
+   "act": [
+    "Latin Empire",
+    "Republic of Venice"
+   ],
+   "grey": [
+    "Byzantine Empire"
+   ],
+   "pins": [
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      146,
+      64,
+      110
+     ],
+     "r"
+    ]
+   ]
+  },
+  {
+   "kode": "B8-13",
+   "cam": [
+    28.5,
+    41.08,
+    10
+   ],
+   "panel": "still",
+   "caption": "A Venetian wine merchant smuggles a Greek family out",
+   "act": [
+    "Byzantine Empire",
+    "Latin Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      122,
+      52,
+      132
+     ],
+     "r"
+    ],
+    [
+     "SELYMBRIA",
+     28.25,
+     41.07,
+     [
+      122,
+      52,
+      132
+     ],
+     "l"
+    ]
+   ],
+   "route": [
+    "land",
+    [
+     [
+      28.98,
+      41.01
+     ],
+     [
+      28.6,
+      41.05
+     ],
+     [
+      28.25,
+      41.07
+     ]
+    ]
+   ]
+  },
+  {
+   "kode": "B8-14",
+   "cam": [
+    27.8,
+    41.15,
+    10
+   ],
+   "act": [
+    "Byzantine Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "THRACE",
+     27.9,
+     41.12,
+     [
+      122,
+      52,
+      132
+     ],
+     "r"
+    ]
+   ],
+   "catatan": "belum pasti: lokasi petani di jalan Thrace perkiraan"
+  },
+  {
+   "kode": "B8-15",
+   "cam": [
+    27.8,
+    41.15,
+    10
+   ],
+   "panel": "still",
+   "caption": "Niketas Choniates wrote it all down",
+   "act": [
+    "Byzantine Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "NIKETAS CHONIATES",
+     27.9,
+     41.12,
+     [
+      122,
+      52,
+      132
+     ],
+     "r"
+    ]
+   ],
+   "catatan": "belum pasti: posisi keluarga Choniates di jalan Thrace perkiraan"
+  },
+  {
+   "kode": "B8-16",
+   "cam": [
+    20.5,
+    42.5,
+    32
+   ],
+   "act": [
+    "Republic of Venice",
+    "Latin Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      146,
+      64,
+      110
+     ],
+     "r"
+    ],
+    [
+     "VENICE",
+     12.34,
+     45.44,
+     [
+      190,
+      84,
+      44
+     ],
+     "l"
+    ]
+   ],
+   "route": [
+    "plan",
+    [
+     [
+      28.9,
+      41.0
+     ],
+     [
+      28.45,
+      40.9
+     ],
+     [
+      27.7,
+      40.7
+     ],
+     [
+      26.9,
+      40.4
+     ],
+     [
+      26.55,
+      40.15
+     ],
+     [
+      26.4,
+      39.9
+     ],
+     [
+      25.8,
+      38.8
+     ],
+     [
+      24.5,
+      37.6
+     ],
+     [
+      23.6,
+      36.55
+     ],
+     [
+      22.3,
+      36.5
+     ],
+     [
+      21.3,
+      37.2
+     ],
+     [
+      20.3,
+      38.3
+     ],
+     [
+      19.0,
+      39.9
+     ],
+     [
+      19.4,
+      40.6
+     ],
+     [
+      18.5,
+      42.0
+     ],
+     [
+      16.5,
+      43.2
+     ],
+     [
+      15.23,
+      44.12
+     ],
+     [
+      14.35,
+      44.18
+     ],
+     [
+      13.35,
+      44.95
+     ],
+     [
+      12.34,
+      45.44
+     ]
+    ]
+   ],
+   "card": "50,000 marks to Venice — a new bill; old ship debt settled 1203"
+  },
+  {
+   "kode": "B8-17",
+   "cam": [
+    20,
+    40,
+    70
+   ],
+   "act": [
+    "Latin Empire",
+    "Republic of Venice"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      146,
+      64,
+      110
+     ],
+     "r"
+    ],
+    [
+     "JERUSALEM",
+     35.21,
+     31.77,
+     [
+      180,
+      160,
+      90
+     ],
+     "l"
+    ],
+    [
+     "VENICE",
+     12.34,
+     45.44,
+     [
+      190,
+      84,
+      44
+     ],
+     "l"
+    ]
+   ],
+   "world": true
+  },
+  {
+   "kode": "B8-18",
+   "cam": [
+    28.7,
+    41.1,
+    12
+   ],
+   "act": [
+    "Latin Empire",
+    "Republic of Venice",
+    "County of Flanders"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      146,
+      64,
+      110
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Baldwin of Flanders",
+     29.4,
+     41.45,
+     [
+      [
+       70,
+       110,
+       180
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ],
+    [
+     "Boniface",
+     28.35,
+     41.45,
+     [
+      [
+       120,
+       90,
+       160
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ],
+    [
+     "Dandolo",
+     28.35,
+     40.75,
+     [
+      [
+       190,
+       84,
+       44
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "lion"
+    ]
+   ]
+  },
+  {
+   "kode": "B8-19",
+   "cam": [
+    27.2,
+    41.2,
+    16
+   ],
+   "act": [
+    "Byzantine Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      122,
+      52,
+      132
+     ],
+     "r"
+    ],
+    [
+     "ALEXIOS III'S CAMP",
+     25.8,
+     41.3,
+     [
+      122,
+      52,
+      132
+     ],
+     "l"
+    ]
+   ],
+   "shields": [
+    [
+     "Mourtzouphlos",
+     26.6,
+     41.7,
+     [
+      [
+       122,
+       52,
+       132
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "eagle"
+    ]
+   ],
+   "route": [
+    "land",
+    [
+     [
+      28.98,
+      41.01
+     ],
+     [
+      28.25,
+      41.07
+     ],
+     [
+      27.0,
+      41.2
+     ],
+     [
+      25.8,
+      41.3
+     ]
+    ]
+   ],
+   "catatan": "belum pasti: lokasi kamp Alexios III di Thrace perkiraan"
+  },
+  {
+   "kode": "B8-20",
+   "cam": [
+    26.4,
+    41.25,
+    12
+   ],
+   "act": [
+    "Byzantine Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "ALEXIOS III'S CAMP",
+     25.8,
+     41.3,
+     [
+      122,
+      52,
+      132
+     ],
+     "l"
+    ]
+   ],
+   "shields": [
+    [
+     "Alexios III",
+     25.4,
+     41.7,
+     [
+      [
+       122,
+       52,
+       132
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "eagle"
+    ],
+    [
+     "Mourtzouphlos",
+     26.3,
+     41.7,
+     [
+      [
+       122,
+       52,
+       132
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "eagle"
+    ]
+   ],
+   "catatan": "belum pasti: lokasi kamp Alexios III di Thrace perkiraan"
+  },
+  {
+   "kode": "B8-21",
+   "cam": [
+    28.9,
+    41.03,
+    6
+   ],
+   "act": [
+    "Latin Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "COLUMN",
+     28.96,
+     41.01,
+     [
+      146,
+      64,
+      110
+     ],
+     "l"
+    ],
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      146,
+      64,
+      110
+     ],
+     "r"
+    ]
+   ],
+   "catatan": "belum pasti: kolom persis tempat Mourtzouphlos dilempar perkiraan di pusat kota"
+  },
+  {
+   "kode": "B8-22",
+   "cam": [
+    27,
+    40.5,
+    36
+   ],
+   "act": [
+    "Latin Empire",
+    "Nicaean Empire",
+    "Despotate of Epirus",
+    "Empire of Trebizond"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      146,
+      64,
+      110
+     ],
+     "r"
+    ],
+    [
+     "NICAEA",
+     29.72,
+     40.43,
+     [
+      96,
+      64,
+      150
+     ],
+     "r"
+    ],
+    [
+     "ARTA",
+     20.99,
+     39.16,
+     [
+      70,
+      120,
+      90
+     ],
+     "l"
+    ],
+    [
+     "TREBIZOND",
+     39.72,
+     41.0,
+     [
+      44,
+      96,
+      160
+     ],
+     "r"
+    ]
+   ],
+   "shields": [
+    [
+     "Latin Empire",
+     27.5,
+     42.3,
+     [
+      [
+       146,
+       64,
+       110
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "cross"
+    ],
+    [
+     "Nicaea",
+     31.2,
+     39.6,
+     [
+      [
+       96,
+       64,
+       150
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "eagle"
+    ],
+    [
+     "Epirus",
+     19.6,
+     40.2,
+     [
+      [
+       70,
+       120,
+       90
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "eagle"
+    ],
+    [
+     "Trebizond",
+     38.2,
+     42.2,
+     [
+      [
+       44,
+       96,
+       160
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "eagle"
+    ]
+   ]
+  },
+  {
+   "kode": "B8-23",
+   "cam": [
+    29.3,
+    40.6,
+    14
+   ],
+   "panel": "still",
+   "caption": "1205 — Theodore Laskaris takes the imperial title",
+   "act": [
+    "Nicaean Empire",
+    "Latin Empire"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "NICAEA",
+     29.72,
+     40.43,
+     [
+      96,
+      64,
+      150
+     ],
+     "r"
+    ],
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      146,
+      64,
+      110
+     ],
+     "l"
+    ]
+   ],
+   "shields": [
+    [
+     "Theodore Laskaris",
+     30.6,
+     41.1,
+     [
+      [
+       96,
+       64,
+       150
+      ],
+      [
+       252,
+       242,
+       222
+      ]
+     ],
+     "eagle"
+    ]
+   ]
+  },
+  {
+   "kode": "B8-24",
+   "cam": [
+    28,
+    41,
+    58
+   ],
+   "act": [
+    "Latin Empire",
+    "Nicaean Empire",
+    "Despotate of Epirus",
+    "Empire of Trebizond"
+   ],
+   "grey": [],
+   "pins": [
+    [
+     "CONSTANTINOPLE",
+     28.98,
+     41.01,
+     [
+      146,
+      64,
+      110
+     ],
+     "r"
+    ],
+    [
+     "NICAEA",
+     29.72,
+     40.43,
+     [
+      96,
+      64,
+      150
+     ],
+     "r"
+    ],
+    [
+     "TREBIZOND",
+     39.72,
+     41.0,
+     [
+      44,
+      96,
+      160
+     ],
+     "r"
+    ],
+    [
+     "ARTA",
+     20.99,
+     39.16,
+     [
+      70,
+      120,
+      90
+     ],
+     "l"
+    ]
+   ],
+   "world": true
+  }
+ ]
+}
