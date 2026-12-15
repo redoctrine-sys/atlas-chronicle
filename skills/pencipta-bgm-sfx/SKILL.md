@@ -3,7 +3,9 @@ name: pencipta-bgm-sfx
 description: Memilih musik latar (bed) dan efek suara (SFX) untuk produksi video — dokumenter, klip kasus clipper (K1–K7), dan format stickman. Berdiri di atas doktrin musik/SFX clipper-ultimate (references/musik-sfx.md, lock #38–#44) sebagai gerbang lisensi yang tidak bisa ditawar: masukannya naskah/daftar beat + kasus produksi, keluarannya dokumen keputusan bgm-sfx-<slug>.md (keputusan perlu/tidak, daftar cue dari beat, trek bed terpilih, catatan lisensi per aset) + blok musik/sfx di production.json, siap dipakai tahap perakitan. Memuat hukum urutan jalur pilih-dulu (pustaka → generate → sintesis), metode cue dari beat, tabel kata kunci pencarian pustaka, audit lisensi ala C14/C21, dan gerbang uji dengar user. Gunakan saat diminta memilih, mencari, atau mengaudit musik latar dan SFX untuk sebuah produksi. Status pembangunan: TAHAP 1 — hanya jalur pustaka (tier 2) yang aktif; jalur generate, jalur sintesis, dan tahap mixing TERKUNCI (lihat §7).
 ---
 
-# Pencipta BGM/SFX (v1.1.3)
+# Pencipta BGM/SFX (v1.1.4)
+
+**Revisi 2026-12-15 (v1.1.4) — SISA DUET 7065f6d:** **gate keras VO–BGM: saat VO bicara, VO wajib ≥6 LU di atas BGM** (diukur per jendela VO dari stem; <6 LU = GAGAL render, bukan peringatan). Target kerja tetap BGM 18–22 LU di bawah VO; ambang SFX 12 LU / jendela 15 LU / ≤6 per menit tetap [T] peringatan sampai lolos uji.
 
 **Revisi 2026-12-15 (v1.1.3) — REVIEW DUET e5d2897 + ATURAN v4:** **Musik TIDAK berganti di tirai babak** — di tirai trek lama memudar/diam + whoosh lembut saja; trek babak baru mulai di **blok pertama sesudah tirai** (v6.5 `tirai_fase.audio` + §12 di bawah; rumusan v1.1.2 "berganti hanya tirai babak" DICABUT). Ambang usulan ditandai **[T]**: SFX ≥12 LU di bawah VO [T], VO ≥15 LU di atas suara lain per jendela 3 dtk [T], ≤6 SFX/menit dan ≤1 per 5 dtk [T] — gate ini mengalahkan SFX kolase per kemunculan: ketik/whoosh/ketuk rel/peel hanya bila total tetap ≤6/menit, whoosh hanya gerak jauh, label/legenda tanpa SFX. Detik cue dari onset VO terukur di vo-manifest lewat builder episode + `sfx_cues.json` + assembly-and-delivery (bukan video-creator A4/A6). Detik baris sebelum VO ada: kata ÷ 2,4.
 
