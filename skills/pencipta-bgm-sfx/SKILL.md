@@ -62,7 +62,7 @@ Daftar cue dibuat **dari potongan/beat, bukan dari perasaan** (metode cue dari s
    - reveal angka/fakta, kartu akhir/CTA;
    - klimaks/twist, pertanyaan/misteri sebelum jawaban;
    - peristiwa dunia yang terlihat di gambar (petir, langkah, pintu, kendaraan).
-2. Setiap cue ditulis sebagai satu baris: **jangkar (ID baris naskah + offset, mis. `S07+0,4`) · pemicu di beat · jenis (bed/SFX/`HENING`) · deskripsi bunyi satu kalimat**. Cue **tidak** ditulis dalam detik: VO belum ada saat cue disusun; detik dihitung `video-creator` (A4) dari VO terukur (perbaikan C4/A6, 2026-12-03).
+2. Setiap cue ditulis sebagai satu baris: **jangkar (ID baris naskah + offset, mis. `S07+0,4`) · pemicu di beat · jenis (bed/SFX/`HENING`) · deskripsi bunyi satu kalimat**. Cue **tidak** ditulis dalam detik: VO belum ada saat cue disusun; detik dihitung builder episode dari onset VO terukur ke `sfx_cues.json`, dirakit assembly-and-delivery (bukan video-creator A4/A6).
 3. Untuk cue SFX, deskripsi bunyinya ditulis supaya bisa dipakai langsung sebagai kata kunci pencarian (§3.2) — satu kalimat konkret ("satu dentum petir jauh, bergulung, tanpa hujan"), bukan kata sifat kosong ("suara seram").
 4. **Satu cue = satu suara.** Tidak ada cue "mungkin" — cue yang pemicunya tidak bisa ditunjuk di beat dibuang.
 5. **Jenis cue `HENING`** (perbaikan C4/A6, 2026-12-03): bed + SFX turun, VO berhenti, 1–2 dtk — peristiwa terancang (bukan ketiadaan suara), berjangkar ke ID baris. Bentuk di `project.json`: `hening: [{at, dur}]` (bed ≈ −60 dB, bukan digital zero; lihat `video-creator` lane-a §6). Satu cue `HENING` = satu hening.
@@ -177,7 +177,7 @@ Hasil verifikasi ditulis di sini dengan tanggal; sampai ada tanggalnya, status t
 Untuk kasus dokumenter, keluaran Tahap 3 adalah **peta penempatan per bab**, bukan satu trek:
 
 - Per bab: `masuk` · `naik` · `turun` · `keluar`, masing-masing berjangkar **ID baris naskah** (mis. `masuk S12+0`, `turun S19+1,2`) — bukan detik (§2.1 butir 2).
-- **Maks 2–3 trek per video**, berganti di **engsel bab** (pergantian babak/mood), bukan di tengah bab. "Satu trek per segmen" (§4.1) berlaku **per bab**, bukan per video.
+- **Maks 2–3 trek per video** (format map-timeline dikecualikan: musik per babak §12/L25 mengalahkan aturan ini, 4 babak = trek per babak), berganti di **engsel bab** (pergantian babak/mood), bukan di tengah bab. "Satu trek per segmen" (§4.1) berlaku **per bab**, bukan per video.
 - **≥ 1 hening terancang 1–2 dtk (cue `HENING`) sebelum reveal terbesar**, berjangkar ke satu ID baris. Video ≥ 5 menit tanpa satu pun = temuan terbuka di dokumen keluaran.
 - Bab tanpa musik dinyatakan eksplisit ("bab 3: tanpa bed — alasan"), bukan dikosongkan.
 
@@ -228,7 +228,7 @@ SFX: perlu / tidak — <alasan per kasus>
 | C01 | S07+0,4 | kilatan petir pertama di gambar | SFX | satu dentum petir jauh, bergulung | P | <berkas / belum> |
 | C02 | S31+0 | sebelum reveal terbesar | HENING | bed + SFX turun, VO berhenti 1–2 dtk | — | — |
 
-(Jangkar = ID baris naskah + offset; detik dihitung `video-creator` A4 dari VO terukur; perbaikan C4/A6, 2026-12-03.)
+(Jangkar = ID baris naskah + offset; detik dihitung builder episode dari onset VO terukur ke `sfx_cues.json` (bukan video-creator A4/A6).)
 
 ## Trek bed (tahap 3) — dokumenter: peta per bab (§4.3: masuk/naik/turun/keluar berjangkar)
 | Segmen (bab) | Trek | Sumber | Lisensi | Durasi trek | Cek Content ID | Catatan |
@@ -338,7 +338,7 @@ Butir-butir ini **menggantikan aturan clipper di atas** bila produksi memakai sk
   2. **SFX sapuan tahun** — 1 per sapuan tahun antarjendela (mesin progresi 10–20 dtk).
   3. **SFX pergantian peta/zoom** — bila relevan dengan shot-nya.
   4. **Ambience per wilayah (bed) + room tone di bawah seluruh cut** — sunyi digital dilarang. Level ambience/room tone **tidak** ditetapkan di sini (§7.3, urusan perakitan/mixing); angka ≈ −60 dB di §2.1 butir 5 hanya lantai bed saat cue `HENING`, bukan level ambience umum. **Ambience wajib masuk akal untuk periode + wilayah:** tanpa unsur modern yang terdengar (lalu lintas, mesin, sirene, pesawat, percakapan bahasa modern yang tertangkap, musik rekaman di latar); kandidat yang memuatnya gugur dan dicatat alasannya di daftar kandidat.
-- **Sinkronisasi pop-up dengan panel.** Cue pop-up berjangkar **ID baris naskah yang sama dengan shot panel-nya** di shot list (map-timeline §3.5); detiknya dihitung `video-creator` (A4) dari VO terukur di `vo-manifest.json` — cue tetap tidak ditulis dalam detik (§2.1 butir 2). Satu cue = satu suara (§2.1 butir 4). **Bunyi "slap" hanya untuk panel pertama tiap blok (map-timeline L25), bukan tiap panel** — kalimat lama "satu kemunculan panel = satu pop-up" dicabut untuk format ini.
+- **Sinkronisasi pop-up dengan panel.** Cue pop-up berjangkar **ID baris naskah yang sama dengan shot panel-nya** di shot list (map-timeline §3.5); detiknya dihitung builder episode dari onset VO terukur di `vo-manifest.json` ke `sfx_cues.json` (bukan video-creator A4/A6) — cue tetap tidak ditulis dalam detik (§2.1 butir 2). Satu cue = satu suara (§2.1 butir 4). **Bunyi "slap" hanya untuk panel pertama tiap blok (map-timeline L25), bukan tiap panel** — kalimat lama "satu kemunculan panel = satu pop-up" dicabut untuk format ini.
 - **Hierarki §2.2 berlaku penuh dan diuji dengar.** VO dominan, SFX menandai, bed dirasakan bukan didengar. Uji dengar G-HUMAN (§5.2) untuk episode ini **wajib mendengar pop-up di bawah narasi nyata** (bukan bunyi mentah) sebelum pop-up dinyatakan layak pakai — pop-up yang menutupi narasi = GAGAL, bukan catatan. Uji dengar ini memakai VO set berlaku speed 92 (`produksi-vo` §12), **bukan** arsip speed 100 atau 82.
 
 - **Musik per babak + lonceng Innocent (map-timeline L25, saduran lanjutan 2026-12-13; menggantikan motif bunyi per family L18 dan arah/penempatan 7 trek/10 penempatan di atas).** Musik disusun **per babak**, bukan per family: tiap babak satu arah bunyi yang berubah antar babak — pilot 1204: Babak I tegang dan tipis; Babak II paling berat; Babak III berdenyut maju; Babak IV makin kosong. Rencana musik yang masih berjangkar naskah usang wajib disusun ulang mengikuti babak/blok naskah terkunci sebelum mix (jangkar v3.5 dengan blok WHAT-IF yang sudah tidak ada tidak boleh dipakai). Dua belas motif family tidak akan diingat penonton — jangan menghidupkannya lagi; ambience satu bunyi per tempat tetap berlaku. **Lonceng Innocent:** satu bunyi lonceng yang sama mengikat kemunculan Innocent/kepausan melintasi blok — pilot berbunyi di PF02, V196, dan IN2, dan dentangnya terpotong di F2·2 dan E3·2; dicatat di `sfx_cues.json`. Episode lain maks satu bunyi penanda tokoh/lembaga semacam itu, ditetapkan di shot plan; jangan menambah motif tokoh lain yang menyainginya. Lonceng tetap tunduk gerbang lisensi §3.1/§5.1 dan hierarki §2.2 (puncak di bawah VO).

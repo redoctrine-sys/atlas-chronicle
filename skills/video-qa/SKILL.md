@@ -77,7 +77,7 @@ note, when it misses.
   `map-timeline/references/lensa-retensi-joos.md`) is part of G4 and must
   appear in the G4 report. Owner: video-analyzer layer (1)/(7) [proposal — pending Skipper, redoctrine-video §11.9].
 - **Panel–timeline–narration sync.** Panel/card text = the fact card from the shot plan (map-timeline §4; `kutipan` mode for sourced quotes with on-screen attribution; invented quotes = FAIL); the rail's active slot and the narration show the same event at the same time.
-- **Frame and rail.** Check against map-timeline L18/L33(0) + the episode's `format/v<version>.json`; numbers are not copied here. Rail on the RIGHT and **full during arcs** (v1.1.4; a shrunken year-only rail mid-arc is a FAIL) — one prominent date per frame. No future events, subtitle band burned in, active-place label follows the narration. Fullscreen is a FAIL **except** the registered max-12 big scenes (still fills the map area, grows from/returns to its pin) and max-4 act curtains; timeline-left is a FAIL.
+- **Frame and rail.** Check against map-timeline L18/L33(0) + the episode's `format/v<version>.json`; numbers are not copied here. Rail on the RIGHT and **full during arcs** (v1.1.4; a year-only rail mid-arc is a FAIL) — one prominent date per frame. No future events, subtitle band burned in, active-place label follows the narration. Fullscreen is a FAIL **except** the registered max-12 big scenes (still fills the map area, grows from/returns to its pin) and max-4 act curtains; timeline-left is a FAIL.
 - **Map v4 (world canvas only).** Base map shows NO polity borders (borders only for the active
   polity + its direct neighbors); colour is **per party** (L19, no fixed colour count); M1/M2 hidden by default; sea = uncolored paper; no piano-key
   frame, no globe edge line. Regional/tactical/battle canvases follow the L33(0) matrix instead (regional: all territories washed 0.16/0.38, party border solid, province/vassal dashed; battle ±60–100 km: NO wash, dashed borders, volume blocks, arrows allowed max 2 per side fading at ✕; world/prolog: NO arrows) — applying world-canvas border/wash/rail rules to them is a QC error.
@@ -108,7 +108,7 @@ note, when it misses.
   (k = 0.45); future-event regions NOT coloured (plain land). Borders only
   for the active polity + direct neighbours, and gone once the event is
   past. Regional/tactical: every territory in frame washed + labelled (0.16 background / 0.38 event, hatching only on disputed land, vassals same lord colour lowered opacity without hatching); battle: no wash at all.
-- **Rail content (when the rail shows — curtains).** Rail shows 10–20 events once filled; no future events (future events hidden, decided by Opus 2026-12-08). During arcs the rail is shrunk to the year marker (L18), so an absent/sparse/shrunken rail mid-arc is a FAIL (rail stays full), not a defect.
+- **Rail content — rail is always full.** Rail shows 10–20 events once filled, full during arcs and curtains alike; no future events (future events hidden, decided by Opus 2026-12-08). An absent/sparse/year-only rail mid-arc is a FAIL.
 - **Legend honesty.** No legend entry for a symbol that is not drawn; max 3 entries, first appearance only, inside the safe zone y 24–607 (never in the subtitle band). "Approx. border" was removed (#10).
 - **Labels vs rail/safe zone.** No map label inside or touching the rail zone when the rail shows (width from the episode format), and no information element outside the L33(0) safe zone (y 24–607), especially at pull-backs.
 - **Panel credit line.** Original paintings carry painter + year
@@ -117,7 +117,7 @@ note, when it misses.
 - **Reference warning.** `proyek-pilot/peta/tes-90-detik-v4.mp4` is NOT the
   locked map v4 / layout v6.4. Never compare against it.
 - Verdict per shot: ship / fix (one variable) / cut — same as above.
-- The past-marker rule (22/14/5 px, threshold 6 events, reset per chapter) was DECIDED (#3, 2026-12-09) and IS a gate. Panel position itself is a **warning**, not a gate (review Opus 02:50 §9): the gate is "active location / battle ✕ / contact terrain stays visible while the panel shows" — schedule the panel before/after contact or shift the camera. Fixed coordinates such as (800,311) or "x=16/210" (retired v6.4 CK panel) are NOT gates.
+- The past-marker rule (22/14/5 px, threshold 6 events, reset per chapter) was DECIDED (#3, 2026-12-09) and IS a gate. Panel position itself is a **warning**, not a gate (review Opus 02:50 §9): the gate is "active location / battle ✕ / contact terrain stays visible while the panel shows" — schedule the panel before/after contact or shift the camera. Fixed coordinates such as (979,311) or "x=16/210" (retired v6.4 CK panel) are NOT gates.
 
 ## Pilot 1204 gates (added 2026-12-14, map-timeline L28/L33 v0.3.19)
 
