@@ -17,6 +17,14 @@ Camera gates currently FAIL for the prolog (baseline, by design of v3): max pan 
 * legend: format v6.5 `legenda.posisi` = bawah-timeline-bar (engine checks it; prolog has no legend).
 * England pin is inside the real mask-england (10 px deep), but that mask equals mask-angevin (also covers western France): ask Muse for an England-only mask.
 
+## Round 2 (camera redesign + still slots) — prolog
+* `fixes.stations_camera`: 3 stations (W world, M middle Eurasia 48E/40N z2.0, E world end). Moves only at row 1 (W->M) and row 11 (M->E) + intro; duration derived from limits (`cinematography.pan_max_pct_per_s`, `zoom_log_max_per_s`, x pi/2 for sine-ease peak), assert that a move fits its row. Labels appear `label_gap_s` after the move ends (`label_hold_s` when no move).
+* camera gates: pan 2.4 %/s (<=10), zoom 0.150 log/s (<=0.15), big moves 1.35/min (<=1.5), label-still window 0 moving frames in all rows -> PASS (was 84 %/s, 1.71, 4.9/min).
+* `fixes.panel_slots`: still slot picked per row from `panel.slots` (left-bottom, right-bottom, left-top, right-top), shrinking 560x315 -> `min_w` 440 in `step_w` 40 steps, first slot not overlapping the event box (pin + label reserve); fixed for the whole still (no jump). Slot + size per shot in `engine_report.json` `panel_slots`. `panel_aware_camera` now off (slots replace it).
+* layout search `dy_max_px` 130; unresolved labels are logged (`unresolved`).
+* gates G1-G5 on stride-10 render (401 frames): 0 failures.
+* TODO: G6 explicit panel/event-box overlap number in check_prolog, wash/arrow/troop boxes in event box (only pins+labels now), slide animation when slot changes between consecutive stills, full-render audio/loudness numbers after run `prolog_r2full`.
+
 ## Next steps
 1. Rebase on origin/claude/map-collage-events (fe70ea0), use real `peta/mask-prolog-20261214/` (16 masks now in repo); re-run equivalence + final render.
 2. Camera redesign for prolog to meet the rate gates (pan <=10 %/s, zoom <=0.15 log/s, one big move per beat, still 1.5 s after labels) — compare old vs new on one block, rate with numbers.

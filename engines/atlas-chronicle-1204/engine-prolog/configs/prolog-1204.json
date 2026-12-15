@@ -686,7 +686,44 @@
     1.0
    ]
   ],
-  "panel_anchor_x": 0.68
+  "panel_anchor_x": 0.68,
+  "stations": {
+   "W": [
+    20,
+    28,
+    1.0
+   ],
+   "M": [
+    48,
+    40,
+    2.0
+   ],
+   "E": [
+    35,
+    32,
+    1.0
+   ]
+  },
+  "row_station": [
+   "W",
+   "M",
+   "M",
+   "M",
+   "M",
+   "M",
+   "M",
+   "M",
+   "M",
+   "M",
+   "M",
+   "E"
+  ],
+  "stations_cfg": {
+   "min_move_s": 1.2,
+   "move_delay_s": 0.3,
+   "label_gap_s": 0.15,
+   "label_hold_s": 0.6
+  }
  },
  "labels": [
   [],
@@ -1025,8 +1062,10 @@
   "label_pin_collision": true,
   "label_leader": true,
   "panel_cover_crop": true,
-  "panel_aware_camera": true,
-  "label_after_camera_still": true
+  "panel_aware_camera": false,
+  "label_after_camera_still": true,
+  "stations_camera": true,
+  "panel_slots": true
  },
  "fix_params": {
   "ocean_ink": {
@@ -1042,7 +1081,7 @@
   "pin_ring_max_r": 16,
   "label_margin_px": 2,
   "dy_step_px": 6,
-  "dy_max_px": 90,
+  "dy_max_px": 130,
   "leader_min_gap_px": 44
  },
  "panel": {
@@ -1053,7 +1092,22 @@
   "caption_h": 34,
   "align": "left-bottom",
   "cover_crop": true,
-  "radius": 10
+  "radius": 10,
+  "slots": [
+   "left-bottom",
+   "right-bottom",
+   "left-top",
+   "right-top"
+  ],
+  "min_w": 440,
+  "step_w": 40,
+  "slot_margin_px": 24,
+  "top_y": 58,
+  "slot_gap_px": 12,
+  "event_reserve": {
+   "lr": 190,
+   "v": 30
+  }
  },
  "leader": {
   "width_px": 1.6,
