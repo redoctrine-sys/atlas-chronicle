@@ -574,12 +574,15 @@ def main():
     # II Blok 8-14, III Blok 15-18, IV Blok 19-21. Turunkan dari nomor blok
     # bila label di data kosong/salah (temuan Duet: Blok 16-21 sempat
     # berlabel BABAK II sehingga rakit_babak galat).
+    # Pembagian babak SATU SUMBER: episode-1204.yaml (bukan hardcode).
+    import yaml as _yaml
+    _cfg = _yaml.safe_load(open(os.path.join(ROOT, 'episode-1204.yaml')))
+    _babak_cfg = _cfg['babak']
     def _babak_dari_nomor(n):
-        if n == 0: return 'PROLOG'
-        if 1 <= n <= 7: return 'BABAK I — 1198–1203'
-        if 8 <= n <= 14: return 'BABAK II — 1204–1206'
-        if 15 <= n <= 18: return 'BABAK III — 1207–1211'
-        if 19 <= n <= 21: return 'BABAK IV — 1212–1215'
+        for _bb in _babak_cfg:
+            if _bb['blok'][0] <= n <= _bb['blok'][1]:
+                if _bb['nama'] == 'PROLOG': return 'PROLOG'
+                return f"{_bb['nama']} — {_bb['tahun'][0]}–{_bb['tahun'][1]}"
         return ''
     _babak = {}
     for _b in sp.get('blok', []):

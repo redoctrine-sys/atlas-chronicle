@@ -3,7 +3,7 @@ name: map-creator
 description: 'Create the base maps themselves for Atlas Chronicle / map-timeline episodes: one label-free DEM (Terrarium tiles only) for region/tactical/war, historical border and location masking from a reference dataset (Cliopatria) selected by year, styled in the locked v4 watercolour wash + torn-paper language. Use when building, fixing, or QC-ing a map base, relief, territory colouring, border mask, or map style — before any episode rendering.'
 ---
 
-# Map Creator — pembuat peta dasar (v0.1.11, 2026-12-15)
+# Map Creator — pembuat peta dasar (v0.1.12, 2026-12-15)
 
 **Referensi terkunci (Skipper, 2026-12-15):** empat map acuan styling —
 world v4, region frame Blok 1 v3, taktis Seine lembut wash, war Gaillard
@@ -129,7 +129,7 @@ Mengacu **region map basis-v4 terkunci** (`region-r1-basis-v4-persis.jpg`, vonis
     - **Label wilayah** serif renggang huruf besar tinta gelap berhalo kertas di dalam wilayahnya (NORMANDY, FRANCE, FLANDERS, VERMANDOIS, CHAMPAGNE, HRE, BLOIS, MAINE–ANJOU pada acuan), tidak bertumpuk/dobel.
     - **Kota/kastil:** banner pita parchment berteks serif nama tempat (Caen, Rouen, Paris, Château Gaillard pada acuan) di samping titiknya, tidak menutupi lokasi; kastil = logo sederhana putih di lingkaran warna pihak, target utama lingkaran lebih besar bertepi ganda; pelabuhan = ikon jangkar dalam lingkaran warna pihak; ibu kota = bintang emas dalam cakram biru pihak.
     - **Gerak pemimpin:** panah tebal warna pihak dari asal menuju target perjalanan/serangan (§4.10, mengikuti koridor jalur asli), dengan **satu blok/token pemimpin datar warna pihak + nama pemimpin** di dekat asal panah (blok biru Philip pada acuan) — pengecualian taktis dari §4.11 hanya untuk satu token pemimpin ini, bukan formasi blok pasukan battle; formasi banyak blok tetap battle saja.
-    - **Kartu taktis:** kartu tanggal kanan atas (bulan + tahun, mis. Mar 1204, subjudul pihak England–France, garis aksen warna pihak), legenda kotak parchment kiri bawah maks 3 entri hanya simbol/status tergambar (Troops, Disputed …), skala batang kanan bawah (0–50–100 km pada acuan). Khusus taktis, kartu/banner/legenda gaya frame acuan ini berlaku menggantikan kertas sobek §4.6 untuk elemen taktis tersebut.
+    - **Kartu taktis:** kartu tanggal kanan atas (bulan + tahun, mis. Mar 1204, subjudul pihak England–France, garis aksen warna pihak), legenda kotak parchment **kanan atas** [v0.1.12, Skipper: pindah dari kiri bawah supaya tidak bentrok still 560×315 kiri bawah] maks 3 entri hanya simbol/status tergambar (Troops, Disputed …), skala batang kanan bawah (0–50–100 km pada acuan). Khusus taktis, kartu/banner/legenda gaya frame acuan ini berlaku menggantikan kertas sobek §4.6 untuk elemen taktis tersebut.
     - **Year labeling** kartu tanggal di atas + rel timeline kanan penuh + band subtitle bawah sesuai format episode; year/labeling hilang = GAGAL (§4.7). Posisi/ukuran still mengikuti kunci terbaru §4.8 (bawah kiri 560×315), bukan komposisi frame acuan lama.
     - Menyimpang dari acuan ini (laut berwarna, wilayah tanpa wash/flat jenuh, sungai lurus/karangan, label sans/banner menutupi lokasi, kastil tanpa logo, panah bukan perjalanan, legenda memuat simbol tak tergambar, kartu tanggal/skala hilang) = GAGAL, kecuali perintah Skipper.
 

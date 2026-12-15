@@ -36,7 +36,7 @@
   {
    "blok_nomor": 0,
    "blok": "PROLOG",
-   "babak": "PROLOG — TERKUNCI SKIPPER 2026-12-14 (12 baris)",
+   "babak": "PROLOG",
    "render_terpisah": true,
    "offset_global_dtk": 0.0,
    "durasi_blok_dtk": 133.613,
@@ -906,7 +906,7 @@
   {
    "blok_nomor": 1,
    "blok": "Blok 1 — Perang salib sampai Zara (1198–1202)",
-   "babak": "BABAK I — 1198–1203 · DEBTS AND CRACKED THRONES",
+   "babak": "BABAK I — 1198–1203",
    "render_terpisah": true,
    "offset_global_dtk": 133.613,
    "durasi_blok_dtk": 160.432,
@@ -2272,7 +2272,7 @@
   {
    "blok_nomor": 2,
    "blok": "Blok 2 — Stepa I (1202–1203)",
-   "babak": "BABAK I — 1198–1203 · DEBTS AND CRACKED THRONES",
+   "babak": "BABAK I — 1198–1203",
    "render_terpisah": true,
    "offset_global_dtk": 294.045,
    "durasi_blok_dtk": 106.054,
@@ -2927,7 +2927,7 @@
   {
    "blok_nomor": 3,
    "blok": "Blok 3 — Tawaran Alexios (1203)",
-   "babak": "BABAK I — 1198–1203 · DEBTS AND CRACKED THRONES",
+   "babak": "BABAK I — 1198–1203",
    "render_terpisah": true,
    "offset_global_dtk": 400.099,
    "durasi_blok_dtk": 60.234,
@@ -3452,7 +3452,7 @@
   {
    "blok_nomor": 4,
    "blok": "Blok 4 — Georgia I (s.d. 1203)",
-   "babak": "BABAK I — 1198–1203 · DEBTS AND CRACKED THRONES",
+   "babak": "BABAK I — 1198–1203",
    "render_terpisah": true,
    "offset_global_dtk": 460.333,
    "durasi_blok_dtk": 155.448,
@@ -4367,7 +4367,7 @@
   {
    "blok_nomor": 5,
    "blok": "Blok 5 — Ghurid–India I (1173–1206)",
-   "babak": "BABAK I — 1198–1203 · DEBTS AND CRACKED THRONES",
+   "babak": "BABAK I — 1198–1203",
    "render_terpisah": true,
    "offset_global_dtk": 615.781,
    "durasi_blok_dtk": 142.865,
@@ -5236,7 +5236,7 @@
   {
    "blok_nomor": 6,
    "blok": "Blok 6 — Konstantinopel 1203",
-   "babak": "BABAK I — 1198–1203 · DEBTS AND CRACKED THRONES",
+   "babak": "BABAK I — 1198–1203",
    "render_terpisah": true,
    "offset_global_dtk": 758.646,
    "durasi_blok_dtk": 167.765,
@@ -6434,7 +6434,7 @@
   {
    "blok_nomor": 7,
    "blok": "Blok 7 — Inggris–Prancis I (1199–1203)",
-   "babak": "BABAK I — 1198–1203 · DEBTS AND CRACKED THRONES",
+   "babak": "BABAK I — 1198–1203",
    "render_terpisah": true,
    "offset_global_dtk": 926.411,
    "durasi_blok_dtk": 175.215,
@@ -7830,7 +7830,7 @@
   {
    "blok_nomor": 8,
    "blok": "Blok 8 — Kota jatuh (1204–1205)",
-   "babak": "BABAK II — 1204–1206 · THE MAP BREAKS",
+   "babak": "BABAK II — 1204–1206",
    "render_terpisah": true,
    "offset_global_dtk": 1101.626,
    "durasi_blok_dtk": 231.219,
@@ -9665,7 +9665,7 @@
   {
    "blok_nomor": 9,
    "blok": "Blok 9 — Georgia II, tamat (1204–sekitar 1213)",
-   "babak": "BABAK II — 1204–1206 · THE MAP BREAKS",
+   "babak": "BABAK II — 1204–1206",
    "render_terpisah": true,
    "offset_global_dtk": 1332.845,
    "durasi_blok_dtk": 80.358,
@@ -10301,7 +10301,7 @@
   {
    "blok_nomor": 10,
    "blok": "Blok 10 — Inggris–Prancis II (1204–1205)",
-   "babak": "BABAK II — 1204–1206 · THE MAP BREAKS",
+   "babak": "BABAK II — 1204–1206",
    "render_terpisah": true,
    "offset_global_dtk": 1413.203,
    "durasi_blok_dtk": 154.177,
@@ -11564,7 +11564,7 @@
   {
    "blok_nomor": 11,
    "blok": "Blok 11 — Kaloyan, utuh (1204–1207)",
-   "babak": "BABAK II — 1204–1206 · THE MAP BREAKS",
+   "babak": "BABAK II — 1204–1206",
    "render_terpisah": true,
    "offset_global_dtk": 1567.38,
    "durasi_blok_dtk": 170.75,
@@ -12976,7 +12976,7 @@
   {
    "blok_nomor": 12,
    "blok": "Blok 12 — Mesir (1204–1205)",
-   "babak": "BABAK II — 1204–1206 · THE MAP BREAKS",
+   "babak": "BABAK II — 1204–1206",
    "render_terpisah": true,
    "offset_global_dtk": 1738.13,
    "durasi_blok_dtk": 53.817,
@@ -13544,7 +13544,7 @@
   {
    "blok_nomor": 13,
    "blok": "Blok 13 — Ghurid II, tamat (1200–1206)",
-   "babak": "BABAK II — 1204–1206 · THE MAP BREAKS",
+   "babak": "BABAK II — 1204–1206",
    "render_terpisah": true,
    "offset_global_dtk": 1791.947,
    "durasi_blok_dtk": 147.399,
@@ -14626,7 +14626,7 @@
   {
    "blok_nomor": 14,
    "blok": "Blok 14 — Stepa II (1204–1206)",
-   "babak": "BABAK II — 1204–1206 · THE MAP BREAKS",
+   "babak": "BABAK II — 1204–1206",
    "render_terpisah": true,
    "offset_global_dtk": 1939.346,
    "durasi_blok_dtk": 110.642,

@@ -54,6 +54,13 @@ media:
   kanvas: "peta/"
   font: "peta/fonts/ (Alegreya, OFL)"
 
+babak:   # SATU SUMBER pembagian babak (Skipper 2026-12-15); shot_plan/rakit_babak membaca dari sini
+  - {nama: "PROLOG", blok: [0, 0], tahun: [1198, 1215]}
+  - {nama: "BABAK I", blok: [1, 7], tahun: [1198, 1203]}
+  - {nama: "BABAK II", blok: [8, 14], tahun: [1204, 1206]}
+  - {nama: "BABAK III", blok: [15, 18], tahun: [1207, 1211]}
+  - {nama: "BABAK IV", blok: [19, 21], tahun: [1212, 1215]}
+
 gate:
   runner: "qc.py semua"
   false_pass_dilarang: true    # 0 baris terbaca = GAGAL, exit nonzero
