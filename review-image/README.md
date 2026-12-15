@@ -1,26 +1,16 @@
-# Set review peta v9 — border historis 1204 + nation wash cat-air v4
+# Set review peta v10 — konflik map-creator/Duet diperbaiki
 
-Vonis Skipper atas v8: border terlihat modern, map colouring style dibuat
-wash juga; nation colouring tetap wash cat-air; colouring mengacu world map
-cat-air v4 kita.
-
-Perbaikan akar:
-- Border BUKAN data modern: poligon Cliopatria slice 1202-1205 (Angevin,
-  France Capetian kecil, HRE, Byzantine, Ayyubid, Almohad, Rum, dst).
-  Yang membuatnya terbaca modern di v8 adalah garis politik solid tegas +
-  flat fill. Di v9 garis solid itu DIHAPUS: border tampil sebagai tepi
-  wash cat-air (wobble tepi, bloom, granulasi, pooling pigmen gelap di
-  tepi dalam) persis bahasa world v4.
-- Duplikat nominal-subject Cliopatria dan Kingdom of England di dalam
-  Angevin tidak digambar (border internal palsu terbaca modern).
-- Vasal (Flanders/Champagne/dst, Bohemia/Arles): wash sewarna tuan
-  densitas rendah + putus-putus sepia samar saja.
-- Nation colouring SEMUA level yang bercolouring (world/region/taktis/
-  peta+still/panah/label/prolog) = wash cat-air v4 translusen di bawah
-  bayangan relief Terrarium; war tetap tanpa nation wash (terrain saja).
-- Warna pihak v4 (France biru royal, Angevin wine, Byzantine ungu,
-  Venice terakota); laut kertas tanpa warna seperti world v4, pantai sepia lembut, granulasi
-  kertas. Still bawah kiri 560x315, kertas sobek, panah hanya perjalanan.
+- Laut kertas konsisten semua level (world/region/taktis/war), seperti world v4.
+- Pohon pinus DIHAPUS total (logo jelek, vonis Skipper).
+- Border = tepi wash cat-air ber-pooling, bukan garis solid modern.
+- Relief bertingkat digate: region dilemahkan, war diperkuat; DEM Terrarium
+  satu sumber region/taktis/war, world beda.
+- Label AI generated pada still; label region (FRANCE/HUNGARY/HRE/BYZANTIUM/
+  EGYPT/IBERIA) di dalam wilayah; year labeling rel 1198-1215 dikembalikan.
+- Normandia arsir sengketa John-Philip; marker Rome >60px dari still;
+  shield di dalam wilayahnya; satu titik kota; legenda simbol contact
+  digambar garis, hanya simbol tergambar, maks 3 baris.
+- Nation colouring tetap wash cat-air v4; still bawah kiri 560x315 kertas sobek.
 
 Atribusi DEM: Mapzen; Europe terrain data produced using Copernicus data
 and information funded by the European Union — EU-DEM layers; United

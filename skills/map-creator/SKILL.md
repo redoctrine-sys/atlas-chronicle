@@ -3,7 +3,7 @@ name: map-creator
 description: 'Create the base maps themselves for Atlas Chronicle / map-timeline episodes: one label-free DEM (Terrarium tiles, or Copernicus GLO-30 converted to Terrarium) for region/tactical/war, historical border and location masking from a reference dataset (Cliopatria) selected by year, styled in the locked v4 watercolour wash + torn-paper language. Use when building, fixing, or QC-ing a map base, relief, territory colouring, border mask, or map style — before any episode rendering.'
 ---
 
-# Map Creator — pembuat peta dasar (v0.1.0, 2026-12-15)
+# Map Creator — pembuat peta dasar (v0.1.1, 2026-12-15)
 
 Skill ini **membuat petanya**. `map-timeline` membuat episodenya (naskah, shot, VO, rakit, QC episode); `map-creator` menyediakan kanvas peta yang benar untuk dirender episode itu. Keputusan Skipper 2026-12-15: *"sepertinya map creator perlu dibuat skill sendiri deh? dari map dasar terrarium copernicus 30 di masking border dan location berdasarkan map acuan seperti cliopatria tergantung tahun-tahun, terus di styling menggunakan styling map kita."*
 
@@ -22,7 +22,7 @@ Skill ini **membuat petanya**. `map-timeline` membuat episodenya (naskah, shot, 
 2. **Wash wilayah (nation colouring)** — warna polity cat-air, **DI BAWAH bayangan relief**: wash diblend dulu, lalu faktor hillshade dikalikan di atasnya, supaya topo tetap terbaca di dalam wilayah berwarna. Wash opak di atas relief = topo hilang = GAGAL.
 3. **Border vektor historis** — poligon acuan tahun terpilih (Cliopatria), supersample + smoothing Chaikin, di-clip ke kanvas.
 4. **Garis pantai / sungai** — dari data vektor terpisah, bukan dari gambar dasar.
-5. **Simbol** — pin kota, perisai/bendera pihak, pohon pinus vektor satu gaya, panah rute, ✕ kontak, blok pasukan (battle saja).
+5. **Simbol** — pin kota SATU titik, perisai/bendera pihak di DALAM wilayahnya, panah rute, ✕ kontak, blok pasukan (battle saja).
 6. **Label** — digambar sendiri dari data lokasi; tidak pernah baked.
 7. **UI kertas sobek** — still, kartu fakta, legenda, tag, label tahun: tepi sobek + bayangan, **tanpa garis border/outline**.
 
@@ -44,15 +44,15 @@ Skill ini **membuat petanya**. `map-timeline` membuat episodenya (naskah, shot, 
 
 ### 2.3 Relief bertingkat satu bahasa
 - Arah cahaya + palet kertas **sama** semua level; yang beda hanya kekuatan: **region relief 10–14** (pewarnaan wilayah 60–70% dipertahankan), **taktis 14–18** (relief war + warna wilayah ±30%), **war 18–22** (tanpa wash wilayah).
-- Tint hypsometric dari elevasi sebagai referensi warna lokasi: dataran rendah sage → tan → cokelat tinggi → pucat puncak; laut sage-biru datar, terpisah jelas dari darat, gaya kertas cat-air v4.
+- Tint hypsometric dari elevasi sebagai referensi warna lokasi: dataran rendah sage → tan → cokelat tinggi → pucat puncak; laut KERTAS tanpa warna konsisten semua level (keputusan Skipper: laut kertas seperti map world v4), pantai sepia lembut.
 - Render langsung pada resolusi frame (1280×720 atau kelipatannya untuk supersample); sampel review disimpan PNG atau JPEG kualitas ≥92 — kompresi kasar mengaburkan topo dan border.
 
 ## 3. Masking border & lokasi dari map acuan per tahun (Cliopatria)
 
 1. **Pilih tahun dulu.** Border dan lokasi mengikuti tahun episode/shot: saring poligon acuan dengan `FromYear ≤ tahun ≤ ToYear` (contoh pilot: Cliopatria tahun 1204, 146 polity). Tahun berubah di tengah episode (mis. 1204 → 1215) = mask diganti per shot/blok, bukan satu mask untuk semua.
 2. **Mask = klaim fakta.** Setiap polity/warna wajib sumber batas + status (milik langsung / vasal / sengketa). Wilayah meragukan diputuskan **sebelum** render; warna salah = render ditahan. Contoh: Champagne/Flanders vasal Prancis tidak boleh biru solid Philip; Brittany 1203–1204 bukan milik langsung Angevin.
-3. **Border vektor smooth detailed:** poligon digambar supersample (≥3×) + smoothing Chaikin (bobot **0,75/0,25 dua sumbu** — typo 0,25/0,25 menimbulkan garis vertikal gelap), di-clip Sutherland–Hodgman ke kanvas. Toleransi vektor ≤0,5 px, ketebalan ±1,3 px @1280; segmen tangga lurus ≥6 px = 0.
-4. **Catatan jujur border acuan:** Cliopatria memakai garis pantai/batas modern sebagai kerangka lalu wilayah historis dipotong di atasnya — datanya historis, garisnya bisa **terlihat modern** (vonis Skipper v8). Mitigasi gaya: border tipis sepia cat-air (bukan hitam tebal berhalo), wash cat-air menutupi kesan teknis, pantai digambar gaya kertas v4. Jangan mengarang border "lebih historis" tanpa sumber.
+3. **Border vektor smooth detailed:** poligon digambar supersample (≥3×) + smoothing Chaikin (bobot **0,75/0,25 dua sumbu** — typo 0,25/0,25 menimbulkan garis vertikal gelap), di-clip Sutherland–Hodgman ke kanvas. Border tampil sebagai TEPI WASH cat-air (wobble/bloom/pooling pigmen di tepi dalam), bukan garis solid; vasal putus-putus sepia samar saja.
+4. **Catatan jujur border acuan:** Cliopatria memakai garis pantai/batas modern sebagai kerangka lalu wilayah historis dipotong di atasnya — datanya historis, garisnya bisa **terlihat modern** (vonis Skipper v8). Mitigasi gaya: border tepi wash (bukan garis hitam tebal berhalo), wash cat-air menutupi kesan teknis, pantai digambar gaya kertas v4. Jangan mengarang border "lebih historis" tanpa sumber.
 5. **Lokasi dari data, bukan dari gambar:** koordinat kota/pin dari daftar lokasi episode, diproyeksikan dengan **satu proyeksi yang sama** untuk mask, label, dan pin (proyeksi berbeda antar-lapisan = pin meleset). Pin kota wajib jatuh di darat, penanda kapal/rute laut di laut.
 6. **Builder anti-bug:** wash warna opak + mask alpha terpisah (blend di atas transparan = RGB premultiply gelap); poligon di-clip ke kanvas sebelum digambar.
 
@@ -66,11 +66,12 @@ Mengacu **world map versi kita** (cat-air v4 terkunci): wash cat-air wobble/bloo
 4. **Warna label mengikuti wash wilayah yang disebut** (THE CATHARS kuning sesuai wash-nya). Label beda keluarga warna dari wash = salah.
 5. **Label nama tempat 14,625 px @1280** (terkunci vonis mata Skipper), pelat kertas sobek menyusut sebanding, di **samping pin** tidak menutupi lokasi; satu label aktif, tetangga redup; satu nama per tempat per frame (label dasar yang sama dengan tag aktif tidak digambar — dobel = GAGAL); 0 tumpang tindih kotak label, celah ≥6 px, tag tidak menyentuh rel.
 6. **Kertas sobek semua UI tanpa garis:** still, kartu fakta (model kertas sobek atraktif: pin/segel, judul + angka besar), legenda, tag, label tahun — tepi sobek jagged + bayangan, tanpa outline lurus ≥20 px. Bantalan kertas (238,229,208); bantalan abu-abu = GAGAL; kertas kosong terlihat ≤1% frame (perluas peta dasar ±1.250 px, bukan kertas polos).
-7. **Still bawah kiri 560×315** (keputusan Skipper, menggantikan 640×360 dan 830×467 lama); titik kejadian dibingkai kamera ke kanan/atas still, tidak tertutup still, ≥60 px bebas dari panel.
-8. **Legenda satu saja, maks 3 baris**, hanya simbol yang benar-benar tergambar, muncul saat simbol pertama dipakai, tidak menetap, tidak tertutup still/panel, tidak menumpuk legenda lama.
-9. **Panah hanya perjalanan:** kata gerak + asal + tujuan + jalur bersumber; mengikuti jalur asli (laut menyusuri laut/selat, darat jalan/lembah/koridor historis), kepala satu siluet, gate piksel rute laut 0 sampel darat kecuali ujung pelabuhan/pengecualian tercatat. **Dilarang di world map/prolog**; boleh region/taktis/pertempuran (battle maks 2/pihak). Panggilan/perintah tanpa perjalanan (mis. Innocent memanggil crusade) tanpa panah.
-10. **Simbol per level:** world/prolog tanpa bendera/perisai/panah (pin + label sobek + wash arc + still); region semua wilayah berwarna + kota penting/event + perisai pihak event, tanpa blok pasukan; taktis semua berwarna/berlabel + arsir sengketa + panah bila gerak penting; battle tanpa wash wilayah, terrain tajam, blok pasukan kecil datar (1 blok = 1 kompi, 3–8/pihak sebanding angka bersumber), legenda wajib, perisai+nama pemimpin dekat formasi, ✕ kontak. Logo pohon pinus vektor satu gaya rapi, hanya di darat.
-11. **Seluruh arc terkait menyala bersama** saat arc disebut (daftar wilayah arc wajib di shot plan); subjek bold, anggota lain redup terbaca.
+7. **Year labeling wajib:** tahun aktif besar di rel + label tahun tick rel (1198–1215) tahun aktif terang; label region di dalam wilayahnya warna=wash; label AI generated pada still AI. Year/labeling hilang = GAGAL.
+8. **Still bawah kiri 560×315** (keputusan Skipper, menggantikan 640×360 dan 830×467 lama); titik kejadian dibingkai kamera ke kanan/atas still, tidak tertutup still, ≥60 px bebas dari panel.
+9. **Legenda satu saja, maks 3 baris**, hanya simbol yang benar-benar tergambar, muncul saat simbol pertama dipakai, tidak menetap, tidak tertutup still/panel, tidak menumpuk legenda lama.
+10. **Panah hanya perjalanan:** kata gerak + asal + tujuan + jalur bersumber; mengikuti jalur asli (laut menyusuri laut/selat, darat jalan/lembah/koridor historis), kepala satu siluet, gate piksel rute laut 0 sampel darat kecuali ujung pelabuhan/pengecualian tercatat. **Dilarang di world map/prolog**; boleh region/taktis/pertempuran (battle maks 2/pihak). Panggilan/perintah tanpa perjalanan (mis. Innocent memanggil crusade) tanpa panah.
+11. **Simbol per level:** world/prolog tanpa bendera/perisai/panah (pin + label sobek + wash arc + still); region semua wilayah berwarna + kota penting/event + perisai pihak event, tanpa blok pasukan; taktis semua berwarna/berlabel + arsir sengketa + panah bila gerak penting; battle tanpa wash wilayah, terrain tajam, blok pasukan kecil datar (1 blok = 1 kompi, 3–8/pihak sebanding angka bersumber), legenda wajib, perisai+nama pemimpin dekat formasi, ✕ kontak. Pohon pinus/logo pohon DILARANG (dihapus, vonis Skipper jelek); hutan cukup tekstur terrain.
+12. **Seluruh arc terkait menyala bersama** saat arc disebut (daftar wilayah arc wajib di shot plan); subjek bold, anggota lain redup terbaca.
 
 ## 5. Pipeline kerja
 
@@ -93,6 +94,7 @@ Mengacu **world map versi kita** (cat-air v4 terkunci): wash cat-air wobble/bloo
 - Still menutupi titik kejadian atau <60 px darinya; still bukan bawah kiri 560×315 tanpa perintah Skipper.
 - Panah di world/prolog, panah bukan perjalanan, panah memotong darat yang tidak dilalui jalur asli.
 - Blok pasukan di region/taktis; battle tanpa legenda/✕ kontak/perisai pemimpin.
+- Relief di luar gate bertingkat (region 10–14/taktis 14–18/war 18–22 terukur), DEM beda sumber per level, label AI generated hilang dari still, label region hilang/di luar wilayah, tanah sengketa (mis. Normandia John–Philip) tanpa arsir, marker <60 px dari still, shield di luar wilayahnya, kota dua titik, legenda simbol contact tidak tergambar/bertumpuk.
 - Atribusi DEM hilang dari README set/kartu kredit.
 
 ## 7. Hubungan dengan skill lain
