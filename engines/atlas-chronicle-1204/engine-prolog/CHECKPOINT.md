@@ -25,6 +25,15 @@ Camera gates currently FAIL for the prolog (baseline, by design of v3): max pan 
 * gates G1-G5 on stride-10 render (401 frames): 0 failures.
 * TODO: G6 explicit panel/event-box overlap number in check_prolog, wash/arrow/troop boxes in event box (only pins+labels now), slide animation when slot changes between consecutive stills, (done) full render: 4008 frames, gates 0 failures; -16.2 LUFS, TP -1.8 dBTP, LRA 4.7.
 
+## Round 3 — Block 1 conversion: STOPPED, needs input (2026-12-16)
+Analysis done, no engine code written for blocks yet. Reasons:
+1. **Legacy comparison impossible.** `perakitan-akhir/render_blok01_v5_20261215.py` reads `peta/cliopatria.geojson` and `peta/ne_110m_land.geojson` (+ whatever `peta/regional/render_peta_regional_uji90.py` loads). None is in the repo or in the production pack, so the original cannot run and "legacy mode == Muse production render" cannot be proven. NEED: those files (or the actual blok01 production mp4/frames to compare against).
+2. **Only Block 1 has a renderer.** Repo has render_blok01 v1-v5 and prolog only. Blocks 2-21 have no render script: `rakit_babak.py` only assembles per-shot visuals that must already exist. So for blocks 2-21 the engine is the first renderer, not a refactor.
+3. **Shot plan is prose, not data.** For shots outside Block 1, `spesifikasi_visual` (rambatan_wash, kamera_dari_ke, rute, pin_aktif, perisai, panel) are Indonesian sentences. Block 1 v5 `SHOTS` shows the structure the engine needs (cam lon/lat/width, pins with lon/lat/colour/side, shields, route waypoints, act/grey polities, hatch, cards, legend). 328 shots need that authored (coordinates, polities, routes). Only 19 pre-rendered region canvases exist for 347 shots; v5 builds a region wash per shot from Cliopatria instead.
+4. Prolog source: repo also holds `render_prolog_v4/v5` (newer, torn_rect/Alegreya SC style). Engine was built from v3 as instructed. Confirm v3 is still the production prolog.
+
+Proposed design once unblocked: `engine-block/block_engine.py` + `configs/blok01.json` holding v5 SHOTS/SPEC/CITIES/REL_NAMES/route/cards; shared modules with prolog engine (camera stations, slots, leader, gates); config schema `shots[]` with `level`, `cam`, `pins`, `shields`, `route`, `act`, `grey`, `hatch`, `cards`, `legend`, `still`.
+
 ## Next steps
 1. Rebase on origin/claude/map-collage-events (fe70ea0), use real `peta/mask-prolog-20261214/` (16 masks now in repo); re-run equivalence + final render.
 2. Camera redesign for prolog to meet the rate gates (pan <=10 %/s, zoom <=0.15 log/s, one big move per beat, still 1.5 s after labels) — compare old vs new on one block, rate with numbers.
