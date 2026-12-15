@@ -12,7 +12,9 @@
   "masks": {
    "world": "peta",
    "prolog": "peta/mask-prolog-20261214"
-  }
+  },
+  "still_dir": "still",
+  "vo_dir": "vo"
  },
  "frame": {
   "W": 1280,
@@ -683,7 +685,8 @@
     32,
     1.0
    ]
-  ]
+  ],
+  "panel_anchor_x": 0.68
  },
  "labels": [
   [],
@@ -992,7 +995,7 @@
   "font_px": 22
  },
  "audio": {
-  "bgm": "audio/masuk/1204_bgm02_the-pyre.mp3",
+  "bgm": "bgm-sfx/1204_bgm02_the-pyre.mp3",
   "bgm_ss": 4,
   "bgm_volume": 0.1,
   "bgm_fade": 1.2,
@@ -1020,7 +1023,10 @@
  "fixes": {
   "ocean_labels_edge_guard": true,
   "label_pin_collision": true,
-  "label_leader": true
+  "label_leader": true,
+  "panel_cover_crop": true,
+  "panel_aware_camera": true,
+  "label_after_camera_still": true
  },
  "fix_params": {
   "ocean_ink": {
@@ -1037,6 +1043,41 @@
   "label_margin_px": 2,
   "dy_step_px": 6,
   "dy_max_px": 90,
-  "leader_min_gap_px": 18
+  "leader_min_gap_px": 44
+ },
+ "panel": {
+  "w": 560,
+  "h": 315,
+  "x": 24,
+  "margin_bottom": 18,
+  "caption_h": 34,
+  "align": "left-bottom",
+  "cover_crop": true,
+  "radius": 10
+ },
+ "leader": {
+  "width_px": 1.6,
+  "color": "label",
+  "alpha": 255,
+  "casing_px": 0,
+  "into_label_px": 6,
+  "into_ring_px": 1
+ },
+ "cinematography": {
+  "drift_max_pct_per_s": 1.0,
+  "pan_max_pct_per_s": 10.0,
+  "zoom_log_max_per_s": 0.15,
+  "label_still_s": 1.5,
+  "label_still_min_s": 1.2,
+  "label_fade_s": 0.3,
+  "big_moves_per_min_max": 1.5,
+  "max_seconds_same_level_without_move": 30,
+  "fullscreen": {
+   "min_s": 6,
+   "max_s": 10,
+   "max_per_episode": 12,
+   "max_per_block": 1
+  },
+  "notes": "limits from Kowalski/Muse advice 2026-12-15; camera may stay still on purpose during dense narration; hard cuts allowed at act curtains and climax fullscreens"
  }
 }
