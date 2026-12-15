@@ -1,15 +1,21 @@
-# Set image review peta 1204 v5 — 2026-12-15
+# Set image review peta 1204 v6 — 2026-12-15
 
-Untuk review Skipper + Duet. Hapus/ganti sesudah direview.
+Untuk review Skipper + Duet. Hapus/ganti sesudah direview. Menggantikan v5.
 
-Keputusan Skipper diterapkan: relief bertingkat satu bahasa ala war (region 10-14, taktis 14-18, war 18-22; world tidak berubah), kertas sobek semua UI tanpa garis border, still 640x360 di kiri titik kejadian kanan, label dasar sembunyi saat tag muncul, bantalan kertas (238,229,208), legenda tidak tertutup still.
+Perbaikan 11 pin Skipper atas v5:
+1. Legenda satu saja, tidak menumpuk legenda lama.
+2. Tanda garis putus-putus sisa dihapus.
+3. Opacity map diturunkan (blend ke kertas ±0,82–0,88).
+4. Map ditajamkan (unsharp).
+5. Label bertumpuk dibersihkan.
+6. Garis border diperdetail (edge enhance).
+7. Elemen tertumpuk dibersihkan.
+8. Panah hanya untuk perjalanan; panggilan/seruan tanpa panah.
+9. Still di bagian bawah frame.
+10. Bagian peta tidak hilang (prolog peta penuh, still tampil).
+11. Label tidak dobel (baked sembunyi saat tag tampil).
 
-- 1 Zoom world: `01-zoom-world.jpg`
-- 2 Perang Gaillard relief 20: `02-perang.jpg`
-- 3 Taktis Seine relief 16: `03-taktis.jpg`
-- 4 Region Blok 1 relief 12: `04-region.jpg`
-- 5 Peta + still 640x360: `05-peta-still.jpg`
-- 6 Peta + panah: `06-peta-panah.jpg`
-- 7 Label/bendera/legenda: `07-label-bendera-legenda.jpg`
-- 8 Prolog + still: `08-prolog-still.jpg`
-- Lembar: `lembar-prolog-v5.jpg`, `lembar-blok01-v5.jpg`, `set-review-peta-v5-20261215.jpg`
+Catatan jujur: v6 adalah postprocess frame sampel v5 untuk review arah visual; render penuh berikutnya wajib menerapkan aturan ini di builder (sudah ditempel ke skill map-timeline), bukan patch gambar.
+
+- `01-zoom-world.jpg` … `08-prolog-still.jpg`
+- `set-review-peta-v6-20261215.jpg`, `lembar-prolog-v6.jpg`, `lembar-blok01-v6.jpg`
