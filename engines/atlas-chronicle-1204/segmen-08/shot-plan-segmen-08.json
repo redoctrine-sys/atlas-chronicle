@@ -1,0 +1,3808 @@
+{
+ "proyek": "The World When Constantinople Fell (1198–1210)",
+ "format": "map-timeline",
+ "versi_skema": 2,
+ "versi_rencana": "segmen-08-v36-v1",
+ "kamera_awal": {
+  "zoom": 2.2,
+  "cx": 1933.22448768,
+  "cy": 578.8562161996545
+ },
+ "naskah": {
+  "berkas": "produksi-1204/naskah/naskah-1204-v3.6-padat.md",
+  "sha256": "e1a38f7aebaa3f6443f22641e37c047c16e5ae2f8767859a530271cc6a761cac",
+  "baris": [
+   "V198",
+   "V199",
+   "V200",
+   "V201",
+   "V202",
+   "V203",
+   "V204",
+   "V205",
+   "V206",
+   "V207",
+   "V208",
+   "V209",
+   "V210",
+   "V211",
+   "V212",
+   "V219",
+   "V220",
+   "V222",
+   "V223",
+   "V224",
+   "V225",
+   "V227",
+   "V228",
+   "V229"
+  ]
+ },
+ "perangkat": [],
+ "target_durasi": 168.247,
+ "durasi_bicara_dtk": 151.759,
+ "faktor_jeda": null,
+ "jeda_antar_baris_dtk": 0.637,
+ "fps": 30,
+ "rentang_bab": {
+  "I": [
+   "1198-01-01",
+   "1204-03-31"
+  ],
+  "II": [
+   "1204-01-01",
+   "1204-12-31"
+  ],
+  "III": [
+   "1205-01-01",
+   "1210-12-31"
+  ],
+  "LOMPAT-MAJU": [
+   "1198-01-01",
+   "1204-03-31"
+  ]
+ },
+ "shots": [
+  {
+   "id": "SH001",
+   "baris": [
+    "V198"
+   ],
+   "bab": "III.5",
+   "teks": "Three years after the kurultai, the storm Temujin had raised reached China.",
+   "jenis_beat": "ADEGAN",
+   "kelas": "ILUSTRASI-GENERATE",
+   "rute": "generate",
+   "klaim_narasi": "Three years after the kurultai, the storm Temujin had raised reached China.",
+   "bukti_visual": "Still panel Western Xia Invaded ala Delacroix; Western Xia dikenali; tanpa wajah tokoh terlihat",
+   "durasi": 7.673,
+   "gerak": "kamera",
+   "peran_ritme": "biasa",
+   "metode": "GEMINI-GENERATE",
+   "pengeksekusi": "kowalski-browser",
+   "label_layar": "AI generated",
+   "brief": "Panel Western Xia Invaded: Three years after the kurultai, the storm Temujin had raised reached China. — gaya Delacroix, 1209, Western Xia; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+   "aset_ref": "s109-v199-mongol-invasi-xia",
+   "benda_bergerak_utama": "crop Ken Burns push_in atas still Western Xia Invaded",
+   "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.45]",
+   "wav": "vo-v36/V198.wav",
+   "durasi_wav_dtk": 5.836,
+   "onset_s": 0.0,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 0.0,
+   "t_selesai_s": 7.673,
+   "jeda_pra_vo_dtk": 1.2,
+   "event": {
+    "id": "ev_068",
+    "direktori": 105,
+    "sumber_baris": "V198",
+    "baris": [
+     "V198",
+     "V199"
+    ],
+    "ticker": "1209",
+    "tanggal_presisi": "bulan",
+    "tanggal_sumber": "direktori#105",
+    "keluarga": "E",
+    "mode": "panel",
+    "polity_pihak": [
+     "mongol-empire",
+     "western-xia"
+    ],
+    "offset_s": 0.0,
+    "offset_sumber": "nol-kata-kunci-dtk",
+    "rel": {
+     "tanggal": "Apr 1209",
+     "teks": "Western Xia Invaded",
+     "keluarga": "E",
+     "kilas_balik": false,
+     "lompat_maju": false
+    },
+    "pendamping_dari": null,
+    "panel": {
+     "aset": "s109-v199-mongol-invasi-xia",
+     "judul": "Western Xia Invaded",
+     "teks": "April 1209: Mongol armies invaded Western Xia, opening their first great campaign in China.",
+     "mode": "fakta",
+     "status_teks": "kartu-fakta",
+     "sumber_baris": "V198",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tampil_dtk": 15.9,
+     "tahan_dtk": 15.9,
+     "fase_peta_dtk": 0.0,
+     "digabung_ke": null,
+     "masuk_s": 2.4,
+     "masuk_s_aktual": 2.4,
+     "sinkron_keputusan": "normal",
+     "s7_geser_dtk": 0.0,
+     "tunggu_dtk": 0.0
+    }
+   },
+   "mt": {
+    "event": "ev_068",
+    "ketuk": "panel",
+    "panel": {
+     "judul": "Western Xia Invaded",
+     "teks": "April 1209: Mongol armies invaded Western Xia, opening their first great campaign in China.",
+     "mode": "fakta",
+     "sumber_baris": "V198",
+     "aset_ref": "s109-v199-mongol-invasi-xia",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tahan_dtk": 15.9,
+     "fase_peta_dtk": 0.0
+    },
+    "ticker": "1209",
+    "rel": {
+     "aktif": "ev_068",
+     "tampil": [
+      "ev_068"
+     ],
+     "keluarga": "E"
+    },
+    "polity_aktif": [
+     "mongol-empire",
+     "western-xia"
+    ],
+    "border_tampak": [
+     "mongol-empire",
+     "great-jin",
+     "kara-khitans",
+     "western-xia",
+     "yenisei-kyrgyz"
+    ],
+    "k": {
+     "mongol-empire": 1,
+     "western-xia": 1
+    },
+    "wash": {
+     "slug": "western-xia",
+     "mulai_s": 1.4,
+     "durasi_dtk": 0.85
+    },
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "wilayah",
+      "jenis": "wilayah",
+      "lokasi": "Western Xia",
+      "tag": "WESTERN XIA",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 0.0,
+     "gerak_durasi_s": 1.6,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": 1.4,
+     "transit_durasi_s": 1.4,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 1.0
+    },
+    "transisi": {
+     "panel_x": 16,
+     "cincin_denyut": true
+    },
+    "sfx_popup": true
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "Three years after the kurultai, the storm",
+       "Temujin had raised reached China."
+      ],
+      "mulai_s": 1.2,
+      "selesai_s": 7.036,
+      "karakter_per_detik": 12.7
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null,
+   "jeda_alasan": "transit_z"
+  },
+  {
+   "id": "SH002",
+   "baris": [
+    "V199"
+   ],
+   "bab": "III.5",
+   "teks": "In April 1209, the Mongols invaded Western Xia, a kingdom in China's north-west — their first great invasion of China.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "In April 1209, the Mongols invaded Western Xia, a kingdom in China's north-west — their first great invasion of China.",
+   "bukti_visual": "Peta v4 Western Xia; panel Western Xia Invaded tetap tampil; rel menyorot Western Xia Invaded",
+   "durasi": 10.734,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Western Xia",
+   "keadaan_awal_akhir": "peta Western Xia; panel Western Xia Invaded tetap tampil",
+   "wav": "vo-v36/V199.wav",
+   "durasi_wav_dtk": 10.097,
+   "onset_s": 0.119,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 7.673,
+   "t_selesai_s": 18.407,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "1209",
+    "rel": {
+     "aktif": "ev_068",
+     "tampil": [
+      "ev_068"
+     ],
+     "keluarga": "E"
+    },
+    "polity_aktif": [
+     "mongol-empire",
+     "western-xia"
+    ],
+    "border_tampak": [
+     "mongol-empire",
+     "great-jin",
+     "kara-khitans",
+     "western-xia",
+     "yenisei-kyrgyz"
+    ],
+    "k": {
+     "mongol-empire": 1,
+     "western-xia": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "wilayah",
+      "jenis": "wilayah",
+      "lokasi": "Western Xia",
+      "tag": "WESTERN XIA",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 7.673,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 16,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false,
+    "nama_wajib": [
+     {
+      "jenis": "dinamis",
+      "nama": "Western Xia",
+      "polity": "Western Xia"
+     },
+     {
+      "jenis": "dinamis",
+      "nama": "Mongol Empire",
+      "polity": "Mongol Empire"
+     }
+    ]
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "In April 1209,",
+       "the Mongols invaded Western Xia,"
+      ],
+      "mulai_s": 7.792,
+      "selesai_s": 11.827,
+      "karakter_per_detik": 11.4
+     },
+     {
+      "teks": [
+       "a kingdom in China's north-west —",
+       "their first great invasion of China."
+      ],
+      "mulai_s": 11.893,
+      "selesai_s": 17.77,
+      "karakter_per_detik": 11.7
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH003",
+   "baris": [
+    "V200"
+   ],
+   "bab": "III.5",
+   "teks": "They laid siege to the capital, Zhongxingfu — for nearly a year.",
+   "jenis_beat": "ADEGAN",
+   "kelas": "ILUSTRASI-GENERATE",
+   "rute": "generate",
+   "klaim_narasi": "They laid siege to the capital, Zhongxingfu — for nearly a year.",
+   "bukti_visual": "Still panel Zhongxingfu Besieged ala Delacroix; Zhongxingfu dikenali; tanpa wajah tokoh terlihat",
+   "durasi": 5.908,
+   "gerak": "kamera",
+   "peran_ritme": "biasa",
+   "metode": "GEMINI-GENERATE",
+   "pengeksekusi": "kowalski-browser",
+   "label_layar": "AI generated",
+   "brief": "Panel Zhongxingfu Besieged: They laid siege to the capital, Zhongxingfu — for nearly a year. — gaya Delacroix, 1209, Zhongxingfu; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+   "aset_ref": "s110-v200-pengepungan-zhongxingfu",
+   "benda_bergerak_utama": "crop Ken Burns push_in atas still Zhongxingfu Besieged",
+   "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.45]",
+   "wav": "vo-v36/V200.wav",
+   "durasi_wav_dtk": 5.271,
+   "onset_s": 0.076,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 18.407,
+   "t_selesai_s": 24.315,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": {
+    "id": "ev_069",
+    "direktori": 105,
+    "sumber_baris": "V200",
+    "baris": [
+     "V200",
+     "V201",
+     "V202",
+     "V203",
+     "V204"
+    ],
+    "ticker": "1209",
+    "tanggal_presisi": "tahun",
+    "tanggal_sumber": "direktori#105",
+    "keluarga": "E",
+    "mode": "panel",
+    "polity_pihak": [
+     "mongol-empire",
+     "western-xia"
+    ],
+    "offset_s": 0.0,
+    "offset_sumber": "nol-kata-kunci-dtk",
+    "rel": {
+     "tanggal": "1209",
+     "teks": "Zhongxingfu Besieged",
+     "keluarga": "E",
+     "kilas_balik": false,
+     "lompat_maju": false
+    },
+    "pendamping_dari": null,
+    "panel": {
+     "aset": "s110-v200-pengepungan-zhongxingfu",
+     "judul": "Zhongxingfu Besieged",
+     "teks": "1209-1210: Zhongxingfu endured a nearly year-long siege; Western Xia then submitted as a vassal.",
+     "mode": "fakta",
+     "status_teks": "kartu-fakta",
+     "sumber_baris": "V200",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tampil_dtk": 30.0,
+     "tahan_dtk": 12.0,
+     "fase_peta_dtk": 18.0,
+     "digabung_ke": null,
+     "masuk_s": 18.283,
+     "masuk_s_aktual": 18.283,
+     "sinkron_keputusan": "normal",
+     "s7_geser_dtk": 0.0,
+     "tunggu_dtk": 0.0
+    }
+   },
+   "mt": {
+    "event": "ev_069",
+    "ketuk": "panel",
+    "panel": {
+     "judul": "Zhongxingfu Besieged",
+     "teks": "1209-1210: Zhongxingfu endured a nearly year-long siege; Western Xia then submitted as a vassal.",
+     "mode": "fakta",
+     "sumber_baris": "V200",
+     "aset_ref": "s110-v200-pengepungan-zhongxingfu",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tahan_dtk": 12.0,
+     "fase_peta_dtk": 18.0
+    },
+    "ticker": "1209",
+    "rel": {
+     "aktif": "ev_069",
+     "tampil": [
+      "ev_068",
+      "ev_069"
+     ],
+     "keluarga": "E"
+    },
+    "polity_aktif": [
+     "mongol-empire",
+     "western-xia"
+    ],
+    "border_tampak": [
+     "mongol-empire",
+     "great-jin",
+     "kara-khitans",
+     "western-xia",
+     "yenisei-kyrgyz"
+    ],
+    "k": {
+     "mongol-empire": 1,
+     "western-xia": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Zhongxingfu",
+      "tag": "ZHONGXINGFU",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 18.407,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": true
+    },
+    "sfx_popup": true
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "They laid siege to the capital,",
+       "Zhongxingfu — for nearly a year."
+      ],
+      "mulai_s": 18.483,
+      "selesai_s": 23.678,
+      "karakter_per_detik": 12.1
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH004",
+   "baris": [
+    "V201"
+   ],
+   "bab": "III.5",
+   "teks": "They built a dam across the river — and turned it against the city walls.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "They built a dam across the river — and turned it against the city walls.",
+   "bukti_visual": "Peta v4 Zhongxingfu; panel Zhongxingfu Besieged tetap tampil; rel menyorot Zhongxingfu Besieged",
+   "durasi": 5.777,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Zhongxingfu",
+   "keadaan_awal_akhir": "peta Zhongxingfu; panel Zhongxingfu Besieged tetap tampil",
+   "wav": "vo-v36/V201.wav",
+   "durasi_wav_dtk": 5.14,
+   "onset_s": 0.105,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 24.315,
+   "t_selesai_s": 30.092,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "1209",
+    "rel": {
+     "aktif": "ev_069",
+     "tampil": [
+      "ev_068",
+      "ev_069"
+     ],
+     "keluarga": "E"
+    },
+    "polity_aktif": [
+     "mongol-empire",
+     "western-xia"
+    ],
+    "border_tampak": [
+     "mongol-empire",
+     "great-jin",
+     "kara-khitans",
+     "western-xia",
+     "yenisei-kyrgyz"
+    ],
+    "k": {
+     "mongol-empire": 1,
+     "western-xia": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Zhongxingfu",
+      "tag": "ZHONGXINGFU",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 24.315,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "They built a dam across the river —",
+       "and turned it against the city walls."
+      ],
+      "mulai_s": 24.42,
+      "selesai_s": 29.455,
+      "karakter_per_detik": 14.3
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH005",
+   "baris": [
+    "V202"
+   ],
+   "bab": "III.5",
+   "teks": "The dam broke. The flood drowned their own camp instead.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "The dam broke. The flood drowned their own camp instead.",
+   "bukti_visual": "Peta v4 Zhongxingfu; panel Zhongxingfu Besieged tetap tampil; rel menyorot Zhongxingfu Besieged",
+   "durasi": 4.69,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Zhongxingfu",
+   "keadaan_awal_akhir": "peta Zhongxingfu; panel Zhongxingfu Besieged tetap tampil",
+   "wav": "vo-v36/V202.wav",
+   "durasi_wav_dtk": 4.053,
+   "onset_s": 0.072,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 30.092,
+   "t_selesai_s": 34.782,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "1209",
+    "rel": {
+     "aktif": "ev_069",
+     "tampil": [
+      "ev_068",
+      "ev_069"
+     ],
+     "keluarga": "E"
+    },
+    "polity_aktif": [
+     "mongol-empire",
+     "western-xia"
+    ],
+    "border_tampak": [
+     "mongol-empire",
+     "great-jin",
+     "kara-khitans",
+     "western-xia",
+     "yenisei-kyrgyz"
+    ],
+    "k": {
+     "mongol-empire": 1,
+     "western-xia": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Zhongxingfu",
+      "tag": "ZHONGXINGFU",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 30.092,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "The dam broke. The flood",
+       "drowned their own camp instead."
+      ],
+      "mulai_s": 30.164,
+      "selesai_s": 34.145,
+      "karakter_per_detik": 13.8
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH006",
+   "baris": [
+    "V203"
+   ],
+   "bab": "III.5",
+   "teks": "Still, the siege held. The Xia surrendered.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "Still, the siege held. The Xia surrendered.",
+   "bukti_visual": "Peta v4 Zhongxingfu; panel Zhongxingfu Besieged tetap tampil; rel menyorot Zhongxingfu Besieged",
+   "durasi": 4.169,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Zhongxingfu",
+   "keadaan_awal_akhir": "peta Zhongxingfu; panel Zhongxingfu Besieged tetap tampil",
+   "wav": "vo-v36/V203.wav",
+   "durasi_wav_dtk": 3.532,
+   "onset_s": 0.091,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 34.782,
+   "t_selesai_s": 38.951,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "1209",
+    "rel": {
+     "aktif": "ev_069",
+     "tampil": [
+      "ev_068",
+      "ev_069"
+     ],
+     "keluarga": "E"
+    },
+    "polity_aktif": [
+     "mongol-empire",
+     "western-xia"
+    ],
+    "border_tampak": [
+     "mongol-empire",
+     "great-jin",
+     "kara-khitans",
+     "western-xia",
+     "yenisei-kyrgyz"
+    ],
+    "k": {
+     "mongol-empire": 1,
+     "western-xia": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Zhongxingfu",
+      "tag": "ZHONGXINGFU",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 34.782,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "Still, the siege held.",
+       "The Xia surrendered."
+      ],
+      "mulai_s": 34.873,
+      "selesai_s": 38.314,
+      "karakter_per_detik": 12.2
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH007",
+   "baris": [
+    "V204"
+   ],
+   "bab": "III.5",
+   "teks": "Western Xia became a vassal — paying tribute, and giving an emperor's daughter in marriage.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "Western Xia became a vassal — paying tribute, and giving an emperor's daughter in marriage.",
+   "bukti_visual": "Peta v4 Zhongxingfu; panel Zhongxingfu Besieged tetap tampil; rel menyorot Zhongxingfu Besieged",
+   "durasi": 6.951,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Zhongxingfu",
+   "keadaan_awal_akhir": "peta Zhongxingfu; panel Zhongxingfu Besieged tetap tampil",
+   "wav": "vo-v36/V204.wav",
+   "durasi_wav_dtk": 6.314,
+   "onset_s": 0.09,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 38.951,
+   "t_selesai_s": 45.902,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "1209",
+    "rel": {
+     "aktif": "ev_069",
+     "tampil": [
+      "ev_068",
+      "ev_069"
+     ],
+     "keluarga": "E"
+    },
+    "polity_aktif": [
+     "mongol-empire",
+     "western-xia"
+    ],
+    "border_tampak": [
+     "mongol-empire",
+     "great-jin",
+     "kara-khitans",
+     "western-xia",
+     "yenisei-kyrgyz"
+    ],
+    "k": {
+     "mongol-empire": 1,
+     "western-xia": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Zhongxingfu",
+      "tag": "ZHONGXINGFU",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 38.951,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false,
+    "nama_wajib": [
+     {
+      "jenis": "dinamis",
+      "nama": "Western Xia",
+      "polity": "Western Xia"
+     }
+    ]
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "Western Xia became a vassal —",
+       "paying tribute, and giving an emperor's"
+      ],
+      "mulai_s": 39.041,
+      "selesai_s": 43.713,
+      "karakter_per_detik": 14.6
+     },
+     {
+      "teks": [
+       "daughter in marriage."
+      ],
+      "mulai_s": 43.779,
+      "selesai_s": 45.265,
+      "karakter_per_detik": 14.1
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH008",
+   "baris": [
+    "V205"
+   ],
+   "bab": "III.5",
+   "teks": "Meanwhile, in France, the crusaders came to Béziers — eighteen months after the legate's murder.",
+   "jenis_beat": "ADEGAN",
+   "kelas": "ILUSTRASI-GENERATE",
+   "rute": "generate",
+   "klaim_narasi": "Meanwhile, in France, the crusaders came to Béziers — eighteen months after the legate's murder.",
+   "bukti_visual": "Still panel Béziers Massacre ala Delacroix; Béziers dikenali; tanpa wajah tokoh terlihat",
+   "durasi": 7.386,
+   "gerak": "kamera",
+   "peran_ritme": "biasa",
+   "metode": "GEMINI-GENERATE",
+   "pengeksekusi": "kowalski-browser",
+   "label_layar": "AI generated",
+   "brief": "Panel Béziers Massacre: Meanwhile, in France, the crusaders came to Béziers — eighteen months after the legate's murder. — gaya Delacroix, Jul 1209, Béziers; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+   "aset_ref": "s118-v206-beziers-1209",
+   "benda_bergerak_utama": "crop Ken Burns push_in atas still Béziers Massacre",
+   "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.45]",
+   "wav": "vo-v36/V205.wav",
+   "durasi_wav_dtk": 6.749,
+   "onset_s": 0.096,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 45.902,
+   "t_selesai_s": 53.288,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": {
+    "id": "ev_070",
+    "direktori": 69,
+    "sumber_baris": "V205",
+    "baris": [
+     "V205",
+     "V206",
+     "V207",
+     "V208",
+     "V209",
+     "V210",
+     "V211",
+     "V212"
+    ],
+    "ticker": "Jul 1209",
+    "tanggal_presisi": "hari",
+    "tanggal_sumber": "direktori#69",
+    "keluarga": "C",
+    "mode": "panel",
+    "polity_pihak": [
+     "county-of-toulouse",
+     "kingdom-of-france"
+    ],
+    "offset_s": 0.0,
+    "offset_sumber": "nol-kata-kunci-dtk",
+    "rel": {
+     "tanggal": "22 Jul 1209",
+     "teks": "Béziers Massacre",
+     "keluarga": "C",
+     "kilas_balik": false,
+     "lompat_maju": false
+    },
+    "pendamping_dari": null,
+    "panel": {
+     "aset": "s118-v206-beziers-1209",
+     "judul": "Béziers Massacre",
+     "teks": "22 July 1209: crusaders stormed Béziers and massacred its Christian inhabitants.",
+     "mode": "fakta",
+     "status_teks": "kartu-fakta",
+     "sumber_baris": "V205",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tampil_dtk": 46.2,
+     "tahan_dtk": 12.0,
+     "fase_peta_dtk": 34.2,
+     "digabung_ke": null,
+     "masuk_s": 48.302,
+     "masuk_s_aktual": 48.302,
+     "sinkron_keputusan": "normal",
+     "s7_geser_dtk": 0.0,
+     "tunggu_dtk": 0.0
+    }
+   },
+   "mt": {
+    "event": "ev_070",
+    "ketuk": "panel",
+    "panel": {
+     "judul": "Béziers Massacre",
+     "teks": "22 July 1209: crusaders stormed Béziers and massacred its Christian inhabitants.",
+     "mode": "fakta",
+     "sumber_baris": "V205",
+     "aset_ref": "s118-v206-beziers-1209",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tahan_dtk": 12.0,
+     "fase_peta_dtk": 34.2
+    },
+    "ticker": "Jul 1209",
+    "rel": {
+     "aktif": "ev_070",
+     "tampil": [
+      "ev_068",
+      "ev_069",
+      "ev_070"
+     ],
+     "keluarga": "C"
+    },
+    "polity_aktif": [
+     "county-of-toulouse",
+     "kingdom-of-france"
+    ],
+    "border_tampak": [
+     "county-of-toulouse",
+     "angevin-empire",
+     "county-of-berga",
+     "county-of-urgell",
+     "crown-of-aragon",
+     "holy-roman-empire",
+     "kingdom-of-france",
+     "county-of-blois",
+     "county-of-boulogne",
+     "county-of-champagne",
+     "county-of-flanders",
+     "county-of-nevers",
+     "county-of-vermandois",
+     "kingdom-of-arles"
+    ],
+    "k": {
+     "kingdom-of-france": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "battle",
+      "lokasi": "Béziers",
+      "tag": "BÉZIERS",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 45.902,
+     "gerak_durasi_s": 1.6,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": 1.4,
+     "transit_durasi_s": 1.4,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 1.0
+    },
+    "transisi": {
+     "panel_x": 16,
+     "cincin_denyut": true
+    },
+    "sfx_popup": true,
+    "wash_snapshot": {
+     "kingdom-of-france": 1206
+    }
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "Meanwhile, in France,",
+       "the crusaders came to Béziers —"
+      ],
+      "mulai_s": 45.998,
+      "selesai_s": 49.578,
+      "karakter_per_detik": 14.5
+     },
+     {
+      "teks": [
+       "eighteen months after the legate's murder."
+      ],
+      "mulai_s": 49.644,
+      "selesai_s": 52.651,
+      "karakter_per_detik": 14.0
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH009",
+   "baris": [
+    "V206"
+   ],
+   "bab": "III.5",
+   "teks": "On the twenty-second of July, 1209, the crusaders took Béziers.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "On the twenty-second of July, 1209, the crusaders took Béziers.",
+   "bukti_visual": "Peta v4 Béziers; panel Béziers Massacre tetap tampil; rel menyorot Béziers Massacre",
+   "durasi": 6.69,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Béziers",
+   "keadaan_awal_akhir": "peta Béziers; panel Béziers Massacre tetap tampil",
+   "wav": "vo-v36/V206.wav",
+   "durasi_wav_dtk": 6.053,
+   "onset_s": 0.086,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 53.288,
+   "t_selesai_s": 59.978,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "Jul 1209",
+    "rel": {
+     "aktif": "ev_070",
+     "tampil": [
+      "ev_068",
+      "ev_069",
+      "ev_070"
+     ],
+     "keluarga": "C"
+    },
+    "polity_aktif": [
+     "county-of-toulouse",
+     "kingdom-of-france"
+    ],
+    "border_tampak": [
+     "county-of-toulouse",
+     "angevin-empire",
+     "county-of-berga",
+     "county-of-urgell",
+     "crown-of-aragon",
+     "holy-roman-empire",
+     "kingdom-of-france",
+     "county-of-blois",
+     "county-of-boulogne",
+     "county-of-champagne",
+     "county-of-flanders",
+     "county-of-nevers",
+     "county-of-vermandois",
+     "kingdom-of-arles"
+    ],
+    "k": {
+     "kingdom-of-france": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "battle",
+      "lokasi": "Béziers",
+      "tag": "BÉZIERS",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 53.288,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 16,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false,
+    "nama_wajib": [
+     {
+      "jenis": "tag",
+      "nama": "Béziers",
+      "tag": "BÉZIERS"
+     }
+    ],
+    "wash_snapshot": {
+     "kingdom-of-france": 1206
+    }
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "On the twenty-second of July, 1209,",
+       "the crusaders took Béziers."
+      ],
+      "mulai_s": 53.374,
+      "selesai_s": 59.341,
+      "karakter_per_detik": 10.4
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH010",
+   "baris": [
+    "V207"
+   ],
+   "bab": "III.5",
+   "teks": "What followed was a massacre.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "What followed was a massacre.",
+   "bukti_visual": "Peta v4 Béziers; panel Béziers Massacre tetap tampil; rel menyorot Béziers Massacre",
+   "durasi": 4.082,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Béziers",
+   "keadaan_awal_akhir": "peta Béziers; panel Béziers Massacre tetap tampil",
+   "wav": "vo-v36/V207.wav",
+   "durasi_wav_dtk": 3.445,
+   "onset_s": 0.097,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 59.978,
+   "t_selesai_s": 64.06,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "Jul 1209",
+    "rel": {
+     "aktif": "ev_070",
+     "tampil": [
+      "ev_068",
+      "ev_069",
+      "ev_070"
+     ],
+     "keluarga": "C"
+    },
+    "polity_aktif": [
+     "county-of-toulouse",
+     "kingdom-of-france"
+    ],
+    "border_tampak": [
+     "county-of-toulouse",
+     "angevin-empire",
+     "county-of-berga",
+     "county-of-urgell",
+     "crown-of-aragon",
+     "holy-roman-empire",
+     "kingdom-of-france",
+     "county-of-blois",
+     "county-of-boulogne",
+     "county-of-champagne",
+     "county-of-flanders",
+     "county-of-nevers",
+     "county-of-vermandois",
+     "kingdom-of-arles"
+    ],
+    "k": {
+     "kingdom-of-france": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "battle",
+      "lokasi": "Béziers",
+      "tag": "BÉZIERS",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 59.978,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 16,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false,
+    "wash_snapshot": {
+     "kingdom-of-france": 1206
+    }
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "What followed was a massacre."
+      ],
+      "mulai_s": 60.075,
+      "selesai_s": 63.423,
+      "karakter_per_detik": 8.7
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH011",
+   "baris": [
+    "V208"
+   ],
+   "bab": "III.5",
+   "teks": "The city was in the south of France — Christian, like Zara, like Constantinople.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "The city was in the south of France — Christian, like Zara, like Constantinople.",
+   "bukti_visual": "Peta v4 Béziers; panel Béziers Massacre tetap tampil; rel menyorot Béziers Massacre",
+   "durasi": 6.386,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Béziers",
+   "keadaan_awal_akhir": "peta Béziers; panel Béziers Massacre tetap tampil",
+   "wav": "vo-v36/V208.wav",
+   "durasi_wav_dtk": 5.749,
+   "onset_s": 0.081,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 64.06,
+   "t_selesai_s": 70.446,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "Jul 1209",
+    "rel": {
+     "aktif": "ev_070",
+     "tampil": [
+      "ev_068",
+      "ev_069",
+      "ev_070"
+     ],
+     "keluarga": "C"
+    },
+    "polity_aktif": [
+     "county-of-toulouse",
+     "kingdom-of-france"
+    ],
+    "border_tampak": [
+     "county-of-toulouse",
+     "angevin-empire",
+     "county-of-berga",
+     "county-of-urgell",
+     "crown-of-aragon",
+     "holy-roman-empire",
+     "kingdom-of-france",
+     "county-of-blois",
+     "county-of-boulogne",
+     "county-of-champagne",
+     "county-of-flanders",
+     "county-of-nevers",
+     "county-of-vermandois",
+     "kingdom-of-arles"
+    ],
+    "k": {
+     "kingdom-of-france": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "battle",
+      "lokasi": "Béziers",
+      "tag": "BÉZIERS",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 64.06,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 16,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false,
+    "wash_snapshot": {
+     "kingdom-of-france": 1206
+    }
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "The city was in the south of France —",
+       "Christian, like Zara, like Constantinople."
+      ],
+      "mulai_s": 64.141,
+      "selesai_s": 69.809,
+      "karakter_per_detik": 13.9
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH012",
+   "baris": [
+    "V209"
+   ],
+   "bab": "III.5",
+   "teks": "The crusade that had been called against the enemies of the faith now killed the faithful.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "The crusade that had been called against the enemies of the faith now killed the faithful.",
+   "bukti_visual": "Peta v4 Béziers; panel Béziers Massacre tetap tampil; rel menyorot Béziers Massacre",
+   "durasi": 5.951,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Béziers",
+   "keadaan_awal_akhir": "peta Béziers; panel Béziers Massacre tetap tampil",
+   "wav": "vo-v36/V209.wav",
+   "durasi_wav_dtk": 5.314,
+   "onset_s": 0.096,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 70.446,
+   "t_selesai_s": 76.397,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "Jul 1209",
+    "rel": {
+     "aktif": "ev_070",
+     "tampil": [
+      "ev_068",
+      "ev_069",
+      "ev_070"
+     ],
+     "keluarga": "C"
+    },
+    "polity_aktif": [
+     "county-of-toulouse",
+     "kingdom-of-france"
+    ],
+    "border_tampak": [
+     "county-of-toulouse",
+     "angevin-empire",
+     "county-of-berga",
+     "county-of-urgell",
+     "crown-of-aragon",
+     "holy-roman-empire",
+     "kingdom-of-france",
+     "county-of-blois",
+     "county-of-boulogne",
+     "county-of-champagne",
+     "county-of-flanders",
+     "county-of-nevers",
+     "county-of-vermandois",
+     "kingdom-of-arles"
+    ],
+    "k": {
+     "kingdom-of-france": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "battle",
+      "lokasi": "Béziers",
+      "tag": "BÉZIERS",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 70.446,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 16,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false,
+    "wash_snapshot": {
+     "kingdom-of-france": 1206
+    }
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "The crusade that had been called against",
+       "the enemies of the faith now killed"
+      ],
+      "mulai_s": 70.542,
+      "selesai_s": 74.694,
+      "karakter_per_detik": 18.1
+     },
+     {
+      "teks": [
+       "the faithful."
+      ],
+      "mulai_s": 74.76,
+      "selesai_s": 75.76,
+      "karakter_per_detik": 13.0
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH013",
+   "baris": [
+    "V210"
+   ],
+   "bab": "III.5",
+   "teks": "Another legate, Arnaud Amaury, is said to have ordered: 'Kill them all — God will know his own.'",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "Another legate, Arnaud Amaury, is said to have ordered: 'Kill them all — God will know his own.'",
+   "bukti_visual": "Peta v4 Béziers; panel Béziers Massacre tetap tampil; rel menyorot Béziers Massacre",
+   "durasi": 7.69,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Béziers",
+   "keadaan_awal_akhir": "peta Béziers; panel Béziers Massacre tetap tampil",
+   "wav": "vo-v36/V210.wav",
+   "durasi_wav_dtk": 7.053,
+   "onset_s": 0.106,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 76.397,
+   "t_selesai_s": 84.087,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "Jul 1209",
+    "rel": {
+     "aktif": "ev_070",
+     "tampil": [
+      "ev_068",
+      "ev_069",
+      "ev_070"
+     ],
+     "keluarga": "C"
+    },
+    "polity_aktif": [
+     "county-of-toulouse",
+     "kingdom-of-france"
+    ],
+    "border_tampak": [
+     "county-of-toulouse",
+     "angevin-empire",
+     "county-of-berga",
+     "county-of-urgell",
+     "crown-of-aragon",
+     "holy-roman-empire",
+     "kingdom-of-france",
+     "county-of-blois",
+     "county-of-boulogne",
+     "county-of-champagne",
+     "county-of-flanders",
+     "county-of-nevers",
+     "county-of-vermandois",
+     "kingdom-of-arles"
+    ],
+    "k": {
+     "kingdom-of-france": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "battle",
+      "lokasi": "Béziers",
+      "tag": "BÉZIERS",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 76.397,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 16,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false,
+    "wash_snapshot": {
+     "kingdom-of-france": 1206
+    }
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "Another legate, Arnaud Amaury,",
+       "is said to have ordered: 'Kill them all —"
+      ],
+      "mulai_s": 76.503,
+      "selesai_s": 81.664,
+      "karakter_per_detik": 13.8
+     },
+     {
+      "teks": [
+       "God will know his own.'"
+      ],
+      "mulai_s": 81.73,
+      "selesai_s": 83.45,
+      "karakter_per_detik": 13.4
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH014",
+   "baris": [
+    "V211"
+   ],
+   "bab": "III.5",
+   "teks": "Whether he said it or not, the killing went on.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "Whether he said it or not, the killing went on.",
+   "bukti_visual": "Peta v4 Béziers; panel Béziers Massacre tetap tampil; rel menyorot Béziers Massacre",
+   "durasi": 3.908,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Béziers",
+   "keadaan_awal_akhir": "peta Béziers; panel Béziers Massacre tetap tampil",
+   "wav": "vo-v36/V211.wav",
+   "durasi_wav_dtk": 3.271,
+   "onset_s": 0.086,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 84.087,
+   "t_selesai_s": 87.995,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "Jul 1209",
+    "rel": {
+     "aktif": "ev_070",
+     "tampil": [
+      "ev_068",
+      "ev_069",
+      "ev_070"
+     ],
+     "keluarga": "C"
+    },
+    "polity_aktif": [
+     "county-of-toulouse",
+     "kingdom-of-france"
+    ],
+    "border_tampak": [
+     "county-of-toulouse",
+     "angevin-empire",
+     "county-of-berga",
+     "county-of-urgell",
+     "crown-of-aragon",
+     "holy-roman-empire",
+     "kingdom-of-france",
+     "county-of-blois",
+     "county-of-boulogne",
+     "county-of-champagne",
+     "county-of-flanders",
+     "county-of-nevers",
+     "county-of-vermandois",
+     "kingdom-of-arles"
+    ],
+    "k": {
+     "kingdom-of-france": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "battle",
+      "lokasi": "Béziers",
+      "tag": "BÉZIERS",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 84.087,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 16,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false,
+    "wash_snapshot": {
+     "kingdom-of-france": 1206
+    }
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "Whether he said",
+       "it or not, the killing went on."
+      ],
+      "mulai_s": 84.173,
+      "selesai_s": 87.358,
+      "karakter_per_detik": 14.4
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH015",
+   "baris": [
+    "V212"
+   ],
+   "bab": "III.5",
+   "teks": "The pope's war had come home, to France itself — and it would last twenty years.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "The pope's war had come home, to France itself — and it would last twenty years.",
+   "bukti_visual": "Peta v4 Béziers; panel Béziers Massacre tetap tampil; rel menyorot Béziers Massacre",
+   "durasi": 6.647,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Béziers",
+   "keadaan_awal_akhir": "peta Béziers; panel Béziers Massacre tetap tampil",
+   "wav": "vo-v36/V212.wav",
+   "durasi_wav_dtk": 6.01,
+   "onset_s": 0.099,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 87.995,
+   "t_selesai_s": 94.642,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "Jul 1209",
+    "rel": {
+     "aktif": "ev_070",
+     "tampil": [
+      "ev_068",
+      "ev_069",
+      "ev_070"
+     ],
+     "keluarga": "C"
+    },
+    "polity_aktif": [
+     "county-of-toulouse",
+     "kingdom-of-france"
+    ],
+    "border_tampak": [
+     "county-of-toulouse",
+     "angevin-empire",
+     "county-of-berga",
+     "county-of-urgell",
+     "crown-of-aragon",
+     "holy-roman-empire",
+     "kingdom-of-france",
+     "county-of-blois",
+     "county-of-boulogne",
+     "county-of-champagne",
+     "county-of-flanders",
+     "county-of-nevers",
+     "county-of-vermandois",
+     "kingdom-of-arles"
+    ],
+    "k": {
+     "kingdom-of-france": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "battle",
+      "lokasi": "Béziers",
+      "tag": "BÉZIERS",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 87.995,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 16,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false,
+    "nama_wajib": [
+     {
+      "jenis": "dinamis",
+      "nama": "France",
+      "polity": "Kingdom of France"
+     }
+    ],
+    "wash_snapshot": {
+     "kingdom-of-france": 1206
+    }
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "The pope's war had come home,",
+       "to France itself —"
+      ],
+      "mulai_s": 88.094,
+      "selesai_s": 91.555,
+      "karakter_per_detik": 13.6
+     },
+     {
+      "teks": [
+       "and it would last twenty years."
+      ],
+      "mulai_s": 91.621,
+      "selesai_s": 94.005,
+      "karakter_per_detik": 13.0
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH016",
+   "baris": [
+    "V219"
+   ],
+   "bab": "III.6",
+   "teks": "Look ahead: the Latin Empire at Constantinople lasted fifty-seven years — until 1261.",
+   "jenis_beat": "ADEGAN",
+   "kelas": "ILUSTRASI-GENERATE",
+   "rute": "generate",
+   "klaim_narasi": "Look ahead: the Latin Empire at Constantinople lasted fifty-seven years — until 1261.",
+   "bukti_visual": "Still panel Constantinople Retaken ala Delacroix; Constantinople dikenali; tanpa wajah tokoh terlihat",
+   "durasi": 8.386,
+   "gerak": "kamera",
+   "peran_ritme": "biasa",
+   "metode": "GEMINI-GENERATE",
+   "pengeksekusi": "kowalski-browser",
+   "label_layar": "AI generated",
+   "brief": "Panel Constantinople Retaken: Look ahead: the Latin Empire at Constantinople lasted fifty-seven years — until 1261. — gaya Delacroix, 1261, Constantinople; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+   "aset_ref": "s120-v220-konstantinopel-1261",
+   "benda_bergerak_utama": "crop Ken Burns push_in atas still Constantinople Retaken",
+   "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.45]",
+   "wav": "vo-v36/V219.wav",
+   "durasi_wav_dtk": 7.749,
+   "onset_s": 0.083,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 94.642,
+   "t_selesai_s": 103.028,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": {
+    "id": "ev_071",
+    "direktori": null,
+    "sumber_baris": "V219",
+    "baris": [
+     "V219",
+     "V220",
+     "V222"
+    ],
+    "ticker": "1261",
+    "tanggal_presisi": "bulan",
+    "tanggal_sumber": "naskah V219-V222",
+    "keluarga": "B",
+    "mode": "panel",
+    "polity_pihak": [
+     "latin-empire"
+    ],
+    "offset_s": 0.0,
+    "offset_sumber": "nol-kata-kunci-dtk",
+    "rel": {
+     "tanggal": "Jul 1261",
+     "teks": "Constantinople Retaken",
+     "keluarga": "B",
+     "kilas_balik": false,
+     "lompat_maju": true
+    },
+    "pendamping_dari": null,
+    "panel": {
+     "aset": "s120-v220-konstantinopel-1261",
+     "judul": "Constantinople Retaken",
+     "teks": "25 July 1261: Alexios Strategopoulos retook Constantinople for Michael VIII, emperor of Nicaea; the Latin Empire ended.",
+     "mode": "fakta",
+     "status_teks": "kartu-fakta",
+     "sumber_baris": "V219",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tampil_dtk": 23.3,
+     "tahan_dtk": 12.0,
+     "fase_peta_dtk": 11.3,
+     "digabung_ke": null,
+     "masuk_s": 94.525,
+     "masuk_s_aktual": 94.525,
+     "sinkron_keputusan": "normal",
+     "s7_geser_dtk": 0.0,
+     "tunggu_dtk": 0.0
+    }
+   },
+   "mt": {
+    "event": "ev_071",
+    "ketuk": "panel",
+    "panel": {
+     "judul": "Constantinople Retaken",
+     "teks": "25 July 1261: Alexios Strategopoulos retook Constantinople for Michael VIII, emperor of Nicaea; the Latin Empire ended.",
+     "mode": "fakta",
+     "sumber_baris": "V219",
+     "aset_ref": "s120-v220-konstantinopel-1261",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tahan_dtk": 12.0,
+     "fase_peta_dtk": 11.3
+    },
+    "ticker": "1261",
+    "rel": {
+     "aktif": "ev_071",
+     "tampil": [
+      "ev_068",
+      "ev_069",
+      "ev_070",
+      "ev_071"
+     ],
+     "keluarga": "B"
+    },
+    "polity_aktif": [
+     "latin-empire"
+    ],
+    "border_tampak": [
+     "latin-empire",
+     "byzantine-empire",
+     "nicaean-empire",
+     "second-bulgarian-empire",
+     "sultanate-of-rum"
+    ],
+    "k": {
+     "latin-empire": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Constantinople",
+      "tag": "CONSTANTINOPLE",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 94.642,
+     "gerak_durasi_s": 0.8,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": true
+    },
+    "sfx_popup": true,
+    "nama_wajib": [
+     {
+      "jenis": "dinamis",
+      "nama": "Latin Empire",
+      "polity": "Latin Empire"
+     }
+    ]
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "Look ahead: the Latin",
+       "Empire at Constantinople",
+       "lasted fifty-seven years —"
+      ],
+      "mulai_s": 94.725,
+      "selesai_s": 101.293,
+      "karakter_per_detik": 10.8
+     },
+     {
+      "teks": [
+       "until 1261."
+      ],
+      "mulai_s": 101.359,
+      "selesai_s": 102.391,
+      "karakter_per_detik": 10.7
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH017",
+   "baris": [
+    "V220"
+   ],
+   "bab": "III.6",
+   "teks": "On the twenty-fifth of July, a Nicaean general, Alexios Strategopoulos, retook the city with some eight hundred men.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "On the twenty-fifth of July, a Nicaean general, Alexios Strategopoulos, retook the city with some eight hundred men.",
+   "bukti_visual": "Peta v4 Constantinople; panel Constantinople Retaken tetap tampil; rel menyorot Constantinople Retaken",
+   "durasi": 9.516,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Constantinople",
+   "keadaan_awal_akhir": "peta Constantinople; panel Constantinople Retaken tetap tampil",
+   "wav": "vo-v36/V220.wav",
+   "durasi_wav_dtk": 8.879,
+   "onset_s": 0.097,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 103.028,
+   "t_selesai_s": 112.544,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "1261",
+    "rel": {
+     "aktif": "ev_071",
+     "tampil": [
+      "ev_068",
+      "ev_069",
+      "ev_070",
+      "ev_071"
+     ],
+     "keluarga": "B"
+    },
+    "polity_aktif": [
+     "nicaean-empire"
+    ],
+    "border_tampak": [
+     "nicaean-empire",
+     "byzantine-empire",
+     "empire-of-trebizond",
+     "latin-empire",
+     "sultanate-of-rum"
+    ],
+    "k": {
+     "nicaean-empire": 1,
+     "latin-empire": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Constantinople",
+      "tag": "CONSTANTINOPLE",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 103.028,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false,
+    "pudar": [
+     {
+      "slug": "latin-empire",
+      "kata": "retook",
+      "durasi_dtk": 1.0,
+      "alasan": "Vonis Opus v3.6: Latin padam manual saat kota direbut kembali (poligon Cliopatria Latin bertahan s.d. 1278).",
+      "mulai_s": 108.636
+     }
+    ],
+    "nama_wajib": [
+     {
+      "jenis": "tag",
+      "nama": "Constantinople",
+      "tag": "CONSTANTINOPLE"
+     },
+     {
+      "jenis": "dinamis",
+      "nama": "Nicaean Empire",
+      "polity": "Nicaean Empire"
+     }
+    ]
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "On the twenty-fifth of July,",
+       "a Nicaean general, Alexios Strategopoulos,"
+      ],
+      "mulai_s": 103.125,
+      "selesai_s": 108.524,
+      "karakter_per_detik": 13.0
+     },
+     {
+      "teks": [
+       "retook the city with some",
+       "eight hundred men."
+      ],
+      "mulai_s": 108.59,
+      "selesai_s": 111.907,
+      "karakter_per_detik": 13.0
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH018",
+   "baris": [
+    "V222"
+   ],
+   "bab": "III.6",
+   "teks": "Michael the Eighth restored the Byzantine Empire — and was crowned in August.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "Michael the Eighth restored the Byzantine Empire — and was crowned in August.",
+   "bukti_visual": "Peta v4 Constantinople; panel Constantinople Retaken tetap tampil; rel menyorot Constantinople Retaken",
+   "durasi": 5.777,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Constantinople",
+   "keadaan_awal_akhir": "peta Constantinople; panel Constantinople Retaken tetap tampil",
+   "wav": "vo-v36/V222.wav",
+   "durasi_wav_dtk": 5.14,
+   "onset_s": 0.091,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 112.544,
+   "t_selesai_s": 118.321,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "1261",
+    "rel": {
+     "aktif": "ev_071",
+     "tampil": [
+      "ev_068",
+      "ev_069",
+      "ev_070",
+      "ev_071"
+     ],
+     "keluarga": "B"
+    },
+    "polity_aktif": [
+     "byzantine-empire"
+    ],
+    "border_tampak": [
+     "despotate-of-epirus",
+     "empire-of-trebizond",
+     "grand-principality-of-serbia",
+     "halych-volhynia-occupation",
+     "kingdom-of-georgia",
+     "latin-empire",
+     "nicaean-empire",
+     "second-bulgarian-empire",
+     "sultanate-of-rum",
+     "zengid-dynasty"
+    ],
+    "k": {
+     "byzantine-empire": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Constantinople",
+      "tag": "CONSTANTINOPLE",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 112.544,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false,
+    "nama_wajib": [
+     {
+      "jenis": "dinamis",
+      "nama": "Michael VIII, emperor of Nicaea",
+      "polity": "Michael VIII, emperor of Nicaea"
+     }
+    ],
+    "wash_snapshot": {
+     "byzantine-empire": 1279
+    }
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "Michael the Eighth restored the Byzantine",
+       "Empire — and was crowned in August."
+      ],
+      "mulai_s": 112.635,
+      "selesai_s": 117.684,
+      "karakter_per_detik": 15.1
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH019",
+   "baris": [
+    "V223"
+   ],
+   "bab": "III.6",
+   "teks": "Constantinople had its emperor back. But the age belonged to another empire. By the end of the thirteenth century, the empire Temujin founded had grown beyond anything he saw.",
+   "jenis_beat": "ADEGAN",
+   "kelas": "ILUSTRASI-GENERATE",
+   "rute": "generate",
+   "klaim_narasi": "Constantinople had its emperor back. But the age belonged to another empire. By the end of the thirteenth century, the empire Temujin founded had grown beyond anything he saw.",
+   "bukti_visual": "Still panel Empire at Its Height ala Delacroix; the steppe dikenali; tanpa wajah tokoh terlihat",
+   "durasi": 13.169,
+   "gerak": "kamera",
+   "peran_ritme": "biasa",
+   "metode": "GEMINI-GENERATE",
+   "pengeksekusi": "kowalski-browser",
+   "label_layar": "AI generated",
+   "brief": "Panel Empire at Its Height: Constantinople had its emperor back. But the age belonged to another empire. By the end of the thirteenth cent — gaya Delacroix, c. 1300, the steppe; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+   "aset_ref": "s121-v223-stepa-kekaisaran",
+   "benda_bergerak_utama": "crop Ken Burns push_in atas still Empire at Its Height",
+   "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.45]",
+   "wav": "vo-v36/V223.wav",
+   "durasi_wav_dtk": 12.532,
+   "onset_s": 0.098,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 118.321,
+   "t_selesai_s": 131.49,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": {
+    "id": "ev_072",
+    "direktori": null,
+    "sumber_baris": "V223",
+    "baris": [
+     "V223",
+     "V224",
+     "V225"
+    ],
+    "ticker": "c. 1300",
+    "tanggal_presisi": "tahun",
+    "tanggal_sumber": "naskah V223-V225",
+    "keluarga": "E",
+    "mode": "panel",
+    "polity_pihak": [
+     "mongol-empire"
+    ],
+    "offset_s": 0.0,
+    "offset_sumber": "nol-kata-kunci-dtk",
+    "rel": {
+     "tanggal": "c. 1300",
+     "teks": "Empire at Its Height",
+     "keluarga": "E",
+     "kilas_balik": false,
+     "lompat_maju": true
+    },
+    "pendamping_dari": null,
+    "panel": {
+     "aset": "s121-v223-stepa-kekaisaran",
+     "judul": "Empire at Its Height",
+     "teks": "By about 1300 the Mongol Empire spanned from the Pacific to the Danube.",
+     "mode": "fakta",
+     "status_teks": "kartu-fakta",
+     "sumber_baris": "V223",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tampil_dtk": 7.9,
+     "tahan_dtk": 7.9,
+     "fase_peta_dtk": 0.0,
+     "digabung_ke": null,
+     "masuk_s": 123.621,
+     "masuk_s_aktual": 123.621,
+     "sinkron_keputusan": "normal",
+     "s7_geser_dtk": 0.0,
+     "tunggu_dtk": 0.0
+    }
+   },
+   "mt": {
+    "event": "ev_072",
+    "ketuk": "panel",
+    "panel": {
+     "judul": "Empire at Its Height",
+     "teks": "By about 1300 the Mongol Empire spanned from the Pacific to the Danube.",
+     "mode": "fakta",
+     "sumber_baris": "V223",
+     "aset_ref": "s121-v223-stepa-kekaisaran",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tahan_dtk": 7.9,
+     "fase_peta_dtk": 0.0
+    },
+    "ticker": "c. 1300",
+    "rel": {
+     "aktif": "ev_072",
+     "tampil": [
+      "ev_068",
+      "ev_069",
+      "ev_070",
+      "ev_071",
+      "ev_072"
+     ],
+     "keluarga": "E"
+    },
+    "polity_aktif": [
+     "mongol-empire"
+    ],
+    "border_tampak": [
+     "great-jin",
+     "kara-khitans",
+     "western-xia",
+     "yenisei-kyrgyz"
+    ],
+    "k": {
+     "mongol-empire": 1,
+     "byzantine-empire": 0.45
+    },
+    "wash": {
+     "slug": "mongol-empire",
+     "mulai_s": 120.921,
+     "durasi_dtk": 0.9
+    },
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "wilayah",
+      "jenis": "wilayah",
+      "lokasi": "the steppe",
+      "tag": "THE STEPPE",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_071",
+      "lokasi": "Constantinople",
+      "tipe": "titik",
+      "tag": "CONSTANTINOPLE",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 1.1,
+     "zoom_dari": 2.2,
+     "mulai_s": 120.921,
+     "gerak_durasi_s": 2.4,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 16,
+     "cincin_denyut": true
+    },
+    "sfx_popup": true,
+    "wash_snapshot": {
+     "mongol-empire": 1279,
+     "byzantine-empire": 1279
+    }
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "Constantinople had its emperor back.",
+       "But the age belonged to another",
+       "empire. By the"
+      ],
+      "mulai_s": 118.419,
+      "selesai_s": 123.822,
+      "karakter_per_detik": 15.0
+     },
+     {
+      "teks": [
+       "end of the thirteenth century, the empire",
+       "Temujin founded had grown beyond anything"
+      ],
+      "mulai_s": 123.888,
+      "selesai_s": 129.787,
+      "karakter_per_detik": 13.9
+     },
+     {
+      "teks": [
+       "he saw."
+      ],
+      "mulai_s": 129.853,
+      "selesai_s": 130.853,
+      "karakter_per_detik": 7.0
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH020",
+   "baris": [
+    "V224"
+   ],
+   "bab": "III.6",
+   "teks": "It stretched from the Pacific Ocean to the Danube.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "It stretched from the Pacific Ocean to the Danube.",
+   "bukti_visual": "Peta v4 the steppe; panel Empire at Its Height tetap tampil; rel menyorot Empire at Its Height",
+   "durasi": 4.256,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di the steppe",
+   "keadaan_awal_akhir": "peta the steppe; panel Empire at Its Height tetap tampil",
+   "wav": "vo-v36/V224.wav",
+   "durasi_wav_dtk": 3.619,
+   "onset_s": 0.113,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 131.49,
+   "t_selesai_s": 135.746,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "c. 1300",
+    "rel": {
+     "aktif": "ev_072",
+     "tampil": [
+      "ev_068",
+      "ev_069",
+      "ev_070",
+      "ev_071",
+      "ev_072"
+     ],
+     "keluarga": "E"
+    },
+    "polity_aktif": [
+     "mongol-empire"
+    ],
+    "border_tampak": [
+     "great-jin",
+     "kara-khitans",
+     "western-xia",
+     "yenisei-kyrgyz"
+    ],
+    "k": {
+     "mongol-empire": 1,
+     "byzantine-empire": 0.45
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "wilayah",
+      "jenis": "wilayah",
+      "lokasi": "the steppe",
+      "tag": "THE STEPPE",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_071",
+      "lokasi": "Constantinople",
+      "tipe": "titik",
+      "tag": "CONSTANTINOPLE",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 1.1,
+     "zoom_dari": 1.1,
+     "mulai_s": 131.49,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 16,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false,
+    "wash_snapshot": {
+     "mongol-empire": 1279,
+     "byzantine-empire": 1279
+    }
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "It stretched from the Pacific",
+       "Ocean to the Danube."
+      ],
+      "mulai_s": 131.603,
+      "selesai_s": 135.109,
+      "karakter_per_detik": 14.0
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH021",
+   "baris": [
+    "V225"
+   ],
+   "bab": "III.6",
+   "teks": "Some twenty-three million square kilometres — the largest contiguous land empire in history.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "Some twenty-three million square kilometres — the largest contiguous land empire in history.",
+   "bukti_visual": "Peta v4 the steppe; panel Empire at Its Height tetap tampil; rel menyorot Empire at Its Height",
+   "durasi": 7.082,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di the steppe",
+   "keadaan_awal_akhir": "peta the steppe; panel Empire at Its Height tetap tampil",
+   "wav": "vo-v36/V225.wav",
+   "durasi_wav_dtk": 6.445,
+   "onset_s": 0.095,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 135.746,
+   "t_selesai_s": 142.828,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "c. 1300",
+    "rel": {
+     "aktif": "ev_072",
+     "tampil": [
+      "ev_068",
+      "ev_069",
+      "ev_070",
+      "ev_071",
+      "ev_072"
+     ],
+     "keluarga": "E"
+    },
+    "polity_aktif": [
+     "mongol-empire"
+    ],
+    "border_tampak": [
+     "great-jin",
+     "kara-khitans",
+     "western-xia",
+     "yenisei-kyrgyz"
+    ],
+    "k": {
+     "mongol-empire": 1,
+     "byzantine-empire": 0.45
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "wilayah",
+      "jenis": "wilayah",
+      "lokasi": "the steppe",
+      "tag": "THE STEPPE",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_071",
+      "lokasi": "Constantinople",
+      "tipe": "titik",
+      "tag": "CONSTANTINOPLE",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 1.1,
+     "zoom_dari": 1.1,
+     "mulai_s": 135.746,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 16,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false,
+    "wash_snapshot": {
+     "mongol-empire": 1279,
+     "byzantine-empire": 1279
+    }
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "Some twenty-three million square",
+       "kilometres — the largest contiguous land"
+      ],
+      "mulai_s": 135.841,
+      "selesai_s": 140.84,
+      "karakter_per_detik": 14.4
+     },
+     {
+      "teks": [
+       "empire in history."
+      ],
+      "mulai_s": 140.906,
+      "selesai_s": 142.191,
+      "karakter_per_detik": 14.0
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH022",
+   "baris": [
+    "V227"
+   ],
+   "bab": "III.6",
+   "teks": "In 1241, Mongol armies shattered the armies of Poland and Hungary at Legnica and Mohi.",
+   "jenis_beat": "ADEGAN",
+   "kelas": "ILUSTRASI-GENERATE",
+   "rute": "generate",
+   "klaim_narasi": "In 1241, Mongol armies shattered the armies of Poland and Hungary at Legnica and Mohi.",
+   "bukti_visual": "Still panel Legnica and Mohi ala Delacroix; Legnica dikenali; tanpa wajah tokoh terlihat",
+   "durasi": 8.256,
+   "gerak": "kamera",
+   "peran_ritme": "biasa",
+   "metode": "GEMINI-GENERATE",
+   "pengeksekusi": "kowalski-browser",
+   "label_layar": "AI generated",
+   "brief": "Panel Legnica and Mohi: In 1241, Mongol armies shattered the armies of Poland and Hungary at Legnica and Mohi. — gaya Delacroix, 1241, Legnica; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+   "aset_ref": "s122-v227-legnica-mohi-1241",
+   "benda_bergerak_utama": "crop Ken Burns push_in atas still Legnica and Mohi",
+   "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.45]",
+   "wav": "vo-v36/V227.wav",
+   "durasi_wav_dtk": 7.619,
+   "onset_s": 0.101,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 142.828,
+   "t_selesai_s": 151.084,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": {
+    "id": "ev_073",
+    "direktori": null,
+    "sumber_baris": "V227",
+    "baris": [
+     "V227"
+    ],
+    "ticker": "1241",
+    "tanggal_presisi": "tahun",
+    "tanggal_sumber": "naskah V227",
+    "keluarga": "E",
+    "mode": "panel",
+    "polity_pihak": [
+     "mongol-empire",
+     "duchy-of-greater-poland",
+     "kingdom-of-hungary"
+    ],
+    "offset_s": 0.0,
+    "offset_sumber": "nol-kata-kunci-dtk",
+    "rel": {
+     "tanggal": "1241",
+     "teks": "Legnica and Mohi",
+     "keluarga": "E",
+     "kilas_balik": false,
+     "lompat_maju": true
+    },
+    "pendamping_dari": null,
+    "panel": {
+     "aset": "s122-v227-legnica-mohi-1241",
+     "judul": "Legnica and Mohi",
+     "teks": "1241: Mongol armies destroyed Polish and Hungarian forces at Legnica and Mohi.",
+     "mode": "fakta",
+     "status_teks": "kartu-fakta",
+     "sumber_baris": "V227",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tampil_dtk": 8.2,
+     "tahan_dtk": 8.2,
+     "fase_peta_dtk": 0.0,
+     "digabung_ke": null,
+     "masuk_s": 142.729,
+     "masuk_s_aktual": 142.729,
+     "sinkron_keputusan": "normal",
+     "s7_geser_dtk": 0.0,
+     "tunggu_dtk": 0.0
+    }
+   },
+   "mt": {
+    "event": "ev_073",
+    "ketuk": "panel",
+    "panel": {
+     "judul": "Legnica and Mohi",
+     "teks": "1241: Mongol armies destroyed Polish and Hungarian forces at Legnica and Mohi.",
+     "mode": "fakta",
+     "sumber_baris": "V227",
+     "aset_ref": "s122-v227-legnica-mohi-1241",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tahan_dtk": 8.2,
+     "fase_peta_dtk": 0.0
+    },
+    "ticker": "1241",
+    "rel": {
+     "aktif": "ev_073",
+     "tampil": [
+      "ev_068",
+      "ev_069",
+      "ev_070",
+      "ev_071",
+      "ev_072",
+      "ev_073"
+     ],
+     "keluarga": "E"
+    },
+    "polity_aktif": [
+     "mongol-empire",
+     "duchy-of-greater-poland",
+     "kingdom-of-hungary"
+    ],
+    "border_tampak": [
+     "mongol-empire",
+     "great-jin",
+     "kara-khitans",
+     "western-xia",
+     "yenisei-kyrgyz",
+     "duchy-of-greater-poland",
+     "duchy-of-kuyavia",
+     "duchy-of-masovia",
+     "duchy-of-opole",
+     "duchy-of-sandomierz",
+     "duchy-of-silesia",
+     "holy-roman-empire",
+     "kingdom-of-bohemia",
+     "kingdom-of-denmark",
+     "kingdom-of-hungary",
+     "principality-of-galicia-volhynia",
+     "banate-of-bosnia",
+     "grand-principality-of-serbia",
+     "halych-volhynia-occupation",
+     "republic-of-venice",
+     "second-bulgarian-empire"
+    ],
+    "k": {
+     "mongol-empire": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "battle",
+      "lokasi": "Legnica",
+      "tag": "LEGNICA",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_072",
+      "lokasi": "the steppe",
+      "tipe": "wilayah",
+      "tag": "THE STEPPE",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_071",
+      "lokasi": "Constantinople",
+      "tipe": "titik",
+      "tag": "CONSTANTINOPLE",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 1.1,
+     "mulai_s": 142.828,
+     "gerak_durasi_s": 1.6,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": true
+    },
+    "sfx_popup": true,
+    "nama_wajib": [
+     {
+      "jenis": "tag",
+      "nama": "Legnica",
+      "tag": "LEGNICA"
+     }
+    ],
+    "wash_snapshot": {
+     "mongol-empire": 1241
+    }
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "In 1241, Mongol armies",
+       "shattered the armies of Poland",
+       "and Hungary at Legnica"
+      ],
+      "mulai_s": 142.929,
+      "selesai_s": 149.381,
+      "karakter_per_detik": 11.5
+     },
+     {
+      "teks": [
+       "and Mohi."
+      ],
+      "mulai_s": 149.447,
+      "selesai_s": 150.447,
+      "karakter_per_detik": 9.0
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH023",
+   "baris": [
+    "V228"
+   ],
+   "bab": "III.6",
+   "teks": "In 1258, Baghdad fell — and the caliphate that had ruled for five centuries ended.",
+   "jenis_beat": "ADEGAN",
+   "kelas": "ILUSTRASI-GENERATE",
+   "rute": "generate",
+   "klaim_narasi": "In 1258, Baghdad fell — and the caliphate that had ruled for five centuries ended.",
+   "bukti_visual": "Still panel Baghdad Falls ala Delacroix; Baghdad dikenali; tanpa wajah tokoh terlihat",
+   "durasi": 7.777,
+   "gerak": "kamera",
+   "peran_ritme": "biasa",
+   "metode": "GEMINI-GENERATE",
+   "pengeksekusi": "kowalski-browser",
+   "label_layar": "AI generated",
+   "brief": "Panel Baghdad Falls: In 1258, Baghdad fell — and the caliphate that had ruled for five centuries ended. — gaya Delacroix, 1258, Baghdad; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+   "aset_ref": "s123-v228-baghdad-1258",
+   "benda_bergerak_utama": "crop Ken Burns push_in atas still Baghdad Falls",
+   "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.45]",
+   "wav": "vo-v36/V228.wav",
+   "durasi_wav_dtk": 7.14,
+   "onset_s": 0.087,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 151.084,
+   "t_selesai_s": 158.861,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": {
+    "id": "ev_074",
+    "direktori": null,
+    "sumber_baris": "V228",
+    "baris": [
+     "V228",
+     "V229"
+    ],
+    "ticker": "1258",
+    "tanggal_presisi": "tahun",
+    "tanggal_sumber": "naskah V228-V229",
+    "keluarga": "E",
+    "mode": "panel",
+    "polity_pihak": [
+     "mongol-empire",
+     "abbasid-caliphate"
+    ],
+    "offset_s": 0.0,
+    "offset_sumber": "nol-kata-kunci-dtk",
+    "rel": {
+     "tanggal": "1258",
+     "teks": "Baghdad Falls",
+     "keluarga": "E",
+     "kilas_balik": false,
+     "lompat_maju": true
+    },
+    "pendamping_dari": null,
+    "panel": {
+     "aset": "s123-v228-baghdad-1258",
+     "judul": "Baghdad Falls",
+     "teks": "1258: Baghdad fell and the Abbasid caliphate ended after five centuries.",
+     "mode": "fakta",
+     "status_teks": "kartu-fakta",
+     "sumber_baris": "V228",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tampil_dtk": 7.9,
+     "tahan_dtk": 7.9,
+     "fase_peta_dtk": 0.0,
+     "digabung_ke": null,
+     "masuk_s": 150.971,
+     "masuk_s_aktual": 150.971,
+     "sinkron_keputusan": "normal",
+     "s7_geser_dtk": 0.0,
+     "tunggu_dtk": 0.0
+    }
+   },
+   "mt": {
+    "event": "ev_074",
+    "ketuk": "panel",
+    "panel": {
+     "judul": "Baghdad Falls",
+     "teks": "1258: Baghdad fell and the Abbasid caliphate ended after five centuries.",
+     "mode": "fakta",
+     "sumber_baris": "V228",
+     "aset_ref": "s123-v228-baghdad-1258",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tahan_dtk": 7.9,
+     "fase_peta_dtk": 0.0
+    },
+    "ticker": "1258",
+    "rel": {
+     "aktif": "ev_074",
+     "tampil": [
+      "ev_068",
+      "ev_069",
+      "ev_070",
+      "ev_071",
+      "ev_072",
+      "ev_073",
+      "ev_074"
+     ],
+     "keluarga": "E"
+    },
+    "polity_aktif": [
+     "mongol-empire",
+     "abbasid-caliphate"
+    ],
+    "border_tampak": [
+     "mongol-empire",
+     "great-jin",
+     "kara-khitans",
+     "western-xia",
+     "yenisei-kyrgyz",
+     "abbasid-caliphate",
+     "khwarezmid-empire",
+     "uyunid-emirate",
+     "zengid-dynasty"
+    ],
+    "k": {
+     "mongol-empire": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Baghdad",
+      "tag": "BAGHDAD",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_073",
+      "lokasi": "Legnica",
+      "tipe": "titik",
+      "tag": "LEGNICA",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_072",
+      "lokasi": "the steppe",
+      "tipe": "wilayah",
+      "tag": "THE STEPPE",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_071",
+      "lokasi": "Constantinople",
+      "tipe": "titik",
+      "tag": "CONSTANTINOPLE",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 151.084,
+     "gerak_durasi_s": 1.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 16,
+     "cincin_denyut": true
+    },
+    "sfx_popup": true,
+    "nama_wajib": [
+     {
+      "jenis": "tag",
+      "nama": "Baghdad",
+      "tag": "BAGHDAD"
+     }
+    ],
+    "wash_snapshot": {
+     "mongol-empire": 1258
+    }
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "In 1258, Baghdad fell — and the caliphate",
+       "that had ruled for five centuries ended."
+      ],
+      "mulai_s": 151.171,
+      "selesai_s": 158.158,
+      "karakter_per_detik": 11.6
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH024",
+   "baris": [
+    "V229"
+   ],
+   "bab": "III.6",
+   "teks": "In 1204, an emperor, two kings and a blind doge remade the map — and none saw what was coming from the steppe.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "In 1204, an emperor, two kings and a blind doge remade the map — and none saw what was coming from the steppe.",
+   "bukti_visual": "Peta v4 Baghdad; panel Baghdad Falls tetap tampil; rel menyorot Baghdad Falls",
+   "durasi": 9.386,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Baghdad",
+   "keadaan_awal_akhir": "peta Baghdad; panel Baghdad Falls tetap tampil",
+   "wav": "vo-v36/V229.wav",
+   "durasi_wav_dtk": 8.749,
+   "onset_s": 0.09,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 158.861,
+   "t_selesai_s": 168.247,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "1258",
+    "rel": {
+     "aktif": null,
+     "tampil": [
+      "ev_068",
+      "ev_069",
+      "ev_070",
+      "ev_071",
+      "ev_072",
+      "ev_073",
+      "ev_074"
+     ],
+     "keluarga": "E"
+    },
+    "polity_aktif": [
+     "mongol-empire"
+    ],
+    "border_tampak": [
+     "mongol-empire",
+     "great-jin",
+     "kara-khitans",
+     "western-xia",
+     "yenisei-kyrgyz"
+    ],
+    "k": {
+     "mongol-empire": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [],
+    "marker_lampau": [
+     {
+      "ev": "ev_071",
+      "lokasi": "Constantinople",
+      "tipe": "titik",
+      "tag": "CONSTANTINOPLE",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_072",
+      "lokasi": "the steppe",
+      "tipe": "wilayah",
+      "tag": "THE STEPPE",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 1.0,
+     "zoom_dari": 2.2,
+     "mulai_s": 158.861,
+     "gerak_durasi_s": 1.6,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 16,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false,
+    "wash_snapshot": {
+     "mongol-empire": 1258
+    }
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "In 1204, an emperor, two kings",
+       "and a blind doge remade the map — and none"
+      ],
+      "mulai_s": 158.951,
+      "selesai_s": 164.626,
+      "karakter_per_detik": 12.7
+     },
+     {
+      "teks": [
+       "saw what was coming from the steppe."
+      ],
+      "mulai_s": 164.692,
+      "selesai_s": 167.61,
+      "karakter_per_detik": 12.3
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  }
+ ],
+ "tag_tanpa_vo": [],
+ "skema_catatan": [
+  "v3.6 2026-12-12 (vonis Opus jawaban-opus-plan-v36-s8s9.md): V198-V229 minus V221/V226 dipotong; V212 vo-v3.6 penutup arc Béziers; V223 klausa jembatan vo-jembatan. 24 baris VO = 24 shot.",
+  "Wash dipersempit: Xia Mongol+Xia k=1; Béziers France(1206) k=1 saja, Mongol/Xia padam; 1261 Latin k=1 V219, Nicaea k=1 V220 (Latin pudar di retook), Byzantine 1279 k=1 V222; fast-forward Mongol 1279 V223-V225 + Byzantine 0,45, 1241 V227, 1258 V228-V229. Maks 2 aktif, past hanya Byzantine 0,45 di V223-V225.",
+  "Zoom: transit SH001+SH008 (1,4+1,0+1,6, panel +2,4), pan Z2 V219/V228, keluar 1,1 V223 (panel +5,3, tutup awal V224), masuk Z2 V227, keluar 1,0 V229 tanpa marker. 7 kaki, tanpa Z3. Pasca-olah: pasca-olah-plan-v36-segmen-08.py.",
+  "Pasca-olah v3.6 (pasca-olah-plan-v36-segmen-08.py, vonis Opus): wash dipersempit maks 2 aktif, past Byzantine 0,45 saja V223-V225; zoom 7 kaki (2 transit, pan V219/V228, keluar 1,1 V223, masuk V227, keluar 1,0 V229), tanpa Z3; panel ev_068/ev_070 masuk +2,4, ev_072 +5,3 tutup awal V224, ev_074 tutup akhir V228; mask snapshot France 1206, Byzantine/Mongol 1279 (border 1279 belum terdaftar builder: slug dikeluarkan dari border_tampak), Mongol 1241/1258. kamera_awal belum ada di builder: V198 transit mengasumsikan akhir S7 Z2 Prancis (usulan builder)."
+ ],
+ "lokasi_latlon": {
+  "Baghdad": [
+   33.31,
+   44.36
+  ],
+  "Béziers": [
+   43.34,
+   3.22
+  ],
+  "Legnica": [
+   51.21,
+   16.16
+  ],
+  "Western Xia": [
+   38.5,
+   106.0
+  ],
+  "Zhongxingfu": [
+   38.49,
+   106.23
+  ]
+ },
+ "label_override": {
+  "Western Xia": {
+   "tampil_false_shot": [
+    "SH008",
+    "SH009",
+    "SH010",
+    "SH011",
+    "SH012",
+    "SH013",
+    "SH014",
+    "SH015",
+    "SH016",
+    "SH017",
+    "SH018",
+    "SH019",
+    "SH020",
+    "SH021",
+    "SH022",
+    "SH023",
+    "SH024"
+   ],
+   "alasan": "spec union builder satu posisi: (2650,600) tampil SH007/V204 209 frame, tertutup panel ev_068 SH002/V199 (cek_nama_vo); posisi (2889,700) kebalikannya. Usulan builder: spec per shot.",
+   "spec_x": 2650.0,
+   "spec_y": 600.0,
+   "leader_line": true
+  },
+  "County of Toulouse": {
+   "spec_x": 1800.0,
+   "spec_y": 640.0,
+   "leader_line": true,
+   "alasan": "centroid Toulouse menumpang marker Béziers, tag tertutup 1082px (cek_terpotong v36); spec barat-daya"
+  },
+  "Kingdom of France": {
+   "spec_x": 1850.0,
+   "spec_y": 470.0,
+   "leader_line": true,
+   "alasan": "label France centroid di atas marker Béziers menutup kandidat tag; spec barat-laut"
+  }
+ },
+ "label_tambahan": [
+  {
+   "alasan": "Wash Mongol snapshot 1206; label dinamis wajib; jangkar centroid Cliopatria (metadata mask).",
+   "label": "Mongol Empire",
+   "lat": 47.848,
+   "leader_line": true,
+   "lon": 108.658,
+   "polity": "Mongol Empire",
+   "shot": [
+    "SH001",
+    "SH002",
+    "SH003",
+    "SH004",
+    "SH005",
+    "SH006",
+    "SH007"
+   ],
+   "slug": "mongol-empire",
+   "spec_x": 2892.2,
+   "spec_y": 455.0,
+   "x": 2892.2,
+   "y": 530.9
+  },
+  {
+   "alasan": "Wash Mongol snapshot 1279; label dinamis wajib; jangkar centroid Cliopatria (metadata mask).",
+   "label": "Mongol Empire",
+   "lat": 44.545,
+   "leader_line": true,
+   "lon": 83.947,
+   "polity": "Mongol Empire",
+   "shot": [
+    "SH019",
+    "SH020",
+    "SH021"
+   ],
+   "slug": "mongol-empire",
+   "spec_x": 2686.8,
+   "spec_y": 492.1,
+   "x": 2686.8,
+   "y": 568.1
+  },
+  {
+   "alasan": "Wash Mongol snapshot 1241; spec barat-daya dalam frame Z2 Legnica (spec centroid luar frame, cek_terpotong v36), leader ke centroid",
+   "label": "Mongol Empire",
+   "lat": 47.165,
+   "leader_line": true,
+   "lon": 82.403,
+   "polity": "Mongol Empire",
+   "shot": [
+    "SH022"
+   ],
+   "slug": "mongol-empire",
+   "spec_x": 2350.0,
+   "spec_y": 700.0,
+   "x": 2660.5,
+   "y": 538.6
+  },
+  {
+   "alasan": "Wash Mongol snapshot 1258; label dinamis wajib; jangkar centroid Cliopatria (metadata mask).",
+   "label": "Mongol Empire",
+   "lat": 46.169,
+   "leader_line": true,
+   "lon": 82.405,
+   "polity": "Mongol Empire",
+   "shot": [
+    "SH023",
+    "SH024"
+   ],
+   "slug": "mongol-empire",
+   "spec_x": 2665.3,
+   "spec_y": 473.8,
+   "x": 2665.3,
+   "y": 549.8
+  }
+ ],
+ "jeda_ekor_dtk": 0.637,
+ "wash_sudah": [
+  "mongol-empire",
+  "kingdom-of-france",
+  "latin-empire",
+  "nicaean-empire",
+  "byzantine-empire"
+ ],
+ "s7_mode": "jeda-napas"
+}

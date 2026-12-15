@@ -1,0 +1,652 @@
+{
+ "baris": [
+  {
+   "bab": "III.5",
+   "id": "V198",
+   "teks": "Three years after the kurultai, the storm Temujin had raised reached China."
+  },
+  {
+   "bab": "III.5",
+   "id": "V199",
+   "teks": "In April 1209, the Mongols invaded Western Xia, a kingdom in China's north-west — their first great invasion of China."
+  },
+  {
+   "bab": "III.5",
+   "id": "V200",
+   "teks": "They laid siege to the capital, Zhongxingfu — for nearly a year."
+  },
+  {
+   "bab": "III.5",
+   "id": "V201",
+   "teks": "They built a dam across the river — and turned it against the city walls."
+  },
+  {
+   "bab": "III.5",
+   "id": "V202",
+   "teks": "The dam broke. The flood drowned their own camp instead."
+  },
+  {
+   "bab": "III.5",
+   "id": "V203",
+   "teks": "Still, the siege held. The Xia surrendered."
+  },
+  {
+   "bab": "III.5",
+   "id": "V204",
+   "teks": "Western Xia became a vassal — paying tribute, and giving an emperor's daughter in marriage."
+  },
+  {
+   "bab": "III.5",
+   "id": "V205",
+   "teks": "Meanwhile, in France, the crusaders came to Béziers — eighteen months after the legate's murder."
+  },
+  {
+   "bab": "III.5",
+   "id": "V206",
+   "teks": "On the twenty-second of July, 1209, the crusaders took Béziers."
+  },
+  {
+   "bab": "III.5",
+   "id": "V207",
+   "teks": "What followed was a massacre."
+  },
+  {
+   "bab": "III.5",
+   "id": "V208",
+   "teks": "The city was in the south of France — Christian, like Zara, like Constantinople."
+  },
+  {
+   "bab": "III.5",
+   "id": "V209",
+   "teks": "The crusade that had been called against the enemies of the faith now killed the faithful."
+  },
+  {
+   "bab": "III.5",
+   "id": "V210",
+   "teks": "Another legate, Arnaud Amaury, is said to have ordered: 'Kill them all — God will know his own.'"
+  },
+  {
+   "bab": "III.5",
+   "id": "V211",
+   "teks": "Whether he said it or not, the killing went on."
+  },
+  {
+   "bab": "III.5",
+   "id": "V212",
+   "teks": "The pope's war had come home, to France itself — and it would last twenty years."
+  },
+  {
+   "bab": "III.6",
+   "id": "V219",
+   "teks": "Look ahead: the Latin Empire at Constantinople lasted fifty-seven years — until 1261."
+  },
+  {
+   "bab": "III.6",
+   "id": "V220",
+   "teks": "On the twenty-fifth of July, a Nicaean general, Alexios Strategopoulos, retook the city with some eight hundred men."
+  },
+  {
+   "bab": "III.6",
+   "id": "V222",
+   "teks": "Michael the Eighth restored the Byzantine Empire — and was crowned in August."
+  },
+  {
+   "bab": "III.6",
+   "id": "V223",
+   "teks": "Constantinople had its emperor back. But the age belonged to another empire. By the end of the thirteenth century, the empire Temujin founded had grown beyond anything he saw."
+  },
+  {
+   "bab": "III.6",
+   "id": "V224",
+   "teks": "It stretched from the Pacific Ocean to the Danube."
+  },
+  {
+   "bab": "III.6",
+   "id": "V225",
+   "teks": "Some twenty-three million square kilometres — the largest contiguous land empire in history."
+  },
+  {
+   "bab": "III.6",
+   "id": "V227",
+   "teks": "In 1241, Mongol armies shattered the armies of Poland and Hungary at Legnica and Mohi."
+  },
+  {
+   "bab": "III.6",
+   "id": "V228",
+   "teks": "In 1258, Baghdad fell — and the caliphate that had ruled for five centuries ended."
+  },
+  {
+   "bab": "III.6",
+   "id": "V229",
+   "teks": "In 1204, an emperor, two kings and a blind doge remade the map — and none saw what was coming from the steppe."
+  }
+ ],
+ "catatan": [
+  "v3.6 2026-12-12 (vonis Opus jawaban-opus-plan-v36-s8s9.md): V198-V229 minus V221/V226 dipotong; V212 vo-v3.6 penutup arc Béziers; V223 klausa jembatan vo-jembatan. 24 baris VO = 24 shot.",
+  "Wash dipersempit: Xia Mongol+Xia k=1; Béziers France(1206) k=1 saja, Mongol/Xia padam; 1261 Latin k=1 V219, Nicaea k=1 V220 (Latin pudar di retook), Byzantine 1279 k=1 V222; fast-forward Mongol 1279 V223-V225 + Byzantine 0,45, 1241 V227, 1258 V228-V229. Maks 2 aktif, past hanya Byzantine 0,45 di V223-V225.",
+  "Zoom: transit SH001+SH008 (1,4+1,0+1,6, panel +2,4), pan Z2 V219/V228, keluar 1,1 V223 (panel +5,3, tutup awal V224), masuk Z2 V227, keluar 1,0 V229 tanpa marker. 7 kaki, tanpa Z3. Pasca-olah: pasca-olah-plan-v36-segmen-08.py."
+ ],
+ "events": [
+  {
+   "aset": "s109-v199-mongol-invasi-xia",
+   "dir": 105,
+   "gerak": {
+    "fokus": [
+     0.5,
+     0.45
+    ],
+    "jenis": "push_in",
+    "skala": [
+     1.04,
+     1.08
+    ]
+   },
+   "id": "ev_068",
+   "jenis_beat": "ADEGAN",
+   "kartu": "April 1209: Mongol armies invaded Western Xia, opening their first great campaign in China.",
+   "keluarga": "E",
+   "lines": [
+    "V198",
+    "V199"
+   ],
+   "marker_jenis": "capital",
+   "pendamping_dari": null,
+   "polity": "mongol-empire",
+   "polity_pihak": [
+    "mongol-empire",
+    "western-xia"
+   ],
+   "rel_tanggal": "Apr 1209",
+   "rel_teks": "Western Xia Invaded",
+   "start": "V198",
+   "subject": "Western Xia Invaded",
+   "tanggal_presisi": "bulan",
+   "tanggal_sumber": "direktori#105",
+   "tempat": "Western Xia",
+   "ticker": "1209",
+   "wilayah": "western-xia",
+   "zoom_override": 2.2
+  },
+  {
+   "aset": "s110-v200-pengepungan-zhongxingfu",
+   "dir": 105,
+   "gerak": {
+    "fokus": [
+     0.5,
+     0.45
+    ],
+    "jenis": "push_in",
+    "skala": [
+     1.04,
+     1.08
+    ]
+   },
+   "id": "ev_069",
+   "jenis_beat": "ADEGAN",
+   "kartu": "1209-1210: Zhongxingfu endured a nearly year-long siege; Western Xia then submitted as a vassal.",
+   "keluarga": "E",
+   "lines": [
+    "V200",
+    "V201",
+    "V202",
+    "V203",
+    "V204"
+   ],
+   "marker_jenis": "capital",
+   "pendamping_dari": null,
+   "polity": "mongol-empire",
+   "polity_pihak": [
+    "mongol-empire",
+    "western-xia"
+   ],
+   "rel_tanggal": "1209",
+   "rel_teks": "Zhongxingfu Besieged",
+   "start": "V200",
+   "subject": "Zhongxingfu Besieged",
+   "tanggal_presisi": "tahun",
+   "tanggal_sumber": "direktori#105",
+   "tempat": "Zhongxingfu",
+   "ticker": "1209",
+   "wilayah": "western-xia",
+   "zoom_override": 2.2
+  },
+  {
+   "aset": "s118-v206-beziers-1209",
+   "dir": 69,
+   "gerak": {
+    "fokus": [
+     0.5,
+     0.45
+    ],
+    "jenis": "push_in",
+    "skala": [
+     1.04,
+     1.08
+    ]
+   },
+   "id": "ev_070",
+   "jenis_beat": "ADEGAN",
+   "kartu": "22 July 1209: crusaders stormed Béziers and massacred its Christian inhabitants.",
+   "keluarga": "C",
+   "lines": [
+    "V205",
+    "V206",
+    "V207",
+    "V208",
+    "V209",
+    "V210",
+    "V211",
+    "V212"
+   ],
+   "marker_jenis": "battle",
+   "pendamping_dari": null,
+   "polity": "county-of-toulouse",
+   "polity_pihak": [
+    "county-of-toulouse",
+    "kingdom-of-france"
+   ],
+   "rel_tanggal": "22 Jul 1209",
+   "rel_teks": "Béziers Massacre",
+   "start": "V205",
+   "subject": "Béziers Massacre",
+   "tanggal_presisi": "hari",
+   "tanggal_sumber": "direktori#69",
+   "tempat": "Béziers",
+   "ticker": "Jul 1209",
+   "wilayah": "france",
+   "zoom_override": 2.2
+  },
+  {
+   "aset": "s120-v220-konstantinopel-1261",
+   "dir": null,
+   "gerak": {
+    "fokus": [
+     0.5,
+     0.45
+    ],
+    "jenis": "push_in",
+    "skala": [
+     1.04,
+     1.08
+    ]
+   },
+   "id": "ev_071",
+   "jenis_beat": "ADEGAN",
+   "kartu": "25 July 1261: Alexios Strategopoulos retook Constantinople for Michael VIII, emperor of Nicaea; the Latin Empire ended.",
+   "keluarga": "B",
+   "lines": [
+    "V219",
+    "V220",
+    "V222"
+   ],
+   "marker_jenis": "capital",
+   "pendamping_dari": null,
+   "polity": "latin-empire",
+   "polity_pihak": [
+    "latin-empire"
+   ],
+   "rel_tanggal": "Jul 1261",
+   "rel_teks": "Constantinople Retaken",
+   "start": "V219",
+   "subject": "Constantinople Retaken",
+   "tanggal_presisi": "bulan",
+   "tanggal_sumber": "naskah V219-V222",
+   "tempat": "Constantinople",
+   "ticker": "1261",
+   "wilayah": "balkans",
+   "zoom_override": 2.2
+  },
+  {
+   "aset": "s121-v223-stepa-kekaisaran",
+   "dir": null,
+   "gerak": {
+    "fokus": [
+     0.5,
+     0.45
+    ],
+    "jenis": "push_in",
+    "skala": [
+     1.04,
+     1.08
+    ]
+   },
+   "id": "ev_072",
+   "jenis_beat": "ADEGAN",
+   "kartu": "By about 1300 the Mongol Empire spanned from the Pacific to the Danube.",
+   "keluarga": "E",
+   "lines": [
+    "V223",
+    "V224",
+    "V225"
+   ],
+   "marker_jenis": "wilayah",
+   "pendamping_dari": null,
+   "polity": "mongol-empire",
+   "polity_pihak": [
+    "mongol-empire"
+   ],
+   "rel_tanggal": "c. 1300",
+   "rel_teks": "Empire at Its Height",
+   "start": "V223",
+   "subject": "Empire at Its Height",
+   "tanggal_presisi": "tahun",
+   "tanggal_sumber": "naskah V223-V225",
+   "tempat": "the steppe",
+   "ticker": "c. 1300",
+   "wilayah": "steppe",
+   "zoom_override": 1.1
+  },
+  {
+   "aset": "s122-v227-legnica-mohi-1241",
+   "dir": null,
+   "gerak": {
+    "fokus": [
+     0.5,
+     0.45
+    ],
+    "jenis": "push_in",
+    "skala": [
+     1.04,
+     1.08
+    ]
+   },
+   "id": "ev_073",
+   "jenis_beat": "ADEGAN",
+   "kartu": "1241: Mongol armies destroyed Polish and Hungarian forces at Legnica and Mohi.",
+   "keluarga": "E",
+   "lines": [
+    "V227"
+   ],
+   "marker_jenis": "battle",
+   "pendamping_dari": null,
+   "polity": "mongol-empire",
+   "polity_pihak": [
+    "mongol-empire",
+    "duchy-of-greater-poland",
+    "kingdom-of-hungary"
+   ],
+   "rel_tanggal": "1241",
+   "rel_teks": "Legnica and Mohi",
+   "start": "V227",
+   "subject": "Legnica and Mohi",
+   "tanggal_presisi": "tahun",
+   "tanggal_sumber": "naskah V227",
+   "tempat": "Legnica",
+   "ticker": "1241",
+   "wilayah": "europe",
+   "zoom_override": 2.2
+  },
+  {
+   "aset": "s123-v228-baghdad-1258",
+   "dir": null,
+   "gerak": {
+    "fokus": [
+     0.5,
+     0.45
+    ],
+    "jenis": "push_in",
+    "skala": [
+     1.04,
+     1.08
+    ]
+   },
+   "id": "ev_074",
+   "jenis_beat": "ADEGAN",
+   "kartu": "1258: Baghdad fell and the Abbasid caliphate ended after five centuries.",
+   "keluarga": "E",
+   "lines": [
+    "V228",
+    "V229"
+   ],
+   "marker_jenis": "capital",
+   "pendamping_dari": null,
+   "polity": "mongol-empire",
+   "polity_pihak": [
+    "mongol-empire",
+    "abbasid-caliphate"
+   ],
+   "rel_tanggal": "1258",
+   "rel_teks": "Baghdad Falls",
+   "start": "V228",
+   "subject": "Baghdad Falls",
+   "tanggal_presisi": "tahun",
+   "tanggal_sumber": "naskah V228-V229",
+   "tempat": "Baghdad",
+   "ticker": "1258",
+   "wilayah": "mesopotamia",
+   "zoom_override": 2.2
+  }
+ ],
+ "k17_tag": [],
+ "label_tambahan": [
+  {
+   "alasan": "Wash Mongol snapshot 1206; label dinamis wajib; jangkar centroid Cliopatria (metadata mask).",
+   "label": "Mongol Empire",
+   "lat": 47.848,
+   "leader_line": true,
+   "lon": 108.658,
+   "polity": "Mongol Empire",
+   "shot": [
+    "SH001",
+    "SH002",
+    "SH003",
+    "SH004",
+    "SH005",
+    "SH006",
+    "SH007"
+   ],
+   "slug": "mongol-empire",
+   "spec_x": 2892.2,
+   "spec_y": 455.0,
+   "x": 2892.2,
+   "y": 530.9
+  },
+  {
+   "alasan": "Wash Mongol snapshot 1279; label dinamis wajib; jangkar centroid Cliopatria (metadata mask).",
+   "label": "Mongol Empire",
+   "lat": 44.545,
+   "leader_line": true,
+   "lon": 83.947,
+   "polity": "Mongol Empire",
+   "shot": [
+    "SH019",
+    "SH020",
+    "SH021"
+   ],
+   "slug": "mongol-empire",
+   "spec_x": 2686.8,
+   "spec_y": 492.1,
+   "x": 2686.8,
+   "y": 568.1
+  },
+  {
+   "alasan": "Wash Mongol snapshot 1241; spec barat-daya dalam frame Z2 Legnica (spec centroid luar frame, cek_terpotong v36), leader ke centroid",
+   "label": "Mongol Empire",
+   "lat": 47.165,
+   "leader_line": true,
+   "lon": 82.403,
+   "polity": "Mongol Empire",
+   "shot": [
+    "SH022"
+   ],
+   "slug": "mongol-empire",
+   "spec_x": 2350.0,
+   "spec_y": 700.0,
+   "x": 2660.5,
+   "y": 538.6
+  },
+  {
+   "alasan": "Wash Mongol snapshot 1258; label dinamis wajib; jangkar centroid Cliopatria (metadata mask).",
+   "label": "Mongol Empire",
+   "lat": 46.169,
+   "leader_line": true,
+   "lon": 82.405,
+   "polity": "Mongol Empire",
+   "shot": [
+    "SH023",
+    "SH024"
+   ],
+   "slug": "mongol-empire",
+   "spec_x": 2665.3,
+   "spec_y": 473.8,
+   "x": 2665.3,
+   "y": 549.8
+  }
+ ],
+ "lokasi_latlon": {
+  "Baghdad": [
+   33.31,
+   44.36
+  ],
+  "Béziers": [
+   43.34,
+   3.22
+  ],
+  "Legnica": [
+   51.21,
+   16.16
+  ],
+  "Western Xia": [
+   38.5,
+   106.0
+  ],
+  "Zhongxingfu": [
+   38.49,
+   106.23
+  ]
+ },
+ "nama_wajib_baris": {
+  "V199": [
+   {
+    "jenis": "dinamis",
+    "nama": "Western Xia",
+    "polity": "Western Xia"
+   },
+   {
+    "jenis": "dinamis",
+    "nama": "Mongol Empire",
+    "polity": "Mongol Empire"
+   }
+  ],
+  "V204": [
+   {
+    "jenis": "dinamis",
+    "nama": "Western Xia",
+    "polity": "Western Xia"
+   }
+  ],
+  "V206": [
+   {
+    "jenis": "tag",
+    "nama": "Béziers",
+    "tag": "BÉZIERS"
+   }
+  ],
+  "V212": [
+   {
+    "jenis": "dinamis",
+    "nama": "France",
+    "polity": "Kingdom of France"
+   }
+  ],
+  "V219": [
+   {
+    "jenis": "dinamis",
+    "nama": "Latin Empire",
+    "polity": "Latin Empire"
+   }
+  ],
+  "V220": [
+   {
+    "jenis": "tag",
+    "nama": "Constantinople",
+    "tag": "CONSTANTINOPLE"
+   },
+   {
+    "jenis": "dinamis",
+    "nama": "Nicaean Empire",
+    "polity": "Nicaean Empire"
+   }
+  ],
+  "V222": [
+   {
+    "jenis": "dinamis",
+    "nama": "Michael VIII, emperor of Nicaea",
+    "polity": "Michael VIII, emperor of Nicaea"
+   }
+  ],
+  "V227": [
+   {
+    "jenis": "tag",
+    "nama": "Legnica",
+    "tag": "LEGNICA"
+   }
+  ],
+  "V228": [
+   {
+    "jenis": "tag",
+    "nama": "Baghdad",
+    "tag": "BAGHDAD"
+   }
+  ]
+ },
+ "naskah": "naskah-1204-v3.6-padat.md",
+ "pin_prolog": {},
+ "segmen": "segmen-08",
+ "tirai_penanda": [],
+ "wash_pertama": {
+  "V198": 0.85
+ },
+ "zoom_override_baris": {
+  "V224": 1.1,
+  "V225": 1.1,
+  "V229": 1.0
+ },
+ "pudar_narasi": {
+  "V220": {
+   "slug": "latin-empire",
+   "kata": "retook",
+   "durasi_dtk": 1.0,
+   "alasan": "Vonis Opus v3.6: Latin padam manual saat kota direbut kembali (poligon Cliopatria Latin bertahan s.d. 1278)."
+  }
+ },
+ "label_override": {
+  "Western Xia": {
+   "tampil_false_shot": [
+    "SH008",
+    "SH009",
+    "SH010",
+    "SH011",
+    "SH012",
+    "SH013",
+    "SH014",
+    "SH015",
+    "SH016",
+    "SH017",
+    "SH018",
+    "SH019",
+    "SH020",
+    "SH021",
+    "SH022",
+    "SH023",
+    "SH024"
+   ],
+   "alasan": "spec union builder satu posisi: (2650,600) tampil SH007/V204 209 frame, tertutup panel ev_068 SH002/V199 (cek_nama_vo); posisi (2889,700) kebalikannya. Usulan builder: spec per shot.",
+   "spec_x": 2650.0,
+   "spec_y": 600.0,
+   "leader_line": true
+  },
+  "County of Toulouse": {
+   "spec_x": 1800.0,
+   "spec_y": 640.0,
+   "leader_line": true,
+   "alasan": "centroid Toulouse menumpang marker Béziers, tag tertutup 1082px (cek_terpotong v36); spec barat-daya"
+  },
+  "Kingdom of France": {
+   "spec_x": 1850.0,
+   "spec_y": 470.0,
+   "leader_line": true,
+   "alasan": "label France centroid di atas marker Béziers menutup kandidat tag; spec barat-laut"
+  }
+ }
+}

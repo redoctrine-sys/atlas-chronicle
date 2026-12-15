@@ -1,0 +1,3191 @@
+{
+ "proyek": "The World When Constantinople Fell (1198–1210)",
+ "format": "map-timeline",
+ "versi_skema": 2,
+ "versi_rencana": "segmen-03-v36",
+ "naskah": {
+  "berkas": "produksi-1204/naskah/naskah-1204-v3.6-padat.md",
+  "sha256": "e1a38f7aebaa3f6443f22641e37c047c16e5ae2f8767859a530271cc6a761cac",
+  "baris": [
+   "V052",
+   "V053",
+   "V054",
+   "V055",
+   "V056",
+   "V056a",
+   "V057",
+   "V058",
+   "V058a",
+   "V059",
+   "V060",
+   "V065",
+   "V066",
+   "V067",
+   "V068",
+   "V068a",
+   "V069",
+   "V070",
+   "V071",
+   "V072"
+  ]
+ },
+ "perangkat": [],
+ "target_durasi": 186.935,
+ "durasi_bicara_dtk": 174.195,
+ "faktor_jeda": null,
+ "jeda_antar_baris_dtk": 0.637,
+ "fps": 30,
+ "rentang_bab": {
+  "I": [
+   "1198-01-01",
+   "1204-03-31"
+  ],
+  "II": [
+   "1204-01-01",
+   "1204-12-31"
+  ],
+  "III": [
+   "1205-01-01",
+   "1210-12-31"
+  ],
+  "LOMPAT-MAJU": [
+   "1198-01-01",
+   "1204-03-31"
+  ]
+ },
+ "shots": [
+  {
+   "id": "SH001",
+   "baris": [
+    "V052"
+   ],
+   "bab": "I.4",
+   "teks": "In April 1203, Arthur vanished. One chronicle says John killed him with his own hand, at Rouen — but how he died is not known for certain.",
+   "jenis_beat": "TOKOH",
+   "kelas": "ILUSTRASI-GENERATE",
+   "rute": "generate",
+   "klaim_narasi": "In April 1203, Arthur vanished. One chronicle says John killed him with his own hand, at Rouen — but how he died is not known for certain.",
+   "bukti_visual": "Still panel Arthur Vanishes ala Delacroix; Rouen dikenali; tanpa wajah tokoh terlihat",
+   "durasi": 12.603,
+   "gerak": "kamera",
+   "peran_ritme": "biasa",
+   "metode": "GEMINI-GENERATE",
+   "pengeksekusi": "kowalski-browser",
+   "label_layar": "AI generated",
+   "brief": "Panel Arthur Vanishes: In April 1203, Arthur vanished. One chronicle says John killed him with his own hand, at Rouen — but how he di — gaya Delacroix, April 1203, Rouen; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+   "aset_ref": "s29-v052-arthur-hilang-rouen",
+   "benda_bergerak_utama": "crop Ken Burns push_in atas still Arthur Vanishes",
+   "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.45]",
+   "wav": "vo/V052.wav",
+   "durasi_wav_dtk": 11.966,
+   "onset_s": 0.107,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 0.0,
+   "t_selesai_s": 12.603,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": {
+    "id": "ev_028",
+    "direktori": 19,
+    "sumber_baris": "V052",
+    "baris": [
+     "V052"
+    ],
+    "ticker": "April 1203",
+    "tanggal_presisi": "bulan",
+    "tanggal_sumber": "naskah V052 (dir#19 validitas 0 — naskah menghedge cara mati)",
+    "keluarga": "C",
+    "mode": "panel",
+    "polity_pihak": [
+     "angevin-empire"
+    ],
+    "offset_s": 0.0,
+    "offset_sumber": "nol-kata-kunci-dtk",
+    "rel": {
+     "tanggal": "Apr 1203",
+     "teks": "Arthur Vanishes",
+     "keluarga": "C",
+     "kilas_balik": false,
+     "lompat_maju": false
+    },
+    "pendamping_dari": null,
+    "panel": {
+     "aset": "s29-v052-arthur-hilang-rouen",
+     "judul": "Arthur Vanishes",
+     "teks": "April 1203: Arthur, John's nephew and rival, disappeared — his fate is uncertain.",
+     "mode": "fakta",
+     "status_teks": "kartu-fakta",
+     "sumber_baris": "V052",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tampil_dtk": 12.5,
+     "tahan_dtk": 12.5,
+     "fase_peta_dtk": 0.0,
+     "digabung_ke": null,
+     "masuk_s": 0.0,
+     "masuk_s_aktual": 0.0,
+     "sinkron_keputusan": "normal",
+     "s7_geser_dtk": 0.0,
+     "tunggu_dtk": 0.0
+    }
+   },
+   "mt": {
+    "event": "ev_028",
+    "ketuk": "panel",
+    "panel": {
+     "judul": "Arthur Vanishes",
+     "teks": "April 1203: Arthur, John's nephew and rival, disappeared — his fate is uncertain.",
+     "mode": "fakta",
+     "sumber_baris": "V052",
+     "aset_ref": "s29-v052-arthur-hilang-rouen",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tahan_dtk": 12.5,
+     "fase_peta_dtk": 0.0
+    },
+    "ticker": "April 1203",
+    "rel": {
+     "aktif": "ev_028",
+     "tampil": [
+      "ev_028"
+     ],
+     "keluarga": "C"
+    },
+    "polity_aktif": [
+     "angevin-empire",
+     "kingdom-of-france"
+    ],
+    "border_tampak": [
+     "angevin-empire",
+     "brythons",
+     "county-of-berga",
+     "county-of-blois",
+     "county-of-boulogne",
+     "county-of-champagne",
+     "county-of-flanders",
+     "county-of-nevers",
+     "county-of-toulouse",
+     "county-of-urgell",
+     "county-of-vermandois",
+     "crown-of-aragon",
+     "holy-roman-empire",
+     "kingdom-of-alba",
+     "kingdom-of-arles",
+     "kingdom-of-castile",
+     "kingdom-of-france",
+     "kingdom-of-gwynedd",
+     "kingdom-of-navarre",
+     "kingdom-of-powys-fadog",
+     "kingdom-of-powys-wenwynwyn",
+     "viking-settlements"
+    ],
+    "k": {
+     "byzantine-empire": 0.45,
+     "angevin-empire": 1,
+     "kingdom-of-france": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "city",
+      "lokasi": "Rouen",
+      "tag": "ROUEN",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 0.0,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 16,
+     "cincin_denyut": true
+    },
+    "sfx_popup": true
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "In April 1203, Arthur vanished.",
+       "One chronicle says John killed him with"
+      ],
+      "mulai_s": 0.107,
+      "selesai_s": 6.314,
+      "karakter_per_detik": 11.3
+     },
+     {
+      "teks": [
+       "his own hand, at Rouen —",
+       "but how he died is not known for certain."
+      ],
+      "mulai_s": 6.38,
+      "selesai_s": 11.966,
+      "karakter_per_detik": 11.6
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH002",
+   "baris": [
+    "V053"
+   ],
+   "bab": "I.5",
+   "teks": "While kings fought over France, the crusade's original target lay untouched by it: the Egypt of al-Adil. There, back in 1202, in Fustat, lived Moses Maimonides — scholar and physician.",
+   "jenis_beat": "TOKOH",
+   "kelas": "ILUSTRASI-GENERATE",
+   "rute": "generate",
+   "klaim_narasi": "While kings fought over France, the crusade's original target lay untouched by it: the Egypt of al-Adil. There, back in 1202, in Fustat, lived Moses Maimonides — scholar and physician.",
+   "bukti_visual": "Still panel Maimonides ala Delacroix; Fustat dikenali; tanpa wajah tokoh terlihat",
+   "durasi": 16.212,
+   "gerak": "kamera",
+   "peran_ritme": "biasa",
+   "metode": "GEMINI-GENERATE",
+   "pengeksekusi": "kowalski-browser",
+   "label_layar": "AI generated",
+   "brief": "Panel Maimonides: While kings fought over France, the crusade's original target lay untouched by it: the Egypt of al-Adil. There — gaya Delacroix, 1202, Fustat; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+   "aset_ref": "s30-v053-maimonides-fustat",
+   "benda_bergerak_utama": "crop Ken Burns pan_kanan atas still Maimonides",
+   "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.5]",
+   "wav": "../vo-v3.6/V053.wav",
+   "durasi_wav_dtk": 15.575,
+   "onset_s": 0.098,
+   "onset_metode": "v3.6-terukur",
+   "t_mulai_s": 12.603,
+   "t_selesai_s": 28.815,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": {
+    "id": "ev_029",
+    "direktori": null,
+    "sumber_baris": "V053",
+    "baris": [
+     "V053",
+     "V054",
+     "V055",
+     "V056",
+     "V056a"
+    ],
+    "ticker": "1202",
+    "tanggal_presisi": "tahun",
+    "tanggal_sumber": "naskah V053",
+    "keluarga": "G",
+    "mode": "panel",
+    "polity_pihak": [
+     "ayyubid-sultanate"
+    ],
+    "offset_s": 0.0,
+    "offset_sumber": "nol-kata-kunci-dtk",
+    "rel": {
+     "tanggal": "1202",
+     "teks": "Maimonides",
+     "keluarga": "G",
+     "kilas_balik": true,
+     "lompat_maju": false
+    },
+    "pendamping_dari": null,
+    "panel": {
+     "aset": "s30-v053-maimonides-fustat",
+     "judul": "Maimonides",
+     "teks": "Moses Maimonides: born in Córdoba, physician to Saladin's wazir, author of the Mishneh Torah (1180).",
+     "mode": "fakta",
+     "status_teks": "kartu-fakta",
+     "sumber_baris": "V053",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.5
+      ],
+      "jenis": "pan_kanan",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tampil_dtk": 50.9,
+     "tahan_dtk": 12.0,
+     "fase_peta_dtk": 38.9,
+     "digabung_ke": null,
+     "masuk_s": 12.501,
+     "masuk_s_aktual": 12.501,
+     "sinkron_keputusan": "normal",
+     "s7_geser_dtk": 0.0,
+     "tunggu_dtk": 0.0
+    }
+   },
+   "mt": {
+    "event": "ev_029",
+    "ketuk": "panel",
+    "panel": {
+     "judul": "Maimonides",
+     "teks": "Moses Maimonides: born in Córdoba, physician to Saladin's wazir, author of the Mishneh Torah (1180).",
+     "mode": "fakta",
+     "sumber_baris": "V053",
+     "aset_ref": "s30-v053-maimonides-fustat",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.5
+      ],
+      "jenis": "pan_kanan",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tahan_dtk": 12.0,
+     "fase_peta_dtk": 38.9
+    },
+    "ticker": "1202",
+    "rel": {
+     "aktif": "ev_029",
+     "tampil": [
+      "ev_028",
+      "ev_029"
+     ],
+     "keluarga": "G"
+    },
+    "polity_aktif": [
+     "ayyubid-sultanate"
+    ],
+    "border_tampak": [
+     "ayyubid-sultanate",
+     "almohad-caliphate",
+     "armenian-kingdom-of-cilicia",
+     "county-of-tripoli",
+     "kingdom-of-jerusalem",
+     "makuria",
+     "principality-of-antioch",
+     "sultanate-of-rum",
+     "zengid-dynasty"
+    ],
+    "k": {
+     "angevin-empire": 0.45,
+     "kingdom-of-france": 0.45,
+     "ayyubid-sultanate": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Fustat",
+      "tag": "FUSTAT",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 12.603,
+     "gerak_durasi_s": 1.08,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": true
+    },
+    "sfx_popup": true
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "While kings fought over France,",
+       "the crusade's original",
+       "target lay untouched"
+      ],
+      "mulai_s": 12.701,
+      "selesai_s": 19.116,
+      "karakter_per_detik": 11.4
+     },
+     {
+      "teks": [
+       "by it: the Egypt of al-Adil.",
+       "There, back in 1202, in Fustat,"
+      ],
+      "mulai_s": 19.182,
+      "selesai_s": 24.297,
+      "karakter_per_detik": 11.5
+     },
+     {
+      "teks": [
+       "lived Moses Maimonides —",
+       "scholar and physician."
+      ],
+      "mulai_s": 24.363,
+      "selesai_s": 28.178,
+      "karakter_per_detik": 12.1
+     }
+    ]
+   },
+   "reframe": null,
+   "vo_status_v36": "v3.6-terukur"
+  },
+  {
+   "id": "SH003",
+   "baris": [
+    "V054"
+   ],
+   "bab": "I.5",
+   "teks": "He was born in Córdoba, in Muslim Spain. Then new rulers, the Almohads, outlawed his faith — and his family fled.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "He was born in Córdoba, in Muslim Spain. Then new rulers, the Almohads, outlawed his faith — and his family fled.",
+   "bukti_visual": "Peta v4 Fustat; panel Maimonides tetap tampil; rel menyorot Maimonides",
+   "durasi": 9.69,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Fustat",
+   "keadaan_awal_akhir": "peta Fustat; panel Maimonides tetap tampil",
+   "wav": "../vo-v3.6/V054.wav",
+   "durasi_wav_dtk": 9.053,
+   "onset_s": 0.123,
+   "onset_metode": "v3.6-terukur",
+   "t_mulai_s": 28.815,
+   "t_selesai_s": 38.505,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "1202",
+    "rel": {
+     "aktif": "ev_029",
+     "tampil": [
+      "ev_028",
+      "ev_029"
+     ],
+     "keluarga": "G"
+    },
+    "polity_aktif": [
+     "ayyubid-sultanate",
+     "almohad-caliphate"
+    ],
+    "border_tampak": [
+     "ayyubid-sultanate",
+     "almohad-caliphate",
+     "armenian-kingdom-of-cilicia",
+     "county-of-tripoli",
+     "kingdom-of-jerusalem",
+     "makuria",
+     "principality-of-antioch",
+     "sultanate-of-rum",
+     "zengid-dynasty",
+     "crown-of-aragon",
+     "kingdom-of-castile",
+     "kingdom-of-leon",
+     "kingdom-of-portugal"
+    ],
+    "k": {
+     "angevin-empire": 0.45,
+     "kingdom-of-france": 0.45,
+     "ayyubid-sultanate": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Fustat",
+      "tag": "FUSTAT",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 28.815,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "He was born in Córdoba, in Muslim Spain.",
+       "Then new rulers, the Almohads,"
+      ],
+      "mulai_s": 28.938,
+      "selesai_s": 34.63,
+      "karakter_per_detik": 12.3
+     },
+     {
+      "teks": [
+       "outlawed his faith — and his family fled."
+      ],
+      "mulai_s": 34.696,
+      "selesai_s": 37.868,
+      "karakter_per_detik": 12.9
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null,
+   "vo_status_v36": "v3.6-terukur"
+  },
+  {
+   "id": "SH004",
+   "baris": [
+    "V055"
+   ],
+   "bab": "I.5",
+   "teks": "By way of Fez and Acre, he came to Fustat — and became physician to the wazir of the sultan Saladin.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "By way of Fez and Acre, he came to Fustat — and became physician to the wazir of the sultan Saladin.",
+   "bukti_visual": "Peta v4 Fustat; panel Maimonides tetap tampil; rel menyorot Maimonides",
+   "durasi": 8.473,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Fustat",
+   "keadaan_awal_akhir": "peta Fustat; panel Maimonides tetap tampil",
+   "wav": "vo/V055.wav",
+   "durasi_wav_dtk": 7.836,
+   "onset_s": 0.076,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 38.505,
+   "t_selesai_s": 46.978,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "1202",
+    "rel": {
+     "aktif": "ev_029",
+     "tampil": [
+      "ev_028",
+      "ev_029"
+     ],
+     "keluarga": "G"
+    },
+    "polity_aktif": [
+     "ayyubid-sultanate"
+    ],
+    "border_tampak": [
+     "ayyubid-sultanate",
+     "almohad-caliphate",
+     "armenian-kingdom-of-cilicia",
+     "county-of-tripoli",
+     "kingdom-of-jerusalem",
+     "makuria",
+     "principality-of-antioch",
+     "sultanate-of-rum",
+     "zengid-dynasty"
+    ],
+    "k": {
+     "angevin-empire": 0.45,
+     "kingdom-of-france": 0.45,
+     "ayyubid-sultanate": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Fustat",
+      "tag": "FUSTAT",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 38.505,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "By way of Fez and Acre,",
+       "he came to Fustat —",
+       "and became physician to the wazir of"
+      ],
+      "mulai_s": 38.581,
+      "selesai_s": 44.752,
+      "karakter_per_detik": 12.6
+     },
+     {
+      "teks": [
+       "the sultan Saladin."
+      ],
+      "mulai_s": 44.818,
+      "selesai_s": 46.341,
+      "karakter_per_detik": 12.5
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH005",
+   "baris": [
+    "V056"
+   ],
+   "bab": "I.5",
+   "teks": "There he wrote the Mishneh Torah, his code of Jewish law — fourteen books, completed in 1180.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "There he wrote the Mishneh Torah, his code of Jewish law — fourteen books, completed in 1180.",
+   "bukti_visual": "Peta v4 Fustat; panel Maimonides tetap tampil; rel menyorot Maimonides",
+   "durasi": 7.777,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Fustat",
+   "keadaan_awal_akhir": "peta Fustat; panel Maimonides tetap tampil",
+   "wav": "vo/V056.wav",
+   "durasi_wav_dtk": 7.14,
+   "onset_s": 0.096,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 46.978,
+   "t_selesai_s": 54.755,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "1202",
+    "rel": {
+     "aktif": "ev_029",
+     "tampil": [
+      "ev_028",
+      "ev_029"
+     ],
+     "keluarga": "G"
+    },
+    "polity_aktif": [
+     "ayyubid-sultanate"
+    ],
+    "border_tampak": [
+     "ayyubid-sultanate",
+     "almohad-caliphate",
+     "armenian-kingdom-of-cilicia",
+     "county-of-tripoli",
+     "kingdom-of-jerusalem",
+     "makuria",
+     "principality-of-antioch",
+     "sultanate-of-rum",
+     "zengid-dynasty"
+    ],
+    "k": {
+     "angevin-empire": 0.45,
+     "kingdom-of-france": 0.45,
+     "ayyubid-sultanate": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Fustat",
+      "tag": "FUSTAT",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 46.978,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "There he wrote the Mishneh Torah,",
+       "his code of Jewish law — fourteen books,"
+      ],
+      "mulai_s": 47.074,
+      "selesai_s": 52.641,
+      "karakter_per_detik": 13.1
+     },
+     {
+      "teks": [
+       "completed in 1180."
+      ],
+      "mulai_s": 52.707,
+      "selesai_s": 54.118,
+      "karakter_per_detik": 12.8
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH006",
+   "baris": [
+    "V056a"
+   ],
+   "bab": "I.5",
+   "teks": "A Jew, born in Muslim Spain, he served a Muslim court — in the very land the crusade meant to strike.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "A Jew, born in Muslim Spain, he served a Muslim court — in the very land the crusade meant to strike.",
+   "bukti_visual": "Peta v4 Fustat; panel Maimonides tetap tampil; rel menyorot Maimonides",
+   "durasi": 8.69,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Fustat",
+   "keadaan_awal_akhir": "peta Fustat; panel Maimonides tetap tampil",
+   "wav": "vo/V056a.wav",
+   "durasi_wav_dtk": 8.053,
+   "onset_s": 0.098,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 54.755,
+   "t_selesai_s": 63.445,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "1202",
+    "rel": {
+     "aktif": "ev_029",
+     "tampil": [
+      "ev_028",
+      "ev_029"
+     ],
+     "keluarga": "G"
+    },
+    "polity_aktif": [
+     "ayyubid-sultanate"
+    ],
+    "border_tampak": [
+     "ayyubid-sultanate",
+     "almohad-caliphate",
+     "armenian-kingdom-of-cilicia",
+     "county-of-tripoli",
+     "kingdom-of-jerusalem",
+     "makuria",
+     "principality-of-antioch",
+     "sultanate-of-rum",
+     "zengid-dynasty"
+    ],
+    "k": {
+     "angevin-empire": 0.45,
+     "kingdom-of-france": 0.45,
+     "ayyubid-sultanate": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Fustat",
+      "tag": "FUSTAT",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 54.755,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "A Jew, born in Muslim Spain, he served",
+       "a Muslim court — in the very land"
+      ],
+      "mulai_s": 54.853,
+      "selesai_s": 60.465,
+      "karakter_per_detik": 12.7
+     },
+     {
+      "teks": [
+       "the crusade meant to strike."
+      ],
+      "mulai_s": 60.531,
+      "selesai_s": 62.808,
+      "karakter_per_detik": 12.3
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH007",
+   "baris": [
+    "V057"
+   ],
+   "bab": "I.5",
+   "teks": "In the west, another book was about to conquer Europe — without an army. In 1202, Leonardo of Pisa wrote a book that would change how Europe counted.",
+   "jenis_beat": "ADEGAN",
+   "kelas": "ILUSTRASI-GENERATE",
+   "rute": "generate",
+   "klaim_narasi": "In the west, another book was about to conquer Europe — without an army. In 1202, Leonardo of Pisa wrote a book that would change how Europe counted.",
+   "bukti_visual": "Still panel Liber Abaci ala Delacroix; Bugia dikenali; tanpa wajah tokoh terlihat",
+   "durasi": 11.647,
+   "gerak": "kamera",
+   "peran_ritme": "biasa",
+   "metode": "GEMINI-GENERATE",
+   "pengeksekusi": "kowalski-browser",
+   "label_layar": "AI generated",
+   "brief": "Panel Liber Abaci: In the west, another book was about to conquer Europe — without an army. In 1202, Leonardo of Pisa wrote a boo — gaya Delacroix, 1202, Bugia; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+   "aset_ref": "s31-v057-fibonacci-bugia",
+   "benda_bergerak_utama": "crop Ken Burns pan_kiri atas still Liber Abaci",
+   "keadaan_awal_akhir": "skala 1.04 → 1.09, fokus [0.5, 0.45]",
+   "wav": "../vo-jembatan/V057.wav",
+   "durasi_wav_dtk": 11.01,
+   "onset_s": 0.113,
+   "onset_metode": "jembatan-terukur",
+   "t_mulai_s": 63.445,
+   "t_selesai_s": 75.092,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": {
+    "id": "ev_030",
+    "direktori": 12,
+    "sumber_baris": "V057",
+    "baris": [
+     "V057",
+     "V058",
+     "V058a",
+     "V059",
+     "V060"
+    ],
+    "ticker": "1202",
+    "tanggal_presisi": "tahun",
+    "tanggal_sumber": "naskah V057",
+    "keluarga": "G",
+    "mode": "panel",
+    "polity_pihak": [
+     "almohad-caliphate"
+    ],
+    "offset_s": 0.0,
+    "offset_sumber": "nol-kata-kunci-dtk",
+    "rel": {
+     "tanggal": "1202",
+     "teks": "Liber Abaci",
+     "keluarga": "G",
+     "kilas_balik": false,
+     "lompat_maju": false
+    },
+    "pendamping_dari": null,
+    "panel": {
+     "aset": "s31-v057-fibonacci-bugia",
+     "judul": "Liber Abaci",
+     "teks": "Liber Abaci (1202): Europe's way into nine figures and zero — and into the rabbit puzzle.",
+     "mode": "fakta",
+     "status_teks": "kartu-fakta",
+     "sumber_baris": "V057",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "pan_kiri",
+      "skala": [
+       1.04,
+       1.09
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tampil_dtk": 48.3,
+     "tahan_dtk": 12.0,
+     "fase_peta_dtk": 36.3,
+     "digabung_ke": null,
+     "masuk_s": 63.358,
+     "masuk_s_aktual": 63.358,
+     "sinkron_keputusan": "normal",
+     "s7_geser_dtk": 0.0,
+     "tunggu_dtk": 0.0
+    }
+   },
+   "mt": {
+    "event": "ev_030",
+    "ketuk": "panel",
+    "panel": {
+     "judul": "Liber Abaci",
+     "teks": "Liber Abaci (1202): Europe's way into nine figures and zero — and into the rabbit puzzle.",
+     "mode": "fakta",
+     "sumber_baris": "V057",
+     "aset_ref": "s31-v057-fibonacci-bugia",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "pan_kiri",
+      "skala": [
+       1.04,
+       1.09
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tahan_dtk": 12.0,
+     "fase_peta_dtk": 36.3
+    },
+    "ticker": "1202",
+    "rel": {
+     "aktif": "ev_030",
+     "tampil": [
+      "ev_028",
+      "ev_029",
+      "ev_030"
+     ],
+     "keluarga": "G"
+    },
+    "polity_aktif": [
+     "almohad-caliphate"
+    ],
+    "border_tampak": [
+     "almohad-caliphate",
+     "ayyubid-sultanate",
+     "crown-of-aragon",
+     "kingdom-of-castile",
+     "kingdom-of-leon",
+     "kingdom-of-portugal"
+    ],
+    "k": {},
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "city",
+      "lokasi": "Bugia",
+      "tag": "BUGIA",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_029",
+      "lokasi": "Fustat",
+      "tipe": "titik",
+      "tag": "FUSTAT",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 63.445,
+     "gerak_durasi_s": 0.8,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 16,
+     "cincin_denyut": true
+    },
+    "sfx_popup": true
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "In the west, another book",
+       "was about to conquer Europe —"
+      ],
+      "mulai_s": 63.558,
+      "selesai_s": 67.473,
+      "karakter_per_detik": 13.8
+     },
+     {
+      "teks": [
+       "without an army. In 1202, Leonardo of Pisa",
+       "wrote a book that would change how"
+      ],
+      "mulai_s": 67.539,
+      "selesai_s": 73.26,
+      "karakter_per_detik": 13.3
+     },
+     {
+      "teks": [
+       "Europe counted."
+      ],
+      "mulai_s": 73.326,
+      "selesai_s": 74.455,
+      "karakter_per_detik": 13.3
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null,
+   "vo_status_v36": "jembatan-terukur"
+  },
+  {
+   "id": "SH008",
+   "baris": [
+    "V058"
+   ],
+   "bab": "I.5",
+   "teks": "He had learned the numerals of the Arabs as a young man — at Bugia, in North Africa.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "He had learned the numerals of the Arabs as a young man — at Bugia, in North Africa.",
+   "bukti_visual": "Peta v4 Bugia; panel Liber Abaci tetap tampil; rel menyorot Liber Abaci",
+   "durasi": 6.734,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Bugia",
+   "keadaan_awal_akhir": "peta Bugia; panel Liber Abaci tetap tampil",
+   "wav": "vo/V058.wav",
+   "durasi_wav_dtk": 6.097,
+   "onset_s": 0.09,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 75.092,
+   "t_selesai_s": 81.826,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "1202",
+    "rel": {
+     "aktif": "ev_030",
+     "tampil": [
+      "ev_028",
+      "ev_029",
+      "ev_030"
+     ],
+     "keluarga": "G"
+    },
+    "polity_aktif": [
+     "almohad-caliphate"
+    ],
+    "border_tampak": [
+     "almohad-caliphate",
+     "ayyubid-sultanate",
+     "crown-of-aragon",
+     "kingdom-of-castile",
+     "kingdom-of-leon",
+     "kingdom-of-portugal"
+    ],
+    "k": {},
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "city",
+      "lokasi": "Bugia",
+      "tag": "BUGIA",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_029",
+      "lokasi": "Fustat",
+      "tipe": "titik",
+      "tag": "FUSTAT",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 75.092,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 16,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false,
+    "nama_wajib": [
+     {
+      "nama": "Bugia",
+      "jenis": "tag",
+      "tag": "BUGIA"
+     }
+    ]
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "He had learned the numerals",
+       "of the Arabs as a young man —",
+       "at Bugia, in North Africa."
+      ],
+      "mulai_s": 75.182,
+      "selesai_s": 81.189,
+      "karakter_per_detik": 13.7
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH009",
+   "baris": [
+    "V058a"
+   ],
+   "bab": "I.5",
+   "teks": "Until then, Europe wrote its numbers in Roman numerals — and did its sums on counting boards.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "Until then, Europe wrote its numbers in Roman numerals — and did its sums on counting boards.",
+   "bukti_visual": "Peta v4 Bugia; panel Liber Abaci tetap tampil; rel menyorot Liber Abaci",
+   "durasi": 6.995,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Bugia",
+   "keadaan_awal_akhir": "peta Bugia; panel Liber Abaci tetap tampil",
+   "wav": "vo/V058a.wav",
+   "durasi_wav_dtk": 6.358,
+   "onset_s": 0.098,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 81.826,
+   "t_selesai_s": 88.821,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "1202",
+    "rel": {
+     "aktif": "ev_030",
+     "tampil": [
+      "ev_028",
+      "ev_029",
+      "ev_030"
+     ],
+     "keluarga": "G"
+    },
+    "polity_aktif": [
+     "almohad-caliphate"
+    ],
+    "border_tampak": [
+     "almohad-caliphate",
+     "ayyubid-sultanate",
+     "crown-of-aragon",
+     "kingdom-of-castile",
+     "kingdom-of-leon",
+     "kingdom-of-portugal"
+    ],
+    "k": {},
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "city",
+      "lokasi": "Bugia",
+      "tag": "BUGIA",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_029",
+      "lokasi": "Fustat",
+      "tipe": "titik",
+      "tag": "FUSTAT",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 81.826,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 16,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "Until then, Europe wrote",
+       "its numbers in Roman numerals —"
+      ],
+      "mulai_s": 81.924,
+      "selesai_s": 85.613,
+      "karakter_per_detik": 14.9
+     },
+     {
+      "teks": [
+       "and did its sums on counting boards."
+      ],
+      "mulai_s": 85.679,
+      "selesai_s": 88.184,
+      "karakter_per_detik": 14.4
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH010",
+   "baris": [
+    "V059"
+   ],
+   "bab": "I.5",
+   "teks": "He called it Liber Abaci, the Book of Calculation — and it taught Europe to count with nine figures, and zero.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "He called it Liber Abaci, the Book of Calculation — and it taught Europe to count with nine figures, and zero.",
+   "bukti_visual": "Peta v4 Bugia; panel Liber Abaci tetap tampil; rel menyorot Liber Abaci",
+   "durasi": 9.342,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Bugia",
+   "keadaan_awal_akhir": "peta Bugia; panel Liber Abaci tetap tampil",
+   "wav": "vo/V059.wav",
+   "durasi_wav_dtk": 8.705,
+   "onset_s": 0.09,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 88.821,
+   "t_selesai_s": 98.163,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "1202",
+    "rel": {
+     "aktif": "ev_030",
+     "tampil": [
+      "ev_028",
+      "ev_029",
+      "ev_030"
+     ],
+     "keluarga": "G"
+    },
+    "polity_aktif": [
+     "almohad-caliphate"
+    ],
+    "border_tampak": [
+     "almohad-caliphate",
+     "ayyubid-sultanate",
+     "crown-of-aragon",
+     "kingdom-of-castile",
+     "kingdom-of-leon",
+     "kingdom-of-portugal"
+    ],
+    "k": {},
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "city",
+      "lokasi": "Bugia",
+      "tag": "BUGIA",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_029",
+      "lokasi": "Fustat",
+      "tipe": "titik",
+      "tag": "FUSTAT",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 88.821,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 16,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "He called it Liber Abaci,",
+       "the Book of Calculation — and it taught"
+      ],
+      "mulai_s": 88.911,
+      "selesai_s": 93.959,
+      "karakter_per_detik": 12.7
+     },
+     {
+      "teks": [
+       "Europe to count with nine",
+       "figures, and zero."
+      ],
+      "mulai_s": 94.025,
+      "selesai_s": 97.526,
+      "karakter_per_detik": 12.3
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH011",
+   "baris": [
+    "V060"
+   ],
+   "bab": "I.5",
+   "teks": "In it, he posed a puzzle about breeding rabbits — and the numbers, 1, 2, 3, 5, 8, 13, still carry his name, Fibonacci — son of Bonacci.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "In it, he posed a puzzle about breeding rabbits — and the numbers, 1, 2, 3, 5, 8, 13, still carry his name, Fibonacci — son of Bonacci.",
+   "bukti_visual": "Peta v4 Bugia; panel Liber Abaci tetap tampil; rel menyorot Liber Abaci",
+   "durasi": 11.125,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Bugia",
+   "keadaan_awal_akhir": "peta Bugia; panel Liber Abaci tetap tampil",
+   "wav": "vo/V060.wav",
+   "durasi_wav_dtk": 10.488,
+   "onset_s": 0.105,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 98.163,
+   "t_selesai_s": 109.288,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "1202",
+    "rel": {
+     "aktif": "ev_030",
+     "tampil": [
+      "ev_028",
+      "ev_029",
+      "ev_030"
+     ],
+     "keluarga": "G"
+    },
+    "polity_aktif": [
+     "almohad-caliphate"
+    ],
+    "border_tampak": [
+     "almohad-caliphate",
+     "ayyubid-sultanate",
+     "crown-of-aragon",
+     "kingdom-of-castile",
+     "kingdom-of-leon",
+     "kingdom-of-portugal"
+    ],
+    "k": {},
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "city",
+      "lokasi": "Bugia",
+      "tag": "BUGIA",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_029",
+      "lokasi": "Fustat",
+      "tipe": "titik",
+      "tag": "FUSTAT",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 98.163,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 16,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "In it, he posed a puzzle",
+       "about breeding rabbits —"
+      ],
+      "mulai_s": 98.268,
+      "selesai_s": 101.981,
+      "karakter_per_detik": 12.9
+     },
+     {
+      "teks": [
+       "and the numbers, 1, 2, 3, 5, 8, 13,",
+       "still carry his name, Fibonacci —"
+      ],
+      "mulai_s": 102.047,
+      "selesai_s": 107.374,
+      "karakter_per_detik": 12.8
+     },
+     {
+      "teks": [
+       "son of Bonacci."
+      ],
+      "mulai_s": 107.44,
+      "selesai_s": 108.651,
+      "karakter_per_detik": 12.4
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH012",
+   "baris": [
+    "V065"
+   ],
+   "bab": "I.6",
+   "teks": "While Europe gained new numbers, the east was about to lose an empire. In 1203, the empire of the Ghurids began to break.",
+   "jenis_beat": "TOKOH",
+   "kelas": "ILUSTRASI-GENERATE",
+   "rute": "generate",
+   "klaim_narasi": "While Europe gained new numbers, the east was about to lose an empire. In 1203, the empire of the Ghurids began to break.",
+   "bukti_visual": "Still panel Ghiyath Dies at Herat ala Delacroix; Herat dikenali; tanpa wajah tokoh terlihat",
+   "durasi": 10.56,
+   "gerak": "kamera",
+   "peran_ritme": "biasa",
+   "metode": "GEMINI-GENERATE",
+   "pengeksekusi": "kowalski-browser",
+   "label_layar": "AI generated",
+   "brief": "Panel Ghiyath Dies at Herat: While Europe gained new numbers, the east was about to lose an empire. In 1203, the empire of the Ghurids bega — gaya Delacroix, March 1203, Herat; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+   "aset_ref": "s34-v067-ghiyath-wafat-herat",
+   "benda_bergerak_utama": "crop Ken Burns push_in atas still Ghiyath Dies at Herat",
+   "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.45]",
+   "wav": "../vo-v3.6/V065.wav",
+   "durasi_wav_dtk": 9.923,
+   "onset_s": 0.089,
+   "onset_metode": "v3.6-terukur",
+   "t_mulai_s": 109.288,
+   "t_selesai_s": 119.848,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": {
+    "id": "ev_033",
+    "direktori": 18,
+    "sumber_baris": "V065",
+    "baris": [
+     "V065",
+     "V066",
+     "V067"
+    ],
+    "ticker": "March 1203",
+    "tanggal_presisi": "bulan",
+    "tanggal_sumber": "naskah V067 (dir#18)",
+    "keluarga": "D",
+    "mode": "panel",
+    "polity_pihak": [
+     "ghurid-dynasty"
+    ],
+    "offset_s": 2.511,
+    "offset_sumber": "manual-transit-2.4-vonnis-opus",
+    "rel": {
+     "tanggal": "Mar 1203",
+     "teks": "Ghiyath Dies at Herat",
+     "keluarga": "D",
+     "kilas_balik": false,
+     "lompat_maju": false
+    },
+    "pendamping_dari": null,
+    "panel": {
+     "aset": "s34-v067-ghiyath-wafat-herat",
+     "judul": "Ghiyath Dies at Herat",
+     "teks": "March 1203: at Herat, Ghiyath al-Din dies — and his brother Muhammad inherits sole rule.",
+     "mode": "fakta",
+     "status_teks": "kartu-fakta",
+     "sumber_baris": "V065",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tampil_dtk": 22.0,
+     "tahan_dtk": 12.0,
+     "fase_peta_dtk": 10.0,
+     "digabung_ke": null,
+     "masuk_s": 111.688,
+     "masuk_s_aktual": 111.688,
+     "sinkron_keputusan": "normal",
+     "s7_geser_dtk": 0.0,
+     "tunggu_dtk": 0.0
+    }
+   },
+   "mt": {
+    "event": "ev_033",
+    "ketuk": "panel",
+    "panel": {
+     "judul": "Ghiyath Dies at Herat",
+     "teks": "March 1203: at Herat, Ghiyath al-Din dies — and his brother Muhammad inherits sole rule.",
+     "mode": "fakta",
+     "sumber_baris": "V065",
+     "aset_ref": "s34-v067-ghiyath-wafat-herat",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tahan_dtk": 12.0,
+     "fase_peta_dtk": 10.0
+    },
+    "ticker": "March 1203",
+    "rel": {
+     "aktif": "ev_033",
+     "tampil": [
+      "ev_028",
+      "ev_029",
+      "ev_030",
+      "ev_033"
+     ],
+     "keluarga": "D"
+    },
+    "polity_aktif": [
+     "ghurid-dynasty"
+    ],
+    "border_tampak": [
+     "ghurid-dynasty",
+     "chandela-kingdom",
+     "chaulukya-dynasty",
+     "kara-khitans",
+     "kashmir",
+     "khwarezmid-empire",
+     "lohara-dynasty",
+     "nabhani-dynasty",
+     "paramara-dynasty",
+     "sena-dynasty",
+     "tibetans"
+    ],
+    "k": {
+     "ghurid-dynasty": 1
+    },
+    "wash": {
+     "mulai_s": 109.288,
+     "durasi_dtk": 0.9,
+     "slug": "ghurid-dynasty"
+    },
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "city",
+      "lokasi": "Herat",
+      "tag": "HERAT",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 109.288,
+     "gerak_durasi_s": 1.6,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": 1.4,
+     "transit_durasi_s": 1.4,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 1.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": true
+    },
+    "sfx_popup": true
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "While Europe gained new numbers, the east",
+       "was about to lose an empire. In 1203,"
+      ],
+      "mulai_s": 109.377,
+      "selesai_s": 115.78,
+      "karakter_per_detik": 12.2
+     },
+     {
+      "teks": [
+       "the empire of the Ghurids began to break."
+      ],
+      "mulai_s": 115.846,
+      "selesai_s": 119.211,
+      "karakter_per_detik": 12.2
+     }
+    ]
+   },
+   "reframe": null,
+   "vo_status_v36": "v3.6-terukur"
+  },
+  {
+   "id": "SH013",
+   "baris": [
+    "V066"
+   ],
+   "bab": "I.6",
+   "teks": "From what is now Afghanistan, it joined Persia to India.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "From what is now Afghanistan, it joined Persia to India.",
+   "bukti_visual": "Peta v4 Herat; panel Ghiyath Dies at Herat tetap tampil; rel menyorot Ghiyath Dies at Herat",
+   "durasi": 5.516,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Herat",
+   "keadaan_awal_akhir": "peta Herat; panel Ghiyath Dies at Herat tetap tampil",
+   "wav": "vo/V066.wav",
+   "durasi_wav_dtk": 4.879,
+   "onset_s": 0.09,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 119.848,
+   "t_selesai_s": 125.364,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "March 1203",
+    "rel": {
+     "aktif": "ev_033",
+     "tampil": [
+      "ev_028",
+      "ev_029",
+      "ev_030",
+      "ev_033"
+     ],
+     "keluarga": "D"
+    },
+    "polity_aktif": [
+     "ghurid-dynasty"
+    ],
+    "border_tampak": [
+     "ghurid-dynasty",
+     "chandela-kingdom",
+     "chaulukya-dynasty",
+     "kara-khitans",
+     "kashmir",
+     "khwarezmid-empire",
+     "lohara-dynasty",
+     "nabhani-dynasty",
+     "paramara-dynasty",
+     "sena-dynasty",
+     "tibetans"
+    ],
+    "k": {
+     "ghurid-dynasty": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "city",
+      "lokasi": "Herat",
+      "tag": "HERAT",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 119.848,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "From what is now Afghanistan,",
+       "it joined Persia to India."
+      ],
+      "mulai_s": 119.938,
+      "selesai_s": 124.727,
+      "karakter_per_detik": 11.5
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH014",
+   "baris": [
+    "V067"
+   ],
+   "bab": "I.6",
+   "teks": "Its two sultans were brothers — and in March 1203, the elder, Ghiyath al-Din, died at Herat.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "Its two sultans were brothers — and in March 1203, the elder, Ghiyath al-Din, died at Herat.",
+   "bukti_visual": "Peta v4 Herat; panel Ghiyath Dies at Herat tetap tampil; rel menyorot Ghiyath Dies at Herat",
+   "durasi": 8.429,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Herat",
+   "keadaan_awal_akhir": "peta Herat; panel Ghiyath Dies at Herat tetap tampil",
+   "wav": "vo/V067.wav",
+   "durasi_wav_dtk": 7.792,
+   "onset_s": 0.098,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 125.364,
+   "t_selesai_s": 133.793,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "March 1203",
+    "rel": {
+     "aktif": "ev_033",
+     "tampil": [
+      "ev_028",
+      "ev_029",
+      "ev_030",
+      "ev_033"
+     ],
+     "keluarga": "D"
+    },
+    "polity_aktif": [
+     "ghurid-dynasty"
+    ],
+    "border_tampak": [
+     "ghurid-dynasty",
+     "chandela-kingdom",
+     "chaulukya-dynasty",
+     "kara-khitans",
+     "kashmir",
+     "khwarezmid-empire",
+     "lohara-dynasty",
+     "nabhani-dynasty",
+     "paramara-dynasty",
+     "sena-dynasty",
+     "tibetans"
+    ],
+    "k": {
+     "ghurid-dynasty": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "city",
+      "lokasi": "Herat",
+      "tag": "HERAT",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 125.364,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "Its two sultans were brothers —",
+       "and in March 1203, the elder,"
+      ],
+      "mulai_s": 125.462,
+      "selesai_s": 130.49,
+      "karakter_per_detik": 11.9
+     },
+     {
+      "teks": [
+       "Ghiyath al-Din, died at Herat."
+      ],
+      "mulai_s": 130.556,
+      "selesai_s": 133.156,
+      "karakter_per_detik": 11.5
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH015",
+   "baris": [
+    "V068"
+   ],
+   "bab": "I.6",
+   "teks": "The younger, Muhammad, ruled alone — and turned his armies north, to Khurasan.",
+   "jenis_beat": "ADEGAN",
+   "kelas": "ILUSTRASI-GENERATE",
+   "rute": "generate",
+   "klaim_narasi": "The younger, Muhammad, ruled alone — and turned his armies north, to Khurasan.",
+   "bukti_visual": "Still panel Into Khurasan ala Delacroix; Khurasan dikenali; tanpa wajah tokoh terlihat",
+   "durasi": 6.995,
+   "gerak": "kamera",
+   "peran_ritme": "biasa",
+   "metode": "GEMINI-GENERATE",
+   "pengeksekusi": "kowalski-browser",
+   "label_layar": "AI generated",
+   "brief": "Panel Into Khurasan: The younger, Muhammad, ruled alone — and turned his armies north, to Khurasan. — gaya Delacroix, 1203, Khurasan; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+   "aset_ref": "s35-v068-ghurid-ke-utara",
+   "benda_bergerak_utama": "crop Ken Burns pan_kiri atas still Into Khurasan",
+   "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.5]",
+   "wav": "vo/V068.wav",
+   "durasi_wav_dtk": 6.358,
+   "onset_s": 0.079,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 133.793,
+   "t_selesai_s": 140.788,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": {
+    "id": "ev_034",
+    "direktori": null,
+    "sumber_baris": "V068",
+    "baris": [
+     "V068",
+     "V068a"
+    ],
+    "ticker": "1203",
+    "tanggal_presisi": "tahun",
+    "tanggal_sumber": "naskah V065/V068",
+    "keluarga": "D",
+    "mode": "panel",
+    "polity_pihak": [
+     "ghurid-dynasty"
+    ],
+    "offset_s": 0.0,
+    "offset_sumber": "nol-kata-kunci-dtk",
+    "rel": {
+     "tanggal": "1203",
+     "teks": "Into Khurasan",
+     "keluarga": "D",
+     "kilas_balik": false,
+     "lompat_maju": false
+    },
+    "pendamping_dari": null,
+    "panel": {
+     "aset": "s35-v068-ghurid-ke-utara",
+     "judul": "Into Khurasan",
+     "teks": "1203: Muhammad, ruling alone, marches into Khurasan; his rival is the shah of Khwarezm.",
+     "mode": "fakta",
+     "status_teks": "kartu-fakta",
+     "sumber_baris": "V068",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.5
+      ],
+      "jenis": "pan_kiri",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tampil_dtk": 16.5,
+     "tahan_dtk": 12.0,
+     "fase_peta_dtk": 4.5,
+     "digabung_ke": null,
+     "masuk_s": 133.672,
+     "masuk_s_aktual": 133.672,
+     "sinkron_keputusan": "normal",
+     "s7_geser_dtk": 0.0,
+     "tunggu_dtk": 0.0
+    }
+   },
+   "mt": {
+    "event": "ev_034",
+    "ketuk": "panel",
+    "panel": {
+     "judul": "Into Khurasan",
+     "teks": "1203: Muhammad, ruling alone, marches into Khurasan; his rival is the shah of Khwarezm.",
+     "mode": "fakta",
+     "sumber_baris": "V068",
+     "aset_ref": "s35-v068-ghurid-ke-utara",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.5
+      ],
+      "jenis": "pan_kiri",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tahan_dtk": 12.0,
+     "fase_peta_dtk": 4.5
+    },
+    "ticker": "1203",
+    "rel": {
+     "aktif": "ev_034",
+     "tampil": [
+      "ev_028",
+      "ev_029",
+      "ev_030",
+      "ev_033",
+      "ev_034"
+     ],
+     "keluarga": "D"
+    },
+    "polity_aktif": [
+     "ghurid-dynasty"
+    ],
+    "border_tampak": [
+     "ghurid-dynasty",
+     "chandela-kingdom",
+     "chaulukya-dynasty",
+     "kara-khitans",
+     "kashmir",
+     "khwarezmid-empire",
+     "lohara-dynasty",
+     "nabhani-dynasty",
+     "paramara-dynasty",
+     "sena-dynasty",
+     "tibetans"
+    ],
+    "k": {
+     "ghurid-dynasty": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "wilayah",
+      "jenis": "wilayah",
+      "lokasi": "Khurasan",
+      "tag": "KHURASAN",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_033",
+      "lokasi": "Herat",
+      "tipe": "titik",
+      "tag": "HERAT",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 133.793,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 16,
+     "cincin_denyut": true
+    },
+    "sfx_popup": true
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "The younger, Muhammad, ruled alone —",
+       "and turned his armies north, to Khurasan."
+      ],
+      "mulai_s": 133.872,
+      "selesai_s": 140.151,
+      "karakter_per_detik": 12.3
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH016",
+   "baris": [
+    "V068a"
+   ],
+   "bab": "I.6",
+   "teks": "There, his rival was Khwarezm — an empire of Central Asia, ruled by a shah.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "There, his rival was Khwarezm — an empire of Central Asia, ruled by a shah.",
+   "bukti_visual": "Peta v4 Khurasan; panel Into Khurasan tetap tampil; rel menyorot Into Khurasan",
+   "durasi": 6.951,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Khurasan",
+   "keadaan_awal_akhir": "peta Khurasan; panel Into Khurasan tetap tampil",
+   "wav": "vo/V068a.wav",
+   "durasi_wav_dtk": 6.314,
+   "onset_s": 0.082,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 140.788,
+   "t_selesai_s": 147.739,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "1203",
+    "rel": {
+     "aktif": "ev_034",
+     "tampil": [
+      "ev_028",
+      "ev_029",
+      "ev_030",
+      "ev_033",
+      "ev_034"
+     ],
+     "keluarga": "D"
+    },
+    "polity_aktif": [
+     "ghurid-dynasty",
+     "khwarezmid-empire"
+    ],
+    "border_tampak": [
+     "ghurid-dynasty",
+     "chandela-kingdom",
+     "chaulukya-dynasty",
+     "kara-khitans",
+     "kashmir",
+     "khwarezmid-empire",
+     "lohara-dynasty",
+     "nabhani-dynasty",
+     "paramara-dynasty",
+     "sena-dynasty",
+     "tibetans",
+     "abbasid-caliphate",
+     "kimek-kipchak-confederation",
+     "uyunid-emirate",
+     "zengid-dynasty"
+    ],
+    "k": {
+     "ghurid-dynasty": 1,
+     "khwarezmid-empire": 1
+    },
+    "wash": {
+     "mulai_s": 142.738,
+     "durasi_dtk": 0.9,
+     "slug": "khwarezmid-empire"
+    },
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "wilayah",
+      "jenis": "wilayah",
+      "lokasi": "Khurasan",
+      "tag": "KHURASAN",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_033",
+      "lokasi": "Herat",
+      "tipe": "titik",
+      "tag": "HERAT",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 140.788,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 16,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false,
+    "nama_wajib": [
+     {
+      "nama": "Khwarezmid Empire",
+      "jenis": "dinamis",
+      "polity": "Khwarezmid Empire"
+     }
+    ]
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "There, his rival was Khwarezm —",
+       "an empire of Central Asia,"
+      ],
+      "mulai_s": 140.87,
+      "selesai_s": 145.646,
+      "karakter_per_detik": 11.9
+     },
+     {
+      "teks": [
+       "ruled by a shah."
+      ],
+      "mulai_s": 145.712,
+      "selesai_s": 147.102,
+      "karakter_per_detik": 11.5
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH017",
+   "baris": [
+    "V069"
+   ],
+   "bab": "I.7",
+   "teks": "Far to the east, in 1203 — the year the crusade reached Constantinople — a kingdom was vanishing: Champa.",
+   "jenis_beat": "ADEGAN",
+   "kelas": "ILUSTRASI-GENERATE",
+   "rute": "generate",
+   "klaim_narasi": "Far to the east, in 1203 — the year the crusade reached Constantinople — a kingdom was vanishing: Champa.",
+   "bukti_visual": "Still panel Champa Vanishes ala Delacroix; Champa dikenali; tanpa wajah tokoh terlihat",
+   "durasi": 9.386,
+   "gerak": "kamera",
+   "peran_ritme": "biasa",
+   "metode": "GEMINI-GENERATE",
+   "pengeksekusi": "kowalski-browser",
+   "label_layar": "AI generated",
+   "brief": "Panel Champa Vanishes: Far to the east, in 1203 — the year the crusade reached Constantinople — a kingdom was vanishing: Champa. — gaya Delacroix, 1203, Champa; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+   "aset_ref": "s36-v069-champa-hilang",
+   "benda_bergerak_utama": "crop Ken Burns push_in atas still Champa Vanishes",
+   "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.45]",
+   "wav": "../vo-v3.6/V069.wav",
+   "durasi_wav_dtk": 8.749,
+   "onset_s": 0.083,
+   "onset_metode": "v3.6-terukur",
+   "t_mulai_s": 147.739,
+   "t_selesai_s": 157.125,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": {
+    "id": "ev_035",
+    "direktori": 20,
+    "sumber_baris": "V069",
+    "baris": [
+     "V069",
+     "V070",
+     "V071",
+     "V072"
+    ],
+    "ticker": "1203",
+    "tanggal_presisi": "tahun",
+    "tanggal_sumber": "naskah V069 (dir#20)",
+    "keluarga": "F",
+    "mode": "panel",
+    "polity_pihak": [
+     "champa"
+    ],
+    "offset_s": 2.517,
+    "offset_sumber": "manual-transit-2.4-vonnis-opus",
+    "rel": {
+     "tanggal": "1203",
+     "teks": "Champa Vanishes",
+     "keluarga": "F",
+     "kilas_balik": false,
+     "lompat_maju": false
+    },
+    "pendamping_dari": null,
+    "panel": {
+     "aset": "s36-v069-champa-hilang",
+     "judul": "Champa Vanishes",
+     "teks": "1203: Champa, on the coast of Vietnam, became a province of Jayavarman VII's Khmer Empire.",
+     "mode": "fakta",
+     "status_teks": "kartu-fakta",
+     "sumber_baris": "V069",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tampil_dtk": 36.8,
+     "tahan_dtk": 12.0,
+     "fase_peta_dtk": 24.8,
+     "digabung_ke": null,
+     "masuk_s": 150.139,
+     "masuk_s_aktual": 150.139,
+     "sinkron_keputusan": "normal",
+     "s7_geser_dtk": 0.0,
+     "tunggu_dtk": 0.0
+    }
+   },
+   "mt": {
+    "event": "ev_035",
+    "ketuk": "panel",
+    "panel": {
+     "judul": "Champa Vanishes",
+     "teks": "1203: Champa, on the coast of Vietnam, became a province of Jayavarman VII's Khmer Empire.",
+     "mode": "fakta",
+     "sumber_baris": "V069",
+     "aset_ref": "s36-v069-champa-hilang",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tahan_dtk": 12.0,
+     "fase_peta_dtk": 24.8
+    },
+    "ticker": "1203",
+    "rel": {
+     "aktif": "ev_035",
+     "tampil": [
+      "ev_028",
+      "ev_029",
+      "ev_030",
+      "ev_033",
+      "ev_034",
+      "ev_035"
+     ],
+     "keluarga": "F"
+    },
+    "polity_aktif": [
+     "champa"
+    ],
+    "border_tampak": [
+     "champa",
+     "khmer-empire",
+     "ai-viet"
+    ],
+    "k": {
+     "ghurid-dynasty": 0.45,
+     "champa": 1
+    },
+    "wash": {
+     "mulai_s": 147.739,
+     "durasi_dtk": 0.9,
+     "slug": "champa"
+    },
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "city",
+      "lokasi": "Champa",
+      "tag": "CHAMPA",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 147.739,
+     "gerak_durasi_s": 1.6,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": 1.4,
+     "transit_durasi_s": 1.4,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 1.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": true
+    },
+    "sfx_popup": true
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "Far to the east, in 1203 — the year",
+       "the crusade reached Constantinople —"
+      ],
+      "mulai_s": 147.822,
+      "selesai_s": 153.642,
+      "karakter_per_detik": 12.2
+     },
+     {
+      "teks": [
+       "a kingdom was vanishing: Champa."
+      ],
+      "mulai_s": 153.708,
+      "selesai_s": 156.488,
+      "karakter_per_detik": 11.5
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": "S7 jeda napas 1,2 dtk (sapuan_bab); onset tercatat 0.000 sangat kecil sehingga durasi wash 0.90->0.85 dtk (rentang aturan 0,8-1,0) demi margin 0,15 dtk sebelum panel",
+   "vo_status_v36": "v3.6-terukur"
+  },
+  {
+   "id": "SH018",
+   "baris": [
+    "V070"
+   ],
+   "bab": "I.7",
+   "teks": "It lay on the coast of what is now Vietnam. In 1177, it had invaded its neighbour, the Khmer Empire of Cambodia. Under Jayavarman the Seventh, the Khmer struck back — and in 1203, the reckoning came.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "It lay on the coast of what is now Vietnam. In 1177, it had invaded its neighbour, the Khmer Empire of Cambodia. Under Jayavarman the Seventh, the Khmer struck back — and in 1203, the reckoning came.",
+   "bukti_visual": "Peta v4 Champa; panel Champa Vanishes tetap tampil; rel menyorot Champa Vanishes",
+   "durasi": 16.821,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Champa",
+   "keadaan_awal_akhir": "peta Champa; panel Champa Vanishes tetap tampil",
+   "wav": "../vo-v3.6/V070.wav",
+   "durasi_wav_dtk": 16.184,
+   "onset_s": 0.124,
+   "onset_metode": "v3.6-terukur",
+   "t_mulai_s": 157.125,
+   "t_selesai_s": 173.946,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "1203",
+    "rel": {
+     "aktif": "ev_035",
+     "tampil": [
+      "ev_028",
+      "ev_029",
+      "ev_030",
+      "ev_033",
+      "ev_034",
+      "ev_035"
+     ],
+     "keluarga": "F"
+    },
+    "polity_aktif": [
+     "champa",
+     "khmer-empire"
+    ],
+    "border_tampak": [
+     "champa",
+     "khmer-empire",
+     "ai-viet",
+     "haripunjaya",
+     "pagan-kingdom"
+    ],
+    "k": {
+     "ghurid-dynasty": 0.45,
+     "khmer-empire": 1,
+     "champa": 1
+    },
+    "wash": {
+     "mulai_s": 164.424,
+     "durasi_dtk": 0.9,
+     "slug": "khmer-empire"
+    },
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "city",
+      "lokasi": "Champa",
+      "tag": "CHAMPA",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 157.125,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false,
+    "nama_wajib": [
+     {
+      "nama": "Khmer",
+      "jenis": "dinamis",
+      "polity": "Khmer Empire"
+     }
+    ]
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "It lay on the coast of what",
+       "is now Vietnam. In 1177,"
+      ],
+      "mulai_s": 157.249,
+      "selesai_s": 161.484,
+      "karakter_per_detik": 12.0
+     },
+     {
+      "teks": [
+       "it had invaded its neighbour,",
+       "the Khmer Empire of Cambodia. Under"
+      ],
+      "mulai_s": 161.55,
+      "selesai_s": 166.865,
+      "karakter_per_detik": 12.0
+     },
+     {
+      "teks": [
+       "Jayavarman the Seventh,",
+       "the Khmer struck back — and in 1203,"
+      ],
+      "mulai_s": 166.931,
+      "selesai_s": 171.665,
+      "karakter_per_detik": 12.5
+     },
+     {
+      "teks": [
+       "the reckoning came."
+      ],
+      "mulai_s": 171.731,
+      "selesai_s": 173.309,
+      "karakter_per_detik": 12.0
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null,
+   "vo_status_v36": "v3.6-terukur"
+  },
+  {
+   "id": "SH019",
+   "baris": [
+    "V071"
+   ],
+   "bab": "I.7",
+   "teks": "That year, the Khmer swallowed it whole — and Champa became a province.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "That year, the Khmer swallowed it whole — and Champa became a province.",
+   "bukti_visual": "Peta v4 Champa; panel Champa Vanishes tetap tampil; rel menyorot Champa Vanishes",
+   "durasi": 5.69,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Champa",
+   "keadaan_awal_akhir": "peta Champa; panel Champa Vanishes tetap tampil",
+   "wav": "vo/V071.wav",
+   "durasi_wav_dtk": 5.053,
+   "onset_s": 0.073,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 173.946,
+   "t_selesai_s": 179.636,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "1203",
+    "rel": {
+     "aktif": "ev_035",
+     "tampil": [
+      "ev_028",
+      "ev_029",
+      "ev_030",
+      "ev_033",
+      "ev_034",
+      "ev_035"
+     ],
+     "keluarga": "F"
+    },
+    "polity_aktif": [
+     "champa",
+     "khmer-empire"
+    ],
+    "border_tampak": [
+     "champa",
+     "khmer-empire",
+     "ai-viet",
+     "haripunjaya",
+     "pagan-kingdom"
+    ],
+    "k": {
+     "ghurid-dynasty": 0.45,
+     "khmer-empire": 1,
+     "champa": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "city",
+      "lokasi": "Champa",
+      "tag": "CHAMPA",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 173.946,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false,
+    "nama_wajib": [
+     {
+      "nama": "Khmer",
+      "jenis": "dinamis",
+      "polity": "Khmer Empire"
+     }
+    ]
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "That year, the Khmer swallowed it whole —",
+       "and Champa became a province."
+      ],
+      "mulai_s": 174.019,
+      "selesai_s": 178.999,
+      "karakter_per_detik": 14.1
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH020",
+   "baris": [
+    "V072"
+   ],
+   "bab": "I.7",
+   "teks": "On the map, the name Champa fades — for seventeen years. In 1220, it would return.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "On the map, the name Champa fades — for seventeen years. In 1220, it would return.",
+   "bukti_visual": "Peta v4 Champa; panel Champa Vanishes tetap tampil; rel menyorot Champa Vanishes",
+   "durasi": 7.299,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Champa",
+   "keadaan_awal_akhir": "peta Champa; panel Champa Vanishes tetap tampil",
+   "wav": "../vo-v3.6/V072.wav",
+   "durasi_wav_dtk": 6.662,
+   "onset_s": 0.101,
+   "onset_metode": "v3.6-terukur",
+   "t_mulai_s": 179.636,
+   "t_selesai_s": 186.935,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "1203",
+    "rel": {
+     "aktif": "ev_035",
+     "tampil": [
+      "ev_028",
+      "ev_029",
+      "ev_030",
+      "ev_033",
+      "ev_034",
+      "ev_035"
+     ],
+     "keluarga": "F"
+    },
+    "polity_aktif": [
+     "champa",
+     "khmer-empire"
+    ],
+    "border_tampak": [
+     "champa",
+     "khmer-empire",
+     "ai-viet",
+     "haripunjaya",
+     "pagan-kingdom"
+    ],
+    "k": {
+     "ghurid-dynasty": 0.45,
+     "khmer-empire": 1,
+     "champa": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "city",
+      "lokasi": "Champa",
+      "tag": "CHAMPA",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 179.636,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false,
+    "pudar": [
+     {
+      "slug": "champa",
+      "tag": "CHAMPA",
+      "label_baked": "Chámpa",
+      "kotak_label_baked": [
+       3011,
+       923,
+       3139,
+       959
+      ],
+      "kata": "fades",
+      "durasi_dtk": 1.8,
+      "alasan": "VO v3.6: the name Champa fades; tag, label baked, wash dan border champa memudar, menyingkap wash Khmer di bawahnya; marker tetap.",
+      "mulai_s": 182.112
+     }
+    ],
+    "nama_wajib": [
+     {
+      "nama": "Champa sebelum pudar",
+      "jenis": "tag",
+      "tag": "CHAMPA",
+      "sebelum_pudar": true
+     }
+    ]
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "On the map, the name Champa fades —",
+       "for seventeen years. In 1220,"
+      ],
+      "mulai_s": 179.737,
+      "selesai_s": 184.9,
+      "karakter_per_detik": 12.4
+     },
+     {
+      "teks": [
+       "it would return."
+      ],
+      "mulai_s": 184.966,
+      "selesai_s": 186.298,
+      "karakter_per_detik": 12.0
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null,
+   "vo_status_v36": "v3.6-terukur"
+  }
+ ],
+ "tag_tanpa_vo": [],
+ "skema_catatan": [
+  "DRAFT 2026-12-11 19:17+ (brief Kowalski/Skipper): rencana shot segmen 3, V052–V072 (24 baris VO = 24 shot); total 181,275 dtk (VO terukur; estimasi peta 179,9). Segmen mulai 357,179 dtk episode (akhir terukur S1 179,827 + S2 177,352). WAJIB di-gate ulang sesudah segmen 1–2 tutup dan builder stabil (v8).",
+  "8 event panel ev_028–ev_035 (8 still s29–s36) + 1 baris peta-saja (V064). Brief menyebut ev_028–ev_040 (13 peristiwa) — tidak cocok dengan 8 still yang ada; lihat laporan Q1.",
+  "Plan TIDAK memuat jeda pra-VO 1,2 dtk (S7): jeda_pra_vo_dtk = 0,0 semua shot. K17 DICABUT: tanpa pin_keluarga/k17_tag.",
+  "Penanda kilas balik N1=A (label fase dari tanggal entri sendiri): ev_029 (Maimonides, 1202, V053 'Back in') dan ev_032 (Acre, 1165, keputusan Skipper) kilas_balik=true; lompat_maju = [].",
+  "Wash pertama di segmen ini SATU: Champa (V069, ev_035). Angevin (S2 V045) dan Ayyubid (S1 V015) TIDAK menyapu ulang (keputusan Skipper 2026-12-11): akibatnya lint rencana_cek melaporkan 2x [s7-field-wash-hilang] (SH001, SH002) — PENGECUALIAN LINT tertulis (laporan §4). Khwarezmid (V068a) hanya disebut, bukan pihak event.",
+  "Plan membawa lokasi_latlon sendiri (Rouen, Bugia, Acre, Syria, Herat, Khurasan, Champa) — mencegah bug MARKER_LATLON yang berulang di S1 dan S2 tanpa menyentuh anim_3menit.py.",
+  "Aturan kartu basi: tidak terpicu (tidak ada shot montase/putar; V064 shot peta biasa).",
+  "REVISI V2 2026-12-12 (review Opus asli v1): V072 pudar narasi Champa (tag CHAMPA + label baked Chámpa + wash/border champa memudar mulai kata fades selama 1,8 dtk, marker tetap); label Kingdom of Jerusalem digeser spec ke timur laut + leader dan disembunyikan SH012 (VO hanya menyebut Syria); label Khmer digeser spec ke selatan + leader (leader lembar fakta horizontal memotong inti label di posisi centroid); label tambahan Khwarezmid Empire SH019-SH020 tanpa wash (Q-G hanya mencabut sorotan, bukan nama); nama wajib per baris untuk gerbang cek_nama_vo_tampak."
+ ],
+ "lokasi_latlon": {
+  "Rouen": [
+   49.4432,
+   1.0993
+  ],
+  "Bugia": [
+   36.7509,
+   5.0567
+  ],
+  "Acre": [
+   32.9281,
+   35.0818
+  ],
+  "Syria": [
+   35.0,
+   38.0
+  ],
+  "Herat": [
+   34.3529,
+   62.204
+  ],
+  "Khurasan": [
+   36.3,
+   59.6
+  ],
+  "Champa": [
+   13.8,
+   109.2
+  ]
+ },
+ "label_override": {
+  "Khmer Empire": {
+   "spec_x": 2820.0,
+   "spec_y": 850.0,
+   "leader_line": true,
+   "alasan": "Centroid (2947.2,905.0) sejajar marker Champa sehingga leader lembar fakta horizontal y=311 memotong inti label 71 px (bukan leader tag CHAMPA vertikal); spec selatan bebas leader/kliping/tag, leader_line menunjuk centroid. Spec x digeser 2947.2->2900: pada fase kliping SH023 kotak label menumpang kotak kliping (tepi kanan label melewati tepi kiri kliping) sehingga alpha 0 sepanjang SH023; x=2900 bebas kliping dan lembar fakta fase penuh. Terukur t=172: kotak kliping (383,312)-(586,490), label spec y=1010 rect (480,354)-(554,383) utuh di dalamnya. Spec y=870 rect utara kliping, bebas lembar fakta fase penuh dan tag CHAMPA; leader pendek ke centroid. Spec x 2900->2820: x=2900 menutup kandidat tag CHAMPA A(0,-70) sehingga resolver memilih L(-24,8) yang tertutup kliping (cek_leader 52/55); x=2820 bebas kotak tag CHAMPA. Spec y 870->850: cek_terpotong SH021 f4652 label tertutup 5px tinta oleh tepi lembar fakta saat sapuan."
+  },
+  "Almohad Caliphate": {
+   "spec_x": 1909.9,
+   "spec_y": 600.0,
+   "leader_line": true,
+   "alasan": "Centroid (1909.9,683.4) sejajar marker Bugia: kotak label menutup jalur leader tag BUGIA ke tenggara, sedangkan kotak tag tenggara menumpang label baked Ayyubid dan pin Fustat memveto Voronoi selatan jauh — semua 20 kandidat baku + 10 kandidat jauh gagal (debug MC_DEBUG_LOCTAG). Spec utara bebas panel/label baked Angevin, leader_line menunjuk centroid; tag BUGIA bebas di tenggara marker."
+  },
+  "Republic of Pisa": {
+   "spec_x": 2015.4,
+   "spec_y": 489.5,
+   "leader_line": true,
+   "alasan": "Posisi v1 dipertahankan: sesudah spec Almohad pindah utara, resolver memilih selatan (2015.4,665.5) yang kotaknya (800,300)-(863,333) di SH008 menutup kandidat tag BUGIA R(24,8)/R(24,-46). Spec utara = posisi terukur v1."
+  }
+ },
+ "label_tambahan": [
+  {
+   "polity": "Khwarezmid Empire",
+   "slug": "khwarezmid-empire",
+   "label": "Khwarezmid Empire",
+   "shot": [
+    "SH015",
+    "SH016"
+   ],
+   "x": 2497.5,
+   "y": 643.5,
+   "spec_x": 2497.5,
+   "spec_y": 515.0,
+   "leader_line": true,
+   "alasan": "Label baked Khwarezmid Empire disembunyikan builder di SH015-SH016 padahal V068a menyebut Khwarezm dan wash khwarezmid k=1 di SH016; label dinamis di utara kotak baked dengan leader ke jangkar baked. Spec y 560->515 putaran 2: spec 560 mengubah offset tag KHURASAN sehingga kliping ev_034 menutupi tag sendiri f4404-f4432 akhir SH016 (cek_kliping_posisi 2 pelanggaran, cek_leader 52/53 putaran 1)."
+  }
+ ],
+ "jeda_ekor_dtk": 0.637,
+ "wash_sudah": [
+  "angevin-empire",
+  "ayyubid-sultanate",
+  "byzantine-empire",
+  "kingdom-of-france"
+ ],
+ "s7_mode": "jeda-napas",
+ "nama_wajib_baris": {},
+ "catatan_v36": [
+  "Plan v3.6 2026-12-12: wash dipersempit (jendela dibahas k=1 anti-kedip, past 0,45 maks 2 aktif+2 lampau, padam per jendela), zoom ambang 0,30 frame, transit 4,0 dtk panel +2,4, jeda ekor 0,637, cue rentang suara.",
+  "Keputusan berat: segmen-02/jawaban-opus-plan-v36-s2s3-20261212.md.",
+  "Kamera kontinu antar-segmen di plan (zoom_dari shot pertama = posisi akhir segmen sebelumnya); builder belum punya kamera_awal — usulan.",
+  "VO nyata V053 (15,575 dtk, onset 0,098) + V065 (9,923 dtk, onset 0,089) terpasang dari vo-v3.6/ 2026-12-12 menggantikan taksiran 15,0/10,0; total segmen 186.935 dtk (taksiran lama 186,437). Timing shot sesudahnya dibangun ulang; tanpa render."
+ ]
+}

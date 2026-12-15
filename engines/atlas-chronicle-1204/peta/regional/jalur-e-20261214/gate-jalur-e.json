@@ -1,0 +1,2315 @@
+{
+ "R2-1198": {
+  "mode": "region",
+  "date": "1198",
+  "note": "1198: panggilan Innocent; TANPA panah Beziers 1209, tanpa X.",
+  "approach": null,
+  "dem": null,
+  "wash_alpha_event": 0.38,
+  "shield_count": 2,
+  "block_count": 0,
+  "block_facings": [],
+  "blocks_on_land": [],
+  "labels": [
+   "FRANCE",
+   "HRE",
+   "LEÓN",
+   "CASTILE",
+   "ANGEVIN",
+   "NAVARRE",
+   "PISA",
+   "BERGA",
+   "LOGUDORO",
+   "URGELL",
+   "GENOA"
+  ],
+  "arrow": null,
+  "cities": [
+   "Béziers",
+   "Toulouse",
+   "Carcassonne",
+   "Zaragoza",
+   "Toledo",
+   "Barcelona",
+   "Bordeaux"
+  ],
+  "shields": [
+   "ARAGON",
+   "TOULOUSE"
+  ],
+  "land_coloured_pct": 98.5,
+  "land_rest": "wash darat LAND_WASH (bukan anonim: label geografis/wilayah latar)",
+  "hatch_polities": [
+   "TOULOUSE"
+  ],
+  "collisions": 0,
+  "chrome_boxes": [
+   [
+    1104.3,
+    24.0,
+    1262.0,
+    102.0
+   ],
+   [
+    1020.7,
+    562.0,
+    1266.0,
+    604.0
+   ],
+   [
+    18.0,
+    496.0,
+    228.8,
+    600.0
+   ]
+  ],
+  "chrome_in_safe_y": true,
+  "legend_rows": 3,
+  "polities_coloured": 21
+ },
+ "R2-1209": {
+  "mode": "region",
+  "date": "Jul 1209",
+  "note": "Jul 1209: panah Rhone->Beziers; pemimpin Arnaud Amaury (inset), bukan Simon.",
+  "approach": null,
+  "dem": null,
+  "wash_alpha_event": 0.38,
+  "shield_count": 2,
+  "block_count": 0,
+  "block_facings": [],
+  "blocks_on_land": [],
+  "labels": [
+   "FRANCE",
+   "HRE",
+   "CASTILE",
+   "LEÓN",
+   "ANGEVIN",
+   "AUVERGNE",
+   "PISA",
+   "POITOU",
+   "NAVARRE",
+   "BERGA",
+   "LOGUDORO",
+   "GENOA",
+   "URGELL"
+  ],
+  "arrow": {
+   "panjang_px": 220.7,
+   "belok_maks_deg": 0.35
+  },
+  "cities": [
+   "Béziers",
+   "Toulouse",
+   "Carcassonne",
+   "Zaragoza",
+   "Toledo",
+   "Barcelona",
+   "Bordeaux"
+  ],
+  "shields": [
+   "ARAGON",
+   "TOULOUSE"
+  ],
+  "land_coloured_pct": 98.5,
+  "land_rest": "wash darat LAND_WASH (bukan anonim: label geografis/wilayah latar)",
+  "hatch_polities": [
+   "TOULOUSE"
+  ],
+  "collisions": 1,
+  "chrome_boxes": [
+   [
+    1104.3,
+    24.0,
+    1262.0,
+    102.0
+   ],
+   [
+    1020.7,
+    562.0,
+    1266.0,
+    604.0
+   ],
+   [
+    18.0,
+    496.0,
+    228.8,
+    600.0
+   ]
+  ],
+  "chrome_in_safe_y": true,
+  "legend_rows": 3,
+  "polities_coloured": 25
+ },
+ "R2-1212": {
+  "mode": "region",
+  "date": "Jul 1212",
+  "note": "1212: panah Toledo->Las Navas; panah Beziers 1209 sudah lewat, tidak tampil.",
+  "approach": null,
+  "dem": null,
+  "wash_alpha_event": 0.38,
+  "shield_count": 3,
+  "block_count": 0,
+  "block_facings": [],
+  "blocks_on_land": [],
+  "labels": [
+   "LEÓN",
+   "HRE",
+   "PORTUGAL",
+   "ENGLAND",
+   "NAVARRE",
+   "BERGA",
+   "URGELL"
+  ],
+  "arrow": {
+   "panjang_px": 128.3,
+   "belok_maks_deg": 0.18
+  },
+  "cities": [
+   "Béziers",
+   "Toulouse",
+   "Carcassonne",
+   "Zaragoza",
+   "Toledo",
+   "Las Navas",
+   "Barcelona",
+   "Bordeaux"
+  ],
+  "shields": [
+   "CASTILE",
+   "ARAGON",
+   "TOULOUSE"
+  ],
+  "land_coloured_pct": 98.4,
+  "land_rest": "wash darat LAND_WASH (bukan anonim: label geografis/wilayah latar)",
+  "hatch_polities": [
+   "TOULOUSE"
+  ],
+  "collisions": 0,
+  "chrome_boxes": [
+   [
+    1104.3,
+    24.0,
+    1262.0,
+    102.0
+   ],
+   [
+    1020.7,
+    562.0,
+    1266.0,
+    604.0
+   ],
+   [
+    18.0,
+    496.0,
+    228.8,
+    600.0
+   ]
+  ],
+  "chrome_in_safe_y": true,
+  "legend_rows": 3,
+  "polities_coloured": 22
+ },
+ "R2-1213": {
+  "mode": "region",
+  "date": "Sep 1213",
+  "note": "1213: Simon (sudah pemimpin sejak Aug 1209) ke Muret.",
+  "approach": null,
+  "dem": null,
+  "wash_alpha_event": 0.38,
+  "shield_count": 2,
+  "block_count": 0,
+  "block_facings": [],
+  "blocks_on_land": [],
+  "labels": [
+   "HRE",
+   "CASTILE",
+   "LEÓN",
+   "ENGLAND",
+   "PISA",
+   "AUVERGNE",
+   "POITOU",
+   "NAVARRE",
+   "BERGA",
+   "GENOA",
+   "URGELL"
+  ],
+  "arrow": {
+   "panjang_px": 70.0,
+   "belok_maks_deg": 0.18
+  },
+  "cities": [
+   "Béziers",
+   "Toulouse",
+   "Carcassonne",
+   "Zaragoza",
+   "Toledo",
+   "Muret",
+   "Barcelona",
+   "Bordeaux"
+  ],
+  "shields": [
+   "ARAGON",
+   "TOULOUSE"
+  ],
+  "land_coloured_pct": 98.5,
+  "land_rest": "wash darat LAND_WASH (bukan anonim: label geografis/wilayah latar)",
+  "hatch_polities": [
+   "TOULOUSE"
+  ],
+  "collisions": 4,
+  "chrome_boxes": [
+   [
+    1104.3,
+    24.0,
+    1262.0,
+    102.0
+   ],
+   [
+    1020.7,
+    562.0,
+    1266.0,
+    604.0
+   ],
+   [
+    18.0,
+    496.0,
+    228.8,
+    600.0
+   ]
+  ],
+  "chrome_in_safe_y": true,
+  "legend_rows": 3,
+  "polities_coloured": 24
+ },
+ "R3-1198": {
+  "mode": "region",
+  "date": "1198",
+  "note": "1198-1201: TANPA rute ke Zara/Konstantinopel (belum ada).",
+  "approach": null,
+  "dem": null,
+  "wash_alpha_event": 0.38,
+  "shield_count": 3,
+  "block_count": 0,
+  "block_facings": [],
+  "blocks_on_land": [],
+  "labels": [
+   "VENICE",
+   "RUM",
+   "HRE",
+   "HUNGARY",
+   "GALICIA-VOLHYNIA",
+   "SICILY",
+   "ARMENIAN KINGDOM OF CILICIA",
+   "PISA",
+   "PAPAL STATES",
+   "LOGUDORO",
+   "GENOA",
+   "ARBOREA"
+  ],
+  "arrow": null,
+  "cities": [
+   "Constantinople",
+   "Venice",
+   "Zara",
+   "Thessalonica",
+   "Athens"
+  ],
+  "shields": [
+   "BYZANTINE EMPIRE",
+   "AYYUBID",
+   "BULGARIA"
+  ],
+  "land_coloured_pct": 88.8,
+  "land_rest": "wash darat LAND_WASH (bukan anonim: label geografis/wilayah latar)",
+  "hatch_polities": [],
+  "collisions": 0,
+  "chrome_boxes": [
+   [
+    1045.4,
+    24.0,
+    1262.0,
+    102.0
+   ],
+   [
+    1005.4,
+    562.0,
+    1266.0,
+    604.0
+   ],
+   [
+    18.0,
+    496.0,
+    228.8,
+    600.0
+   ]
+  ],
+  "chrome_in_safe_y": true,
+  "legend_rows": 3,
+  "polities_coloured": 27
+ },
+ "R3-1202": {
+  "mode": "region",
+  "date": "Nov 1202",
+  "note": "Nov 1202: rute berhenti di Zara; belum ke Konstantinopel.",
+  "approach": null,
+  "dem": null,
+  "wash_alpha_event": 0.38,
+  "shield_count": 3,
+  "block_count": 0,
+  "block_facings": [],
+  "blocks_on_land": [],
+  "labels": [
+   "VENICE",
+   "RUM",
+   "HRE",
+   "HUNGARY",
+   "GALICIA-VOLHYNIA",
+   "SICILY",
+   "ARMENIAN KINGDOM OF CILICIA",
+   "PISA",
+   "PAPAL STATES",
+   "LOGUDORO",
+   "GENOA",
+   "ARBOREA"
+  ],
+  "arrow": {
+   "panjang_px": 105.7,
+   "belok_maks_deg": 2.82
+  },
+  "cities": [
+   "Constantinople",
+   "Venice",
+   "Zara",
+   "Thessalonica",
+   "Athens"
+  ],
+  "sea_route_land_samples": {
+   "total": 0,
+   "on_land": 0,
+   "dardanelles_exception": 0,
+   "outside_exception": 0
+  },
+  "shields": [
+   "BYZANTINE EMPIRE",
+   "AYYUBID",
+   "BULGARIA"
+  ],
+  "land_coloured_pct": 88.8,
+  "land_rest": "wash darat LAND_WASH (bukan anonim: label geografis/wilayah latar)",
+  "hatch_polities": [],
+  "collisions": 0,
+  "chrome_boxes": [
+   [
+    1045.4,
+    24.0,
+    1262.0,
+    102.0
+   ],
+   [
+    1005.4,
+    562.0,
+    1266.0,
+    604.0
+   ],
+   [
+    18.0,
+    496.0,
+    228.8,
+    600.0
+   ]
+  ],
+  "chrome_in_safe_y": true,
+  "legend_rows": 3,
+  "polities_coloured": 27
+ },
+ "R3-1203": {
+  "mode": "region",
+  "date": "Jun 1203",
+  "note": "Jun 1203: armada tiba Konstantinopel (kota masih Bizantium).",
+  "approach": null,
+  "dem": null,
+  "wash_alpha_event": 0.38,
+  "shield_count": 3,
+  "block_count": 0,
+  "block_facings": [],
+  "blocks_on_land": [],
+  "labels": [
+   "VENICE",
+   "RUM",
+   "HRE",
+   "HUNGARY",
+   "GALICIA-VOLHYNIA",
+   "SICILY",
+   "ARMENIAN KINGDOM OF CILICIA",
+   "PISA",
+   "PAPAL STATES",
+   "LOGUDORO",
+   "GENOA",
+   "ARBOREA"
+  ],
+  "arrow": {
+   "panjang_px": 1091.0,
+   "belok_maks_deg": 5.44
+  },
+  "cities": [
+   "Constantinople",
+   "Venice",
+   "Zara",
+   "Thessalonica",
+   "Athens"
+  ],
+  "sea_route_land_samples": {
+   "total": 473,
+   "on_land": 11,
+   "dardanelles_exception": 11,
+   "outside_exception": 0
+  },
+  "shields": [
+   "BYZANTINE EMPIRE",
+   "AYYUBID",
+   "BULGARIA"
+  ],
+  "land_coloured_pct": 88.8,
+  "land_rest": "wash darat LAND_WASH (bukan anonim: label geografis/wilayah latar)",
+  "hatch_polities": [],
+  "collisions": 0,
+  "chrome_boxes": [
+   [
+    1045.4,
+    24.0,
+    1262.0,
+    102.0
+   ],
+   [
+    1005.4,
+    562.0,
+    1266.0,
+    604.0
+   ],
+   [
+    18.0,
+    496.0,
+    228.8,
+    600.0
+   ]
+  ],
+  "chrome_in_safe_y": true,
+  "legend_rows": 3,
+  "polities_coloured": 27
+ },
+ "R3-1205": {
+  "mode": "region",
+  "date": "1205",
+  "note": "1205: sesudah 13 Apr 1204 LATIN/NICAEA sah tampil.",
+  "approach": null,
+  "dem": null,
+  "wash_alpha_event": 0.38,
+  "shield_count": 2,
+  "block_count": 0,
+  "block_facings": [],
+  "blocks_on_land": [],
+  "labels": [
+   "VENICE",
+   "RUM",
+   "HRE",
+   "HUNGARY",
+   "GALICIA-VOLHYNIA",
+   "SICILY",
+   "ARMENIAN KINGDOM OF CILICIA",
+   "PISA",
+   "PAPAL STATES",
+   "LOGUDORO",
+   "GENOA",
+   "ARBOREA",
+   "LATIN EMPIRE (geografis)",
+   "NICAEA (geografis)"
+  ],
+  "arrow": null,
+  "cities": [
+   "Constantinople",
+   "Venice",
+   "Zara",
+   "Nicaea",
+   "Thessalonica",
+   "Athens"
+  ],
+  "shields": [
+   "AYYUBID",
+   "BULGARIA"
+  ],
+  "land_coloured_pct": 71.0,
+  "land_rest": "wash darat LAND_WASH (bukan anonim: label geografis/wilayah latar)",
+  "hatch_polities": [],
+  "collisions": 4,
+  "chrome_boxes": [
+   [
+    1045.4,
+    24.0,
+    1262.0,
+    102.0
+   ],
+   [
+    1005.4,
+    562.0,
+    1266.0,
+    604.0
+   ],
+   [
+    18.0,
+    496.0,
+    228.8,
+    600.0
+   ]
+  ],
+  "chrome_in_safe_y": true,
+  "legend_rows": 3,
+  "polities_coloured": 26
+ },
+ "R3-1219": {
+  "mode": "region",
+  "date": "1219",
+  "note": "1219: Mesir/al-Kamil; wilayah tahun 1219, bukan 1204.",
+  "approach": null,
+  "dem": null,
+  "wash_alpha_event": 0.38,
+  "shield_count": 2,
+  "block_count": 0,
+  "block_facings": [],
+  "blocks_on_land": [],
+  "labels": [
+   "RUM",
+   "BULGARIA",
+   "HUNGARY",
+   "HRE",
+   "SICILY",
+   "EPIRUS",
+   "ARMENIAN KINGDOM OF CILICIA",
+   "GRAND PRINCIPALITY OF SERBIA",
+   "PISA",
+   "VENICE",
+   "ACHAEA",
+   "PAPAL STATES",
+   "TREBIZOND",
+   "LOGUDORO"
+  ],
+  "arrow": {
+   "panjang_px": 496.5,
+   "belok_maks_deg": 0.09
+  },
+  "cities": [
+   "Constantinople",
+   "Venice",
+   "Zara",
+   "Thessalonica",
+   "Athens"
+  ],
+  "shields": [
+   "AYYUBID",
+   "NICAEA"
+  ],
+  "land_coloured_pct": 88.8,
+  "land_rest": "wash darat LAND_WASH (bukan anonim: label geografis/wilayah latar)",
+  "hatch_polities": [],
+  "collisions": 0,
+  "chrome_boxes": [
+   [
+    1045.4,
+    24.0,
+    1262.0,
+    102.0
+   ],
+   [
+    1005.4,
+    562.0,
+    1266.0,
+    604.0
+   ],
+   [
+    18.0,
+    496.0,
+    228.8,
+    600.0
+   ]
+  ],
+  "chrome_in_safe_y": true,
+  "legend_rows": 3,
+  "polities_coloured": 34
+ },
+ "R4-1203": {
+  "mode": "region",
+  "date": "c. 1203",
+  "note": "Basiani c.1203 di Pasinler 39.98N 41.68E.",
+  "approach": null,
+  "dem": null,
+  "wash_alpha_event": 0.38,
+  "shield_count": 3,
+  "block_count": 0,
+  "block_facings": [],
+  "blocks_on_land": [],
+  "labels": [
+   "BYZANTINE EMPIRE",
+   "KIPCHAK STEPPE",
+   "ZENGID",
+   "GALICIA-VOLHYNIA",
+   "SHIRVAN"
+  ],
+  "arrow": {
+   "panjang_px": 164.5,
+   "belok_maks_deg": 1.63
+  },
+  "cities": [
+   "Tbilisi",
+   "Ani",
+   "Basiani",
+   "Constantinople",
+   "Erzurum"
+  ],
+  "shields": [
+   "RUM",
+   "GEORGIA",
+   "BULGARIA"
+  ],
+  "land_coloured_pct": 72.5,
+  "land_rest": "wash darat LAND_WASH (bukan anonim: label geografis/wilayah latar)",
+  "hatch_polities": [],
+  "collisions": 3,
+  "chrome_boxes": [
+   [
+    1110.7,
+    24.0,
+    1262.0,
+    102.0
+   ],
+   [
+    943.1,
+    562.0,
+    1266.0,
+    604.0
+   ],
+   [
+    18.0,
+    496.0,
+    228.8,
+    600.0
+   ]
+  ],
+  "chrome_in_safe_y": true,
+  "legend_rows": 3,
+  "polities_coloured": 13
+ },
+ "R4-1213": {
+  "mode": "region",
+  "date": "1213",
+  "note": "1213: Trebizond ada; panah Basiani tidak tampil lagi.",
+  "approach": null,
+  "dem": null,
+  "wash_alpha_event": 0.38,
+  "shield_count": 4,
+  "block_count": 0,
+  "block_facings": [],
+  "blocks_on_land": [],
+  "labels": [
+   "KIPCHAK STEPPE",
+   "ZENGID",
+   "GALICIA-VOLHYNIA",
+   "SHIRVAN",
+   "VENICE"
+  ],
+  "arrow": null,
+  "cities": [
+   "Tbilisi",
+   "Trabzon",
+   "Erzurum"
+  ],
+  "shields": [
+   "RUM",
+   "GEORGIA",
+   "BULGARIA",
+   "TREBIZOND"
+  ],
+  "land_coloured_pct": 72.6,
+  "land_rest": "wash darat LAND_WASH (bukan anonim: label geografis/wilayah latar)",
+  "hatch_polities": [],
+  "collisions": 0,
+  "chrome_boxes": [
+   [
+    1110.7,
+    24.0,
+    1262.0,
+    102.0
+   ],
+   [
+    943.1,
+    562.0,
+    1266.0,
+    604.0
+   ],
+   [
+    18.0,
+    496.0,
+    228.8,
+    600.0
+   ]
+  ],
+  "chrome_in_safe_y": true,
+  "legend_rows": 3,
+  "polities_coloured": 17
+ },
+ "R5-1194": {
+  "mode": "region",
+  "date": "1194",
+  "note": "1194 Chandawar; Great Seljuk berakhir 1194 (label dicabut).",
+  "approach": null,
+  "dem": null,
+  "wash_alpha_event": 0.38,
+  "shield_count": 3,
+  "block_count": 0,
+  "block_facings": [],
+  "blocks_on_land": [],
+  "labels": [
+   "TIBET (FRAGMENTED)",
+   "LOHARA DYNASTY",
+   "SIND-HABBARI DYNASTY",
+   "KASHMIR",
+   "KIPCHAK STEPPE",
+   "SHIRVAN",
+   "PERSIA (geografis)"
+  ],
+  "arrow": {
+   "panjang_px": 345.6,
+   "belok_maks_deg": 0.5
+  },
+  "cities": [
+   "Ghazni",
+   "Herat",
+   "Delhi",
+   "Samarkand",
+   "Lahore",
+   "Otrar",
+   "Bukhara"
+  ],
+  "shields": [
+   "GHURID",
+   "QARA KHITAI",
+   "KHWAREZM"
+  ],
+  "land_coloured_pct": 78.4,
+  "land_rest": "wash darat LAND_WASH (bukan anonim: label geografis/wilayah latar)",
+  "hatch_polities": [],
+  "collisions": 0,
+  "chrome_boxes": [
+   [
+    1063.5,
+    24.0,
+    1262.0,
+    102.0
+   ],
+   [
+    1065.6,
+    562.0,
+    1266.0,
+    604.0
+   ],
+   [
+    18.0,
+    496.0,
+    228.8,
+    600.0
+   ]
+  ],
+  "chrome_in_safe_y": true,
+  "legend_rows": 3,
+  "polities_coloured": 17
+ },
+ "R5-1200": {
+  "mode": "region",
+  "date": "1200",
+  "note": "1200: TANPA 'GREAT SELJUK EMPIRE' (berakhir 1194).",
+  "approach": null,
+  "dem": null,
+  "wash_alpha_event": 0.38,
+  "shield_count": 3,
+  "block_count": 0,
+  "block_facings": [],
+  "blocks_on_land": [],
+  "labels": [
+   "TIBET (FRAGMENTED)",
+   "LOHARA DYNASTY",
+   "SIND-HABBARI DYNASTY",
+   "KASHMIR",
+   "KIPCHAK STEPPE",
+   "SHIRVAN",
+   "PERSIA (geografis)"
+  ],
+  "arrow": null,
+  "cities": [
+   "Ghazni",
+   "Herat",
+   "Delhi",
+   "Samarkand",
+   "Lahore",
+   "Otrar",
+   "Bukhara"
+  ],
+  "shields": [
+   "GHURID",
+   "QARA KHITAI",
+   "KHWAREZM"
+  ],
+  "land_coloured_pct": 78.4,
+  "land_rest": "wash darat LAND_WASH (bukan anonim: label geografis/wilayah latar)",
+  "hatch_polities": [],
+  "collisions": 0,
+  "chrome_boxes": [
+   [
+    1063.5,
+    24.0,
+    1262.0,
+    102.0
+   ],
+   [
+    1065.6,
+    562.0,
+    1266.0,
+    604.0
+   ],
+   [
+    18.0,
+    496.0,
+    228.8,
+    600.0
+   ]
+  ],
+  "chrome_in_safe_y": true,
+  "legend_rows": 3,
+  "polities_coloured": 17
+ },
+ "R5-1204": {
+  "mode": "region",
+  "date": "1204",
+  "note": "1204 Andkhud.",
+  "approach": null,
+  "dem": null,
+  "wash_alpha_event": 0.38,
+  "shield_count": 3,
+  "block_count": 0,
+  "block_facings": [],
+  "blocks_on_land": [],
+  "labels": [
+   "TIBET (FRAGMENTED)",
+   "LOHARA DYNASTY",
+   "KASHMIR",
+   "KIPCHAK STEPPE",
+   "ABBASID",
+   "SHIRVAN",
+   "PERSIA (geografis)"
+  ],
+  "arrow": {
+   "panjang_px": 179.5,
+   "belok_maks_deg": 0.02
+  },
+  "cities": [
+   "Ghazni",
+   "Herat",
+   "Delhi",
+   "Samarkand",
+   "Lahore",
+   "Otrar",
+   "Andkhud",
+   "Bukhara"
+  ],
+  "shields": [
+   "GHURID",
+   "KHWAREZM",
+   "QARA KHITAI"
+  ],
+  "land_coloured_pct": 89.4,
+  "land_rest": "wash darat LAND_WASH (bukan anonim: label geografis/wilayah latar)",
+  "hatch_polities": [],
+  "collisions": 0,
+  "chrome_boxes": [
+   [
+    1063.5,
+    24.0,
+    1262.0,
+    102.0
+   ],
+   [
+    1065.6,
+    562.0,
+    1266.0,
+    604.0
+   ],
+   [
+    18.0,
+    496.0,
+    228.8,
+    600.0
+   ]
+  ],
+  "chrome_in_safe_y": true,
+  "legend_rows": 3,
+  "polities_coloured": 16
+ },
+ "R5-1206": {
+  "mode": "region",
+  "date": "1206",
+  "note": "1206: Ghurid runtuh di tanah asal; Delhi di tangan Aibak, bukan wash Ghurid.",
+  "approach": null,
+  "dem": null,
+  "wash_alpha_event": 0.38,
+  "shield_count": 2,
+  "block_count": 0,
+  "block_facings": [],
+  "blocks_on_land": [],
+  "labels": [
+   "TIBET (FRAGMENTED)",
+   "LOHARA DYNASTY",
+   "KASHMIR",
+   "KIPCHAK STEPPE",
+   "ABBASID",
+   "SHIRVAN",
+   "PERSIA (geografis)",
+   "DELHI (AIBAK) (geografis)"
+  ],
+  "arrow": {
+   "panjang_px": 234.2,
+   "belok_maks_deg": 2.05
+  },
+  "cities": [
+   "Ghazni",
+   "Herat",
+   "Delhi",
+   "Samarkand",
+   "Lahore",
+   "Otrar",
+   "Bukhara"
+  ],
+  "shields": [
+   "KHWAREZM",
+   "QARA KHITAI"
+  ],
+  "land_coloured_pct": 67.5,
+  "land_rest": "wash darat LAND_WASH (bukan anonim: label geografis/wilayah latar)",
+  "hatch_polities": [],
+  "collisions": 0,
+  "chrome_boxes": [
+   [
+    1063.5,
+    24.0,
+    1262.0,
+    102.0
+   ],
+   [
+    1065.6,
+    562.0,
+    1266.0,
+    604.0
+   ],
+   [
+    18.0,
+    496.0,
+    228.8,
+    600.0
+   ]
+  ],
+  "chrome_in_safe_y": true,
+  "legend_rows": 3,
+  "polities_coloured": 15
+ },
+ "R5-1218": {
+  "mode": "region",
+  "date": "1218",
+  "note": "1218: TANPA Ghurid (bukan peta 1200); Mongol ke Otrar/Kuchlug.",
+  "approach": null,
+  "dem": null,
+  "wash_alpha_event": 0.38,
+  "shield_count": 1,
+  "block_count": 0,
+  "block_facings": [],
+  "blocks_on_land": [],
+  "labels": [
+   "QARA KHITAI",
+   "TIBET (FRAGMENTED)",
+   "LOHARA DYNASTY",
+   "KASHMIR",
+   "KIPCHAK STEPPE",
+   "ABBASID",
+   "SHIRVAN",
+   "PERSIA (geografis)"
+  ],
+  "arrow": {
+   "panjang_px": 417.9,
+   "belok_maks_deg": 0.0
+  },
+  "cities": [
+   "Ghazni",
+   "Herat",
+   "Delhi",
+   "Samarkand",
+   "Lahore",
+   "Otrar",
+   "Bukhara"
+  ],
+  "shields": [
+   "KHWAREZM"
+  ],
+  "land_coloured_pct": 85.0,
+  "land_rest": "wash darat LAND_WASH (bukan anonim: label geografis/wilayah latar)",
+  "hatch_polities": [],
+  "collisions": 0,
+  "chrome_boxes": [
+   [
+    1063.5,
+    24.0,
+    1262.0,
+    102.0
+   ],
+   [
+    1065.6,
+    562.0,
+    1266.0,
+    604.0
+   ],
+   [
+    18.0,
+    496.0,
+    228.8,
+    600.0
+   ]
+  ],
+  "chrome_in_safe_y": true,
+  "legend_rows": 3,
+  "polities_coloured": 15
+ },
+ "R6-1202": {
+  "mode": "region",
+  "date": "1202",
+  "note": "1202: belum ada kekhanan bersatu; tanpa Karakorum, tanpa panah Xia.",
+  "approach": null,
+  "dem": null,
+  "wash_alpha_event": 0.38,
+  "shield_count": 3,
+  "block_count": 0,
+  "block_facings": [],
+  "blocks_on_land": [],
+  "labels": [
+   "TIBET (FRAGMENTED)",
+   "KIPCHAK STEPPE",
+   "MONGOL STEPPE (geografis)"
+  ],
+  "arrow": null,
+  "cities": [
+   "Onon R.",
+   "Zhongdu",
+   "Zhongxingfu",
+   "Kaifeng",
+   "Lin'an"
+  ],
+  "shields": [
+   "JIN",
+   "QARA KHITAI",
+   "XIA"
+  ],
+  "land_coloured_pct": 60.3,
+  "land_rest": "wash darat LAND_WASH (bukan anonim: label geografis/wilayah latar)",
+  "hatch_polities": [],
+  "collisions": 2,
+  "chrome_boxes": [
+   [
+    1138.9,
+    24.0,
+    1262.0,
+    102.0
+   ],
+   [
+    949.6,
+    562.0,
+    1266.0,
+    604.0
+   ],
+   [
+    18.0,
+    496.0,
+    228.8,
+    600.0
+   ]
+  ],
+  "chrome_in_safe_y": true,
+  "legend_rows": 3,
+  "polities_coloured": 11
+ },
+ "R6-1206": {
+  "mode": "region",
+  "date": "1206",
+  "note": "1206 kurultai Onon; Karakorum dicabut (1220); TANPA panah Zhongxingfu.",
+  "approach": null,
+  "dem": null,
+  "wash_alpha_event": 0.38,
+  "shield_count": 4,
+  "block_count": 0,
+  "block_facings": [],
+  "blocks_on_land": [],
+  "labels": [
+   "TIBET (FRAGMENTED)",
+   "KIPCHAK STEPPE"
+  ],
+  "arrow": null,
+  "cities": [
+   "Onon R.",
+   "Zhongdu",
+   "Zhongxingfu",
+   "Kaifeng",
+   "Lin'an"
+  ],
+  "shields": [
+   "MONGOLS",
+   "JIN",
+   "QARA KHITAI",
+   "XIA"
+  ],
+  "land_coloured_pct": 80.8,
+  "land_rest": "wash darat LAND_WASH (bukan anonim: label geografis/wilayah latar)",
+  "hatch_polities": [],
+  "collisions": 1,
+  "chrome_boxes": [
+   [
+    1138.9,
+    24.0,
+    1262.0,
+    102.0
+   ],
+   [
+    949.6,
+    562.0,
+    1266.0,
+    604.0
+   ],
+   [
+    18.0,
+    496.0,
+    228.8,
+    600.0
+   ]
+  ],
+  "chrome_in_safe_y": true,
+  "legend_rows": 3,
+  "polities_coloured": 11
+ },
+ "R6-1206-SONG": {
+  "mode": "region",
+  "date": "Jun 1206",
+  "note": "Jun 1206: Song menyerang Jin ke utara.",
+  "approach": null,
+  "dem": null,
+  "wash_alpha_event": 0.38,
+  "shield_count": 3,
+  "block_count": 0,
+  "block_facings": [],
+  "blocks_on_land": [],
+  "labels": [
+   "SONG",
+   "TIBET (FRAGMENTED)",
+   "QARA KHITAI"
+  ],
+  "arrow": {
+   "panjang_px": 70.2,
+   "belok_maks_deg": 0.0
+  },
+  "cities": [
+   "Onon R.",
+   "Zhongdu",
+   "Zhongxingfu",
+   "Kaifeng",
+   "Lin'an"
+  ],
+  "shields": [
+   "MONGOLS",
+   "JIN",
+   "XIA"
+  ],
+  "land_coloured_pct": 82.9,
+  "land_rest": "wash darat LAND_WASH (bukan anonim: label geografis/wilayah latar)",
+  "hatch_polities": [],
+  "collisions": 0,
+  "chrome_boxes": [
+   [
+    1104.6,
+    24.0,
+    1262.0,
+    102.0
+   ],
+   [
+    949.6,
+    562.0,
+    1266.0,
+    604.0
+   ],
+   [
+    18.0,
+    496.0,
+    228.8,
+    600.0
+   ]
+  ],
+  "chrome_in_safe_y": true,
+  "legend_rows": 3,
+  "polities_coloured": 11
+ },
+ "R6-1209": {
+  "mode": "region",
+  "date": "1209",
+  "note": "1209 kampanye Xia (invasi Apr 1209, kepung Zhongxingfu akhir 1209-1210).",
+  "approach": null,
+  "dem": null,
+  "wash_alpha_event": 0.38,
+  "shield_count": 3,
+  "block_count": 0,
+  "block_facings": [],
+  "blocks_on_land": [],
+  "labels": [
+   "QARA KHITAI",
+   "TIBET (FRAGMENTED)",
+   "KIPCHAK STEPPE"
+  ],
+  "arrow": {
+   "panjang_px": 253.6,
+   "belok_maks_deg": 0.03
+  },
+  "cities": [
+   "Onon R.",
+   "Zhongdu",
+   "Zhongxingfu",
+   "Kaifeng",
+   "Lin'an"
+  ],
+  "shields": [
+   "MONGOLS",
+   "JIN",
+   "XIA"
+  ],
+  "land_coloured_pct": 80.8,
+  "land_rest": "wash darat LAND_WASH (bukan anonim: label geografis/wilayah latar)",
+  "hatch_polities": [],
+  "collisions": 1,
+  "chrome_boxes": [
+   [
+    1138.9,
+    24.0,
+    1262.0,
+    102.0
+   ],
+   [
+    949.6,
+    562.0,
+    1266.0,
+    604.0
+   ],
+   [
+    18.0,
+    496.0,
+    228.8,
+    600.0
+   ]
+  ],
+  "chrome_in_safe_y": true,
+  "legend_rows": 3,
+  "polities_coloured": 11
+ },
+ "R6-1211": {
+  "mode": "region",
+  "date": "1211",
+  "note": "1211 invasi Jin lewat celah pegunungan.",
+  "approach": null,
+  "dem": null,
+  "wash_alpha_event": 0.38,
+  "shield_count": 3,
+  "block_count": 0,
+  "block_facings": [],
+  "blocks_on_land": [],
+  "labels": [
+   "QARA KHITAI",
+   "TIBET (FRAGMENTED)",
+   "KIPCHAK STEPPE"
+  ],
+  "arrow": {
+   "panjang_px": 293.8,
+   "belok_maks_deg": 0.09
+  },
+  "cities": [
+   "Onon R.",
+   "Zhongdu",
+   "Zhongxingfu",
+   "Kaifeng",
+   "Lin'an"
+  ],
+  "shields": [
+   "MONGOLS",
+   "JIN",
+   "XIA"
+  ],
+  "land_coloured_pct": 83.7,
+  "land_rest": "wash darat LAND_WASH (bukan anonim: label geografis/wilayah latar)",
+  "hatch_polities": [],
+  "collisions": 1,
+  "chrome_boxes": [
+   [
+    1138.9,
+    24.0,
+    1262.0,
+    102.0
+   ],
+   [
+    949.6,
+    562.0,
+    1266.0,
+    604.0
+   ],
+   [
+    18.0,
+    496.0,
+    228.8,
+    600.0
+   ]
+  ],
+  "chrome_in_safe_y": true,
+  "legend_rows": 3,
+  "polities_coloured": 12
+ },
+ "R6-1215": {
+  "mode": "region",
+  "date": "1215",
+  "note": "1215 Zhongdu jatuh.",
+  "approach": null,
+  "dem": null,
+  "wash_alpha_event": 0.38,
+  "shield_count": 3,
+  "block_count": 0,
+  "block_facings": [],
+  "blocks_on_land": [],
+  "labels": [
+   "QARA KHITAI",
+   "TIBET (FRAGMENTED)",
+   "KIPCHAK STEPPE"
+  ],
+  "arrow": {
+   "panjang_px": 119.6,
+   "belok_maks_deg": 0.0
+  },
+  "cities": [
+   "Onon R.",
+   "Zhongdu",
+   "Zhongxingfu",
+   "Kaifeng",
+   "Lin'an"
+  ],
+  "shields": [
+   "MONGOLS",
+   "JIN",
+   "XIA"
+  ],
+  "land_coloured_pct": 83.7,
+  "land_rest": "wash darat LAND_WASH (bukan anonim: label geografis/wilayah latar)",
+  "hatch_polities": [],
+  "collisions": 2,
+  "chrome_boxes": [
+   [
+    1138.9,
+    24.0,
+    1262.0,
+    102.0
+   ],
+   [
+    949.6,
+    562.0,
+    1266.0,
+    604.0
+   ],
+   [
+    18.0,
+    496.0,
+    228.8,
+    600.0
+   ]
+  ],
+  "chrome_in_safe_y": true,
+  "legend_rows": 3,
+  "polities_coloured": 12
+ },
+ "R7-1203": {
+  "mode": "region",
+  "date": "Jun 1203",
+  "note": "Jun 1203 pra-jatuh: BYZANTINE, tanpa LATIN/NICAEA.",
+  "approach": null,
+  "dem": null,
+  "wash_alpha_event": 0.38,
+  "shield_count": 2,
+  "block_count": 0,
+  "block_facings": [],
+  "blocks_on_land": [],
+  "labels": [],
+  "arrow": {
+   "panjang_px": 624.7,
+   "belok_maks_deg": 0.15
+  },
+  "cities": [
+   "Constantinople",
+   "Adrianople",
+   "Nicaea",
+   "Gallipoli",
+   "Philippopolis"
+  ],
+  "shields": [
+   "BYZANTINE EMPIRE",
+   "BULGARIA"
+  ],
+  "land_coloured_pct": 93.9,
+  "land_rest": "wash darat LAND_WASH (bukan anonim: label geografis/wilayah latar)",
+  "hatch_polities": [],
+  "collisions": 1,
+  "chrome_boxes": [
+   [
+    1106.0,
+    24.0,
+    1262.0,
+    102.0
+   ],
+   [
+    1020.7,
+    562.0,
+    1266.0,
+    604.0
+   ],
+   [
+    18.0,
+    496.0,
+    228.8,
+    600.0
+   ]
+  ],
+  "chrome_in_safe_y": true,
+  "legend_rows": 3,
+  "polities_coloured": 3
+ },
+ "R7-1204-01": {
+  "mode": "region",
+  "date": "Jan 1204",
+  "note": "Jan 1204 pra-jatuh: BYZANTINE, tanpa LATIN/NICAEA. Blok pasukan DICABUT (review Opus putaran 2 §4): dulu blok Venesia di 27.2E 41.45N dekat Adrianople di dalam wilayah Bizantium, padahal VO V042 (Alexios tak bisa membayar, kudeta Jan 1204, pembunuhan 8 Feb) tidak menyebut pasukan; kamp salib di Galata seberang Golden Horn tidak terbedakan dari ikon Konstantinopel pada frame 600 km, jadi tidak digambar sebagai blok regional. Legenda blok ikut dicabut.",
+  "approach": null,
+  "dem": null,
+  "wash_alpha_event": 0.38,
+  "shield_count": 2,
+  "block_count": 0,
+  "block_facings": [],
+  "blocks_on_land": [],
+  "labels": [],
+  "arrow": null,
+  "cities": [
+   "Constantinople",
+   "Adrianople",
+   "Nicaea",
+   "Gallipoli",
+   "Philippopolis"
+  ],
+  "shields": [
+   "BYZANTINE EMPIRE",
+   "BULGARIA"
+  ],
+  "land_coloured_pct": 93.9,
+  "land_rest": "wash darat LAND_WASH (bukan anonim: label geografis/wilayah latar)",
+  "hatch_polities": [],
+  "collisions": 1,
+  "chrome_boxes": [
+   [
+    1106.9,
+    24.0,
+    1262.0,
+    102.0
+   ],
+   [
+    1020.7,
+    562.0,
+    1266.0,
+    604.0
+   ],
+   [
+    18.0,
+    496.0,
+    228.8,
+    600.0
+   ]
+  ],
+  "chrome_in_safe_y": true,
+  "legend_rows": 3,
+  "polities_coloured": 3
+ },
+ "R7-1204-04-09": {
+  "mode": "region",
+  "date": "9 Apr 1204",
+  "note": "9 Apr 1204 serangan armada ditolak; kota masih BYZANTINE.",
+  "approach": null,
+  "dem": null,
+  "wash_alpha_event": 0.38,
+  "shield_count": 2,
+  "block_count": 0,
+  "block_facings": [],
+  "blocks_on_land": [],
+  "labels": [],
+  "arrow": {
+   "panjang_px": 60.8,
+   "belok_maks_deg": 0.0
+  },
+  "cities": [
+   "Constantinople",
+   "Adrianople",
+   "Gallipoli",
+   "Philippopolis"
+  ],
+  "shields": [
+   "BYZANTINE EMPIRE",
+   "BULGARIA"
+  ],
+  "land_coloured_pct": 93.9,
+  "land_rest": "wash darat LAND_WASH (bukan anonim: label geografis/wilayah latar)",
+  "hatch_polities": [],
+  "collisions": 1,
+  "chrome_boxes": [
+   [
+    1075.2,
+    24.0,
+    1262.0,
+    102.0
+   ],
+   [
+    1020.7,
+    562.0,
+    1266.0,
+    604.0
+   ],
+   [
+    18.0,
+    496.0,
+    228.8,
+    600.0
+   ]
+  ],
+  "chrome_in_safe_y": true,
+  "legend_rows": 3,
+  "polities_coloured": 3
+ },
+ "R7-1204-04-13": {
+  "mode": "region",
+  "date": "13 Apr 1204",
+  "note": "13 Apr 1204 sesudah jatuh: LATIN/NICAEA sah (poligon snapshot 1204).",
+  "approach": null,
+  "dem": null,
+  "wash_alpha_event": 0.38,
+  "shield_count": 1,
+  "block_count": 0,
+  "block_facings": [],
+  "blocks_on_land": [],
+  "labels": [
+   "LATIN EMPIRE (geografis)"
+  ],
+  "arrow": null,
+  "cities": [
+   "Constantinople",
+   "Adrianople",
+   "Nicaea",
+   "Gallipoli",
+   "Philippopolis"
+  ],
+  "shields": [
+   "BULGARIA"
+  ],
+  "land_coloured_pct": 10.1,
+  "land_rest": "wash darat LAND_WASH (bukan anonim: label geografis/wilayah latar)",
+  "hatch_polities": [],
+  "collisions": 1,
+  "chrome_boxes": [
+   [
+    1062.9,
+    24.0,
+    1262.0,
+    102.0
+   ],
+   [
+    1020.7,
+    562.0,
+    1266.0,
+    604.0
+   ],
+   [
+    18.0,
+    496.0,
+    228.8,
+    600.0
+   ]
+  ],
+  "chrome_in_safe_y": true,
+  "legend_rows": 3,
+  "polities_coloured": 2
+ },
+ "R4-BASIANI": {
+  "mode": "battle",
+  "date": "c. 1203",
+  "note": "Pasinler 39.98N 41.68E c.1203; pantai hilang; tanpa wash; DEM.",
+  "approach": "Rum dari barat (Erzurum) berkemah; Georgia pendekatan malam dari timur, sayap utara+selatan mengepung kamp.",
+  "dem": "terrarium-z11/z10",
+  "wash_alpha_event": 0,
+  "shield_count": 1,
+  "block_count": 5,
+  "block_facings": [
+   "E",
+   "E",
+   "W",
+   "W",
+   "W"
+  ],
+  "blocks_on_land": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "labels": [
+   "RUM"
+  ],
+  "arrow": null,
+  "cities": [
+   "Basiani (Pasinler)"
+  ],
+  "rivers": [
+   {
+    "label": "Aras R.",
+    "sumber": "NE-10m-rivers:Firat",
+    "panjang_px": 665,
+    "titik": 11
+   }
+  ],
+  "leader": "David Soslan",
+  "collisions": 1,
+  "chrome_boxes": [
+   [
+    1134.7,
+    24.0,
+    1262.0,
+    102.0
+   ],
+   [
+    1091.8,
+    562.0,
+    1266.0,
+    604.0
+   ],
+   [
+    18.0,
+    496.0,
+    213.6,
+    600.0
+   ]
+  ],
+  "chrome_in_safe_y": true,
+  "legend_rows": 3,
+  "polities_coloured": 0
+ },
+ "R5-TARAIN": {
+  "mode": "battle",
+  "date": "1191",
+  "note": "Tahun disamakan baris I2=1191, bukan 1192.",
+  "approach": "1191 (baris film): Ghurid masuk dari barat-laut/Punjab; Chauhan dari selatan (Delhi/Ajmer), massa lebih besar.",
+  "dem": "terrarium-z11/z10",
+  "wash_alpha_event": 0,
+  "shield_count": 1,
+  "block_count": 5,
+  "block_facings": [
+   "E",
+   "E",
+   "W",
+   "W",
+   "W"
+  ],
+  "blocks_on_land": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "labels": [],
+  "arrow": null,
+  "cities": [
+   "Tarain",
+   "Thanesar",
+   "Karnal"
+  ],
+  "rivers": [
+   {
+    "label": "Saraswati R.",
+    "sumber": "DEM-terrarium-lembah",
+    "panjang_px": 1023,
+    "titik": 191
+   }
+  ],
+  "leader": "Prithviraj Chauhan",
+  "collisions": 0,
+  "chrome_boxes": [
+   [
+    1144.1,
+    24.0,
+    1262.0,
+    102.0
+   ],
+   [
+    1091.8,
+    562.0,
+    1266.0,
+    604.0
+   ],
+   [
+    18.0,
+    496.0,
+    213.6,
+    600.0
+   ]
+  ],
+  "chrome_in_safe_y": true,
+  "legend_rows": 3,
+  "polities_coloured": 0
+ },
+ "R2-LASNAVAS": {
+  "mode": "battle",
+  "date": "16 Jul 1212",
+  "note": "Formasi utara-selatan, beda dari Basiani/Tarain.",
+  "approach": "Kristen dari utara (Toledo) lewat Despeñaperros; Almohad bertahan di selatan, cadangan tenda khalifah di belakang.",
+  "dem": "terrarium-z11/z10",
+  "wash_alpha_event": 0,
+  "shield_count": 1,
+  "block_count": 6,
+  "block_facings": [
+   "S",
+   "S",
+   "S",
+   "N",
+   "N",
+   "N"
+  ],
+  "blocks_on_land": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "labels": [
+   "ALMOHAD",
+   "CASTILE"
+  ],
+  "arrow": null,
+  "cities": [
+   "Las Navas"
+  ],
+  "rivers": [
+   {
+    "label": "Guarrizas R.",
+    "sumber": "DEM-terrarium-lembah",
+    "panjang_px": 1048,
+    "titik": 253
+   }
+  ],
+  "leader": "Alfonso VIII",
+  "collisions": 1,
+  "chrome_boxes": [
+   [
+    1082.9,
+    24.0,
+    1262.0,
+    102.0
+   ],
+   [
+    1091.8,
+    562.0,
+    1266.0,
+    604.0
+   ],
+   [
+    18.0,
+    496.0,
+    213.6,
+    600.0
+   ]
+  ],
+  "chrome_in_safe_y": true,
+  "legend_rows": 3,
+  "polities_coloured": 0
+ },
+ "R2-MURET": {
+  "mode": "battle",
+  "date": "12 Sep 1213",
+  "note": "Blok Simon jauh lebih kecil (kavaleri saja).",
+  "approach": "Koalisi Aragon/Toulouse di dataran utara; Simon sortie dari Muret memutar barat, 3 skuadron kecil menyerang sayap.",
+  "dem": "terrarium-z11/z10",
+  "wash_alpha_event": 0,
+  "shield_count": 1,
+  "block_count": 5,
+  "block_facings": [
+   "S",
+   "S",
+   "E",
+   "E",
+   "N"
+  ],
+  "blocks_on_land": [
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "labels": [
+   "TOULOUSE"
+  ],
+  "arrow": null,
+  "cities": [
+   "Muret",
+   "Toulouse"
+  ],
+  "rivers": [
+   {
+    "label": "Garonne R.",
+    "sumber": "NE-10m-rivers:Garonne",
+    "panjang_px": 2367,
+    "titik": 49
+   },
+   {
+    "label": "Louge R.",
+    "sumber": "DEM-terrarium-lembah",
+    "panjang_px": 430,
+    "titik": 99
+   }
+  ],
+  "leader": "Simon de Montfort",
+  "collisions": 0,
+  "chrome_boxes": [
+   [
+    1069.0,
+    24.0,
+    1262.0,
+    102.0
+   ],
+   [
+    1091.8,
+    562.0,
+    1266.0,
+    604.0
+   ],
+   [
+    18.0,
+    496.0,
+    213.6,
+    600.0
+   ]
+  ],
+  "chrome_in_safe_y": true,
+  "legend_rows": 3,
+  "polities_coloured": 0
+ },
+ "R1-BOUVINES": {
+  "mode": "battle",
+  "date": "27 Jul 1214",
+  "note": "Sungai+jembatan di belakang Prancis = jalan mundur satu-satunya.",
+  "approach": "Prancis menyeberang Marque ke barat lalu berbalik menghadap timur di timur jembatan; sekutu Otto datang dari tenggara (Mortagne).",
+  "dem": "terrarium-z11/z10",
+  "wash_alpha_event": 0,
+  "shield_count": 2,
+  "block_count": 6,
+  "block_facings": [
+   "E",
+   "E",
+   "E",
+   "W",
+   "W",
+   "W"
+  ],
+  "blocks_on_land": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "labels": [
+   "FRANCE",
+   "HRE"
+  ],
+  "arrow": null,
+  "cities": [
+   "Bouvines",
+   "Tournai"
+  ],
+  "rivers": [
+   {
+    "label": "Marque R.",
+    "sumber": "DEM-terrarium-lembah",
+    "panjang_px": 727,
+    "titik": 172
+   }
+  ],
+  "leader": "Philip",
+  "leader2": "Otto IV",
+  "collisions": 4,
+  "chrome_boxes": [
+   [
+    1080.2,
+    24.0,
+    1262.0,
+    102.0
+   ],
+   [
+    1091.8,
+    562.0,
+    1266.0,
+    604.0
+   ],
+   [
+    18.0,
+    496.0,
+    213.6,
+    600.0
+   ]
+  ],
+  "chrome_in_safe_y": true,
+  "legend_rows": 3,
+  "polities_coloured": 0
+ },
+ "R2-BEZIERS": {
+  "mode": "siege",
+  "date": "22 Jul 1209",
+  "note": "Pemimpin Arnaud Amaury; Simon baru dipilih sesudah Carcassonne (Aug 1209).",
+  "approach": "Tentara salib dari timur-laut (Rhône); blok pengepung di darat utara/barat, tidak ada di laut selatan.",
+  "dem": "terrarium-z11/z10",
+  "wash_alpha_event": 0,
+  "shield_count": 1,
+  "block_count": 4,
+  "block_facings": [
+   "E",
+   "S",
+   "S",
+   "W"
+  ],
+  "blocks_on_land": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "labels": [
+   "TOULOUSE"
+  ],
+  "arrow": null,
+  "cities": [
+   "Béziers"
+  ],
+  "rivers": [
+   {
+    "label": "Orb R.",
+    "sumber": "DEM-terrarium-lembah",
+    "panjang_px": 489,
+    "titik": 116
+   }
+  ],
+  "leader": "Arnaud Amaury",
+  "collisions": 1,
+  "chrome_boxes": [
+   [
+    1072.8,
+    24.0,
+    1262.0,
+    102.0
+   ],
+   [
+    1020.7,
+    562.0,
+    1266.0,
+    604.0
+   ],
+   [
+    18.0,
+    496.0,
+    213.6,
+    600.0
+   ]
+  ],
+  "chrome_in_safe_y": true,
+  "legend_rows": 3,
+  "polities_coloured": 0
+ },
+ "R3-ZARA": {
+  "mode": "siege",
+  "date": "Nov 1202",
+  "note": "Tanpa wash; DEM pesisir.",
+  "approach": "Armada Venesia dari laut barat-laut; blok kepungan di sisi darat timur.",
+  "dem": "terrarium-z11/z10",
+  "wash_alpha_event": 0,
+  "shield_count": 1,
+  "block_count": 3,
+  "block_facings": [
+   "W",
+   "W",
+   "N"
+  ],
+  "blocks_on_land": [
+   true,
+   true,
+   true
+  ],
+  "labels": [
+   "HUNGARY",
+   "VENICE"
+  ],
+  "arrow": null,
+  "cities": [
+   "Zara"
+  ],
+  "rivers": [],
+  "leader": "Dandolo of Venice",
+  "collisions": 0,
+  "chrome_boxes": [
+   [
+    1094.2,
+    24.0,
+    1262.0,
+    102.0
+   ],
+   [
+    943.1,
+    562.0,
+    1266.0,
+    604.0
+   ],
+   [
+    18.0,
+    496.0,
+    213.6,
+    600.0
+   ]
+  ],
+  "chrome_in_safe_y": true,
+  "legend_rows": 3,
+  "polities_coloured": 0
+ },
+ "R6-ZHONGXINGFU": {
+  "mode": "siege",
+  "date": "1209–1210",
+  "note": "Kampanye 1209, menyerah Jan-Apr 1210.",
+  "approach": "Mongol turun dari utara menyusuri Sungai Kuning; kepung ibu kota, bendungan banjir gagal (kamp sendiri terendam).",
+  "dem": "terrarium-z11/z10",
+  "wash_alpha_event": 0,
+  "shield_count": 1,
+  "block_count": 4,
+  "block_facings": [
+   "S",
+   "E",
+   "E",
+   "N"
+  ],
+  "blocks_on_land": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "labels": [
+   "XIA"
+  ],
+  "arrow": null,
+  "cities": [
+   "Zhongxingfu"
+  ],
+  "rivers": [
+   {
+    "label": "Yellow River",
+    "sumber": "NE-10m-rivers:Huang",
+    "panjang_px": 1246,
+    "titik": 70
+   }
+  ],
+  "leader": "Temujin",
+  "collisions": 1,
+  "chrome_boxes": [
+   [
+    1080.3,
+    24.0,
+    1262.0,
+    102.0
+   ],
+   [
+    943.1,
+    562.0,
+    1266.0,
+    604.0
+   ],
+   [
+    18.0,
+    496.0,
+    213.6,
+    600.0
+   ]
+  ],
+  "chrome_in_safe_y": true,
+  "legend_rows": 3,
+  "polities_coloured": 0
+ },
+ "R7-SEAWALL": {
+  "mode": "siege",
+  "date": "12–13 Apr 1204",
+  "note": "Inset 80 km tembok laut; garis tembok skematis mengikuti pantai Golden Horn/Marmara + tembok darat barat, bukan survei trase. Mask air DEM (Golden Horn/Bosphorus terbuka).",
+  "approach": "Armada di Golden Horn menyerang tembok laut utara kota 12-13 Apr 1204; tembok darat Theodosian di barat tidak ditembus.",
+  "dem": "terrarium-z11/z10",
+  "wash_alpha_event": 0,
+  "shield_count": 2,
+  "block_count": 5,
+  "block_facings": [
+   "S",
+   "S",
+   "S",
+   "N",
+   "N"
+  ],
+  "blocks_on_land": [
+   true,
+   true,
+   true,
+   true,
+   false
+  ],
+  "labels": [],
+  "arrow": null,
+  "cities": [
+   "Constantinople",
+   "Chalcedon"
+  ],
+  "rivers": [
+   {
+    "label": null,
+    "sumber": "kanal-air-Golden-Horn",
+    "panjang_px": 94
+   },
+   {
+    "label": "Sea walls (Golden Horn)",
+    "sumber": "tembok-skematis-bersumber-teks",
+    "panjang_px": 63
+   },
+   {
+    "label": "Sea walls (Marmara)",
+    "sumber": "tembok-skematis-bersumber-teks",
+    "panjang_px": 94
+   },
+   {
+    "label": "Theodosian walls",
+    "sumber": "tembok-skematis-bersumber-teks",
+    "panjang_px": 77
+   }
+  ],
+  "leader": "Dandolo of Venice",
+  "leader2": "Byzantine Empire",
+  "collisions": 6,
+  "chrome_boxes": [
+   [
+    1010.5,
+    24.0,
+    1262.0,
+    102.0
+   ],
+   [
+    1074.0,
+    562.0,
+    1266.0,
+    604.0
+   ],
+   [
+    18.0,
+    496.0,
+    213.6,
+    600.0
+   ]
+  ],
+  "chrome_in_safe_y": true,
+  "legend_rows": 3,
+  "polities_coloured": 0
+ },
+ "R7-ADRIANOPLE": {
+  "mode": "battle",
+  "date": "14 Apr 1205",
+  "note": "Inset 80 km Adrianople; Maritsa = vektor NE Evros, Tundzha telusur lembah DEM.",
+  "approach": "Latin mengepung Adrianople dari barat/selatan; Kaloyan + Cuman menyerang dari utara/timur, Baldwin terpancing keluar lalu ditawan 14 Apr 1205.",
+  "dem": "terrarium-z11/z10",
+  "wash_alpha_event": 0,
+  "shield_count": 2,
+  "block_count": 6,
+  "block_facings": [
+   "E",
+   "E",
+   "N",
+   "W",
+   "W",
+   "S"
+  ],
+  "blocks_on_land": [
+   true,
+   true,
+   true,
+   true,
+   true,
+   true
+  ],
+  "labels": [],
+  "arrow": null,
+  "cities": [
+   "Adrianople"
+  ],
+  "rivers": [
+   {
+    "label": "Maritsa R.",
+    "sumber": "NE-10m-rivers:Evros",
+    "panjang_px": 2607,
+    "titik": 87
+   },
+   {
+    "label": "Tundzha R.",
+    "sumber": "DEM-terrarium-lembah",
+    "panjang_px": 795,
+    "titik": 116
+   }
+  ],
+  "leader": "Kaloyan",
+  "leader2": "Baldwin",
+  "collisions": 0,
+  "chrome_boxes": [
+   [
+    1063.0,
+    24.0,
+    1262.0,
+    102.0
+   ],
+   [
+    1074.0,
+    562.0,
+    1266.0,
+    604.0
+   ],
+   [
+    18.0,
+    496.0,
+    213.6,
+    600.0
+   ]
+  ],
+  "chrome_in_safe_y": true,
+  "legend_rows": 3,
+  "polities_coloured": 0
+ }
+}

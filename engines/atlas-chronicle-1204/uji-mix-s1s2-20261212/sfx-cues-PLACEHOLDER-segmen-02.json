@@ -1,0 +1,48 @@
+{
+ "skema": "sfx-cues/1",
+ "fps": 30,
+ "aset": {
+  "peel": {
+   "berkas": "../external/map-collage/sfx/peel.wav",
+   "placeholder": true
+  },
+  "slap": {
+   "berkas": "../external/map-collage/sfx/slap.wav",
+   "placeholder": true
+  },
+  "type": {
+   "berkas": "../external/map-collage/sfx/type.wav",
+   "placeholder": true
+  },
+  "whoosh": {
+   "berkas": "../external/map-collage/sfx/whoosh.wav",
+   "placeholder": true
+  }
+ },
+ "cues": [
+  {
+   "id": "c1",
+   "frame": 30,
+   "aset": "whoosh",
+   "gain_db": -10
+  },
+  {
+   "id": "c2",
+   "frame": 1500,
+   "aset": "peel",
+   "gain_db": -8
+  },
+  {
+   "id": "c3",
+   "frame": 3000,
+   "aset": "type",
+   "gain_db": -6
+  },
+  {
+   "id": "c4",
+   "frame": 4500,
+   "aset": "slap",
+   "gain_db": -6
+  }
+ ]
+}

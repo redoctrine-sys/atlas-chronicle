@@ -1,0 +1,236 @@
+{
+  "format": "v6.4 — nilai format mesin episode map-timeline (World When)",
+  "konsultasi": "konsultasi-opus-keputusan-1-4-20261208.md; konsultasi-opus-keputusan-5-9-panel-teks-20261208.md",
+  "panel_gerak": {
+    "artefak_asli": "tidak pernah diparallax (boleh pan pelan menyusuri detail)",
+    "easing": "sine in-out",
+    "jenis": "ken_burns_pelan_arah_bervariasi",
+    "jenis_gerak": [
+      "push_in",
+      "pull_out",
+      "pan_kiri",
+      "pan_kanan",
+      "pan_atas",
+      "pan_bawah",
+      "parallax_2L"
+    ],
+    "pan_maks_persen_lebar_slot": 6,
+    "pan_maks_px": 33,
+    "parallax_jangkar": {
+      "background_zoom": [
+        1.04,
+        1.08
+      ],
+      "feather_tepi_cutout_px": 2,
+      "foreground_geser_maks_persen_lebar_slot": 3,
+      "foreground_laju": "1,6x background",
+      "jumlah": 6,
+      "maks_per_segmen": 1,
+      "daftar": [
+        "SH077",
+        "SH122",
+        "SH148",
+        "SH175",
+        "SH207",
+        "SH263"
+      ],
+      "syarat_jangkar": "gambar AI (bukan artefak atau lukisan asli); puncak bab; tampil >=12 detik; komposisi bisa dipisah dua lapis"
+    },
+    "reframe": {
+      "crop": "1.4-1.6x dari still yang sama",
+      "masuk": "awal baris berikutnya setelah +-12 detik",
+      "wajib_bila_tampil_detik_lebih_dari": 24
+    },
+    "skala_total": [
+      1.04,
+      1.1
+    ],
+    "still": {
+      "diputuskan_Skipper_2026-12-08": "naikkan sisi pendek: min 960 px (4:3) / 1.024 px (5:4); lantai lebar >=1.280 px dipertahankan",
+      "lapis_jangkar_min_kali_slot_linear": 1.25,
+      "margin_aman_persen": 15,
+      "rasio": [
+        "4:3",
+        "5:4"
+      ],
+      "sisi_pendek_min_px": {
+        "4:3": 960,
+        "5:4": 1024
+      }
+    },
+    "transisi_antar_panel": {
+      "frame": 12,
+      "jenis": "crossfade",
+      "ms": 400
+    },
+    "variasi": "Variasi gerak.jenis berlaku antar dua panel tampil yang dipisah <16 dtk fase peta dan tanpa batas seksi (Opus review v3.3 B1, 2026-12-09); push_in maks 40%",
+    "zoom_per_detik_persen": [
+      0.3,
+      0.6
+    ]
+  },
+  "rel": {
+    "entri_baru": {
+      "fade_in": true,
+      "mulai_frame_setelah_langkah": 3,
+      "slide_naik": true,
+      "slot": "bawah"
+    },
+    "entri_teratas": "fade 1->0 saat melewati masker gradien 44 px di atas",
+    "event_masa_depan": "disembunyikan",
+    "event_rapat": {
+      "ambang_detik": 1.2,
+      "langkah": "n x 44 px dalam 500 ms"
+    },
+    "highlight_aktif": "slot bawah, berpindah bersama langkah",
+    "kapasitas_baris_tampak": 12,
+    "langkah": {
+      "durasi_ms": 400,
+      "easing": "ease-out cubic",
+      "frame": 12,
+      "lalu": "diam",
+      "naik_px": 44
+    },
+    "pengisian": "rel mulai dari 1 baris, penuh 12 baris setelah +-4 mnt (+-3 event/mnt)",
+    "strip_warna_px": 4,
+    "thumbnail": false,
+    "tinggi_baris_px": 44,
+    "teks_maks_baris": 1,
+    "teks_maks_px": 176,
+    "teks_maks_karakter": 28,
+    "teks_isi": "tanggal pendek + nama event"
+  },
+  "sinkron": {
+    "event_rapat_kurang_6_detik": "rel tetap melangkah dua kali; panel kedua menunggu atau digabung dengan panel pertama",
+    "jangkar": "per baris, dari onset_s terukur + offset_s opsional",
+    "kata_ts": "tidak wajib; opsional pascarekam via forced alignment (WhisperX/aeneas)",
+    "offset_s_wajib_bila": "kata kunci event >3 detik setelah onset; dibulatkan ke 0,1 detik",
+    "onset_sumber": "produksi-1204/assets.json (onset_s per baris, diukur 2026-12-08: rata-rata 0,094 dtk, maks 0,146 dtk)",
+    "panel_masuk": "onset_s + offset_s - 0,20 detik, crossfade 400 ms",
+    "panel_tahan_min_detik": 6,
+    "toleransi": {
+      "awal_transisi_vs_onset_detik": {
+        "diterima": [
+          -0.4,
+          0.1
+        ],
+        "target": -0.2
+      },
+      "panel_rel_ticker": "0 frame (satu cue yang sama)",
+      "visual_vs_kata_kunci_offset_detik": "+-0,5 (peringatan)"
+    }
+  },
+  "subtitle": {
+    "durasi_cue_detik": {
+      "maks": 7.0,
+      "min": 1.0
+    },
+    "jeda_antar_cue_frame": 2,
+    "kecepatan_baca_maks_karakter_per_detik": 20,
+    "maks_baris_per_cue": 2,
+    "maks_karakter_per_baris": 42,
+    "pemecah": "batas kalimat/klausa; setelah tanda baca atau sebelum konjungsi/preposisi; nama tidak dipotong; baris bawah lebih panjang",
+    "timing_cue": "dijepret ke batas kata dari kata_ts bila ada; bila tidak, estimasi proporsional karakter dalam rentang suara baris",
+    "ukur_tanpa_kata_ts": "sampel 20 cue acak; lolos bila selisih <=0,3 detik; >3 gagal -> buat kata_ts"
+  },
+  "sumber_keputusan": "Keputusan 1-4 Opus 2026-12-08 atas delegasi Skipper (prinsip: tidak membosankan + menarik visual); keputusan 5-9 + isi teks panel Opus 2026-12-08 (konsultasi-opus-keputusan-5-9-panel-teks-20261208.md); SEMUA 10 keputusan 5-9 DISETUJUI Skipper 2026-12-09 06:36 ('Oke setujui saran opus', termasuk 7c, 10, 9.6, 1-vs-3); layout v6.4 + peta v4 terkunci Skipper 2026-12-08; fps 30 diputuskan Skipper 2026-12-08; sisi pendek still min 960 px (4:3) / 1.024 px (5:4) diputuskan Skipper 2026-12-08 20:12; Batch Opus 2026-12-09 (review revisi Song v2 + review shot plan v3.3): Z1 1,049; rel.warna_wilayah -> rel.keluarga (strip 4 px warna keluarga, L15); reframe DIHAPUS semua episode ini (B3: reframe hanya bila tahan >24 dtk, di bawah 7c maks 16 dtk jadi tak pernah terpicu); parallax_jangkar.daftar diselaraskan 2026-12-09 ke 6 SH jangkar mode panel dari shot plan hasil rebuild (SH077, SH122, SH148, SH175, SH207, SH263), mengikuti catatan Opus sendiri di review shot plan v3.3 B2 ('Daftar jangkar harus disaring ulang lewat aturan [mode panel]') — penyelarasan ini BUKAN keputusan baru; Skipper bisa membantah bila tidak setuju.",
+  "teks": {
+    "ditulis_di": "shot_plan.json pada entri baris tempat event masuk",
+    "field": [
+      "event.rel.tanggal",
+      "event.rel.teks",
+      "event.ticker",
+      "event.panel.judul",
+      "event.panel.teks",
+      "event.sumber_baris"
+    ],
+    "gerbang": "G-teks sebelum render",
+    "isi_teks_panel": "DIPUTUSKAN Opus 2026-12-08, disetujui Skipper 2026-12-09 06:36: kartu fakta pendek, TIDAK menyalin narasi",
+    "panel_teks_maks_karakter": 120,
+    "panel_teks_maks_baris": 4,
+    "panel_teks_maks_karakter_bila_tampil_kurang_8_detik": 70,
+    "panel_teks_larangan_urutan_kata_sama_dengan_baris_diucapkan": 6,
+    "panel_teks_fakta_dari": "naskah sampai akhir jendela panel",
+    "panel_teks_mode_kutipan": "mode 'kutipan' untuk kutipan bersumber; TIDAK ada varian kartu kutipan tersendiri, kutipan memakai panel v6.4",
+    "panel_judul": "sama dengan label rel (satu-satunya pengulangan yang disengaja)",
+    "ticker": "bulan dan tahun",
+    "rel_teks": "tanggal pendek + nama event, 1 baris, <=176 px (+-28 karakter)",
+    "pemilik": "story-and-shots",
+    "sumber_baris_wajib": true,
+    "g_teks_rel_maks_baris": 1
+  },
+  "transisi": {
+    "antar_panel_crossfade_frame": 12,
+    "ck3": "panel muncul -> garis dot ke lokasi -> panel mengecil +-1 dtk -> memudar; garis dot memudar; marker tetap",
+    "panel_masuk_crossfade_ms": 400,
+    "kilasan_lokasi_0_6_detik": "DITOLAK (Opus 5-9 #7, disetujui Skipper 2026-12-09 06:36) — melanggar toleransi sinkron -0,40 detik",
+    "panel_geser": "DISETUJUI — panel berpindah kiri/kanan menghindari lokasi, x=16 atau x=210",
+    "cincin_denyut": "DISETUJUI — sekali per event, di ujung garis titik",
+    "panel_tahan_amandemen_7c": "bila event berikutnya >=16 detik lagi, panel ditahan 12 detik (jangkar 16 detik) lalu fase peta; bila <16 detik, aturan lama (tahan min 6 detik)",
+    "peta_terlihat_persen_durasi": 41
+  },
+  "kamera": {
+    "zoom_tingkat": {
+      "Z1_dunia": 1.049,
+      "Z2_wilayah": 2.2,
+      "Z3_lokal": 3.2
+    },
+    "batas_atas_zoom": 3.5,
+    "gerak_event": "mulai pada cue yang sama, 1,6 detik sine in-out",
+    "lompatan_jauh": "lewat Z1,4 selama 2,0 detik",
+    "drift_persen_per_detik": 0.5,
+    "sapuan_batas_bab": "mundur ke dunia, tahan >=2 detik, lalu turun ke wilayah baru"
+  },
+  "marker_lampau": {
+    "ukuran_px": {
+      "aktif": 22,
+      "lampau": 14,
+      "lampau_lama_titik": 5
+    },
+    "k": {
+      "aktif": 1,
+      "lampau": 0.45,
+      "masa_depan": 0
+    },
+    "ambang_event_lampau_lama": 6,
+    "reset": "marker reset ke titik saat bab berganti",
+    "peta_ingatan": "titik 5 px yang menumpuk menjadi 'peta ingatan' saat kamera mundur ke dunia penuh di akhir episode"
+  },
+  "musik": {
+    "trek_unik": 7,
+    "penempatan": 10,
+    "pembagian": "per blok suasana, dengan reprise",
+    "level_di_bawah_vo_LU": [
+      18,
+      22
+    ],
+    "ducking": false,
+    "kuota_unduh": {
+      "musik": 12,
+      "sfx": 15
+    },
+    "kuota_dinaikkan": false
+  },
+  "loudness": {
+    "target_LUFS": -16,
+    "toleransi_LU": 0.5,
+    "true_peak_maks_dBTP_mp4_final": -1.0,
+    "true_peak_target_sebelum_encode_dBTP": -1.5,
+    "sampel_pilot": "-16,75 LUFS GAGAL loudness (lolos true peak); perbaiki 1 lintasan loudnorm — menaikkan gain saja akan membuat true peak gagal"
+  },
+  "urutan_lapis": {
+    "sumber": "Opus review shot plan v3.3 B3 + batch label/pin 2026-12-09 (laporan-batch-b2-b3-b4); revisi pin G + label Opus review ulang 2026-12-09",
+    "urutan_bawah_ke_atas": [
+      "1 base tanpa-label (peta-dunia-1204-event-v4-tanpa-label.png; prolog: plain-v4 bila wash prolog disembunyikan)",
+      "2 wash event (mask, k) + border (border_tampak) + overlay M1/M2 — di dasar",
+      "3 pin keluarga / anchor / leader / marker (pin + denyut masuk; denyut B4)",
+      "4 lapisan label (peta-dunia-1204-label-v4.png untuk 8 label baked; label dinamis L16 dari label_dinamis_detail.json) — DI ATAS pin",
+      "5 tag keluarga + leader, tag irisan",
+      "6 kartu panel / kartu kolase",
+      "7 rel R3",
+      "8 subtitle"
+    ],
+    "pin_berdekatan": "pin yang jarak pusatnya < 1,5 r: geser TAMPILAN pin sekunder 14 px layar (G: arah 225 derajat/barat daya, mendekati tag 'NUMBERS · PISA'); di zoom <=1,2 titik koordinat benar digambar sebagai titik tinta r=2 + tangkai 1 px. Koordinat TIDAK berubah.",
+    "label_dinamis": "FONT_PX base 44 (em 13 px @720p); geser maks 0,5x tinggi huruf; pusat label WAJIB di dalam poligon polity (PIP px); bila tidak -> leader line; label M1 tersembunyi sampai overlay M1 berpartisi; manifest menyimpan sha256 shot_plan.json."
+  }
+}

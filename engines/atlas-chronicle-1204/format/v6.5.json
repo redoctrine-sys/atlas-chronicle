@@ -1,0 +1,927 @@
+{
+  "format": "v6.5 — nilai format mesin episode map-timeline (World When); turunan v6.4 + rel dua mode 160 px (keputusan Skipper 2026-12-10; review Opus v6.5 B2)",
+  "konsultasi": "konsultasi-opus-keputusan-1-4-20261208.md; konsultasi-opus-keputusan-5-9-panel-teks-20261208.md",
+  "panel_gerak": {
+    "artefak_asli": "tidak pernah diparallax (boleh pan pelan menyusuri detail)",
+    "easing": "sine in-out",
+    "jenis": "ken_burns_pelan_arah_bervariasi",
+    "jenis_gerak": [
+      "push_in",
+      "pull_out",
+      "pan_kiri",
+      "pan_kanan",
+      "pan_atas",
+      "pan_bawah",
+      "parallax_2L"
+    ],
+    "pan_maks_persen_lebar_slot": 6,
+    "pan_maks_px": 33,
+    "parallax_jangkar": {
+      "background_zoom": [
+        1.04,
+        1.08
+      ],
+      "feather_tepi_cutout_px": 2,
+      "foreground_geser_maks_persen_lebar_slot": 3,
+      "foreground_laju": "1,6x background",
+      "jumlah": 6,
+      "maks_per_segmen": 1,
+      "daftar": [
+        "SH077",
+        "SH122",
+        "SH148",
+        "SH175",
+        "SH207",
+        "SH263"
+      ],
+      "syarat_jangkar": "gambar AI (bukan artefak atau lukisan asli); puncak bab; tampil >=12 detik; komposisi bisa dipisah dua lapis"
+    },
+    "reframe": {
+      "crop": "1.4-1.6x dari still yang sama",
+      "masuk": "awal baris berikutnya setelah +-12 detik",
+      "wajib_bila_tampil_detik_lebih_dari": 24
+    },
+    "skala_total": [
+      1.04,
+      1.1
+    ],
+    "still": {
+      "diputuskan_Skipper_2026-12-08": "naikkan sisi pendek: min 960 px (4:3) / 1.024 px (5:4); lantai lebar >=1.280 px dipertahankan",
+      "lapis_jangkar_min_kali_slot_linear": 1.25,
+      "margin_aman_persen": 15,
+      "rasio": [
+        "4:3",
+        "5:4"
+      ],
+      "sisi_pendek_min_px": {
+        "4:3": 960,
+        "5:4": 1024
+      }
+    },
+    "transisi_antar_panel": {
+      "frame": 12,
+      "jenis": "crossfade",
+      "ms": 400
+    },
+    "variasi": "Variasi gerak.jenis berlaku antar dua panel tampil yang dipisah <16 dtk fase peta dan tanpa batas seksi (Opus review v3.3 B1, 2026-12-09); push_in maks 40%",
+    "zoom_per_detik_persen": [
+      0.3,
+      0.6
+    ]
+  },
+  "rel": {
+    "versi": "v6.5 — rel dua mode menurut zoom (keputusan Skipper 2026-12-10; desain konsultasi-opus-rel-2-mode-zoom-20261210.md; mockup verifikasi map-collage/out/mockup-2mode/ disetujui 15:32-15:54; review Opus v6.5 2026-12-10)",
+    "geometri": {
+      "lebar_rel_px": 160,
+      "x_rel": [
+        1120,
+        1280
+      ],
+      "area_peta_px": [
+        1120,
+        623
+      ],
+      "pusat_area_peta": [
+        560,
+        311
+      ],
+      "area_peta_berubah_per_mode": false,
+      "layout_blok_rel_x_min": 1104,
+      "latar": {
+        "warna": [
+          84,
+          74,
+          62
+        ],
+        "alpha": 204,
+        "alpha_catatan": "80% (R6: nilai skill, Skipper 2026-12-10 19:10; rail2.RAIL_ALPHA). RIWAYAT: 214 = 84% sampai 2026-12-10"
+      }
+    },
+    "terkunci_terkait": {
+      "z1_dunia": 0.989,
+      "zoom_maks": 3.43,
+      "panel_marker_xy": [
+        979,
+        311
+      ],
+      "panel_marker_tepi_dunia": "x_marker = max(979, 1120 - (3840 - x_node_base) * s)",
+      "catatan": "panel kiri 830x467 x24-854, marker (979,311) jalur sisa; 800 lama DIGANTIKAN review Duet 4613692"
+    },
+    "mode": {
+      "jenis": "dua_mode_per_zoom",
+      "sumber": "diturunkan dari shot plan mt.kamera.zoom (zoom kamera tenang shot); tanpa field baru",
+      "zoom_out_jika": "mt.kamera.zoom <= 1.1 DAN shot termasuk rangkaian shot Z1 berturut-turut berdurasi >= 4.0 dtk",
+      "ambang_zoom": 1.1,
+      "ambang_rangkaian_dtk": 4.0,
+      "durasi_rangkaian_diukur": "t_selesai_s shot Z1 terakhir - t_mulai_s shot Z1 pertama",
+      "abaikan": [
+        "transit_z",
+        "sapuan_bab",
+        "gerak kamera di dalam shot"
+      ],
+      "ganti": {
+        "jenis": "crossfade isi rel",
+        "ms": 400,
+        "selesai_tepat_di": "t_mulai_s shot pertama mode baru",
+        "jendela": "[t_mulai_s - 0.4, t_mulai_s)",
+        "area": "hanya kolom rel x 1120-1280, y 0-623"
+      },
+      "isi_rel_selama_crossfade": "dibekukan (tidak ada langkah rel di jendela)",
+      "pergantian_per_episode_plan_v3_3": 24,
+      "zoom_out_durasi_plan_v3_3_dtk": 169.449,
+      "zoom_out_persen_plan_v3_3": 8.05,
+      "hitung_ulang": "setiap rebuild plan (v3.4.3 + jeda S7); gerbang memakai plan terkini",
+      "vonis_skipper": "2026-12-10 15:53: pergantian tidak mengganggu (dinilai atas klip mockup yang berganti seketika)"
+    },
+    "zoom_in": {
+      "kepala": {
+        "tinggi_konten_px": 54,
+        "kertas": {
+          "pembuat": "paper_piece",
+          "isi": [
+            178,
+            74,
+            32
+          ],
+          "jag": 1.6,
+          "sudut_derajat": 0.6,
+          "mulai_y": -8,
+          "bayangan": false,
+          "tempel": "ubin 160x58 tepat di (1120,0)"
+        },
+        "alasan_tanpa_bayangan": "bayangan default bocor +-5 px ke x<1120 dan merusak hash 0-reframe (mockup 2-mode (vii))",
+        "strip_keluarga_px": [
+          1130,
+          1133,
+          10,
+          44
+        ],
+        "baris1": {
+          "isi": "fase tampil + rentang tahun: 'PRE FALL · 1198–1204' / 'THE FALL · 1204' / 'POST FALL · 1205–1210'",
+          "font": "sans_b 14",
+          "warna": [
+            252,
+            242,
+            222
+          ],
+          "xy": [
+            1142,
+            9
+          ]
+        },
+        "baris2": {
+          "isi": "nama pendek keluarga slot aktif; '-' -> 'THE WORLD'",
+          "font": "sans_b 14",
+          "warna": [
+            252,
+            242,
+            222
+          ],
+          "xy": [
+            1142,
+            30
+          ]
+        },
+        "tahun_fase": {
+          "BEFORE": "1198–1204",
+          "THE FALL": "1204",
+          "AFTER": "1205–1210"
+        },
+        "tahun_fase_keputusan": "Skipper 2026-12-10 18:39: baris 1 RATA sans_b 14; 'POST FALL' DISETUJUI untuk AFTER; THE FALL disingkat '1204' saja; baris 2 (nama arc) sans_b 16 -> 14. Sebelumnya 15:44 tahun saja di baris 2 ('THE FALL · 1204' dari 15:14 DICABUT) — kini 'THE FALL · 1204' kembali sebagai baris 1.",
+        "garis_pemisah": false,
+        "teks_maks_px": 128,
+        "kontras_teks": "4.85:1 (terukur)",
+        "ganti": "crossfade 400 ms pada cue, 0 frame dengan langkah rel"
+      },
+      "daftar": {
+        "list_top": 60,
+        "kapasitas_baris_tampak": 12,
+        "tinggi_baris_px": 44,
+        "pusat_baris_teratas_y": 82,
+        "pusat_slot_y": 566,
+        "strip_keluarga_x": [
+          1124,
+          1127
+        ],
+        "node": {
+          "x": 1140,
+          "r": 9,
+          "outline": "warna keluarga"
+        },
+        "teks_x": 1158,
+        "font_tanggal": "sans_m 13",
+        "font_nama": "sans 11",
+        "warna_teks": [
+          236,
+          226,
+          204
+        ],
+        "pelacak": false,
+        "klip_atas": "baris hilang (klip keras) saat tepi atasnya melewati list_top 60, tepat di bawah tepi sobek kepala; TANPA masker gradien (DIPUTUSKAN Skipper 2026-12-10 'sesuai saran Opus', MT-6b)"
+      }
+    },
+    "zoom_out": {
+      "sumbu_x": [
+        1132,
+        1268
+      ],
+      "sumbu": "sepotong-sepotong, dipakai bar DAN jalur",
+      "segmen": [
+        {
+          "nama": "pra",
+          "keterangan": "PRE FALL",
+          "tahun": [
+            1198.0,
+            1204.25
+          ],
+          "lebar_px": 50,
+          "x": [
+            1132,
+            1182
+          ],
+          "warna": [
+            200,
+            184,
+            158
+          ]
+        },
+        {
+          "nama": "peristiwa",
+          "keterangan": "THE FALL",
+          "tahun": [
+            1204.25,
+            1205.0
+          ],
+          "lebar_px": 44,
+          "x": [
+            1182,
+            1226
+          ],
+          "warna": [
+            178,
+            74,
+            32
+          ]
+        },
+        {
+          "nama": "pasca",
+          "keterangan": "POST FALL",
+          "tahun": [
+            1205.0,
+            1211.0
+          ],
+          "lebar_px": 42,
+          "x": [
+            1226,
+            1268
+          ],
+          "warna": [
+            132,
+            146,
+            152
+          ]
+        }
+      ],
+      "bar": {
+        "y": [
+          24,
+          38
+        ],
+        "celah_antar_kotak_px": 0,
+        "tepi": {
+          "px": 1,
+          "warna": [
+            168,
+            152,
+            128
+          ]
+        }
+      },
+      "keterangan": {
+        "isi": "label fase kini saja",
+        "font": "sans_b 12",
+        "warna": [
+          252,
+          242,
+          222
+        ],
+        "xy": [
+          1132,
+          6
+        ],
+        "teks_maks_px": 136,
+        "kosakata": "sama dengan kepala zoom in dan penanda kilas balik: PRE FALL / THE FALL / POST FALL (N16 diseragamkan, Skipper 2026-12-10 19:10; RIWAYAT: 'BEFORE THE FALL' / 'AFTER THE FALL')"
+      },
+      "garis_kini_bar": {
+        "warna": [
+          252,
+          242,
+          222
+        ],
+        "lebar_px": 2,
+        "y": [
+          22,
+          40
+        ]
+      },
+      "tick": {
+        "font": "elite 11",
+        "warna": [
+          200,
+          184,
+          158
+        ],
+        "y": 42,
+        "isi": [
+          "1198 rata kiri x1132",
+          "1204 berpusat x1204",
+          "1210 rata kanan x1268"
+        ]
+      },
+      "pemisah": {
+        "y": 55,
+        "warna": [
+          168,
+          152,
+          128
+        ],
+        "px": 1
+      },
+      "jalur": {
+        "urutan": "ABCDEFG",
+        "nama": {
+          "A": "THE CRUSADE",
+          "B": "BYZANTIUM",
+          "C": "LATIN KINGS",
+          "D": "ISLAMIC WORLD",
+          "E": "STEPPE",
+          "F": "EAST ASIA",
+          "G": "IDEAS"
+        },
+        "nama_aturan": "nama pendek lengkap, BUKAN huruf A-G",
+        "warna_keluarga": {
+          "A": [
+            140,
+            28,
+            40
+          ],
+          "B": [
+            122,
+            52,
+            132
+          ],
+          "C": [
+            46,
+            92,
+            168
+          ],
+          "D": [
+            214,
+            152,
+            32
+          ],
+          "E": [
+            150,
+            98,
+            58
+          ],
+          "F": [
+            34,
+            110,
+            60
+          ],
+          "G": [
+            84,
+            104,
+            118
+          ]
+        },
+        "y_awal": 64,
+        "tinggi_px": 60,
+        "nama_font": "sans_b 10",
+        "nama_xy": "(1132, Yk+8)",
+        "nama_teks_maks_px": 136,
+        "strip_keluarga": "4 px, x 1124-1127, Yk+8 .. Yk+48",
+        "garis_dasar": {
+          "warna": [
+            110,
+            98,
+            82
+          ],
+          "px": 1,
+          "y": "Yk+34"
+        },
+        "pita": {
+          "tinggi_px": 10,
+          "y": "Yk+29 .. Yk+38",
+          "dari": "event pertama yang sudah tampil",
+          "sampai": "garis kini",
+          "tepi": {
+            "px": 1,
+            "warna": [
+              168,
+              152,
+              128
+            ]
+          }
+        },
+        "titik": {
+          "isi": [
+            252,
+            242,
+            222
+          ],
+          "diameter_isi_px": 5,
+          "tepi": {
+            "px": 1,
+            "warna": [
+              36,
+              30,
+              26
+            ]
+          },
+          "diameter_total_px": 7,
+          "y": "Yk+34"
+        },
+        "gabung_bila_jarak_pusat_px_kurang_dari": 8,
+        "kapsul": "ujung bulat, tinggi 7 px, dari x pertama ke x terakhir; tanpa tumpuk vertikal",
+        "kapsul_lebih_4_event": "DITERIMA apa adanya (Skipper 2026-12-10 15:53)",
+        "event_aktif": "cincin krem diameter 13 px + isi warna keluarga",
+        "jalur_aktif": {
+          "latar": [
+            64,
+            55,
+            45
+          ],
+          "kotak": "x 1122-1278, Yk+2 .. Yk+56"
+        },
+        "garis_kini": {
+          "warna": [
+            252,
+            242,
+            222
+          ],
+          "alpha": 128,
+          "px": 1,
+          "y": [
+            40,
+            484
+          ]
+        },
+        "pembatas_fase": false,
+        "sumber_titik": "riwayat mt.rel.aktif <= t (plan v3.3: 126 entri tampil), tanggal cerita; BUKAN direktori peta-keluarga.json (~200 entri)",
+        "titik_tahun_di_luar_sumbu": "dijepit ke x=1268 (plan v3.3: 7 event lompat_maju) — DITERIMA",
+        "titik_tanpa_tahun": "tidak ditempatkan (ev_001) — DITERIMA",
+        "kontras_titik_krem_pita_D": "2.26:1, diselamatkan tepi tinta 1 px — DITERIMA",
+        "prolog": "jalur muncul satu per satu mengikuti PIN_IN_PLAN roll-call; belum ada titik"
+      },
+      "daftar": "disembunyikan"
+    },
+    "slot_aktif": {
+      "kedua_mode": true,
+      "varian": "D (Skipper 2026-12-10 15:45 diminta, 15:51 selesai; gaya box judul)",
+      "kotak": [
+        1123,
+        543,
+        1277,
+        589
+      ],
+      "pusat_y": 566,
+      "tinggi_konten_px": 46,
+      "sudut": "tajam (kotak lurus, bukan paper_piece)",
+      "isi": [
+        246,
+        239,
+        222
+      ],
+      "border_px": 0,
+      "teks_warna": [
+        36,
+        30,
+        26
+      ],
+      "kontras_teks": "14.36:1 (terukur)",
+      "node": {
+        "xy": [
+          1140,
+          566
+        ],
+        "r": 14,
+        "cakram": [
+          252,
+          242,
+          222
+        ],
+        "outline": [
+          36,
+          30,
+          26
+        ],
+        "outline_px": 3,
+        "digambar": "SEKALI"
+      },
+      "bintang": {
+        "isi": [
+          245,
+          190,
+          50
+        ],
+        "tepi": [
+          60,
+          40,
+          20
+        ],
+        "tepi_px": 2
+      },
+      "tanggal": {
+        "font": "elite 14",
+        "huruf": "besar",
+        "xy": [
+          1158,
+          550
+        ]
+      },
+      "nama": {
+        "font": "sans_m 12",
+        "xy": [
+          1158,
+          569
+        ]
+      },
+      "teks_maks_px": 116,
+      "label_keluarga": false
+    },
+    "kilas_balik": {
+      "teks": "label fase dari tanggal entri itu sendiri: 'PRE FALL' (< 1204.25) / 'THE FALL' (1204.25 - < 1205.0) / 'POST FALL' (>= 1205.0); batas = rel.zoom_out.segmen; tahun entri = event.rel.tahun_cerita bila ada, selain itu rail2.yr(tanggal entri) (tahun saja -> +0.5)",
+      "font": "sans_b 10",
+      "warna": [
+        245,
+        190,
+        50
+      ],
+      "slot_xy": [
+        1158,
+        593
+      ],
+      "slot_rumus": "(x_teks_slot, y_pusat_slot + hh/2 + 4), hh = 46 = tinggi KONTEN slot varian D",
+      "kontras_latar_rel": "5.07:1 (terukur)",
+      "glif_harus_di_atas_y": 623,
+      "kedua_mode": true,
+      "daftar": "posisi opsi A DIPUTUSKAN Skipper 2026-12-10 18:39: penanda sesudah tanggal di baris daftar (bukan di baris nama, bukan hanya di slot); teks = label fase entri (N1=A). Terukur 2026-12-10 malam atas 18 entri kilas balik nyata plan v3.3: terlebar '17 Feb 1200' + 'PRE FALL' 99,6 px; 'Nov 1207' + 'POST FALL' 93,8 px; 18/18 <= 116 px (RIWAYAT: 107,8 px dengan '◀◀ EARLIER')",
+      "teks_riwayat": "'PRE FALL' konstan untuk semua entri (Skipper 2026-12-10 18:39) — DICABUT 19:10 (salah fakta untuk 8/18 entri >= 1204.25 pada plan v3.3); sebelumnya '◀◀ EARLIER' (K3=C)",
+      "catatan_fakta": "DIPUTUSKAN A (Skipper 2026-12-10 19:10): teks penanda = FASE_TAMPIL dari tanggal entri (rail2.penanda_kilas_balik); gerbang cek_rel butir (4) membandingkan teks yang digambar dengan fase tanggal entri, GAGAL bila berbeda. Asal: review global ronde 2 N1 — teks konstan 'PRE FALL' salah fakta untuk 8/18 entri kilas balik bertanggal >= 1204.25 (plan v3.3: 'Apr 1204' x3, '1204', '1205', 'Jun 1206', 'Nov 1207', '1208')."
+    },
+    "kini": {
+      "aturan": "tanggal cerita: tahun beat aktif TERAKHIR (mt.rel.aktif) yang bukan kilas_balik dan bukan lompat_maju, tahun >= 1198",
+      "bukan": "maks-sejauh-ini",
+      "tahun_event": "event.rel.tahun_cerita bila ada (opsional), selain itu rail2.yr(ticker)",
+      "prolog": "sapuan linear 1198 -> 1204 sampai t_mulai_s SH013 (warisan v5)",
+      "diterima_skipper": "2026-12-10 15:53: aturan 'beat terakhir' + akibatnya apa adanya. Angka sesudah koreksi parser (plan v3.3): kini turun 12x (SH020, SH044, SH072, SH082, SH110, SH131, SH155, SH198, SH251, SH269, SH289, SH347; parser lama 10x, SH169 hilang = BENAR); pergantian judul fase tidak berubah",
+      "parser_yr": "bulan Inggris ATAU Indonesia, tak peka huruf -> awal bulan; tahun saja/musim -> +0,5; tanpa tahun -> None (DITERAPKAN Skipper 2026-12-10 'sesuai saran Opus', patch E2)"
+    },
+    "pelacak_keluarga": "hanya zoom_out",
+    "langkah": {
+      "naik_px": 44,
+      "durasi_ms": 400,
+      "frame": 12,
+      "easing": "ease-out cubic",
+      "lalu": "diam",
+      "status_builder_2026_12_10": "DIIMPLEMENTASIKAN (anim_3menit.rail_anim_at/rail_layer + rail2.rail_fam anim=); cue = t_mulai_s shot (bukan +onset_s: cek_rel butir (1) + tidak masuk jendela crossfade); klip cek crossfade nyata BELUM dinilai Skipper"
+    },
+    "event_rapat": {
+      "ambang_detik": 1.2,
+      "langkah": "n x 44 px dalam 500 ms"
+    },
+    "entri_baru": {
+      "slot": "bawah",
+      "slide_naik": true,
+      "fade_in": true,
+      "mulai_frame_setelah_langkah": 3
+    },
+    "event_masa_depan": "disembunyikan",
+    "pengisian": "rel mulai dari 1 baris, penuh 12 baris setelah +-4 mnt (+-3 event/mnt)",
+    "strip_warna_px": 4,
+    "strip_warna": "warna keluarga (L15)",
+    "thumbnail": false,
+    "teks_maks_baris": 1,
+    "teks_maks_px": 116,
+    "teks_ukur": "textlength font produksi; hitungan karakter tidak dipakai",
+    "teks_isi": "tanggal pendek + nama event",
+    "dihapus_dari_v6_4": [
+      "entri_teratas (masker gradien 44 px)",
+      "highlight_aktif",
+      "teks_maks_px 176",
+      "teks_maks_karakter 28"
+    ]
+  },
+  "sinkron": {
+    "event_rapat_kurang_6_detik": "rel tetap melangkah dua kali; panel kedua menunggu atau digabung dengan panel pertama",
+    "jangkar": "per baris, dari onset_s terukur + offset_s opsional",
+    "kata_ts": "wajib untuk kata yang dirujuk tag/baris rel (map-collage-events K17) sebelum render final, ts_sumber asr|dengar; perkiraan (metode A1) = WARN, hanya animatic/uji; tidak wajib untuk rekaman (produksi-vo §12, rev. 2026-12-10)",
+    "offset_s_wajib_bila": "kata kunci event >3 detik setelah onset; dibulatkan ke 0,1 detik",
+    "onset_sumber": "produksi-1204/assets.json (onset_s per baris, diukur 2026-12-08: rata-rata 0,094 dtk, maks 0,146 dtk)",
+    "panel_masuk": "onset_s + offset_s - 0,20 detik, crossfade 400 ms",
+    "panel_tahan_min_detik": 6,
+    "toleransi": {
+      "awal_transisi_vs_onset_detik": {
+        "diterima": [
+          -0.4,
+          0.1
+        ],
+        "target": -0.2
+      },
+      "panel_rel_ticker": "0 frame (satu cue yang sama)",
+      "visual_vs_kata_kunci_offset_detik": "+-0,5 (peringatan)"
+    }
+  },
+  "subtitle": {
+    "durasi_cue_detik": {
+      "maks": 7.0,
+      "min": 1.0
+    },
+    "jeda_antar_cue_frame": 2,
+    "kecepatan_baca_maks_karakter_per_detik": 20,
+    "maks_baris_per_cue": 2,
+    "maks_karakter_per_baris": 42,
+    "pemecah": "batas kalimat/klausa; setelah tanda baca atau sebelum konjungsi/preposisi; nama tidak dipotong; baris bawah lebih panjang",
+    "timing_cue": "dijepret ke batas kata dari kata_ts bila ada; bila tidak, estimasi proporsional karakter dalam rentang suara baris",
+    "ukur_tanpa_kata_ts": "sampel 20 cue acak; lolos bila selisih <=0,3 detik; >3 gagal -> buat kata_ts"
+  },
+  "sumber_keputusan": "Keputusan 1-4 Opus 2026-12-08 atas delegasi Skipper (prinsip: tidak membosankan + menarik visual); keputusan 5-9 + isi teks panel Opus 2026-12-08 (konsultasi-opus-keputusan-5-9-panel-teks-20261208.md); SEMUA 10 keputusan 5-9 DISETUJUI Skipper 2026-12-09 06:36 ('Oke setujui saran opus', termasuk 7c, 10, 9.6, 1-vs-3); layout v6.4 + peta v4 terkunci Skipper 2026-12-08; fps 30 diputuskan Skipper 2026-12-08; sisi pendek still min 960 px (4:3) / 1.024 px (5:4) diputuskan Skipper 2026-12-08 20:12; Batch Opus 2026-12-09 (review revisi Song v2 + review shot plan v3.3): Z1 1,049; rel.warna_wilayah -> rel.keluarga (strip 4 px warna keluarga, L15); reframe DIHAPUS semua episode ini (B3: reframe hanya bila tahan >24 dtk, di bawah 7c maks 16 dtk jadi tak pernah terpicu); parallax_jangkar.daftar diselaraskan 2026-12-09 ke 6 SH jangkar mode panel dari shot plan hasil rebuild (SH077, SH122, SH148, SH175, SH207, SH263), mengikuti catatan Opus sendiri di review shot plan v3.3 B2 ('Daftar jangkar harus disaring ulang lewat aturan [mode panel]') — penyelarasan ini BUKAN keputusan baru; Skipper bisa membantah bila tidak setuju. | v6.5 (2026-12-10): rel 160 px dua mode menurut zoom, area peta 1120x623, Z1 0,989, zoom maks 3,43, marker panel (979,311) [800 lama digantikan 2026-12-15], kepala zoom in 'PRE FALL · 1198–1204 / THE FALL · 1204 / POST FALL · 1205–1210' rata sans_b 14 + nama arc sans_b 14, penanda kilas balik 'PRE FALL' di slot dan daftar (opsi A), slot varian D, ambang mode 4,0 dtk, crossfade 400 ms selesai di t_mulai_s — keputusan Skipper 14:44–15:54 + 18:39; masker gradien DIHAPUS dan koreksi parser bulan yr() DITERAPKAN (Skipper 'sesuai saran Opus'). Diterapkan dari konsultasi-opus-review-v65-20261210.md B2.",
+  "teks": {
+    "ditulis_di": "shot_plan.json pada entri baris tempat event masuk",
+    "field": [
+      "event.rel.tanggal",
+      "event.rel.teks",
+      "event.ticker",
+      "event.panel.judul",
+      "event.panel.teks",
+      "event.sumber_baris"
+    ],
+    "gerbang": "G-teks sebelum render",
+    "isi_teks_panel": "DIPUTUSKAN Opus 2026-12-08, disetujui Skipper 2026-12-09 06:36: kartu fakta pendek, TIDAK menyalin narasi",
+    "panel_teks_maks_karakter": 120,
+    "panel_teks_maks_baris": 4,
+    "panel_teks_maks_karakter_bila_tampil_kurang_8_detik": 70,
+    "panel_teks_larangan_urutan_kata_sama_dengan_baris_diucapkan": 6,
+    "panel_teks_fakta_dari": "naskah sampai akhir jendela panel",
+    "panel_teks_mode_kutipan": "mode 'kutipan' untuk kutipan bersumber; TIDAK ada varian kartu kutipan tersendiri, kutipan memakai panel v6.4",
+    "panel_judul": "sama dengan label rel (satu-satunya pengulangan yang disengaja)",
+    "ticker": "bulan dan tahun",
+    "rel_teks": "tanggal pendek + nama event, 1 baris, <=116 px (textlength; rel 160 px)",
+    "pemilik": "story-and-shots",
+    "sumber_baris_wajib": true,
+    "g_teks_rel_maks_baris": 1
+  },
+  "transisi": {
+    "antar_panel_crossfade_frame": 12,
+    "ck3": "panel muncul -> garis dot ke lokasi -> panel mengecil +-1 dtk -> memudar; garis dot memudar; marker tetap",
+    "panel_masuk_crossfade_ms": 400,
+    "kilasan_lokasi_0_6_detik": "DITOLAK (Opus 5-9 #7, disetujui Skipper 2026-12-09 06:36) — melanggar toleransi sinkron -0,40 detik",
+    "panel_geser": "panel kanonik 830x467 tetap di kiri x24-854; lokasi aktif marker (979,311) jalur sisa kanan panel",
+    "cincin_denyut": "DISETUJUI — sekali per event, di ujung garis titik",
+    "panel_tahan_amandemen_7c": "bila event berikutnya >=16 detik lagi, panel ditahan 12 detik (jangkar 16 detik) lalu fase peta; bila <16 detik, aturan lama (tahan min 6 detik)",
+    "peta_terlihat_persen_durasi": 41
+  },
+  "kamera": {
+    "zoom_tingkat": {
+      "Z1_dunia": 0.989,
+      "Z2_wilayah": 2.2,
+      "Z3_lokal": 3.2
+    },
+    "batas_atas_zoom": 3.43,
+    "gerak_event": "mulai pada cue yang sama, 1,6 detik sine in-out",
+    "lompatan_jauh": "lewat Z1,4 selama 2,0 detik",
+    "drift_persen_per_detik": 0.5,
+    "sapuan_batas_bab": "mundur ke dunia, tahan >=2 detik, lalu turun ke wilayah baru",
+    "panel_marker_xy": [
+      979,
+      311
+    ],
+    "panel_marker_tepi_dunia": "x_marker = max(979, 1120 - (3840 - x_node_base) * s)"
+  },
+  "marker_lampau": {
+    "ukuran_px": {
+      "aktif": 22,
+      "lampau": 14,
+      "lampau_lama_titik": 5
+    },
+    "k": {
+      "aktif": 1,
+      "lampau": 0.45,
+      "masa_depan": 0
+    },
+    "ambang_event_lampau_lama": 6,
+    "reset": "marker reset ke titik saat bab berganti",
+    "peta_ingatan": "titik 5 px yang menumpuk menjadi 'peta ingatan' saat kamera mundur ke dunia penuh di akhir episode"
+  },
+  "musik": {
+    "trek_unik": 7,
+    "penempatan": 10,
+    "pembagian": "per blok suasana, dengan reprise",
+    "level_di_bawah_vo_LU": [
+      18,
+      22
+    ],
+    "ducking": false,
+    "kuota_unduh": {
+      "musik": 12,
+      "sfx": 15
+    },
+    "kuota_dinaikkan": false
+  },
+  "loudness": {
+    "target_LUFS": -16,
+    "toleransi_LU": 0.5,
+    "true_peak_maks_dBTP_mp4_final": -1.0,
+    "true_peak_target_sebelum_encode_dBTP": -1.5,
+    "sampel_pilot": "-16,75 LUFS GAGAL loudness (lolos true peak); perbaiki 1 lintasan loudnorm — menaikkan gain saja akan membuat true peak gagal"
+  },
+  "urutan_lapis": {
+    "sumber": "Opus review shot plan v3.3 B3 + batch label/pin 2026-12-09 (laporan-batch-b2-b3-b4); revisi pin G + label Opus review ulang 2026-12-09",
+    "urutan_bawah_ke_atas": [
+      "1 base tanpa-label (peta-dunia-1204-event-v4-tanpa-label.png; prolog: plain-v4 bila wash prolog disembunyikan)",
+      "2 wash event (mask, k) + border (border_tampak) + overlay M1/M2 — di dasar",
+      "3 pin keluarga / anchor / leader / marker (pin + denyut masuk; denyut B4)",
+      "4 lapisan label (peta-dunia-1204-label-v4.png untuk 8 label baked; label dinamis L16 dari label_dinamis_detail.json) — DI ATAS pin",
+      "5 tag keluarga + leader, tag irisan",
+      "6 kartu panel / kartu kolase",
+      "7 rel v6.5 dua mode (kepala/daftar atau bar/jalur + slot varian D)",
+      "8 subtitle"
+    ],
+    "pin_berdekatan": "pin yang jarak pusatnya < 1,5 r: geser TAMPILAN pin sekunder 14 px layar (G: arah 225 derajat/barat daya, mendekati tag 'NUMBERS · PISA'); di zoom <=1,2 titik koordinat benar digambar sebagai titik tinta r=2 + tangkai 1 px. Koordinat TIDAK berubah.",
+    "label_dinamis": "FONT_PX base 44 (em 13 px @720p); geser maks 0,5x tinggi huruf; pusat label WAJIB di dalam poligon polity (PIP px); bila tidak -> leader line; label M1 tersembunyi sampai overlay M1 berpartisi; manifest menyimpan sha256 shot_plan.json."
+  },
+  "panel_kolase": {
+    "sumber": "map-timeline v0.3.48 review Duet 4613692: panel still kanonik 830x467 di kiri",
+    "panel_still_kanonik": {
+      "xy": [
+        24,
+        78
+      ],
+      "wh": [
+        830,
+        467
+      ],
+      "x_rentang": [
+        24,
+        854
+      ],
+      "marker_aktif_xy": [
+        979,
+        311
+      ],
+      "jalur_sisa_x": [
+        854,
+        1120
+      ],
+      "catatan": "lokasi aktif di tengah jalur sisa kanan panel, tidak tertutup panel"
+    },
+    "lukisan": {
+      "xy": [
+        24,
+        78
+      ],
+      "wh": [
+        830,
+        467
+      ],
+      "rasio": 1.778
+    },
+    "kotak_blok_layout": [
+      24,
+      78,
+      854,
+      545
+    ],
+    "kliping_skala": 0.42,
+    "still_sumber_min": "16:9 untuk panel 830x467; sisi pendek >=960 px, lebar >=1280 px",
+    "riwayat": "kolase 360x302 + lembar fakta 250x300 DIGANTIKAN 2026-12-15"
+  },
+  "label_ai": {
+    "teks": "AI generated",
+    "ukuran_font_px": 22,
+    "isi": [
+      52,
+      40,
+      28
+    ],
+    "border": [
+      252,
+      246,
+      232
+    ],
+    "stroke_px": 1,
+    "posisi": "pojok kiri bawah DI DALAM bingkai sobek potongan gambar, inset 27 px",
+    "tinggi_huruf_tampak_min_px_720p": 14,
+    "keputusan": "Skipper 2026-12-10: 18 -> 'naikkan'; 18 dan 20 GAGAL cek_label_ai (12-13 px), 22 = terkecil yang LOLOS (0 pelanggaran SH001-SH030)",
+    "kolektif_tirai_fase": "satu label di pojok 'AI generated images · Delacroix, 1840' (Skipper 2026-12-11 22:21, mockup THE FALL); menggantikan label per gambar HANYA di tirai fase; cek_label_ai perlu mode kolektif (belum dibangun)"
+  },
+  "tirai_fase": {
+    "sumber": "konsultasi Opus 2026-12-11 (laporan-konsultasi-opus-kolase-fullscreen-fase-20261211.md); keputusan Skipper 2026-12-11 22:21: setujui semua (pengecualian, label kolektif, Prolog = kartu judul episode, mulai dari mockup THE FALL); revisi v4 (vonis Skipper \"Jelek\" 22:56 atas v3; usulan Skipper 22:58 kartu judul + pilihan quote 23:08); koreksi Skipper 23:18 (quote italic, label samar, hapus Delacroix) + 23:19 (font +20%, blok di-center) + 23:21 (blok quote tiga unsur: Latin + terjemahan Inggris + atribusi; desain diserahkan ke pembangun); keputusan Skipper 2026-12-12 pagi butir 1-9 (paket pagi laporan-semalam-tirai-fase-20261212.md §7): Prolog 4,0 dtk + tahun \"1198–1210\", quote masuk 0,4 dtk, keluar G5.1, THE FALL v6 tukar ubin; butir 10: penempatan tirai THE FALL sebelum V091; butir 12: S-3 Tahap 0 JALAN (diskusi Opus)",
+    "pengecualian": "Full-screen tetap DICABUT untuk tampilan event (R7, Skipper 2026-12-07 21:52). Pengecualian tunggal: tirai fase (buka_fase), maksimal 1 per pergantian fase (4 per episode), tanpa VO, tanpa fakta event.",
+    "syarat": [
+      "Hanya di batas fase yang dinyatakan di plan. Maksimal 4 per episode.",
+      "Tanpa VO, tanpa subtitle, tanpa teks fakta. Teks satu-satunya: judul fase + rentang tahun + blok quote (Latin kecil + terjemahan Inggris + atribusi) + label AI kolektif.",
+      "Durasi 4,0 dtk semua tirai (Prolog 4,0 dtk sejak v2, keputusan Skipper 2026-12-12 butir 1; sebelumnya Prolog 3,0 dtk).",
+      "Tidak boleh memuat still yang tidak ada di fase itu.",
+      "Penempatan tirai THE FALL: sebelum V091 (keputusan Skipper 2026-12-12 butir 10; V082 = PRE FALL, batas fase 1204,25 dipatuhi)."
+    ],
+    "durasi_dtk": {
+      "prolog": 4.0,
+      "fase": 4.0
+    },
+    "mosaik": {
+      "ukuran": [
+        1280,
+        720
+      ],
+      "lapis_belakang": "semua still fase itu (diturunkan dari tanggal cerita, ambang 1204,25/1205,0), ubin rapat 5x4 (256x180), sepia palet perkamen, kecerahan 35%",
+      "lapis_depan": "v4 (usulan Skipper 2026-12-11 22:58 atas vonis \"Jelek\" 22:56 atas v3): TANPA lapis depan — format KARTU JUDUL; figur Dandolo DIHAPUS (tidak ada foreground, cutout, atau border); hanya latar kolase. v3 (cutout outline Dandolo 379x540, tanpa border) DIGANTI. v2 (gambar utuh 720x540, tepi sobek, miring -2 derajat) DIGANTI. v1 (5-7 still kurasi, satu per keluarga) DICABUT.",
+      "pahlawan": "v4: TIDAK ADA pahlawan (format kartu judul). v3 (cutout Dandolo dari belakang, gambar generate v2, snapshot e17ab8c4-efa6-41d3-9fb9-cf3b73698c6d:hex0j3) DIGANTI. v1 (Delacroix 1840 V093, 560x420) DICABUT sebagai pahlawan — Delacroix tetap sebagai ubin lapis belakang.",
+      "tengah_bawah_kosong_untuk_judul": false
+    },
+    "judul": {
+      "bentuk": "KARTU JUDUL v4 (Skipper 22:58): font saja tanpa kotak; judul BESAR di tengah frame + quote Latin kecil di bawah tahun",
+      "baris1": "THE FALL, Alegreya Sans Bold 108 px, krem (252,242,222) + bayangan halus gelap (blur 2 px, geser 2,2)",
+      "baris2": "1204, Alegreya Sans Bold 38 px, krem + bayangan sama",
+      "posisi": "tengah frame, BLOK (judul+tahun+quote) dipusatkan vertikal di (640,360); v4 (pusat blok judul (640,250)) DIGANTI",
+      "kosakata": "persis rel: PRE FALL · 1198–1204 / THE FALL · 1204 / POST FALL · 1205–1210",
+      "masuk": "fade + naik 22 px ease-out, 0,0-0,7 dtk (BUKAN slap); v4 18 px DIGANTI",
+      "keluar": "G5.1 (keputusan Skipper 2026-12-12 butir 5): HANYA nama fase yang terbang ke kepala rel (x1120-1280, atas) mengecil 0,22 selama 700 ms; tahun, quote, label memudar di tempat. Prolog: semua memudar + mengecil 0,94 di tempat (judul episode bukan nama fase).",
+      "prolog": "judul 2 baris \"THE WORLD WHEN / CONSTANTINOPLE FELL\" 108 px + tahun \"1198–1215\" 38 px (keputusan Skipper 2026-12-12 butir 3, ganti \"12 APRIL 1204\" dari 22:19; butir 6: 2 baris sama besar 108 px tetap)"
+    },
+    "gerak": {
+      "masuk": "v6/v2: latar memudar 300 ms; judul + tahun masuk HALUS (fade + naik 22 px ease-out, 0,0-0,7 dtk, BUKAN slap); blok quote 5 baris memudar masuk 0,4-0,9 dtk sesudah judul (0,6 dtk lebih awal dari v5/v1 1,0-1,5 dtk; keputusan Skipper 2026-12-12 butir 4).",
+      "tahan": "Ken Burns sangat pelan skala 1,00 -> 1,03 (1,0-3,2 dtk)",
+      "keluar": "G5.1: hanya nama fase terbang + mengecil 0,22 ke kepala rel 700 ms (3,2-3,9 dtk); tahun + quote + label memudar di tempat. Prolog: semua memudar + mengecil 0,94 di tempat."
+    },
+    "audio": "tanpa VO, tanpa subtitle; musik (tanpa penempatan baru) + 1 bunyi lembut (whoosh, map-collage/sfx/whoosh.wav) saat judul masuk; TANPA slap kertas; target -16 LUFS diukur ulang sesudah sisip",
+    "label_ai_kolektif": "satu label di pojok: 'AI generated images' SAJA (tanpa '· Delacroix, 1840'), opasitas ±50% (samar, tetap terbaca); sans 22, isi (52,40,28), stroke 1 putih",
+    "tipe_shot": "buka_fase (di shot_plan.json)",
+    "gerbang_rencana": "cek_tirai_fase (7 butir, lihat laporan Opus §6) — BELUM dibangun; gerbang yang ada harus melewati jendela tirai; lint assembly memakai tipe shot, bukan kata kunci — BELUM diubah",
+    "mockup": "v1: produksi-1204/tirai-fase/tirai-the-fall-statis.png + tirai-the-fall-4dtk.mp4 (2026-12-11). v2: produksi-1204/tirai-fase/tirai-the-fall-v2-statis.png + tirai-the-fall-v2-4dtk.mp4 (2026-12-11, foreground generate Dandolo, snapshot e17ab8c4-efa6-41d3-9fb9-cf3b73698c6d:hex0j3). v3: produksi-1204/tirai-fase/tirai-the-fall-v3-statis.png + tirai-the-fall-v3-4dtk.mp4 (2026-12-11, cutout outline Dandolo 379x540 + judul font-only; latar kolase TETAP v2 atas koreksi Skipper 22:48); penempatan tirai THE FALL di plan BELUM diputuskan (asumsi mockup: awal segmen 4, sebelum V082) v4: produksi-1204/tirai-fase/tirai-the-fall-v4-statis.png + tirai-the-fall-v4-4dtk.mp4 (2026-12-11, format kartu judul: tanpa foreground, judul 90 px + 1204 32 px di tengah frame, quote Non nobis 2 baris, whoosh lembut; latar kolase TETAP v3); tirai Prolog / PRE FALL / POST FALL BELUM dibangun (rencana semalam 23:20: bangun sesudah v5, format v5). v5: produksi-1204/tirai-fase/tirai-the-fall-v5-statis.png + tirai-the-fall-v5-4dtk.mp4 (2026-12-11, koreksi 23:18+23:19+23:21: quote ITALIC 24 px + terjemahan Inggris 2 baris + atribusi \"Psalm 115:1\", label \"AI generated images\" saja opasitas 50%, judul 108 px + 1204 38 px, blok di-center (640,360); latar kolase TETAP v3). v6: produksi-1204/tirai-fase/tirai-the-fall-v6-statis.png + tirai-the-fall-v6-4dtk.mp4 (2026-12-12, keputusan Skipper 12 Des butir 4+5+8: quote masuk 0,4 dtk, keluar G5.1, tukar s30↔s70 + s44↔s71; penempatan sebelum V091). v2 Prolog/PRE FALL/POST FALL: produksi-1204/tirai-fase/tirai-prolog-v2-* + tirai-pre-fall-v2-* + tirai-post-fall-v2-* (2026-12-12, keputusan Skipper 12 Des butir 1-9: Prolog 4,0 dtk + tahun \"1198–1210\" + latar (a) 11 still, quote masuk 0,4 dtk, keluar G5.1 / Prolog memudar di tempat).",
+    "tertunda": "edit naskah + VO untuk jeda dramatis + SFX di pembuka fase (Skipper 2026-12-11 22:21)",
+    "quote_per_fase": {
+      "PROLOG": {
+        "teks": "Beati qui non viderunt et crediderunt",
+        "karakter": 37,
+        "sumber": "Yohanes 20:29 (Vulgata)",
+        "nyambung": "V002 Dandolo buta",
+        "tampil": "4 baris: Latin italic 1 baris + terjemahan Inggris 2 baris + atribusi 1 baris",
+        "font": "Latin: Alegreya Italic 24 px; terjemahan: Alegreya Sans Regular 20 px; atribusi: Alegreya Sans Regular 16 px",
+        "terjemahan": "\"Blessed are those who have not seen, / and yet have believed.\"",
+        "atribusi": "John 20:29"
+      },
+      "PRE FALL": {
+        "teks": "Quis custodiet ipsos custodes?",
+        "karakter": 30,
+        "sumber": "Juvenal, Satires VI",
+        "nyambung": "V032 Zara",
+        "tampil": "3 baris: Latin italic 1 baris + terjemahan Inggris 1 baris + atribusi 1 baris",
+        "font": "Latin: Alegreya Italic 24 px; terjemahan: Alegreya Sans Regular 20 px; atribusi: Alegreya Sans Regular 16 px",
+        "terjemahan": "\"Who will guard the guards themselves?\"",
+        "atribusi": "Juvenal, Satires VI"
+      },
+      "THE FALL": {
+        "teks": "Non nobis, Domine, non nobis, sed nomini tuo da gloriam",
+        "karakter": 57,
+        "sumber": "Mazmur 115:1 (Vulgata)",
+        "nyambung": "V082 penjarahan atas nama Tuhan",
+        "tampil": "5 baris: Latin italic 2 baris + terjemahan Inggris 2 baris + atribusi 1 baris",
+        "font": "Latin: Alegreya Italic 24 px; terjemahan: Alegreya Sans Regular 20 px; atribusi: Alegreya Sans Regular 16 px",
+        "terjemahan": "\"Not to us, O Lord, not to us, / but to Your name give glory.\"",
+        "atribusi": "Psalm 115:1"
+      },
+      "POST FALL": {
+        "teks": "Omnia mutantur, nihil interit",
+        "karakter": 28,
+        "sumber": "Ovidius, Metamorfosis XV.165",
+        "nyambung": "V012 \"a map remade\"",
+        "tampil": "3 baris: Latin italic 1 baris + terjemahan Inggris 1 baris + atribusi 1 baris",
+        "font": "Latin: Alegreya Italic 24 px; terjemahan: Alegreya Sans Regular 20 px; atribusi: Alegreya Sans Regular 16 px",
+        "terjemahan": "\"Everything changes, nothing perishes.\"",
+        "atribusi": "Ovid, Metamorphoses XV"
+      }
+    },
+    "aturan": [
+      "Beat tanpa tanggal ikut fase tirai yang menaunginya (Opus A); V083–V090 = PRE FALL.",
+      "Ubin ganda hanya untuk pasangan Prolog + fase sesuai tanggal cerita (Opus B); ubin yang sama tidak boleh di posisi grid yang sama di kedua tirai; tidak ada ubin ganda antar dua fase non-Prolog.",
+      "Subjek + tempat yang sama tidak boleh bersebelahan di satu kolase, sebaiknya kuadran berbeda (Opus F).",
+      "Lapis belakang DIKECUALIKAN dari aturan 30 dtk (Opus G4); aturan pengganti: still beat pertama sesudah tirai tidak boleh di ubin paling menonjol.",
+      "s40/s41 = PRE FALL; s43 DIKECUALIKAN (Opus C/D); s05/s12 masuk latar Prolog (Opus E).",
+      "Atribusi: \"Juvenal, Satires VI\" (samakan format); Mazmur penomoran modern (115:1), jangan campur dengan Vulgata (113:9).",
+      "Terjemahan Inggris harus buatan sendiri atau domain publik (KJV / Douay-Rheims), bukan NIV/ESV (Opus G5.3).",
+      "Pemilihan 20 ubin dari N kandidat: ambil sistematis urut kronologis (indeks round(i·N/20)) — PRE FALL 31→20, POST FALL 28→20.",
+      "Tanggal di luar rentang episode dijepit ke fase terdekat (sebelum 1198 → PRE FALL; sesudah 1210 → POST FALL); still what-if dikecualikan.",
+      "Prolog hanya 11 still → grid 4×3 (320×240) + 1 ubin lebar ganda s05 (640×240), tanpa pengulangan; varian (c) kolase seluruh episode dicatat sebagai varian, bukan definisi utama.",
+      "Keluar Prolog: memudar + mengecil di tempat (judul episode bukan nama fase); label \"PROLOG\" di kepala rel adalah urusan integrasi plan.",
+      "Ukur kontras label AI pada frame hasil render (ambang 4,5:1, teks ≥18 px, tampil sepanjang tirai) — opasitas 50% saja bukan ukuran. Terukur v1: Prolog 4,32:1, PRE FALL 4,37:1, POST FALL 4,48:1, THE FALL v5 4,56:1 (tetap 50% = koreksi Skipper 23:18, terbaca di mata).",
+      "Manifest tirai wajib mencatat waktu quote terlihat penuh (detik).",
+      "Baris tahun Prolog \"1198–1215\" (keputusan Skipper 2026-12-12 butir 3; ganti \"12 APRIL 1204\" dari 22:19).",
+      "Quote masuk 0,4 dtk di semua tirai (keputusan Skipper 2026-12-12 butir 4; 0,6 dtk lebih awal dari v5/v1 1,0 dtk) — quote terlihat penuh 2,3 dtk pada tirai 4,0 dtk.",
+      "Keluar G5.1 (keputusan Skipper 2026-12-12 butir 5): hanya nama fase yang terbang ke kepala rel (mengecil 0,22, 700 ms); tahun, quote, label memudar di tempat. Prolog: semua memudar + mengecil 0,94 di tempat.",
+      "THE FALL v6 (keputusan Skipper 2026-12-12 butir 8): tukar s30↔s70 (s13/s30 tidak lagi bersebelahan, aturan F) + tukar s44↔s71 (s44 pindah dari sudut kiri atas ke sudut kanan bawah, aturan G4)."
+    ]
+  }
+}

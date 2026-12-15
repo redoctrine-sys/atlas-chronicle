@@ -1,0 +1,4099 @@
+{
+  "proyek": "The World When Constantinople Fell (1198–1210)",
+  "format": "map-timeline",
+  "versi_skema": 2,
+  "versi_rencana": "segmen-06-v36-draft-v1",
+  "naskah": {
+    "berkas": "produksi-1204/naskah/naskah-1204-v3.6-padat.md",
+    "sha256": "e1a38f7aebaa3f6443f22641e37c047c16e5ae2f8767859a530271cc6a761cac",
+    "baris": [
+      "V136",
+      "V137",
+      "V137a",
+      "V138",
+      "V139",
+      "V140",
+      "V141",
+      "V142",
+      "V143",
+      "V144",
+      "V145",
+      "V146",
+      "V147",
+      "V148",
+      "V149",
+      "V150",
+      "V154",
+      "V149a",
+      "V159",
+      "V160",
+      "V161",
+      "V162",
+      "V163",
+      "V166",
+      "V167",
+      "V168",
+      "V169",
+      "V170"
+    ]
+  },
+  "perangkat": [],
+  "target_durasi": 177.989,
+  "durasi_bicara_dtk": 157.753,
+  "faktor_jeda": null,
+  "jeda_antar_baris_dtk": 0.637,
+  "fps": 30,
+  "rentang_bab": {
+    "I": [
+      "1198-01-01",
+      "1204-03-31"
+    ],
+    "II": [
+      "1204-01-01",
+      "1204-12-31"
+    ],
+    "III": [
+      "1205-01-01",
+      "1210-12-31"
+    ],
+    "LOMPAT-MAJU": [
+      "1198-01-01",
+      "1204-03-31"
+    ]
+  },
+  "shots": [
+    {
+      "id": "SH001",
+      "baris": [
+        "V136"
+      ],
+      "bab": "III.1",
+      "teks": "But for Baldwin and Dandolo, the victory of 1204 at Constantinople did not last a year.",
+      "jenis_beat": "ADEGAN",
+      "kelas": "ILUSTRASI-GENERATE",
+      "rute": "generate",
+      "klaim_narasi": "But for Baldwin and Dandolo, the victory of 1204 at Constantinople did not last a year.",
+      "bukti_visual": "Still panel Latin Push North ala Delacroix; Adrianople dikenali; tanpa wajah tokoh terlihat",
+      "durasi": 7.69,
+      "gerak": "kamera",
+      "peran_ritme": "biasa",
+      "metode": "GEMINI-GENERATE",
+      "pengeksekusi": "kowalski-browser",
+      "label_layar": "AI generated",
+      "brief": "Panel Latin Push North: But for Baldwin and Dandolo, the victory of 1204 at Constantinople did not last a year. — gaya Delacroix, Apr 1205, Adrianople; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+      "aset_ref": "s71-v137a-latin-ke-utara",
+      "benda_bergerak_utama": "crop Ken Burns pan_kanan atas still Latin Push North",
+      "keadaan_awal_akhir": "skala 1.05 → 1.09, fokus [0.45, 0.5]",
+      "wav": "vo-v36/V136.wav",
+      "durasi_wav_dtk": 7.053,
+      "onset_s": 0.08,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 0.0,
+      "t_selesai_s": 7.69,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": {
+        "id": "ev_054",
+        "direktori": 42,
+        "sumber_baris": "V136",
+        "baris": [
+          "V136",
+          "V137",
+          "V137a"
+        ],
+        "ticker": "Apr 1205",
+        "tanggal_presisi": "bulan",
+        "tanggal_sumber": "direktori#42",
+        "keluarga": "B",
+        "mode": "panel",
+        "polity_pihak": [
+          "latin-empire"
+        ],
+        "offset_s": 0.0,
+        "offset_sumber": "nol-kata-kunci-dtk",
+        "rel": {
+          "tanggal": "Apr 1205",
+          "teks": "Latin Push North",
+          "keluarga": "B",
+          "kilas_balik": false,
+          "lompat_maju": false
+        },
+        "pendamping_dari": null,
+        "panel": {
+          "aset": "s71-v137a-latin-ke-utara",
+          "judul": "Latin Push North",
+          "teks": "1205: the Latin Empire pushed north into Kaloyan's Bulgarian lands.",
+          "mode": "fakta",
+          "status_teks": "kartu-fakta",
+          "sumber_baris": "V136",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.45,
+              0.5
+            ],
+            "jenis": "pan_kanan",
+            "skala": [
+              1.05,
+              1.09
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tampil_dtk": 23.8,
+          "tahan_dtk": 12.0,
+          "fase_peta_dtk": 11.8,
+          "digabung_ke": null,
+          "masuk_s": 0.0,
+          "masuk_s_aktual": 0.0,
+          "sinkron_keputusan": "normal",
+          "s7_geser_dtk": 0.0,
+          "tunggu_dtk": 0.0
+        }
+      },
+      "mt": {
+        "event": "ev_054",
+        "ketuk": "panel",
+        "panel": {
+          "judul": "Latin Push North",
+          "teks": "1205: the Latin Empire pushed north into Kaloyan's Bulgarian lands.",
+          "mode": "fakta",
+          "sumber_baris": "V136",
+          "aset_ref": "s71-v137a-latin-ke-utara",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.45,
+              0.5
+            ],
+            "jenis": "pan_kanan",
+            "skala": [
+              1.05,
+              1.09
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tahan_dtk": 12.0,
+          "fase_peta_dtk": 11.8
+        },
+        "ticker": "Apr 1205",
+        "rel": {
+          "aktif": "ev_054",
+          "tampil": [
+            "ev_054"
+          ],
+          "keluarga": "B"
+        },
+        "polity_aktif": [
+          "latin-empire"
+        ],
+        "border_tampak": [
+          "latin-empire",
+          "second-bulgarian-empire",
+          "nicaean-empire"
+        ],
+        "k": {
+          "latin-empire": 1
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "battle",
+            "lokasi": "Adrianople",
+            "tag": "ADRIANOPLE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "gerak_durasi_s": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 0.0,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 210,
+          "cincin_denyut": true
+        },
+        "sfx_popup": true
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "But for Baldwin and Dandolo, the victory",
+              "of 1204 at Constantinople did not last"
+            ],
+            "mulai_s": 0.08,
+            "selesai_s": 5.987,
+            "karakter_per_detik": 13.2
+          },
+          {
+            "teks": [
+              "a year."
+            ],
+            "mulai_s": 6.053,
+            "selesai_s": 7.053,
+            "karakter_per_detik": 7.0
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH002",
+      "baris": [
+        "V137"
+      ],
+      "bab": "III.1",
+      "teks": "One year and a day after the city fell, its conquerors were broken.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "One year and a day after the city fell, its conquerors were broken.",
+      "bukti_visual": "Peta v4 Adrianople; panel Latin Push North tetap tampil; rel menyorot Latin Push North",
+      "durasi": 5.995,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di Adrianople",
+      "keadaan_awal_akhir": "peta Adrianople; panel Latin Push North tetap tampil",
+      "wav": "vo-v36/V137.wav",
+      "durasi_wav_dtk": 5.358,
+      "onset_s": 0.076,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 7.69,
+      "t_selesai_s": 13.685,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "Apr 1205",
+        "rel": {
+          "aktif": "ev_054",
+          "tampil": [
+            "ev_054"
+          ],
+          "keluarga": "B"
+        },
+        "polity_aktif": [
+          "latin-empire"
+        ],
+        "border_tampak": [
+          "latin-empire",
+          "second-bulgarian-empire",
+          "nicaean-empire"
+        ],
+        "k": {
+          "latin-empire": 1
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "battle",
+            "lokasi": "Adrianople",
+            "tag": "ADRIANOPLE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "gerak_durasi_s": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 7.69,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 210,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "One year and a day after the city fell,",
+              "its conquerors were broken."
+            ],
+            "mulai_s": 7.766,
+            "selesai_s": 13.048,
+            "karakter_per_detik": 12.5
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH003",
+      "baris": [
+        "V137a"
+      ],
+      "bab": "III.1",
+      "teks": "The new empire had pushed north — toward the lands of Kaloyan, king of the Bulgarians.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "The new empire had pushed north — toward the lands of Kaloyan, king of the Bulgarians.",
+      "bukti_visual": "Peta v4 Adrianople; panel Latin Push North tetap tampil; rel menyorot Latin Push North",
+      "durasi": 7.038,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di Adrianople",
+      "keadaan_awal_akhir": "peta Adrianople; panel Latin Push North tetap tampil",
+      "wav": "vo-v36/V137a.wav",
+      "durasi_wav_dtk": 6.401,
+      "onset_s": 0.081,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 13.685,
+      "t_selesai_s": 20.723,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "Apr 1205",
+        "rel": {
+          "aktif": "ev_054",
+          "tampil": [
+            "ev_054"
+          ],
+          "keluarga": "B"
+        },
+        "polity_aktif": [
+          "latin-empire",
+          "second-bulgarian-empire"
+        ],
+        "border_tampak": [
+          "latin-empire",
+          "second-bulgarian-empire",
+          "nicaean-empire"
+        ],
+        "k": {
+          "latin-empire": 1
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "battle",
+            "lokasi": "Adrianople",
+            "tag": "ADRIANOPLE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "gerak_durasi_s": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 13.685,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 210,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "The new empire had pushed north —",
+              "toward the lands of Kaloyan,"
+            ],
+            "mulai_s": 13.766,
+            "selesai_s": 18.266,
+            "karakter_per_detik": 13.6
+          },
+          {
+            "teks": [
+              "king of the Bulgarians."
+            ],
+            "mulai_s": 18.332,
+            "selesai_s": 20.086,
+            "karakter_per_detik": 13.1
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH004",
+      "baris": [
+        "V138"
+      ],
+      "bab": "III.1",
+      "teks": "On the fourteenth of April, 1205, at Adrianople, the Bulgarians broke the new emperor's army.",
+      "jenis_beat": "ADEGAN",
+      "kelas": "ILUSTRASI-GENERATE",
+      "rute": "generate",
+      "klaim_narasi": "On the fourteenth of April, 1205, at Adrianople, the Bulgarians broke the new emperor's army.",
+      "bukti_visual": "Still panel Adrianople ala Delacroix; Adrianople dikenali; tanpa wajah tokoh terlihat",
+      "durasi": 8.429,
+      "gerak": "kamera",
+      "peran_ritme": "biasa",
+      "metode": "GEMINI-GENERATE",
+      "pengeksekusi": "kowalski-browser",
+      "label_layar": "AI generated",
+      "brief": "Panel Adrianople: On the fourteenth of April, 1205, at Adrianople, the Bulgarians broke the new emperor's army. — gaya Delacroix, 14 Apr 1205, Adrianople; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+      "aset_ref": "s72-v138-adrianopel-1205",
+      "benda_bergerak_utama": "crop Ken Burns pull_out atas still Adrianople",
+      "keadaan_awal_akhir": "skala 1.09 → 1.04, fokus [0.55, 0.45]",
+      "wav": "vo-v36/V138.wav",
+      "durasi_wav_dtk": 7.792,
+      "onset_s": 0.09,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 20.723,
+      "t_selesai_s": 29.152,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": {
+        "id": "ev_055",
+        "direktori": 42,
+        "sumber_baris": "V138",
+        "baris": [
+          "V138",
+          "V139",
+          "V140"
+        ],
+        "ticker": "14 Apr 1205",
+        "tanggal_presisi": "hari",
+        "tanggal_sumber": "direktori#42",
+        "keluarga": "B",
+        "mode": "panel",
+        "polity_pihak": [
+          "second-bulgarian-empire",
+          "latin-empire"
+        ],
+        "offset_s": 3.2,
+        "offset_sumber": "estimasi-proporsional",
+        "rel": {
+          "tanggal": "14 Apr 1205",
+          "teks": "Adrianople",
+          "keluarga": "B",
+          "kilas_balik": false,
+          "lompat_maju": false
+        },
+        "pendamping_dari": null,
+        "panel": {
+          "aset": "s72-v138-adrianopel-1205",
+          "judul": "Adrianople",
+          "teks": "14 April 1205: Bulgarians broke the Latin army outside Adrianople.",
+          "mode": "fakta",
+          "status_teks": "kartu-fakta",
+          "sumber_baris": "V138",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.55,
+              0.45
+            ],
+            "jenis": "pull_out",
+            "skala": [
+              1.09,
+              1.04
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tampil_dtk": 20.4,
+          "tahan_dtk": 12.0,
+          "fase_peta_dtk": 8.4,
+          "digabung_ke": null,
+          "masuk_s": 23.813,
+          "masuk_s_aktual": 23.813,
+          "sinkron_keputusan": "normal",
+          "s7_geser_dtk": 0.0,
+          "tunggu_dtk": 0.0
+        }
+      },
+      "mt": {
+        "event": "ev_055",
+        "ketuk": "panel",
+        "panel": {
+          "judul": "Adrianople",
+          "teks": "14 April 1205: Bulgarians broke the Latin army outside Adrianople.",
+          "mode": "fakta",
+          "sumber_baris": "V138",
+          "aset_ref": "s72-v138-adrianopel-1205",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.55,
+              0.45
+            ],
+            "jenis": "pull_out",
+            "skala": [
+              1.09,
+              1.04
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tahan_dtk": 12.0,
+          "fase_peta_dtk": 8.4
+        },
+        "ticker": "14 Apr 1205",
+        "rel": {
+          "aktif": "ev_055",
+          "tampil": [
+            "ev_054",
+            "ev_055"
+          ],
+          "keluarga": "B"
+        },
+        "polity_aktif": [
+          "latin-empire",
+          "second-bulgarian-empire"
+        ],
+        "border_tampak": [
+          "latin-empire",
+          "second-bulgarian-empire",
+          "nicaean-empire"
+        ],
+        "k": {
+          "latin-empire": 1,
+          "second-bulgarian-empire": 1
+        },
+        "wash": {
+          "mulai_s": 20.723,
+          "durasi_dtk": 0.9,
+          "slug": "second-bulgarian-empire"
+        },
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "battle",
+            "lokasi": "Adrianople",
+            "tag": "ADRIANOPLE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [
+          {
+            "ev": "ev_054",
+            "lokasi": "Adrianople",
+            "tipe": "titik",
+            "tag": "ADRIANOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          }
+        ],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "gerak_durasi_s": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 20.723,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": true
+        },
+        "sfx_popup": true,
+        "nama_wajib": [
+          {
+            "jenis": "tag",
+            "nama": "Adrianople",
+            "tag": "ADRIANOPLE"
+          }
+        ]
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "On the fourteenth of April, 1205,",
+              "at Adrianople, the Bulgarians broke"
+            ],
+            "mulai_s": 20.813,
+            "selesai_s": 26.519,
+            "karakter_per_detik": 11.9
+          },
+          {
+            "teks": [
+              "the new emperor's army."
+            ],
+            "mulai_s": 26.585,
+            "selesai_s": 28.515,
+            "karakter_per_detik": 11.9
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH005",
+      "baris": [
+        "V139"
+      ],
+      "bab": "III.1",
+      "teks": "The Latins counted some three hundred knights. Villehardouin put the enemy at fifty-four thousand.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "The Latins counted some three hundred knights. Villehardouin put the enemy at fifty-four thousand.",
+      "bukti_visual": "Peta v4 Adrianople; panel Adrianople tetap tampil; rel menyorot Adrianople",
+      "durasi": 7.516,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di Adrianople",
+      "keadaan_awal_akhir": "peta Adrianople; panel Adrianople tetap tampil",
+      "wav": "vo-v36/V139.wav",
+      "durasi_wav_dtk": 6.879,
+      "onset_s": 0.087,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 29.152,
+      "t_selesai_s": 36.668,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "14 Apr 1205",
+        "rel": {
+          "aktif": "ev_055",
+          "tampil": [
+            "ev_054",
+            "ev_055"
+          ],
+          "keluarga": "B"
+        },
+        "polity_aktif": [
+          "latin-empire",
+          "second-bulgarian-empire"
+        ],
+        "border_tampak": [
+          "latin-empire",
+          "second-bulgarian-empire",
+          "nicaean-empire"
+        ],
+        "k": {
+          "latin-empire": 1,
+          "second-bulgarian-empire": 1
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "battle",
+            "lokasi": "Adrianople",
+            "tag": "ADRIANOPLE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [
+          {
+            "ev": "ev_054",
+            "lokasi": "Adrianople",
+            "tipe": "titik",
+            "tag": "ADRIANOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          }
+        ],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "gerak_durasi_s": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 29.152,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "The Latins counted some three hundred",
+              "knights. Villehardouin put the enemy"
+            ],
+            "mulai_s": 29.239,
+            "selesai_s": 34.354,
+            "karakter_per_detik": 14.3
+          },
+          {
+            "teks": [
+              "at fifty-four thousand."
+            ],
+            "mulai_s": 34.42,
+            "selesai_s": 36.031,
+            "karakter_per_detik": 14.3
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH006",
+      "baris": [
+        "V140"
+      ],
+      "bab": "III.1",
+      "teks": "The knights were almost all killed — among them Louis of Blois, who had taken the cross at Écry.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "The knights were almost all killed — among them Louis of Blois, who had taken the cross at Écry.",
+      "bukti_visual": "Peta v4 Adrianople; panel Adrianople tetap tampil; rel menyorot Adrianople",
+      "durasi": 7.647,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di Adrianople",
+      "keadaan_awal_akhir": "peta Adrianople; panel Adrianople tetap tampil",
+      "wav": "vo-v36/V140.wav",
+      "durasi_wav_dtk": 7.01,
+      "onset_s": 0.073,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 36.668,
+      "t_selesai_s": 44.315,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "14 Apr 1205",
+        "rel": {
+          "aktif": "ev_055",
+          "tampil": [
+            "ev_054",
+            "ev_055"
+          ],
+          "keluarga": "B"
+        },
+        "polity_aktif": [
+          "latin-empire",
+          "second-bulgarian-empire"
+        ],
+        "border_tampak": [
+          "latin-empire",
+          "second-bulgarian-empire",
+          "nicaean-empire"
+        ],
+        "k": {
+          "latin-empire": 1,
+          "second-bulgarian-empire": 1
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "battle",
+            "lokasi": "Adrianople",
+            "tag": "ADRIANOPLE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [
+          {
+            "ev": "ev_054",
+            "lokasi": "Adrianople",
+            "tipe": "titik",
+            "tag": "ADRIANOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          }
+        ],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "gerak_durasi_s": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 36.668,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "The knights were almost all killed —",
+              "among them Louis of Blois,"
+            ],
+            "mulai_s": 36.741,
+            "selesai_s": 41.222,
+            "karakter_per_detik": 13.8
+          },
+          {
+            "teks": [
+              "who had taken the cross at Écry."
+            ],
+            "mulai_s": 41.288,
+            "selesai_s": 43.678,
+            "karakter_per_detik": 13.4
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH007",
+      "baris": [
+        "V141"
+      ],
+      "bab": "III.1",
+      "teks": "Baldwin was taken prisoner — by Kaloyan himself.",
+      "jenis_beat": "TOKOH",
+      "kelas": "ILUSTRASI-GENERATE",
+      "rute": "generate",
+      "klaim_narasi": "Baldwin was taken prisoner — by Kaloyan himself.",
+      "bukti_visual": "Still panel Baldwin Captive ala Delacroix; Tarnovo dikenali; tanpa wajah tokoh terlihat",
+      "durasi": 4.342,
+      "gerak": "kamera",
+      "peran_ritme": "biasa",
+      "metode": "GEMINI-GENERATE",
+      "pengeksekusi": "kowalski-browser",
+      "label_layar": "AI generated",
+      "brief": "Panel Baldwin Captive: Baldwin was taken prisoner — by Kaloyan himself. — gaya Delacroix, 1205, Tarnovo; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+      "aset_ref": "s73-v143-baldwin-tarnovo",
+      "benda_bergerak_utama": "crop Ken Burns pan_atas atas still Baldwin Captive",
+      "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.55]",
+      "wav": "vo-v36/V141.wav",
+      "durasi_wav_dtk": 3.705,
+      "onset_s": 0.082,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 44.315,
+      "t_selesai_s": 48.657,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": {
+        "id": "ev_056",
+        "direktori": 42,
+        "sumber_baris": "V141",
+        "baris": [
+          "V141",
+          "V142",
+          "V143",
+          "V144"
+        ],
+        "ticker": "1205",
+        "tanggal_presisi": "tahun",
+        "tanggal_sumber": "direktori#42",
+        "keluarga": "B",
+        "mode": "panel",
+        "polity_pihak": [
+          "second-bulgarian-empire"
+        ],
+        "offset_s": 0.0,
+        "offset_sumber": "nol-kata-kunci-dtk",
+        "rel": {
+          "tanggal": "1205",
+          "teks": "Baldwin Captive",
+          "keluarga": "B",
+          "kilas_balik": false,
+          "lompat_maju": false
+        },
+        "pendamping_dari": null,
+        "panel": {
+          "aset": "s73-v143-baldwin-tarnovo",
+          "judul": "Baldwin Captive",
+          "teks": "Baldwin, emperor for eleven months, died a prisoner at Tarnovo.",
+          "mode": "fakta",
+          "status_teks": "kartu-fakta",
+          "sumber_baris": "V141",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.55
+            ],
+            "jenis": "pan_atas",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tampil_dtk": 23.4,
+          "tahan_dtk": 12.0,
+          "fase_peta_dtk": 11.4,
+          "digabung_ke": null,
+          "masuk_s": 44.197,
+          "masuk_s_aktual": 44.197,
+          "sinkron_keputusan": "normal",
+          "s7_geser_dtk": 0.0,
+          "tunggu_dtk": 0.0
+        }
+      },
+      "mt": {
+        "event": "ev_056",
+        "ketuk": "panel",
+        "panel": {
+          "judul": "Baldwin Captive",
+          "teks": "Baldwin, emperor for eleven months, died a prisoner at Tarnovo.",
+          "mode": "fakta",
+          "sumber_baris": "V141",
+          "aset_ref": "s73-v143-baldwin-tarnovo",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.55
+            ],
+            "jenis": "pan_atas",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tahan_dtk": 12.0,
+          "fase_peta_dtk": 11.4
+        },
+        "ticker": "1205",
+        "rel": {
+          "aktif": "ev_056",
+          "tampil": [
+            "ev_054",
+            "ev_055",
+            "ev_056"
+          ],
+          "keluarga": "B"
+        },
+        "polity_aktif": [
+          "second-bulgarian-empire"
+        ],
+        "border_tampak": [
+          "latin-empire",
+          "second-bulgarian-empire",
+          "nicaean-empire"
+        ],
+        "k": {
+          "latin-empire": 1,
+          "second-bulgarian-empire": 1
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "Tarnovo",
+            "tag": "TARNOVO",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [
+          {
+            "ev": "ev_055",
+            "lokasi": "Adrianople",
+            "tipe": "titik",
+            "tag": "ADRIANOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_054",
+            "lokasi": "Adrianople",
+            "tipe": "titik",
+            "tag": "ADRIANOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          }
+        ],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "gerak_durasi_s": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 44.315,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": true
+        },
+        "sfx_popup": true
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "Baldwin was taken prisoner —",
+              "by Kaloyan himself."
+            ],
+            "mulai_s": 44.397,
+            "selesai_s": 48.02,
+            "karakter_per_detik": 13.0
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH008",
+      "baris": [
+        "V142"
+      ],
+      "bab": "III.1",
+      "teks": "He had been emperor for eleven months.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "He had been emperor for eleven months.",
+      "bukti_visual": "Peta v4 Tarnovo; panel Baldwin Captive tetap tampil; rel menyorot Baldwin Captive",
+      "durasi": 3.821,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di Tarnovo",
+      "keadaan_awal_akhir": "peta Tarnovo; panel Baldwin Captive tetap tampil",
+      "wav": "vo-v36/V142.wav",
+      "durasi_wav_dtk": 3.184,
+      "onset_s": 0.088,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 48.657,
+      "t_selesai_s": 52.478,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "1205",
+        "rel": {
+          "aktif": "ev_056",
+          "tampil": [
+            "ev_054",
+            "ev_055",
+            "ev_056"
+          ],
+          "keluarga": "B"
+        },
+        "polity_aktif": [
+          "second-bulgarian-empire"
+        ],
+        "border_tampak": [
+          "latin-empire",
+          "second-bulgarian-empire",
+          "nicaean-empire"
+        ],
+        "k": {
+          "latin-empire": 1,
+          "second-bulgarian-empire": 1
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "Tarnovo",
+            "tag": "TARNOVO",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [
+          {
+            "ev": "ev_055",
+            "lokasi": "Adrianople",
+            "tipe": "titik",
+            "tag": "ADRIANOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_054",
+            "lokasi": "Adrianople",
+            "tipe": "titik",
+            "tag": "ADRIANOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          }
+        ],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "gerak_durasi_s": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 48.657,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "He had been emperor for eleven months."
+            ],
+            "mulai_s": 48.745,
+            "selesai_s": 51.841,
+            "karakter_per_detik": 12.3
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH009",
+      "baris": [
+        "V143"
+      ],
+      "bab": "III.1",
+      "teks": "He was held in a tower at Tarnovo, the Bulgarian capital.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "He was held in a tower at Tarnovo, the Bulgarian capital.",
+      "bukti_visual": "Peta v4 Tarnovo; panel Baldwin Captive tetap tampil; rel menyorot Baldwin Captive",
+      "durasi": 4.995,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di Tarnovo",
+      "keadaan_awal_akhir": "peta Tarnovo; panel Baldwin Captive tetap tampil",
+      "wav": "vo-v36/V143.wav",
+      "durasi_wav_dtk": 4.358,
+      "onset_s": 0.096,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 52.478,
+      "t_selesai_s": 57.473,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "1205",
+        "rel": {
+          "aktif": "ev_056",
+          "tampil": [
+            "ev_054",
+            "ev_055",
+            "ev_056"
+          ],
+          "keluarga": "B"
+        },
+        "polity_aktif": [
+          "second-bulgarian-empire"
+        ],
+        "border_tampak": [
+          "latin-empire",
+          "second-bulgarian-empire",
+          "nicaean-empire"
+        ],
+        "k": {
+          "latin-empire": 1,
+          "second-bulgarian-empire": 1
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "Tarnovo",
+            "tag": "TARNOVO",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [
+          {
+            "ev": "ev_055",
+            "lokasi": "Adrianople",
+            "tipe": "titik",
+            "tag": "ADRIANOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_054",
+            "lokasi": "Adrianople",
+            "tipe": "titik",
+            "tag": "ADRIANOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          }
+        ],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "gerak_durasi_s": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 52.478,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false,
+        "nama_wajib": [
+          {
+            "jenis": "tag",
+            "nama": "Tarnovo",
+            "tag": "TARNOVO"
+          }
+        ]
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "He was held in a tower at Tarnovo,",
+              "the Bulgarian capital."
+            ],
+            "mulai_s": 52.574,
+            "selesai_s": 56.836,
+            "karakter_per_detik": 13.1
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH010",
+      "baris": [
+        "V144"
+      ],
+      "bab": "III.1",
+      "teks": "He died in captivity, about 1205. How he died is not known — one account says his skull was made into a drinking cup.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "He died in captivity, about 1205. How he died is not known — one account says his skull was made into a drinking cup.",
+      "bukti_visual": "Peta v4 Tarnovo; panel Baldwin Captive tetap tampil; rel menyorot Baldwin Captive",
+      "durasi": 10.212,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di Tarnovo",
+      "keadaan_awal_akhir": "peta Tarnovo; panel Baldwin Captive tetap tampil",
+      "wav": "vo-v36/V144.wav",
+      "durasi_wav_dtk": 9.575,
+      "onset_s": 0.09,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 57.473,
+      "t_selesai_s": 67.685,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "1205",
+        "rel": {
+          "aktif": "ev_056",
+          "tampil": [
+            "ev_054",
+            "ev_055",
+            "ev_056"
+          ],
+          "keluarga": "B"
+        },
+        "polity_aktif": [
+          "second-bulgarian-empire"
+        ],
+        "border_tampak": [
+          "latin-empire",
+          "second-bulgarian-empire",
+          "nicaean-empire"
+        ],
+        "k": {
+          "latin-empire": 1,
+          "second-bulgarian-empire": 1
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "Tarnovo",
+            "tag": "TARNOVO",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [
+          {
+            "ev": "ev_055",
+            "lokasi": "Adrianople",
+            "tipe": "titik",
+            "tag": "ADRIANOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_054",
+            "lokasi": "Adrianople",
+            "tipe": "titik",
+            "tag": "ADRIANOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          }
+        ],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "gerak_durasi_s": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 57.473,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "He died in captivity, about 1205.",
+              "How he died is not known — one"
+            ],
+            "mulai_s": 57.563,
+            "selesai_s": 62.693,
+            "karakter_per_detik": 12.3
+          },
+          {
+            "teks": [
+              "account says his skull",
+              "was made into a drinking cup."
+            ],
+            "mulai_s": 62.759,
+            "selesai_s": 67.048,
+            "karakter_per_detik": 11.9
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH011",
+      "baris": [
+        "V145"
+      ],
+      "bab": "III.1",
+      "teks": "Dandolo was with the army — and he came back with the retreat.",
+      "jenis_beat": "TOKOH",
+      "kelas": "ILUSTRASI-GENERATE",
+      "rute": "generate",
+      "klaim_narasi": "Dandolo was with the army — and he came back with the retreat.",
+      "bukti_visual": "Still panel Dandolo Dies ala Delacroix; Constantinople dikenali; tanpa wajah tokoh terlihat",
+      "durasi": 5.125,
+      "gerak": "kamera",
+      "peran_ritme": "biasa",
+      "metode": "GEMINI-GENERATE",
+      "pengeksekusi": "kowalski-browser",
+      "label_layar": "AI generated",
+      "brief": "Panel Dandolo Dies: Dandolo was with the army — and he came back with the retreat. — gaya Delacroix, 1205, Constantinople; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+      "aset_ref": "s74-v147-dandolo-hagia-sophia",
+      "benda_bergerak_utama": "crop Ken Burns push_in atas still Dandolo Dies",
+      "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.45]",
+      "wav": "vo-v36/V145.wav",
+      "durasi_wav_dtk": 4.488,
+      "onset_s": 0.078,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 67.685,
+      "t_selesai_s": 72.81,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": {
+        "id": "ev_057",
+        "direktori": 44,
+        "sumber_baris": "V145",
+        "baris": [
+          "V145",
+          "V146",
+          "V147",
+          "V148",
+          "V149"
+        ],
+        "ticker": "1205",
+        "tanggal_presisi": "tahun",
+        "tanggal_sumber": "direktori#44",
+        "keluarga": "B",
+        "mode": "panel",
+        "polity_pihak": [
+          "latin-empire"
+        ],
+        "offset_s": 0.0,
+        "offset_sumber": "nol-kata-kunci-dtk",
+        "rel": {
+          "tanggal": "1205",
+          "teks": "Dandolo Dies",
+          "keluarga": "B",
+          "kilas_balik": false,
+          "lompat_maju": false
+        },
+        "pendamping_dari": null,
+        "panel": {
+          "aset": "s74-v147-dandolo-hagia-sophia",
+          "judul": "Dandolo Dies",
+          "teks": "1205: Dandolo died in Constantinople and was buried in Hagia Sophia.",
+          "mode": "fakta",
+          "status_teks": "kartu-fakta",
+          "sumber_baris": "V145",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.45
+            ],
+            "jenis": "push_in",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tampil_dtk": 25.5,
+          "tahan_dtk": 12.0,
+          "fase_peta_dtk": 13.5,
+          "digabung_ke": null,
+          "masuk_s": 67.563,
+          "masuk_s_aktual": 67.563,
+          "sinkron_keputusan": "normal",
+          "s7_geser_dtk": 0.0,
+          "tunggu_dtk": 0.0
+        }
+      },
+      "mt": {
+        "event": "ev_057",
+        "ketuk": "panel",
+        "panel": {
+          "judul": "Dandolo Dies",
+          "teks": "1205: Dandolo died in Constantinople and was buried in Hagia Sophia.",
+          "mode": "fakta",
+          "sumber_baris": "V145",
+          "aset_ref": "s74-v147-dandolo-hagia-sophia",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.45
+            ],
+            "jenis": "push_in",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tahan_dtk": 12.0,
+          "fase_peta_dtk": 13.5
+        },
+        "ticker": "1205",
+        "rel": {
+          "aktif": "ev_057",
+          "tampil": [
+            "ev_054",
+            "ev_055",
+            "ev_056",
+            "ev_057"
+          ],
+          "keluarga": "B"
+        },
+        "polity_aktif": [
+          "latin-empire"
+        ],
+        "border_tampak": [
+          "latin-empire",
+          "second-bulgarian-empire",
+          "nicaean-empire"
+        ],
+        "k": {
+          "latin-empire": 1,
+          "second-bulgarian-empire": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "Constantinople",
+            "tag": "CONSTANTINOPLE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [
+          {
+            "ev": "ev_056",
+            "lokasi": "Tarnovo",
+            "tipe": "titik",
+            "tag": "TARNOVO",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_055",
+            "lokasi": "Adrianople",
+            "tipe": "titik",
+            "tag": "ADRIANOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_054",
+            "lokasi": "Adrianople",
+            "tipe": "titik",
+            "tag": "ADRIANOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          }
+        ],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "gerak_durasi_s": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 67.685,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 210,
+          "cincin_denyut": true
+        },
+        "sfx_popup": true
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "Dandolo was with the army —",
+              "and he came back with the retreat."
+            ],
+            "mulai_s": 67.763,
+            "selesai_s": 72.173,
+            "karakter_per_detik": 13.8
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH012",
+      "baris": [
+        "V146"
+      ],
+      "bab": "III.1",
+      "teks": "He died in Constantinople, in 1205.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "He died in Constantinople, in 1205.",
+      "bukti_visual": "Peta v4 Constantinople; panel Dandolo Dies tetap tampil; rel menyorot Dandolo Dies",
+      "durasi": 4.299,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di Constantinople",
+      "keadaan_awal_akhir": "peta Constantinople; panel Dandolo Dies tetap tampil",
+      "wav": "vo-v36/V146.wav",
+      "durasi_wav_dtk": 3.662,
+      "onset_s": 0.114,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 72.81,
+      "t_selesai_s": 77.109,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "1205",
+        "rel": {
+          "aktif": "ev_057",
+          "tampil": [
+            "ev_054",
+            "ev_055",
+            "ev_056",
+            "ev_057"
+          ],
+          "keluarga": "B"
+        },
+        "polity_aktif": [
+          "latin-empire"
+        ],
+        "border_tampak": [
+          "latin-empire",
+          "second-bulgarian-empire",
+          "nicaean-empire"
+        ],
+        "k": {
+          "latin-empire": 1,
+          "second-bulgarian-empire": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "Constantinople",
+            "tag": "CONSTANTINOPLE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [
+          {
+            "ev": "ev_056",
+            "lokasi": "Tarnovo",
+            "tipe": "titik",
+            "tag": "TARNOVO",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_055",
+            "lokasi": "Adrianople",
+            "tipe": "titik",
+            "tag": "ADRIANOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_054",
+            "lokasi": "Adrianople",
+            "tipe": "titik",
+            "tag": "ADRIANOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          }
+        ],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "gerak_durasi_s": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 72.81,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 210,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "He died in Constantinople, in 1205."
+            ],
+            "mulai_s": 72.924,
+            "selesai_s": 76.472,
+            "karakter_per_detik": 9.9
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH013",
+      "baris": [
+        "V147"
+      ],
+      "bab": "III.1",
+      "teks": "He was buried in the Hagia Sophia.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "He was buried in the Hagia Sophia.",
+      "bukti_visual": "Peta v4 Constantinople; panel Dandolo Dies tetap tampil; rel menyorot Dandolo Dies",
+      "durasi": 3.56,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di Constantinople",
+      "keadaan_awal_akhir": "peta Constantinople; panel Dandolo Dies tetap tampil",
+      "wav": "vo-v36/V147.wav",
+      "durasi_wav_dtk": 2.923,
+      "onset_s": 0.088,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 77.109,
+      "t_selesai_s": 80.669,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "1205",
+        "rel": {
+          "aktif": "ev_057",
+          "tampil": [
+            "ev_054",
+            "ev_055",
+            "ev_056",
+            "ev_057"
+          ],
+          "keluarga": "B"
+        },
+        "polity_aktif": [
+          "latin-empire"
+        ],
+        "border_tampak": [
+          "latin-empire",
+          "second-bulgarian-empire",
+          "nicaean-empire"
+        ],
+        "k": {
+          "latin-empire": 1,
+          "second-bulgarian-empire": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "Constantinople",
+            "tag": "CONSTANTINOPLE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [
+          {
+            "ev": "ev_056",
+            "lokasi": "Tarnovo",
+            "tipe": "titik",
+            "tag": "TARNOVO",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_055",
+            "lokasi": "Adrianople",
+            "tipe": "titik",
+            "tag": "ADRIANOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_054",
+            "lokasi": "Adrianople",
+            "tipe": "titik",
+            "tag": "ADRIANOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          }
+        ],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "gerak_durasi_s": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 77.109,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 210,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "He was buried in the Hagia Sophia."
+            ],
+            "mulai_s": 77.197,
+            "selesai_s": 80.032,
+            "karakter_per_detik": 12.0
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH014",
+      "baris": [
+        "V148"
+      ],
+      "bab": "III.1",
+      "teks": "He had taken the city in his nineties — and he died in it, in his nineties.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "He had taken the city in his nineties — and he died in it, in his nineties.",
+      "bukti_visual": "Peta v4 Constantinople; panel Dandolo Dies tetap tampil; rel menyorot Dandolo Dies",
+      "durasi": 5.995,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di Constantinople",
+      "keadaan_awal_akhir": "peta Constantinople; panel Dandolo Dies tetap tampil",
+      "wav": "vo-v36/V148.wav",
+      "durasi_wav_dtk": 5.358,
+      "onset_s": 0.111,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 80.669,
+      "t_selesai_s": 86.664,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "1205",
+        "rel": {
+          "aktif": "ev_057",
+          "tampil": [
+            "ev_054",
+            "ev_055",
+            "ev_056",
+            "ev_057"
+          ],
+          "keluarga": "B"
+        },
+        "polity_aktif": [
+          "latin-empire"
+        ],
+        "border_tampak": [
+          "latin-empire",
+          "second-bulgarian-empire",
+          "nicaean-empire"
+        ],
+        "k": {
+          "latin-empire": 1,
+          "second-bulgarian-empire": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "Constantinople",
+            "tag": "CONSTANTINOPLE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [
+          {
+            "ev": "ev_056",
+            "lokasi": "Tarnovo",
+            "tipe": "titik",
+            "tag": "TARNOVO",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_055",
+            "lokasi": "Adrianople",
+            "tipe": "titik",
+            "tag": "ADRIANOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_054",
+            "lokasi": "Adrianople",
+            "tipe": "titik",
+            "tag": "ADRIANOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          }
+        ],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "gerak_durasi_s": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 80.669,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 210,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "He had taken the city in his nineties —",
+              "and he died in it, in his nineties."
+            ],
+            "mulai_s": 80.78,
+            "selesai_s": 86.027,
+            "karakter_per_detik": 14.1
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH015",
+      "baris": [
+        "V149"
+      ],
+      "bab": "III.1",
+      "teks": "The victory of 1204 had cost its makers everything.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "The victory of 1204 had cost its makers everything.",
+      "bukti_visual": "Peta v4 Constantinople; panel Dandolo Dies tetap tampil; rel menyorot Dandolo Dies",
+      "durasi": 5.299,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di Constantinople",
+      "keadaan_awal_akhir": "peta Constantinople; panel Dandolo Dies tetap tampil",
+      "wav": "vo-v36/V149.wav",
+      "durasi_wav_dtk": 4.662,
+      "onset_s": 0.079,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 86.664,
+      "t_selesai_s": 91.963,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "1205",
+        "rel": {
+          "aktif": "ev_057",
+          "tampil": [
+            "ev_054",
+            "ev_055",
+            "ev_056",
+            "ev_057"
+          ],
+          "keluarga": "B"
+        },
+        "polity_aktif": [
+          "latin-empire"
+        ],
+        "border_tampak": [
+          "latin-empire",
+          "second-bulgarian-empire",
+          "nicaean-empire"
+        ],
+        "k": {
+          "latin-empire": 1,
+          "second-bulgarian-empire": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "Constantinople",
+            "tag": "CONSTANTINOPLE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [
+          {
+            "ev": "ev_056",
+            "lokasi": "Tarnovo",
+            "tipe": "titik",
+            "tag": "TARNOVO",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_055",
+            "lokasi": "Adrianople",
+            "tipe": "titik",
+            "tag": "ADRIANOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_054",
+            "lokasi": "Adrianople",
+            "tipe": "titik",
+            "tag": "ADRIANOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          }
+        ],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "gerak_durasi_s": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 86.664,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 210,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "The victory of 1204 had cost",
+              "its makers everything."
+            ],
+            "mulai_s": 86.743,
+            "selesai_s": 91.326,
+            "karakter_per_detik": 10.9
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH016",
+      "baris": [
+        "V150"
+      ],
+      "bab": "III.1",
+      "teks": "Elsewhere, in 1205, the Greeks in exile built states of their own — at Nicaea, under Theodore Laskaris.",
+      "jenis_beat": "ADEGAN",
+      "kelas": "ILUSTRASI-GENERATE",
+      "rute": "generate",
+      "klaim_narasi": "Elsewhere, in 1205, the Greeks in exile built states of their own — at Nicaea, under Theodore Laskaris.",
+      "bukti_visual": "Still panel Nicaea ala Delacroix; Nicaea dikenali; tanpa wajah tokoh terlihat",
+      "durasi": 10.021,
+      "gerak": "kamera",
+      "peran_ritme": "biasa",
+      "metode": "GEMINI-GENERATE",
+      "pengeksekusi": "kowalski-browser",
+      "label_layar": "AI generated",
+      "brief": "Panel Nicaea: Elsewhere, in 1205, the Greeks in exile built states of their own — at Nicaea, under Theodore Laskaris. — gaya Delacroix, 1205, Nicaea; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+      "aset_ref": "s86-v153-nicaea-kota-tembok",
+      "benda_bergerak_utama": "crop Ken Burns pan_kanan atas still Nicaea",
+      "keadaan_awal_akhir": "skala 1.05 → 1.09, fokus [0.5, 0.5]",
+      "wav": "vo-v36/V150.wav",
+      "durasi_wav_dtk": 8.184,
+      "onset_s": 0.099,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 91.963,
+      "t_selesai_s": 101.984,
+      "jeda_pra_vo_dtk": 1.2,
+      "event": {
+        "id": "ev_058",
+        "direktori": null,
+        "sumber_baris": "V150",
+        "baris": [
+          "V150",
+          "V154",
+          "V149a"
+        ],
+        "ticker": "1205",
+        "tanggal_presisi": "tahun",
+        "tanggal_sumber": "naskah V150",
+        "keluarga": "B",
+        "mode": "panel",
+        "polity_pihak": [
+          "nicaean-empire"
+        ],
+        "offset_s": 0.0,
+        "offset_sumber": "nol-kata-kunci-dtk",
+        "rel": {
+          "tanggal": "1205",
+          "teks": "Nicaea",
+          "keluarga": "B",
+          "kilas_balik": false,
+          "lompat_maju": false
+        },
+        "pendamping_dari": null,
+        "panel": {
+          "aset": "s86-v153-nicaea-kota-tembok",
+          "judul": "Nicaea",
+          "teks": "1205: Theodore Laskaris took the imperial title at Nicaea; he was crowned in 1208.",
+          "mode": "fakta",
+          "status_teks": "kartu-fakta",
+          "sumber_baris": "V150",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.5
+            ],
+            "jenis": "pan_kanan",
+            "skala": [
+              1.05,
+              1.09
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tampil_dtk": 24.0,
+          "tahan_dtk": 14.438,
+          "fase_peta_dtk": 9.562,
+          "digabung_ke": null,
+          "masuk_s": 93.062,
+          "masuk_s_aktual": 93.062,
+          "sinkron_keputusan": "normal",
+          "s7_geser_dtk": 0.0,
+          "tunggu_dtk": 0.0
+        }
+      },
+      "mt": {
+        "event": "ev_058",
+        "ketuk": "panel",
+        "panel": {
+          "judul": "Nicaea",
+          "teks": "1205: Theodore Laskaris took the imperial title at Nicaea; he was crowned in 1208.",
+          "mode": "fakta",
+          "sumber_baris": "V150",
+          "aset_ref": "s86-v153-nicaea-kota-tembok",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.5
+            ],
+            "jenis": "pan_kanan",
+            "skala": [
+              1.05,
+              1.09
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tahan_dtk": 14.438,
+          "fase_peta_dtk": 9.562
+        },
+        "ticker": "1205",
+        "rel": {
+          "aktif": "ev_058",
+          "tampil": [
+            "ev_054",
+            "ev_055",
+            "ev_056",
+            "ev_057",
+            "ev_058"
+          ],
+          "keluarga": "B"
+        },
+        "polity_aktif": [
+          "nicaean-empire"
+        ],
+        "border_tampak": [
+          "nicaean-empire",
+          "latin-empire",
+          "second-bulgarian-empire"
+        ],
+        "k": {
+          "nicaean-empire": 1,
+          "latin-empire": 0.45
+        },
+        "wash": {
+          "mulai_s": 91.963,
+          "durasi_dtk": 0.9,
+          "slug": "nicaean-empire"
+        },
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "Nicaea",
+            "tag": "NICAEA",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "gerak_durasi_s": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 91.963,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": true
+        },
+        "sfx_popup": true,
+        "nama_wajib": [
+          {
+            "jenis": "tag",
+            "nama": "Nicaea",
+            "tag": "NICAEA"
+          }
+        ]
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "Elsewhere, in 1205, the Greeks in exile",
+              "built states of their own — at Nicaea,"
+            ],
+            "mulai_s": 93.262,
+            "selesai_s": 99.337,
+            "karakter_per_detik": 12.7
+          },
+          {
+            "teks": [
+              "under Theodore Laskaris."
+            ],
+            "mulai_s": 99.403,
+            "selesai_s": 101.347,
+            "karakter_per_detik": 12.3
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null,
+      "jeda_alasan": "transit_z"
+    },
+    {
+      "id": "SH017",
+      "baris": [
+        "V154"
+      ],
+      "bab": "III.1",
+      "teks": "From Nicaea, the Greeks would one day take Constantinople back.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "From Nicaea, the Greeks would one day take Constantinople back.",
+      "bukti_visual": "Peta v4 Nicaea; panel Nicaea tetap tampil; rel menyorot Nicaea",
+      "durasi": 5.516,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di Nicaea",
+      "keadaan_awal_akhir": "peta Nicaea; panel Nicaea tetap tampil",
+      "wav": "vo-v36/V154.wav",
+      "durasi_wav_dtk": 4.879,
+      "onset_s": 0.089,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 101.984,
+      "t_selesai_s": 107.5,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "1205",
+        "rel": {
+          "aktif": "ev_058",
+          "tampil": [
+            "ev_054",
+            "ev_055",
+            "ev_056",
+            "ev_057",
+            "ev_058"
+          ],
+          "keluarga": "B"
+        },
+        "polity_aktif": [
+          "nicaean-empire"
+        ],
+        "border_tampak": [
+          "nicaean-empire",
+          "latin-empire",
+          "second-bulgarian-empire"
+        ],
+        "k": {
+          "nicaean-empire": 1,
+          "latin-empire": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "Nicaea",
+            "tag": "NICAEA",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "gerak_durasi_s": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 101.984,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "From Nicaea, the Greeks would one",
+              "day take Constantinople back."
+            ],
+            "mulai_s": 102.073,
+            "selesai_s": 106.863,
+            "karakter_per_detik": 12.9
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH018",
+      "baris": [
+        "V149a"
+      ],
+      "bab": "III.1",
+      "teks": "In the west, the victory was consuming its makers. On the steppe, the next power was finishing its own war.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "In the west, the victory was consuming its makers. On the steppe, the next power was finishing its own war.",
+      "bukti_visual": "Peta v4 Nicaea; panel Nicaea tetap tampil; rel menyorot Nicaea",
+      "durasi": 8.516,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di Nicaea",
+      "keadaan_awal_akhir": "peta Nicaea; panel Nicaea tetap tampil",
+      "wav": "vo-v36/V149a.wav",
+      "durasi_wav_dtk": 7.879,
+      "onset_s": 0.109,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 107.5,
+      "t_selesai_s": 116.016,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "1205",
+        "rel": {
+          "aktif": "ev_058",
+          "tampil": [
+            "ev_054",
+            "ev_055",
+            "ev_056",
+            "ev_057",
+            "ev_058"
+          ],
+          "keluarga": "B"
+        },
+        "polity_aktif": [
+          "nicaean-empire"
+        ],
+        "border_tampak": [
+          "nicaean-empire",
+          "latin-empire",
+          "second-bulgarian-empire"
+        ],
+        "k": {
+          "nicaean-empire": 0.45,
+          "latin-empire": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "Nicaea",
+            "tag": "NICAEA",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "gerak_durasi_s": 4.0,
+          "transit_z": 1.4,
+          "transit_durasi_s": 4.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 111.364,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "In the west, the victory was consuming",
+              "its makers. On the steppe,"
+            ],
+            "mulai_s": 107.609,
+            "selesai_s": 112.305,
+            "karakter_per_detik": 13.6
+          },
+          {
+            "teks": [
+              "the next power was finishing its own war."
+            ],
+            "mulai_s": 112.371,
+            "selesai_s": 115.379,
+            "karakter_per_detik": 13.6
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH019",
+      "baris": [
+        "V159"
+      ],
+      "bab": "III.3",
+      "teks": "On the steppe, in 1205, one rival remained: Jamukha, Temujin's old friend.",
+      "jenis_beat": "ADEGAN",
+      "kelas": "ILUSTRASI-GENERATE",
+      "rute": "generate",
+      "klaim_narasi": "On the steppe, in 1205, one rival remained: Jamukha, Temujin's old friend.",
+      "bukti_visual": "Still panel Jamukha Executed ala Delacroix; the steppe dikenali; tanpa wajah tokoh terlihat",
+      "durasi": 8.847,
+      "gerak": "kamera",
+      "peran_ritme": "biasa",
+      "metode": "GEMINI-GENERATE",
+      "pengeksekusi": "kowalski-browser",
+      "label_layar": "AI generated",
+      "brief": "Panel Jamukha Executed: On the steppe, in 1205, one rival remained: Jamukha, Temujin's old friend. — gaya Delacroix, 1205, the steppe; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+      "aset_ref": "s88-v159-jamukha-di-hadapan-temujin",
+      "benda_bergerak_utama": "crop Ken Burns pan_kanan atas still Jamukha Executed",
+      "keadaan_awal_akhir": "skala 1.05 → 1.09, fokus [0.45, 0.5]",
+      "wav": "vo-v36/V159.wav",
+      "durasi_wav_dtk": 7.01,
+      "onset_s": 0.088,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 116.016,
+      "t_selesai_s": 124.863,
+      "jeda_pra_vo_dtk": 1.2,
+      "event": {
+        "id": "ev_059",
+        "direktori": null,
+        "sumber_baris": "V159",
+        "baris": [
+          "V159",
+          "V160",
+          "V161",
+          "V162",
+          "V163"
+        ],
+        "ticker": "1205",
+        "tanggal_presisi": "tahun",
+        "tanggal_sumber": "naskah V159-V163",
+        "keluarga": "E",
+        "mode": "panel",
+        "polity_pihak": [
+          "mongol-empire"
+        ],
+        "offset_s": 0.0,
+        "offset_sumber": "nol-kata-kunci-dtk",
+        "rel": {
+          "tanggal": "1205",
+          "teks": "Jamukha Executed",
+          "keluarga": "E",
+          "kilas_balik": false,
+          "lompat_maju": false
+        },
+        "pendamping_dari": null,
+        "panel": {
+          "aset": "s88-v159-jamukha-di-hadapan-temujin",
+          "judul": "Jamukha Executed",
+          "teks": "1205: Jamukha refused reconciliation and asked for a bloodless death, says the Secret History.",
+          "mode": "fakta",
+          "status_teks": "kartu-fakta",
+          "sumber_baris": "V159",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.45,
+              0.5
+            ],
+            "jenis": "pan_kanan",
+            "skala": [
+              1.05,
+              1.09
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tampil_dtk": 32.2,
+          "tahan_dtk": 12.0,
+          "fase_peta_dtk": 20.2,
+          "digabung_ke": null,
+          "masuk_s": 117.104,
+          "masuk_s_aktual": 117.104,
+          "sinkron_keputusan": "normal",
+          "s7_geser_dtk": 0.0,
+          "tunggu_dtk": 0.0
+        }
+      },
+      "mt": {
+        "event": "ev_059",
+        "ketuk": "panel",
+        "panel": {
+          "judul": "Jamukha Executed",
+          "teks": "1205: Jamukha refused reconciliation and asked for a bloodless death, says the Secret History.",
+          "mode": "fakta",
+          "sumber_baris": "V159",
+          "aset_ref": "s88-v159-jamukha-di-hadapan-temujin",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.45,
+              0.5
+            ],
+            "jenis": "pan_kanan",
+            "skala": [
+              1.05,
+              1.09
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tahan_dtk": 12.0,
+          "fase_peta_dtk": 20.2
+        },
+        "ticker": "1205",
+        "rel": {
+          "aktif": "ev_059",
+          "tampil": [
+            "ev_054",
+            "ev_055",
+            "ev_056",
+            "ev_057",
+            "ev_058",
+            "ev_059"
+          ],
+          "keluarga": "E"
+        },
+        "polity_aktif": [
+          "mongol-empire"
+        ],
+        "border_tampak": [
+          "mongol-empire",
+          "great-jin",
+          "kara-khitans",
+          "western-xia",
+          "yenisei-kyrgyz"
+        ],
+        "k": {
+          "mongol-empire": 1
+        },
+        "wash": {
+          "mulai_s": 116.016,
+          "durasi_dtk": 0.9,
+          "slug": "mongol-empire"
+        },
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "wilayah",
+            "jenis": "wilayah",
+            "lokasi": "the steppe",
+            "tag": "THE STEPPE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "gerak_durasi_s": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 116.016,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 210,
+          "cincin_denyut": true
+        },
+        "sfx_popup": true
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "On the steppe, in 1205,",
+              "one rival remained: Jamukha,"
+            ],
+            "mulai_s": 117.304,
+            "selesai_s": 122.16,
+            "karakter_per_detik": 10.5
+          },
+          {
+            "teks": [
+              "Temujin's old friend."
+            ],
+            "mulai_s": 122.226,
+            "selesai_s": 124.226,
+            "karakter_per_detik": 10.5
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null,
+      "jeda_alasan": "sapuan_bab"
+    },
+    {
+      "id": "SH020",
+      "baris": [
+        "V160"
+      ],
+      "bab": "III.3",
+      "teks": "That year, he was betrayed by five of his own followers and brought before Temujin.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "That year, he was betrayed by five of his own followers and brought before Temujin.",
+      "bukti_visual": "Peta v4 the steppe; panel Jamukha Executed tetap tampil; rel menyorot Jamukha Executed",
+      "durasi": 6.951,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di the steppe",
+      "keadaan_awal_akhir": "peta the steppe; panel Jamukha Executed tetap tampil",
+      "wav": "vo-v36/V160.wav",
+      "durasi_wav_dtk": 6.314,
+      "onset_s": 0.099,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 124.863,
+      "t_selesai_s": 131.814,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "1205",
+        "rel": {
+          "aktif": "ev_059",
+          "tampil": [
+            "ev_054",
+            "ev_055",
+            "ev_056",
+            "ev_057",
+            "ev_058",
+            "ev_059"
+          ],
+          "keluarga": "E"
+        },
+        "polity_aktif": [
+          "mongol-empire"
+        ],
+        "border_tampak": [
+          "mongol-empire",
+          "great-jin",
+          "kara-khitans",
+          "western-xia",
+          "yenisei-kyrgyz"
+        ],
+        "k": {
+          "mongol-empire": 1
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "wilayah",
+            "jenis": "wilayah",
+            "lokasi": "the steppe",
+            "tag": "THE STEPPE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "gerak_durasi_s": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 124.863,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 210,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "That year, he was betrayed",
+              "by five of his own followers",
+              "and brought before Temujin."
+            ],
+            "mulai_s": 124.962,
+            "selesai_s": 131.177,
+            "karakter_per_detik": 13.0
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH021",
+      "baris": [
+        "V161"
+      ],
+      "bab": "III.3",
+      "teks": "Temujin executed the traitors — and offered Jamukha reconciliation.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "Temujin executed the traitors — and offered Jamukha reconciliation.",
+      "bukti_visual": "Peta v4 the steppe; panel Jamukha Executed tetap tampil; rel menyorot Jamukha Executed",
+      "durasi": 6.125,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di the steppe",
+      "keadaan_awal_akhir": "peta the steppe; panel Jamukha Executed tetap tampil",
+      "wav": "vo-v36/V161.wav",
+      "durasi_wav_dtk": 5.488,
+      "onset_s": 0.079,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 131.814,
+      "t_selesai_s": 137.939,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "1205",
+        "rel": {
+          "aktif": "ev_059",
+          "tampil": [
+            "ev_054",
+            "ev_055",
+            "ev_056",
+            "ev_057",
+            "ev_058",
+            "ev_059"
+          ],
+          "keluarga": "E"
+        },
+        "polity_aktif": [
+          "mongol-empire"
+        ],
+        "border_tampak": [
+          "mongol-empire",
+          "great-jin",
+          "kara-khitans",
+          "western-xia",
+          "yenisei-kyrgyz"
+        ],
+        "k": {
+          "mongol-empire": 1
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "wilayah",
+            "jenis": "wilayah",
+            "lokasi": "the steppe",
+            "tag": "THE STEPPE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "gerak_durasi_s": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 131.814,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 210,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "Temujin executed the traitors —",
+              "and offered Jamukha reconciliation."
+            ],
+            "mulai_s": 131.893,
+            "selesai_s": 137.302,
+            "karakter_per_detik": 12.2
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH022",
+      "baris": [
+        "V162"
+      ],
+      "bab": "III.3",
+      "teks": "Jamukha refused, and asked for a death without spilled blood.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "Jamukha refused, and asked for a death without spilled blood.",
+      "bukti_visual": "Peta v4 the steppe; panel Jamukha Executed tetap tampil; rel menyorot Jamukha Executed",
+      "durasi": 5.56,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di the steppe",
+      "keadaan_awal_akhir": "peta the steppe; panel Jamukha Executed tetap tampil",
+      "wav": "vo-v36/V162.wav",
+      "durasi_wav_dtk": 4.923,
+      "onset_s": 0.072,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 137.939,
+      "t_selesai_s": 143.499,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "1205",
+        "rel": {
+          "aktif": "ev_059",
+          "tampil": [
+            "ev_054",
+            "ev_055",
+            "ev_056",
+            "ev_057",
+            "ev_058",
+            "ev_059"
+          ],
+          "keluarga": "E"
+        },
+        "polity_aktif": [
+          "mongol-empire"
+        ],
+        "border_tampak": [
+          "mongol-empire",
+          "great-jin",
+          "kara-khitans",
+          "western-xia",
+          "yenisei-kyrgyz"
+        ],
+        "k": {
+          "mongol-empire": 1
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "wilayah",
+            "jenis": "wilayah",
+            "lokasi": "the steppe",
+            "tag": "THE STEPPE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "gerak_durasi_s": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 137.939,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 210,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "Jamukha refused, and asked",
+              "for a death without spilled blood."
+            ],
+            "mulai_s": 138.011,
+            "selesai_s": 142.862,
+            "karakter_per_detik": 12.4
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH023",
+      "baris": [
+        "V163"
+      ],
+      "bab": "III.3",
+      "teks": "He was put to death without spilled blood — as befitted a nobleman of the steppe.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "He was put to death without spilled blood — as befitted a nobleman of the steppe.",
+      "bukti_visual": "Peta v4 the steppe; panel Jamukha Executed tetap tampil; rel menyorot Jamukha Executed",
+      "durasi": 5.951,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di the steppe",
+      "keadaan_awal_akhir": "peta the steppe; panel Jamukha Executed tetap tampil",
+      "wav": "vo-v36/V163.wav",
+      "durasi_wav_dtk": 5.314,
+      "onset_s": 0.113,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 143.499,
+      "t_selesai_s": 149.45,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "1205",
+        "rel": {
+          "aktif": "ev_059",
+          "tampil": [
+            "ev_054",
+            "ev_055",
+            "ev_056",
+            "ev_057",
+            "ev_058",
+            "ev_059"
+          ],
+          "keluarga": "E"
+        },
+        "polity_aktif": [
+          "mongol-empire"
+        ],
+        "border_tampak": [
+          "mongol-empire",
+          "great-jin",
+          "kara-khitans",
+          "western-xia",
+          "yenisei-kyrgyz"
+        ],
+        "k": {
+          "mongol-empire": 1
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "wilayah",
+            "jenis": "wilayah",
+            "lokasi": "the steppe",
+            "tag": "THE STEPPE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "gerak_durasi_s": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 143.499,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 210,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "He was put to death",
+              "without spilled blood —",
+              "as befitted a nobleman of the steppe."
+            ],
+            "mulai_s": 143.612,
+            "selesai_s": 148.813,
+            "karakter_per_detik": 15.2
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH024",
+      "baris": [
+        "V166"
+      ],
+      "bab": "III.4",
+      "teks": "Now, 1206. On the steppe, Temujin had united the tribes.",
+      "jenis_beat": "ADEGAN",
+      "kelas": "ILUSTRASI-GENERATE",
+      "rute": "generate",
+      "klaim_narasi": "Now, 1206. On the steppe, Temujin had united the tribes.",
+      "bukti_visual": "Still panel Kurultai 1206 ala Delacroix; the Onon river dikenali; tanpa wajah tokoh terlihat",
+      "durasi": 5.951,
+      "gerak": "kamera",
+      "peran_ritme": "biasa",
+      "metode": "GEMINI-GENERATE",
+      "pengeksekusi": "kowalski-browser",
+      "label_layar": "AI generated",
+      "brief": "Panel Kurultai 1206: Now, 1206. On the steppe, Temujin had united the tribes. — gaya Delacroix, Spring 1206, the Onon river; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+      "aset_ref": "s90-v166-kurultai-onon-1206",
+      "benda_bergerak_utama": "crop Ken Burns pan_atas atas still Kurultai 1206",
+      "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.55]",
+      "wav": "vo-v36/V166.wav",
+      "durasi_wav_dtk": 5.314,
+      "onset_s": 0.08,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 149.45,
+      "t_selesai_s": 155.401,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": {
+        "id": "ev_060",
+        "direktori": 50,
+        "sumber_baris": "V166",
+        "baris": [
+          "V166",
+          "V167",
+          "V168",
+          "V169",
+          "V170"
+        ],
+        "ticker": "Spring 1206",
+        "tanggal_presisi": "musim",
+        "tanggal_sumber": "direktori#50",
+        "keluarga": "E",
+        "mode": "panel",
+        "polity_pihak": [
+          "mongol-empire"
+        ],
+        "offset_s": 0.0,
+        "offset_sumber": "nol-kata-kunci-dtk",
+        "rel": {
+          "tanggal": "Spring 1206",
+          "teks": "Kurultai 1206",
+          "keluarga": "E",
+          "kilas_balik": false,
+          "lompat_maju": false
+        },
+        "pendamping_dari": null,
+        "panel": {
+          "aset": "s90-v166-kurultai-onon-1206",
+          "judul": "Kurultai 1206",
+          "teks": "Spring 1206: at the Onon kurultai, Temujin received the name Genghis Khan.",
+          "mode": "fakta",
+          "status_teks": "kartu-fakta",
+          "sumber_baris": "V166",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.55
+            ],
+            "jenis": "pan_atas",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tampil_dtk": 28.7,
+          "tahan_dtk": 12.0,
+          "fase_peta_dtk": 16.7,
+          "digabung_ke": null,
+          "masuk_s": 149.33,
+          "masuk_s_aktual": 149.33,
+          "sinkron_keputusan": "normal",
+          "s7_geser_dtk": 0.0,
+          "tunggu_dtk": 0.0
+        }
+      },
+      "mt": {
+        "event": "ev_060",
+        "ketuk": "panel",
+        "panel": {
+          "judul": "Kurultai 1206",
+          "teks": "Spring 1206: at the Onon kurultai, Temujin received the name Genghis Khan.",
+          "mode": "fakta",
+          "sumber_baris": "V166",
+          "aset_ref": "s90-v166-kurultai-onon-1206",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.55
+            ],
+            "jenis": "pan_atas",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tahan_dtk": 12.0,
+          "fase_peta_dtk": 16.7
+        },
+        "ticker": "Spring 1206",
+        "rel": {
+          "aktif": "ev_060",
+          "tampil": [
+            "ev_054",
+            "ev_055",
+            "ev_056",
+            "ev_057",
+            "ev_058",
+            "ev_059",
+            "ev_060"
+          ],
+          "keluarga": "E"
+        },
+        "polity_aktif": [
+          "mongol-empire"
+        ],
+        "border_tampak": [
+          "mongol-empire",
+          "great-jin",
+          "kara-khitans",
+          "western-xia",
+          "yenisei-kyrgyz"
+        ],
+        "k": {
+          "mongol-empire": 1
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "wilayah",
+            "jenis": "wilayah",
+            "lokasi": "the Onon river",
+            "tag": "THE ONON RIVER",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "gerak_durasi_s": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 149.45,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": true
+        },
+        "sfx_popup": true,
+        "nama_wajib": [
+          {
+            "jenis": "dinamis",
+            "nama": "Mongol Empire",
+            "polity": "Mongol Empire"
+          }
+        ]
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "Now, 1206. On the steppe,",
+              "Temujin had united the tribes."
+            ],
+            "mulai_s": 149.53,
+            "selesai_s": 154.764,
+            "karakter_per_detik": 10.5
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH025",
+      "baris": [
+        "V167"
+      ],
+      "bab": "III.4",
+      "teks": "The Kereit, the Naiman, and Jamukha were gone.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "The Kereit, the Naiman, and Jamukha were gone.",
+      "bukti_visual": "Peta v4 the Onon river; panel Kurultai 1206 tetap tampil; rel menyorot Kurultai 1206",
+      "durasi": 5.256,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di the Onon river",
+      "keadaan_awal_akhir": "peta the Onon river; panel Kurultai 1206 tetap tampil",
+      "wav": "vo-v36/V167.wav",
+      "durasi_wav_dtk": 4.619,
+      "onset_s": 0.101,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 155.401,
+      "t_selesai_s": 160.657,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "Spring 1206",
+        "rel": {
+          "aktif": "ev_060",
+          "tampil": [
+            "ev_054",
+            "ev_055",
+            "ev_056",
+            "ev_057",
+            "ev_058",
+            "ev_059",
+            "ev_060"
+          ],
+          "keluarga": "E"
+        },
+        "polity_aktif": [
+          "mongol-empire"
+        ],
+        "border_tampak": [
+          "mongol-empire",
+          "great-jin",
+          "kara-khitans",
+          "western-xia",
+          "yenisei-kyrgyz"
+        ],
+        "k": {
+          "mongol-empire": 1
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "wilayah",
+            "jenis": "wilayah",
+            "lokasi": "the Onon river",
+            "tag": "THE ONON RIVER",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "gerak_durasi_s": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 155.401,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "The Kereit, the Naiman,",
+              "and Jamukha were gone."
+            ],
+            "mulai_s": 155.502,
+            "selesai_s": 160.02,
+            "karakter_per_detik": 10.0
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH026",
+      "baris": [
+        "V168"
+      ],
+      "bab": "III.4",
+      "teks": "In the spring of 1206, the Mongol clans gathered at the source of the Onon river.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "In the spring of 1206, the Mongol clans gathered at the source of the Onon river.",
+      "bukti_visual": "Peta v4 the Onon river; panel Kurultai 1206 tetap tampil; rel menyorot Kurultai 1206",
+      "durasi": 7.082,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di the Onon river",
+      "keadaan_awal_akhir": "peta the Onon river; panel Kurultai 1206 tetap tampil",
+      "wav": "vo-v36/V168.wav",
+      "durasi_wav_dtk": 6.445,
+      "onset_s": 0.089,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 160.657,
+      "t_selesai_s": 167.739,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "Spring 1206",
+        "rel": {
+          "aktif": "ev_060",
+          "tampil": [
+            "ev_054",
+            "ev_055",
+            "ev_056",
+            "ev_057",
+            "ev_058",
+            "ev_059",
+            "ev_060"
+          ],
+          "keluarga": "E"
+        },
+        "polity_aktif": [
+          "mongol-empire"
+        ],
+        "border_tampak": [
+          "mongol-empire",
+          "great-jin",
+          "kara-khitans",
+          "western-xia",
+          "yenisei-kyrgyz"
+        ],
+        "k": {
+          "mongol-empire": 1
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "wilayah",
+            "jenis": "wilayah",
+            "lokasi": "the Onon river",
+            "tag": "THE ONON RIVER",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "gerak_durasi_s": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 160.657,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false,
+        "nama_wajib": [
+          {
+            "jenis": "tag",
+            "nama": "the Onon river",
+            "tag": "THE ONON RIVER"
+          }
+        ]
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "In the spring of 1206, the Mongol clans",
+              "gathered at the source of the Onon river."
+            ],
+            "mulai_s": 160.746,
+            "selesai_s": 167.102,
+            "karakter_per_detik": 12.6
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH027",
+      "baris": [
+        "V169"
+      ],
+      "bab": "III.4",
+      "teks": "The gathering was a kurultai — the assembly of the Mongol clans.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "The gathering was a kurultai — the assembly of the Mongol clans.",
+      "bukti_visual": "Peta v4 the Onon river; panel Kurultai 1206 tetap tampil; rel menyorot Kurultai 1206",
+      "durasi": 5.821,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di the Onon river",
+      "keadaan_awal_akhir": "peta the Onon river; panel Kurultai 1206 tetap tampil",
+      "wav": "vo-v36/V169.wav",
+      "durasi_wav_dtk": 5.184,
+      "onset_s": 0.097,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 167.739,
+      "t_selesai_s": 173.56,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "Spring 1206",
+        "rel": {
+          "aktif": "ev_060",
+          "tampil": [
+            "ev_054",
+            "ev_055",
+            "ev_056",
+            "ev_057",
+            "ev_058",
+            "ev_059",
+            "ev_060"
+          ],
+          "keluarga": "E"
+        },
+        "polity_aktif": [
+          "mongol-empire"
+        ],
+        "border_tampak": [
+          "mongol-empire",
+          "great-jin",
+          "kara-khitans",
+          "western-xia",
+          "yenisei-kyrgyz"
+        ],
+        "k": {
+          "mongol-empire": 1
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "wilayah",
+            "jenis": "wilayah",
+            "lokasi": "the Onon river",
+            "tag": "THE ONON RIVER",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "gerak_durasi_s": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 167.739,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "The gathering was a kurultai —",
+              "the assembly of the Mongol clans."
+            ],
+            "mulai_s": 167.836,
+            "selesai_s": 172.923,
+            "karakter_per_detik": 12.4
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH028",
+      "baris": [
+        "V170"
+      ],
+      "bab": "III.4",
+      "teks": "They gave Temujin a new name: Genghis Khan.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "They gave Temujin a new name: Genghis Khan.",
+      "bukti_visual": "Peta v4 the Onon river; panel Kurultai 1206 tetap tampil; rel menyorot Kurultai 1206",
+      "durasi": 4.429,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di the Onon river",
+      "keadaan_awal_akhir": "peta the Onon river; panel Kurultai 1206 tetap tampil",
+      "wav": "vo-v36/V170.wav",
+      "durasi_wav_dtk": 3.792,
+      "onset_s": 0.095,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 173.56,
+      "t_selesai_s": 177.989,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "Spring 1206",
+        "rel": {
+          "aktif": "ev_060",
+          "tampil": [
+            "ev_054",
+            "ev_055",
+            "ev_056",
+            "ev_057",
+            "ev_058",
+            "ev_059",
+            "ev_060"
+          ],
+          "keluarga": "E"
+        },
+        "polity_aktif": [
+          "mongol-empire"
+        ],
+        "border_tampak": [
+          "mongol-empire",
+          "great-jin",
+          "kara-khitans",
+          "western-xia",
+          "yenisei-kyrgyz"
+        ],
+        "k": {
+          "mongol-empire": 1
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "wilayah",
+            "jenis": "wilayah",
+            "lokasi": "the Onon river",
+            "tag": "THE ONON RIVER",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 3.2,
+          "zoom_dari": 2.2,
+          "gerak_durasi_s": 2.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 173.56,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "They gave Temujin a new name:",
+              "Genghis Khan."
+            ],
+            "mulai_s": 173.655,
+            "selesai_s": 177.352,
+            "karakter_per_detik": 11.4
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    }
+  ],
+  "tag_tanpa_vo": [],
+  "skema_catatan": [
+    "v3.6 2026-12-12: V136-V170 (28 baris/shot); potong Secret History V164-V165 (nama buku ke kartu ev_059), pulihkan V150+V154 antara V149-V149a; tirai POST FALL penanda sebelum V138 tetap, dipasang perakitan akhir.",
+    "Event: ev_054 Latin ke utara, ev_055 Adrianopel, ev_056 Baldwin, ev_057 Dandolo V145-V149, ev_058 Nicaea V150+V154+V149a (still s86; s85 penobatan 1208 ditolak Opus), ev_059 Jamukha, ev_060 kurultai.",
+    "Wash dipersempit + zoom Opus: lihat v36 di berkas ini; skrip terapkan-v36.py membangun plan (registry builder diganti di memori, berkas bersama tidak disentuh).",
+    "VO vo-v36/ symlink sumber; V150/V154 dari segmen-07/vo. Tanpa render, tanpa rekam.",
+    "Label Latin/Nicaea: manifest M1 tertunda 14 pasangan (B4); label_tambahan dicoba 2026-12-12 gagal assert poligon 1204 di bangun_manifest_label (Latin/Nicaea poligon mulai 1206, hanya Mongol dikecualikan) — usulan builder manifest di laporan.",
+    "Iterasi gerbang 2026-12-12: panel_x ev_054/ev_055 dibalik (tag Adrianople tertutup kliping/panel pada sisi asal)."
+  ],
+  "lokasi_latlon": {
+    "Adrianople": [
+      41.6771,
+      26.5557
+    ],
+    "Tarnovo": [
+      43.0757,
+      25.6172
+    ],
+    "the Onon river": [
+      48.8,
+      109.5
+    ],
+    "Nicaea": [
+      40.43,
+      29.72
+    ],
+    "Constantinople": [
+      41.0082,
+      28.9784
+    ]
+  },
+  "label_tambahan": [
+    {
+      "alasan": "Wash Mongol keluarga E; jendela stepa V159-V170 (SH019-SH028). Jangkar centroid Cliopatria 1206.",
+      "label": "Mongol Empire",
+      "lat": 47.848,
+      "leader_line": true,
+      "lon": 108.658,
+      "polity": "Mongol Empire",
+      "shot": [
+        "SH019",
+        "SH020",
+        "SH021",
+        "SH022",
+        "SH023",
+        "SH024",
+        "SH025",
+        "SH026",
+        "SH027",
+        "SH028"
+      ],
+      "slug": "mongol-empire",
+      "spec_x": 2892.2,
+      "spec_y": 455.0,
+      "x": 2892.2,
+      "y": 530.9
+    },
+    {
+      "alasan": "Vonis Opus 2026-12-12 (B): label Latin Empire wajib tampil di shot polity_aktif/wash-nya (11 shot), bukan sembunyi M1 B4; spec manual Laut Hitam timur laut (2460,425) untuk kamera Z2 Adrianople/Konstantinopel S6 (spec penerus S5 2100,505 tertutup panel + label Bulgaria; spec selatan 2080,720 memblokir tag ADRIANOPLE nama wajib; spec 2320,460 beririsan label dinamis Bulgaria sehingga keduanya alpha 0 SH002-SH005, cek_label_dinamis_tampil 8 pelanggaran putaran 1), leader_line ke jangkar centroid mask paket A snapshot 1206.",
+      "label": "Latin Empire",
+      "leader_line": true,
+      "polity": "Latin Empire",
+      "shot": [
+        "SH001",
+        "SH002",
+        "SH003",
+        "SH004",
+        "SH005",
+        "SH006",
+        "SH011",
+        "SH012",
+        "SH013",
+        "SH014",
+        "SH015"
+      ],
+      "slug": "latin-empire",
+      "spec_x": 2460,
+      "spec_y": 425,
+      "x": 2176.3,
+      "y": 615.1
+    },
+    {
+      "alasan": "Vonis Opus 2026-12-12 (B): label Nicaea wajib tampil di SH016-SH018 (polity_aktif/wash nicaean-empire), bukan sembunyi M1 B4; spec manual Laut Hitam timur laut (2320,460) untuk kamera Z2 Adrianople/Konstantinopel S6 (spec penerus S5 2100,505 tertutup panel + label Bulgaria; spec selatan 2080,720 memblokir tag ADRIANOPLE nama wajib), leader_line ke jangkar centroid mask paket A snapshot 1206.",
+      "label": "Nicaea",
+      "leader_line": false,
+      "polity": "Nicaean Empire",
+      "shot": [
+        "SH016",
+        "SH017",
+        "SH018"
+      ],
+      "slug": "nicaean-empire",
+      "spec_x": 2220,
+      "spec_y": 710,
+      "x": 2195.0,
+      "y": 627.9
+    }
+  ],
+  "tirai_penanda": [
+    {
+      "catatan": "Keputusan Skipper: tirai POST FALL sebelum V138. Penanda saja; tirai dipasang saat perakitan akhir, jangan render ke dalam segmen.",
+      "durasi_dtk": 4.0,
+      "fase": "POST FALL",
+      "sebelum_baris": "V138",
+      "status": "belum-diintegrasikan",
+      "t_mulai_s": 20.723
+    }
+  ],
+  "jeda_ekor_dtk": 0.637,
+  "wash_sudah": [
+    "latin-empire",
+    "mongol-empire"
+  ],
+  "s7_mode": "jeda-napas",
+  "v36": {
+    "catatan": "Vonis Opus 2026-12-12 S6: Z2 diam Balkans-Nicaea, transit V149a, Z3 hanya V170; wash Latin/Bulgaria/Nicaea/Mongol per jendela; Byzantine keluar; Venice label saja (tidak dituntut).",
+    "wash_sudah": [
+      "latin-empire",
+      "mongol-empire"
+    ],
+    "sumber": "vonis Opus konsultasi S6/S7 2026-12-12; terapkan-v36.py"
+  }
+}

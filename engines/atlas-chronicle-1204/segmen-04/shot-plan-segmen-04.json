@@ -1,0 +1,4756 @@
+{
+  "proyek": "The World When Constantinople Fell (1198–1210)",
+  "format": "map-timeline",
+  "versi_skema": 2,
+  "versi_rencana": "segmen-04-v36",
+  "naskah": {
+    "berkas": "produksi-1204/naskah/naskah-1204-v3.6-padat.md",
+    "sha256": "e1a38f7aebaa3f6443f22641e37c047c16e5ae2f8767859a530271cc6a761cac",
+    "baris": [
+      "V073",
+      "V074",
+      "V075",
+      "V076",
+      "V077",
+      "V078",
+      "V079",
+      "V080",
+      "V081",
+      "V082",
+      "V082a",
+      "V083",
+      "V087",
+      "V088",
+      "V089",
+      "V090",
+      "V091",
+      "V092",
+      "V093",
+      "V094",
+      "V095",
+      "V096",
+      "V097",
+      "V098"
+    ]
+  },
+  "perangkat": [],
+  "target_durasi": 165.691,
+  "durasi_bicara_dtk": 147.366,
+  "faktor_jeda": null,
+  "jeda_antar_baris_dtk": 0.637,
+  "fps": 30,
+  "rentang_bab": {
+    "I": [
+      "1198-01-01",
+      "1204-03-31"
+    ],
+    "II": [
+      "1204-01-01",
+      "1204-12-31"
+    ],
+    "III": [
+      "1205-01-01",
+      "1210-12-31"
+    ],
+    "LOMPAT-MAJU": [
+      "1198-01-01",
+      "1204-03-31"
+    ]
+  },
+  "shots": [
+    {
+      "id": "SH001",
+      "baris": [
+        "V073"
+      ],
+      "bab": "I.8",
+      "teks": "One name had left the map. Another was about to claim it. On the steppe of Mongolia, in the autumn of 1203, Temujin destroyed the Kereit, one of its great tribal confederations.",
+      "jenis_beat": "ADEGAN",
+      "kelas": "ILUSTRASI-GENERATE",
+      "rute": "generate",
+      "klaim_narasi": "One name had left the map. Another was about to claim it. On the steppe of Mongolia, in the autumn of 1203, Temujin destroyed the Kereit, one of its great tribal confederations.",
+      "bukti_visual": "Still panel Kereit Destroyed ala Delacroix; the steppe dikenali; tanpa wajah tokoh terlihat",
+      "durasi": 15.542,
+      "gerak": "kamera",
+      "peran_ritme": "biasa",
+      "metode": "GEMINI-GENERATE",
+      "pengeksekusi": "kowalski-browser",
+      "label_layar": "AI generated",
+      "brief": "Panel Kereit Destroyed: One name had left the map. Another was about to claim it. On the steppe of Mongolia, in the autumn of 1203, Te — gaya Delacroix, the steppe; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+      "aset_ref": "s37-v073-kereit-hancur-stepa",
+      "benda_bergerak_utama": "crop Ken Burns push_in atas still Kereit Destroyed",
+      "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.45]",
+      "wav": "vo-v36/V073.wav",
+      "durasi_wav_dtk": 13.705,
+      "onset_s": 0.096,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 0.0,
+      "t_selesai_s": 15.542,
+      "jeda_pra_vo_dtk": 1.2,
+      "event": {
+        "id": "ev_036",
+        "direktori": 24,
+        "sumber_baris": "V073",
+        "baris": [
+          "V073",
+          "V074",
+          "V075"
+        ],
+        "ticker": "Autumn 1203",
+        "tanggal_presisi": "musim",
+        "tanggal_sumber": "naskah V073 (direktori#24)",
+        "keluarga": "E",
+        "mode": "panel",
+        "polity_pihak": [
+          "mongol-empire"
+        ],
+        "offset_s": 0.0,
+        "offset_sumber": "nol-kata-kunci-dtk",
+        "rel": {
+          "tanggal": "Autumn 1203",
+          "teks": "Kereit Destroyed",
+          "keluarga": "E",
+          "kilas_balik": false,
+          "lompat_maju": false
+        },
+        "pendamping_dari": null,
+        "panel": {
+          "aset": "s37-v073-kereit-hancur-stepa",
+          "judul": "Kereit Destroyed",
+          "teks": "Autumn 1203: Temujin broke the Kereit confederation; Europe had not yet heard his name.",
+          "mode": "fakta",
+          "status_teks": "kartu-fakta",
+          "sumber_baris": "V073",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.45
+            ],
+            "jenis": "push_in",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tampil_dtk": 26.9,
+          "tahan_dtk": 12.0,
+          "fase_peta_dtk": 14.9,
+          "digabung_ke": null,
+          "masuk_s": 1.096,
+          "masuk_s_aktual": 1.096,
+          "sinkron_keputusan": "normal",
+          "s7_geser_dtk": 0.0,
+          "tunggu_dtk": 0.0
+        }
+      },
+      "mt": {
+        "event": "ev_036",
+        "ketuk": "panel",
+        "panel": {
+          "judul": "Kereit Destroyed",
+          "teks": "Autumn 1203: Temujin broke the Kereit confederation; Europe had not yet heard his name.",
+          "mode": "fakta",
+          "sumber_baris": "V073",
+          "aset_ref": "s37-v073-kereit-hancur-stepa",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.45
+            ],
+            "jenis": "push_in",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tahan_dtk": 12.0,
+          "fase_peta_dtk": 14.9
+        },
+        "ticker": "Autumn 1203",
+        "rel": {
+          "aktif": "ev_036",
+          "tampil": [
+            "ev_036"
+          ],
+          "keluarga": "E"
+        },
+        "polity_aktif": [
+          "mongol-empire"
+        ],
+        "border_tampak": [
+          "mongol-empire",
+          "great-jin",
+          "kara-khitans",
+          "western-xia",
+          "yenisei-kyrgyz"
+        ],
+        "k": {
+          "mongol-empire": 1
+        },
+        "wash": {
+          "mulai_s": 0.0,
+          "durasi_dtk": 0.9
+        },
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "wilayah",
+            "jenis": "wilayah",
+            "lokasi": "the steppe",
+            "tag": "THE STEPPE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 0.989,
+          "mulai_s": 0.0,
+          "gerak_durasi_s": 1.6,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": true
+        },
+        "sfx_popup": true
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "One name had left the map. Another",
+              "was about to claim it. On the steppe"
+            ],
+            "mulai_s": 1.296,
+            "selesai_s": 6.749,
+            "karakter_per_detik": 12.8
+          },
+          {
+            "teks": [
+              "of Mongolia, in the autumn of 1203,",
+              "Temujin destroyed the Kereit,"
+            ],
+            "mulai_s": 6.815,
+            "selesai_s": 11.801,
+            "karakter_per_detik": 12.8
+          },
+          {
+            "teks": [
+              "one of its great tribal confederations."
+            ],
+            "mulai_s": 11.867,
+            "selesai_s": 14.905,
+            "karakter_per_detik": 12.8
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null,
+      "jeda_alasan": "lompat_narasi"
+    },
+    {
+      "id": "SH002",
+      "baris": [
+        "V074"
+      ],
+      "bab": "I.8",
+      "teks": "The steppe had many khans, and no master — and Temujin was removing them, one by one.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "The steppe had many khans, and no master — and Temujin was removing them, one by one.",
+      "bukti_visual": "Peta v4 the steppe; panel Kereit Destroyed tetap tampil",
+      "durasi": 7.56,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di the steppe",
+      "keadaan_awal_akhir": "peta the steppe; panel Kereit Destroyed tetap tampil",
+      "wav": "vo-v36/V074.wav",
+      "durasi_wav_dtk": 6.923,
+      "onset_s": 0.082,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 15.542,
+      "t_selesai_s": 23.102,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "Autumn 1203",
+        "rel": {
+          "aktif": "ev_036",
+          "tampil": [
+            "ev_036"
+          ],
+          "keluarga": "E"
+        },
+        "polity_aktif": [
+          "mongol-empire"
+        ],
+        "border_tampak": [
+          "mongol-empire",
+          "great-jin",
+          "kara-khitans",
+          "western-xia",
+          "yenisei-kyrgyz"
+        ],
+        "k": {
+          "mongol-empire": 1
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "wilayah",
+            "jenis": "wilayah",
+            "lokasi": "the steppe",
+            "tag": "THE STEPPE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "mulai_s": 15.542,
+          "gerak_durasi_s": 0.0,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false,
+        "nama_wajib": [
+          {
+            "jenis": "dinamis",
+            "nama": "Mongols",
+            "polity": "Mongols"
+          }
+        ]
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "The steppe had many khans, and no master —",
+              "and Temujin was removing them, one by one."
+            ],
+            "mulai_s": 15.624,
+            "selesai_s": 22.465,
+            "karakter_per_detik": 12.3
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH003",
+      "baris": [
+        "V075"
+      ],
+      "bab": "I.8",
+      "teks": "And Europe did not yet know his name.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "And Europe did not yet know his name.",
+      "bukti_visual": "Peta v4 the steppe; panel Kereit Destroyed tetap tampil",
+      "durasi": 3.821,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di the steppe",
+      "keadaan_awal_akhir": "peta the steppe; panel Kereit Destroyed tetap tampil",
+      "wav": "vo-v36/V075.wav",
+      "durasi_wav_dtk": 3.184,
+      "onset_s": 0.086,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 23.102,
+      "t_selesai_s": 26.923,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "Autumn 1203",
+        "rel": {
+          "aktif": "ev_036",
+          "tampil": [
+            "ev_036"
+          ],
+          "keluarga": "E"
+        },
+        "polity_aktif": [
+          "mongol-empire"
+        ],
+        "border_tampak": [
+          "mongol-empire",
+          "great-jin",
+          "kara-khitans",
+          "western-xia",
+          "yenisei-kyrgyz"
+        ],
+        "k": {
+          "mongol-empire": 1
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "wilayah",
+            "jenis": "wilayah",
+            "lokasi": "the steppe",
+            "tag": "THE STEPPE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "mulai_s": 23.102,
+          "gerak_durasi_s": 0.0,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "And Europe did not yet know his name."
+            ],
+            "mulai_s": 23.188,
+            "selesai_s": 26.286,
+            "karakter_per_detik": 11.9
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH004",
+      "baris": [
+        "V076"
+      ],
+      "bab": "I.9",
+      "teks": "Europe had a conqueror of its own. In France, in 1203, Philip was winning the war for Normandy — one siege at a time.",
+      "jenis_beat": "ADEGAN",
+      "kelas": "ILUSTRASI-GENERATE",
+      "rute": "generate",
+      "klaim_narasi": "Europe had a conqueror of its own. In France, in 1203, Philip was winning the war for Normandy — one siege at a time.",
+      "bukti_visual": "Still panel Siege of Gaillard ala Delacroix; Château Gaillard dikenali; tanpa wajah tokoh terlihat",
+      "durasi": 10.586,
+      "gerak": "kamera",
+      "peran_ritme": "biasa",
+      "metode": "GEMINI-GENERATE",
+      "pengeksekusi": "kowalski-browser",
+      "label_layar": "AI generated",
+      "brief": "Panel Siege of Gaillard: Europe had a conqueror of its own. In France, in 1203, Philip was winning the war for Normandy — one siege at  — gaya Delacroix, Château Gaillard; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+      "aset_ref": "s38-v076-mulut-tak-berguna-gaillard",
+      "benda_bergerak_utama": "crop Ken Burns pan_kanan atas still Siege of Gaillard",
+      "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.5]",
+      "wav": "vo-v36/V076.wav",
+      "durasi_wav_dtk": 8.749,
+      "onset_s": 0.09,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 26.923,
+      "t_selesai_s": 37.509,
+      "jeda_pra_vo_dtk": 1.2,
+      "event": {
+        "id": "ev_037",
+        "direktori": 26,
+        "sumber_baris": "V076",
+        "baris": [
+          "V076",
+          "V077",
+          "V078",
+          "V079",
+          "V080"
+        ],
+        "ticker": "1203",
+        "tanggal_presisi": "tahun",
+        "tanggal_sumber": "naskah V076-V078 (direktori#26: pengepungan Agu/Sep 1203-6 Mar 1204)",
+        "keluarga": "C",
+        "mode": "panel",
+        "polity_pihak": [
+          "kingdom-of-france",
+          "angevin-empire"
+        ],
+        "offset_s": 0.0,
+        "offset_sumber": "nol-kata-kunci-dtk",
+        "rel": {
+          "tanggal": "1203",
+          "teks": "Siege of Gaillard",
+          "keluarga": "C",
+          "kilas_balik": false,
+          "lompat_maju": false
+        },
+        "pendamping_dari": null,
+        "panel": {
+          "aset": "s38-v076-mulut-tak-berguna-gaillard",
+          "judul": "Siege of Gaillard",
+          "teks": "Château Gaillard guarded Rouen from the Seine cliffs; Philip's siege began in late summer 1203.",
+          "mode": "fakta",
+          "status_teks": "kartu-fakta",
+          "sumber_baris": "V076",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.5
+            ],
+            "jenis": "pan_kanan",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tampil_dtk": 33.6,
+          "tahan_dtk": 12.0,
+          "fase_peta_dtk": 21.6,
+          "digabung_ke": null,
+          "masuk_s": 28.013,
+          "masuk_s_aktual": 28.013,
+          "sinkron_keputusan": "normal",
+          "s7_geser_dtk": 0.0,
+          "tunggu_dtk": 0.0
+        }
+      },
+      "mt": {
+        "event": "ev_037",
+        "ketuk": "panel",
+        "panel": {
+          "judul": "Siege of Gaillard",
+          "teks": "Château Gaillard guarded Rouen from the Seine cliffs; Philip's siege began in late summer 1203.",
+          "mode": "fakta",
+          "sumber_baris": "V076",
+          "aset_ref": "s38-v076-mulut-tak-berguna-gaillard",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.5
+            ],
+            "jenis": "pan_kanan",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tahan_dtk": 12.0,
+          "fase_peta_dtk": 21.6
+        },
+        "ticker": "1203",
+        "rel": {
+          "aktif": "ev_037",
+          "tampil": [
+            "ev_036",
+            "ev_037"
+          ],
+          "keluarga": "C"
+        },
+        "polity_aktif": [
+          "kingdom-of-france",
+          "angevin-empire"
+        ],
+        "border_tampak": [
+          "kingdom-of-france",
+          "angevin-empire",
+          "county-of-blois",
+          "county-of-boulogne",
+          "county-of-champagne",
+          "county-of-flanders",
+          "county-of-nevers",
+          "county-of-toulouse",
+          "county-of-vermandois",
+          "holy-roman-empire",
+          "kingdom-of-arles",
+          "brythons",
+          "county-of-berga",
+          "county-of-urgell",
+          "crown-of-aragon",
+          "kingdom-of-alba",
+          "kingdom-of-castile",
+          "kingdom-of-gwynedd",
+          "kingdom-of-navarre",
+          "kingdom-of-powys-fadog",
+          "kingdom-of-powys-wenwynwyn",
+          "viking-settlements"
+        ],
+        "k": {
+          "kingdom-of-france": 1,
+          "angevin-empire": 1,
+          "mongol-empire": 0.45
+        },
+        "wash": {
+          "mulai_s": 26.923,
+          "durasi_dtk": 0.9
+        },
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "city",
+            "lokasi": "Château Gaillard",
+            "tag": "GAILLARD",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "mulai_s": 26.923,
+          "gerak_durasi_s": 1.6,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": 1.4,
+          "transit_durasi_s": 1.4,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 1.0
+        },
+        "transisi": {
+          "panel_x": 210,
+          "cincin_denyut": true
+        },
+        "sfx_popup": true
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "Europe had a conqueror of its own.",
+              "In France, in 1203,"
+            ],
+            "mulai_s": 28.213,
+            "selesai_s": 32.279,
+            "karakter_per_detik": 13.0
+          },
+          {
+            "teks": [
+              "Philip was winning the war",
+              "for Normandy — one siege at a time."
+            ],
+            "mulai_s": 32.345,
+            "selesai_s": 36.872,
+            "karakter_per_detik": 13.5
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null,
+      "jeda_alasan": "transit_z"
+    },
+    {
+      "id": "SH005",
+      "baris": [
+        "V077"
+      ],
+      "bab": "I.9",
+      "teks": "Richard had built Château Gaillard in two years — above the Seine, to guard Rouen, the capital of Normandy.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "Richard had built Château Gaillard in two years — above the Seine, to guard Rouen, the capital of Normandy.",
+      "bukti_visual": "Peta v4 Château Gaillard; panel Siege of Gaillard tetap tampil",
+      "durasi": 8.169,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di Château Gaillard",
+      "keadaan_awal_akhir": "peta Château Gaillard; panel Siege of Gaillard tetap tampil",
+      "wav": "vo-v36/V077.wav",
+      "durasi_wav_dtk": 7.532,
+      "onset_s": 0.097,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 37.509,
+      "t_selesai_s": 45.678,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "1203",
+        "rel": {
+          "aktif": "ev_037",
+          "tampil": [
+            "ev_036",
+            "ev_037"
+          ],
+          "keluarga": "C"
+        },
+        "polity_aktif": [
+          "kingdom-of-france",
+          "angevin-empire"
+        ],
+        "border_tampak": [
+          "kingdom-of-france",
+          "angevin-empire",
+          "county-of-blois",
+          "county-of-boulogne",
+          "county-of-champagne",
+          "county-of-flanders",
+          "county-of-nevers",
+          "county-of-toulouse",
+          "county-of-vermandois",
+          "holy-roman-empire",
+          "kingdom-of-arles",
+          "brythons",
+          "county-of-berga",
+          "county-of-urgell",
+          "crown-of-aragon",
+          "kingdom-of-alba",
+          "kingdom-of-castile",
+          "kingdom-of-gwynedd",
+          "kingdom-of-navarre",
+          "kingdom-of-powys-fadog",
+          "kingdom-of-powys-wenwynwyn",
+          "viking-settlements"
+        ],
+        "k": {
+          "kingdom-of-france": 1,
+          "angevin-empire": 1,
+          "mongol-empire": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "city",
+            "lokasi": "Château Gaillard",
+            "tag": "GAILLARD",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "mulai_s": 37.509,
+          "gerak_durasi_s": 0.0,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "Richard had built Château Gaillard in two",
+              "years — above the Seine, to guard Rouen,"
+            ],
+            "mulai_s": 37.606,
+            "selesai_s": 43.258,
+            "karakter_per_detik": 14.3
+          },
+          {
+            "teks": [
+              "the capital of Normandy."
+            ],
+            "mulai_s": 43.324,
+            "selesai_s": 45.041,
+            "karakter_per_detik": 14.0
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH006",
+      "baris": [
+        "V078"
+      ],
+      "bab": "I.9",
+      "teks": "The siege began in the late summer.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "The siege began in the late summer.",
+      "bukti_visual": "Peta v4 Château Gaillard; panel Siege of Gaillard tetap tampil",
+      "durasi": 3.951,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di Château Gaillard",
+      "keadaan_awal_akhir": "peta Château Gaillard; panel Siege of Gaillard tetap tampil",
+      "wav": "vo-v36/V078.wav",
+      "durasi_wav_dtk": 3.314,
+      "onset_s": 0.079,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 45.678,
+      "t_selesai_s": 49.629,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "1203",
+        "rel": {
+          "aktif": "ev_037",
+          "tampil": [
+            "ev_036",
+            "ev_037"
+          ],
+          "keluarga": "C"
+        },
+        "polity_aktif": [
+          "kingdom-of-france",
+          "angevin-empire"
+        ],
+        "border_tampak": [
+          "kingdom-of-france",
+          "angevin-empire",
+          "county-of-blois",
+          "county-of-boulogne",
+          "county-of-champagne",
+          "county-of-flanders",
+          "county-of-nevers",
+          "county-of-toulouse",
+          "county-of-vermandois",
+          "holy-roman-empire",
+          "kingdom-of-arles",
+          "brythons",
+          "county-of-berga",
+          "county-of-urgell",
+          "crown-of-aragon",
+          "kingdom-of-alba",
+          "kingdom-of-castile",
+          "kingdom-of-gwynedd",
+          "kingdom-of-navarre",
+          "kingdom-of-powys-fadog",
+          "kingdom-of-powys-wenwynwyn",
+          "viking-settlements"
+        ],
+        "k": {
+          "kingdom-of-france": 1,
+          "angevin-empire": 1,
+          "mongol-empire": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "city",
+            "lokasi": "Château Gaillard",
+            "tag": "GAILLARD",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "mulai_s": 45.678,
+          "gerak_durasi_s": 0.0,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "The siege began in the late summer."
+            ],
+            "mulai_s": 45.757,
+            "selesai_s": 48.992,
+            "karakter_per_detik": 10.8
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH007",
+      "baris": [
+        "V079"
+      ],
+      "bab": "I.9",
+      "teks": "Inside, the garrison drove out the townspeople it could not feed — the useless mouths.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "Inside, the garrison drove out the townspeople it could not feed — the useless mouths.",
+      "bukti_visual": "Peta v4 Château Gaillard; panel Siege of Gaillard tetap tampil",
+      "durasi": 6.951,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di Château Gaillard",
+      "keadaan_awal_akhir": "peta Château Gaillard; panel Siege of Gaillard tetap tampil",
+      "wav": "vo-v36/V079.wav",
+      "durasi_wav_dtk": 6.314,
+      "onset_s": 0.101,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 49.629,
+      "t_selesai_s": 56.58,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "1203",
+        "rel": {
+          "aktif": "ev_037",
+          "tampil": [
+            "ev_036",
+            "ev_037"
+          ],
+          "keluarga": "C"
+        },
+        "polity_aktif": [
+          "kingdom-of-france",
+          "angevin-empire"
+        ],
+        "border_tampak": [
+          "kingdom-of-france",
+          "angevin-empire",
+          "county-of-blois",
+          "county-of-boulogne",
+          "county-of-champagne",
+          "county-of-flanders",
+          "county-of-nevers",
+          "county-of-toulouse",
+          "county-of-vermandois",
+          "holy-roman-empire",
+          "kingdom-of-arles",
+          "brythons",
+          "county-of-berga",
+          "county-of-urgell",
+          "crown-of-aragon",
+          "kingdom-of-alba",
+          "kingdom-of-castile",
+          "kingdom-of-gwynedd",
+          "kingdom-of-navarre",
+          "kingdom-of-powys-fadog",
+          "kingdom-of-powys-wenwynwyn",
+          "viking-settlements"
+        ],
+        "k": {
+          "kingdom-of-france": 1,
+          "angevin-empire": 1,
+          "mongol-empire": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "city",
+            "lokasi": "Château Gaillard",
+            "tag": "GAILLARD",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "mulai_s": 49.629,
+          "gerak_durasi_s": 0.0,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "Inside, the garrison drove",
+              "out the townspeople it could not feed —"
+            ],
+            "mulai_s": 49.73,
+            "selesai_s": 54.453,
+            "karakter_per_detik": 13.8
+          },
+          {
+            "teks": [
+              "the useless mouths."
+            ],
+            "mulai_s": 54.519,
+            "selesai_s": 55.943,
+            "karakter_per_detik": 13.3
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH008",
+      "baris": [
+        "V080"
+      ],
+      "bab": "I.9",
+      "teks": "They were left between the castle and the besiegers — to starve.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "They were left between the castle and the besiegers — to starve.",
+      "bukti_visual": "Peta v4 Château Gaillard; panel Siege of Gaillard tetap tampil",
+      "durasi": 5.169,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di Château Gaillard",
+      "keadaan_awal_akhir": "peta Château Gaillard; panel Siege of Gaillard tetap tampil",
+      "wav": "vo-v36/V080.wav",
+      "durasi_wav_dtk": 4.532,
+      "onset_s": 0.067,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 56.58,
+      "t_selesai_s": 61.749,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "1203",
+        "rel": {
+          "aktif": "ev_037",
+          "tampil": [
+            "ev_036",
+            "ev_037"
+          ],
+          "keluarga": "C"
+        },
+        "polity_aktif": [
+          "kingdom-of-france",
+          "angevin-empire"
+        ],
+        "border_tampak": [
+          "kingdom-of-france",
+          "angevin-empire",
+          "county-of-blois",
+          "county-of-boulogne",
+          "county-of-champagne",
+          "county-of-flanders",
+          "county-of-nevers",
+          "county-of-toulouse",
+          "county-of-vermandois",
+          "holy-roman-empire",
+          "kingdom-of-arles",
+          "brythons",
+          "county-of-berga",
+          "county-of-urgell",
+          "crown-of-aragon",
+          "kingdom-of-alba",
+          "kingdom-of-castile",
+          "kingdom-of-gwynedd",
+          "kingdom-of-navarre",
+          "kingdom-of-powys-fadog",
+          "kingdom-of-powys-wenwynwyn",
+          "viking-settlements"
+        ],
+        "k": {
+          "kingdom-of-france": 1,
+          "angevin-empire": 1,
+          "mongol-empire": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "city",
+            "lokasi": "Château Gaillard",
+            "tag": "GAILLARD",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "mulai_s": 56.58,
+          "gerak_durasi_s": 0.0,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "They were left between the castle",
+              "and the besiegers — to starve."
+            ],
+            "mulai_s": 56.647,
+            "selesai_s": 61.112,
+            "karakter_per_detik": 14.1
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH009",
+      "baris": [
+        "V081"
+      ],
+      "bab": "I.9",
+      "teks": "The castle fell on the sixth of March, 1204 — after six months of siege.",
+      "jenis_beat": "ADEGAN",
+      "kelas": "ILUSTRASI-GENERATE",
+      "rute": "generate",
+      "klaim_narasi": "The castle fell on the sixth of March, 1204 — after six months of siege.",
+      "bukti_visual": "Still panel Gaillard Falls ala Delacroix; Château Gaillard dikenali; tanpa wajah tokoh terlihat",
+      "durasi": 6.821,
+      "gerak": "kamera",
+      "peran_ritme": "biasa",
+      "metode": "GEMINI-GENERATE",
+      "pengeksekusi": "kowalski-browser",
+      "label_layar": "AI generated",
+      "brief": "Panel Gaillard Falls: The castle fell on the sixth of March, 1204 — after six months of siege. — gaya Delacroix, Château Gaillard; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+      "aset_ref": "s39-v081-gaillard-jatuh-1204",
+      "benda_bergerak_utama": "crop Ken Burns push_in atas still Gaillard Falls",
+      "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.45]",
+      "wav": "vo-v36/V081.wav",
+      "durasi_wav_dtk": 6.184,
+      "onset_s": 0.076,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 61.749,
+      "t_selesai_s": 68.57,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": {
+        "id": "ev_038",
+        "direktori": 26,
+        "sumber_baris": "V081",
+        "baris": [
+          "V081"
+        ],
+        "ticker": "March 1204",
+        "tanggal_presisi": "hari",
+        "tanggal_sumber": "direktori#26",
+        "keluarga": "C",
+        "mode": "panel",
+        "polity_pihak": [
+          "kingdom-of-france",
+          "angevin-empire"
+        ],
+        "offset_s": 0.0,
+        "offset_sumber": "nol-kata-kunci-dtk",
+        "rel": {
+          "tanggal": "6 Mar 1204",
+          "teks": "Gaillard Falls",
+          "keluarga": "C",
+          "kilas_balik": false,
+          "lompat_maju": false
+        },
+        "pendamping_dari": null,
+        "panel": {
+          "aset": "s39-v081-gaillard-jatuh-1204",
+          "judul": "Gaillard Falls",
+          "teks": "6 March 1204: after six months, Château Gaillard fell to Philip.",
+          "mode": "fakta",
+          "status_teks": "kartu-fakta",
+          "sumber_baris": "V081",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.45
+            ],
+            "jenis": "push_in",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tampil_dtk": 6.8,
+          "tahan_dtk": 6.8,
+          "fase_peta_dtk": 0.0,
+          "digabung_ke": null,
+          "masuk_s": 61.625,
+          "masuk_s_aktual": 61.625,
+          "sinkron_keputusan": "normal",
+          "s7_geser_dtk": 0.0,
+          "tunggu_dtk": 0.0
+        }
+      },
+      "mt": {
+        "event": "ev_038",
+        "ketuk": "panel",
+        "panel": {
+          "judul": "Gaillard Falls",
+          "teks": "6 March 1204: after six months, Château Gaillard fell to Philip.",
+          "mode": "fakta",
+          "sumber_baris": "V081",
+          "aset_ref": "s39-v081-gaillard-jatuh-1204",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.45
+            ],
+            "jenis": "push_in",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tahan_dtk": 6.8,
+          "fase_peta_dtk": 0.0
+        },
+        "ticker": "March 1204",
+        "rel": {
+          "aktif": "ev_038",
+          "tampil": [
+            "ev_036",
+            "ev_037",
+            "ev_038"
+          ],
+          "keluarga": "C"
+        },
+        "polity_aktif": [
+          "kingdom-of-france",
+          "angevin-empire"
+        ],
+        "border_tampak": [
+          "kingdom-of-france",
+          "angevin-empire",
+          "county-of-blois",
+          "county-of-boulogne",
+          "county-of-champagne",
+          "county-of-flanders",
+          "county-of-nevers",
+          "county-of-toulouse",
+          "county-of-vermandois",
+          "holy-roman-empire",
+          "kingdom-of-arles",
+          "brythons",
+          "county-of-berga",
+          "county-of-urgell",
+          "crown-of-aragon",
+          "kingdom-of-alba",
+          "kingdom-of-castile",
+          "kingdom-of-gwynedd",
+          "kingdom-of-navarre",
+          "kingdom-of-powys-fadog",
+          "kingdom-of-powys-wenwynwyn",
+          "viking-settlements"
+        ],
+        "k": {
+          "kingdom-of-france": 1,
+          "angevin-empire": 1,
+          "mongol-empire": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "city",
+            "lokasi": "Château Gaillard",
+            "tag": "GAILLARD",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [
+          {
+            "ev": "ev_037",
+            "lokasi": "Château Gaillard",
+            "tipe": "titik",
+            "tag": "GAILLARD",
+            "ukuran_px": 14,
+            "k": 0.45
+          }
+        ],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "mulai_s": 61.625,
+          "gerak_durasi_s": 0.0,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": true
+        },
+        "sfx_popup": true
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "The castle fell on the sixth of March,",
+              "1204 — after six months of siege."
+            ],
+            "mulai_s": 61.825,
+            "selesai_s": 67.933,
+            "karakter_per_detik": 11.6
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH010",
+      "baris": [
+        "V082"
+      ],
+      "bab": "II.1",
+      "teks": "By March 1204, the crusade had resolved to take Constantinople by force.",
+      "jenis_beat": "ADEGAN",
+      "kelas": "ILUSTRASI-GENERATE",
+      "rute": "generate",
+      "klaim_narasi": "By March 1204, the crusade had resolved to take Constantinople by force.",
+      "bukti_visual": "Still panel Crusade Decides ala Delacroix; Constantinople dikenali; tanpa wajah tokoh terlihat",
+      "durasi": 6.908,
+      "gerak": "kamera",
+      "peran_ritme": "biasa",
+      "metode": "GEMINI-GENERATE",
+      "pengeksekusi": "kowalski-browser",
+      "label_layar": "AI generated",
+      "brief": "Panel Crusade Decides: By March 1204, the crusade had resolved to take Constantinople by force. — gaya Delacroix, Constantinople; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+      "aset_ref": "s40-v082-kemah-di-depan-konstantinopel",
+      "benda_bergerak_utama": "crop Ken Burns push_in atas still Crusade Decides",
+      "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.45]",
+      "wav": "vo-v36/V082.wav",
+      "durasi_wav_dtk": 6.271,
+      "onset_s": 0.089,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 68.57,
+      "t_selesai_s": 75.478,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": {
+        "id": "ev_039",
+        "direktori": null,
+        "sumber_baris": "V082",
+        "baris": [
+          "V082",
+          "V082a"
+        ],
+        "ticker": "March 1204",
+        "tanggal_presisi": "bulan",
+        "tanggal_sumber": "naskah V082-V082a (lembar fakta C8: Partitio Romaniae Mar 1204)",
+        "keluarga": "A",
+        "mode": "panel",
+        "polity_pihak": [
+          "byzantine-empire",
+          "republic-of-venice"
+        ],
+        "offset_s": 0.0,
+        "offset_sumber": "nol-kata-kunci-dtk",
+        "rel": {
+          "tanggal": "Mar 1204",
+          "teks": "Crusade Decides",
+          "keluarga": "A",
+          "kilas_balik": false,
+          "lompat_maju": false
+        },
+        "pendamping_dari": null,
+        "panel": {
+          "aset": "s40-v082-kemah-di-depan-konstantinopel",
+          "judul": "Crusade Decides",
+          "teks": "March 1204: with Alexios dead and no pay, the crusade chose conquest and partition.",
+          "mode": "fakta",
+          "status_teks": "kartu-fakta",
+          "sumber_baris": "V082",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.45
+            ],
+            "jenis": "push_in",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tampil_dtk": 15.6,
+          "tahan_dtk": 15.6,
+          "fase_peta_dtk": 0.0,
+          "digabung_ke": null,
+          "masuk_s": 68.459,
+          "masuk_s_aktual": 68.459,
+          "sinkron_keputusan": "normal",
+          "s7_geser_dtk": 0.0,
+          "tunggu_dtk": 0.0
+        }
+      },
+      "mt": {
+        "event": "ev_039",
+        "ketuk": "panel",
+        "panel": {
+          "judul": "Crusade Decides",
+          "teks": "March 1204: with Alexios dead and no pay, the crusade chose conquest and partition.",
+          "mode": "fakta",
+          "sumber_baris": "V082",
+          "aset_ref": "s40-v082-kemah-di-depan-konstantinopel",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.45
+            ],
+            "jenis": "push_in",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tahan_dtk": 15.6,
+          "fase_peta_dtk": 0.0
+        },
+        "ticker": "March 1204",
+        "rel": {
+          "aktif": "ev_039",
+          "tampil": [
+            "ev_036",
+            "ev_037",
+            "ev_038",
+            "ev_039"
+          ],
+          "keluarga": "A"
+        },
+        "polity_aktif": [
+          "byzantine-empire",
+          "republic-of-venice"
+        ],
+        "border_tampak": [
+          "byzantine-empire",
+          "despotate-of-epirus",
+          "empire-of-trebizond",
+          "grand-principality-of-serbia",
+          "halych-volhynia-occupation",
+          "kingdom-of-georgia",
+          "latin-empire",
+          "nicaean-empire",
+          "second-bulgarian-empire",
+          "sultanate-of-rum",
+          "zengid-dynasty",
+          "republic-of-venice",
+          "banate-of-bosnia",
+          "holy-roman-empire",
+          "kingdom-of-hungary"
+        ],
+        "k": {
+          "byzantine-empire": 1,
+          "kingdom-of-france": 0.45,
+          "angevin-empire": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "Constantinople",
+            "tag": "CONSTANTINOPLE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "mulai_s": 68.459,
+          "gerak_durasi_s": 0.8,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0
+        },
+        "transisi": {
+          "panel_x": 210,
+          "cincin_denyut": true
+        },
+        "sfx_popup": true
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "By March 1204, the crusade had resolved",
+              "to take Constantinople by force."
+            ],
+            "mulai_s": 68.659,
+            "selesai_s": 74.841,
+            "karakter_per_detik": 11.5
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH011",
+      "baris": [
+        "V082a"
+      ],
+      "bab": "II.1",
+      "teks": "Its ally Alexios was dead, its promised pay was gone, and its leaders had agreed to divide the empire.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "Its ally Alexios was dead, its promised pay was gone, and its leaders had agreed to divide the empire.",
+      "bukti_visual": "Peta v4 Constantinople; panel Crusade Decides tetap tampil",
+      "durasi": 8.647,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di Constantinople",
+      "keadaan_awal_akhir": "peta Constantinople; panel Crusade Decides tetap tampil",
+      "wav": "vo-v36/V082a.wav",
+      "durasi_wav_dtk": 8.01,
+      "onset_s": 0.118,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 75.478,
+      "t_selesai_s": 84.125,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "March 1204",
+        "rel": {
+          "aktif": "ev_039",
+          "tampil": [
+            "ev_036",
+            "ev_037",
+            "ev_038",
+            "ev_039"
+          ],
+          "keluarga": "A"
+        },
+        "polity_aktif": [
+          "byzantine-empire",
+          "republic-of-venice"
+        ],
+        "border_tampak": [
+          "byzantine-empire",
+          "despotate-of-epirus",
+          "empire-of-trebizond",
+          "grand-principality-of-serbia",
+          "halych-volhynia-occupation",
+          "kingdom-of-georgia",
+          "latin-empire",
+          "nicaean-empire",
+          "second-bulgarian-empire",
+          "sultanate-of-rum",
+          "zengid-dynasty",
+          "republic-of-venice",
+          "banate-of-bosnia",
+          "holy-roman-empire",
+          "kingdom-of-hungary"
+        ],
+        "k": {
+          "byzantine-empire": 1,
+          "kingdom-of-france": 0.45,
+          "angevin-empire": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "Constantinople",
+            "tag": "CONSTANTINOPLE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "mulai_s": 75.478,
+          "gerak_durasi_s": 0.0,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "Its ally Alexios was dead,",
+              "its promised pay was gone, and its leaders"
+            ],
+            "mulai_s": 75.596,
+            "selesai_s": 80.918,
+            "karakter_per_detik": 12.8
+          },
+          {
+            "teks": [
+              "had agreed to divide the empire."
+            ],
+            "mulai_s": 80.984,
+            "selesai_s": 83.488,
+            "karakter_per_detik": 12.8
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH012",
+      "baris": [
+        "V083"
+      ],
+      "bab": "II.1",
+      "teks": "At the head of the Venetians stood the blind doge — Enrico Dandolo.",
+      "jenis_beat": "TOKOH",
+      "kelas": "ILUSTRASI-GENERATE",
+      "rute": "generate",
+      "klaim_narasi": "At the head of the Venetians stood the blind doge — Enrico Dandolo.",
+      "bukti_visual": "Still panel Enrico Dandolo ala Delacroix; Constantinople dikenali; tanpa wajah tokoh terlihat",
+      "durasi": 5.951,
+      "gerak": "kamera",
+      "peran_ritme": "biasa",
+      "metode": "GEMINI-GENERATE",
+      "pengeksekusi": "kowalski-browser",
+      "label_layar": "AI generated",
+      "brief": "Panel Enrico Dandolo: At the head of the Venetians stood the blind doge — Enrico Dandolo. — gaya Delacroix, Constantinople; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+      "aset_ref": "s41-v083-dandolo-di-depan-venesia",
+      "benda_bergerak_utama": "crop Ken Burns pan_kiri atas still Enrico Dandolo",
+      "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.5]",
+      "wav": "vo-v36/V083.wav",
+      "durasi_wav_dtk": 5.314,
+      "onset_s": 0.097,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 84.125,
+      "t_selesai_s": 90.076,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": {
+        "id": "ev_040",
+        "direktori": null,
+        "sumber_baris": "V083",
+        "baris": [
+          "V083"
+        ],
+        "ticker": "1204",
+        "tanggal_presisi": "tahun",
+        "tanggal_sumber": "naskah V083 (lembar fakta V1)",
+        "keluarga": "A",
+        "mode": "panel",
+        "polity_pihak": [
+          "byzantine-empire",
+          "republic-of-venice"
+        ],
+        "offset_s": 0.0,
+        "offset_sumber": "nol-kata-kunci-dtk",
+        "rel": {
+          "tanggal": "1204",
+          "teks": "Enrico Dandolo",
+          "keluarga": "A",
+          "kilas_balik": false,
+          "lompat_maju": false
+        },
+        "pendamping_dari": null,
+        "panel": {
+          "aset": "s41-v083-dandolo-di-depan-venesia",
+          "judul": "Enrico Dandolo",
+          "teks": "1204: Enrico Dandolo, the blind doge, led the Venetians at Constantinople.",
+          "mode": "fakta",
+          "status_teks": "kartu-fakta",
+          "sumber_baris": "V083",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.5
+            ],
+            "jenis": "pan_kiri",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tampil_dtk": 6.0,
+          "tahan_dtk": 6.0,
+          "fase_peta_dtk": 0.0,
+          "digabung_ke": null,
+          "masuk_s": 84.022,
+          "masuk_s_aktual": 84.022,
+          "sinkron_keputusan": "normal",
+          "s7_geser_dtk": 0.0,
+          "tunggu_dtk": 0.0
+        }
+      },
+      "mt": {
+        "event": "ev_040",
+        "ketuk": "panel",
+        "panel": {
+          "judul": "Enrico Dandolo",
+          "teks": "1204: Enrico Dandolo, the blind doge, led the Venetians at Constantinople.",
+          "mode": "fakta",
+          "sumber_baris": "V083",
+          "aset_ref": "s41-v083-dandolo-di-depan-venesia",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.5
+            ],
+            "jenis": "pan_kiri",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tahan_dtk": 6.0,
+          "fase_peta_dtk": 0.0
+        },
+        "ticker": "1204",
+        "rel": {
+          "aktif": "ev_040",
+          "tampil": [
+            "ev_036",
+            "ev_037",
+            "ev_038",
+            "ev_039",
+            "ev_040"
+          ],
+          "keluarga": "A"
+        },
+        "polity_aktif": [
+          "byzantine-empire",
+          "republic-of-venice"
+        ],
+        "border_tampak": [
+          "byzantine-empire",
+          "despotate-of-epirus",
+          "empire-of-trebizond",
+          "grand-principality-of-serbia",
+          "halych-volhynia-occupation",
+          "kingdom-of-georgia",
+          "latin-empire",
+          "nicaean-empire",
+          "second-bulgarian-empire",
+          "sultanate-of-rum",
+          "zengid-dynasty",
+          "republic-of-venice",
+          "banate-of-bosnia",
+          "holy-roman-empire",
+          "kingdom-of-hungary"
+        ],
+        "k": {
+          "byzantine-empire": 1,
+          "kingdom-of-france": 0.45,
+          "angevin-empire": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "Constantinople",
+            "tag": "CONSTANTINOPLE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [
+          {
+            "ev": "ev_039",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          }
+        ],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "mulai_s": 84.022,
+          "gerak_durasi_s": 0.0,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": true
+        },
+        "sfx_popup": true
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "At the head of the Venetians",
+              "stood the blind doge — Enrico Dandolo."
+            ],
+            "mulai_s": 84.222,
+            "selesai_s": 89.439,
+            "karakter_per_detik": 12.7
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH013",
+      "baris": [
+        "V087"
+      ],
+      "bab": "II.1",
+      "teks": "His own signature tells the story. In 1174, it was steady and clear.",
+      "jenis_beat": "DOKUMEN",
+      "kelas": "ILUSTRASI-GENERATE",
+      "rute": "generate",
+      "klaim_narasi": "His own signature tells the story. In 1174, it was steady and clear.",
+      "bukti_visual": "Still panel Dandolo's Signature ala Delacroix; Venice dikenali; tanpa wajah tokoh terlihat",
+      "durasi": 6.951,
+      "gerak": "kamera",
+      "peran_ritme": "biasa",
+      "metode": "GEMINI-GENERATE",
+      "pengeksekusi": "kowalski-browser",
+      "label_layar": "AI generated",
+      "brief": "Panel Dandolo's Signature: His own signature tells the story. In 1174, it was steady and clear. — gaya Delacroix, Venice; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+      "aset_ref": "s42-v087-tanda-tangan-dandolo",
+      "benda_bergerak_utama": "crop Ken Burns push_in atas still Dandolo's Signature",
+      "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.5]",
+      "wav": "vo-v36/V087.wav",
+      "durasi_wav_dtk": 6.314,
+      "onset_s": 0.112,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 90.076,
+      "t_selesai_s": 97.027,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": {
+        "id": "ev_041",
+        "direktori": null,
+        "sumber_baris": "V087",
+        "baris": [
+          "V087",
+          "V088",
+          "V089"
+        ],
+        "ticker": "1174",
+        "tanggal_presisi": "tahun",
+        "tanggal_sumber": "naskah V087-V089 (lembar fakta V1: tanda tangan 1174/1176)",
+        "keluarga": "A",
+        "mode": "panel",
+        "polity_pihak": [
+          "byzantine-empire",
+          "republic-of-venice"
+        ],
+        "offset_s": 0.0,
+        "offset_sumber": "nol-kata-kunci-dtk",
+        "rel": {
+          "tanggal": "1174",
+          "teks": "Dandolo's Signature",
+          "keluarga": "A",
+          "kilas_balik": true,
+          "lompat_maju": false
+        },
+        "pendamping_dari": null,
+        "panel": {
+          "aset": "s42-v087-tanda-tangan-dandolo",
+          "judul": "Dandolo's Signature",
+          "teks": "Dandolo's signature: clear in 1174, sprawling in 1176.",
+          "mode": "fakta",
+          "status_teks": "kartu-fakta",
+          "sumber_baris": "V087",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.5
+            ],
+            "jenis": "push_in",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tampil_dtk": 19.3,
+          "tahan_dtk": 12.0,
+          "fase_peta_dtk": 7.3,
+          "digabung_ke": null,
+          "masuk_s": 89.988,
+          "masuk_s_aktual": 89.988,
+          "sinkron_keputusan": "normal",
+          "s7_geser_dtk": 0.0,
+          "tunggu_dtk": 0.0
+        }
+      },
+      "mt": {
+        "event": "ev_041",
+        "ketuk": "panel",
+        "panel": {
+          "judul": "Dandolo's Signature",
+          "teks": "Dandolo's signature: clear in 1174, sprawling in 1176.",
+          "mode": "fakta",
+          "sumber_baris": "V087",
+          "aset_ref": "s42-v087-tanda-tangan-dandolo",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.5
+            ],
+            "jenis": "push_in",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tahan_dtk": 12.0,
+          "fase_peta_dtk": 7.3
+        },
+        "ticker": "1174",
+        "rel": {
+          "aktif": "ev_041",
+          "tampil": [
+            "ev_036",
+            "ev_037",
+            "ev_038",
+            "ev_039",
+            "ev_040",
+            "ev_041"
+          ],
+          "keluarga": "A"
+        },
+        "polity_aktif": [
+          "byzantine-empire",
+          "republic-of-venice"
+        ],
+        "border_tampak": [
+          "byzantine-empire",
+          "despotate-of-epirus",
+          "empire-of-trebizond",
+          "grand-principality-of-serbia",
+          "halych-volhynia-occupation",
+          "kingdom-of-georgia",
+          "latin-empire",
+          "nicaean-empire",
+          "second-bulgarian-empire",
+          "sultanate-of-rum",
+          "zengid-dynasty",
+          "republic-of-venice",
+          "banate-of-bosnia",
+          "holy-roman-empire",
+          "kingdom-of-hungary"
+        ],
+        "k": {
+          "byzantine-empire": 1,
+          "kingdom-of-france": 0.45,
+          "angevin-empire": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "Venice",
+            "tag": "VENICE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [
+          {
+            "ev": "ev_040",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_039",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          }
+        ],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "mulai_s": 89.988,
+          "gerak_durasi_s": 0.8,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0
+        },
+        "transisi": {
+          "panel_x": 210,
+          "cincin_denyut": true
+        },
+        "sfx_popup": true
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "His own signature tells the story.",
+              "In 1174, it was steady and clear."
+            ],
+            "mulai_s": 90.188,
+            "selesai_s": 96.39,
+            "karakter_per_detik": 10.8
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH014",
+      "baris": [
+        "V088"
+      ],
+      "bab": "II.1",
+      "teks": "Two years later, it sprawled across the page — the hand of a man who could not see.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "Two years later, it sprawled across the page — the hand of a man who could not see.",
+      "bukti_visual": "Peta v4 Venice; panel Dandolo's Signature tetap tampil",
+      "durasi": 6.734,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di Venice",
+      "keadaan_awal_akhir": "peta Venice; panel Dandolo's Signature tetap tampil",
+      "wav": "vo-v36/V088.wav",
+      "durasi_wav_dtk": 6.097,
+      "onset_s": 0.105,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 97.027,
+      "t_selesai_s": 103.761,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "1174",
+        "rel": {
+          "aktif": "ev_041",
+          "tampil": [
+            "ev_036",
+            "ev_037",
+            "ev_038",
+            "ev_039",
+            "ev_040",
+            "ev_041"
+          ],
+          "keluarga": "A"
+        },
+        "polity_aktif": [
+          "byzantine-empire",
+          "republic-of-venice"
+        ],
+        "border_tampak": [
+          "byzantine-empire",
+          "despotate-of-epirus",
+          "empire-of-trebizond",
+          "grand-principality-of-serbia",
+          "halych-volhynia-occupation",
+          "kingdom-of-georgia",
+          "latin-empire",
+          "nicaean-empire",
+          "second-bulgarian-empire",
+          "sultanate-of-rum",
+          "zengid-dynasty",
+          "republic-of-venice",
+          "banate-of-bosnia",
+          "holy-roman-empire",
+          "kingdom-of-hungary"
+        ],
+        "k": {
+          "byzantine-empire": 1,
+          "kingdom-of-france": 0.45,
+          "angevin-empire": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "Venice",
+            "tag": "VENICE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [
+          {
+            "ev": "ev_040",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_039",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          }
+        ],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "mulai_s": 97.027,
+          "gerak_durasi_s": 0.0,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "Two years later,",
+              "it sprawled across the page —"
+            ],
+            "mulai_s": 97.132,
+            "selesai_s": 100.358,
+            "karakter_per_detik": 14.0
+          },
+          {
+            "teks": [
+              "the hand of a man who could not see."
+            ],
+            "mulai_s": 100.424,
+            "selesai_s": 103.124,
+            "karakter_per_detik": 13.3
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH015",
+      "baris": [
+        "V089"
+      ],
+      "bab": "II.1",
+      "teks": "Some time between those years, a blow to the back of his head took his sight.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "Some time between those years, a blow to the back of his head took his sight.",
+      "bukti_visual": "Peta v4 Venice; panel Dandolo's Signature tetap tampil",
+      "durasi": 5.69,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di Venice",
+      "keadaan_awal_akhir": "peta Venice; panel Dandolo's Signature tetap tampil",
+      "wav": "vo-v36/V089.wav",
+      "durasi_wav_dtk": 5.053,
+      "onset_s": 0.082,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 103.761,
+      "t_selesai_s": 109.451,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "1174",
+        "rel": {
+          "aktif": "ev_041",
+          "tampil": [
+            "ev_036",
+            "ev_037",
+            "ev_038",
+            "ev_039",
+            "ev_040",
+            "ev_041"
+          ],
+          "keluarga": "A"
+        },
+        "polity_aktif": [
+          "byzantine-empire",
+          "republic-of-venice"
+        ],
+        "border_tampak": [
+          "byzantine-empire",
+          "despotate-of-epirus",
+          "empire-of-trebizond",
+          "grand-principality-of-serbia",
+          "halych-volhynia-occupation",
+          "kingdom-of-georgia",
+          "latin-empire",
+          "nicaean-empire",
+          "second-bulgarian-empire",
+          "sultanate-of-rum",
+          "zengid-dynasty",
+          "republic-of-venice",
+          "banate-of-bosnia",
+          "holy-roman-empire",
+          "kingdom-of-hungary"
+        ],
+        "k": {
+          "byzantine-empire": 1,
+          "kingdom-of-france": 0.45,
+          "angevin-empire": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "Venice",
+            "tag": "VENICE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [
+          {
+            "ev": "ev_040",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_039",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          }
+        ],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "mulai_s": 103.761,
+          "gerak_durasi_s": 0.0,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "Some time between those years, a blow",
+              "to the back of his head took his sight."
+            ],
+            "mulai_s": 103.843,
+            "selesai_s": 108.814,
+            "karakter_per_detik": 15.3
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH016",
+      "baris": [
+        "V090"
+      ],
+      "bab": "II.1",
+      "teks": "Geoffrey of Villehardouin, who marched with the army, wrote it all down.",
+      "jenis_beat": "TOKOH",
+      "kelas": "ILUSTRASI-GENERATE",
+      "rute": "generate",
+      "klaim_narasi": "Geoffrey of Villehardouin, who marched with the army, wrote it all down.",
+      "bukti_visual": "Still panel Villehardouin Writes ala Delacroix; Constantinople dikenali; tanpa wajah tokoh terlihat",
+      "durasi": 5.56,
+      "gerak": "kamera",
+      "peran_ritme": "biasa",
+      "metode": "GEMINI-GENERATE",
+      "pengeksekusi": "kowalski-browser",
+      "label_layar": "AI generated",
+      "brief": "Panel Villehardouin Writes: Geoffrey of Villehardouin, who marched with the army, wrote it all down. — gaya Delacroix, Constantinople; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+      "aset_ref": "s43-v090-villehardouin-menulis",
+      "benda_bergerak_utama": "crop Ken Burns pan_kanan atas still Villehardouin Writes",
+      "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.5]",
+      "wav": "vo-v36/V090.wav",
+      "durasi_wav_dtk": 4.923,
+      "onset_s": 0.078,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 109.451,
+      "t_selesai_s": 115.011,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": {
+        "id": "ev_042",
+        "direktori": null,
+        "sumber_baris": "V090",
+        "baris": [
+          "V090"
+        ],
+        "ticker": "1204",
+        "tanggal_presisi": "tahun",
+        "tanggal_sumber": "naskah V090",
+        "keluarga": "A",
+        "mode": "panel",
+        "polity_pihak": [
+          "byzantine-empire",
+          "republic-of-venice"
+        ],
+        "offset_s": 0.0,
+        "offset_sumber": "nol-kata-kunci-dtk",
+        "rel": {
+          "tanggal": "1204",
+          "teks": "Villehardouin Writes",
+          "keluarga": "A",
+          "kilas_balik": false,
+          "lompat_maju": false
+        },
+        "pendamping_dari": null,
+        "panel": {
+          "aset": "s43-v090-villehardouin-menulis",
+          "judul": "Villehardouin Writes",
+          "teks": "Geoffrey of Villehardouin marched with the army and chronicled it.",
+          "mode": "fakta",
+          "status_teks": "kartu-fakta",
+          "sumber_baris": "V090",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.5
+            ],
+            "jenis": "pan_kanan",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tampil_dtk": 5.6,
+          "tahan_dtk": 5.6,
+          "fase_peta_dtk": 0.0,
+          "digabung_ke": null,
+          "masuk_s": 109.329,
+          "masuk_s_aktual": 109.329,
+          "sinkron_keputusan": "normal",
+          "s7_geser_dtk": 0.0,
+          "tunggu_dtk": 0.0
+        }
+      },
+      "mt": {
+        "event": "ev_042",
+        "ketuk": "panel",
+        "panel": {
+          "judul": "Villehardouin Writes",
+          "teks": "Geoffrey of Villehardouin marched with the army and chronicled it.",
+          "mode": "fakta",
+          "sumber_baris": "V090",
+          "aset_ref": "s43-v090-villehardouin-menulis",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.5
+            ],
+            "jenis": "pan_kanan",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tahan_dtk": 5.6,
+          "fase_peta_dtk": 0.0
+        },
+        "ticker": "1204",
+        "rel": {
+          "aktif": "ev_042",
+          "tampil": [
+            "ev_036",
+            "ev_037",
+            "ev_038",
+            "ev_039",
+            "ev_040",
+            "ev_041",
+            "ev_042"
+          ],
+          "keluarga": "A"
+        },
+        "polity_aktif": [
+          "byzantine-empire",
+          "republic-of-venice"
+        ],
+        "border_tampak": [
+          "byzantine-empire",
+          "despotate-of-epirus",
+          "empire-of-trebizond",
+          "grand-principality-of-serbia",
+          "halych-volhynia-occupation",
+          "kingdom-of-georgia",
+          "latin-empire",
+          "nicaean-empire",
+          "second-bulgarian-empire",
+          "sultanate-of-rum",
+          "zengid-dynasty",
+          "republic-of-venice",
+          "banate-of-bosnia",
+          "holy-roman-empire",
+          "kingdom-of-hungary"
+        ],
+        "k": {
+          "byzantine-empire": 1,
+          "kingdom-of-france": 0.45,
+          "angevin-empire": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "Constantinople",
+            "tag": "CONSTANTINOPLE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [
+          {
+            "ev": "ev_041",
+            "lokasi": "Venice",
+            "tipe": "titik",
+            "tag": "VENICE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_040",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_039",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          }
+        ],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "mulai_s": 109.329,
+          "gerak_durasi_s": 0.8,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": true
+        },
+        "sfx_popup": true
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "Geoffrey of Villehardouin,",
+              "who marched with the army,"
+            ],
+            "mulai_s": 109.529,
+            "selesai_s": 113.079,
+            "karakter_per_detik": 14.6
+          },
+          {
+            "teks": [
+              "wrote it all down."
+            ],
+            "mulai_s": 113.145,
+            "selesai_s": 114.374,
+            "karakter_per_detik": 14.6
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH017",
+      "baris": [
+        "V091"
+      ],
+      "bab": "II.1",
+      "teks": "On the ninth of April, 1204, the fleet attacked — and was thrown back.",
+      "jenis_beat": "ADEGAN",
+      "kelas": "ILUSTRASI-GENERATE",
+      "rute": "generate",
+      "klaim_narasi": "On the ninth of April, 1204, the fleet attacked — and was thrown back.",
+      "bukti_visual": "Still panel Ninth of April Attack ala Delacroix; Constantinople dikenali; tanpa wajah tokoh terlihat",
+      "durasi": 6.951,
+      "gerak": "kamera",
+      "peran_ritme": "biasa",
+      "metode": "GEMINI-GENERATE",
+      "pengeksekusi": "kowalski-browser",
+      "label_layar": "AI generated",
+      "brief": "Panel Ninth of April Attack: On the ninth of April, 1204, the fleet attacked — and was thrown back. — gaya Delacroix, Constantinople; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+      "aset_ref": "s44-v091-serangan-sembilan-april-gagal",
+      "benda_bergerak_utama": "crop Ken Burns pull_out atas still Ninth of April Attack",
+      "keadaan_awal_akhir": "skala 1.07 → 1.04, fokus [0.5, 0.5]",
+      "wav": "vo-v36/V091.wav",
+      "durasi_wav_dtk": 6.314,
+      "onset_s": 0.086,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 115.011,
+      "t_selesai_s": 121.962,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": {
+        "id": "ev_043",
+        "direktori": 28,
+        "sumber_baris": "V091",
+        "baris": [
+          "V091"
+        ],
+        "ticker": "April 1204",
+        "tanggal_presisi": "hari",
+        "tanggal_sumber": "direktori#28",
+        "keluarga": "A",
+        "mode": "panel",
+        "polity_pihak": [
+          "byzantine-empire",
+          "republic-of-venice"
+        ],
+        "offset_s": 0.0,
+        "offset_sumber": "nol-kata-kunci-dtk",
+        "rel": {
+          "tanggal": "9 Apr 1204",
+          "teks": "First Attack Fails",
+          "keluarga": "A",
+          "kilas_balik": false,
+          "lompat_maju": false
+        },
+        "pendamping_dari": null,
+        "panel": {
+          "aset": "s44-v091-serangan-sembilan-april-gagal",
+          "judul": "First Attack Fails",
+          "teks": "9 April 1204: the first attack on Constantinople was repelled.",
+          "mode": "fakta",
+          "status_teks": "kartu-fakta",
+          "sumber_baris": "V091",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.5
+            ],
+            "jenis": "pull_out",
+            "skala": [
+              1.07,
+              1.04
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tampil_dtk": 6.9,
+          "tahan_dtk": 6.9,
+          "fase_peta_dtk": 0.0,
+          "digabung_ke": null,
+          "masuk_s": 114.897,
+          "masuk_s_aktual": 114.897,
+          "sinkron_keputusan": "normal",
+          "s7_geser_dtk": 0.0,
+          "tunggu_dtk": 0.0
+        }
+      },
+      "mt": {
+        "event": "ev_043",
+        "ketuk": "panel",
+        "panel": {
+          "judul": "First Attack Fails",
+          "teks": "9 April 1204: the first attack on Constantinople was repelled.",
+          "mode": "fakta",
+          "sumber_baris": "V091",
+          "aset_ref": "s44-v091-serangan-sembilan-april-gagal",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.5
+            ],
+            "jenis": "pull_out",
+            "skala": [
+              1.07,
+              1.04
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tahan_dtk": 6.9,
+          "fase_peta_dtk": 0.0
+        },
+        "ticker": "April 1204",
+        "rel": {
+          "aktif": "ev_043",
+          "tampil": [
+            "ev_036",
+            "ev_037",
+            "ev_038",
+            "ev_039",
+            "ev_040",
+            "ev_041",
+            "ev_042",
+            "ev_043"
+          ],
+          "keluarga": "A"
+        },
+        "polity_aktif": [
+          "byzantine-empire",
+          "republic-of-venice"
+        ],
+        "border_tampak": [
+          "byzantine-empire",
+          "despotate-of-epirus",
+          "empire-of-trebizond",
+          "grand-principality-of-serbia",
+          "halych-volhynia-occupation",
+          "kingdom-of-georgia",
+          "latin-empire",
+          "nicaean-empire",
+          "second-bulgarian-empire",
+          "sultanate-of-rum",
+          "zengid-dynasty",
+          "republic-of-venice",
+          "banate-of-bosnia",
+          "holy-roman-empire",
+          "kingdom-of-hungary"
+        ],
+        "k": {
+          "byzantine-empire": 1
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "Constantinople",
+            "tag": "CONSTANTINOPLE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [
+          {
+            "ev": "ev_042",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_041",
+            "lokasi": "Venice",
+            "tipe": "titik",
+            "tag": "VENICE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_040",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_039",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          }
+        ],
+        "kamera": {
+          "zoom": 3.2,
+          "zoom_dari": 2.2,
+          "mulai_s": 114.897,
+          "gerak_durasi_s": 2.2,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0
+        },
+        "transisi": {
+          "panel_x": 210,
+          "cincin_denyut": true
+        },
+        "sfx_popup": true
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "On the ninth of April, 1204,",
+              "the fleet attacked — and was thrown back."
+            ],
+            "mulai_s": 115.097,
+            "selesai_s": 121.325,
+            "karakter_per_detik": 11.1
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH018",
+      "baris": [
+        "V092"
+      ],
+      "bab": "II.1",
+      "teks": "The army waited two days, and the priests preached to the soldiers.",
+      "jenis_beat": "ADEGAN",
+      "kelas": "ILUSTRASI-GENERATE",
+      "rute": "generate",
+      "klaim_narasi": "The army waited two days, and the priests preached to the soldiers.",
+      "bukti_visual": "Still panel Priests Preach ala Delacroix; Constantinople dikenali; tanpa wajah tokoh terlihat",
+      "durasi": 5.864,
+      "gerak": "kamera",
+      "peran_ritme": "biasa",
+      "metode": "GEMINI-GENERATE",
+      "pengeksekusi": "kowalski-browser",
+      "label_layar": "AI generated",
+      "brief": "Panel Priests Preach: The army waited two days, and the priests preached to the soldiers. — gaya Delacroix, Constantinople; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+      "aset_ref": "s45-v092-pendeta-berkhotbah",
+      "benda_bergerak_utama": "crop Ken Burns pan_kiri atas still Priests Preach",
+      "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.5]",
+      "wav": "vo-v36/V092.wav",
+      "durasi_wav_dtk": 5.227,
+      "onset_s": 0.081,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 121.962,
+      "t_selesai_s": 127.826,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": {
+        "id": "ev_044",
+        "direktori": null,
+        "sumber_baris": "V092",
+        "baris": [
+          "V092"
+        ],
+        "ticker": "April 1204",
+        "tanggal_presisi": "bulan",
+        "tanggal_sumber": "naskah V092 (lembar fakta C6: 10-11 Apr 1204)",
+        "keluarga": "A",
+        "mode": "panel",
+        "polity_pihak": [
+          "byzantine-empire",
+          "republic-of-venice"
+        ],
+        "offset_s": 0.0,
+        "offset_sumber": "nol-kata-kunci-dtk",
+        "rel": {
+          "tanggal": "Apr 1204",
+          "teks": "Priests Preach",
+          "keluarga": "A",
+          "kilas_balik": false,
+          "lompat_maju": false
+        },
+        "pendamping_dari": null,
+        "panel": {
+          "aset": "s45-v092-pendeta-berkhotbah",
+          "judul": "Priests Preach",
+          "teks": "10–11 April: priests preached while the army waited.",
+          "mode": "fakta",
+          "status_teks": "kartu-fakta",
+          "sumber_baris": "V092",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.5
+            ],
+            "jenis": "pan_kiri",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tampil_dtk": 5.9,
+          "tahan_dtk": 5.9,
+          "fase_peta_dtk": 0.0,
+          "digabung_ke": null,
+          "masuk_s": 121.843,
+          "masuk_s_aktual": 121.843,
+          "sinkron_keputusan": "normal",
+          "s7_geser_dtk": 0.0,
+          "tunggu_dtk": 0.0
+        }
+      },
+      "mt": {
+        "event": "ev_044",
+        "ketuk": "panel",
+        "panel": {
+          "judul": "Priests Preach",
+          "teks": "10–11 April: priests preached while the army waited.",
+          "mode": "fakta",
+          "sumber_baris": "V092",
+          "aset_ref": "s45-v092-pendeta-berkhotbah",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.5
+            ],
+            "jenis": "pan_kiri",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tahan_dtk": 5.9,
+          "fase_peta_dtk": 0.0
+        },
+        "ticker": "April 1204",
+        "rel": {
+          "aktif": "ev_044",
+          "tampil": [
+            "ev_036",
+            "ev_037",
+            "ev_038",
+            "ev_039",
+            "ev_040",
+            "ev_041",
+            "ev_042",
+            "ev_043",
+            "ev_044"
+          ],
+          "keluarga": "A"
+        },
+        "polity_aktif": [
+          "byzantine-empire",
+          "republic-of-venice"
+        ],
+        "border_tampak": [
+          "byzantine-empire",
+          "despotate-of-epirus",
+          "empire-of-trebizond",
+          "grand-principality-of-serbia",
+          "halych-volhynia-occupation",
+          "kingdom-of-georgia",
+          "latin-empire",
+          "nicaean-empire",
+          "second-bulgarian-empire",
+          "sultanate-of-rum",
+          "zengid-dynasty",
+          "republic-of-venice",
+          "banate-of-bosnia",
+          "holy-roman-empire",
+          "kingdom-of-hungary"
+        ],
+        "k": {
+          "byzantine-empire": 1
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "Constantinople",
+            "tag": "CONSTANTINOPLE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [
+          {
+            "ev": "ev_043",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_042",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_041",
+            "lokasi": "Venice",
+            "tipe": "titik",
+            "tag": "VENICE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_040",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_039",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          }
+        ],
+        "kamera": {
+          "zoom": 3.2,
+          "zoom_dari": 3.2,
+          "mulai_s": 121.843,
+          "gerak_durasi_s": 0.0,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": true
+        },
+        "sfx_popup": true
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "The army waited two days,",
+              "and the priests preached to the soldiers."
+            ],
+            "mulai_s": 122.043,
+            "selesai_s": 127.189,
+            "karakter_per_detik": 12.8
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH019",
+      "baris": [
+        "V093"
+      ],
+      "bab": "II.1",
+      "teks": "On the twelfth of April, a strong north wind drove the Venetian ships against the walls.",
+      "jenis_beat": "ADEGAN",
+      "kelas": "ARSIP-STILL",
+      "rute": "cari",
+      "klaim_narasi": "On the twelfth of April, a strong north wind drove the Venetian ships against the walls.",
+      "bukti_visual": "Still panel North Wind ala Delacroix; Constantinople dikenali; tanpa wajah tokoh terlihat",
+      "durasi": 7.038,
+      "gerak": "kamera",
+      "peran_ritme": "biasa",
+      "metode": "ARSIP-STILL",
+      "pengeksekusi": "footage-finder",
+      "label_layar": null,
+      "brief": "cari berkas sumber ≥1280 px (Wikimedia Commons)",
+      "aset_ref": "delacroix-1840",
+      "benda_bergerak_utama": "crop Ken Burns pull_out atas still North Wind",
+      "keadaan_awal_akhir": "skala 1.05 → 1.1, fokus [0.38, 0.42]",
+      "wav": "vo-v36/V093.wav",
+      "durasi_wav_dtk": 6.401,
+      "onset_s": 0.092,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 127.826,
+      "t_selesai_s": 134.864,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": {
+        "id": "ev_045",
+        "direktori": 29,
+        "sumber_baris": "V093",
+        "baris": [
+          "V093"
+        ],
+        "ticker": "April 1204",
+        "tanggal_presisi": "hari",
+        "tanggal_sumber": "direktori#29",
+        "keluarga": "A",
+        "mode": "panel",
+        "polity_pihak": [
+          "byzantine-empire",
+          "republic-of-venice"
+        ],
+        "offset_s": 0.0,
+        "offset_sumber": "nol-kata-kunci-dtk",
+        "rel": {
+          "tanggal": "12 Apr 1204",
+          "teks": "North Wind",
+          "keluarga": "A",
+          "kilas_balik": false,
+          "lompat_maju": false
+        },
+        "pendamping_dari": null,
+        "panel": {
+          "aset": "delacroix-1840",
+          "judul": "North Wind",
+          "teks": "12 April: the north wind pushed Venetian ships to the walls.",
+          "mode": "fakta",
+          "status_teks": "kartu-fakta",
+          "sumber_baris": "V093",
+          "asal": "delacroix-asli",
+          "kredit": "Eugène Delacroix, The Entry of the Crusaders into Constantinople, 1840 · Musée du Louvre · Public domain",
+          "label_ai": false,
+          "gerak": {
+            "fokus": [
+              0.38,
+              0.42
+            ],
+            "jenis": "pull_out",
+            "skala": [
+              1.05,
+              1.1
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tampil_dtk": 7.0,
+          "tahan_dtk": 7.0,
+          "fase_peta_dtk": 0.0,
+          "digabung_ke": null,
+          "masuk_s": 127.718,
+          "masuk_s_aktual": 127.718,
+          "sinkron_keputusan": "normal",
+          "s7_geser_dtk": 0.0,
+          "tunggu_dtk": 0.0
+        }
+      },
+      "mt": {
+        "event": "ev_045",
+        "ketuk": "panel",
+        "panel": {
+          "judul": "North Wind",
+          "teks": "12 April: the north wind pushed Venetian ships to the walls.",
+          "mode": "fakta",
+          "sumber_baris": "V093",
+          "aset_ref": "delacroix-1840",
+          "asal": "delacroix-asli",
+          "kredit": "Eugène Delacroix, The Entry of the Crusaders into Constantinople, 1840 · Musée du Louvre · Public domain",
+          "label_ai": false,
+          "gerak": {
+            "fokus": [
+              0.38,
+              0.42
+            ],
+            "jenis": "pull_out",
+            "skala": [
+              1.05,
+              1.1
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tahan_dtk": 7.0,
+          "fase_peta_dtk": 0.0
+        },
+        "ticker": "April 1204",
+        "rel": {
+          "aktif": "ev_045",
+          "tampil": [
+            "ev_036",
+            "ev_037",
+            "ev_038",
+            "ev_039",
+            "ev_040",
+            "ev_041",
+            "ev_042",
+            "ev_043",
+            "ev_044",
+            "ev_045"
+          ],
+          "keluarga": "A"
+        },
+        "polity_aktif": [
+          "byzantine-empire",
+          "republic-of-venice"
+        ],
+        "border_tampak": [
+          "byzantine-empire",
+          "despotate-of-epirus",
+          "empire-of-trebizond",
+          "grand-principality-of-serbia",
+          "halych-volhynia-occupation",
+          "kingdom-of-georgia",
+          "latin-empire",
+          "nicaean-empire",
+          "second-bulgarian-empire",
+          "sultanate-of-rum",
+          "zengid-dynasty",
+          "republic-of-venice",
+          "banate-of-bosnia",
+          "holy-roman-empire",
+          "kingdom-of-hungary"
+        ],
+        "k": {
+          "byzantine-empire": 1
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "Constantinople",
+            "tag": "CONSTANTINOPLE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [
+          {
+            "ev": "ev_044",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_043",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_042",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_041",
+            "lokasi": "Venice",
+            "tipe": "titik",
+            "tag": "VENICE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_040",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_039",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          }
+        ],
+        "kamera": {
+          "zoom": 3.2,
+          "zoom_dari": 3.2,
+          "mulai_s": 127.718,
+          "gerak_durasi_s": 0.0,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0
+        },
+        "transisi": {
+          "panel_x": 210,
+          "cincin_denyut": true
+        },
+        "sfx_popup": true
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "On the twelfth of April, a strong north",
+              "wind drove the Venetian ships against"
+            ],
+            "mulai_s": 127.918,
+            "selesai_s": 133.161,
+            "karakter_per_detik": 14.5
+          },
+          {
+            "teks": [
+              "the walls."
+            ],
+            "mulai_s": 133.227,
+            "selesai_s": 134.227,
+            "karakter_per_detik": 10.0
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH020",
+      "baris": [
+        "V094"
+      ],
+      "bab": "II.1",
+      "teks": "Some seventy crusaders got inside — the walls were taken, and the Blachernae quarter fell.",
+      "jenis_beat": "ADEGAN",
+      "kelas": "ILUSTRASI-GENERATE",
+      "rute": "generate",
+      "klaim_narasi": "Some seventy crusaders got inside — the walls were taken, and the Blachernae quarter fell.",
+      "bukti_visual": "Still panel Blachernae Taken ala Delacroix; Blachernae dikenali; tanpa wajah tokoh terlihat",
+      "durasi": 7.038,
+      "gerak": "kamera",
+      "peran_ritme": "biasa",
+      "metode": "GEMINI-GENERATE",
+      "pengeksekusi": "kowalski-browser",
+      "label_layar": "AI generated",
+      "brief": "Panel Blachernae Taken: Some seventy crusaders got inside — the walls were taken, and the Blachernae quarter fell. — gaya Delacroix, Blachernae; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+      "aset_ref": "s46-v094-tujuh-puluh-di-dalam-blachernae",
+      "benda_bergerak_utama": "crop Ken Burns push_in atas still Blachernae Taken",
+      "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.45]",
+      "wav": "vo-v36/V094.wav",
+      "durasi_wav_dtk": 6.401,
+      "onset_s": 0.091,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 134.864,
+      "t_selesai_s": 141.902,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": {
+        "id": "ev_046",
+        "direktori": 29,
+        "sumber_baris": "V094",
+        "baris": [
+          "V094"
+        ],
+        "ticker": "April 1204",
+        "tanggal_presisi": "hari",
+        "tanggal_sumber": "direktori#29",
+        "keluarga": "A",
+        "mode": "panel",
+        "polity_pihak": [
+          "byzantine-empire",
+          "republic-of-venice"
+        ],
+        "offset_s": 0.0,
+        "offset_sumber": "nol-kata-kunci-dtk",
+        "rel": {
+          "tanggal": "12 Apr 1204",
+          "teks": "Blachernae Taken",
+          "keluarga": "A",
+          "kilas_balik": false,
+          "lompat_maju": false
+        },
+        "pendamping_dari": null,
+        "panel": {
+          "aset": "s46-v094-tujuh-puluh-di-dalam-blachernae",
+          "judul": "Blachernae Taken",
+          "teks": "12 April: about seventy crusaders entered; Blachernae was taken.",
+          "mode": "fakta",
+          "status_teks": "kartu-fakta",
+          "sumber_baris": "V094",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.45
+            ],
+            "jenis": "push_in",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tampil_dtk": 7.1,
+          "tahan_dtk": 7.1,
+          "fase_peta_dtk": 0.0,
+          "digabung_ke": null,
+          "masuk_s": 134.755,
+          "masuk_s_aktual": 134.755,
+          "sinkron_keputusan": "normal",
+          "s7_geser_dtk": 0.0,
+          "tunggu_dtk": 0.0
+        }
+      },
+      "mt": {
+        "event": "ev_046",
+        "ketuk": "panel",
+        "panel": {
+          "judul": "Blachernae Taken",
+          "teks": "12 April: about seventy crusaders entered; Blachernae was taken.",
+          "mode": "fakta",
+          "sumber_baris": "V094",
+          "aset_ref": "s46-v094-tujuh-puluh-di-dalam-blachernae",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.45
+            ],
+            "jenis": "push_in",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tahan_dtk": 7.1,
+          "fase_peta_dtk": 0.0
+        },
+        "ticker": "April 1204",
+        "rel": {
+          "aktif": "ev_046",
+          "tampil": [
+            "ev_036",
+            "ev_037",
+            "ev_038",
+            "ev_039",
+            "ev_040",
+            "ev_041",
+            "ev_042",
+            "ev_043",
+            "ev_044",
+            "ev_045",
+            "ev_046"
+          ],
+          "keluarga": "A"
+        },
+        "polity_aktif": [
+          "byzantine-empire",
+          "republic-of-venice"
+        ],
+        "border_tampak": [
+          "byzantine-empire",
+          "despotate-of-epirus",
+          "empire-of-trebizond",
+          "grand-principality-of-serbia",
+          "halych-volhynia-occupation",
+          "kingdom-of-georgia",
+          "latin-empire",
+          "nicaean-empire",
+          "second-bulgarian-empire",
+          "sultanate-of-rum",
+          "zengid-dynasty",
+          "republic-of-venice",
+          "banate-of-bosnia",
+          "holy-roman-empire",
+          "kingdom-of-hungary"
+        ],
+        "k": {
+          "byzantine-empire": 1
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "city",
+            "lokasi": "Blachernae",
+            "tag": "BLACHERNAE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [
+          {
+            "ev": "ev_045",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_044",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_043",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_042",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_041",
+            "lokasi": "Venice",
+            "tipe": "titik",
+            "tag": "VENICE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_040",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_039",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 5,
+            "k": 0
+          }
+        ],
+        "kamera": {
+          "zoom": 3.2,
+          "zoom_dari": 3.2,
+          "mulai_s": 134.755,
+          "gerak_durasi_s": 0.0,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": true
+        },
+        "sfx_popup": true
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "Some seventy crusaders got inside —",
+              "the walls were taken,"
+            ],
+            "mulai_s": 134.955,
+            "selesai_s": 138.876,
+            "karakter_per_detik": 14.3
+          },
+          {
+            "teks": [
+              "and the Blachernae quarter fell."
+            ],
+            "mulai_s": 138.942,
+            "selesai_s": 141.265,
+            "karakter_per_detik": 13.8
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH021",
+      "baris": [
+        "V095"
+      ],
+      "bab": "II.1",
+      "teks": "On the thirteenth of April, the crusaders entered the city.",
+      "jenis_beat": "ADEGAN",
+      "kelas": "ILUSTRASI-GENERATE",
+      "rute": "generate",
+      "klaim_narasi": "On the thirteenth of April, the crusaders entered the city.",
+      "bukti_visual": "Still panel City Entered ala Delacroix; Constantinople dikenali; tanpa wajah tokoh terlihat",
+      "durasi": 5.125,
+      "gerak": "kamera",
+      "peran_ritme": "biasa",
+      "metode": "GEMINI-GENERATE",
+      "pengeksekusi": "kowalski-browser",
+      "label_layar": "AI generated",
+      "brief": "Panel City Entered: On the thirteenth of April, the crusaders entered the city. — gaya Delacroix, Constantinople; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+      "aset_ref": "s47-v095-jalan-saat-penjarahan",
+      "benda_bergerak_utama": "crop Ken Burns pan_kanan atas still City Entered",
+      "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.5]",
+      "wav": "vo-v36/V095.wav",
+      "durasi_wav_dtk": 4.488,
+      "onset_s": 0.113,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 141.902,
+      "t_selesai_s": 147.027,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": {
+        "id": "ev_047",
+        "direktori": 29,
+        "sumber_baris": "V095",
+        "baris": [
+          "V095",
+          "V096"
+        ],
+        "ticker": "April 1204",
+        "tanggal_presisi": "hari",
+        "tanggal_sumber": "direktori#29",
+        "keluarga": "A",
+        "mode": "panel",
+        "polity_pihak": [
+          "byzantine-empire",
+          "republic-of-venice"
+        ],
+        "offset_s": 0.0,
+        "offset_sumber": "nol-kata-kunci-dtk",
+        "rel": {
+          "tanggal": "13 Apr 1204",
+          "teks": "City Entered",
+          "keluarga": "A",
+          "kilas_balik": false,
+          "lompat_maju": false
+        },
+        "pendamping_dari": null,
+        "panel": {
+          "aset": "s47-v095-jalan-saat-penjarahan",
+          "judul": "City Entered",
+          "teks": "13 April 1204: the crusaders entered Constantinople; plunder lasted three days.",
+          "mode": "fakta",
+          "status_teks": "kartu-fakta",
+          "sumber_baris": "V095",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.5
+            ],
+            "jenis": "pan_kanan",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tampil_dtk": 8.9,
+          "tahan_dtk": 8.9,
+          "fase_peta_dtk": 0.0,
+          "digabung_ke": null,
+          "masuk_s": 141.815,
+          "masuk_s_aktual": 141.815,
+          "sinkron_keputusan": "normal",
+          "s7_geser_dtk": 0.0,
+          "tunggu_dtk": 0.0
+        }
+      },
+      "mt": {
+        "event": "ev_047",
+        "ketuk": "panel",
+        "panel": {
+          "judul": "City Entered",
+          "teks": "13 April 1204: the crusaders entered Constantinople; plunder lasted three days.",
+          "mode": "fakta",
+          "sumber_baris": "V095",
+          "aset_ref": "s47-v095-jalan-saat-penjarahan",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.5
+            ],
+            "jenis": "pan_kanan",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tahan_dtk": 8.9,
+          "fase_peta_dtk": 0.0
+        },
+        "ticker": "April 1204",
+        "rel": {
+          "aktif": "ev_047",
+          "tampil": [
+            "ev_036",
+            "ev_037",
+            "ev_038",
+            "ev_039",
+            "ev_040",
+            "ev_041",
+            "ev_042",
+            "ev_043",
+            "ev_044",
+            "ev_045",
+            "ev_046",
+            "ev_047"
+          ],
+          "keluarga": "A"
+        },
+        "polity_aktif": [
+          "byzantine-empire",
+          "republic-of-venice"
+        ],
+        "border_tampak": [
+          "byzantine-empire",
+          "despotate-of-epirus",
+          "empire-of-trebizond",
+          "grand-principality-of-serbia",
+          "halych-volhynia-occupation",
+          "kingdom-of-georgia",
+          "latin-empire",
+          "nicaean-empire",
+          "second-bulgarian-empire",
+          "sultanate-of-rum",
+          "zengid-dynasty",
+          "republic-of-venice",
+          "banate-of-bosnia",
+          "holy-roman-empire",
+          "kingdom-of-hungary"
+        ],
+        "k": {
+          "byzantine-empire": 1
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "Constantinople",
+            "tag": "CONSTANTINOPLE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [
+          {
+            "ev": "ev_046",
+            "lokasi": "Blachernae",
+            "tipe": "titik",
+            "tag": "BLACHERNAE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_045",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_044",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_043",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_042",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_041",
+            "lokasi": "Venice",
+            "tipe": "titik",
+            "tag": "VENICE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_040",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 5,
+            "k": 0
+          },
+          {
+            "ev": "ev_039",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 5,
+            "k": 0
+          }
+        ],
+        "kamera": {
+          "zoom": 3.2,
+          "zoom_dari": 3.2,
+          "mulai_s": 141.815,
+          "gerak_durasi_s": 0.0,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0
+        },
+        "transisi": {
+          "panel_x": 210,
+          "cincin_denyut": true
+        },
+        "sfx_popup": true
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "On the thirteenth of April,",
+              "the crusaders entered the city."
+            ],
+            "mulai_s": 142.015,
+            "selesai_s": 146.39,
+            "karakter_per_detik": 13.3
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH022",
+      "baris": [
+        "V096"
+      ],
+      "bab": "II.1",
+      "teks": "For three days, the city was plundered.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "For three days, the city was plundered.",
+      "bukti_visual": "Peta v4 Constantinople; panel City Entered tetap tampil",
+      "durasi": 3.777,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di Constantinople",
+      "keadaan_awal_akhir": "peta Constantinople; panel City Entered tetap tampil",
+      "wav": "vo-v36/V096.wav",
+      "durasi_wav_dtk": 3.14,
+      "onset_s": 0.1,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 147.027,
+      "t_selesai_s": 150.804,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "April 1204",
+        "rel": {
+          "aktif": "ev_047",
+          "tampil": [
+            "ev_036",
+            "ev_037",
+            "ev_038",
+            "ev_039",
+            "ev_040",
+            "ev_041",
+            "ev_042",
+            "ev_043",
+            "ev_044",
+            "ev_045",
+            "ev_046",
+            "ev_047"
+          ],
+          "keluarga": "A"
+        },
+        "polity_aktif": [
+          "byzantine-empire",
+          "republic-of-venice"
+        ],
+        "border_tampak": [
+          "byzantine-empire",
+          "despotate-of-epirus",
+          "empire-of-trebizond",
+          "grand-principality-of-serbia",
+          "halych-volhynia-occupation",
+          "kingdom-of-georgia",
+          "latin-empire",
+          "nicaean-empire",
+          "second-bulgarian-empire",
+          "sultanate-of-rum",
+          "zengid-dynasty",
+          "republic-of-venice",
+          "banate-of-bosnia",
+          "holy-roman-empire",
+          "kingdom-of-hungary"
+        ],
+        "k": {
+          "byzantine-empire": 1
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "Constantinople",
+            "tag": "CONSTANTINOPLE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [
+          {
+            "ev": "ev_046",
+            "lokasi": "Blachernae",
+            "tipe": "titik",
+            "tag": "BLACHERNAE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_045",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_044",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_043",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_042",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_041",
+            "lokasi": "Venice",
+            "tipe": "titik",
+            "tag": "VENICE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_040",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 5,
+            "k": 0
+          },
+          {
+            "ev": "ev_039",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 5,
+            "k": 0
+          }
+        ],
+        "kamera": {
+          "zoom": 3.2,
+          "zoom_dari": 3.2,
+          "mulai_s": 147.027,
+          "gerak_durasi_s": 0.0,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "For three days, the city was plundered."
+            ],
+            "mulai_s": 147.127,
+            "selesai_s": 150.167,
+            "karakter_per_detik": 12.8
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH023",
+      "baris": [
+        "V097"
+      ],
+      "bab": "II.1",
+      "teks": "About two thousand civilians were killed in the sack, by one modern estimate.",
+      "jenis_beat": "ADEGAN",
+      "kelas": "ILUSTRASI-GENERATE",
+      "rute": "generate",
+      "klaim_narasi": "About two thousand civilians were killed in the sack, by one modern estimate.",
+      "bukti_visual": "Still panel After the Sack ala Delacroix; Constantinople dikenali; tanpa wajah tokoh terlihat",
+      "durasi": 6.038,
+      "gerak": "kamera",
+      "peran_ritme": "biasa",
+      "metode": "GEMINI-GENERATE",
+      "pengeksekusi": "kowalski-browser",
+      "label_layar": "AI generated",
+      "brief": "Panel After the Sack: About two thousand civilians were killed in the sack, by one modern estimate. — gaya Delacroix, Constantinople; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+      "aset_ref": "s48-v097-aftermath-konstantinopel",
+      "benda_bergerak_utama": "crop Ken Burns pull_out atas still After the Sack",
+      "keadaan_awal_akhir": "skala 1.07 → 1.04, fokus [0.5, 0.5]",
+      "wav": "vo-v36/V097.wav",
+      "durasi_wav_dtk": 5.401,
+      "onset_s": 0.112,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 150.804,
+      "t_selesai_s": 156.842,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": {
+        "id": "ev_048",
+        "direktori": 29,
+        "sumber_baris": "V097",
+        "baris": [
+          "V097",
+          "V098"
+        ],
+        "ticker": "April 1204",
+        "tanggal_presisi": "bulan",
+        "tanggal_sumber": "naskah V097-V098 (lembar fakta C7d: estimasi Donald M. Nicol)",
+        "keluarga": "A",
+        "mode": "panel",
+        "polity_pihak": [
+          "byzantine-empire"
+        ],
+        "offset_s": 0.0,
+        "offset_sumber": "nol-kata-kunci-dtk",
+        "rel": {
+          "tanggal": "Apr 1204",
+          "teks": "After the Sack",
+          "keluarga": "A",
+          "kilas_balik": false,
+          "lompat_maju": false
+        },
+        "pendamping_dari": null,
+        "panel": {
+          "aset": "s48-v097-aftermath-konstantinopel",
+          "judul": "After the Sack",
+          "teks": "One modern estimate puts civilian deaths in the sack at about 2,000.",
+          "mode": "fakta",
+          "status_teks": "kartu-fakta",
+          "sumber_baris": "V097",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.5
+            ],
+            "jenis": "pull_out",
+            "skala": [
+              1.07,
+              1.04
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tampil_dtk": 15.0,
+          "tahan_dtk": 15.0,
+          "fase_peta_dtk": 0.0,
+          "digabung_ke": null,
+          "masuk_s": 150.716,
+          "masuk_s_aktual": 150.716,
+          "sinkron_keputusan": "normal",
+          "s7_geser_dtk": 0.0,
+          "tunggu_dtk": 0.0
+        }
+      },
+      "mt": {
+        "event": "ev_048",
+        "ketuk": "panel",
+        "panel": {
+          "judul": "After the Sack",
+          "teks": "One modern estimate puts civilian deaths in the sack at about 2,000.",
+          "mode": "fakta",
+          "sumber_baris": "V097",
+          "aset_ref": "s48-v097-aftermath-konstantinopel",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.5
+            ],
+            "jenis": "pull_out",
+            "skala": [
+              1.07,
+              1.04
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tahan_dtk": 15.0,
+          "fase_peta_dtk": 0.0
+        },
+        "ticker": "April 1204",
+        "rel": {
+          "aktif": "ev_048",
+          "tampil": [
+            "ev_037",
+            "ev_038",
+            "ev_039",
+            "ev_040",
+            "ev_041",
+            "ev_042",
+            "ev_043",
+            "ev_044",
+            "ev_045",
+            "ev_046",
+            "ev_047",
+            "ev_048"
+          ],
+          "keluarga": "A"
+        },
+        "polity_aktif": [
+          "byzantine-empire"
+        ],
+        "border_tampak": [
+          "byzantine-empire",
+          "despotate-of-epirus",
+          "empire-of-trebizond",
+          "grand-principality-of-serbia",
+          "halych-volhynia-occupation",
+          "kingdom-of-georgia",
+          "latin-empire",
+          "nicaean-empire",
+          "second-bulgarian-empire",
+          "sultanate-of-rum",
+          "zengid-dynasty"
+        ],
+        "k": {
+          "byzantine-empire": 1
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "Constantinople",
+            "tag": "CONSTANTINOPLE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [
+          {
+            "ev": "ev_047",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_046",
+            "lokasi": "Blachernae",
+            "tipe": "titik",
+            "tag": "BLACHERNAE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_045",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_044",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_043",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_042",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_041",
+            "lokasi": "Venice",
+            "tipe": "titik",
+            "tag": "VENICE",
+            "ukuran_px": 5,
+            "k": 0
+          },
+          {
+            "ev": "ev_040",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 5,
+            "k": 0
+          },
+          {
+            "ev": "ev_039",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 5,
+            "k": 0
+          }
+        ],
+        "kamera": {
+          "zoom": 3.2,
+          "zoom_dari": 3.2,
+          "mulai_s": 150.716,
+          "gerak_durasi_s": 0.0,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": true
+        },
+        "sfx_popup": true
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "About two thousand civilians were killed",
+              "in the sack, by one modern estimate."
+            ],
+            "mulai_s": 150.916,
+            "selesai_s": 156.205,
+            "karakter_per_detik": 14.4
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH024",
+      "baris": [
+        "V098"
+      ],
+      "bab": "II.1",
+      "teks": "Nine centuries of empire were broken in a week — but not ended. And Jerusalem was no closer.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "Nine centuries of empire were broken in a week — but not ended. And Jerusalem was no closer.",
+      "bukti_visual": "Peta v4 Constantinople; panel After the Sack tetap tampil",
+      "durasi": 8.849,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di Constantinople",
+      "keadaan_awal_akhir": "peta Constantinople; panel After the Sack tetap tampil",
+      "wav": "vo-v36/V098.wav",
+      "durasi_wav_dtk": 7.575,
+      "onset_s": 0.082,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 156.842,
+      "t_selesai_s": 165.691,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "April 1204",
+        "rel": {
+          "aktif": "ev_048",
+          "tampil": [
+            "ev_037",
+            "ev_038",
+            "ev_039",
+            "ev_040",
+            "ev_041",
+            "ev_042",
+            "ev_043",
+            "ev_044",
+            "ev_045",
+            "ev_046",
+            "ev_047",
+            "ev_048"
+          ],
+          "keluarga": "A"
+        },
+        "polity_aktif": [
+          "byzantine-empire"
+        ],
+        "border_tampak": [
+          "byzantine-empire",
+          "despotate-of-epirus",
+          "empire-of-trebizond",
+          "grand-principality-of-serbia",
+          "halych-volhynia-occupation",
+          "kingdom-of-georgia",
+          "latin-empire",
+          "nicaean-empire",
+          "second-bulgarian-empire",
+          "sultanate-of-rum",
+          "zengid-dynasty"
+        ],
+        "k": {
+          "byzantine-empire": 1
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "Constantinople",
+            "tag": "CONSTANTINOPLE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [
+          {
+            "ev": "ev_047",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_046",
+            "lokasi": "Blachernae",
+            "tipe": "titik",
+            "tag": "BLACHERNAE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_045",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_044",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_043",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_042",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_041",
+            "lokasi": "Venice",
+            "tipe": "titik",
+            "tag": "VENICE",
+            "ukuran_px": 5,
+            "k": 0
+          },
+          {
+            "ev": "ev_040",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 5,
+            "k": 0
+          },
+          {
+            "ev": "ev_039",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 5,
+            "k": 0
+          }
+        ],
+        "kamera": {
+          "zoom": 3.2,
+          "zoom_dari": 3.2,
+          "mulai_s": 156.842,
+          "gerak_durasi_s": 0.0,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "Nine centuries of empire were broken",
+              "in a week — but not ended."
+            ],
+            "mulai_s": 156.924,
+            "selesai_s": 161.988,
+            "karakter_per_detik": 12.2
+          },
+          {
+            "teks": [
+              "And Jerusalem was no closer."
+            ],
+            "mulai_s": 162.054,
+            "selesai_s": 164.417,
+            "karakter_per_detik": 11.8
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    }
+  ],
+  "tag_tanpa_vo": [],
+  "skema_catatan": [
+    "v3.6 2026-12-12: V073/V076 klausa jembatan vo-jembatan, V074+V098 vo-v3.6, mitos kebutaan V084-V086 dipotong (ev_040 = V083 saja, kartu baru vonis Opus; kartu ev_041 ikut diganti). 24 baris/shot.",
+    "Wash dipersempit (vonis Opus 2026-12-12): Mongol k=1 V073-V075 lalu 0,45 V076-V081 lalu padam; Prancis+Angevin k=1 V076-V081 lalu 0,45 V082-V090; Byzantine k=1 TANPA TURUN V082-V098 (kedipan klimaks lama diperbaiki, termasuk sisipan tanda tangan 1174); Venesia label+border (belum ada mask). Wash pertama Mongol V073 + Prancis V076, jeda napas 1,2 masing-masing.",
+    "Zoom (vonis Opus): transit out-in hanya V076 stepa->Gaillard (0,55 frame, 1,4+1,0+1,6); Gaillard->Konstantinopel, Konstantinopel<->Venesia pan lurus Z2 0,8; Z3 klimaks mulai V091 ditahan sampai akhir segmen (= awal S5). Kaki zoom 3 di dalam segmen + 1 masuk segmen (kamera_awal belum ada di builder, usulan).",
+    "Tirai THE FALL penanda sebelum V091, belum diintegrasikan. Label Mongols dipertahankan; kredit Delacroix dibungkus baris oleh builder (penahan Opus S4 v1)."
+  ],
+  "lokasi_latlon": {
+    "Blachernae": [
+      41.034,
+      28.94
+    ],
+    "Château Gaillard": [
+      49.2383,
+      1.4022
+    ]
+  },
+  "label_tambahan": [
+    {
+      "alasan": "Wash Mongol beat Kereit 1203: label 'Mongols' (bukan Mongol Empire, penahan Opus S4 v1); jangkar centroid Cliopatria 1206, spec utara jangkar.",
+      "label": "Mongols",
+      "leader_line": true,
+      "polity": "Mongols",
+      "shot": [
+        "SH001",
+        "SH002",
+        "SH003"
+      ],
+      "slug": "mongol-empire",
+      "spec_x": 2892.2,
+      "spec_y": 455.0,
+      "x": 2892.2,
+      "y": 530.9
+    }
+  ],
+  "jeda_ekor_dtk": 0.637,
+  "wash_sudah": [
+    "angevin-empire",
+    "byzantine-empire"
+  ],
+  "s7_mode": "jeda-napas",
+  "tirai_penanda": [
+    {
+      "catatan": "Keputusan Skipper: tirai THE FALL sebelum V091. Penanda saja; jangan render ke dalam segmen sebelum cara integrasi diputuskan.",
+      "durasi_dtk": 4.0,
+      "fase": "THE FALL",
+      "sebelum_baris": "V091",
+      "status": "belum-diintegrasikan",
+      "t_mulai_s": 115.011
+    }
+  ]
+}

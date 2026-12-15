@@ -1,0 +1,693 @@
+{
+  "baris": [
+    {
+      "bab": "I.8",
+      "id": "V073",
+      "teks": "One name had left the map. Another was about to claim it. On the steppe of Mongolia, in the autumn of 1203, Temujin destroyed the Kereit, one of its great tribal confederations."
+    },
+    {
+      "bab": "I.8",
+      "id": "V074",
+      "teks": "The steppe had many khans, and no master — and Temujin was removing them, one by one."
+    },
+    {
+      "bab": "I.8",
+      "id": "V075",
+      "teks": "And Europe did not yet know his name."
+    },
+    {
+      "bab": "I.9",
+      "id": "V076",
+      "teks": "Europe had a conqueror of its own. In France, in 1203, Philip was winning the war for Normandy — one siege at a time."
+    },
+    {
+      "bab": "I.9",
+      "id": "V077",
+      "teks": "Richard had built Château Gaillard in two years — above the Seine, to guard Rouen, the capital of Normandy."
+    },
+    {
+      "bab": "I.9",
+      "id": "V078",
+      "teks": "The siege began in the late summer."
+    },
+    {
+      "bab": "I.9",
+      "id": "V079",
+      "teks": "Inside, the garrison drove out the townspeople it could not feed — the useless mouths."
+    },
+    {
+      "bab": "I.9",
+      "id": "V080",
+      "teks": "They were left between the castle and the besiegers — to starve."
+    },
+    {
+      "bab": "I.9",
+      "id": "V081",
+      "teks": "The castle fell on the sixth of March, 1204 — after six months of siege."
+    },
+    {
+      "bab": "II.1",
+      "id": "V082",
+      "teks": "By March 1204, the crusade had resolved to take Constantinople by force."
+    },
+    {
+      "bab": "II.1",
+      "id": "V082a",
+      "teks": "Its ally Alexios was dead, its promised pay was gone, and its leaders had agreed to divide the empire."
+    },
+    {
+      "bab": "II.1",
+      "id": "V083",
+      "teks": "At the head of the Venetians stood the blind doge — Enrico Dandolo."
+    },
+    {
+      "bab": "II.1",
+      "id": "V087",
+      "teks": "His own signature tells the story. In 1174, it was steady and clear."
+    },
+    {
+      "bab": "II.1",
+      "id": "V088",
+      "teks": "Two years later, it sprawled across the page — the hand of a man who could not see."
+    },
+    {
+      "bab": "II.1",
+      "id": "V089",
+      "teks": "Some time between those years, a blow to the back of his head took his sight."
+    },
+    {
+      "bab": "II.1",
+      "id": "V090",
+      "teks": "Geoffrey of Villehardouin, who marched with the army, wrote it all down."
+    },
+    {
+      "bab": "II.1",
+      "id": "V091",
+      "teks": "On the ninth of April, 1204, the fleet attacked — and was thrown back."
+    },
+    {
+      "bab": "II.1",
+      "id": "V092",
+      "teks": "The army waited two days, and the priests preached to the soldiers."
+    },
+    {
+      "bab": "II.1",
+      "id": "V093",
+      "teks": "On the twelfth of April, a strong north wind drove the Venetian ships against the walls."
+    },
+    {
+      "bab": "II.1",
+      "id": "V094",
+      "teks": "Some seventy crusaders got inside — the walls were taken, and the Blachernae quarter fell."
+    },
+    {
+      "bab": "II.1",
+      "id": "V095",
+      "teks": "On the thirteenth of April, the crusaders entered the city."
+    },
+    {
+      "bab": "II.1",
+      "id": "V096",
+      "teks": "For three days, the city was plundered."
+    },
+    {
+      "bab": "II.1",
+      "id": "V097",
+      "teks": "About two thousand civilians were killed in the sack, by one modern estimate."
+    },
+    {
+      "bab": "II.1",
+      "id": "V098",
+      "teks": "Nine centuries of empire were broken in a week — but not ended. And Jerusalem was no closer."
+    }
+  ],
+  "catatan": [
+    "v3.6 2026-12-12: V073/V076 klausa jembatan vo-jembatan, V074+V098 vo-v3.6, mitos kebutaan V084-V086 dipotong (ev_040 = V083 saja, kartu baru vonis Opus; kartu ev_041 ikut diganti). 24 baris/shot.",
+    "Wash dipersempit (vonis Opus 2026-12-12): Mongol k=1 V073-V075 lalu 0,45 V076-V081 lalu padam; Prancis+Angevin k=1 V076-V081 lalu 0,45 V082-V090; Byzantine k=1 TANPA TURUN V082-V098 (kedipan klimaks lama diperbaiki, termasuk sisipan tanda tangan 1174); Venesia label+border (belum ada mask). Wash pertama Mongol V073 + Prancis V076, jeda napas 1,2 masing-masing.",
+    "Zoom (vonis Opus): transit out-in hanya V076 stepa->Gaillard (0,55 frame, 1,4+1,0+1,6); Gaillard->Konstantinopel, Konstantinopel<->Venesia pan lurus Z2 0,8; Z3 klimaks mulai V091 ditahan sampai akhir segmen (= awal S5). Kaki zoom 3 di dalam segmen + 1 masuk segmen (kamera_awal belum ada di builder, usulan).",
+    "Tirai THE FALL penanda sebelum V091, belum diintegrasikan. Label Mongols dipertahankan; kredit Delacroix dibungkus baris oleh builder (penahan Opus S4 v1)."
+  ],
+  "events": [
+    {
+      "aset": "s37-v073-kereit-hancur-stepa",
+      "dir": 24,
+      "gerak": {
+        "fokus": [
+          0.5,
+          0.45
+        ],
+        "jenis": "push_in",
+        "skala": [
+          1.04,
+          1.08
+        ]
+      },
+      "id": "ev_036",
+      "jenis_beat": "ADEGAN",
+      "kartu": "Autumn 1203: Temujin broke the Kereit confederation; Europe had not yet heard his name.",
+      "keluarga": "E",
+      "lines": [
+        "V073",
+        "V074",
+        "V075"
+      ],
+      "marker_jenis": "wilayah",
+      "pendamping_dari": null,
+      "polity": "mongol-empire",
+      "polity_pihak": [
+        "mongol-empire"
+      ],
+      "rel_tanggal": "Autumn 1203",
+      "rel_teks": "Kereit Destroyed",
+      "start": "V073",
+      "subject": "Kereit Destroyed",
+      "tanggal_presisi": "musim",
+      "tanggal_sumber": "naskah V073 (direktori#24)",
+      "tempat": "the steppe",
+      "ticker": "Autumn 1203",
+      "wilayah": "steppe"
+    },
+    {
+      "aset": "s38-v076-mulut-tak-berguna-gaillard",
+      "dir": 26,
+      "gerak": {
+        "fokus": [
+          0.5,
+          0.5
+        ],
+        "jenis": "pan_kanan",
+        "skala": [
+          1.04,
+          1.08
+        ]
+      },
+      "id": "ev_037",
+      "jenis_beat": "ADEGAN",
+      "kartu": "Château Gaillard guarded Rouen from the Seine cliffs; Philip's siege began in late summer 1203.",
+      "keluarga": "C",
+      "lines": [
+        "V076",
+        "V077",
+        "V078",
+        "V079",
+        "V080"
+      ],
+      "marker_jenis": "city",
+      "pendamping_dari": null,
+      "polity": "kingdom-of-france",
+      "polity_pihak": [
+        "kingdom-of-france",
+        "angevin-empire"
+      ],
+      "rel_tanggal": "1203",
+      "rel_teks": "Siege of Gaillard",
+      "start": "V076",
+      "subject": "Siege of Gaillard",
+      "tanggal_presisi": "tahun",
+      "tanggal_sumber": "naskah V076-V078 (direktori#26: pengepungan Agu/Sep 1203-6 Mar 1204)",
+      "tempat": "Château Gaillard",
+      "ticker": "1203",
+      "wilayah": "france"
+    },
+    {
+      "aset": "s39-v081-gaillard-jatuh-1204",
+      "dir": 26,
+      "gerak": {
+        "fokus": [
+          0.5,
+          0.45
+        ],
+        "jenis": "push_in",
+        "skala": [
+          1.04,
+          1.08
+        ]
+      },
+      "id": "ev_038",
+      "jenis_beat": "ADEGAN",
+      "kartu": "6 March 1204: after six months, Château Gaillard fell to Philip.",
+      "keluarga": "C",
+      "lines": [
+        "V081"
+      ],
+      "marker_jenis": "city",
+      "pendamping_dari": null,
+      "polity": "kingdom-of-france",
+      "polity_pihak": [
+        "kingdom-of-france",
+        "angevin-empire"
+      ],
+      "rel_tanggal": "6 Mar 1204",
+      "rel_teks": "Gaillard Falls",
+      "start": "V081",
+      "subject": "Gaillard Falls",
+      "tanggal_presisi": "hari",
+      "tanggal_sumber": "direktori#26",
+      "tempat": "Château Gaillard",
+      "ticker": "March 1204",
+      "wilayah": "france"
+    },
+    {
+      "aset": "s40-v082-kemah-di-depan-konstantinopel",
+      "dir": null,
+      "gerak": {
+        "fokus": [
+          0.5,
+          0.45
+        ],
+        "jenis": "push_in",
+        "skala": [
+          1.04,
+          1.08
+        ]
+      },
+      "id": "ev_039",
+      "jenis_beat": "ADEGAN",
+      "kartu": "March 1204: with Alexios dead and no pay, the crusade chose conquest and partition.",
+      "keluarga": "A",
+      "lines": [
+        "V082",
+        "V082a"
+      ],
+      "marker_jenis": "capital",
+      "pendamping_dari": null,
+      "polity": "byzantine-empire",
+      "polity_pihak": [
+        "byzantine-empire",
+        "republic-of-venice"
+      ],
+      "rel_tanggal": "Mar 1204",
+      "rel_teks": "Crusade Decides",
+      "start": "V082",
+      "subject": "Crusade Decides",
+      "tanggal_presisi": "bulan",
+      "tanggal_sumber": "naskah V082-V082a (lembar fakta C8: Partitio Romaniae Mar 1204)",
+      "tempat": "Constantinople",
+      "ticker": "March 1204",
+      "wilayah": "balkans"
+    },
+    {
+      "aset": "s41-v083-dandolo-di-depan-venesia",
+      "dir": null,
+      "gerak": {
+        "fokus": [
+          0.5,
+          0.5
+        ],
+        "jenis": "pan_kiri",
+        "skala": [
+          1.04,
+          1.08
+        ]
+      },
+      "id": "ev_040",
+      "jenis_beat": "TOKOH",
+      "kartu": "1204: Enrico Dandolo, the blind doge, led the Venetians at Constantinople.",
+      "keluarga": "A",
+      "lines": [
+        "V083"
+      ],
+      "marker_jenis": "capital",
+      "pendamping_dari": null,
+      "polity": "republic-of-venice",
+      "polity_pihak": [
+        "byzantine-empire",
+        "republic-of-venice"
+      ],
+      "rel_tanggal": "1204",
+      "rel_teks": "Enrico Dandolo",
+      "start": "V083",
+      "subject": "Enrico Dandolo",
+      "tanggal_presisi": "tahun",
+      "tanggal_sumber": "naskah V083 (lembar fakta V1)",
+      "tempat": "Constantinople",
+      "ticker": "1204",
+      "wilayah": "balkans"
+    },
+    {
+      "aset": "s42-v087-tanda-tangan-dandolo",
+      "dir": null,
+      "gerak": {
+        "fokus": [
+          0.5,
+          0.5
+        ],
+        "jenis": "push_in",
+        "skala": [
+          1.04,
+          1.08
+        ]
+      },
+      "id": "ev_041",
+      "jenis_beat": "DOKUMEN",
+      "kartu": "Dandolo's signature: clear in 1174, sprawling in 1176.",
+      "keluarga": "A",
+      "lines": [
+        "V087",
+        "V088",
+        "V089"
+      ],
+      "marker_jenis": "capital",
+      "pendamping_dari": null,
+      "polity": "republic-of-venice",
+      "polity_pihak": [
+        "byzantine-empire",
+        "republic-of-venice"
+      ],
+      "rel_tanggal": "1174",
+      "rel_teks": "Dandolo's Signature",
+      "start": "V087",
+      "subject": "Dandolo's Signature",
+      "tanggal_presisi": "tahun",
+      "tanggal_sumber": "naskah V087-V089 (lembar fakta V1: tanda tangan 1174/1176)",
+      "tempat": "Venice",
+      "ticker": "1174",
+      "wilayah": "italy"
+    },
+    {
+      "aset": "s43-v090-villehardouin-menulis",
+      "dir": null,
+      "gerak": {
+        "fokus": [
+          0.5,
+          0.5
+        ],
+        "jenis": "pan_kanan",
+        "skala": [
+          1.04,
+          1.08
+        ]
+      },
+      "id": "ev_042",
+      "jenis_beat": "TOKOH",
+      "kartu": "Geoffrey of Villehardouin marched with the army and chronicled it.",
+      "keluarga": "A",
+      "lines": [
+        "V090"
+      ],
+      "marker_jenis": "capital",
+      "pendamping_dari": null,
+      "polity": null,
+      "polity_pihak": [
+        "byzantine-empire",
+        "republic-of-venice"
+      ],
+      "rel_tanggal": "1204",
+      "rel_teks": "Villehardouin Writes",
+      "start": "V090",
+      "subject": "Villehardouin Writes",
+      "tanggal_presisi": "tahun",
+      "tanggal_sumber": "naskah V090",
+      "tempat": "Constantinople",
+      "ticker": "1204",
+      "wilayah": "balkans"
+    },
+    {
+      "aset": "s44-v091-serangan-sembilan-april-gagal",
+      "dir": 28,
+      "gerak": {
+        "fokus": [
+          0.5,
+          0.5
+        ],
+        "jenis": "pull_out",
+        "skala": [
+          1.07,
+          1.04
+        ]
+      },
+      "id": "ev_043",
+      "jenis_beat": "ADEGAN",
+      "kartu": "9 April 1204: the first attack on Constantinople was repelled.",
+      "keluarga": "A",
+      "lines": [
+        "V091"
+      ],
+      "marker_jenis": "capital",
+      "pendamping_dari": null,
+      "polity": "byzantine-empire",
+      "polity_pihak": [
+        "byzantine-empire",
+        "republic-of-venice"
+      ],
+      "rel_tanggal": "9 Apr 1204",
+      "rel_teks": "First Attack Fails",
+      "start": "V091",
+      "subject": "Ninth of April Attack",
+      "tanggal_presisi": "hari",
+      "tanggal_sumber": "direktori#28",
+      "tempat": "Constantinople",
+      "ticker": "April 1204",
+      "wilayah": "balkans"
+    },
+    {
+      "aset": "s45-v092-pendeta-berkhotbah",
+      "dir": null,
+      "gerak": {
+        "fokus": [
+          0.5,
+          0.5
+        ],
+        "jenis": "pan_kiri",
+        "skala": [
+          1.04,
+          1.08
+        ]
+      },
+      "id": "ev_044",
+      "jenis_beat": "ADEGAN",
+      "kartu": "10–11 April: priests preached while the army waited.",
+      "keluarga": "A",
+      "lines": [
+        "V092"
+      ],
+      "marker_jenis": "capital",
+      "pendamping_dari": null,
+      "polity": null,
+      "polity_pihak": [
+        "byzantine-empire",
+        "republic-of-venice"
+      ],
+      "rel_tanggal": "Apr 1204",
+      "rel_teks": "Priests Preach",
+      "start": "V092",
+      "subject": "Priests Preach",
+      "tanggal_presisi": "bulan",
+      "tanggal_sumber": "naskah V092 (lembar fakta C6: 10-11 Apr 1204)",
+      "tempat": "Constantinople",
+      "ticker": "April 1204",
+      "wilayah": "balkans"
+    },
+    {
+      "asal": "delacroix-asli",
+      "aset": "delacroix-1840",
+      "dir": 29,
+      "gerak": {
+        "fokus": [
+          0.38,
+          0.42
+        ],
+        "jenis": "pull_out",
+        "skala": [
+          1.05,
+          1.1
+        ]
+      },
+      "id": "ev_045",
+      "jenis_beat": "ADEGAN",
+      "kartu": "12 April: the north wind pushed Venetian ships to the walls.",
+      "keluarga": "A",
+      "kredit": "Eugène Delacroix, The Entry of the Crusaders into Constantinople, 1840 · Musée du Louvre · Public domain",
+      "label_ai": false,
+      "lines": [
+        "V093"
+      ],
+      "marker_jenis": "capital",
+      "pendamping_dari": null,
+      "polity": "byzantine-empire",
+      "polity_pihak": [
+        "byzantine-empire",
+        "republic-of-venice"
+      ],
+      "rel_tanggal": "12 Apr 1204",
+      "rel_teks": "North Wind",
+      "start": "V093",
+      "subject": "North Wind",
+      "tanggal_presisi": "hari",
+      "tanggal_sumber": "direktori#29",
+      "tempat": "Constantinople",
+      "ticker": "April 1204",
+      "wilayah": "balkans"
+    },
+    {
+      "aset": "s46-v094-tujuh-puluh-di-dalam-blachernae",
+      "dir": 29,
+      "gerak": {
+        "fokus": [
+          0.5,
+          0.45
+        ],
+        "jenis": "push_in",
+        "skala": [
+          1.04,
+          1.08
+        ]
+      },
+      "id": "ev_046",
+      "jenis_beat": "ADEGAN",
+      "kartu": "12 April: about seventy crusaders entered; Blachernae was taken.",
+      "keluarga": "A",
+      "lines": [
+        "V094"
+      ],
+      "marker_jenis": "city",
+      "pendamping_dari": null,
+      "polity": "byzantine-empire",
+      "polity_pihak": [
+        "byzantine-empire",
+        "republic-of-venice"
+      ],
+      "rel_tanggal": "12 Apr 1204",
+      "rel_teks": "Blachernae Taken",
+      "start": "V094",
+      "subject": "Blachernae Taken",
+      "tanggal_presisi": "hari",
+      "tanggal_sumber": "direktori#29",
+      "tempat": "Blachernae",
+      "ticker": "April 1204",
+      "wilayah": "balkans"
+    },
+    {
+      "aset": "s47-v095-jalan-saat-penjarahan",
+      "dir": 29,
+      "gerak": {
+        "fokus": [
+          0.5,
+          0.5
+        ],
+        "jenis": "pan_kanan",
+        "skala": [
+          1.04,
+          1.08
+        ]
+      },
+      "id": "ev_047",
+      "jenis_beat": "ADEGAN",
+      "kartu": "13 April 1204: the crusaders entered Constantinople; plunder lasted three days.",
+      "keluarga": "A",
+      "lines": [
+        "V095",
+        "V096"
+      ],
+      "marker_jenis": "capital",
+      "pendamping_dari": null,
+      "polity": "byzantine-empire",
+      "polity_pihak": [
+        "byzantine-empire",
+        "republic-of-venice"
+      ],
+      "rel_tanggal": "13 Apr 1204",
+      "rel_teks": "City Entered",
+      "start": "V095",
+      "subject": "City Entered",
+      "tanggal_presisi": "hari",
+      "tanggal_sumber": "direktori#29",
+      "tempat": "Constantinople",
+      "ticker": "April 1204",
+      "wilayah": "balkans"
+    },
+    {
+      "aset": "s48-v097-aftermath-konstantinopel",
+      "dir": 29,
+      "gerak": {
+        "fokus": [
+          0.5,
+          0.5
+        ],
+        "jenis": "pull_out",
+        "skala": [
+          1.07,
+          1.04
+        ]
+      },
+      "id": "ev_048",
+      "jenis_beat": "ADEGAN",
+      "kartu": "One modern estimate puts civilian deaths in the sack at about 2,000.",
+      "keluarga": "A",
+      "lines": [
+        "V097",
+        "V098"
+      ],
+      "marker_jenis": "capital",
+      "pendamping_dari": null,
+      "polity": "byzantine-empire",
+      "polity_pihak": [
+        "byzantine-empire"
+      ],
+      "rel_tanggal": "Apr 1204",
+      "rel_teks": "After the Sack",
+      "start": "V097",
+      "subject": "After the Sack",
+      "tanggal_presisi": "bulan",
+      "tanggal_sumber": "naskah V097-V098 (lembar fakta C7d: estimasi Donald M. Nicol)",
+      "tempat": "Constantinople",
+      "ticker": "April 1204",
+      "wilayah": "balkans"
+    }
+  ],
+  "k17_tag": [],
+  "label_tambahan": [
+    {
+      "alasan": "Wash Mongol beat Kereit 1203: label 'Mongols' (bukan Mongol Empire, penahan Opus S4 v1); jangkar centroid Cliopatria 1206, spec utara jangkar.",
+      "label": "Mongols",
+      "leader_line": true,
+      "polity": "Mongols",
+      "shot": [
+        "SH001",
+        "SH002",
+        "SH003"
+      ],
+      "slug": "mongol-empire",
+      "spec_x": 2892.2,
+      "spec_y": 455.0,
+      "x": 2892.2,
+      "y": 530.9
+    }
+  ],
+  "lokasi_latlon": {
+    "Blachernae": [
+      41.034,
+      28.94
+    ],
+    "Château Gaillard": [
+      49.2383,
+      1.4022
+    ]
+  },
+  "nama_wajib_baris": {
+    "V074": [
+      {
+        "jenis": "dinamis",
+        "nama": "Mongols",
+        "polity": "Mongols"
+      }
+    ]
+  },
+  "naskah": "produksi-1204/naskah/naskah-1204-v3.6-padat.md",
+  "pin_prolog": {},
+  "segmen": "segmen-04",
+  "tirai_penanda": [
+    {
+      "catatan": "Keputusan Skipper: tirai THE FALL sebelum V091. Penanda saja; jangan render ke dalam segmen sebelum cara integrasi diputuskan.",
+      "durasi_dtk": 4.0,
+      "fase": "THE FALL",
+      "sebelum_baris": "V091",
+      "status": "belum-diintegrasikan"
+    }
+  ],
+  "wash_pertama": {
+    "V073": 0.9,
+    "V076": 0.9
+  },
+  "zoom_override_baris": {}
+}

@@ -1,0 +1,5105 @@
+{
+ "proyek": "The World When Constantinople Fell (1198–1210)",
+ "format": "map-timeline",
+ "versi_skema": 2,
+ "versi_rencana": "segmen-01-final-v36",
+ "naskah": {
+  "berkas": "produksi-1204/naskah/naskah-1204-v3.6-padat.md",
+  "sha256": "e1a38f7aebaa3f6443f22641e37c047c16e5ae2f8767859a530271cc6a761cac",
+  "baris": [
+   "V001",
+   "V002",
+   "V003",
+   "V004",
+   "V005",
+   "V006",
+   "V007",
+   "V007a",
+   "V008",
+   "V009",
+   "V010",
+   "V011",
+   "V012",
+   "V013",
+   "V014",
+   "V015",
+   "V015a",
+   "V016",
+   "V017",
+   "V018",
+   "V019",
+   "V020",
+   "V021",
+   "V022",
+   "V023",
+   "V024",
+   "V025",
+   "V026"
+  ]
+ },
+ "perangkat": [],
+ "target_durasi": 193.941,
+ "durasi_bicara_dtk": 170.971,
+ "faktor_jeda": null,
+ "jeda_antar_baris_dtk": 0.637,
+ "fps": 30,
+ "rentang_bab": {
+  "I": [
+   "1198-01-01",
+   "1204-03-31"
+  ],
+  "II": [
+   "1204-01-01",
+   "1204-12-31"
+  ],
+  "III": [
+   "1205-01-01",
+   "1210-12-31"
+  ],
+  "LOMPAT-MAJU": [
+   "1198-01-01",
+   "1204-03-31"
+  ]
+ },
+ "shots": [
+  {
+   "id": "SH001",
+   "baris": [
+    "V001"
+   ],
+   "bab": "LOMPAT-MAJU",
+   "teks": "April the twelfth, 1204. A north wind drove the Venetian ships against the walls of Constantinople.",
+   "jenis_beat": "ADEGAN",
+   "kelas": "ILUSTRASI-GENERATE",
+   "rute": "generate",
+   "klaim_narasi": "April the twelfth, 1204. A north wind drove the Venetian ships against the walls of Constantinople.",
+   "bukti_visual": "Still panel Constantinople Falls ala Delacroix; Constantinople dikenali; tanpa wajah tokoh terlihat",
+   "durasi": 8.342,
+   "gerak": "kamera",
+   "peran_ritme": "biasa",
+   "metode": "GEMINI-GENERATE",
+   "pengeksekusi": "kowalski-browser",
+   "label_layar": "AI generated",
+   "brief": "Panel Constantinople Falls: April the twelfth, 1204. A north wind drove the Venetian ships against the walls of Constantinople. — gaya Delacroix, April 1204, Constantinople; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+   "aset_ref": "s01-v001-kapal-di-tembok",
+   "benda_bergerak_utama": "crop Ken Burns push_in atas still Constantinople Falls",
+   "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.45]",
+   "wav": "../vo/V001.wav",
+   "durasi_wav_dtk": 7.705,
+   "onset_s": 0.1,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 0.0,
+   "t_selesai_s": 8.342,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": {
+    "id": "ev_001",
+    "direktori": 29,
+    "sumber_baris": "V001",
+    "baris": [
+     "V001"
+    ],
+    "ticker": "April 1204",
+    "tanggal_presisi": "hari",
+    "tanggal_sumber": "direktori#29",
+    "keluarga": "A",
+    "mode": "panel",
+    "polity_pihak": [],
+    "offset_s": 0.0,
+    "offset_sumber": "nol-kata-kunci-dtk",
+    "rel": {
+     "tanggal": "12–13 Apr 1204",
+     "teks": "Constantinople Falls",
+     "keluarga": "A",
+     "kilas_balik": false,
+     "lompat_maju": true
+    },
+    "pendamping_dari": null,
+    "panel": {
+     "aset": "s01-v001-kapal-di-tembok",
+     "judul": "Constantinople Falls",
+     "teks": "12 April 1204: the Venetian fleet attacked Constantinople by sea.",
+     "mode": "fakta",
+     "status_teks": "kartu-fakta",
+     "sumber_baris": "V001",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tampil_dtk": 8.2,
+     "tahan_dtk": 8.2,
+     "fase_peta_dtk": 0.0,
+     "digabung_ke": null,
+     "masuk_s": 0.0,
+     "masuk_s_aktual": 0.0,
+     "sinkron_keputusan": "normal",
+     "s7_geser_dtk": 0.0,
+     "tunggu_dtk": 0.0
+    }
+   },
+   "mt": {
+    "event": "ev_001",
+    "ketuk": "panel",
+    "panel": {
+     "judul": "Constantinople Falls",
+     "teks": "12 April 1204: the Venetian fleet attacked Constantinople by sea.",
+     "mode": "fakta",
+     "sumber_baris": "V001",
+     "aset_ref": "s01-v001-kapal-di-tembok",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tahan_dtk": 8.2,
+     "fase_peta_dtk": 0.0
+    },
+    "ticker": "April 1204",
+    "rel": {
+     "aktif": "ev_001",
+     "tampil": [
+      "ev_001"
+     ],
+     "keluarga": "A",
+     "pointer_aktif": "Constantinople Falls"
+    },
+    "polity_aktif": [],
+    "border_tampak": [],
+    "k": {},
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Constantinople",
+      "tag": "CONSTANTINOPLE",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 3.2,
+     "zoom_dari": 1.02,
+     "mulai_s": 0.0,
+     "gerak_durasi_s": 2.2,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 16,
+     "cincin_denyut": true
+    },
+    "sfx_popup": true,
+    "nama_wajib": [
+     {
+      "nama": "Constantinople",
+      "jenis": "tag",
+      "tag": "CONSTANTINOPLE"
+     }
+    ]
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "April the twelfth, 1204. A north wind",
+       "drove the Venetian ships against the walls"
+      ],
+      "mulai_s": 0.1,
+      "selesai_s": 6.375,
+      "karakter_per_detik": 12.6
+     },
+     {
+      "teks": [
+       "of Constantinople."
+      ],
+      "mulai_s": 6.441,
+      "selesai_s": 7.871,
+      "karakter_per_detik": 12.6
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH002",
+   "baris": [
+    "V002"
+   ],
+   "bab": "LOMPAT-MAJU",
+   "teks": "The Venetians were led by their doge, Enrico Dandolo — about ninety-seven, and blind.",
+   "jenis_beat": "TOKOH",
+   "kelas": "ILUSTRASI-GENERATE",
+   "rute": "generate",
+   "klaim_narasi": "The Venetians were led by their doge, Enrico Dandolo — about ninety-seven, and blind.",
+   "bukti_visual": "Still panel Enrico Dandolo ala Delacroix; Constantinople dikenali; tanpa wajah tokoh terlihat",
+   "durasi": 7.342,
+   "gerak": "kamera",
+   "peran_ritme": "biasa",
+   "metode": "GEMINI-GENERATE",
+   "pengeksekusi": "kowalski-browser",
+   "label_layar": "AI generated",
+   "brief": "Panel Enrico Dandolo: The Venetians were led by their doge, Enrico Dandolo — about ninety-seven, and blind. — gaya Delacroix, April 1204, Constantinople; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+   "aset_ref": "s02-v002-dandolo-dari-belakang",
+   "benda_bergerak_utama": "crop Ken Burns pan_kiri atas still Enrico Dandolo",
+   "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.5]",
+   "wav": "../vo/V002.wav",
+   "durasi_wav_dtk": 6.705,
+   "onset_s": 0.106,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 8.342,
+   "t_selesai_s": 15.684,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": {
+    "id": "ev_002",
+    "direktori": null,
+    "sumber_baris": "V002",
+    "baris": [
+     "V002"
+    ],
+    "ticker": "April 1204",
+    "tanggal_presisi": null,
+    "tanggal_sumber": null,
+    "keluarga": "A",
+    "mode": "panel",
+    "polity_pihak": [
+     "republic-of-venice"
+    ],
+    "offset_s": 0.0,
+    "offset_sumber": "nol-kata-kunci-dtk",
+    "rel": null,
+    "pendamping_dari": "ev_001",
+    "panel": {
+     "aset": "s02-v002-dandolo-dari-belakang",
+     "judul": "Constantinople Falls",
+     "teks": "Dandolo, the blind doge of Venice, led the fleet himself.",
+     "mode": "fakta",
+     "status_teks": "kartu-fakta",
+     "sumber_baris": "V002",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.5
+      ],
+      "jenis": "pan_kiri",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tampil_dtk": 7.3,
+     "tahan_dtk": 7.3,
+     "fase_peta_dtk": 0.0,
+     "digabung_ke": null,
+     "masuk_s": 8.248,
+     "masuk_s_aktual": 8.248,
+     "sinkron_keputusan": "normal",
+     "s7_geser_dtk": 0.0,
+     "tunggu_dtk": 0.0
+    }
+   },
+   "mt": {
+    "event": "ev_002",
+    "ketuk": "panel",
+    "panel": {
+     "judul": "Constantinople Falls",
+     "teks": "Dandolo, the blind doge of Venice, led the fleet himself.",
+     "mode": "fakta",
+     "sumber_baris": "V002",
+     "aset_ref": "s02-v002-dandolo-dari-belakang",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.5
+      ],
+      "jenis": "pan_kiri",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tahan_dtk": 7.3,
+     "fase_peta_dtk": 0.0
+    },
+    "ticker": "April 1204",
+    "rel": {
+     "aktif": "ev_001",
+     "tampil": [
+      "ev_001"
+     ],
+     "keluarga": "A",
+     "pointer_aktif": "Constantinople Falls"
+    },
+    "polity_aktif": [
+     "republic-of-venice"
+    ],
+    "border_tampak": [
+     "republic-of-venice",
+     "banate-of-bosnia",
+     "grand-principality-of-serbia",
+     "holy-roman-empire",
+     "kingdom-of-hungary"
+    ],
+    "k": {},
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Constantinople",
+      "tag": "CONSTANTINOPLE",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_001",
+      "lokasi": "Constantinople",
+      "tipe": "titik",
+      "tag": "CONSTANTINOPLE",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 3.2,
+     "zoom_dari": 3.2,
+     "mulai_s": 8.248,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": true
+    },
+    "sfx_popup": true,
+    "nama_wajib": [
+     {
+      "nama": "Venice",
+      "jenis": "dinamis",
+      "polity": "Republic of Venice"
+     }
+    ]
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "The Venetians were led by their doge,",
+       "Enrico Dandolo — about ninety-seven,"
+      ],
+      "mulai_s": 8.448,
+      "selesai_s": 14.153,
+      "karakter_per_detik": 12.8
+     },
+     {
+      "teks": [
+       "and blind."
+      ],
+      "mulai_s": 14.219,
+      "selesai_s": 15.219,
+      "karakter_per_detik": 10.0
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH003",
+   "baris": [
+    "V003"
+   ],
+   "bab": "LOMPAT-MAJU",
+   "teks": "How did an army of the cross come to storm a Christian city?",
+   "jenis_beat": "ADEGAN",
+   "kelas": "ILUSTRASI-GENERATE",
+   "rute": "generate",
+   "klaim_narasi": "How did an army of the cross come to storm a Christian city?",
+   "bukti_visual": "Still panel The Question ala Delacroix; Constantinople dikenali; tanpa wajah tokoh terlihat",
+   "durasi": 5.603,
+   "gerak": "kamera",
+   "peran_ritme": "biasa",
+   "metode": "GEMINI-GENERATE",
+   "pengeksekusi": "kowalski-browser",
+   "label_layar": "AI generated",
+   "brief": "Panel The Question: How did an army of the cross come to storm a Christian city? — gaya Delacroix, April 1204, Constantinople; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+   "aset_ref": "s03-v003-pasukan-salib-menyerbu-kota",
+   "benda_bergerak_utama": "crop Ken Burns pull_out atas still The Question",
+   "keadaan_awal_akhir": "skala 1.07 → 1.04, fokus [0.5, 0.5]",
+   "wav": "../vo/V003.wav",
+   "durasi_wav_dtk": 4.966,
+   "onset_s": 0.067,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 15.684,
+   "t_selesai_s": 21.287,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": {
+    "id": "ev_003",
+    "direktori": null,
+    "sumber_baris": "V003",
+    "baris": [
+     "V003"
+    ],
+    "ticker": "April 1204",
+    "tanggal_presisi": null,
+    "tanggal_sumber": null,
+    "keluarga": "A",
+    "mode": "panel",
+    "polity_pihak": [],
+    "offset_s": 0.0,
+    "offset_sumber": "nol-kata-kunci-dtk",
+    "rel": null,
+    "pendamping_dari": "ev_001",
+    "panel": {
+     "aset": "s03-v003-pasukan-salib-menyerbu-kota",
+     "judul": "Constantinople Falls",
+     "teks": "12 April 1204: crusaders stormed Constantinople, a Christian city.",
+     "mode": "fakta",
+     "status_teks": "kartu-fakta",
+     "sumber_baris": "V003",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.5
+      ],
+      "jenis": "pull_out",
+      "skala": [
+       1.07,
+       1.04
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tampil_dtk": 5.6,
+     "tahan_dtk": 5.6,
+     "fase_peta_dtk": 0.0,
+     "digabung_ke": null,
+     "masuk_s": 15.551,
+     "masuk_s_aktual": 15.551,
+     "sinkron_keputusan": "normal",
+     "s7_geser_dtk": 0.0,
+     "tunggu_dtk": 0.0
+    }
+   },
+   "mt": {
+    "event": "ev_003",
+    "ketuk": "panel",
+    "panel": {
+     "judul": "Constantinople Falls",
+     "teks": "12 April 1204: crusaders stormed Constantinople, a Christian city.",
+     "mode": "fakta",
+     "sumber_baris": "V003",
+     "aset_ref": "s03-v003-pasukan-salib-menyerbu-kota",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.5
+      ],
+      "jenis": "pull_out",
+      "skala": [
+       1.07,
+       1.04
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tahan_dtk": 5.6,
+     "fase_peta_dtk": 0.0
+    },
+    "ticker": "April 1204",
+    "rel": {
+     "aktif": "ev_001",
+     "tampil": [
+      "ev_001"
+     ],
+     "keluarga": "A",
+     "pointer_aktif": "Constantinople Falls"
+    },
+    "polity_aktif": [],
+    "border_tampak": [],
+    "k": {},
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Constantinople",
+      "tag": "CONSTANTINOPLE",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_002",
+      "lokasi": "Constantinople",
+      "tipe": "titik",
+      "tag": "CONSTANTINOPLE",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_001",
+      "lokasi": "Constantinople",
+      "tipe": "titik",
+      "tag": "CONSTANTINOPLE",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 3.2,
+     "zoom_dari": 3.2,
+     "mulai_s": 15.551,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 16,
+     "cincin_denyut": true
+    },
+    "sfx_popup": true
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "How did an army of the cross",
+       "come to storm a Christian city?"
+      ],
+      "mulai_s": 15.751,
+      "selesai_s": 20.717,
+      "karakter_per_detik": 11.9
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH004",
+   "baris": [
+    "V004"
+   ],
+   "bab": "PROLOG",
+   "teks": "Eight centuries ago, the world was ruled by emperors and kings — and the map was drawn in their names.",
+   "jenis_beat": "ADEGAN",
+   "kelas": "ILUSTRASI-GENERATE",
+   "rute": "generate",
+   "klaim_narasi": "Eight centuries ago, the world was ruled by emperors and kings — and the map was drawn in their names.",
+   "bukti_visual": "Still panel Emperors and Kings ala Delacroix; Dunia dikenali; tanpa wajah tokoh terlihat",
+   "durasi": 8.603,
+   "gerak": "kamera",
+   "peran_ritme": "biasa",
+   "metode": "GEMINI-GENERATE",
+   "pengeksekusi": "kowalski-browser",
+   "label_layar": "AI generated",
+   "brief": "Panel Emperors and Kings: Eight centuries ago, the world was ruled by emperors and kings — and the map was drawn in their names. — gaya Delacroix, Dunia; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+   "aset_ref": "s04-v004-raja-dan-peta-dunia",
+   "benda_bergerak_utama": "crop Ken Burns pan_kanan atas still Emperors and Kings",
+   "keadaan_awal_akhir": "skala 1.04 → 1.09, fokus [0.5, 0.5]",
+   "wav": "../vo/V004.wav",
+   "durasi_wav_dtk": 7.966,
+   "onset_s": 0.066,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 21.287,
+   "t_selesai_s": 29.89,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": {
+    "id": "ev_004",
+    "direktori": null,
+    "sumber_baris": "V004",
+    "baris": [
+     "V004"
+    ],
+    "ticker": null,
+    "tanggal_presisi": "tahun",
+    "tanggal_sumber": "naskah",
+    "keluarga": "-",
+    "mode": "panel",
+    "polity_pihak": [],
+    "offset_s": 0.0,
+    "offset_sumber": "nol-kata-kunci-dtk",
+    "rel": {
+     "tanggal": "",
+     "teks": "Emperors and Kings",
+     "keluarga": "-",
+     "kilas_balik": false,
+     "lompat_maju": false
+    },
+    "pendamping_dari": null,
+    "panel": {
+     "aset": "s04-v004-raja-dan-peta-dunia",
+     "judul": "Emperors and Kings",
+     "teks": "In 1204, emperors and kings ruled the world — and maps bore their names.",
+     "mode": "fakta",
+     "status_teks": "kartu-fakta",
+     "sumber_baris": "V004",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.5
+      ],
+      "jenis": "pan_kanan",
+      "skala": [
+       1.04,
+       1.09
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tampil_dtk": 9.8,
+     "tahan_dtk": 9.8,
+     "fase_peta_dtk": 0.0,
+     "digabung_ke": null,
+     "masuk_s": 21.153,
+     "masuk_s_aktual": 21.153,
+     "sinkron_keputusan": "normal",
+     "s7_geser_dtk": 0.0,
+     "tunggu_dtk": 0.0
+    }
+   },
+   "mt": {
+    "event": "ev_004",
+    "ketuk": "panel",
+    "panel": {
+     "judul": "Emperors and Kings",
+     "teks": "In 1204, emperors and kings ruled the world — and maps bore their names.",
+     "mode": "fakta",
+     "sumber_baris": "V004",
+     "aset_ref": "s04-v004-raja-dan-peta-dunia",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.5
+      ],
+      "jenis": "pan_kanan",
+      "skala": [
+       1.04,
+       1.09
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tahan_dtk": 9.8,
+     "fase_peta_dtk": 0.0
+    },
+    "ticker": null,
+    "rel": {
+     "aktif": "ev_004",
+     "tampil": [
+      "ev_001",
+      "ev_004"
+     ],
+     "keluarga": "-",
+     "pointer_aktif": "Emperors and Kings"
+    },
+    "polity_aktif": [],
+    "border_tampak": [],
+    "k": {},
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 1.02,
+     "zoom_dari": 3.2,
+     "mulai_s": 19.553,
+     "gerak_durasi_s": 1.6,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": true
+    },
+    "sfx_popup": true,
+    "pin_keluarga": {
+     "nyala": [],
+     "denyut": []
+    }
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "Eight centuries ago, the world",
+       "was ruled by emperors and kings —"
+      ],
+      "mulai_s": 21.353,
+      "selesai_s": 26.311,
+      "karakter_per_detik": 12.7
+     },
+     {
+      "teks": [
+       "and the map was drawn in their names."
+      ],
+      "mulai_s": 26.377,
+      "selesai_s": 29.385,
+      "karakter_per_detik": 12.3
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH005",
+   "baris": [
+    "V005"
+   ],
+   "bab": "PROLOG",
+   "teks": "Constantinople stood at its centre — capital of the Byzantine Empire, the richest city in Christendom.",
+   "jenis_beat": "ADEGAN",
+   "kelas": "ILUSTRASI-GENERATE",
+   "rute": "generate",
+   "klaim_narasi": "Constantinople stood at its centre — capital of the Byzantine Empire, the richest city in Christendom.",
+   "bukti_visual": "Still panel Constantinople ala Delacroix; Constantinople dikenali; tanpa wajah tokoh terlihat",
+   "durasi": 8.456,
+   "gerak": "kamera",
+   "peran_ritme": "biasa",
+   "metode": "GEMINI-GENERATE",
+   "pengeksekusi": "kowalski-browser",
+   "label_layar": "AI generated",
+   "brief": "Panel Constantinople: Constantinople stood at its centre — capital of the Byzantine Empire, the richest city in Christendom. — gaya Delacroix, Constantinople; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+   "aset_ref": "s05-v005-konstantinopel-kota-terkaya",
+   "benda_bergerak_utama": "crop Ken Burns pan_kiri atas still Constantinople",
+   "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.4]",
+   "wav": "../vo/V005.wav",
+   "durasi_wav_dtk": 6.619,
+   "onset_s": 0.065,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 29.89,
+   "t_selesai_s": 38.346,
+   "jeda_pra_vo_dtk": 1.2,
+   "event": {
+    "id": "ev_005",
+    "direktori": null,
+    "sumber_baris": "V005",
+    "baris": [
+     "V005"
+    ],
+    "ticker": null,
+    "tanggal_presisi": "tahun",
+    "tanggal_sumber": "naskah",
+    "keluarga": "B",
+    "mode": "panel",
+    "polity_pihak": [],
+    "offset_s": 0.0,
+    "offset_sumber": "nol-kata-kunci-dtk",
+    "rel": {
+     "tanggal": "",
+     "teks": "Constantinople",
+     "keluarga": "B",
+     "kilas_balik": false,
+     "lompat_maju": false
+    },
+    "pendamping_dari": null,
+    "panel": {
+     "aset": "s05-v005-konstantinopel-kota-terkaya",
+     "judul": "Constantinople",
+     "teks": "Constantinople, capital of Byzantium, richest city in Christendom.",
+     "mode": "fakta",
+     "status_teks": "kartu-fakta",
+     "sumber_baris": "V005",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.4
+      ],
+      "jenis": "pan_kiri",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tampil_dtk": 8.5,
+     "tahan_dtk": 8.5,
+     "fase_peta_dtk": 0.0,
+     "digabung_ke": null,
+     "masuk_s": 30.955,
+     "masuk_s_aktual": 30.955,
+     "sinkron_keputusan": "normal",
+     "s7_geser_dtk": 0.0,
+     "tunggu_dtk": 0.0
+    }
+   },
+   "mt": {
+    "event": "ev_005",
+    "ketuk": "panel",
+    "panel": {
+     "judul": "Constantinople",
+     "teks": "Constantinople, capital of Byzantium, richest city in Christendom.",
+     "mode": "fakta",
+     "sumber_baris": "V005",
+     "aset_ref": "s05-v005-konstantinopel-kota-terkaya",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.4
+      ],
+      "jenis": "pan_kiri",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tahan_dtk": 8.5,
+     "fase_peta_dtk": 0.0
+    },
+    "ticker": null,
+    "rel": {
+     "aktif": "ev_005",
+     "tampil": [
+      "ev_001",
+      "ev_004",
+      "ev_005"
+     ],
+     "keluarga": "B",
+     "pointer_aktif": "Constantinople"
+    },
+    "polity_aktif": [
+     "byzantine-empire"
+    ],
+    "border_tampak": [
+     "byzantine-empire",
+     "despotate-of-epirus",
+     "empire-of-trebizond",
+     "grand-principality-of-serbia",
+     "halych-volhynia-occupation",
+     "kingdom-of-georgia",
+     "latin-empire",
+     "nicaean-empire",
+     "second-bulgarian-empire",
+     "sultanate-of-rum",
+     "zengid-dynasty"
+    ],
+    "k": {
+     "byzantine-empire": 1
+    },
+    "wash": {
+     "mulai_s": 29.89,
+     "durasi_dtk": 0.9,
+     "slug": "byzantine-empire"
+    },
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Constantinople",
+      "tag": "CONSTANTINOPLE",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 1.02,
+     "mulai_s": 29.89,
+     "gerak_durasi_s": 1.065,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 16,
+     "cincin_denyut": true
+    },
+    "sfx_popup": true,
+    "pin_keluarga": {
+     "nyala": [
+      "B"
+     ],
+     "denyut": [],
+     "tag": [
+      {
+       "pin": "B",
+       "tampilan": "CONSTANTINOPLE",
+       "slap_s": 31.255,
+       "slap_kata": null,
+       "ts_sumber": "perkiraan"
+      }
+     ]
+    },
+    "nama_wajib": [
+     {
+      "nama": "Constantinople",
+      "jenis": "tag",
+      "tag": "CONSTANTINOPLE"
+     }
+    ]
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "Constantinople stood at its centre —",
+       "capital of the Byzantine Empire,"
+      ],
+      "mulai_s": 31.155,
+      "selesai_s": 35.613,
+      "karakter_per_detik": 15.3
+     },
+     {
+      "teks": [
+       "the richest city in Christendom."
+      ],
+      "mulai_s": 35.679,
+      "selesai_s": 37.84,
+      "karakter_per_detik": 14.8
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null,
+   "jeda_alasan": "lompat_narasi"
+  },
+  {
+   "id": "SH006",
+   "baris": [
+    "V006"
+   ],
+   "bab": "PROLOG",
+   "teks": "In the west, a king of England was also duke of Normandy.",
+   "jenis_beat": "TOKOH",
+   "kelas": "ILUSTRASI-GENERATE",
+   "rute": "generate",
+   "klaim_narasi": "In the west, a king of England was also duke of Normandy.",
+   "bukti_visual": "Still panel King of England ala Delacroix; Normandy dikenali; tanpa wajah tokoh terlihat",
+   "durasi": 6.456,
+   "gerak": "kamera",
+   "peran_ritme": "biasa",
+   "metode": "GEMINI-GENERATE",
+   "pengeksekusi": "kowalski-browser",
+   "label_layar": "AI generated",
+   "brief": "Panel King of England: In the west, a king of England was also duke of Normandy. — gaya Delacroix, Normandy; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+   "aset_ref": "s10-v006-raja-inggris-normandia",
+   "benda_bergerak_utama": "crop Ken Burns push_in atas still King of England",
+   "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.5]",
+   "wav": "../vo/V006.wav",
+   "durasi_wav_dtk": 4.619,
+   "onset_s": 0.098,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 38.346,
+   "t_selesai_s": 44.802,
+   "jeda_pra_vo_dtk": 1.2,
+   "event": {
+    "id": "ev_006",
+    "direktori": null,
+    "sumber_baris": "V006",
+    "baris": [
+     "V006"
+    ],
+    "ticker": null,
+    "tanggal_presisi": "tahun",
+    "tanggal_sumber": "naskah",
+    "keluarga": "C",
+    "mode": "panel",
+    "polity_pihak": [],
+    "offset_s": 0.0,
+    "offset_sumber": "nol-kata-kunci-dtk",
+    "rel": {
+     "tanggal": "",
+     "teks": "A King in the West",
+     "keluarga": "C",
+     "kilas_balik": false,
+     "lompat_maju": false
+    },
+    "pendamping_dari": null,
+    "panel": {
+     "aset": "s10-v006-raja-inggris-normandia",
+     "judul": "A King in the West",
+     "teks": "The English king also ruled Normandy as duke.",
+     "mode": "fakta",
+     "status_teks": "kartu-fakta",
+     "sumber_baris": "V006",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.5
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tampil_dtk": 6.4,
+     "tahan_dtk": 6.4,
+     "fase_peta_dtk": 0.0,
+     "digabung_ke": null,
+     "masuk_s": 39.444,
+     "masuk_s_aktual": 39.444,
+     "sinkron_keputusan": "normal",
+     "s7_geser_dtk": 0.0,
+     "tunggu_dtk": 0.0
+    }
+   },
+   "mt": {
+    "event": "ev_006",
+    "ketuk": "panel",
+    "panel": {
+     "judul": "A King in the West",
+     "teks": "The English king also ruled Normandy as duke.",
+     "mode": "fakta",
+     "sumber_baris": "V006",
+     "aset_ref": "s10-v006-raja-inggris-normandia",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.5
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tahan_dtk": 6.4,
+     "fase_peta_dtk": 0.0
+    },
+    "ticker": null,
+    "rel": {
+     "aktif": "ev_006",
+     "tampil": [
+      "ev_001",
+      "ev_004",
+      "ev_005",
+      "ev_006"
+     ],
+     "keluarga": "C",
+     "pointer_aktif": "A King in the West"
+    },
+    "polity_aktif": [
+     "angevin-empire"
+    ],
+    "border_tampak": [
+     "angevin-empire",
+     "brythons",
+     "county-of-berga",
+     "county-of-blois",
+     "county-of-boulogne",
+     "county-of-champagne",
+     "county-of-flanders",
+     "county-of-nevers",
+     "county-of-toulouse",
+     "county-of-urgell",
+     "county-of-vermandois",
+     "crown-of-aragon",
+     "holy-roman-empire",
+     "kingdom-of-alba",
+     "kingdom-of-arles",
+     "kingdom-of-castile",
+     "kingdom-of-france",
+     "kingdom-of-gwynedd",
+     "kingdom-of-navarre",
+     "kingdom-of-powys-fadog",
+     "kingdom-of-powys-wenwynwyn",
+     "viking-settlements"
+    ],
+    "k": {
+     "angevin-empire": 1,
+     "byzantine-empire": 0.45
+    },
+    "wash": {
+     "mulai_s": 38.346,
+     "durasi_dtk": 0.9,
+     "slug": "angevin-empire"
+    },
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "wilayah",
+      "jenis": "wilayah",
+      "lokasi": "Normandy",
+      "tag": "NORMANDY",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_005",
+      "lokasi": "Constantinople",
+      "tipe": "titik",
+      "tag": "CONSTANTINOPLE",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 38.346,
+     "gerak_durasi_s": 1.065,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": true
+    },
+    "sfx_popup": true,
+    "pin_keluarga": {
+     "nyala": [
+      "B",
+      "C"
+     ],
+     "denyut": [],
+     "tag": [
+      {
+       "pin": "C",
+       "tampilan": "NORMANDY",
+       "slap_s": 43.634,
+       "slap_kata": "Normandy",
+       "ts_sumber": "perkiraan"
+      }
+     ]
+    },
+    "nama_wajib": [
+     {
+      "nama": "Normandy",
+      "jenis": "tag",
+      "tag": "NORMANDY"
+     }
+    ]
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "In the west, a king of England",
+       "was also duke of Normandy."
+      ],
+      "mulai_s": 39.644,
+      "selesai_s": 44.263,
+      "karakter_per_detik": 12.1
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null,
+   "jeda_alasan": "lompat_narasi"
+  },
+  {
+   "id": "SH007",
+   "baris": [
+    "V007"
+   ],
+   "bab": "PROLOG",
+   "teks": "In the east, the steppe had no empire — and no name the world knew.",
+   "jenis_beat": "ADEGAN",
+   "kelas": "ILUSTRASI-GENERATE",
+   "rute": "generate",
+   "klaim_narasi": "In the east, the steppe had no empire — and no name the world knew.",
+   "bukti_visual": "Still panel The Steppe ala Delacroix; the steppe dikenali; tanpa wajah tokoh terlihat",
+   "durasi": 7.586,
+   "gerak": "kamera",
+   "peran_ritme": "biasa",
+   "metode": "GEMINI-GENERATE",
+   "pengeksekusi": "kowalski-browser",
+   "label_layar": "AI generated",
+   "brief": "Panel The Steppe: In the east, the steppe had no empire — and no name the world knew. — gaya Delacroix, the steppe; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+   "aset_ref": "s11-v007-stepa-tanpa-kekaisaran",
+   "benda_bergerak_utama": "crop Ken Burns pan_kanan atas still The Steppe",
+   "keadaan_awal_akhir": "skala 1.04 → 1.09, fokus [0.5, 0.45]",
+   "wav": "../vo/V007.wav",
+   "durasi_wav_dtk": 5.749,
+   "onset_s": 0.086,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 44.802,
+   "t_selesai_s": 52.388,
+   "jeda_pra_vo_dtk": 1.2,
+   "event": {
+    "id": "ev_007",
+    "direktori": null,
+    "sumber_baris": "V007",
+    "baris": [
+     "V007"
+    ],
+    "ticker": null,
+    "tanggal_presisi": "tahun",
+    "tanggal_sumber": "naskah",
+    "keluarga": "E",
+    "mode": "panel",
+    "polity_pihak": [],
+    "offset_s": 0.0,
+    "offset_sumber": "nol-kata-kunci-dtk",
+    "rel": {
+     "tanggal": "",
+     "teks": "The Steppe",
+     "keluarga": "E",
+     "kilas_balik": false,
+     "lompat_maju": false
+    },
+    "pendamping_dari": null,
+    "panel": {
+     "aset": "s11-v007-stepa-tanpa-kekaisaran",
+     "judul": "The Steppe",
+     "teks": "East of the empires, the steppe answered to no one.",
+     "mode": "fakta",
+     "status_teks": "kartu-fakta",
+     "sumber_baris": "V007",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "pan_kanan",
+      "skala": [
+       1.04,
+       1.09
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tampil_dtk": 6.5,
+     "tahan_dtk": 6.5,
+     "fase_peta_dtk": 0.0,
+     "digabung_ke": null,
+     "masuk_s": 45.888,
+     "masuk_s_aktual": 45.888,
+     "sinkron_keputusan": "normal",
+     "s7_geser_dtk": 0.0,
+     "tunggu_dtk": 0.0
+    }
+   },
+   "mt": {
+    "event": "ev_007",
+    "ketuk": "panel",
+    "panel": {
+     "judul": "The Steppe",
+     "teks": "East of the empires, the steppe answered to no one.",
+     "mode": "fakta",
+     "sumber_baris": "V007",
+     "aset_ref": "s11-v007-stepa-tanpa-kekaisaran",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "pan_kanan",
+      "skala": [
+       1.04,
+       1.09
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tahan_dtk": 6.5,
+     "fase_peta_dtk": 0.0
+    },
+    "ticker": null,
+    "rel": {
+     "aktif": "ev_007",
+     "tampil": [
+      "ev_001",
+      "ev_004",
+      "ev_005",
+      "ev_006",
+      "ev_007"
+     ],
+     "keluarga": "E",
+     "pointer_aktif": "The Steppe"
+    },
+    "polity_aktif": [
+     "mongol-empire"
+    ],
+    "border_tampak": [
+     "mongol-empire",
+     "great-jin",
+     "kara-khitans",
+     "western-xia",
+     "yenisei-kyrgyz"
+    ],
+    "k": {
+     "mongol-empire": 1,
+     "angevin-empire": 0.45
+    },
+    "wash": {
+     "mulai_s": 44.802,
+     "durasi_dtk": 0.9,
+     "slug": "mongol-empire"
+    },
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "wilayah",
+      "jenis": "wilayah",
+      "lokasi": "the steppe",
+      "tag": "THE STEPPE",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_006",
+      "lokasi": "Normandy",
+      "tipe": "wilayah",
+      "tag": "NORMANDY",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_005",
+      "lokasi": "Constantinople",
+      "tipe": "titik",
+      "tag": "CONSTANTINOPLE",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 44.802,
+     "gerak_durasi_s": 1.065,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 16,
+     "cincin_denyut": true
+    },
+    "sfx_popup": true,
+    "pin_keluarga": {
+     "nyala": [
+      "B",
+      "C",
+      "E"
+     ],
+     "denyut": [],
+     "tag": [
+      {
+       "pin": "E",
+       "tampilan": "THE STEPPE",
+       "slap_s": 46.188,
+       "slap_kata": null,
+       "ts_sumber": "perkiraan"
+      }
+     ]
+    },
+    "nama_wajib": [
+     {
+      "nama": "the steppe",
+      "jenis": "tag",
+      "tag": "THE STEPPE"
+     }
+    ]
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "In the east, the steppe had no empire —",
+       "and no name the world knew."
+      ],
+      "mulai_s": 46.088,
+      "selesai_s": 51.837,
+      "karakter_per_detik": 11.5
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null,
+   "jeda_alasan": "lompat_narasi"
+  },
+  {
+   "id": "SH007A",
+   "baris": [
+    "V007a"
+   ],
+   "bab": "PROLOG",
+   "teks": "And farther east, Song China was choosing war against the Jin.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "And farther east, Song China was choosing war against the Jin.",
+   "bukti_visual": "Peta v4 Song/Jin; wash Southern Song menyala di kata Song China + tag sekunder SONG CHINA; Jin border+label baked Great Jin; panel ev_007 selesai saat shot mulai",
+   "durasi": 5.299,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di the steppe",
+   "keadaan_awal_akhir": "peta the steppe; panel — tetap tampil",
+   "wav": "../../vo-v3.6/V007a.wav",
+   "durasi_wav_dtk": 4.662,
+   "onset_s": 0.092,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 52.388,
+   "t_selesai_s": 57.687,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": null,
+    "rel": {
+     "aktif": "ev_007",
+     "tampil": [
+      "ev_001",
+      "ev_004",
+      "ev_005",
+      "ev_006",
+      "ev_007"
+     ],
+     "keluarga": "F",
+     "pointer_aktif": "The Steppe"
+    },
+    "polity_aktif": [
+     "southern-song"
+    ],
+    "border_tampak": [
+     "southern-song",
+     "great-jin",
+     "kingdom-of-dali",
+     "tibetans",
+     "ai-viet",
+     "goryeo",
+     "mongol-empire",
+     "western-xia"
+    ],
+    "k": {
+     "southern-song": 1,
+     "mongol-empire": 0.45
+    },
+    "wash": {
+     "mulai_s": 53.792,
+     "durasi_dtk": 0.9,
+     "slug": "southern-song"
+    },
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Lin'an",
+      "tag": "SONG CHINA",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_007",
+      "lokasi": "the steppe",
+      "tipe": "wilayah",
+      "tag": "THE STEPPE",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_006",
+      "lokasi": "Normandy",
+      "tipe": "wilayah",
+      "tag": "NORMANDY",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_005",
+      "lokasi": "Constantinople",
+      "tipe": "titik",
+      "tag": "CONSTANTINOPLE",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 52.388,
+     "gerak_durasi_s": 1.2,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 16,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false,
+    "pin_keluarga": {
+     "nyala": [
+      "B",
+      "C",
+      "E",
+      "F"
+     ],
+     "denyut": [],
+     "tag": []
+    },
+    "nama_wajib": [
+     {
+      "nama": "Song China",
+      "jenis": "tag",
+      "tag": "SONG CHINA"
+     }
+    ]
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "And farther east, Song China was",
+       "choosing war against the Jin."
+      ],
+      "mulai_s": 52.48,
+      "selesai_s": 56.935,
+      "karakter_per_detik": 13.5
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH008",
+   "baris": [
+    "V008"
+   ],
+   "bab": "PROLOG",
+   "teks": "Within twelve years, all of that would change.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "Within twelve years, all of that would change.",
+   "bukti_visual": "Peta v4 the steppe; panel — tetap tampil; rel menyorot —",
+   "durasi": 3.951,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di the steppe",
+   "keadaan_awal_akhir": "peta the steppe; panel — tetap tampil",
+   "wav": "../../vo-v3.6/V008.wav",
+   "durasi_wav_dtk": 3.314,
+   "onset_s": 0.087,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 57.687,
+   "t_selesai_s": 61.638,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": null,
+    "rel": {
+     "aktif": null,
+     "tampil": [
+      "ev_001",
+      "ev_004",
+      "ev_005",
+      "ev_006",
+      "ev_007"
+     ],
+     "keluarga": "-",
+     "pointer_aktif": null
+    },
+    "polity_aktif": [],
+    "border_tampak": [],
+    "k": {
+     "mongol-empire": 0.45,
+     "southern-song": 0.45
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [],
+    "marker_lampau": [
+     {
+      "ev": "ev_007",
+      "lokasi": "the steppe",
+      "tipe": "wilayah",
+      "tag": "THE STEPPE",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_006",
+      "lokasi": "Normandy",
+      "tipe": "wilayah",
+      "tag": "NORMANDY",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_005",
+      "lokasi": "Constantinople",
+      "tipe": "titik",
+      "tag": "CONSTANTINOPLE",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 57.687,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 16,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false,
+    "pin_keluarga": {
+     "nyala": [
+      "B",
+      "C",
+      "E",
+      "F"
+     ],
+     "denyut": []
+    }
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "Within twelve years,",
+       "all of that would change."
+      ],
+      "mulai_s": 57.774,
+      "selesai_s": 61.088,
+      "karakter_per_detik": 13.9
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH009",
+   "baris": [
+    "V009"
+   ],
+   "bab": "PROLOG",
+   "teks": "A crusade meant for Egypt took Constantinople instead.",
+   "jenis_beat": "ADEGAN",
+   "kelas": "ILUSTRASI-GENERATE",
+   "rute": "generate",
+   "klaim_narasi": "A crusade meant for Egypt took Constantinople instead.",
+   "bukti_visual": "Still panel A Crusade for Egypt ala Delacroix; Venice dikenali; tanpa wajah tokoh terlihat",
+   "durasi": 4.603,
+   "gerak": "kamera",
+   "peran_ritme": "biasa",
+   "metode": "GEMINI-GENERATE",
+   "pengeksekusi": "kowalski-browser",
+   "label_layar": "AI generated",
+   "brief": "Panel A Crusade for Egypt: A crusade meant for Egypt took Constantinople instead. — gaya Delacroix, Venice; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+   "aset_ref": "s12-v009-pasukan-salib-menuju-mesir",
+   "benda_bergerak_utama": "crop Ken Burns push_in atas still A Crusade for Egypt",
+   "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.45]",
+   "wav": "../vo/V009.wav",
+   "durasi_wav_dtk": 3.966,
+   "onset_s": 0.104,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 61.638,
+   "t_selesai_s": 66.241,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": {
+    "id": "ev_008",
+    "direktori": null,
+    "sumber_baris": "V009",
+    "baris": [
+     "V009"
+    ],
+    "ticker": null,
+    "tanggal_presisi": "tahun",
+    "tanggal_sumber": "naskah",
+    "keluarga": "A",
+    "mode": "panel",
+    "polity_pihak": [
+     "republic-of-venice"
+    ],
+    "offset_s": 0.0,
+    "offset_sumber": "nol-kata-kunci-dtk",
+    "rel": {
+     "tanggal": "",
+     "teks": "A Crusade for Egypt",
+     "keluarga": "A",
+     "kilas_balik": false,
+     "lompat_maju": false
+    },
+    "pendamping_dari": null,
+    "panel": {
+     "aset": "s12-v009-pasukan-salib-menuju-mesir",
+     "judul": "A Crusade for Egypt",
+     "teks": "Meant for Egypt, the crusade took Constantinople instead.",
+     "mode": "fakta",
+     "status_teks": "kartu-fakta",
+     "sumber_baris": "V009",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tampil_dtk": 5.8,
+     "tahan_dtk": 5.8,
+     "fase_peta_dtk": 0.0,
+     "digabung_ke": null,
+     "masuk_s": 61.542,
+     "masuk_s_aktual": 61.542,
+     "sinkron_keputusan": "normal",
+     "s7_geser_dtk": 0.0,
+     "tunggu_dtk": 0.0
+    }
+   },
+   "mt": {
+    "event": "ev_008",
+    "ketuk": "panel",
+    "panel": {
+     "judul": "A Crusade for Egypt",
+     "teks": "Meant for Egypt, the crusade took Constantinople instead.",
+     "mode": "fakta",
+     "sumber_baris": "V009",
+     "aset_ref": "s12-v009-pasukan-salib-menuju-mesir",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tahan_dtk": 5.8,
+     "fase_peta_dtk": 0.0
+    },
+    "ticker": null,
+    "rel": {
+     "aktif": "ev_008",
+     "tampil": [
+      "ev_001",
+      "ev_004",
+      "ev_005",
+      "ev_006",
+      "ev_007",
+      "ev_008"
+     ],
+     "keluarga": "A",
+     "pointer_aktif": "A Crusade for Egypt"
+    },
+    "polity_aktif": [
+     "republic-of-venice"
+    ],
+    "border_tampak": [
+     "republic-of-venice",
+     "banate-of-bosnia",
+     "grand-principality-of-serbia",
+     "holy-roman-empire",
+     "kingdom-of-hungary"
+    ],
+    "k": {},
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Venice",
+      "tag": "VENICE",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_007",
+      "lokasi": "the steppe",
+      "tipe": "wilayah",
+      "tag": "THE STEPPE",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_006",
+      "lokasi": "Normandy",
+      "tipe": "wilayah",
+      "tag": "NORMANDY",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_005",
+      "lokasi": "Constantinople",
+      "tipe": "titik",
+      "tag": "CONSTANTINOPLE",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 59.542,
+     "gerak_durasi_s": 2.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": true
+    },
+    "sfx_popup": true,
+    "pin_keluarga": {
+     "nyala": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+     ],
+     "denyut": [],
+     "tag": [
+      {
+       "pin": "A",
+       "tampilan": "VENICE · EGYPT",
+       "slap_s": 63.311,
+       "slap_kata": "Egypt",
+       "ts_sumber": "perkiraan"
+      }
+     ]
+    }
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "A crusade meant for Egypt",
+       "took Constantinople instead."
+      ],
+      "mulai_s": 61.742,
+      "selesai_s": 65.708,
+      "karakter_per_detik": 13.4
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH010",
+   "baris": [
+    "V010"
+   ],
+   "bab": "PROLOG",
+   "teks": "A scholar died in the city the crusade never reached.",
+   "jenis_beat": "TOKOH",
+   "kelas": "ILUSTRASI-GENERATE",
+   "rute": "generate",
+   "klaim_narasi": "A scholar died in the city the crusade never reached.",
+   "bukti_visual": "Still panel A Scholar Dies ala Delacroix; Fustat dikenali; tanpa wajah tokoh terlihat",
+   "durasi": 7.209,
+   "gerak": "kamera",
+   "peran_ritme": "biasa",
+   "metode": "GEMINI-GENERATE",
+   "pengeksekusi": "kowalski-browser",
+   "label_layar": "AI generated",
+   "brief": "Panel A Scholar Dies: A scholar died in the city the crusade never reached. — gaya Delacroix, Fustat; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+   "aset_ref": "s13-v010-sarjana-fustat",
+   "benda_bergerak_utama": "crop Ken Burns push_in atas still A Scholar Dies",
+   "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.5]",
+   "wav": "../vo/V010.wav",
+   "durasi_wav_dtk": 4.401,
+   "onset_s": 0.096,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 66.241,
+   "t_selesai_s": 73.45,
+   "jeda_pra_vo_dtk": 1.2,
+   "event": {
+    "id": "ev_009",
+    "direktori": null,
+    "sumber_baris": "V010",
+    "baris": [
+     "V010"
+    ],
+    "ticker": null,
+    "tanggal_presisi": "tahun",
+    "tanggal_sumber": "naskah",
+    "keluarga": "D",
+    "mode": "panel",
+    "polity_pihak": [],
+    "offset_s": 0.0,
+    "offset_sumber": "nol-kata-kunci-dtk",
+    "rel": {
+     "tanggal": "",
+     "teks": "A Scholar Dies",
+     "keluarga": "D",
+     "kilas_balik": false,
+     "lompat_maju": false
+    },
+    "pendamping_dari": null,
+    "panel": {
+     "aset": "s13-v010-sarjana-fustat",
+     "judul": "A Scholar Dies",
+     "teks": "The crusade never reached the city where a scholar died.",
+     "mode": "fakta",
+     "status_teks": "kartu-fakta",
+     "sumber_baris": "V010",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.5
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tampil_dtk": 6.0,
+     "tahan_dtk": 6.0,
+     "fase_peta_dtk": 0.0,
+     "digabung_ke": null,
+     "masuk_s": 67.337,
+     "masuk_s_aktual": 67.337,
+     "sinkron_keputusan": "normal",
+     "s7_geser_dtk": 0.0,
+     "tunggu_dtk": 0.0
+    }
+   },
+   "mt": {
+    "event": "ev_009",
+    "ketuk": "panel",
+    "panel": {
+     "judul": "A Scholar Dies",
+     "teks": "The crusade never reached the city where a scholar died.",
+     "mode": "fakta",
+     "sumber_baris": "V010",
+     "aset_ref": "s13-v010-sarjana-fustat",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.5
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tahan_dtk": 6.0,
+     "fase_peta_dtk": 0.0
+    },
+    "ticker": null,
+    "rel": {
+     "aktif": "ev_009",
+     "tampil": [
+      "ev_001",
+      "ev_004",
+      "ev_005",
+      "ev_006",
+      "ev_007",
+      "ev_008",
+      "ev_009"
+     ],
+     "keluarga": "D",
+     "pointer_aktif": "A Scholar Dies"
+    },
+    "polity_aktif": [
+     "ayyubid-sultanate"
+    ],
+    "border_tampak": [
+     "ayyubid-sultanate",
+     "almohad-caliphate",
+     "armenian-kingdom-of-cilicia",
+     "county-of-tripoli",
+     "kingdom-of-jerusalem",
+     "makuria",
+     "principality-of-antioch",
+     "sultanate-of-rum",
+     "zengid-dynasty"
+    ],
+    "k": {
+     "ayyubid-sultanate": 1
+    },
+    "wash": {
+     "mulai_s": 66.241,
+     "durasi_dtk": 0.9,
+     "slug": "ayyubid-sultanate"
+    },
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Fustat",
+      "tag": "FUSTAT",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_008",
+      "lokasi": "Venice",
+      "tipe": "titik",
+      "tag": "VENICE",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_007",
+      "lokasi": "the steppe",
+      "tipe": "wilayah",
+      "tag": "THE STEPPE",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_006",
+      "lokasi": "Normandy",
+      "tipe": "wilayah",
+      "tag": "NORMANDY",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_005",
+      "lokasi": "Constantinople",
+      "tipe": "titik",
+      "tag": "CONSTANTINOPLE",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 66.241,
+     "gerak_durasi_s": 1.065,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 16,
+     "cincin_denyut": true
+    },
+    "sfx_popup": true,
+    "pin_keluarga": {
+     "nyala": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+     ],
+     "denyut": [
+      "D"
+     ],
+     "tag": [
+      {
+       "pin": "D",
+       "tampilan": "EGYPT · SCHOLAR",
+       "slap_s": 67.803,
+       "slap_kata": "scholar",
+       "ts_sumber": "perkiraan"
+      }
+     ]
+    },
+    "nama_wajib": [
+     {
+      "nama": "Fustat",
+      "jenis": "tag",
+      "tag": "FUSTAT"
+     }
+    ]
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "A scholar died in the city",
+       "the crusade never reached."
+      ],
+      "mulai_s": 67.537,
+      "selesai_s": 71.938,
+      "karakter_per_detik": 11.8
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": "panel ev_009 min6: ekor shot +0,971 dtk sesudah VO V010 (jeda dramatis) supaya tampil panel tepat 6,0 dtk; pengecualian 6b gugur karena slot SH010 >6 dtk sesudah jeda napas.",
+   "jeda_alasan": "lompat_narasi"
+  },
+  {
+   "id": "SH011",
+   "baris": [
+    "V011"
+   ],
+   "bab": "PROLOG",
+   "teks": "A book brought new numbers to Europe — and far to the east, a chief named Temujin united the steppe.",
+   "jenis_beat": "ADEGAN",
+   "kelas": "ILUSTRASI-GENERATE",
+   "rute": "generate",
+   "klaim_narasi": "A book brought new numbers to Europe — and far to the east, a chief named Temujin united the steppe.",
+   "bukti_visual": "Still panel New Numbers ala Delacroix; Pisa dikenali; tanpa wajah tokoh terlihat",
+   "durasi": 8.473,
+   "gerak": "kamera",
+   "peran_ritme": "biasa",
+   "metode": "GEMINI-GENERATE",
+   "pengeksekusi": "kowalski-browser",
+   "label_layar": "AI generated",
+   "brief": "Panel New Numbers: A book brought new numbers to Europe — and far to the east, a chief named Temujin united the steppe. — gaya Delacroix, Pisa; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+   "aset_ref": "s06-v011-fibonacci-pisa",
+   "benda_bergerak_utama": "crop Ken Burns push_in atas still New Numbers",
+   "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.5]",
+   "wav": "../vo/V011.wav",
+   "durasi_wav_dtk": 7.836,
+   "onset_s": 0.087,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 73.45,
+   "t_selesai_s": 81.923,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": {
+    "id": "ev_010",
+    "direktori": null,
+    "sumber_baris": "V011",
+    "baris": [
+     "V011"
+    ],
+    "ticker": null,
+    "tanggal_presisi": "tahun",
+    "tanggal_sumber": "naskah",
+    "keluarga": "G",
+    "mode": "panel",
+    "polity_pihak": [
+     "republic-of-pisa"
+    ],
+    "offset_s": 0.0,
+    "offset_sumber": "nol-kata-kunci-dtk",
+    "rel": {
+     "tanggal": "",
+     "teks": "New Numbers",
+     "keluarga": "G",
+     "kilas_balik": false,
+     "lompat_maju": false
+    },
+    "pendamping_dari": null,
+    "panel": {
+     "aset": "s06-v011-fibonacci-pisa",
+     "judul": "New Numbers",
+     "teks": "Liber Abaci carried Arab numerals into Europe.",
+     "mode": "fakta",
+     "status_teks": "kartu-fakta",
+     "sumber_baris": "V011",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.5
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tampil_dtk": 21.4,
+     "tahan_dtk": 3.3,
+     "fase_peta_dtk": 0,
+     "digabung_ke": null,
+     "masuk_s": 73.337,
+     "masuk_s_aktual": 73.337,
+     "sinkron_keputusan": "normal",
+     "s7_geser_dtk": 0.0,
+     "tunggu_dtk": 0.0,
+     "tutup_s": 65.523,
+     "tampil_aktual_dtk": 3.3
+    },
+    "dua_beat": {
+     "panel_lokasi": "Pisa",
+     "panel_tutup_s": 65.523,
+     "panel_tutup_sumber": "perkiraan-proporsional-kata",
+     "kamera_pindah_s": 65.523,
+     "kamera_tujuan": "the steppe",
+     "kamera_tiba_s": 67.523,
+     "marker_fase_2": {
+      "lokasi": "the steppe",
+      "tipe": "wilayah",
+      "jenis": "wilayah",
+      "tag": "THE STEPPE",
+      "tampil_s": 67.523
+     }
+    }
+   },
+   "mt": {
+    "event": "ev_010",
+    "ketuk": "panel",
+    "panel": {
+     "judul": "New Numbers",
+     "teks": "Liber Abaci carried Arab numerals into Europe.",
+     "mode": "fakta",
+     "sumber_baris": "V011",
+     "aset_ref": "s06-v011-fibonacci-pisa",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.5
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tahan_dtk": 3.3,
+     "fase_peta_dtk": 0
+    },
+    "ticker": null,
+    "rel": {
+     "aktif": "ev_010",
+     "tampil": [
+      "ev_001",
+      "ev_004",
+      "ev_005",
+      "ev_006",
+      "ev_007",
+      "ev_008",
+      "ev_009",
+      "ev_010"
+     ],
+     "keluarga": "G",
+     "pointer_aktif": "New Numbers"
+    },
+    "polity_aktif": [
+     "republic-of-pisa"
+    ],
+    "border_tampak": [
+     "republic-of-pisa",
+     "giudicato-of-arborea",
+     "giudicato-of-gallura",
+     "giudicato-of-logudoro",
+     "holy-roman-empire",
+     "republic-of-genoa"
+    ],
+    "k": {
+     "mongol-empire": 1,
+     "ayyubid-sultanate": 0.45
+    },
+    "wash": {
+     "mulai_s": 76.593,
+     "durasi_dtk": 0.9,
+     "slug": "mongol-empire"
+    },
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "city",
+      "lokasi": "Pisa",
+      "tag": "PISA",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_009",
+      "lokasi": "Fustat",
+      "tipe": "titik",
+      "tag": "FUSTAT",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_008",
+      "lokasi": "Venice",
+      "tipe": "titik",
+      "tag": "VENICE",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_007",
+      "lokasi": "the steppe",
+      "tipe": "wilayah",
+      "tag": "THE STEPPE",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_006",
+      "lokasi": "Normandy",
+      "tipe": "wilayah",
+      "tag": "NORMANDY",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_005",
+      "lokasi": "Constantinople",
+      "tipe": "titik",
+      "tag": "CONSTANTINOPLE",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 72.137,
+     "gerak_durasi_s": 1.2,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0,
+     "fase": [
+      {
+       "pusat": "Pisa",
+       "dari_s": 73.337,
+       "sampai_s": 65.523,
+       "zoom": 2.2
+      },
+      {
+       "pusat": "the steppe",
+       "dari_s": 76.593,
+       "tiba_s": 78.593,
+       "gerak_durasi_s": 2.0,
+       "transit_z": null,
+       "zoom": 2.2
+      }
+     ]
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": true
+    },
+    "sfx_popup": true,
+    "pin_keluarga": {
+     "nyala": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G"
+     ],
+     "denyut": [
+      "E"
+     ],
+     "tag": [
+      {
+       "pin": "G",
+       "tampilan": "PISA · EUROPE",
+       "slap_s": 75.988,
+       "slap_kata": "Europe",
+       "ts_sumber": "perkiraan"
+      }
+     ]
+    }
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "A book brought new numbers to Europe —",
+       "and far to the east,"
+      ],
+      "mulai_s": 73.537,
+      "selesai_s": 78.108,
+      "karakter_per_detik": 12.7
+     },
+     {
+      "teks": [
+       "a chief named Temujin united the steppe."
+      ],
+      "mulai_s": 78.174,
+      "selesai_s": 81.439,
+      "karakter_per_detik": 12.3
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH012",
+   "baris": [
+    "V012"
+   ],
+   "bab": "PROLOG",
+   "teks": "Three continents. One fall. And a map remade.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "Three continents. One fall. And a map remade.",
+   "bukti_visual": "Peta v4 Pisa; panel — tetap tampil; rel menyorot —",
+   "durasi": 5.429,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Pisa",
+   "keadaan_awal_akhir": "peta Pisa; panel — tetap tampil",
+   "wav": "../vo/V012.wav",
+   "durasi_wav_dtk": 4.792,
+   "onset_s": 0.0,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 81.923,
+   "t_selesai_s": 87.352,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": null,
+    "rel": {
+     "aktif": null,
+     "tampil": [
+      "ev_001",
+      "ev_004",
+      "ev_005",
+      "ev_006",
+      "ev_007",
+      "ev_008",
+      "ev_009",
+      "ev_010"
+     ],
+     "keluarga": "-",
+     "pointer_aktif": null
+    },
+    "polity_aktif": [],
+    "border_tampak": [],
+    "k": {
+     "mongol-empire": 0.45,
+     "ayyubid-sultanate": 0.45
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [],
+    "marker_lampau": [
+     {
+      "ev": "ev_010",
+      "lokasi": "Pisa",
+      "tipe": "titik",
+      "tag": "PISA",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_009",
+      "lokasi": "Fustat",
+      "tipe": "titik",
+      "tag": "FUSTAT",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_008",
+      "lokasi": "Venice",
+      "tipe": "titik",
+      "tag": "VENICE",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_007",
+      "lokasi": "the steppe",
+      "tipe": "wilayah",
+      "tag": "THE STEPPE",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_006",
+      "lokasi": "Normandy",
+      "tipe": "wilayah",
+      "tag": "NORMANDY",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_005",
+      "lokasi": "Constantinople",
+      "tipe": "titik",
+      "tag": "CONSTANTINOPLE",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 1.02,
+     "zoom_dari": 2.2,
+     "mulai_s": 81.923,
+     "gerak_durasi_s": 1.6,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false,
+    "pin_keluarga": {
+     "nyala": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G"
+     ],
+     "denyut": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G"
+     ],
+     "tag": [
+      {
+       "pin": "F",
+       "tampilan": "CONTINENTS",
+       "slap_s": 82.662,
+       "slap_kata": "continents",
+       "ts_sumber": "perkiraan"
+      }
+     ]
+    }
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "Three continents.",
+       "One fall. And a map remade."
+      ],
+      "mulai_s": 81.923,
+      "selesai_s": 86.715,
+      "karakter_per_detik": 9.2
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH013",
+   "baris": [
+    "V013"
+   ],
+   "bab": "PUTAR",
+   "teks": "To see how, go back to 1198 — and watch the whole world, from England to China, as Constantinople falls.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "To see how, go back to 1198 — and watch the whole world, from England to China, as Constantinople falls.",
+   "bukti_visual": "Peta v4 Pisa; panel — tetap tampil; rel menyorot —",
+   "durasi": 8.821,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Pisa",
+   "keadaan_awal_akhir": "peta Pisa; panel — tetap tampil",
+   "wav": "../../vo-v3.6/V013.wav",
+   "durasi_wav_dtk": 8.184,
+   "onset_s": 0.085,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 87.352,
+   "t_selesai_s": 96.173,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": null,
+    "rel": {
+     "aktif": null,
+     "tampil": [],
+     "keluarga": "-",
+     "pointer_aktif": null
+    },
+    "polity_aktif": [],
+    "border_tampak": [
+     "angevin-empire",
+     "brythons",
+     "county-of-berga",
+     "county-of-blois",
+     "county-of-boulogne",
+     "county-of-champagne",
+     "county-of-flanders",
+     "county-of-nevers",
+     "county-of-toulouse",
+     "county-of-urgell",
+     "county-of-vermandois",
+     "crown-of-aragon",
+     "holy-roman-empire",
+     "kingdom-of-alba",
+     "kingdom-of-arles",
+     "kingdom-of-castile",
+     "kingdom-of-france",
+     "kingdom-of-gwynedd",
+     "kingdom-of-navarre",
+     "kingdom-of-powys-fadog",
+     "kingdom-of-powys-wenwynwyn",
+     "viking-settlements",
+     "byzantine-empire",
+     "despotate-of-epirus",
+     "empire-of-trebizond",
+     "grand-principality-of-serbia",
+     "halych-volhynia-occupation",
+     "kingdom-of-georgia",
+     "latin-empire",
+     "nicaean-empire",
+     "second-bulgarian-empire",
+     "sultanate-of-rum",
+     "zengid-dynasty",
+     "ayyubid-sultanate",
+     "almohad-caliphate",
+     "armenian-kingdom-of-cilicia",
+     "county-of-tripoli",
+     "kingdom-of-jerusalem",
+     "makuria",
+     "principality-of-antioch",
+     "mongol-empire",
+     "great-jin",
+     "kara-khitans",
+     "western-xia",
+     "yenisei-kyrgyz",
+     "southern-song",
+     "kingdom-of-dali",
+     "tibetans",
+     "ai-viet"
+    ],
+    "k": {
+     "angevin-empire": 1,
+     "byzantine-empire": 1,
+     "ayyubid-sultanate": 1,
+     "mongol-empire": 1,
+     "southern-song": 1
+    },
+    "wash": [
+     {
+      "mulai_s": 90.994,
+      "durasi_dtk": 0.45,
+      "slug": "angevin-empire",
+      "dari_k": 0.0
+     },
+     {
+      "mulai_s": 91.444,
+      "durasi_dtk": 0.45,
+      "slug": "byzantine-empire",
+      "dari_k": 0.0
+     },
+     {
+      "mulai_s": 91.894,
+      "durasi_dtk": 0.45,
+      "slug": "ayyubid-sultanate",
+      "dari_k": 0.45
+     },
+     {
+      "mulai_s": 92.344,
+      "durasi_dtk": 0.45,
+      "slug": "mongol-empire",
+      "dari_k": 0.45
+     },
+     {
+      "mulai_s": 92.794,
+      "durasi_dtk": 0.45,
+      "slug": "southern-song",
+      "dari_k": 0.0
+     }
+    ],
+    "m1_m2": "sembunyi",
+    "marker": [],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 1.02,
+     "zoom_dari": 1.02,
+     "mulai_s": 87.352,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false,
+    "pin_keluarga": {
+     "nyala": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G"
+     ],
+     "denyut": []
+    }
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "To see how, go back to 1198 — and watch",
+       "the whole world, from England to China, as"
+      ],
+      "mulai_s": 87.437,
+      "selesai_s": 93.952,
+      "karakter_per_detik": 12.6
+     },
+     {
+      "teks": [
+       "Constantinople falls."
+      ],
+      "mulai_s": 93.952,
+      "selesai_s": 95.621,
+      "karakter_per_detik": 12.6
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH014",
+   "baris": [
+    "V014"
+   ],
+   "bab": "I.1",
+   "teks": "In 1198, a new pope, Innocent the Third, called for a new crusade — a holy war for Jerusalem.",
+   "jenis_beat": "TOKOH",
+   "kelas": "ILUSTRASI-GENERATE",
+   "rute": "generate",
+   "klaim_narasi": "In 1198, a new pope, Innocent the Third, called for a new crusade — a holy war for Jerusalem.",
+   "bukti_visual": "Still panel Innocent III ala Delacroix; Rome dikenali; tanpa wajah tokoh terlihat",
+   "durasi": 8.821,
+   "gerak": "kamera",
+   "peran_ritme": "biasa",
+   "metode": "GEMINI-GENERATE",
+   "pengeksekusi": "kowalski-browser",
+   "label_layar": "AI generated",
+   "brief": "Panel Innocent III: In 1198, a new pope, Innocent the Third, called for a new crusade — a holy war for Jerusalem. — gaya Delacroix, January 1198, Rome; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+   "aset_ref": "s07-v014-paus-menyerukan-salib",
+   "benda_bergerak_utama": "crop Ken Burns push_in atas still Innocent III",
+   "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.4]",
+   "wav": "../vo/V014.wav",
+   "durasi_wav_dtk": 8.184,
+   "onset_s": 0.107,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 96.173,
+   "t_selesai_s": 104.994,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": {
+    "id": "ev_011",
+    "direktori": 1,
+    "sumber_baris": "V014",
+    "baris": [
+     "V014"
+    ],
+    "ticker": "January 1198",
+    "tanggal_presisi": "hari",
+    "tanggal_sumber": "direktori#1",
+    "keluarga": "A",
+    "mode": "panel",
+    "polity_pihak": [
+     "papal-states"
+    ],
+    "offset_s": 0.0,
+    "offset_sumber": "nol-kata-kunci-dtk",
+    "rel": {
+     "tanggal": "8 Jan 1198",
+     "teks": "Innocent III",
+     "keluarga": "A",
+     "kilas_balik": false,
+     "lompat_maju": false
+    },
+    "pendamping_dari": null,
+    "panel": {
+     "aset": "s07-v014-paus-menyerukan-salib",
+     "judul": "Innocent III",
+     "teks": "Elected January 1198; months later he called…",
+     "mode": "fakta",
+     "status_teks": "kartu-fakta",
+     "sumber_baris": "V014",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.4
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tampil_dtk": 9.2,
+     "tahan_dtk": 9.2,
+     "fase_peta_dtk": 0.0,
+     "digabung_ke": null,
+     "masuk_s": 96.08,
+     "masuk_s_aktual": 96.08,
+     "sinkron_keputusan": "normal",
+     "s7_geser_dtk": 0.0,
+     "tunggu_dtk": 0.0
+    }
+   },
+   "mt": {
+    "event": "ev_011",
+    "ketuk": "panel",
+    "panel": {
+     "judul": "Innocent III",
+     "teks": "Elected January 1198; months later he called…",
+     "mode": "fakta",
+     "sumber_baris": "V014",
+     "aset_ref": "s07-v014-paus-menyerukan-salib",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.4
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tahan_dtk": 9.2,
+     "fase_peta_dtk": 0.0
+    },
+    "ticker": "January 1198",
+    "rel": {
+     "aktif": "ev_011",
+     "tampil": [
+      "ev_011"
+     ],
+     "keluarga": "A"
+    },
+    "polity_aktif": [
+     "papal-states"
+    ],
+    "border_tampak": [
+     "papal-states",
+     "holy-roman-empire",
+     "kingdom-of-sicily"
+    ],
+    "k": {},
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Rome",
+      "tag": "ROME",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 1.02,
+     "mulai_s": 96.08,
+     "gerak_durasi_s": 1.6,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 16,
+     "cincin_denyut": true
+    },
+    "sfx_popup": true
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "In 1198, a new pope, Innocent the Third,",
+       "called for a new crusade —"
+      ],
+      "mulai_s": 96.28,
+      "selesai_s": 102.165,
+      "karakter_per_detik": 11.2
+     },
+     {
+      "teks": [
+       "a holy war for Jerusalem."
+      ],
+      "mulai_s": 102.231,
+      "selesai_s": 104.53,
+      "karakter_per_detik": 10.9
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH015",
+   "baris": [
+    "V015"
+   ],
+   "bab": "I.2",
+   "teks": "The crusade's target was Egypt — and in Egypt, in 1200, al-Adil took the throne.",
+   "jenis_beat": "TOKOH",
+   "kelas": "ILUSTRASI-GENERATE",
+   "rute": "generate",
+   "klaim_narasi": "The crusade's target was Egypt — and in Egypt, in 1200, al-Adil took the throne.",
+   "bukti_visual": "Still panel New Sultan ala Delacroix; Fustat dikenali; tanpa wajah tokoh terlihat",
+   "durasi": 7.299,
+   "gerak": "kamera",
+   "peran_ritme": "biasa",
+   "metode": "GEMINI-GENERATE",
+   "pengeksekusi": "kowalski-browser",
+   "label_layar": "AI generated",
+   "brief": "Panel New Sultan: The crusade's target was Egypt — and in Egypt, in 1200, al-Adil took the throne. — gaya Delacroix, February 1200, Fustat; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+   "aset_ref": "s08-v015-al-adil-fustat",
+   "benda_bergerak_utama": "crop Ken Burns pan_bawah atas still New Sultan",
+   "keadaan_awal_akhir": "skala 1.04 → 1.09, fokus [0.5, 0.38]",
+   "wav": "../vo/V015.wav",
+   "durasi_wav_dtk": 6.662,
+   "onset_s": 0.096,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 104.994,
+   "t_selesai_s": 112.293,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": {
+    "id": "ev_012",
+    "direktori": 5,
+    "sumber_baris": "V015",
+    "baris": [
+     "V015",
+     "V015a",
+     "V016",
+     "V017",
+     "V018",
+     "V019",
+     "V020",
+     "V021",
+     "V022",
+     "V023"
+    ],
+    "ticker": "February 1200",
+    "tanggal_presisi": "hari",
+    "tanggal_sumber": "direktori#5",
+    "keluarga": "D",
+    "mode": "panel",
+    "polity_pihak": [
+     "ayyubid-sultanate"
+    ],
+    "offset_s": 0.0,
+    "offset_sumber": "nol-kata-kunci-dtk",
+    "rel": {
+     "tanggal": "17 Feb 1200",
+     "teks": "New Sultan",
+     "keluarga": "D",
+     "kilas_balik": false,
+     "lompat_maju": false
+    },
+    "pendamping_dari": null,
+    "panel": {
+     "aset": "s08-v015-al-adil-fustat",
+     "judul": "New Sultan",
+     "teks": "Egypt was the target; al-Adil took the sultanate on 17 Feb 1200.",
+     "mode": "fakta",
+     "status_teks": "kartu-fakta",
+     "sumber_baris": "V015",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.38
+      ],
+      "jenis": "pan_bawah",
+      "skala": [
+       1.04,
+       1.09
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tampil_dtk": 61.1,
+     "tahan_dtk": 12.0,
+     "fase_peta_dtk": 49.1,
+     "digabung_ke": null,
+     "masuk_s": 104.89,
+     "masuk_s_aktual": 105.29,
+     "sinkron_keputusan": "normal",
+     "s7_geser_dtk": 0.4,
+     "tunggu_dtk": 0.0
+    }
+   },
+   "mt": {
+    "event": "ev_012",
+    "ketuk": "panel",
+    "panel": {
+     "judul": "New Sultan",
+     "teks": "Egypt was the target; al-Adil took the sultanate on 17 Feb 1200.",
+     "mode": "fakta",
+     "sumber_baris": "V015",
+     "aset_ref": "s08-v015-al-adil-fustat",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.38
+      ],
+      "jenis": "pan_bawah",
+      "skala": [
+       1.04,
+       1.09
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tahan_dtk": 12.0,
+     "fase_peta_dtk": 49.1
+    },
+    "ticker": "February 1200",
+    "rel": {
+     "aktif": "ev_012",
+     "tampil": [
+      "ev_011",
+      "ev_012"
+     ],
+     "keluarga": "D"
+    },
+    "polity_aktif": [
+     "ayyubid-sultanate"
+    ],
+    "border_tampak": [
+     "ayyubid-sultanate",
+     "almohad-caliphate",
+     "armenian-kingdom-of-cilicia",
+     "county-of-tripoli",
+     "kingdom-of-jerusalem",
+     "makuria",
+     "principality-of-antioch",
+     "sultanate-of-rum",
+     "zengid-dynasty"
+    ],
+    "k": {
+     "ayyubid-sultanate": 1
+    },
+    "wash": {
+     "mulai_s": 104.894,
+     "durasi_dtk": 0.9,
+     "slug": "ayyubid-sultanate"
+    },
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Fustat",
+      "tag": "FUSTAT",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 104.09,
+     "gerak_durasi_s": 1.2,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": true
+    },
+    "sfx_popup": true,
+    "nama_wajib": [
+     {
+      "nama": "Egypt",
+      "jenis": "tag",
+      "tag": "FUSTAT"
+     },
+     {
+      "nama": "Ayyubid Sultanate",
+      "jenis": "dinamis",
+      "polity": "Ayyubid Sultanate"
+     }
+    ]
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "The crusade's target was Egypt —",
+       "and in Egypt, in 1200,"
+      ],
+      "mulai_s": 105.09,
+      "selesai_s": 109.648,
+      "karakter_per_detik": 11.8
+     },
+     {
+      "teks": [
+       "al-Adil took the throne."
+      ],
+      "mulai_s": 109.714,
+      "selesai_s": 111.818,
+      "karakter_per_detik": 11.4
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH016",
+   "baris": [
+    "V015a"
+   ],
+   "bab": "I.2",
+   "teks": "Egypt was the heart of the Ayyubid sultanate — the Muslim power that held Jerusalem.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "Egypt was the heart of the Ayyubid sultanate — the Muslim power that held Jerusalem.",
+   "bukti_visual": "Peta v4 Fustat; panel New Sultan tetap tampil; rel menyorot New Sultan",
+   "durasi": 6.647,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Fustat",
+   "keadaan_awal_akhir": "peta Fustat; panel New Sultan tetap tampil",
+   "wav": "../vo/V015a.wav",
+   "durasi_wav_dtk": 6.01,
+   "onset_s": 0.087,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 112.293,
+   "t_selesai_s": 118.94,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "February 1200",
+    "rel": {
+     "aktif": "ev_012",
+     "tampil": [
+      "ev_011",
+      "ev_012"
+     ],
+     "keluarga": "D"
+    },
+    "polity_aktif": [
+     "ayyubid-sultanate"
+    ],
+    "border_tampak": [
+     "ayyubid-sultanate",
+     "almohad-caliphate",
+     "armenian-kingdom-of-cilicia",
+     "county-of-tripoli",
+     "kingdom-of-jerusalem",
+     "makuria",
+     "principality-of-antioch",
+     "sultanate-of-rum",
+     "zengid-dynasty"
+    ],
+    "k": {
+     "ayyubid-sultanate": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Fustat",
+      "tag": "FUSTAT",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 112.293,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false,
+    "nama_wajib": [
+     {
+      "nama": "Egypt",
+      "jenis": "tag",
+      "tag": "FUSTAT"
+     },
+     {
+      "nama": "Ayyubid Sultanate",
+      "jenis": "dinamis",
+      "polity": "Ayyubid Sultanate"
+     }
+    ]
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "Egypt was the heart",
+       "of the Ayyubid sultanate —"
+      ],
+      "mulai_s": 112.38,
+      "selesai_s": 115.61,
+      "karakter_per_detik": 13.9
+     },
+     {
+      "teks": [
+       "the Muslim power that held Jerusalem."
+      ],
+      "mulai_s": 115.676,
+      "selesai_s": 118.456,
+      "karakter_per_detik": 13.3
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH017",
+   "baris": [
+    "V016"
+   ],
+   "bab": "I.2",
+   "teks": "On the seventeenth of February, he proclaimed himself sultan.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "On the seventeenth of February, he proclaimed himself sultan.",
+   "bukti_visual": "Peta v4 Fustat; panel New Sultan tetap tampil; rel menyorot New Sultan",
+   "durasi": 5.256,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Fustat",
+   "keadaan_awal_akhir": "peta Fustat; panel New Sultan tetap tampil",
+   "wav": "../vo/V016.wav",
+   "durasi_wav_dtk": 4.619,
+   "onset_s": 0.088,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 118.94,
+   "t_selesai_s": 124.196,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "February 1200",
+    "rel": {
+     "aktif": "ev_012",
+     "tampil": [
+      "ev_011",
+      "ev_012"
+     ],
+     "keluarga": "D"
+    },
+    "polity_aktif": [
+     "ayyubid-sultanate"
+    ],
+    "border_tampak": [
+     "ayyubid-sultanate",
+     "almohad-caliphate",
+     "armenian-kingdom-of-cilicia",
+     "county-of-tripoli",
+     "kingdom-of-jerusalem",
+     "makuria",
+     "principality-of-antioch",
+     "sultanate-of-rum",
+     "zengid-dynasty"
+    ],
+    "k": {
+     "ayyubid-sultanate": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Fustat",
+      "tag": "FUSTAT",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 118.94,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "On the seventeenth of February,",
+       "he proclaimed himself sultan."
+      ],
+      "mulai_s": 119.028,
+      "selesai_s": 123.647,
+      "karakter_per_detik": 13.0
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH018",
+   "baris": [
+    "V017"
+   ],
+   "bab": "I.2",
+   "teks": "He deposed the young sultan, al-Mansur — a boy of twelve.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "He deposed the young sultan, al-Mansur — a boy of twelve.",
+   "bukti_visual": "Peta v4 Fustat; panel New Sultan tetap tampil; rel menyorot New Sultan",
+   "durasi": 5.342,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Fustat",
+   "keadaan_awal_akhir": "peta Fustat; panel New Sultan tetap tampil",
+   "wav": "../vo/V017.wav",
+   "durasi_wav_dtk": 4.705,
+   "onset_s": 0.067,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 124.196,
+   "t_selesai_s": 129.538,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "February 1200",
+    "rel": {
+     "aktif": "ev_012",
+     "tampil": [
+      "ev_011",
+      "ev_012"
+     ],
+     "keluarga": "D"
+    },
+    "polity_aktif": [
+     "ayyubid-sultanate"
+    ],
+    "border_tampak": [
+     "ayyubid-sultanate",
+     "almohad-caliphate",
+     "armenian-kingdom-of-cilicia",
+     "county-of-tripoli",
+     "kingdom-of-jerusalem",
+     "makuria",
+     "principality-of-antioch",
+     "sultanate-of-rum",
+     "zengid-dynasty"
+    ],
+    "k": {
+     "ayyubid-sultanate": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Fustat",
+      "tag": "FUSTAT",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 124.196,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "He deposed the young sultan,",
+       "al-Mansur — a boy of twelve."
+      ],
+      "mulai_s": 124.263,
+      "selesai_s": 128.968,
+      "karakter_per_detik": 11.9
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH019",
+   "baris": [
+    "V018"
+   ],
+   "bab": "I.2",
+   "teks": "The throne the crusade meant to strike had just changed hands.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "The throne the crusade meant to strike had just changed hands.",
+   "bukti_visual": "Peta v4 Fustat; panel New Sultan tetap tampil; rel menyorot New Sultan",
+   "durasi": 5.256,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Fustat",
+   "keadaan_awal_akhir": "peta Fustat; panel New Sultan tetap tampil",
+   "wav": "../vo/V018.wav",
+   "durasi_wav_dtk": 4.619,
+   "onset_s": 0.076,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 129.538,
+   "t_selesai_s": 134.794,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "February 1200",
+    "rel": {
+     "aktif": "ev_012",
+     "tampil": [
+      "ev_011",
+      "ev_012"
+     ],
+     "keluarga": "D"
+    },
+    "polity_aktif": [
+     "ayyubid-sultanate"
+    ],
+    "border_tampak": [
+     "ayyubid-sultanate",
+     "almohad-caliphate",
+     "armenian-kingdom-of-cilicia",
+     "county-of-tripoli",
+     "kingdom-of-jerusalem",
+     "makuria",
+     "principality-of-antioch",
+     "sultanate-of-rum",
+     "zengid-dynasty"
+    ],
+    "k": {
+     "ayyubid-sultanate": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Fustat",
+      "tag": "FUSTAT",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 129.538,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "The throne the crusade meant to strike",
+       "had just changed hands."
+      ],
+      "mulai_s": 129.614,
+      "selesai_s": 134.233,
+      "karakter_per_detik": 13.2
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH020",
+   "baris": [
+    "V019"
+   ],
+   "bab": "I.2",
+   "teks": "In 1198, the Kingdom of Jerusalem had made a truce with him — for five years and eight months.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "In 1198, the Kingdom of Jerusalem had made a truce with him — for five years and eight months.",
+   "bukti_visual": "Peta v4 Fustat; panel New Sultan tetap tampil; rel menyorot New Sultan",
+   "durasi": 8.169,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Fustat",
+   "keadaan_awal_akhir": "peta Fustat; panel New Sultan tetap tampil",
+   "wav": "../vo/V019.wav",
+   "durasi_wav_dtk": 7.532,
+   "onset_s": 0.099,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 134.794,
+   "t_selesai_s": 142.963,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "February 1200",
+    "rel": {
+     "aktif": "ev_012",
+     "tampil": [
+      "ev_011",
+      "ev_012"
+     ],
+     "keluarga": "D"
+    },
+    "polity_aktif": [
+     "ayyubid-sultanate"
+    ],
+    "border_tampak": [
+     "ayyubid-sultanate",
+     "almohad-caliphate",
+     "armenian-kingdom-of-cilicia",
+     "county-of-tripoli",
+     "kingdom-of-jerusalem",
+     "makuria",
+     "principality-of-antioch",
+     "sultanate-of-rum",
+     "zengid-dynasty"
+    ],
+    "k": {
+     "ayyubid-sultanate": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Fustat",
+      "tag": "FUSTAT",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 134.794,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false,
+    "nama_wajib": [
+     {
+      "nama": "Kingdom of Jerusalem",
+      "jenis": "dinamis",
+      "polity": "Kingdom of Jerusalem"
+     }
+    ]
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "In 1198, the Kingdom of Jerusalem",
+       "had made a truce with him — for five years"
+      ],
+      "mulai_s": 134.893,
+      "selesai_s": 141.002,
+      "karakter_per_detik": 12.3
+     },
+     {
+      "teks": [
+       "and eight months."
+      ],
+      "mulai_s": 141.068,
+      "selesai_s": 142.491,
+      "karakter_per_detik": 11.9
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH021",
+   "baris": [
+    "V020"
+   ],
+   "bab": "I.2",
+   "teks": "The target was not a name on a map. It was a kingdom — and it had just found a new ruler.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "The target was not a name on a map. It was a kingdom — and it had just found a new ruler.",
+   "bukti_visual": "Peta v4 Fustat; panel New Sultan tetap tampil; rel menyorot New Sultan",
+   "durasi": 7.516,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Fustat",
+   "keadaan_awal_akhir": "peta Fustat; panel New Sultan tetap tampil",
+   "wav": "../vo/V020.wav",
+   "durasi_wav_dtk": 6.879,
+   "onset_s": 0.096,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 142.963,
+   "t_selesai_s": 150.479,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "February 1200",
+    "rel": {
+     "aktif": "ev_012",
+     "tampil": [
+      "ev_011",
+      "ev_012"
+     ],
+     "keluarga": "D"
+    },
+    "polity_aktif": [
+     "ayyubid-sultanate"
+    ],
+    "border_tampak": [
+     "ayyubid-sultanate",
+     "almohad-caliphate",
+     "armenian-kingdom-of-cilicia",
+     "county-of-tripoli",
+     "kingdom-of-jerusalem",
+     "makuria",
+     "principality-of-antioch",
+     "sultanate-of-rum",
+     "zengid-dynasty"
+    ],
+    "k": {
+     "ayyubid-sultanate": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Fustat",
+      "tag": "FUSTAT",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 142.963,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "The target was not a name on a map.",
+       "It was a kingdom —"
+      ],
+      "mulai_s": 143.059,
+      "selesai_s": 147.186,
+      "karakter_per_detik": 12.8
+     },
+     {
+      "teks": [
+       "and it had just found a new ruler."
+      ],
+      "mulai_s": 147.252,
+      "selesai_s": 150.004,
+      "karakter_per_detik": 12.4
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH022",
+   "baris": [
+    "V021"
+   ],
+   "bab": "I.2",
+   "teks": "The crusade would never meet him in battle.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "The crusade would never meet him in battle.",
+   "bukti_visual": "Peta v4 Fustat; panel New Sultan tetap tampil; rel menyorot New Sultan",
+   "durasi": 3.908,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Fustat",
+   "keadaan_awal_akhir": "peta Fustat; panel New Sultan tetap tampil",
+   "wav": "../vo/V021.wav",
+   "durasi_wav_dtk": 3.271,
+   "onset_s": 0.106,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 150.479,
+   "t_selesai_s": 154.387,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "February 1200",
+    "rel": {
+     "aktif": "ev_012",
+     "tampil": [
+      "ev_011",
+      "ev_012"
+     ],
+     "keluarga": "D"
+    },
+    "polity_aktif": [
+     "ayyubid-sultanate"
+    ],
+    "border_tampak": [
+     "ayyubid-sultanate",
+     "almohad-caliphate",
+     "armenian-kingdom-of-cilicia",
+     "county-of-tripoli",
+     "kingdom-of-jerusalem",
+     "makuria",
+     "principality-of-antioch",
+     "sultanate-of-rum",
+     "zengid-dynasty"
+    ],
+    "k": {
+     "ayyubid-sultanate": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Fustat",
+      "tag": "FUSTAT",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 150.479,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "The crusade would never",
+       "meet him in battle."
+      ],
+      "mulai_s": 150.585,
+      "selesai_s": 153.856,
+      "karakter_per_detik": 12.8
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH023",
+   "baris": [
+    "V022"
+   ],
+   "bab": "I.2",
+   "teks": "It never reached Egypt at all.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "It never reached Egypt at all.",
+   "bukti_visual": "Peta v4 Fustat; panel New Sultan tetap tampil; rel menyorot New Sultan",
+   "durasi": 3.473,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Fustat",
+   "keadaan_awal_akhir": "peta Fustat; panel New Sultan tetap tampil",
+   "wav": "../vo/V022.wav",
+   "durasi_wav_dtk": 2.836,
+   "onset_s": 0.086,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 154.387,
+   "t_selesai_s": 157.86,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "February 1200",
+    "rel": {
+     "aktif": "ev_012",
+     "tampil": [
+      "ev_011",
+      "ev_012"
+     ],
+     "keluarga": "D"
+    },
+    "polity_aktif": [
+     "ayyubid-sultanate"
+    ],
+    "border_tampak": [
+     "ayyubid-sultanate",
+     "almohad-caliphate",
+     "armenian-kingdom-of-cilicia",
+     "county-of-tripoli",
+     "kingdom-of-jerusalem",
+     "makuria",
+     "principality-of-antioch",
+     "sultanate-of-rum",
+     "zengid-dynasty"
+    ],
+    "k": {
+     "ayyubid-sultanate": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Fustat",
+      "tag": "FUSTAT",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 154.387,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "It never reached Egypt at all."
+      ],
+      "mulai_s": 154.473,
+      "selesai_s": 157.309,
+      "karakter_per_detik": 10.6
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH024",
+   "baris": [
+    "V023"
+   ],
+   "bab": "I.2",
+   "teks": "And in that Egypt, four years later, a great scholar would die.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "And in that Egypt, four years later, a great scholar would die.",
+   "bukti_visual": "Peta v4 Fustat; panel New Sultan tetap tampil; rel menyorot New Sultan",
+   "durasi": 5.56,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Fustat",
+   "keadaan_awal_akhir": "peta Fustat; panel New Sultan tetap tampil",
+   "wav": "../vo/V023.wav",
+   "durasi_wav_dtk": 4.923,
+   "onset_s": 0.102,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 157.86,
+   "t_selesai_s": 163.42,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "February 1200",
+    "rel": {
+     "aktif": "ev_012",
+     "tampil": [
+      "ev_011",
+      "ev_012"
+     ],
+     "keluarga": "D"
+    },
+    "polity_aktif": [
+     "ayyubid-sultanate"
+    ],
+    "border_tampak": [
+     "ayyubid-sultanate",
+     "almohad-caliphate",
+     "armenian-kingdom-of-cilicia",
+     "county-of-tripoli",
+     "kingdom-of-jerusalem",
+     "makuria",
+     "principality-of-antioch",
+     "sultanate-of-rum",
+     "zengid-dynasty"
+    ],
+    "k": {
+     "ayyubid-sultanate": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Fustat",
+      "tag": "FUSTAT",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 157.86,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "And in that Egypt, four years later,",
+       "a great scholar would die."
+      ],
+      "mulai_s": 157.962,
+      "selesai_s": 162.885,
+      "karakter_per_detik": 12.6
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH025",
+   "baris": [
+    "V024"
+   ],
+   "bab": "I.3",
+   "teks": "Why did the crusade never reach it? Go back to its beginning. In November 1199, at a tournament at Écry, in France, two great lords had taken the cross — and the crusade's army began to gather.",
+   "jenis_beat": "ADEGAN",
+   "kelas": "ILUSTRASI-GENERATE",
+   "rute": "generate",
+   "klaim_narasi": "Why did the crusade never reach it? Go back to its beginning. In November 1199, at a tournament at Écry, in France, two great lords had taken the cross — and the crusade's army began to gather.",
+   "bukti_visual": "Still panel Écry Tournament ala Delacroix; Écry-sur-Aisne dikenali; tanpa wajah tokoh terlihat",
+   "durasi": 15.647,
+   "gerak": "kamera",
+   "peran_ritme": "biasa",
+   "metode": "GEMINI-GENERATE",
+   "pengeksekusi": "kowalski-browser",
+   "label_layar": "AI generated",
+   "brief": "Panel Écry Tournament: Back in November 1199, at a tournament at Écry, in France, two great lords had taken the cross — and the crusa — gaya Delacroix, November 1199, Écry-sur-Aisne; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+   "aset_ref": "s09-v024-ecry-mengambil-salib",
+   "benda_bergerak_utama": "crop Ken Burns pan_kiri atas still Écry Tournament",
+   "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.45]",
+   "wav": "../../vo-jembatan/V024.wav",
+   "durasi_wav_dtk": 15.01,
+   "onset_s": 0.073,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 163.42,
+   "t_selesai_s": 179.067,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": {
+    "id": "ev_013",
+    "direktori": 143,
+    "sumber_baris": "V024",
+    "baris": [
+     "V024"
+    ],
+    "ticker": "November 1199",
+    "tanggal_presisi": "hari",
+    "tanggal_sumber": "direktori#143",
+    "keluarga": "A",
+    "mode": "panel",
+    "polity_pihak": [
+     "county-of-champagne"
+    ],
+    "offset_s": 0.0,
+    "offset_sumber": "nol-kata-kunci-dtk",
+    "rel": {
+     "tanggal": "28 Nov 1199",
+     "teks": "Écry Tournament",
+     "keluarga": "A",
+     "kilas_balik": true,
+     "lompat_maju": false
+    },
+    "pendamping_dari": null,
+    "panel": {
+     "aset": "s09-v024-ecry-mengambil-salib",
+     "judul": "Écry Tournament",
+     "teks": "At a French tournament, the crusade found its army — lords taking the cross.",
+     "mode": "fakta",
+     "status_teks": "kartu-fakta",
+     "sumber_baris": "V024",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "pan_kiri",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tampil_dtk": 12.6,
+     "tahan_dtk": 12.6,
+     "fase_peta_dtk": 0.0,
+     "digabung_ke": null,
+     "masuk_s": 166.387,
+     "masuk_s_aktual": 166.387,
+     "sinkron_keputusan": "normal",
+     "s7_geser_dtk": 0.0,
+     "tunggu_dtk": 0.0
+    }
+   },
+   "mt": {
+    "event": "ev_013",
+    "ketuk": "panel",
+    "panel": {
+     "judul": "Écry Tournament",
+     "teks": "At a French tournament, the crusade found its army — lords taking the cross.",
+     "mode": "fakta",
+     "sumber_baris": "V024",
+     "aset_ref": "s09-v024-ecry-mengambil-salib",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "pan_kiri",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tahan_dtk": 12.6,
+     "fase_peta_dtk": 0.0
+    },
+    "ticker": "November 1199",
+    "rel": {
+     "aktif": "ev_013",
+     "tampil": [
+      "ev_011",
+      "ev_012",
+      "ev_013"
+     ],
+     "keluarga": "A"
+    },
+    "polity_aktif": [
+     "county-of-champagne"
+    ],
+    "border_tampak": [
+     "county-of-champagne",
+     "angevin-empire",
+     "county-of-flanders",
+     "county-of-nevers",
+     "county-of-vermandois",
+     "holy-roman-empire",
+     "kingdom-of-arles",
+     "kingdom-of-france"
+    ],
+    "k": {
+     "ayyubid-sultanate": 0.45
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "city",
+      "lokasi": "Écry-sur-Aisne",
+      "tag": "ÉCRY",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 165.187,
+     "gerak_durasi_s": 1.2,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 16,
+     "cincin_denyut": true
+    },
+    "sfx_popup": true,
+    "nama_wajib": [
+     {
+      "nama": "Écry",
+      "jenis": "tag",
+      "tag": "ÉCRY"
+     },
+     {
+      "nama": "France",
+      "jenis": "dinamis",
+      "polity": "Kingdom of France"
+     }
+    ]
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "Why did the crusade never reach it? Go",
+       "back to its beginning. In November 1199,"
+      ],
+      "mulai_s": 163.493,
+      "selesai_s": 169.701,
+      "karakter_per_detik": 12.7
+     },
+     {
+      "teks": [
+       "at a tournament at Écry, in France, two",
+       "great lords had taken the cross — and the"
+      ],
+      "mulai_s": 169.701,
+      "selesai_s": 176.067,
+      "karakter_per_detik": 12.7
+     },
+     {
+      "teks": [
+       "crusade's army began to gather."
+      ],
+      "mulai_s": 176.067,
+      "selesai_s": 178.503,
+      "karakter_per_detik": 12.7
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH026",
+   "baris": [
+    "V025"
+   ],
+   "bab": "I.3",
+   "teks": "But the crusade had no ships — and no money to pay for them.",
+   "jenis_beat": "ADEGAN",
+   "kelas": "ILUSTRASI-GENERATE",
+   "rute": "generate",
+   "klaim_narasi": "But the crusade had no ships — and no money to pay for them.",
+   "bukti_visual": "Still panel No Ships, No Money ala Delacroix; Venice dikenali; tanpa wajah tokoh terlihat",
+   "durasi": 5.212,
+   "gerak": "kamera",
+   "peran_ritme": "biasa",
+   "metode": "GEMINI-GENERATE",
+   "pengeksekusi": "kowalski-browser",
+   "label_layar": "AI generated",
+   "brief": "Panel No Ships, No Money: But the crusade had no ships — and no money to pay for them. — gaya Delacroix, 1201, Venice; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+   "aset_ref": "s15-v025-arsenal-venzia-tanpa-kapal",
+   "benda_bergerak_utama": "crop Ken Burns push_in atas still No Ships, No Money",
+   "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.5]",
+   "wav": "../vo/V025.wav",
+   "durasi_wav_dtk": 4.575,
+   "onset_s": 0.072,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 179.067,
+   "t_selesai_s": 184.279,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": {
+    "id": "ev_014",
+    "direktori": null,
+    "sumber_baris": "V025",
+    "baris": [
+     "V025"
+    ],
+    "ticker": "1201",
+    "tanggal_presisi": "tahun",
+    "tanggal_sumber": "override: Venesia konteks perjanjian 1201",
+    "keluarga": "A",
+    "mode": "panel",
+    "polity_pihak": [
+     "republic-of-venice"
+    ],
+    "offset_s": 0.0,
+    "offset_sumber": "nol-kata-kunci-dtk",
+    "rel": {
+     "tanggal": "1201",
+     "teks": "No Ships, No Money",
+     "keluarga": "A",
+     "kilas_balik": false,
+     "lompat_maju": false
+    },
+    "pendamping_dari": null,
+    "panel": {
+     "aset": "s15-v025-arsenal-venzia-tanpa-kapal",
+     "judul": "No Ships, No Money",
+     "teks": "No ships, no money: the crusade could not pay for transport.",
+     "mode": "fakta",
+     "status_teks": "kartu-fakta",
+     "sumber_baris": "V025",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.5
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tampil_dtk": 5.2,
+     "tahan_dtk": 5.2,
+     "fase_peta_dtk": 0.0,
+     "digabung_ke": null,
+     "masuk_s": 178.939,
+     "masuk_s_aktual": 178.939,
+     "sinkron_keputusan": "normal",
+     "s7_geser_dtk": 0.0,
+     "tunggu_dtk": 0.0
+    }
+   },
+   "mt": {
+    "event": "ev_014",
+    "ketuk": "panel",
+    "panel": {
+     "judul": "No Ships, No Money",
+     "teks": "No ships, no money: the crusade could not pay for transport.",
+     "mode": "fakta",
+     "sumber_baris": "V025",
+     "aset_ref": "s15-v025-arsenal-venzia-tanpa-kapal",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.5
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tahan_dtk": 5.2,
+     "fase_peta_dtk": 0.0
+    },
+    "ticker": "1201",
+    "rel": {
+     "aktif": "ev_014",
+     "tampil": [
+      "ev_011",
+      "ev_012",
+      "ev_013",
+      "ev_014"
+     ],
+     "keluarga": "A"
+    },
+    "polity_aktif": [
+     "republic-of-venice"
+    ],
+    "border_tampak": [
+     "republic-of-venice",
+     "banate-of-bosnia",
+     "grand-principality-of-serbia",
+     "holy-roman-empire",
+     "kingdom-of-hungary"
+    ],
+    "k": {
+     "ayyubid-sultanate": 0.45
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Venice",
+      "tag": "VENICE",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_013",
+      "lokasi": "Écry-sur-Aisne",
+      "tipe": "titik",
+      "tag": "ÉCRY",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 177.939,
+     "gerak_durasi_s": 1.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": true
+    },
+    "sfx_popup": true,
+    "nama_wajib": [
+     {
+      "nama": "Venice",
+      "jenis": "dinamis",
+      "polity": "Republic of Venice"
+     }
+    ]
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "But the crusade had no ships —",
+       "and no money to pay for them."
+      ],
+      "mulai_s": 179.139,
+      "selesai_s": 183.714,
+      "karakter_per_detik": 12.9
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH027",
+   "baris": [
+    "V026"
+   ],
+   "bab": "I.3",
+   "teks": "In the spring of 1201, Venice and its ruler, the blind doge Enrico Dandolo, signed a contract to carry the army east.",
+   "jenis_beat": "TOKOH",
+   "kelas": "ILUSTRASI-GENERATE",
+   "rute": "generate",
+   "klaim_narasi": "In the spring of 1201, Venice and its ruler, the blind doge Enrico Dandolo, signed a contract to carry the army east.",
+   "bukti_visual": "Still panel Venice Contract ala Delacroix; Venice dikenali; tanpa wajah tokoh terlihat",
+   "durasi": 9.662,
+   "gerak": "kamera",
+   "peran_ritme": "biasa",
+   "metode": "GEMINI-GENERATE",
+   "pengeksekusi": "kowalski-browser",
+   "label_layar": "AI generated",
+   "brief": "Panel Venice Contract: In the spring of 1201, Venice and its ruler, the blind doge Enrico Dandolo, signed a contract to carry the arm — gaya Delacroix, Spring 1201, Venice; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+   "aset_ref": "s16-v026-kontrak-venzia-dandolo",
+   "benda_bergerak_utama": "crop Ken Burns push_in atas still Venice Contract",
+   "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.45]",
+   "wav": "../vo/V026.wav",
+   "durasi_wav_dtk": 9.662,
+   "onset_s": 0.11,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 184.279,
+   "t_selesai_s": 193.941,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": {
+    "id": "ev_015",
+    "direktori": 84,
+    "sumber_baris": "V026",
+    "baris": [
+     "V026"
+    ],
+    "ticker": "Spring 1201",
+    "tanggal_presisi": "musim",
+    "tanggal_sumber": "direktori#84",
+    "keluarga": "A",
+    "mode": "panel",
+    "polity_pihak": [
+     "republic-of-venice"
+    ],
+    "offset_s": 0.0,
+    "offset_sumber": "nol-kata-kunci-dtk",
+    "rel": {
+     "tanggal": "Spring 1201",
+     "teks": "Venice Contract",
+     "keluarga": "A",
+     "kilas_balik": false,
+     "lompat_maju": false
+    },
+    "pendamping_dari": null,
+    "panel": {
+     "aset": "s16-v026-kontrak-venzia-dandolo",
+     "judul": "Venice Contract",
+     "teks": "Spring 1201: Venice agreed to carry the crusade's army east.",
+     "mode": "fakta",
+     "status_teks": "kartu-fakta",
+     "sumber_baris": "V026",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tampil_dtk": 9.8,
+     "tahan_dtk": 9.8,
+     "fase_peta_dtk": 0.0,
+     "digabung_ke": null,
+     "masuk_s": 184.189,
+     "masuk_s_aktual": 184.189,
+     "sinkron_keputusan": "normal",
+     "s7_geser_dtk": 0.0,
+     "tunggu_dtk": 0.0
+    }
+   },
+   "mt": {
+    "event": "ev_015",
+    "ketuk": "panel",
+    "panel": {
+     "judul": "Venice Contract",
+     "teks": "Spring 1201: Venice agreed to carry the crusade's army east.",
+     "mode": "fakta",
+     "sumber_baris": "V026",
+     "aset_ref": "s16-v026-kontrak-venzia-dandolo",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tahan_dtk": 9.8,
+     "fase_peta_dtk": 0.0
+    },
+    "ticker": "Spring 1201",
+    "rel": {
+     "aktif": "ev_015",
+     "tampil": [
+      "ev_011",
+      "ev_012",
+      "ev_013",
+      "ev_014",
+      "ev_015"
+     ],
+     "keluarga": "A"
+    },
+    "polity_aktif": [
+     "republic-of-venice"
+    ],
+    "border_tampak": [
+     "republic-of-venice",
+     "banate-of-bosnia",
+     "grand-principality-of-serbia",
+     "holy-roman-empire",
+     "kingdom-of-hungary"
+    ],
+    "k": {
+     "ayyubid-sultanate": 0.45
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Venice",
+      "tag": "VENICE",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_014",
+      "lokasi": "Venice",
+      "tipe": "titik",
+      "tag": "VENICE",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_013",
+      "lokasi": "Écry-sur-Aisne",
+      "tipe": "titik",
+      "tag": "ÉCRY",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 184.189,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 16,
+     "cincin_denyut": true
+    },
+    "sfx_popup": true,
+    "nama_wajib": [
+     {
+      "nama": "Venice",
+      "jenis": "dinamis",
+      "polity": "Republic of Venice"
+     }
+    ]
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "In the spring of 1201,",
+       "Venice and its ruler,"
+      ],
+      "mulai_s": 184.389,
+      "selesai_s": 188.033,
+      "karakter_per_detik": 11.8
+     },
+     {
+      "teks": [
+       "the blind doge Enrico Dandolo,",
+       "signed a contract to carry the army east."
+      ],
+      "mulai_s": 188.099,
+      "selesai_s": 194.117,
+      "karakter_per_detik": 11.8
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  }
+ ],
+ "tag_tanpa_vo": [],
+ "skema_catatan": [
+  "Segmen 1 pilot 1204 (naskah v3.4.3 DISETUJUI Skipper 2026-12-10 21:00): V001-V026 + V015a = 27 baris VO; total 179,827 dtk (bukan 183,6 estimasi peta segmen); jeda antar-baris 0,637 dtk terukur.",
+  "Plan TIDAK memuat jeda pra-VO 1,2 dtk (VO segmen 1 direkam tanpa jeda itu). Wash pertama Ayyubid (V015) — RONDE 1: wash_mulai dimajukan ke 93,213 (0,754 dtk sebelum t_mulai V015) supaya wash selesai 94,113 = panel masuk 94,263 − margin 0,15 dtk; geser S7 tetap 0,4 (maks lint). Panel TIDAK digeser lebih dari 0,4 (lint s7-geser). Ramp wash di builder fungsi waktu absolut, jadi mulai sebelum shot tetap bekerja (pada t_mulai shot wash sudah ~94%).",
+  "H-6: celah V012-V014 terukur 21,086 dtk > 20 dtk (dari VO nyata, laporan VO segmen 1 pasal 5). Plan dibangun atas naskah APA ADANYA; menunggu keputusan Skipper.",
+  "K17 (koreksi tag prolog, review Opus v6.5 pasal 6): A VENICE · EGYPT (V009, kata Egypt), D EGYPT · SCHOLAR (V010, scholar), G PISA · EUROPE (V011, Europe), F SONG · CONTINENTS (V012, continents) — F dipendekkan dari SONG CHINA · CONTINENTS (24 kar, textlength 135,5/123,1 px > batas 116 px) jadi SONG · CONTINENTS (100,4/91,2 px). B/C/E tetap: CONSTANTINOPLE / NORMANDY / THE STEPPE. Slap = onset kata + 0,1 dtk, ts_sumber perkiraan (WARN K17: onset kata proporsional, bukan forced alignment). Pin F masuk di V012 (bersama slap tag-nya); di v3.3 pin F masuk di S011 (baris putar) dan tag slap di S012 — urutan kedua baris itu TERTUKAR di v3.4.3 (V012 tiga-benua mendahului V013 putar), jadi entri pin F dipindah ke V012.",
+  "SH010 opsi 2 (Skipper 2026-12-10 15:54): V011 SATU shot berurutan — panel Pisa dulu selagi kamera di Eropa, panel tutup, lalu kamera pindah ke stepa. Kartu Opus 9 (92 kar, dua paruh) DIPOTONG ke klausa pertama saja (48 kar) karena panel tutup sesudah paruh Pisa (tampil aktual ~3,3 dtk); paruh Temujin dibawa VO + marker THE STEPPE sesudah kamera tiba. Kartu Opus 9 penuh tercatat di laporan plan. Still s14 (Temujin) TIDAK dipakai panel di shot ini — tersedia untuk keputusan lanjut. RONDE 1: ev_010 fase_peta_override_dtk 0 — panel dua_beat TUTUP (bukan mengecil jadi kliping); fase peta sesudah tutup adalah beat kedua (stepa), bukan kliping Pisa, jadi tidak ada fase kliping dan resolver tag builder tidak memakai cek kotak kliping untuk rantai ini. Bukti: pada kamera tenang zoom 2,2 kandidat L lolos semua cek fase-penuh, hanya cek kotak kliping yang menggagalkannya; zoom 3,2 dicoba dan GAGAL (penghalang berganti ke marker lampau Venice — didiagnosis, lalu zoom dikembalikan ke 2,2). Fase kamera mt.kamera.fase kini memakai zoom shot, bukan 2,2 hardcode.",
+  "Aturan 6a opsi A (Skipper 2026-12-10 20:58): zoom plan tetap 0,989 untuk shot dunia ber-panel (V004); BUILDER yang menaikkan ke 1,1. Aturan 6b: 5 pengecualian panel-min6 (V003-V004, V006-V007, V009-V010, V010-V011, V025-V026) — panel berikut masuk >= akhir shot - 0,40 dtk.",
+  "V003 zoom 2,2 (override; preseden tes 30 dtk SH03 — tarik mundur untuk beat pertanyaan, bukan Z3 tahan). V012 tarik ke dunia Z1 0,989 (klimaks prolog: ketujuh pin tampak) + V013 tahan dunia — sapuan PROLOG/PUTAR ke I.1 dieksekusi eksplisit di sini; sapuan I.1 ke I.2 dan I.2 ke I.3 dicatat via sapuan_bab + zoom_dari = zoom AKTUAL shot sebelumnya (RONDE 1: sebelumnya Z1 fiktif — mematahkan SH004, lihat catatan SH004).",
+  "V004 tanpa marker event (bingkai dunia, tempat Dunia); anchor Konstantinopel digambar builder (K11). V007 tanpa polity (stepa tanpa kekaisaran — itu isinya).",
+  "RONDE 1 SH004: zoom_dari sapuan+panel kini zoom AKTUAL shot sebelumnya (2,2 dari SH003), bukan Z1 fiktif — SH004 kini gerak_durasi 1,6 dtk (zoom 2,2 → 0,989; builder menaikkan ke 1,1 per 6a opsi A) sehingga kamera kembali ke tampilan dunia; invarian pilot (zoom berubah hanya bila gerak > 0) terjaga, tidak dilanggar.",
+  "RONDE 1 SH007 anchor: terverifikasi tersembunyi di balik panel selama panel ev_007 penuh (cek_marker_di_balik_panel builder) — TIDAK diperbaiki di ronde ini; opsi plan-side (tahan panel dipendekkan) mengubah ritme panel dan memunculkan fase kliping, jadi diflag untuk keputusan Skipper (lihat laporan-perbaikan-plan-ronde1.md §6).",
+  "RONDE 1 SH011 fase 2 + pin keluarga prolog: CELAH BUILDER, bukan cacat ekspresi plan — builder tidak membaca mt.kamera.fase / event.dua_beat maupun mt.pin_keluarga (PROLOG_ROLLCALL False untuk plan non-pilot: AK.PIN_T memakai baris pilot S004–S011). Spesifikasi perubahan builder ada di laporan-perbaikan-plan-ronde1.md §5; plan ronde 1 TIDAK di-hack untuk menutup celah ini.",
+  "rel.tampil dikosongkan saat keluar dari rentang prolog (LOMPAT-MAJU/PROLOG/PUTAR) ke I.1 — adaptasi S8 v3.3 (yang hanya memeriksa bab PROLOG persis) karena v3.4.3 menambah bab PUTAR di antara PROLOG dan I.1. RONDE 1: reset JUGA saat masuk PUTAR (SH013 tampil []) — cek_rel butir (2) memakai BAB_PROLOG = HOOK/PROLOG saja, jadi entri prolog di bab PUTAR sudah pelanggaran; reset lama di SH014 terlambat satu shot.",
+  "rentang_bab LOMPAT-MAJU = rentang Bagian I (1198-01-01 s.d. 1204-03-31) supaya K3 bisa menilai lompat_maju ev_001 (12 Apr 1204 melewati akhir rentang).",
+  "V019 dipakai apa adanya dari naskah v3.4.3 (MENUNGGU keputusan Skipper: ganti vs potong).",
+  "Kartu V014 ditulis ulang (audit G-teks): kartu v3.3 'Elected 8 Jan 1198 ... he soon called a new crusade' DILARANG — seruan keluar 15 Agu 1198, bukan 8 Jan. Kartu baru tanpa tanggal seruan; tanggal rel 8 Jan 1198 = tanggal pemilihan (direktori#1).",
+  "Kartu V026 ditulis ulang (tanpa angka 33.500/4.500 — angka itu dari direktori#84, bukan dari naskah; aturan: fakta kartu hanya dari naskah sampai akhir jendela panel)."
+ ],
+ "lokasi_latlon": {
+  "Song China": [
+   32.0,
+   112.0
+  ],
+  "Lin'an": [
+   30.25,
+   120.17
+  ],
+  "Jin": [
+   39.9,
+   116.4
+  ]
+ },
+ "kamera_awal": {
+  "zoom": 1.02,
+  "cx": 1920.0,
+  "cy": 1080.0
+ }
+}

@@ -1,0 +1,1116 @@
+{
+ "aturan": "panah/rute/wilayah tampil sesuai tahun baris; R7 LATIN/NICAEA hanya >=13 Apr 1204",
+ "baris_terpetakan": 185,
+ "baris": [
+  {
+   "kode": "PF02",
+   "kanvas": "R3",
+   "tahun_tampil": 1198,
+   "varian": "r3-1198.png"
+  },
+  {
+   "kode": "PF03",
+   "kanvas": "R3",
+   "tahun_tampil": 1198,
+   "varian": "r3-1198.png"
+  },
+  {
+   "kode": "PF04",
+   "kanvas": "R3",
+   "tahun_tampil": 1199,
+   "varian": "r3-1198.png"
+  },
+  {
+   "kode": "PF04·2",
+   "kanvas": "R3",
+   "tahun_tampil": 1199,
+   "varian": "r3-1198.png"
+  },
+  {
+   "kode": "PF05",
+   "kanvas": "R3",
+   "tahun_tampil": 1199,
+   "varian": "r3-1198.png"
+  },
+  {
+   "kode": "PF05·2",
+   "kanvas": "R3",
+   "tahun_tampil": 1199,
+   "varian": "r3-1198.png"
+  },
+  {
+   "kode": "PF05·3",
+   "kanvas": "R3",
+   "tahun_tampil": 1200,
+   "varian": "r3-1198.png"
+  },
+  {
+   "kode": "PF06",
+   "kanvas": "R3",
+   "tahun_tampil": 1200,
+   "varian": "r3-1198.png"
+  },
+  {
+   "kode": "PF07",
+   "kanvas": "R3",
+   "tahun_tampil": 1201,
+   "varian": "r3-1198.png"
+  },
+  {
+   "kode": "PF08",
+   "kanvas": "R3",
+   "tahun_tampil": 1201,
+   "varian": "r3-1198.png"
+  },
+  {
+   "kode": "PF09",
+   "kanvas": "R3",
+   "tahun_tampil": 1201,
+   "varian": "r3-1198.png"
+  },
+  {
+   "kode": "PF09b",
+   "kanvas": "R3",
+   "tahun_tampil": 1202,
+   "varian": "r3-1202.png"
+  },
+  {
+   "kode": "PF09b·2",
+   "kanvas": "R3",
+   "tahun_tampil": 1202,
+   "varian": "r3-1202.png"
+  },
+  {
+   "kode": "PF10",
+   "kanvas": "R3",
+   "tahun_tampil": 1202,
+   "varian": "r3-1202.png"
+  },
+  {
+   "kode": "PF10·2",
+   "kanvas": "R3",
+   "tahun_tampil": 1202,
+   "varian": "r3-1202.png"
+  },
+  {
+   "kode": "PF11",
+   "kanvas": "R3",
+   "tahun_tampil": 1202,
+   "varian": "r3-1202.png"
+  },
+  {
+   "kode": "PF11·2",
+   "kanvas": "R3-ZARA",
+   "tahun_tampil": 1202,
+   "varian": "r3-zara.png"
+  },
+  {
+   "kode": "OB1",
+   "kanvas": "R3-ZARA",
+   "tahun_tampil": 1202,
+   "varian": "r3-zara.png"
+  },
+  {
+   "kode": "NB1",
+   "kanvas": "R3",
+   "tahun_tampil": 1202,
+   "varian": "r3-1202.png"
+  },
+  {
+   "kode": "K1202",
+   "kanvas": "R6",
+   "tahun_tampil": 1202,
+   "varian": "r6-1202.png"
+  },
+  {
+   "kode": "K1202·2",
+   "kanvas": "R6",
+   "tahun_tampil": 1202,
+   "varian": "r6-1202.png"
+  },
+  {
+   "kode": "V073",
+   "kanvas": "R6",
+   "tahun_tampil": 1203,
+   "varian": "r6-1202.png"
+  },
+  {
+   "kode": "V074",
+   "kanvas": "R6",
+   "tahun_tampil": 1203,
+   "varian": "r6-1202.png"
+  },
+  {
+   "kode": "PF12",
+   "kanvas": "R3",
+   "tahun_tampil": 1203,
+   "varian": "r3-1203.png"
+  },
+  {
+   "kode": "PF13",
+   "kanvas": "R3",
+   "tahun_tampil": 1203,
+   "varian": "r3-1203.png"
+  },
+  {
+   "kode": "PF14",
+   "kanvas": "R3",
+   "tahun_tampil": 1203,
+   "varian": "r3-1203.png"
+  },
+  {
+   "kode": "PF15",
+   "kanvas": "R3",
+   "tahun_tampil": 1203,
+   "varian": "r3-1203.png"
+  },
+  {
+   "kode": "PF16",
+   "kanvas": "R3",
+   "tahun_tampil": 1203,
+   "varian": "r3-1203.png"
+  },
+  {
+   "kode": "PF17",
+   "kanvas": "R3",
+   "tahun_tampil": 1203,
+   "varian": "r3-1203.png"
+  },
+  {
+   "kode": "T1",
+   "kanvas": "R4",
+   "tahun_tampil": 1203,
+   "varian": "r4-1203.png"
+  },
+  {
+   "kode": "T1·2",
+   "kanvas": "R4",
+   "tahun_tampil": 1203,
+   "varian": "r4-1203.png"
+  },
+  {
+   "kode": "T1a",
+   "kanvas": "R4",
+   "tahun_tampil": 1203,
+   "varian": "r4-1203.png"
+  },
+  {
+   "kode": "T1b",
+   "kanvas": "R4",
+   "tahun_tampil": 1203,
+   "varian": "r4-1203.png"
+  },
+  {
+   "kode": "T1c",
+   "kanvas": "R4",
+   "tahun_tampil": 1203,
+   "varian": "r4-1203.png"
+  },
+  {
+   "kode": "T1d",
+   "kanvas": "R4",
+   "tahun_tampil": 1203,
+   "varian": "r4-1203.png"
+  },
+  {
+   "kode": "T2",
+   "kanvas": "R4",
+   "tahun_tampil": 1203,
+   "varian": "r4-1203.png"
+  },
+  {
+   "kode": "T3",
+   "kanvas": "R4-BASIANI-PERANG",
+   "tahun_tampil": 1203,
+   "varian": "r4-basiani.png"
+  },
+  {
+   "kode": "T3a",
+   "kanvas": "R4",
+   "tahun_tampil": 1203,
+   "varian": "r4-1203.png"
+  },
+  {
+   "kode": "G1",
+   "kanvas": "R5",
+   "tahun_tampil": 1203,
+   "varian": "r5-1200.png"
+  },
+  {
+   "kode": "G1·2",
+   "kanvas": "R5",
+   "tahun_tampil": 1203,
+   "varian": "r5-1200.png"
+  },
+  {
+   "kode": "I1",
+   "kanvas": "R5",
+   "tahun_tampil": 1203,
+   "varian": "r5-1200.png"
+  },
+  {
+   "kode": "I1·2",
+   "kanvas": "R5",
+   "tahun_tampil": 1203,
+   "varian": "r5-1200.png"
+  },
+  {
+   "kode": "I1·3",
+   "kanvas": "R5",
+   "tahun_tampil": 1203,
+   "varian": "r5-1200.png"
+  },
+  {
+   "kode": "I2",
+   "kanvas": "R5-TARAIN-PERANG",
+   "tahun_tampil": 1191,
+   "varian": "r5-tarain.png"
+  },
+  {
+   "kode": "I2·2",
+   "kanvas": "R5-TARAIN-PERANG",
+   "tahun_tampil": 1191,
+   "varian": "r5-tarain.png"
+  },
+  {
+   "kode": "I2·3",
+   "kanvas": "R5-TARAIN",
+   "tahun_tampil": 1191,
+   "varian": "r5-tarain.png"
+  },
+  {
+   "kode": "I2b",
+   "kanvas": "R5",
+   "tahun_tampil": 1194,
+   "varian": "r5-1194.png"
+  },
+  {
+   "kode": "I2b·2",
+   "kanvas": "R5",
+   "tahun_tampil": 1194,
+   "varian": "r5-1194.png"
+  },
+  {
+   "kode": "V065",
+   "kanvas": "R5",
+   "tahun_tampil": 1194,
+   "varian": "r5-1194.png"
+  },
+  {
+   "kode": "V065·2",
+   "kanvas": "R5",
+   "tahun_tampil": 1203,
+   "varian": "r5-1200.png"
+  },
+  {
+   "kode": "V040",
+   "kanvas": "R7",
+   "tahun_tampil": 1203,
+   "varian": "r7-1203.png"
+  },
+  {
+   "kode": "V040·2",
+   "kanvas": "R3",
+   "tahun_tampil": 1203,
+   "varian": "r3-1203.png"
+  },
+  {
+   "kode": "V040·3",
+   "kanvas": "R3",
+   "tahun_tampil": 1203,
+   "varian": "r3-1203.png"
+  },
+  {
+   "kode": "V041",
+   "kanvas": "R3",
+   "tahun_tampil": 1203,
+   "varian": "r3-1203.png"
+  },
+  {
+   "kode": "V042",
+   "kanvas": "R7",
+   "tahun_tampil": 1204,
+   "varian": "r7-1204-01.png"
+  },
+  {
+   "kode": "V042·2",
+   "kanvas": "R7",
+   "tahun_tampil": 1204,
+   "varian": "r7-1204-01.png"
+  },
+  {
+   "kode": "V043",
+   "kanvas": "R7",
+   "tahun_tampil": 1204,
+   "varian": "r7-1204-01.png"
+  },
+  {
+   "kode": "V044",
+   "kanvas": "R7",
+   "tahun_tampil": 1204,
+   "varian": "r7-1204-01.png"
+  },
+  {
+   "kode": "V091",
+   "kanvas": "R7-KONSTANTINOPEL-PERANG",
+   "tahun_tampil": 1204,
+   "varian": "r7-1204-04-09.png"
+  },
+  {
+   "kode": "V092",
+   "kanvas": "R7",
+   "tahun_tampil": 1204,
+   "varian": "r7-1204-01.png"
+  },
+  {
+   "kode": "V093",
+   "kanvas": "R7-KONSTANTINOPEL-PERANG",
+   "tahun_tampil": 1204,
+   "varian": "r7-1204-04-13.png"
+  },
+  {
+   "kode": "V094",
+   "kanvas": "R7-KONSTANTINOPEL-PERANG",
+   "tahun_tampil": 1204,
+   "varian": "r7-1204-04-13.png"
+  },
+  {
+   "kode": "V095",
+   "kanvas": "R7",
+   "tahun_tampil": 1204,
+   "varian": "r7-1204-04-13.png"
+  },
+  {
+   "kode": "V096",
+   "kanvas": "R7",
+   "tahun_tampil": 1204,
+   "varian": "r7-1204-04-13.png"
+  },
+  {
+   "kode": "Y1",
+   "kanvas": "R7",
+   "tahun_tampil": 1204,
+   "varian": "r7-1204-04-13.png"
+  },
+  {
+   "kode": "OB2",
+   "kanvas": "R7",
+   "tahun_tampil": 1204,
+   "varian": "r7-1204-04-13.png"
+  },
+  {
+   "kode": "OB2·2",
+   "kanvas": "R7",
+   "tahun_tampil": 1204,
+   "varian": "r7-1204-04-13.png"
+  },
+  {
+   "kode": "OB2·3",
+   "kanvas": "R7",
+   "tahun_tampil": 1204,
+   "varian": "r7-1204-04-13.png"
+  },
+  {
+   "kode": "V097a",
+   "kanvas": "R7",
+   "tahun_tampil": 1204,
+   "varian": "r7-1204-04-13.png"
+  },
+  {
+   "kode": "V098",
+   "kanvas": "R7",
+   "tahun_tampil": 1204,
+   "varian": "r7-1204-04-13.png"
+  },
+  {
+   "kode": "V099",
+   "kanvas": "R7",
+   "tahun_tampil": 1204,
+   "varian": "r7-1204-04-13.png"
+  },
+  {
+   "kode": "V100",
+   "kanvas": "R3",
+   "tahun_tampil": 1204,
+   "varian": "r3-1203.png"
+  },
+  {
+   "kode": "V150",
+   "kanvas": "R3",
+   "tahun_tampil": 1205,
+   "varian": "r3-1205.png"
+  },
+  {
+   "kode": "BY1",
+   "kanvas": "R3",
+   "tahun_tampil": 1205,
+   "varian": "r3-1205.png"
+  },
+  {
+   "kode": "T5",
+   "kanvas": "R4",
+   "tahun_tampil": 1204,
+   "varian": "r4-1203.png"
+  },
+  {
+   "kode": "T6",
+   "kanvas": "R4",
+   "tahun_tampil": 1204,
+   "varian": "r4-1203.png"
+  },
+  {
+   "kode": "T7",
+   "kanvas": "R4",
+   "tahun_tampil": 1213,
+   "varian": "r4-1213.png"
+  },
+  {
+   "kode": "T7a",
+   "kanvas": "R4",
+   "tahun_tampil": 1213,
+   "varian": "r4-1213.png"
+  },
+  {
+   "kode": "T7·2",
+   "kanvas": "R4",
+   "tahun_tampil": 1213,
+   "varian": "r4-1213.png"
+  },
+  {
+   "kode": "KA1",
+   "kanvas": "R7",
+   "tahun_tampil": 1204,
+   "varian": "r7-1204-04-13.png"
+  },
+  {
+   "kode": "KA1·2",
+   "kanvas": "R7",
+   "tahun_tampil": 1204,
+   "varian": "r7-1204-04-13.png"
+  },
+  {
+   "kode": "KA2",
+   "kanvas": "R7",
+   "tahun_tampil": 1204,
+   "varian": "r7-1204-04-13.png"
+  },
+  {
+   "kode": "V137a",
+   "kanvas": "R7",
+   "tahun_tampil": 1205,
+   "varian": "r7-1204-04-13.png"
+  },
+  {
+   "kode": "V140",
+   "kanvas": "R7",
+   "tahun_tampil": 1205,
+   "varian": "r7-1204-04-13.png"
+  },
+  {
+   "kode": "V141",
+   "kanvas": "R7",
+   "tahun_tampil": 1205,
+   "varian": "r7-1204-04-13.png"
+  },
+  {
+   "kode": "V144",
+   "kanvas": "R7",
+   "tahun_tampil": 1205,
+   "varian": "r7-1204-04-13.png"
+  },
+  {
+   "kode": "KA3",
+   "kanvas": "R7",
+   "tahun_tampil": 1205,
+   "varian": "r7-1204-04-13.png"
+  },
+  {
+   "kode": "V145",
+   "kanvas": "R7",
+   "tahun_tampil": 1205,
+   "varian": "r7-1204-04-13.png"
+  },
+  {
+   "kode": "V146",
+   "kanvas": "R7",
+   "tahun_tampil": 1205,
+   "varian": "r7-1204-04-13.png"
+  },
+  {
+   "kode": "V187a",
+   "kanvas": "R7",
+   "tahun_tampil": 1207,
+   "varian": "r7-1204-04-13.png"
+  },
+  {
+   "kode": "V187a·2",
+   "kanvas": "R7",
+   "tahun_tampil": 1204,
+   "varian": "r7-1204-04-13.png"
+  },
+  {
+   "kode": "KA4",
+   "kanvas": "R3",
+   "tahun_tampil": 1207,
+   "varian": "r3-1205.png"
+  },
+  {
+   "kode": "V129a",
+   "kanvas": "R3",
+   "tahun_tampil": 1204,
+   "varian": "r3-1203.png"
+  },
+  {
+   "kode": "V129a·2",
+   "kanvas": "R3",
+   "tahun_tampil": 1204,
+   "varian": "r3-1203.png"
+  },
+  {
+   "kode": "AY1",
+   "kanvas": "R3",
+   "tahun_tampil": 1204,
+   "varian": "r3-1203.png"
+  },
+  {
+   "kode": "AY2",
+   "kanvas": "R3",
+   "tahun_tampil": 1204,
+   "varian": "r3-1203.png"
+  },
+  {
+   "kode": "V068",
+   "kanvas": "R5",
+   "tahun_tampil": 1200,
+   "varian": "r5-1200.png"
+  },
+  {
+   "kode": "KW0",
+   "kanvas": "R5",
+   "tahun_tampil": 1200,
+   "varian": "r5-1200.png"
+  },
+  {
+   "kode": "KW0·2",
+   "kanvas": "R5",
+   "tahun_tampil": 1200,
+   "varian": "r5-1200.png"
+  },
+  {
+   "kode": "V115",
+   "kanvas": "R5",
+   "tahun_tampil": 1204,
+   "varian": "r5-1204.png"
+  },
+  {
+   "kode": "V116",
+   "kanvas": "R5",
+   "tahun_tampil": 1204,
+   "varian": "r5-1204.png"
+  },
+  {
+   "kode": "V117",
+   "kanvas": "R5",
+   "tahun_tampil": 1204,
+   "varian": "r5-1204.png"
+  },
+  {
+   "kode": "G2",
+   "kanvas": "R5",
+   "tahun_tampil": 1204,
+   "varian": "r5-1204.png"
+  },
+  {
+   "kode": "G2·2",
+   "kanvas": "R5",
+   "tahun_tampil": 1204,
+   "varian": "r5-1204.png"
+  },
+  {
+   "kode": "V174",
+   "kanvas": "R5",
+   "tahun_tampil": 1206,
+   "varian": "r5-1206.png"
+  },
+  {
+   "kode": "V174·2",
+   "kanvas": "R5",
+   "tahun_tampil": 1206,
+   "varian": "r5-1206.png"
+  },
+  {
+   "kode": "V176",
+   "kanvas": "R5",
+   "tahun_tampil": 1206,
+   "varian": "r5-1206.png"
+  },
+  {
+   "kode": "I3",
+   "kanvas": "R5",
+   "tahun_tampil": 1206,
+   "varian": "r5-1206.png"
+  },
+  {
+   "kode": "I3·2",
+   "kanvas": "R5",
+   "tahun_tampil": 1206,
+   "varian": "r5-1206.png"
+  },
+  {
+   "kode": "I3·3",
+   "kanvas": "R5",
+   "tahun_tampil": 1206,
+   "varian": "r5-1206.png"
+  },
+  {
+   "kode": "OB3",
+   "kanvas": "R5",
+   "tahun_tampil": 1206,
+   "varian": "r5-1206.png"
+  },
+  {
+   "kode": "V111",
+   "kanvas": "R6",
+   "tahun_tampil": 1204,
+   "varian": "r6-1202.png"
+  },
+  {
+   "kode": "V112",
+   "kanvas": "R6",
+   "tahun_tampil": 1204,
+   "varian": "r6-1202.png"
+  },
+  {
+   "kode": "V113",
+   "kanvas": "R6",
+   "tahun_tampil": 1204,
+   "varian": "r6-1202.png"
+  },
+  {
+   "kode": "V159",
+   "kanvas": "R6",
+   "tahun_tampil": 1205,
+   "varian": "r6-1202.png"
+  },
+  {
+   "kode": "V160",
+   "kanvas": "R6",
+   "tahun_tampil": 1205,
+   "varian": "r6-1202.png"
+  },
+  {
+   "kode": "V161",
+   "kanvas": "R6",
+   "tahun_tampil": 1205,
+   "varian": "r6-1202.png"
+  },
+  {
+   "kode": "V162",
+   "kanvas": "R6",
+   "tahun_tampil": 1205,
+   "varian": "r6-1202.png"
+  },
+  {
+   "kode": "V166",
+   "kanvas": "R6",
+   "tahun_tampil": 1205,
+   "varian": "r6-1202.png"
+  },
+  {
+   "kode": "V168",
+   "kanvas": "R6",
+   "tahun_tampil": 1206,
+   "varian": "r6-1206.png"
+  },
+  {
+   "kode": "V170",
+   "kanvas": "R6",
+   "tahun_tampil": 1206,
+   "varian": "r6-1206.png"
+  },
+  {
+   "kode": "NB3",
+   "kanvas": "R6",
+   "tahun_tampil": 1206,
+   "varian": "r6-1206.png"
+  },
+  {
+   "kode": "C1",
+   "kanvas": "R6",
+   "tahun_tampil": 1206,
+   "varian": "r6-1206.png"
+  },
+  {
+   "kode": "C1·2",
+   "kanvas": "R6",
+   "tahun_tampil": 1206,
+   "varian": "r6-1206.png"
+  },
+  {
+   "kode": "C1·3",
+   "kanvas": "R6",
+   "tahun_tampil": 1206,
+   "varian": "r6-1206.png"
+  },
+  {
+   "kode": "C1a",
+   "kanvas": "R6",
+   "tahun_tampil": 1206,
+   "varian": "r6-1206.png"
+  },
+  {
+   "kode": "C1a·2",
+   "kanvas": "R6",
+   "tahun_tampil": 1206,
+   "varian": "r6-1206.png"
+  },
+  {
+   "kode": "C2",
+   "kanvas": "R6",
+   "tahun_tampil": 1206,
+   "varian": "r6-1206-song.png"
+  },
+  {
+   "kode": "C2·3",
+   "kanvas": "R6",
+   "tahun_tampil": 1206,
+   "varian": "r6-1206-song.png"
+  },
+  {
+   "kode": "C1b",
+   "kanvas": "R6",
+   "tahun_tampil": 1206,
+   "varian": "r6-1206.png"
+  },
+  {
+   "kode": "C1b·2",
+   "kanvas": "R6",
+   "tahun_tampil": 1194,
+   "varian": "r6-1202.png"
+  },
+  {
+   "kode": "V186",
+   "kanvas": "R6",
+   "tahun_tampil": 1204,
+   "varian": "r6-1206-song.png"
+  },
+  {
+   "kode": "V186·2",
+   "kanvas": "R6",
+   "tahun_tampil": 1206,
+   "varian": "r6-1206-song.png"
+  },
+  {
+   "kode": "V187",
+   "kanvas": "R6",
+   "tahun_tampil": 1206,
+   "varian": "r6-1206-song.png"
+  },
+  {
+   "kode": "C2a",
+   "kanvas": "R6",
+   "tahun_tampil": 1206,
+   "varian": "r6-1206.png"
+  },
+  {
+   "kode": "V188",
+   "kanvas": "R6",
+   "tahun_tampil": 1206,
+   "varian": "r6-1206.png"
+  },
+  {
+   "kode": "V188·2",
+   "kanvas": "R6",
+   "tahun_tampil": 1208,
+   "varian": "r6-1206.png"
+  },
+  {
+   "kode": "C3",
+   "kanvas": "R6",
+   "tahun_tampil": 1208,
+   "varian": "r6-1206.png"
+  },
+  {
+   "kode": "C3·2",
+   "kanvas": "R6",
+   "tahun_tampil": 1208,
+   "varian": "r6-1206.png"
+  },
+  {
+   "kode": "V193",
+   "kanvas": "R2",
+   "tahun_tampil": 1208,
+   "varian": "r2-1198.png"
+  },
+  {
+   "kode": "V193·2",
+   "kanvas": "R2",
+   "tahun_tampil": 1208,
+   "varian": "r2-1198.png"
+  },
+  {
+   "kode": "V193·3",
+   "kanvas": "R2",
+   "tahun_tampil": 1208,
+   "varian": "r2-1198.png"
+  },
+  {
+   "kode": "V196",
+   "kanvas": "R2",
+   "tahun_tampil": 1198,
+   "varian": "r2-1198.png"
+  },
+  {
+   "kode": "V197",
+   "kanvas": "R2",
+   "tahun_tampil": 1198,
+   "varian": "r2-1198.png"
+  },
+  {
+   "kode": "V206",
+   "kanvas": "R2-BEZIERS-PERANG",
+   "tahun_tampil": 1209,
+   "varian": "r2-beziers.png"
+  },
+  {
+   "kode": "V207",
+   "kanvas": "R2-BEZIERS",
+   "tahun_tampil": 1209,
+   "varian": "r2-beziers.png"
+  },
+  {
+   "kode": "OB5",
+   "kanvas": "R2-BEZIERS",
+   "tahun_tampil": 1209,
+   "varian": "r2-beziers.png"
+  },
+  {
+   "kode": "V208",
+   "kanvas": "R2",
+   "tahun_tampil": 1209,
+   "varian": "r2-1209.png"
+  },
+  {
+   "kode": "V210",
+   "kanvas": "R2",
+   "tahun_tampil": 1209,
+   "varian": "r2-1209.png"
+  },
+  {
+   "kode": "V211",
+   "kanvas": "R2",
+   "tahun_tampil": 1209,
+   "varian": "r2-1209.png"
+  },
+  {
+   "kode": "OB5·2",
+   "kanvas": "R2",
+   "tahun_tampil": 1209,
+   "varian": "r2-1209.png"
+  },
+  {
+   "kode": "A1",
+   "kanvas": "R2",
+   "tahun_tampil": 1209,
+   "varian": "r2-1209.png"
+  },
+  {
+   "kode": "IN1",
+   "kanvas": "R2",
+   "tahun_tampil": 1209,
+   "varian": "r2-1209.png"
+  },
+  {
+   "kode": "V198",
+   "kanvas": "R6",
+   "tahun_tampil": 1209,
+   "varian": "r6-1209.png"
+  },
+  {
+   "kode": "X1",
+   "kanvas": "R6",
+   "tahun_tampil": 1209,
+   "varian": "r6-1209.png"
+  },
+  {
+   "kode": "X1·2",
+   "kanvas": "R6",
+   "tahun_tampil": 1209,
+   "varian": "r6-1209.png"
+  },
+  {
+   "kode": "V199",
+   "kanvas": "R6",
+   "tahun_tampil": 1209,
+   "varian": "r6-1209.png"
+  },
+  {
+   "kode": "V200",
+   "kanvas": "R6-ZHONGXINGFU-PERANG",
+   "tahun_tampil": 1209,
+   "varian": "r6-zhongxingfu.png"
+  },
+  {
+   "kode": "V204",
+   "kanvas": "R6",
+   "tahun_tampil": 1209,
+   "varian": "r6-1209.png"
+  },
+  {
+   "kode": "X2",
+   "kanvas": "R6",
+   "tahun_tampil": 1209,
+   "varian": "r6-1209.png"
+  },
+  {
+   "kode": "X2·2",
+   "kanvas": "R6",
+   "tahun_tampil": 1209,
+   "varian": "r6-1209.png"
+  },
+  {
+   "kode": "V204a",
+   "kanvas": "R6",
+   "tahun_tampil": 1210,
+   "varian": "r6-1209.png"
+  },
+  {
+   "kode": "X3",
+   "kanvas": "R6",
+   "tahun_tampil": 1211,
+   "varian": "r6-1211.png"
+  },
+  {
+   "kode": "X3·2",
+   "kanvas": "R6",
+   "tahun_tampil": 1211,
+   "varian": "r6-1211.png"
+  },
+  {
+   "kode": "C4",
+   "kanvas": "R6",
+   "tahun_tampil": 1211,
+   "varian": "r6-1211.png"
+  },
+  {
+   "kode": "C4·2",
+   "kanvas": "R6",
+   "tahun_tampil": 1211,
+   "varian": "r6-1211.png"
+  },
+  {
+   "kode": "ZH1",
+   "kanvas": "R6",
+   "tahun_tampil": 1215,
+   "varian": "r6-1215.png"
+  },
+  {
+   "kode": "ZH2",
+   "kanvas": "R6",
+   "tahun_tampil": 1215,
+   "varian": "r6-1215.png"
+  },
+  {
+   "kode": "KW1",
+   "kanvas": "R5",
+   "tahun_tampil": 1206,
+   "varian": "r5-1206.png"
+  },
+  {
+   "kode": "KW1a",
+   "kanvas": "R5",
+   "tahun_tampil": 1206,
+   "varian": "r5-1206.png"
+  },
+  {
+   "kode": "KW1·2",
+   "kanvas": "R5",
+   "tahun_tampil": 1210,
+   "varian": "r5-1206.png"
+  },
+  {
+   "kode": "KW1c",
+   "kanvas": "R5",
+   "tahun_tampil": 1212,
+   "varian": "r5-1206.png"
+  },
+  {
+   "kode": "KW2",
+   "kanvas": "R5",
+   "tahun_tampil": 1211,
+   "varian": "r5-1206.png"
+  },
+  {
+   "kode": "KW2·2",
+   "kanvas": "R5",
+   "tahun_tampil": 1218,
+   "varian": "r5-1218.png"
+  },
+  {
+   "kode": "KW9",
+   "kanvas": "R5",
+   "tahun_tampil": 1218,
+   "varian": "r5-1218.png"
+  },
+  {
+   "kode": "AL1",
+   "kanvas": "R2",
+   "tahun_tampil": 1195,
+   "varian": "r2-1198.png"
+  },
+  {
+   "kode": "A2",
+   "kanvas": "R2-LASNAVAS-PERANG",
+   "tahun_tampil": 1212,
+   "varian": "r2-lasnavas.png"
+  },
+  {
+   "kode": "AL2",
+   "kanvas": "R2",
+   "tahun_tampil": 1212,
+   "varian": "r2-1212.png"
+  },
+  {
+   "kode": "A2·2",
+   "kanvas": "R2",
+   "tahun_tampil": 1212,
+   "varian": "r2-1212.png"
+  },
+  {
+   "kode": "A3",
+   "kanvas": "R2",
+   "tahun_tampil": 1212,
+   "varian": "r2-1212.png"
+  },
+  {
+   "kode": "A4",
+   "kanvas": "R2-MURET-PERANG",
+   "tahun_tampil": 1213,
+   "varian": "r2-muret.png"
+  },
+  {
+   "kode": "A5",
+   "kanvas": "R2",
+   "tahun_tampil": 1213,
+   "varian": "r2-1213.png"
+  },
+  {
+   "kode": "F4·3",
+   "kanvas": "R1-BOUVINES-PERANG",
+   "tahun_tampil": 1214,
+   "varian": "r1-bouvines.png"
+  },
+  {
+   "kode": "AY3",
+   "kanvas": "R3",
+   "tahun_tampil": 1219,
+   "varian": "r3-1219.png"
+  },
+  {
+   "kode": "AY3·2",
+   "kanvas": "R3",
+   "tahun_tampil": 1219,
+   "varian": "r3-1219.png"
+  }
+ ]
+}

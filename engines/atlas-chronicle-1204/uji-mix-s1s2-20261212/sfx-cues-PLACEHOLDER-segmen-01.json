@@ -1,0 +1,54 @@
+{
+ "skema": "sfx-cues/1",
+ "fps": 30,
+ "aset": {
+  "marker": {
+   "berkas": "../external/map-collage/sfx/marker.wav",
+   "placeholder": true
+  },
+  "slap": {
+   "berkas": "../external/map-collage/sfx/slap.wav",
+   "placeholder": true
+  },
+  "tick": {
+   "berkas": "../external/map-collage/sfx/tick.wav",
+   "placeholder": true
+  },
+  "whoosh": {
+   "berkas": "../external/map-collage/sfx/whoosh.wav",
+   "placeholder": true
+  }
+ },
+ "cues": [
+  {
+   "id": "c1",
+   "frame": 30,
+   "aset": "slap",
+   "gain_db": -6
+  },
+  {
+   "id": "c2",
+   "frame": 900,
+   "aset": "whoosh",
+   "gain_db": -8
+  },
+  {
+   "id": "c3",
+   "frame": 2700,
+   "aset": "tick",
+   "gain_db": -6
+  },
+  {
+   "id": "c4",
+   "frame": 4200,
+   "aset": "marker",
+   "gain_db": -8
+  },
+  {
+   "id": "c5",
+   "frame": 5350,
+   "aset": "whoosh",
+   "gain_db": -10
+  }
+ ]
+}

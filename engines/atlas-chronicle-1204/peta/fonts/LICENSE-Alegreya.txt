@@ -1,0 +1,5 @@
+Alegreya and Alegreya Sans are licensed under the SIL Open Font License,
+Version 1.1. Full license text: https://openfontlicense.org
+Copyright the Alegreya Project Authors (Juan Pablo del Peral / Huerta
+Tipografica). The fonts may be used, studied, modified and redistributed
+freely under the OFL; they may not be sold by themselves.

@@ -1,0 +1,440 @@
+{
+ "R2": {
+  "label_wilayah": [
+   "ALMOHAD",
+   "ARAGON",
+   "TOULOUSE",
+   "FRANCE",
+   "HRE",
+   "CASTILE",
+   "LEÓN",
+   "ANGEVIN",
+   "PORTUGAL",
+   "AUVERGNE",
+   "PISA",
+   "PÉRIGORD",
+   "POITOU",
+   "NAVARRE"
+  ],
+  "tabrakan": 0,
+  "panah": {
+   "panjang_px": 220.7,
+   "belok_maks_deg": 0.59
+  },
+  "sampel_darat_panah_laut": null,
+  "wilayah_terwarnai": 25,
+  "label_kanvas_dasar": [
+   "ALMOHAD",
+   "ARAGON",
+   "FRANCE",
+   "TOULOUSE",
+   "HRE",
+   "CASTILE",
+   "LEÓN",
+   "PORTUGAL",
+   "ANGEVIN",
+   "POITOU",
+   "PISA",
+   "AUVERGNE",
+   "ARLES",
+   "PAPAL STATES",
+   "PÉRIGORD",
+   "TOURAINE"
+  ],
+  "event_hadir_di_cliopatria": [
+   "County of Toulouse",
+   "Crown of Aragon",
+   "Almohad Caliphate",
+   "Kingdom of France"
+  ],
+  "event_tidak_hadir": []
+ },
+ "R3": {
+  "label_wilayah": [
+   "BYZANTINE EMPIRE",
+   "AYYUBID",
+   "BULGARIA",
+   "RUM",
+   "HRE",
+   "ALMOHAD",
+   "HUNGARY",
+   "HALYCH-VOLHYNIA OCCUPATION",
+   "SICILY",
+   "ARMENIAN KINGDOM OF CILICIA",
+   "PISA",
+   "PAPAL STATES",
+   "CYPRUS",
+   "LOGUDORO"
+  ],
+  "tabrakan": 0,
+  "panah": {
+   "panjang_px": 1091.0,
+   "belok_maks_deg": 5.44
+  },
+  "sampel_darat_panah_laut": {
+   "total_spline": 473,
+   "di_darat": 12,
+   "di_dardanelles_pengecualian": 12,
+   "di_luar_dardanelles": 0
+  },
+  "wilayah_terwarnai": 27,
+  "label_kanvas_dasar": [
+   "AYYUBID",
+   "BYZANTINE EMPIRE",
+   "BULGARIA",
+   "VENICE",
+   "HRE",
+   "HALYCH-VOLHYNIA OCCUPATION",
+   "HUNGARY",
+   "RUM",
+   "ZENGID",
+   "ALMOHAD",
+   "KIMEK-KIPCHAK CONFEDERATION",
+   "GEORGIA",
+   "ANGEVIN",
+   "SICILY",
+   "ARMENIAN KINGDOM OF CILICIA",
+   "GALICIA-VOLHYNIA"
+  ],
+  "event_hadir_di_cliopatria": [
+   "Byzantine Empire",
+   "Republic of Venice",
+   "Ayyubid Sultanate",
+   "Second Bulgarian Empire"
+  ],
+  "event_tidak_hadir": []
+ },
+ "R4": {
+  "label_wilayah": [
+   "RUM",
+   "BYZANTINE EMPIRE",
+   "GEORGIA",
+   "KIMEK-KIPCHAK CONFEDERATION",
+   "ZENGID",
+   "HALYCH-VOLHYNIA OCCUPATION",
+   "ARMENIAN KINGDOM OF CILICIA",
+   "SHIRVAN"
+  ],
+  "tabrakan": 1,
+  "panah": {
+   "panjang_px": 190.0,
+   "belok_maks_deg": 5.1
+  },
+  "sampel_darat_panah_laut": null,
+  "wilayah_terwarnai": 13,
+  "label_kanvas_dasar": [
+   "BYZANTINE EMPIRE",
+   "RUM",
+   "GEORGIA",
+   "BULGARIA",
+   "KIMEK-KIPCHAK CONFEDERATION",
+   "KHWAREZM",
+   "HALYCH-VOLHYNIA OCCUPATION",
+   "ZENGID",
+   "AYYUBID",
+   "HUNGARY",
+   "GALICIA-VOLHYNIA",
+   "ARMENIAN KINGDOM OF CILICIA",
+   "SHIRVAN",
+   "ABBASID",
+   "CYPRUS",
+   "ANTIOCH"
+  ],
+  "event_hadir_di_cliopatria": [
+   "Kingdom of Georgia",
+   "Sultanate of Rum",
+   "Byzantine Empire",
+   "Second Bulgarian Empire"
+  ],
+  "event_tidak_hadir": []
+ },
+ "R5": {
+  "label_wilayah": [
+   "GHURID",
+   "QARA KHITAI",
+   "KHWAREZM",
+   "GREAT SELJUK EMPIRE",
+   "TIBETANS",
+   "LOHARA DYNASTY",
+   "SIND-HABBARI DYNASTY",
+   "GAHADAVALA DYNASTY",
+   "KASHMIR",
+   "KIMEK-KIPCHAK CONFEDERATION",
+   "CHAULUKYA DYNASTY",
+   "UYUNID EMIRATE",
+   "SHIRVAN",
+   "NABHANI DYNASTY"
+  ],
+  "tabrakan": 0,
+  "panah": {
+   "panjang_px": 345.6,
+   "belok_maks_deg": 0.61
+  },
+  "sampel_darat_panah_laut": null,
+  "wilayah_terwarnai": 19,
+  "label_kanvas_dasar": [
+   "QARA KHITAI",
+   "GHURID",
+   "KHWAREZM",
+   "TIBETANS",
+   "GREAT SELJUK EMPIRE",
+   "AYYUBID",
+   "KIMEK-KIPCHAK CONFEDERATION",
+   "LOHARA DYNASTY",
+   "SENA DYNASTY",
+   "SIND-HABBARI DYNASTY",
+   "GAHADAVALA DYNASTY",
+   "YADAVA DYNASTY",
+   "CHAULUKYA DYNASTY",
+   "PARAMARA DYNASTY",
+   "GEORGIA",
+   "KASHMIR"
+  ],
+  "event_hadir_di_cliopatria": [
+   "Ghurid Dynasty",
+   "Khwarezmid Dynasty",
+   "Kara-Khitans"
+  ],
+  "event_tidak_hadir": []
+ },
+ "R6": {
+  "label_wilayah": [
+   "MONGOLS",
+   "JIN",
+   "QARA KHITAI",
+   "SONG",
+   "XIA",
+   "TIBETANS",
+   "KASHMIR"
+  ],
+  "tabrakan": 0,
+  "panah": {
+   "panjang_px": 293.6,
+   "belok_maks_deg": 0.11
+  },
+  "sampel_darat_panah_laut": null,
+  "wilayah_terwarnai": 12,
+  "label_kanvas_dasar": [
+   "MONGOLS",
+   "QARA KHITAI",
+   "JIN",
+   "SONG",
+   "XIA",
+   "TIBETANS",
+   "GHURID",
+   "KIMEK-KIPCHAK CONFEDERATION",
+   "YENISEI KYRGYZ",
+   "KHWAREZM",
+   "LOHARA DYNASTY",
+   "KASHMIR",
+   "GORYEO",
+   "DALI"
+  ],
+  "event_hadir_di_cliopatria": [
+   "Mongol Empire",
+   "Great Jin",
+   "Southern Song",
+   "Western Xia",
+   "Kara-Khitans"
+  ],
+  "event_tidak_hadir": []
+ },
+ "R3-ZARA": {
+  "label_wilayah": [
+   "HUNGARY",
+   "VENICE"
+  ],
+  "tabrakan": 3,
+  "panah": null,
+  "sampel_darat_panah_laut": null,
+  "wilayah_terwarnai": 3,
+  "label_kanvas_dasar": [
+   "HUNGARY",
+   "VENICE",
+   "HRE",
+   "BANATE OF BOSNIA",
+   "GRAND PRINCIPALITY OF SERBIA",
+   "SICILY",
+   "PAPAL STATES"
+  ],
+  "event_hadir_di_cliopatria": [
+   "Republic of Venice",
+   "Kingdom of Hungary"
+  ],
+  "event_tidak_hadir": []
+ },
+ "R4-BASIANI": {
+  "label_wilayah": [
+   "GEORGIA",
+   "BYZANTINE EMPIRE"
+  ],
+  "tabrakan": 0,
+  "panah": null,
+  "sampel_darat_panah_laut": null,
+  "wilayah_terwarnai": 2,
+  "label_kanvas_dasar": [
+   "GEORGIA",
+   "RUM",
+   "ZENGID",
+   "BYZANTINE EMPIRE"
+  ],
+  "event_hadir_di_cliopatria": [
+   "Kingdom of Georgia"
+  ],
+  "event_tidak_hadir": [
+   "Sultanate of Rum"
+  ]
+ },
+ "R5-TARAIN": {
+  "label_wilayah": [
+   "GHURID"
+  ],
+  "tabrakan": 0,
+  "panah": null,
+  "sampel_darat_panah_laut": null,
+  "wilayah_terwarnai": 1,
+  "label_kanvas_dasar": [
+   "GHURID",
+   "CHAUHAN DYNASTY",
+   "GAHADAVALA DYNASTY",
+   "TIBETANS"
+  ],
+  "event_hadir_di_cliopatria": [
+   "Ghurid Dynasty"
+  ],
+  "event_tidak_hadir": []
+ },
+ "R2-BEZIERS": {
+  "label_wilayah": [
+   "TOULOUSE",
+   "BERGA",
+   "HRE"
+  ],
+  "tabrakan": 2,
+  "panah": null,
+  "sampel_darat_panah_laut": null,
+  "wilayah_terwarnai": 3,
+  "label_kanvas_dasar": [
+   "TOULOUSE",
+   "HRE",
+   "ARAGON",
+   "ANGEVIN",
+   "PÉRIGORD",
+   "BERGA",
+   "ARMAGNAC",
+   "AUVERGNE",
+   "URGELL",
+   "AQUITAINE",
+   "AMPURIA",
+   "POITOU"
+  ],
+  "event_hadir_di_cliopatria": [
+   "County of Toulouse"
+  ],
+  "event_tidak_hadir": [
+   "Kingdom of France"
+  ]
+ },
+ "R6-ZHONGXINGFU": {
+  "label_wilayah": [
+   "XIA",
+   "JIN"
+  ],
+  "tabrakan": 1,
+  "panah": null,
+  "sampel_darat_panah_laut": null,
+  "wilayah_terwarnai": 2,
+  "label_kanvas_dasar": [
+   "XIA",
+   "JIN"
+  ],
+  "event_hadir_di_cliopatria": [
+   "Western Xia"
+  ],
+  "event_tidak_hadir": [
+   "Mongol Empire"
+  ]
+ },
+ "R2-LASNAVAS": {
+  "label_wilayah": [
+   "ALMOHAD",
+   "CASTILE"
+  ],
+  "tabrakan": 0,
+  "panah": null,
+  "sampel_darat_panah_laut": null,
+  "wilayah_terwarnai": 2,
+  "label_kanvas_dasar": [
+   "ALMOHAD",
+   "CASTILE",
+   "LEÓN",
+   "PORTUGAL",
+   "ARAGON"
+  ],
+  "event_hadir_di_cliopatria": [
+   "Almohad Caliphate",
+   "Kingdom of Castile"
+  ],
+  "event_tidak_hadir": []
+ },
+ "R2-MURET": {
+  "label_wilayah": [
+   "TOULOUSE",
+   "ENGLAND",
+   "ARMAGNAC"
+  ],
+  "tabrakan": 0,
+  "panah": null,
+  "sampel_darat_panah_laut": null,
+  "wilayah_terwarnai": 4,
+  "label_kanvas_dasar": [
+   "TOULOUSE",
+   "ARAGON",
+   "FRANCE",
+   "ENGLAND",
+   "HRE",
+   "PÉRIGORD",
+   "NAVARRE",
+   "CASTILE",
+   "BERGA",
+   "ARMAGNAC",
+   "AUVERGNE",
+   "URGELL",
+   "AQUITAINE",
+   "AMPURIA",
+   "POITOU"
+  ],
+  "event_hadir_di_cliopatria": [
+   "County of Toulouse",
+   "Kingdom of France"
+  ],
+  "event_tidak_hadir": [
+   "Crown of Aragon"
+  ]
+ },
+ "R1-BOUVINES": {
+  "label_wilayah": [
+   "FRANCE",
+   "HRE",
+   "FLANDERS"
+  ],
+  "tabrakan": 0,
+  "panah": null,
+  "sampel_darat_panah_laut": null,
+  "wilayah_terwarnai": 3,
+  "label_kanvas_dasar": [
+   "HRE",
+   "FRANCE",
+   "ENGLAND",
+   "VERMANDOIS",
+   "FLANDERS",
+   "CHAMPAGNE",
+   "BOULOGNE"
+  ],
+  "event_hadir_di_cliopatria": [
+   "Kingdom of France",
+   "Holy Roman Empire"
+  ],
+  "event_tidak_hadir": []
+ }
+}

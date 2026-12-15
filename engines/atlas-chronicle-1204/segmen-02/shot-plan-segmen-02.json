@@ -1,0 +1,4780 @@
+{
+ "proyek": "The World When Constantinople Fell (1198–1210)",
+ "format": "map-timeline",
+ "versi_skema": 2,
+ "versi_rencana": "segmen-02-v36",
+ "naskah": {
+  "berkas": "produksi-1204/naskah/naskah-1204-v3.6-padat.md",
+  "sha256": "e1a38f7aebaa3f6443f22641e37c047c16e5ae2f8767859a530271cc6a761cac",
+  "baris": [
+   "V027",
+   "V028",
+   "V029",
+   "V030",
+   "V031",
+   "V032",
+   "V033",
+   "V034",
+   "V035",
+   "V036",
+   "V037",
+   "V038",
+   "V039",
+   "V040",
+   "V041",
+   "V042",
+   "V043",
+   "V044",
+   "V045",
+   "V045a",
+   "V046",
+   "V047",
+   "V048",
+   "V049",
+   "V050",
+   "V051"
+  ]
+ },
+ "perangkat": [],
+ "target_durasi": 188.58,
+ "durasi_bicara_dtk": 170.818,
+ "faktor_jeda": null,
+ "jeda_antar_baris_dtk": 0.637,
+ "fps": 30,
+ "rentang_bab": {
+  "I": [
+   "1198-01-01",
+   "1204-03-31"
+  ],
+  "II": [
+   "1204-01-01",
+   "1204-12-31"
+  ],
+  "III": [
+   "1205-01-01",
+   "1210-12-31"
+  ],
+  "LOMPAT-MAJU": [
+   "1198-01-01",
+   "1204-03-31"
+  ]
+ },
+ "shots": [
+  {
+   "id": "SH001",
+   "baris": [
+    "V027"
+   ],
+   "bab": "I.3",
+   "teks": "The fleet would carry 33,500 men — and 4,500 horses.",
+   "jenis_beat": "ADEGAN",
+   "kelas": "ILUSTRASI-GENERATE",
+   "rute": "generate",
+   "klaim_narasi": "The fleet would carry 33,500 men — and 4,500 horses.",
+   "bukti_visual": "Still panel The Debt ala Delacroix; Venice dikenali; tanpa wajah tokoh terlihat",
+   "durasi": 6.951,
+   "gerak": "kamera",
+   "peran_ritme": "biasa",
+   "metode": "GEMINI-GENERATE",
+   "pengeksekusi": "kowalski-browser",
+   "label_layar": "AI generated",
+   "brief": "Panel The Debt: The fleet would carry 33,500 men — and 4,500 horses. — gaya Delacroix, Spring 1201, Venice; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+   "aset_ref": "s17-v027-armada-harga",
+   "benda_bergerak_utama": "crop Ken Burns push_in atas still The Debt",
+   "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.45]",
+   "wav": "vo/V027.wav",
+   "durasi_wav_dtk": 6.314,
+   "onset_s": 0.098,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 0.0,
+   "t_selesai_s": 6.951,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": {
+    "id": "ev_016",
+    "direktori": 84,
+    "sumber_baris": "V027",
+    "baris": [
+     "V027",
+     "V028",
+     "V029",
+     "V030"
+    ],
+    "ticker": "Spring 1201",
+    "tanggal_presisi": "musim",
+    "tanggal_sumber": "direktori#84",
+    "keluarga": "A",
+    "mode": "panel",
+    "polity_pihak": [
+     "republic-of-venice"
+    ],
+    "offset_s": 0.0,
+    "offset_sumber": "nol-kata-kunci-dtk",
+    "rel": {
+     "tanggal": "Spring 1201",
+     "teks": "The Debt",
+     "keluarga": "A",
+     "kilas_balik": false,
+     "lompat_maju": false
+    },
+    "pendamping_dari": null,
+    "panel": {
+     "aset": "s17-v027-armada-harga",
+     "judul": "The Debt",
+     "teks": "A fleet for 33,500 men, priced at 85,000 marks — a debt before a single battle.",
+     "mode": "fakta",
+     "status_teks": "kartu-fakta",
+     "sumber_baris": "V027",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tampil_dtk": 24.7,
+     "tahan_dtk": 12.0,
+     "fase_peta_dtk": 12.7,
+     "digabung_ke": null,
+     "masuk_s": 0.0,
+     "masuk_s_aktual": 0.0,
+     "sinkron_keputusan": "normal",
+     "s7_geser_dtk": 0.0,
+     "tunggu_dtk": 0.0
+    }
+   },
+   "mt": {
+    "event": "ev_016",
+    "ketuk": "panel",
+    "panel": {
+     "judul": "The Debt",
+     "teks": "A fleet for 33,500 men, priced at 85,000 marks — a debt before a single battle.",
+     "mode": "fakta",
+     "sumber_baris": "V027",
+     "aset_ref": "s17-v027-armada-harga",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tahan_dtk": 12.0,
+     "fase_peta_dtk": 12.7
+    },
+    "ticker": "Spring 1201",
+    "rel": {
+     "aktif": "ev_016",
+     "tampil": [
+      "ev_016"
+     ],
+     "keluarga": "A"
+    },
+    "polity_aktif": [
+     "republic-of-venice"
+    ],
+    "border_tampak": [
+     "republic-of-venice",
+     "banate-of-bosnia",
+     "grand-principality-of-serbia",
+     "holy-roman-empire",
+     "kingdom-of-hungary"
+    ],
+    "k": {},
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Venice",
+      "tag": "VENICE",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 0.0,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 16,
+     "cincin_denyut": true
+    },
+    "sfx_popup": true
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "The fleet would carry 33,500 men —",
+       "and 4,500 horses."
+      ],
+      "mulai_s": 0.098,
+      "selesai_s": 6.314,
+      "karakter_per_detik": 8.2
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH002",
+   "baris": [
+    "V028"
+   ],
+   "bab": "I.3",
+   "teks": "The price was 85,000 silver marks — and half of everything the crusade conquered.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "The price was 85,000 silver marks — and half of everything the crusade conquered.",
+   "bukti_visual": "Peta v4 Venice; panel The Debt tetap tampil; rel menyorot The Debt",
+   "durasi": 7.299,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Venice",
+   "keadaan_awal_akhir": "peta Venice; panel The Debt tetap tampil",
+   "wav": "vo/V028.wav",
+   "durasi_wav_dtk": 6.662,
+   "onset_s": 0.1,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 6.951,
+   "t_selesai_s": 14.25,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "Spring 1201",
+    "rel": {
+     "aktif": "ev_016",
+     "tampil": [
+      "ev_016"
+     ],
+     "keluarga": "A"
+    },
+    "polity_aktif": [
+     "republic-of-venice"
+    ],
+    "border_tampak": [
+     "republic-of-venice",
+     "banate-of-bosnia",
+     "grand-principality-of-serbia",
+     "holy-roman-empire",
+     "kingdom-of-hungary"
+    ],
+    "k": {},
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Venice",
+      "tag": "VENICE",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 6.951,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 16,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "The price was 85,000 silver marks —",
+       "and half of everything",
+       "the crusade conquered."
+      ],
+      "mulai_s": 7.051,
+      "selesai_s": 13.613,
+      "karakter_per_detik": 12.0
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH003",
+   "baris": [
+    "V029"
+   ],
+   "bab": "I.3",
+   "teks": "Venice built the ships. The crusaders could not pay for them.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "Venice built the ships. The crusaders could not pay for them.",
+   "bukti_visual": "Peta v4 Venice; panel The Debt tetap tampil; rel menyorot The Debt",
+   "durasi": 4.734,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Venice",
+   "keadaan_awal_akhir": "peta Venice; panel The Debt tetap tampil",
+   "wav": "vo/V029.wav",
+   "durasi_wav_dtk": 4.097,
+   "onset_s": 0.079,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 14.25,
+   "t_selesai_s": 18.984,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "Spring 1201",
+    "rel": {
+     "aktif": "ev_016",
+     "tampil": [
+      "ev_016"
+     ],
+     "keluarga": "A"
+    },
+    "polity_aktif": [
+     "republic-of-venice"
+    ],
+    "border_tampak": [
+     "republic-of-venice",
+     "banate-of-bosnia",
+     "grand-principality-of-serbia",
+     "holy-roman-empire",
+     "kingdom-of-hungary"
+    ],
+    "k": {},
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Venice",
+      "tag": "VENICE",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 14.25,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 16,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "Venice built the ships.",
+       "The crusaders could not pay for them."
+      ],
+      "mulai_s": 14.329,
+      "selesai_s": 18.347,
+      "karakter_per_detik": 14.9
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH004",
+   "baris": [
+    "V030"
+   ],
+   "bab": "I.3",
+   "teks": "The crusade had to find a way to pay its debt — before it ever reached the enemy.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "The crusade had to find a way to pay its debt — before it ever reached the enemy.",
+   "bukti_visual": "Peta v4 Venice; panel The Debt tetap tampil; rel menyorot The Debt",
+   "durasi": 5.777,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Venice",
+   "keadaan_awal_akhir": "peta Venice; panel The Debt tetap tampil",
+   "wav": "vo/V030.wav",
+   "durasi_wav_dtk": 5.14,
+   "onset_s": 0.105,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 18.984,
+   "t_selesai_s": 24.761,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "Spring 1201",
+    "rel": {
+     "aktif": "ev_016",
+     "tampil": [
+      "ev_016"
+     ],
+     "keluarga": "A"
+    },
+    "polity_aktif": [
+     "republic-of-venice"
+    ],
+    "border_tampak": [
+     "republic-of-venice",
+     "banate-of-bosnia",
+     "grand-principality-of-serbia",
+     "holy-roman-empire",
+     "kingdom-of-hungary"
+    ],
+    "k": {},
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Venice",
+      "tag": "VENICE",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 18.984,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 16,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "The crusade had to find",
+       "a way to pay its debt —",
+       "before it ever reached the enemy."
+      ],
+      "mulai_s": 19.089,
+      "selesai_s": 24.124,
+      "karakter_per_detik": 15.7
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH005",
+   "baris": [
+    "V031"
+   ],
+   "bab": "I.3",
+   "teks": "On the eighth of September, 1202, Dandolo took the cross himself.",
+   "jenis_beat": "TOKOH",
+   "kelas": "ILUSTRASI-GENERATE",
+   "rute": "generate",
+   "klaim_narasi": "On the eighth of September, 1202, Dandolo took the cross himself.",
+   "bukti_visual": "Still panel Dandolo Takes the Cross ala Delacroix; Venice dikenali; tanpa wajah tokoh terlihat",
+   "durasi": 5.951,
+   "gerak": "kamera",
+   "peran_ritme": "biasa",
+   "metode": "GEMINI-GENERATE",
+   "pengeksekusi": "kowalski-browser",
+   "label_layar": "AI generated",
+   "brief": "Panel Dandolo Takes the Cross: On the eighth of September, 1202, Dandolo took the cross himself. — gaya Delacroix, September 1202, Venice; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+   "aset_ref": "s18-v031-dandolo-mengangkat-salib",
+   "benda_bergerak_utama": "crop Ken Burns pan_kiri atas still Dandolo Takes the Cross",
+   "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.45]",
+   "wav": "vo/V031.wav",
+   "durasi_wav_dtk": 5.314,
+   "onset_s": 0.101,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 24.761,
+   "t_selesai_s": 30.712,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": {
+    "id": "ev_017",
+    "direktori": 16,
+    "sumber_baris": "V031",
+    "baris": [
+     "V031"
+    ],
+    "ticker": "September 1202",
+    "tanggal_presisi": "hari",
+    "tanggal_sumber": "direktori#16",
+    "keluarga": "A",
+    "mode": "panel",
+    "polity_pihak": [
+     "republic-of-venice"
+    ],
+    "offset_s": 0.0,
+    "offset_sumber": "nol-kata-kunci-dtk",
+    "rel": {
+     "tanggal": "8 Sep 1202",
+     "teks": "Dandolo Takes the Cross",
+     "keluarga": "A",
+     "kilas_balik": false,
+     "lompat_maju": false
+    },
+    "pendamping_dari": null,
+    "panel": {
+     "aset": "s18-v031-dandolo-mengangkat-salib",
+     "judul": "Dandolo Takes the Cross",
+     "teks": "On 8 September 1202, the blind doge took the cross himself.",
+     "mode": "fakta",
+     "status_teks": "kartu-fakta",
+     "sumber_baris": "V031",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "pan_kiri",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tampil_dtk": 5.9,
+     "tahan_dtk": 5.9,
+     "fase_peta_dtk": 0.0,
+     "digabung_ke": null,
+     "masuk_s": 24.662,
+     "masuk_s_aktual": 24.662,
+     "sinkron_keputusan": "normal",
+     "s7_geser_dtk": 0.0,
+     "tunggu_dtk": 0.0
+    }
+   },
+   "mt": {
+    "event": "ev_017",
+    "ketuk": "panel",
+    "panel": {
+     "judul": "Dandolo Takes the Cross",
+     "teks": "On 8 September 1202, the blind doge took the cross himself.",
+     "mode": "fakta",
+     "sumber_baris": "V031",
+     "aset_ref": "s18-v031-dandolo-mengangkat-salib",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "pan_kiri",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tahan_dtk": 5.9,
+     "fase_peta_dtk": 0.0
+    },
+    "ticker": "September 1202",
+    "rel": {
+     "aktif": "ev_017",
+     "tampil": [
+      "ev_016",
+      "ev_017"
+     ],
+     "keluarga": "A"
+    },
+    "polity_aktif": [
+     "republic-of-venice"
+    ],
+    "border_tampak": [
+     "republic-of-venice",
+     "banate-of-bosnia",
+     "grand-principality-of-serbia",
+     "holy-roman-empire",
+     "kingdom-of-hungary"
+    ],
+    "k": {},
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Venice",
+      "tag": "VENICE",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_016",
+      "lokasi": "Venice",
+      "tipe": "titik",
+      "tag": "VENICE",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 24.761,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": true
+    },
+    "sfx_popup": true
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "On the eighth of September, 1202,",
+       "Dandolo took the cross himself."
+      ],
+      "mulai_s": 24.862,
+      "selesai_s": 30.075,
+      "karakter_per_detik": 12.3
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH006",
+   "baris": [
+    "V032"
+   ],
+   "bab": "I.3",
+   "teks": "The crusade turned on Zara, a Christian city across the Adriatic — to pay its debt to Venice.",
+   "jenis_beat": "ADEGAN",
+   "kelas": "ILUSTRASI-GENERATE",
+   "rute": "generate",
+   "klaim_narasi": "The crusade turned on Zara, a Christian city across the Adriatic — to pay its debt to Venice.",
+   "bukti_visual": "Still panel Zara Falls ala Delacroix; Zara dikenali; tanpa wajah tokoh terlihat",
+   "durasi": 7.647,
+   "gerak": "kamera",
+   "peran_ritme": "biasa",
+   "metode": "GEMINI-GENERATE",
+   "pengeksekusi": "kowalski-browser",
+   "label_layar": "AI generated",
+   "brief": "Panel Zara Falls: The crusade turned on Zara, a Christian city across the Adriatic — to pay its debt to Venice. — gaya Delacroix, November 1202, Zara; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+   "aset_ref": "s19-v032-zara-jatuh",
+   "benda_bergerak_utama": "crop Ken Burns push_in atas still Zara Falls",
+   "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.45]",
+   "wav": "vo/V032.wav",
+   "durasi_wav_dtk": 7.01,
+   "onset_s": 0.08,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 30.712,
+   "t_selesai_s": 38.359,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": {
+    "id": "ev_018",
+    "direktori": 17,
+    "sumber_baris": "V032",
+    "baris": [
+     "V032",
+     "V033"
+    ],
+    "ticker": "November 1202",
+    "tanggal_presisi": "hari",
+    "tanggal_sumber": "direktori#17",
+    "keluarga": "A",
+    "mode": "panel",
+    "polity_pihak": [
+     "republic-of-venice"
+    ],
+    "offset_s": 0.0,
+    "offset_sumber": "nol-kata-kunci-dtk",
+    "rel": {
+     "tanggal": "24 Nov 1202",
+     "teks": "Zara Falls",
+     "keluarga": "A",
+     "kilas_balik": false,
+     "lompat_maju": false
+    },
+    "pendamping_dari": null,
+    "panel": {
+     "aset": "s19-v032-zara-jatuh",
+     "judul": "Zara Falls",
+     "teks": "November 1202: the crusade stormed Zara, a Christian city, to pay its debt.",
+     "mode": "fakta",
+     "status_teks": "kartu-fakta",
+     "sumber_baris": "V032",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tampil_dtk": 11.7,
+     "tahan_dtk": 11.7,
+     "fase_peta_dtk": 0.0,
+     "digabung_ke": null,
+     "masuk_s": 30.592,
+     "masuk_s_aktual": 30.592,
+     "sinkron_keputusan": "normal",
+     "s7_geser_dtk": 0.0,
+     "tunggu_dtk": 0.0
+    }
+   },
+   "mt": {
+    "event": "ev_018",
+    "ketuk": "panel",
+    "panel": {
+     "judul": "Zara Falls",
+     "teks": "November 1202: the crusade stormed Zara, a Christian city, to pay its debt.",
+     "mode": "fakta",
+     "sumber_baris": "V032",
+     "aset_ref": "s19-v032-zara-jatuh",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tahan_dtk": 11.7,
+     "fase_peta_dtk": 0.0
+    },
+    "ticker": "November 1202",
+    "rel": {
+     "aktif": "ev_018",
+     "tampil": [
+      "ev_016",
+      "ev_017",
+      "ev_018"
+     ],
+     "keluarga": "A"
+    },
+    "polity_aktif": [
+     "republic-of-venice"
+    ],
+    "border_tampak": [
+     "republic-of-venice",
+     "banate-of-bosnia",
+     "grand-principality-of-serbia",
+     "holy-roman-empire",
+     "kingdom-of-hungary"
+    ],
+    "k": {},
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "city",
+      "lokasi": "Zara",
+      "tag": "ZARA",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_017",
+      "lokasi": "Venice",
+      "tipe": "titik",
+      "tag": "VENICE",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_016",
+      "lokasi": "Venice",
+      "tipe": "titik",
+      "tag": "VENICE",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 30.712,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 16,
+     "cincin_denyut": true
+    },
+    "sfx_popup": true
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "The crusade turned on Zara,",
+       "a Christian city across the Adriatic —"
+      ],
+      "mulai_s": 30.792,
+      "selesai_s": 35.651,
+      "karakter_per_detik": 13.4
+     },
+     {
+      "teks": [
+       "to pay its debt to Venice."
+      ],
+      "mulai_s": 35.717,
+      "selesai_s": 37.722,
+      "karakter_per_detik": 13.0
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH007",
+   "baris": [
+    "V033"
+   ],
+   "bab": "I.3",
+   "teks": "In November 1202, Zara fell.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "In November 1202, Zara fell.",
+   "bukti_visual": "Peta v4 Zara; panel Zara Falls tetap tampil; rel menyorot Zara Falls",
+   "durasi": 4.038,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Zara",
+   "keadaan_awal_akhir": "peta Zara; panel Zara Falls tetap tampil",
+   "wav": "vo/V033.wav",
+   "durasi_wav_dtk": 3.401,
+   "onset_s": 0.099,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 38.359,
+   "t_selesai_s": 42.397,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "November 1202",
+    "rel": {
+     "aktif": "ev_018",
+     "tampil": [
+      "ev_016",
+      "ev_017",
+      "ev_018"
+     ],
+     "keluarga": "A"
+    },
+    "polity_aktif": [
+     "republic-of-venice"
+    ],
+    "border_tampak": [
+     "republic-of-venice",
+     "banate-of-bosnia",
+     "grand-principality-of-serbia",
+     "holy-roman-empire",
+     "kingdom-of-hungary"
+    ],
+    "k": {},
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "city",
+      "lokasi": "Zara",
+      "tag": "ZARA",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_017",
+      "lokasi": "Venice",
+      "tipe": "titik",
+      "tag": "VENICE",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_016",
+      "lokasi": "Venice",
+      "tipe": "titik",
+      "tag": "VENICE",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 38.359,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 16,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "In November 1202, Zara fell."
+      ],
+      "mulai_s": 38.458,
+      "selesai_s": 41.76,
+      "karakter_per_detik": 8.5
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH008",
+   "baris": [
+    "V034"
+   ],
+   "bab": "I.3",
+   "teks": "In January 1203, an offer reached the crusade at Zara.",
+   "jenis_beat": "TOKOH",
+   "kelas": "ILUSTRASI-GENERATE",
+   "rute": "generate",
+   "klaim_narasi": "In January 1203, an offer reached the crusade at Zara.",
+   "bukti_visual": "Still panel Alexios's Offer ala Delacroix; Zara dikenali; tanpa wajah tokoh terlihat",
+   "durasi": 5.908,
+   "gerak": "kamera",
+   "peran_ritme": "biasa",
+   "metode": "GEMINI-GENERATE",
+   "pengeksekusi": "kowalski-browser",
+   "label_layar": "AI generated",
+   "brief": "Panel Alexios's Offer: In January 1203, an offer reached the crusade at Zara. — gaya Delacroix, January 1203, Zara; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+   "aset_ref": "s20-v035-alexios-menawarkan",
+   "benda_bergerak_utama": "crop Ken Burns pan_kanan atas still Alexios's Offer",
+   "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.45]",
+   "wav": "vo/V034.wav",
+   "durasi_wav_dtk": 5.271,
+   "onset_s": 0.108,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 42.397,
+   "t_selesai_s": 48.305,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": {
+    "id": "ev_019",
+    "direktori": null,
+    "sumber_baris": "V034",
+    "baris": [
+     "V034",
+     "V035",
+     "V036",
+     "V037",
+     "V038",
+     "V039"
+    ],
+    "ticker": "January 1203",
+    "tanggal_presisi": "bulan",
+    "tanggal_sumber": "naskah:V034",
+    "keluarga": "A",
+    "mode": "panel",
+    "polity_pihak": [
+     "kingdom-of-hungary"
+    ],
+    "offset_s": 0.0,
+    "offset_sumber": "nol-kata-kunci-dtk",
+    "rel": {
+     "tanggal": "Jan 1203",
+     "teks": "Alexios's Offer",
+     "keluarga": "A",
+     "kilas_balik": false,
+     "lompat_maju": false
+    },
+    "pendamping_dari": null,
+    "panel": {
+     "aset": "s20-v035-alexios-menawarkan",
+     "judul": "Alexios's Offer",
+     "teks": "Alexios offered 200,000 marks, 10,000 men, and the Church's submission — for his father's throne.",
+     "mode": "fakta",
+     "status_teks": "kartu-fakta",
+     "sumber_baris": "V034",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "pan_kanan",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tampil_dtk": 37.5,
+     "tahan_dtk": 12.0,
+     "fase_peta_dtk": 25.5,
+     "digabung_ke": null,
+     "masuk_s": 42.305,
+     "masuk_s_aktual": 42.305,
+     "sinkron_keputusan": "normal",
+     "s7_geser_dtk": 0.0,
+     "tunggu_dtk": 0.0
+    }
+   },
+   "mt": {
+    "event": "ev_019",
+    "ketuk": "panel",
+    "panel": {
+     "judul": "Alexios's Offer",
+     "teks": "Alexios offered 200,000 marks, 10,000 men, and the Church's submission — for his father's throne.",
+     "mode": "fakta",
+     "sumber_baris": "V034",
+     "aset_ref": "s20-v035-alexios-menawarkan",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "pan_kanan",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tahan_dtk": 12.0,
+     "fase_peta_dtk": 25.5
+    },
+    "ticker": "January 1203",
+    "rel": {
+     "aktif": "ev_019",
+     "tampil": [
+      "ev_016",
+      "ev_017",
+      "ev_018",
+      "ev_019"
+     ],
+     "keluarga": "A"
+    },
+    "polity_aktif": [
+     "kingdom-of-hungary"
+    ],
+    "border_tampak": [
+     "kingdom-of-hungary",
+     "banate-of-bosnia",
+     "duchy-of-greater-poland",
+     "duchy-of-opole",
+     "duchy-of-sandomierz",
+     "duchy-of-silesia",
+     "grand-principality-of-serbia",
+     "halych-volhynia-occupation",
+     "holy-roman-empire",
+     "kingdom-of-bohemia",
+     "principality-of-galicia-volhynia",
+     "republic-of-venice",
+     "second-bulgarian-empire"
+    ],
+    "k": {},
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "city",
+      "lokasi": "Zara",
+      "tag": "ZARA",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_018",
+      "lokasi": "Zara",
+      "tipe": "titik",
+      "tag": "ZARA",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_017",
+      "lokasi": "Venice",
+      "tipe": "titik",
+      "tag": "VENICE",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_016",
+      "lokasi": "Venice",
+      "tipe": "titik",
+      "tag": "VENICE",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 42.397,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": true
+    },
+    "sfx_popup": true
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "In January 1203, an offer",
+       "reached the crusade at Zara."
+      ],
+      "mulai_s": 42.505,
+      "selesai_s": 47.668,
+      "karakter_per_detik": 10.3
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH009",
+   "baris": [
+    "V035"
+   ],
+   "bab": "I.3",
+   "teks": "It came from Alexios Angelos — son of Isaac, the deposed emperor of Constantinople, blinded by his own brother.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "It came from Alexios Angelos — son of Isaac, the deposed emperor of Constantinople, blinded by his own brother.",
+   "bukti_visual": "Peta v4 Zara; panel Alexios's Offer tetap tampil; rel menyorot Alexios's Offer",
+   "durasi": 9.038,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Zara",
+   "keadaan_awal_akhir": "peta Zara; panel Alexios's Offer tetap tampil",
+   "wav": "vo/V035.wav",
+   "durasi_wav_dtk": 8.401,
+   "onset_s": 0.119,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 48.305,
+   "t_selesai_s": 57.343,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "January 1203",
+    "rel": {
+     "aktif": "ev_019",
+     "tampil": [
+      "ev_016",
+      "ev_017",
+      "ev_018",
+      "ev_019"
+     ],
+     "keluarga": "A"
+    },
+    "polity_aktif": [
+     "byzantine-empire",
+     "kingdom-of-hungary"
+    ],
+    "border_tampak": [
+     "byzantine-empire",
+     "despotate-of-epirus",
+     "empire-of-trebizond",
+     "grand-principality-of-serbia",
+     "halych-volhynia-occupation",
+     "kingdom-of-georgia",
+     "latin-empire",
+     "nicaean-empire",
+     "second-bulgarian-empire",
+     "sultanate-of-rum",
+     "zengid-dynasty",
+     "kingdom-of-hungary",
+     "banate-of-bosnia",
+     "duchy-of-greater-poland",
+     "duchy-of-opole",
+     "duchy-of-sandomierz",
+     "duchy-of-silesia",
+     "holy-roman-empire",
+     "kingdom-of-bohemia",
+     "principality-of-galicia-volhynia",
+     "republic-of-venice"
+    ],
+    "k": {
+     "byzantine-empire": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "city",
+      "lokasi": "Zara",
+      "tag": "ZARA",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_018",
+      "lokasi": "Zara",
+      "tipe": "titik",
+      "tag": "ZARA",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_017",
+      "lokasi": "Venice",
+      "tipe": "titik",
+      "tag": "VENICE",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_016",
+      "lokasi": "Venice",
+      "tipe": "titik",
+      "tag": "VENICE",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 48.305,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "It came from Alexios Angelos —",
+       "son of Isaac, the deposed",
+       "emperor of Constantinople,"
+      ],
+      "mulai_s": 48.424,
+      "selesai_s": 54.567,
+      "karakter_per_detik": 13.2
+     },
+     {
+      "teks": [
+       "blinded by his own brother."
+      ],
+      "mulai_s": 54.633,
+      "selesai_s": 56.706,
+      "karakter_per_detik": 13.0
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH010",
+   "baris": [
+    "V036"
+   ],
+   "bab": "I.3",
+   "teks": "He offered two hundred thousand silver marks — more than twice the debt to Venice.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "He offered two hundred thousand silver marks — more than twice the debt to Venice.",
+   "bukti_visual": "Peta v4 Zara; panel Alexios's Offer tetap tampil; rel menyorot Alexios's Offer",
+   "durasi": 6.125,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Zara",
+   "keadaan_awal_akhir": "peta Zara; panel Alexios's Offer tetap tampil",
+   "wav": "vo/V036.wav",
+   "durasi_wav_dtk": 5.488,
+   "onset_s": 0.091,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 57.343,
+   "t_selesai_s": 63.468,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "January 1203",
+    "rel": {
+     "aktif": "ev_019",
+     "tampil": [
+      "ev_016",
+      "ev_017",
+      "ev_018",
+      "ev_019"
+     ],
+     "keluarga": "A"
+    },
+    "polity_aktif": [
+     "byzantine-empire",
+     "kingdom-of-hungary"
+    ],
+    "border_tampak": [
+     "byzantine-empire",
+     "despotate-of-epirus",
+     "empire-of-trebizond",
+     "grand-principality-of-serbia",
+     "halych-volhynia-occupation",
+     "kingdom-of-georgia",
+     "latin-empire",
+     "nicaean-empire",
+     "second-bulgarian-empire",
+     "sultanate-of-rum",
+     "zengid-dynasty",
+     "kingdom-of-hungary",
+     "banate-of-bosnia",
+     "duchy-of-greater-poland",
+     "duchy-of-opole",
+     "duchy-of-sandomierz",
+     "duchy-of-silesia",
+     "holy-roman-empire",
+     "kingdom-of-bohemia",
+     "principality-of-galicia-volhynia",
+     "republic-of-venice"
+    ],
+    "k": {
+     "byzantine-empire": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "city",
+      "lokasi": "Zara",
+      "tag": "ZARA",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_018",
+      "lokasi": "Zara",
+      "tipe": "titik",
+      "tag": "ZARA",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_017",
+      "lokasi": "Venice",
+      "tipe": "titik",
+      "tag": "VENICE",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_016",
+      "lokasi": "Venice",
+      "tipe": "titik",
+      "tag": "VENICE",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 57.343,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "He offered two hundred",
+       "thousand silver marks —",
+       "more than twice the debt to Venice."
+      ],
+      "mulai_s": 57.434,
+      "selesai_s": 62.831,
+      "karakter_per_detik": 14.8
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH011",
+   "baris": [
+    "V037"
+   ],
+   "bab": "I.3",
+   "teks": "He offered ten thousand soldiers — and the submission of the Orthodox Church to the pope.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "He offered ten thousand soldiers — and the submission of the Orthodox Church to the pope.",
+   "bukti_visual": "Peta v4 Zara; panel Alexios's Offer tetap tampil; rel menyorot Alexios's Offer",
+   "durasi": 6.603,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Zara",
+   "keadaan_awal_akhir": "peta Zara; panel Alexios's Offer tetap tampil",
+   "wav": "vo/V037.wav",
+   "durasi_wav_dtk": 5.966,
+   "onset_s": 0.097,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 63.468,
+   "t_selesai_s": 70.071,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "January 1203",
+    "rel": {
+     "aktif": "ev_019",
+     "tampil": [
+      "ev_016",
+      "ev_017",
+      "ev_018",
+      "ev_019"
+     ],
+     "keluarga": "A"
+    },
+    "polity_aktif": [
+     "byzantine-empire",
+     "kingdom-of-hungary"
+    ],
+    "border_tampak": [
+     "byzantine-empire",
+     "despotate-of-epirus",
+     "empire-of-trebizond",
+     "grand-principality-of-serbia",
+     "halych-volhynia-occupation",
+     "kingdom-of-georgia",
+     "latin-empire",
+     "nicaean-empire",
+     "second-bulgarian-empire",
+     "sultanate-of-rum",
+     "zengid-dynasty",
+     "kingdom-of-hungary",
+     "banate-of-bosnia",
+     "duchy-of-greater-poland",
+     "duchy-of-opole",
+     "duchy-of-sandomierz",
+     "duchy-of-silesia",
+     "holy-roman-empire",
+     "kingdom-of-bohemia",
+     "principality-of-galicia-volhynia",
+     "republic-of-venice"
+    ],
+    "k": {
+     "byzantine-empire": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "city",
+      "lokasi": "Zara",
+      "tag": "ZARA",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_018",
+      "lokasi": "Zara",
+      "tipe": "titik",
+      "tag": "ZARA",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_017",
+      "lokasi": "Venice",
+      "tipe": "titik",
+      "tag": "VENICE",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_016",
+      "lokasi": "Venice",
+      "tipe": "titik",
+      "tag": "VENICE",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 63.468,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "He offered ten thousand soldiers —",
+       "and the submission",
+       "of the Orthodox Church to"
+      ],
+      "mulai_s": 63.565,
+      "selesai_s": 68.368,
+      "karakter_per_detik": 16.0
+     },
+     {
+      "teks": [
+       "the pope."
+      ],
+      "mulai_s": 68.434,
+      "selesai_s": 69.434,
+      "karakter_per_detik": 9.0
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH012",
+   "baris": [
+    "V038"
+   ],
+   "bab": "I.3",
+   "teks": "In return, the crusade would put him on his father's throne.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "In return, the crusade would put him on his father's throne.",
+   "bukti_visual": "Peta v4 Zara; panel Alexios's Offer tetap tampil; rel menyorot Alexios's Offer",
+   "durasi": 4.516,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Zara",
+   "keadaan_awal_akhir": "peta Zara; panel Alexios's Offer tetap tampil",
+   "wav": "vo/V038.wav",
+   "durasi_wav_dtk": 3.879,
+   "onset_s": 0.113,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 70.071,
+   "t_selesai_s": 74.587,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "January 1203",
+    "rel": {
+     "aktif": "ev_019",
+     "tampil": [
+      "ev_016",
+      "ev_017",
+      "ev_018",
+      "ev_019"
+     ],
+     "keluarga": "A"
+    },
+    "polity_aktif": [
+     "byzantine-empire",
+     "kingdom-of-hungary"
+    ],
+    "border_tampak": [
+     "byzantine-empire",
+     "despotate-of-epirus",
+     "empire-of-trebizond",
+     "grand-principality-of-serbia",
+     "halych-volhynia-occupation",
+     "kingdom-of-georgia",
+     "latin-empire",
+     "nicaean-empire",
+     "second-bulgarian-empire",
+     "sultanate-of-rum",
+     "zengid-dynasty",
+     "kingdom-of-hungary",
+     "banate-of-bosnia",
+     "duchy-of-greater-poland",
+     "duchy-of-opole",
+     "duchy-of-sandomierz",
+     "duchy-of-silesia",
+     "holy-roman-empire",
+     "kingdom-of-bohemia",
+     "principality-of-galicia-volhynia",
+     "republic-of-venice"
+    ],
+    "k": {
+     "byzantine-empire": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "city",
+      "lokasi": "Zara",
+      "tag": "ZARA",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_018",
+      "lokasi": "Zara",
+      "tipe": "titik",
+      "tag": "ZARA",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_017",
+      "lokasi": "Venice",
+      "tipe": "titik",
+      "tag": "VENICE",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_016",
+      "lokasi": "Venice",
+      "tipe": "titik",
+      "tag": "VENICE",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 70.071,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "In return, the crusade would put",
+       "him on his father's throne."
+      ],
+      "mulai_s": 70.184,
+      "selesai_s": 73.95,
+      "karakter_per_detik": 15.7
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH013",
+   "baris": [
+    "V039"
+   ],
+   "bab": "I.3",
+   "teks": "The leaders agreed. Constantinople first — and Egypt after.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "The leaders agreed. Constantinople first — and Egypt after.",
+   "bukti_visual": "Peta v4 Zara; panel Alexios's Offer tetap tampil; rel menyorot Alexios's Offer",
+   "durasi": 5.299,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Zara",
+   "keadaan_awal_akhir": "peta Zara; panel Alexios's Offer tetap tampil",
+   "wav": "vo/V039.wav",
+   "durasi_wav_dtk": 4.662,
+   "onset_s": 0.08,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 74.587,
+   "t_selesai_s": 79.886,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "January 1203",
+    "rel": {
+     "aktif": "ev_019",
+     "tampil": [
+      "ev_016",
+      "ev_017",
+      "ev_018",
+      "ev_019"
+     ],
+     "keluarga": "A"
+    },
+    "polity_aktif": [
+     "byzantine-empire",
+     "kingdom-of-hungary"
+    ],
+    "border_tampak": [
+     "byzantine-empire",
+     "despotate-of-epirus",
+     "empire-of-trebizond",
+     "grand-principality-of-serbia",
+     "halych-volhynia-occupation",
+     "kingdom-of-georgia",
+     "latin-empire",
+     "nicaean-empire",
+     "second-bulgarian-empire",
+     "sultanate-of-rum",
+     "zengid-dynasty",
+     "kingdom-of-hungary",
+     "banate-of-bosnia",
+     "duchy-of-greater-poland",
+     "duchy-of-opole",
+     "duchy-of-sandomierz",
+     "duchy-of-silesia",
+     "holy-roman-empire",
+     "kingdom-of-bohemia",
+     "principality-of-galicia-volhynia",
+     "republic-of-venice"
+    ],
+    "k": {
+     "byzantine-empire": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "city",
+      "lokasi": "Zara",
+      "tag": "ZARA",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_018",
+      "lokasi": "Zara",
+      "tipe": "titik",
+      "tag": "ZARA",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_017",
+      "lokasi": "Venice",
+      "tipe": "titik",
+      "tag": "VENICE",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_016",
+      "lokasi": "Venice",
+      "tipe": "titik",
+      "tag": "VENICE",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 74.587,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "The leaders agreed.",
+       "Constantinople first — and Egypt after."
+      ],
+      "mulai_s": 74.667,
+      "selesai_s": 79.249,
+      "karakter_per_detik": 12.7
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH014",
+   "baris": [
+    "V040"
+   ],
+   "bab": "I.3",
+   "teks": "In June 1203, the fleet reached Constantinople. The usurper fled — and in August, Alexios was crowned beside his freed father.",
+   "jenis_beat": "ADEGAN",
+   "kelas": "ILUSTRASI-GENERATE",
+   "rute": "generate",
+   "klaim_narasi": "In June 1203, the fleet reached Constantinople. The usurper fled — and in August, Alexios was crowned beside his freed father.",
+   "bukti_visual": "Still panel Fleet Arrives ala Delacroix; Constantinople dikenali; tanpa wajah tokoh terlihat",
+   "durasi": 11.038,
+   "gerak": "kamera",
+   "peran_ritme": "biasa",
+   "metode": "GEMINI-GENERATE",
+   "pengeksekusi": "kowalski-browser",
+   "label_layar": "AI generated",
+   "brief": "Panel Fleet Arrives: In June 1203, the fleet reached Constantinople. The usurper fled — and in August, Alexios was crowned beside h — gaya Delacroix, June 1203, Constantinople; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+   "aset_ref": "s21-v040-armada-tiba",
+   "benda_bergerak_utama": "crop Ken Burns push_in atas still Fleet Arrives",
+   "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.45]",
+   "wav": "vo/V040.wav",
+   "durasi_wav_dtk": 10.401,
+   "onset_s": 0.107,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 79.886,
+   "t_selesai_s": 90.924,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": {
+    "id": "ev_020",
+    "direktori": null,
+    "sumber_baris": "V040",
+    "baris": [
+     "V040"
+    ],
+    "ticker": "June 1203",
+    "tanggal_presisi": "bulan",
+    "tanggal_sumber": "naskah:V040",
+    "keluarga": "A",
+    "mode": "panel",
+    "polity_pihak": [
+     "byzantine-empire"
+    ],
+    "offset_s": 0.0,
+    "offset_sumber": "nol-kata-kunci-dtk",
+    "rel": {
+     "tanggal": "Jun 1203",
+     "teks": "Fleet Arrives",
+     "keluarga": "A",
+     "kilas_balik": false,
+     "lompat_maju": false
+    },
+    "pendamping_dari": null,
+    "panel": {
+     "aset": "s21-v040-armada-tiba",
+     "judul": "Fleet Arrives",
+     "teks": "June 1203: the fleet anchored before Constantinople; Alexios was crowned in August.",
+     "mode": "fakta",
+     "status_teks": "kartu-fakta",
+     "sumber_baris": "V040",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tampil_dtk": 11.0,
+     "tahan_dtk": 11.0,
+     "fase_peta_dtk": 0.0,
+     "digabung_ke": null,
+     "masuk_s": 79.793,
+     "masuk_s_aktual": 79.793,
+     "sinkron_keputusan": "normal",
+     "s7_geser_dtk": 0.0,
+     "tunggu_dtk": 0.0
+    }
+   },
+   "mt": {
+    "event": "ev_020",
+    "ketuk": "panel",
+    "panel": {
+     "judul": "Fleet Arrives",
+     "teks": "June 1203: the fleet anchored before Constantinople; Alexios was crowned in August.",
+     "mode": "fakta",
+     "sumber_baris": "V040",
+     "aset_ref": "s21-v040-armada-tiba",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tahan_dtk": 11.0,
+     "fase_peta_dtk": 0.0
+    },
+    "ticker": "June 1203",
+    "rel": {
+     "aktif": "ev_020",
+     "tampil": [
+      "ev_016",
+      "ev_017",
+      "ev_018",
+      "ev_019",
+      "ev_020"
+     ],
+     "keluarga": "A"
+    },
+    "polity_aktif": [
+     "byzantine-empire"
+    ],
+    "border_tampak": [
+     "byzantine-empire",
+     "despotate-of-epirus",
+     "empire-of-trebizond",
+     "grand-principality-of-serbia",
+     "halych-volhynia-occupation",
+     "kingdom-of-georgia",
+     "latin-empire",
+     "nicaean-empire",
+     "second-bulgarian-empire",
+     "sultanate-of-rum",
+     "zengid-dynasty"
+    ],
+    "k": {
+     "byzantine-empire": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Constantinople",
+      "tag": "CONSTANTINOPLE",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_019",
+      "lokasi": "Zara",
+      "tipe": "titik",
+      "tag": "ZARA",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_018",
+      "lokasi": "Zara",
+      "tipe": "titik",
+      "tag": "ZARA",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_017",
+      "lokasi": "Venice",
+      "tipe": "titik",
+      "tag": "VENICE",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_016",
+      "lokasi": "Venice",
+      "tipe": "titik",
+      "tag": "VENICE",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 3.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 79.793,
+     "gerak_durasi_s": 2.2,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 16,
+     "cincin_denyut": true
+    },
+    "sfx_popup": true
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "In June 1203, the fleet reached",
+       "Constantinople. The usurper fled —"
+      ],
+      "mulai_s": 79.993,
+      "selesai_s": 85.318,
+      "karakter_per_detik": 12.2
+     },
+     {
+      "teks": [
+       "and in August, Alexios was crowned",
+       "beside his freed father."
+      ],
+      "mulai_s": 85.384,
+      "selesai_s": 90.287,
+      "karakter_per_detik": 11.8
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH015",
+   "baris": [
+    "V041"
+   ],
+   "bab": "I.3",
+   "teks": "Alexios raised only about half the sum he had promised.",
+   "jenis_beat": "TOKOH",
+   "kelas": "ILUSTRASI-GENERATE",
+   "rute": "generate",
+   "klaim_narasi": "Alexios raised only about half the sum he had promised.",
+   "bukti_visual": "Still panel Alexios Falls ala Delacroix; Constantinople dikenali; tanpa wajah tokoh terlihat",
+   "durasi": 5.169,
+   "gerak": "kamera",
+   "peran_ritme": "biasa",
+   "metode": "GEMINI-GENERATE",
+   "pengeksekusi": "kowalski-browser",
+   "label_layar": "AI generated",
+   "brief": "Panel Alexios Falls: Alexios raised only about half the sum he had promised. — gaya Delacroix, January 1204, Constantinople; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+   "aset_ref": "s22-v041-alexios-jatuh",
+   "benda_bergerak_utama": "crop Ken Burns pan_kiri atas still Alexios Falls",
+   "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.45]",
+   "wav": "vo/V041.wav",
+   "durasi_wav_dtk": 4.532,
+   "onset_s": 0.098,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 90.924,
+   "t_selesai_s": 96.093,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": {
+    "id": "ev_021",
+    "direktori": null,
+    "sumber_baris": "V041",
+    "baris": [
+     "V041",
+     "V042",
+     "V043"
+    ],
+    "ticker": "January 1204",
+    "tanggal_presisi": "bulan",
+    "tanggal_sumber": "naskah:V042",
+    "keluarga": "A",
+    "mode": "panel",
+    "polity_pihak": [
+     "byzantine-empire"
+    ],
+    "offset_s": 0.0,
+    "offset_sumber": "nol-kata-kunci-dtk",
+    "rel": {
+     "tanggal": "Jan 1204",
+     "teks": "Alexios Falls",
+     "keluarga": "A",
+     "kilas_balik": false,
+     "lompat_maju": false
+    },
+    "pendamping_dari": null,
+    "panel": {
+     "aset": "s22-v041-alexios-jatuh",
+     "judul": "Alexios Falls",
+     "teks": "Alexios raised only half the promised sum — then he was deposed and murdered.",
+     "mode": "fakta",
+     "status_teks": "kartu-fakta",
+     "sumber_baris": "V041",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "pan_kiri",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tampil_dtk": 18.1,
+     "tahan_dtk": 12.0,
+     "fase_peta_dtk": 6.1,
+     "digabung_ke": null,
+     "masuk_s": 90.822,
+     "masuk_s_aktual": 90.822,
+     "sinkron_keputusan": "normal",
+     "s7_geser_dtk": 0.0,
+     "tunggu_dtk": 0.0
+    }
+   },
+   "mt": {
+    "event": "ev_021",
+    "ketuk": "panel",
+    "panel": {
+     "judul": "Alexios Falls",
+     "teks": "Alexios raised only half the promised sum — then he was deposed and murdered.",
+     "mode": "fakta",
+     "sumber_baris": "V041",
+     "aset_ref": "s22-v041-alexios-jatuh",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "pan_kiri",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tahan_dtk": 12.0,
+     "fase_peta_dtk": 6.1
+    },
+    "ticker": "January 1204",
+    "rel": {
+     "aktif": "ev_021",
+     "tampil": [
+      "ev_016",
+      "ev_017",
+      "ev_018",
+      "ev_019",
+      "ev_020",
+      "ev_021"
+     ],
+     "keluarga": "A"
+    },
+    "polity_aktif": [
+     "byzantine-empire"
+    ],
+    "border_tampak": [
+     "byzantine-empire",
+     "despotate-of-epirus",
+     "empire-of-trebizond",
+     "grand-principality-of-serbia",
+     "halych-volhynia-occupation",
+     "kingdom-of-georgia",
+     "latin-empire",
+     "nicaean-empire",
+     "second-bulgarian-empire",
+     "sultanate-of-rum",
+     "zengid-dynasty"
+    ],
+    "k": {
+     "byzantine-empire": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Constantinople",
+      "tag": "CONSTANTINOPLE",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_020",
+      "lokasi": "Constantinople",
+      "tipe": "titik",
+      "tag": "CONSTANTINOPLE",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_019",
+      "lokasi": "Zara",
+      "tipe": "titik",
+      "tag": "ZARA",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_018",
+      "lokasi": "Zara",
+      "tipe": "titik",
+      "tag": "ZARA",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_017",
+      "lokasi": "Venice",
+      "tipe": "titik",
+      "tag": "VENICE",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_016",
+      "lokasi": "Venice",
+      "tipe": "titik",
+      "tag": "VENICE",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 3.2,
+     "zoom_dari": 3.2,
+     "mulai_s": 90.924,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": true
+    },
+    "sfx_popup": true
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "Alexios raised only about",
+       "half the sum he had promised."
+      ],
+      "mulai_s": 91.022,
+      "selesai_s": 95.456,
+      "karakter_per_detik": 12.2
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH016",
+   "baris": [
+    "V042"
+   ],
+   "bab": "I.3",
+   "teks": "In January 1204, he was deposed. On the eighth of February, he was murdered.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "In January 1204, he was deposed. On the eighth of February, he was murdered.",
+   "bukti_visual": "Peta v4 Constantinople; panel Alexios Falls tetap tampil; rel menyorot Alexios Falls",
+   "durasi": 7.429,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Constantinople",
+   "keadaan_awal_akhir": "peta Constantinople; panel Alexios Falls tetap tampil",
+   "wav": "vo/V042.wav",
+   "durasi_wav_dtk": 6.792,
+   "onset_s": 0.093,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 96.093,
+   "t_selesai_s": 103.522,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "January 1204",
+    "rel": {
+     "aktif": "ev_021",
+     "tampil": [
+      "ev_016",
+      "ev_017",
+      "ev_018",
+      "ev_019",
+      "ev_020",
+      "ev_021"
+     ],
+     "keluarga": "A"
+    },
+    "polity_aktif": [
+     "byzantine-empire"
+    ],
+    "border_tampak": [
+     "byzantine-empire",
+     "despotate-of-epirus",
+     "empire-of-trebizond",
+     "grand-principality-of-serbia",
+     "halych-volhynia-occupation",
+     "kingdom-of-georgia",
+     "latin-empire",
+     "nicaean-empire",
+     "second-bulgarian-empire",
+     "sultanate-of-rum",
+     "zengid-dynasty"
+    ],
+    "k": {
+     "byzantine-empire": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Constantinople",
+      "tag": "CONSTANTINOPLE",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_020",
+      "lokasi": "Constantinople",
+      "tipe": "titik",
+      "tag": "CONSTANTINOPLE",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_019",
+      "lokasi": "Zara",
+      "tipe": "titik",
+      "tag": "ZARA",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_018",
+      "lokasi": "Zara",
+      "tipe": "titik",
+      "tag": "ZARA",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_017",
+      "lokasi": "Venice",
+      "tipe": "titik",
+      "tag": "VENICE",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_016",
+      "lokasi": "Venice",
+      "tipe": "titik",
+      "tag": "VENICE",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 3.2,
+     "zoom_dari": 3.2,
+     "mulai_s": 96.093,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "In January 1204, he was deposed.",
+       "On the eighth of February,"
+      ],
+      "mulai_s": 96.186,
+      "selesai_s": 101.385,
+      "karakter_per_detik": 11.2
+     },
+     {
+      "teks": [
+       "he was murdered."
+      ],
+      "mulai_s": 101.451,
+      "selesai_s": 102.885,
+      "karakter_per_detik": 11.2
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH017",
+   "baris": [
+    "V043"
+   ],
+   "bab": "I.3",
+   "teks": "With him died the bargain — and the crusade decided on conquest.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "With him died the bargain — and the crusade decided on conquest.",
+   "bukti_visual": "Peta v4 Constantinople; panel Alexios Falls tetap tampil; rel menyorot Alexios Falls",
+   "durasi": 5.516,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Constantinople",
+   "keadaan_awal_akhir": "peta Constantinople; panel Alexios Falls tetap tampil",
+   "wav": "vo/V043.wav",
+   "durasi_wav_dtk": 4.879,
+   "onset_s": 0.08,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 103.522,
+   "t_selesai_s": 109.038,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "January 1204",
+    "rel": {
+     "aktif": "ev_021",
+     "tampil": [
+      "ev_016",
+      "ev_017",
+      "ev_018",
+      "ev_019",
+      "ev_020",
+      "ev_021"
+     ],
+     "keluarga": "A"
+    },
+    "polity_aktif": [
+     "byzantine-empire"
+    ],
+    "border_tampak": [
+     "byzantine-empire",
+     "despotate-of-epirus",
+     "empire-of-trebizond",
+     "grand-principality-of-serbia",
+     "halych-volhynia-occupation",
+     "kingdom-of-georgia",
+     "latin-empire",
+     "nicaean-empire",
+     "second-bulgarian-empire",
+     "sultanate-of-rum",
+     "zengid-dynasty"
+    ],
+    "k": {
+     "byzantine-empire": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Constantinople",
+      "tag": "CONSTANTINOPLE",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_020",
+      "lokasi": "Constantinople",
+      "tipe": "titik",
+      "tag": "CONSTANTINOPLE",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_019",
+      "lokasi": "Zara",
+      "tipe": "titik",
+      "tag": "ZARA",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_018",
+      "lokasi": "Zara",
+      "tipe": "titik",
+      "tag": "ZARA",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_017",
+      "lokasi": "Venice",
+      "tipe": "titik",
+      "tag": "VENICE",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_016",
+      "lokasi": "Venice",
+      "tipe": "titik",
+      "tag": "VENICE",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 3.2,
+     "zoom_dari": 3.2,
+     "mulai_s": 103.522,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "With him died the bargain —",
+       "and the crusade decided on conquest."
+      ],
+      "mulai_s": 103.602,
+      "selesai_s": 108.401,
+      "karakter_per_detik": 13.1
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH018",
+   "baris": [
+    "V044"
+   ],
+   "bab": "I.3",
+   "teks": "By March 1204, the leaders had drawn up a treaty — to conquer the empire, and divide it between them.",
+   "jenis_beat": "ADEGAN",
+   "kelas": "ILUSTRASI-GENERATE",
+   "rute": "generate",
+   "klaim_narasi": "By March 1204, the leaders had drawn up a treaty — to conquer the empire, and divide it between them.",
+   "bukti_visual": "Still panel Partitio Romaniae ala Delacroix; Constantinople dikenali; tanpa wajah tokoh terlihat",
+   "durasi": 7.473,
+   "gerak": "kamera",
+   "peran_ritme": "biasa",
+   "metode": "GEMINI-GENERATE",
+   "pengeksekusi": "kowalski-browser",
+   "label_layar": "AI generated",
+   "brief": "Panel The Partition Treaty: By March 1204, the leaders had drawn up a treaty — to conquer the empire, and divide it between them. — gaya Delacroix, March 1204, Constantinople; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+   "aset_ref": "s23-v044-perjanjian-partitio",
+   "benda_bergerak_utama": "crop Ken Burns push_in atas still Partitio Romaniae",
+   "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.45]",
+   "wav": "vo/V044.wav",
+   "durasi_wav_dtk": 6.836,
+   "onset_s": 0.071,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 109.038,
+   "t_selesai_s": 116.511,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": {
+    "id": "ev_022",
+    "direktori": null,
+    "sumber_baris": "V044",
+    "baris": [
+     "V044"
+    ],
+    "ticker": "March 1204",
+    "tanggal_presisi": "bulan",
+    "tanggal_sumber": "naskah:V044 (lf:C8)",
+    "keluarga": "A",
+    "mode": "panel",
+    "polity_pihak": [
+     "byzantine-empire"
+    ],
+    "offset_s": 0.0,
+    "offset_sumber": "nol-kata-kunci-dtk",
+    "rel": {
+     "tanggal": "Mar 1204",
+     "teks": "The Partition Treaty",
+     "keluarga": "A",
+     "kilas_balik": false,
+     "lompat_maju": false
+    },
+    "pendamping_dari": null,
+    "panel": {
+     "aset": "s23-v044-perjanjian-partitio",
+     "judul": "The Partition Treaty",
+     "teks": "The treaty: conquer the empire, then split its lands between them.",
+     "mode": "fakta",
+     "status_teks": "kartu-fakta",
+     "sumber_baris": "V044",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tampil_dtk": 7.5,
+     "tahan_dtk": 7.5,
+     "fase_peta_dtk": 0.0,
+     "digabung_ke": null,
+     "masuk_s": 108.909,
+     "masuk_s_aktual": 108.909,
+     "sinkron_keputusan": "normal",
+     "s7_geser_dtk": 0.0,
+     "tunggu_dtk": 0.0
+    }
+   },
+   "mt": {
+    "event": "ev_022",
+    "ketuk": "panel",
+    "panel": {
+     "judul": "The Partition Treaty",
+     "teks": "The treaty: conquer the empire, then split its lands between them.",
+     "mode": "fakta",
+     "sumber_baris": "V044",
+     "aset_ref": "s23-v044-perjanjian-partitio",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tahan_dtk": 7.5,
+     "fase_peta_dtk": 0.0
+    },
+    "ticker": "March 1204",
+    "rel": {
+     "aktif": "ev_022",
+     "tampil": [
+      "ev_016",
+      "ev_017",
+      "ev_018",
+      "ev_019",
+      "ev_020",
+      "ev_021",
+      "ev_022"
+     ],
+     "keluarga": "A"
+    },
+    "polity_aktif": [
+     "byzantine-empire"
+    ],
+    "border_tampak": [
+     "byzantine-empire",
+     "despotate-of-epirus",
+     "empire-of-trebizond",
+     "grand-principality-of-serbia",
+     "halych-volhynia-occupation",
+     "kingdom-of-georgia",
+     "latin-empire",
+     "nicaean-empire",
+     "second-bulgarian-empire",
+     "sultanate-of-rum",
+     "zengid-dynasty"
+    ],
+    "k": {
+     "byzantine-empire": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Constantinople",
+      "tag": "CONSTANTINOPLE",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_021",
+      "lokasi": "Constantinople",
+      "tipe": "titik",
+      "tag": "CONSTANTINOPLE",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_020",
+      "lokasi": "Constantinople",
+      "tipe": "titik",
+      "tag": "CONSTANTINOPLE",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_019",
+      "lokasi": "Zara",
+      "tipe": "titik",
+      "tag": "ZARA",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_018",
+      "lokasi": "Zara",
+      "tipe": "titik",
+      "tag": "ZARA",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_017",
+      "lokasi": "Venice",
+      "tipe": "titik",
+      "tag": "VENICE",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_016",
+      "lokasi": "Venice",
+      "tipe": "titik",
+      "tag": "VENICE",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 3.2,
+     "zoom_dari": 3.2,
+     "mulai_s": 109.038,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 16,
+     "cincin_denyut": true
+    },
+    "sfx_popup": true
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "By March 1204, the leaders",
+       "had drawn up a treaty —"
+      ],
+      "mulai_s": 109.109,
+      "selesai_s": 112.389,
+      "karakter_per_detik": 14.9
+     },
+     {
+      "teks": [
+       "to conquer the empire,",
+       "and divide it between them."
+      ],
+      "mulai_s": 112.455,
+      "selesai_s": 115.874,
+      "karakter_per_detik": 14.3
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH019",
+   "baris": [
+    "V045"
+   ],
+   "bab": "I.4",
+   "teks": "No king led this crusade. The kings of the west were busy with each other. Step back to 1199: in France, Richard of England was dying at Châlus.",
+   "jenis_beat": "TOKOH",
+   "kelas": "ILUSTRASI-GENERATE",
+   "rute": "generate",
+   "klaim_narasi": "No king led this crusade. The kings of the west were busy with each other. Step back to 1199: in France, Richard of England was dying at Châlus.",
+   "bukti_visual": "Still panel Richard Dies ala Delacroix; Châlus dikenali; tanpa wajah tokoh terlihat",
+   "durasi": 11.864,
+   "gerak": "kamera",
+   "peran_ritme": "biasa",
+   "metode": "GEMINI-GENERATE",
+   "pengeksekusi": "kowalski-browser",
+   "label_layar": "AI generated",
+   "brief": "Panel Richard Dies: No king led this crusade. The kings of the west were busy with each other. Step back to 1199: in France, Richa — gaya Delacroix, April 1199, Châlus; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+   "aset_ref": "s24-v045-richard-wafat",
+   "benda_bergerak_utama": "crop Ken Burns pan_kanan atas still Richard Dies",
+   "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.45]",
+   "wav": "../vo-jembatan/V045.wav",
+   "durasi_wav_dtk": 11.227,
+   "onset_s": 0.101,
+   "onset_metode": "jembatan-terukur",
+   "t_mulai_s": 116.511,
+   "t_selesai_s": 128.375,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": {
+    "id": "ev_023",
+    "direktori": 4,
+    "sumber_baris": "V045",
+    "baris": [
+     "V045",
+     "V045a",
+     "V046"
+    ],
+    "ticker": "April 1199",
+    "tanggal_presisi": "hari",
+    "tanggal_sumber": "direktori#4",
+    "keluarga": "C",
+    "mode": "panel",
+    "polity_pihak": [
+     "angevin-empire"
+    ],
+    "offset_s": 0.0,
+    "offset_sumber": "nol-kata-kunci-dtk",
+    "rel": {
+     "tanggal": "6 Apr 1199",
+     "teks": "Richard Dies",
+     "keluarga": "C",
+     "kilas_balik": true,
+     "lompat_maju": false
+    },
+    "pendamping_dari": null,
+    "panel": {
+     "aset": "s24-v045-richard-wafat",
+     "judul": "Richard Dies",
+     "teks": "April 1199: Richard died at Châlus, and the Angevin lands began to break apart.",
+     "mode": "fakta",
+     "status_teks": "kartu-fakta",
+     "sumber_baris": "V045",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "pan_kanan",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tampil_dtk": 30.4,
+     "tahan_dtk": 12.0,
+     "fase_peta_dtk": 18.4,
+     "digabung_ke": null,
+     "masuk_s": 116.412,
+     "masuk_s_aktual": 116.412,
+     "sinkron_keputusan": "normal",
+     "s7_geser_dtk": 0.0,
+     "tunggu_dtk": 0.0
+    }
+   },
+   "mt": {
+    "event": "ev_023",
+    "ketuk": "panel",
+    "panel": {
+     "judul": "Richard Dies",
+     "teks": "April 1199: Richard died at Châlus, and the Angevin lands began to break apart.",
+     "mode": "fakta",
+     "sumber_baris": "V045",
+     "aset_ref": "s24-v045-richard-wafat",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "pan_kanan",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tahan_dtk": 12.0,
+     "fase_peta_dtk": 18.4
+    },
+    "ticker": "April 1199",
+    "rel": {
+     "aktif": "ev_023",
+     "tampil": [
+      "ev_016",
+      "ev_017",
+      "ev_018",
+      "ev_019",
+      "ev_020",
+      "ev_021",
+      "ev_022",
+      "ev_023"
+     ],
+     "keluarga": "C"
+    },
+    "polity_aktif": [
+     "angevin-empire"
+    ],
+    "border_tampak": [
+     "angevin-empire",
+     "brythons",
+     "county-of-berga",
+     "county-of-blois",
+     "county-of-boulogne",
+     "county-of-champagne",
+     "county-of-flanders",
+     "county-of-nevers",
+     "county-of-toulouse",
+     "county-of-urgell",
+     "county-of-vermandois",
+     "crown-of-aragon",
+     "holy-roman-empire",
+     "kingdom-of-alba",
+     "kingdom-of-arles",
+     "kingdom-of-castile",
+     "kingdom-of-france",
+     "kingdom-of-gwynedd",
+     "kingdom-of-navarre",
+     "kingdom-of-powys-fadog",
+     "kingdom-of-powys-wenwynwyn",
+     "viking-settlements"
+    ],
+    "k": {
+     "byzantine-empire": 0.45,
+     "angevin-empire": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "city",
+      "lokasi": "Châlus",
+      "tag": "CHÂLUS",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 3.2,
+     "mulai_s": 116.511,
+     "gerak_durasi_s": 1.6,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": true
+    },
+    "sfx_popup": true
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "No king led this crusade.",
+       "The kings of the west were busy",
+       "with each other. Step back"
+      ],
+      "mulai_s": 116.612,
+      "selesai_s": 123.122,
+      "karakter_per_detik": 12.6
+     },
+     {
+      "teks": [
+       "to 1199: in France,",
+       "Richard of England was dying at Châlus."
+      ],
+      "mulai_s": 123.188,
+      "selesai_s": 127.738,
+      "karakter_per_detik": 12.7
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null,
+   "vo_status_v36": "jembatan-terukur"
+  },
+  {
+   "id": "SH020",
+   "baris": [
+    "V045a"
+   ],
+   "bab": "I.4",
+   "teks": "Richard was king of England — but in France he held Normandy and Anjou as a vassal of the French king, Philip. Philip wanted them for himself — and only Richard stood in the way.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "Richard was king of England — but in France he held Normandy and Anjou as a vassal of the French king, Philip. Philip wanted them for himself — and only Richard stood in the way.",
+   "bukti_visual": "Peta v4 Châlus; panel Richard Dies tetap tampil; rel menyorot Richard Dies",
+   "durasi": 13.429,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Châlus",
+   "keadaan_awal_akhir": "peta Châlus; panel Richard Dies tetap tampil",
+   "wav": "../vo-v3.6/V045a.wav",
+   "durasi_wav_dtk": 12.792,
+   "onset_s": 0.114,
+   "onset_metode": "v3.6-terukur",
+   "t_mulai_s": 128.375,
+   "t_selesai_s": 141.804,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "April 1199",
+    "rel": {
+     "aktif": "ev_023",
+     "tampil": [
+      "ev_016",
+      "ev_017",
+      "ev_018",
+      "ev_019",
+      "ev_020",
+      "ev_021",
+      "ev_022",
+      "ev_023"
+     ],
+     "keluarga": "C"
+    },
+    "polity_aktif": [
+     "angevin-empire",
+     "kingdom-of-france"
+    ],
+    "border_tampak": [
+     "angevin-empire",
+     "brythons",
+     "county-of-berga",
+     "county-of-blois",
+     "county-of-boulogne",
+     "county-of-champagne",
+     "county-of-flanders",
+     "county-of-nevers",
+     "county-of-toulouse",
+     "county-of-urgell",
+     "county-of-vermandois",
+     "crown-of-aragon",
+     "holy-roman-empire",
+     "kingdom-of-alba",
+     "kingdom-of-arles",
+     "kingdom-of-castile",
+     "kingdom-of-france",
+     "kingdom-of-gwynedd",
+     "kingdom-of-navarre",
+     "kingdom-of-powys-fadog",
+     "kingdom-of-powys-wenwynwyn",
+     "viking-settlements"
+    ],
+    "k": {
+     "byzantine-empire": 0.45,
+     "angevin-empire": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "city",
+      "lokasi": "Châlus",
+      "tag": "CHÂLUS",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 128.375,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "Richard was king of England —",
+       "but in France he held Normandy and Anjou"
+      ],
+      "mulai_s": 128.489,
+      "selesai_s": 133.434,
+      "karakter_per_detik": 14.0
+     },
+     {
+      "teks": [
+       "as a vassal of the French king, Philip.",
+       "Philip wanted them for himself —"
+      ],
+      "mulai_s": 133.5,
+      "selesai_s": 138.592,
+      "karakter_per_detik": 13.9
+     },
+     {
+      "teks": [
+       "and only Richard stood in the way."
+      ],
+      "mulai_s": 138.658,
+      "selesai_s": 141.167,
+      "karakter_per_detik": 13.6
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null,
+   "vo_status_v36": "v3.6-terukur"
+  },
+  {
+   "id": "SH021",
+   "baris": [
+    "V046"
+   ],
+   "bab": "I.4",
+   "teks": "He died in April — and his lands began to break apart.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "He died in April — and his lands began to break apart.",
+   "bukti_visual": "Peta v4 Châlus; panel Richard Dies tetap tampil; rel menyorot Richard Dies",
+   "durasi": 5.125,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Châlus",
+   "keadaan_awal_akhir": "peta Châlus; panel Richard Dies tetap tampil",
+   "wav": "vo/V046.wav",
+   "durasi_wav_dtk": 4.488,
+   "onset_s": 0.067,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 141.804,
+   "t_selesai_s": 146.929,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "April 1199",
+    "rel": {
+     "aktif": "ev_023",
+     "tampil": [
+      "ev_016",
+      "ev_017",
+      "ev_018",
+      "ev_019",
+      "ev_020",
+      "ev_021",
+      "ev_022",
+      "ev_023"
+     ],
+     "keluarga": "C"
+    },
+    "polity_aktif": [
+     "angevin-empire",
+     "kingdom-of-france"
+    ],
+    "border_tampak": [
+     "angevin-empire",
+     "brythons",
+     "county-of-berga",
+     "county-of-blois",
+     "county-of-boulogne",
+     "county-of-champagne",
+     "county-of-flanders",
+     "county-of-nevers",
+     "county-of-toulouse",
+     "county-of-urgell",
+     "county-of-vermandois",
+     "crown-of-aragon",
+     "holy-roman-empire",
+     "kingdom-of-alba",
+     "kingdom-of-arles",
+     "kingdom-of-castile",
+     "kingdom-of-france",
+     "kingdom-of-gwynedd",
+     "kingdom-of-navarre",
+     "kingdom-of-powys-fadog",
+     "kingdom-of-powys-wenwynwyn",
+     "viking-settlements"
+    ],
+    "k": {
+     "byzantine-empire": 0.45,
+     "angevin-empire": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "city",
+      "lokasi": "Châlus",
+      "tag": "CHÂLUS",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 141.804,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "He died in April —",
+       "and his lands began to break apart."
+      ],
+      "mulai_s": 141.871,
+      "selesai_s": 146.292,
+      "karakter_per_detik": 12.0
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH022",
+   "baris": [
+    "V047"
+   ],
+   "bab": "I.4",
+   "teks": "Seven weeks later, his brother John was crowned king of England.",
+   "jenis_beat": "TOKOH",
+   "kelas": "ILUSTRASI-GENERATE",
+   "rute": "generate",
+   "klaim_narasi": "Seven weeks later, his brother John was crowned king of England.",
+   "bukti_visual": "Still panel John Crowned ala Delacroix; London dikenali; tanpa wajah tokoh terlihat",
+   "durasi": 5.038,
+   "gerak": "kamera",
+   "peran_ritme": "biasa",
+   "metode": "GEMINI-GENERATE",
+   "pengeksekusi": "kowalski-browser",
+   "label_layar": "AI generated",
+   "brief": "Panel John Crowned: Seven weeks later, his brother John was crowned king of England. — gaya Delacroix, 1199, London; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+   "aset_ref": "s25-v047-john-dinobatkan",
+   "benda_bergerak_utama": "crop Ken Burns push_in atas still John Crowned",
+   "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.45]",
+   "wav": "vo/V047.wav",
+   "durasi_wav_dtk": 4.401,
+   "onset_s": 0.101,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 146.929,
+   "t_selesai_s": 151.967,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": {
+    "id": "ev_024",
+    "direktori": null,
+    "sumber_baris": "V047",
+    "baris": [
+     "V047"
+    ],
+    "ticker": "1199",
+    "tanggal_presisi": "tahun",
+    "tanggal_sumber": "override: penobatan John 27 Mei 1199 (dir#4)",
+    "keluarga": "C",
+    "mode": "panel",
+    "polity_pihak": [
+     "angevin-empire"
+    ],
+    "offset_s": 0.0,
+    "offset_sumber": "nol-kata-kunci-dtk",
+    "rel": {
+     "tanggal": "1199",
+     "teks": "John Crowned",
+     "keluarga": "C",
+     "kilas_balik": false,
+     "lompat_maju": false
+    },
+    "pendamping_dari": null,
+    "panel": {
+     "aset": "s25-v047-john-dinobatkan",
+     "judul": "John Crowned",
+     "teks": "Seven weeks after Richard died, his brother John took England's crown.",
+     "mode": "fakta",
+     "status_teks": "kartu-fakta",
+     "sumber_baris": "V047",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tampil_dtk": 5.0,
+     "tahan_dtk": 5.0,
+     "fase_peta_dtk": 0.0,
+     "digabung_ke": null,
+     "masuk_s": 146.83,
+     "masuk_s_aktual": 146.83,
+     "sinkron_keputusan": "normal",
+     "s7_geser_dtk": 0.0,
+     "tunggu_dtk": 0.0
+    }
+   },
+   "mt": {
+    "event": "ev_024",
+    "ketuk": "panel",
+    "panel": {
+     "judul": "John Crowned",
+     "teks": "Seven weeks after Richard died, his brother John took England's crown.",
+     "mode": "fakta",
+     "sumber_baris": "V047",
+     "aset_ref": "s25-v047-john-dinobatkan",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tahan_dtk": 5.0,
+     "fase_peta_dtk": 0.0
+    },
+    "ticker": "1199",
+    "rel": {
+     "aktif": "ev_024",
+     "tampil": [
+      "ev_016",
+      "ev_017",
+      "ev_018",
+      "ev_019",
+      "ev_020",
+      "ev_021",
+      "ev_022",
+      "ev_023",
+      "ev_024"
+     ],
+     "keluarga": "C"
+    },
+    "polity_aktif": [
+     "angevin-empire",
+     "kingdom-of-france"
+    ],
+    "border_tampak": [
+     "angevin-empire",
+     "brythons",
+     "county-of-berga",
+     "county-of-blois",
+     "county-of-boulogne",
+     "county-of-champagne",
+     "county-of-flanders",
+     "county-of-nevers",
+     "county-of-toulouse",
+     "county-of-urgell",
+     "county-of-vermandois",
+     "crown-of-aragon",
+     "holy-roman-empire",
+     "kingdom-of-alba",
+     "kingdom-of-arles",
+     "kingdom-of-castile",
+     "kingdom-of-france",
+     "kingdom-of-gwynedd",
+     "kingdom-of-navarre",
+     "kingdom-of-powys-fadog",
+     "kingdom-of-powys-wenwynwyn",
+     "viking-settlements"
+    ],
+    "k": {
+     "byzantine-empire": 0.45,
+     "angevin-empire": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "London",
+      "tag": "LONDON",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_023",
+      "lokasi": "Châlus",
+      "tipe": "titik",
+      "tag": "CHÂLUS",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 146.929,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 16,
+     "cincin_denyut": true
+    },
+    "sfx_popup": true
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "Seven weeks later, his brother",
+       "John was crowned king of England."
+      ],
+      "mulai_s": 147.03,
+      "selesai_s": 151.33,
+      "karakter_per_detik": 14.7
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH023",
+   "baris": [
+    "V048"
+   ],
+   "bab": "I.4",
+   "teks": "In May 1200, at Le Goulet, Philip of France recognised John as Richard's heir — for border lands, and twenty thousand marks.",
+   "jenis_beat": "ADEGAN",
+   "kelas": "ILUSTRASI-GENERATE",
+   "rute": "generate",
+   "klaim_narasi": "In May 1200, at Le Goulet, Philip of France recognised John as Richard's heir — for border lands, and twenty thousand marks.",
+   "bukti_visual": "Still panel Le Goulet ala Delacroix; Le Goulet dikenali; tanpa wajah tokoh terlihat",
+   "durasi": 10.734,
+   "gerak": "kamera",
+   "peran_ritme": "biasa",
+   "metode": "GEMINI-GENERATE",
+   "pengeksekusi": "kowalski-browser",
+   "label_layar": "AI generated",
+   "brief": "Panel Le Goulet: In May 1200, at Le Goulet, Philip of France recognised John as Richard's heir — for border lands, and twenty t — gaya Delacroix, May 1200, Le Goulet; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+   "aset_ref": "s26-v048-le-goulet",
+   "benda_bergerak_utama": "crop Ken Burns pan_kiri atas still Le Goulet",
+   "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.45]",
+   "wav": "vo/V048.wav",
+   "durasi_wav_dtk": 10.097,
+   "onset_s": 0.088,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 151.967,
+   "t_selesai_s": 162.701,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": {
+    "id": "ev_025",
+    "direktori": 6,
+    "sumber_baris": "V048",
+    "baris": [
+     "V048",
+     "V049"
+    ],
+    "ticker": "May 1200",
+    "tanggal_presisi": "hari",
+    "tanggal_sumber": "direktori#6",
+    "keluarga": "C",
+    "mode": "panel",
+    "polity_pihak": [
+     "angevin-empire"
+    ],
+    "offset_s": 0.0,
+    "offset_sumber": "nol-kata-kunci-dtk",
+    "rel": {
+     "tanggal": "22 May 1200",
+     "teks": "Le Goulet",
+     "keluarga": "C",
+     "kilas_balik": false,
+     "lompat_maju": false
+    },
+    "pendamping_dari": null,
+    "panel": {
+     "aset": "s26-v048-le-goulet",
+     "judul": "Le Goulet",
+     "teks": "22 May 1200: at Le Goulet, the kings made peace — John kept the crown, Philip took lands.",
+     "mode": "fakta",
+     "status_teks": "kartu-fakta",
+     "sumber_baris": "V048",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "pan_kiri",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tampil_dtk": 17.5,
+     "tahan_dtk": 12.0,
+     "fase_peta_dtk": 5.5,
+     "digabung_ke": null,
+     "masuk_s": 151.855,
+     "masuk_s_aktual": 151.855,
+     "sinkron_keputusan": "normal",
+     "s7_geser_dtk": 0.0,
+     "tunggu_dtk": 0.0
+    }
+   },
+   "mt": {
+    "event": "ev_025",
+    "ketuk": "panel",
+    "panel": {
+     "judul": "Le Goulet",
+     "teks": "22 May 1200: at Le Goulet, the kings made peace — John kept the crown, Philip took lands.",
+     "mode": "fakta",
+     "sumber_baris": "V048",
+     "aset_ref": "s26-v048-le-goulet",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "pan_kiri",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tahan_dtk": 12.0,
+     "fase_peta_dtk": 5.5
+    },
+    "ticker": "May 1200",
+    "rel": {
+     "aktif": "ev_025",
+     "tampil": [
+      "ev_016",
+      "ev_017",
+      "ev_018",
+      "ev_019",
+      "ev_020",
+      "ev_021",
+      "ev_022",
+      "ev_023",
+      "ev_024",
+      "ev_025"
+     ],
+     "keluarga": "C"
+    },
+    "polity_aktif": [
+     "angevin-empire",
+     "kingdom-of-france"
+    ],
+    "border_tampak": [
+     "angevin-empire",
+     "brythons",
+     "county-of-berga",
+     "county-of-blois",
+     "county-of-boulogne",
+     "county-of-champagne",
+     "county-of-flanders",
+     "county-of-nevers",
+     "county-of-toulouse",
+     "county-of-urgell",
+     "county-of-vermandois",
+     "crown-of-aragon",
+     "holy-roman-empire",
+     "kingdom-of-alba",
+     "kingdom-of-arles",
+     "kingdom-of-castile",
+     "kingdom-of-france",
+     "kingdom-of-gwynedd",
+     "kingdom-of-navarre",
+     "kingdom-of-powys-fadog",
+     "kingdom-of-powys-wenwynwyn",
+     "viking-settlements"
+    ],
+    "k": {
+     "byzantine-empire": 0.45,
+     "angevin-empire": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "city",
+      "lokasi": "Le Goulet",
+      "tag": "LE GOULET",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_024",
+      "lokasi": "London",
+      "tipe": "titik",
+      "tag": "LONDON",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_023",
+      "lokasi": "Châlus",
+      "tipe": "titik",
+      "tag": "CHÂLUS",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 151.967,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": true
+    },
+    "sfx_popup": true
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "In May 1200, at Le Goulet,",
+       "Philip of France recognised John"
+      ],
+      "mulai_s": 152.055,
+      "selesai_s": 156.901,
+      "karakter_per_detik": 12.0
+     },
+     {
+      "teks": [
+       "as Richard's heir — for border lands,",
+       "and twenty thousand marks."
+      ],
+      "mulai_s": 156.967,
+      "selesai_s": 162.064,
+      "karakter_per_detik": 12.4
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH024",
+   "baris": [
+    "V049"
+   ],
+   "bab": "I.4",
+   "teks": "The treaty had bought John time. It had not bought him France.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "The treaty had bought John time. It had not bought him France.",
+   "bukti_visual": "Peta v4 Le Goulet; panel Le Goulet tetap tampil; rel menyorot Le Goulet",
+   "durasi": 5.516,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di Le Goulet",
+   "keadaan_awal_akhir": "peta Le Goulet; panel Le Goulet tetap tampil",
+   "wav": "vo/V049.wav",
+   "durasi_wav_dtk": 4.879,
+   "onset_s": 0.107,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 162.701,
+   "t_selesai_s": 168.217,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "May 1200",
+    "rel": {
+     "aktif": "ev_025",
+     "tampil": [
+      "ev_016",
+      "ev_017",
+      "ev_018",
+      "ev_019",
+      "ev_020",
+      "ev_021",
+      "ev_022",
+      "ev_023",
+      "ev_024",
+      "ev_025"
+     ],
+     "keluarga": "C"
+    },
+    "polity_aktif": [
+     "angevin-empire",
+     "kingdom-of-france"
+    ],
+    "border_tampak": [
+     "angevin-empire",
+     "brythons",
+     "county-of-berga",
+     "county-of-blois",
+     "county-of-boulogne",
+     "county-of-champagne",
+     "county-of-flanders",
+     "county-of-nevers",
+     "county-of-toulouse",
+     "county-of-urgell",
+     "county-of-vermandois",
+     "crown-of-aragon",
+     "holy-roman-empire",
+     "kingdom-of-alba",
+     "kingdom-of-arles",
+     "kingdom-of-castile",
+     "kingdom-of-france",
+     "kingdom-of-gwynedd",
+     "kingdom-of-navarre",
+     "kingdom-of-powys-fadog",
+     "kingdom-of-powys-wenwynwyn",
+     "viking-settlements"
+    ],
+    "k": {
+     "byzantine-empire": 0.45,
+     "angevin-empire": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "city",
+      "lokasi": "Le Goulet",
+      "tag": "LE GOULET",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_024",
+      "lokasi": "London",
+      "tipe": "titik",
+      "tag": "LONDON",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_023",
+      "lokasi": "Châlus",
+      "tipe": "titik",
+      "tag": "CHÂLUS",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 162.701,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "The treaty had bought John time.",
+       "It had not bought him France."
+      ],
+      "mulai_s": 162.808,
+      "selesai_s": 167.58,
+      "karakter_per_detik": 12.8
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH025",
+   "baris": [
+    "V050"
+   ],
+   "bab": "I.4",
+   "teks": "In 1202, Philip summoned John to his court. John refused — and Philip declared him a rebel, and took his lands in France.",
+   "jenis_beat": "TOKOH",
+   "kelas": "ILUSTRASI-GENERATE",
+   "rute": "generate",
+   "klaim_narasi": "In 1202, Philip summoned John to his court. John refused — and Philip declared him a rebel, and took his lands in France.",
+   "bukti_visual": "Still panel John Summoned ala Delacroix; Paris dikenali; tanpa wajah tokoh terlihat",
+   "durasi": 11.064,
+   "gerak": "kamera",
+   "peran_ritme": "biasa",
+   "metode": "GEMINI-GENERATE",
+   "pengeksekusi": "kowalski-browser",
+   "label_layar": "AI generated",
+   "brief": "Panel John Summoned: In 1202, Philip summoned John to his court. John refused — and Philip declared him a rebel, and took his lands — gaya Delacroix, 1202, Paris; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+   "aset_ref": "s27-v050-john-dipanggil",
+   "benda_bergerak_utama": "crop Ken Burns push_in atas still John Summoned",
+   "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.45]",
+   "wav": "vo/V050.wav",
+   "durasi_wav_dtk": 9.227,
+   "onset_s": 0.1,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 168.217,
+   "t_selesai_s": 179.281,
+   "jeda_pra_vo_dtk": 1.2,
+   "event": {
+    "id": "ev_026",
+    "direktori": null,
+    "sumber_baris": "V050",
+    "baris": [
+     "V050"
+    ],
+    "ticker": "1202",
+    "tanggal_presisi": "tahun",
+    "tanggal_sumber": "naskah:V050",
+    "keluarga": "C",
+    "mode": "panel",
+    "polity_pihak": [
+     "kingdom-of-france"
+    ],
+    "offset_s": 0.0,
+    "offset_sumber": "nol-kata-kunci-dtk",
+    "rel": {
+     "tanggal": "1202",
+     "teks": "John Summoned",
+     "keluarga": "C",
+     "kilas_balik": false,
+     "lompat_maju": false
+    },
+    "pendamping_dari": null,
+    "panel": {
+     "aset": "s27-v050-john-dipanggil",
+     "judul": "John Summoned",
+     "teks": "Philip summoned John to Paris in 1202; John refused — and lost his French lands.",
+     "mode": "fakta",
+     "status_teks": "kartu-fakta",
+     "sumber_baris": "V050",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tampil_dtk": 9.8,
+     "tahan_dtk": 9.8,
+     "fase_peta_dtk": 0.0,
+     "digabung_ke": null,
+     "masuk_s": 169.317,
+     "masuk_s_aktual": 169.317,
+     "sinkron_keputusan": "normal",
+     "s7_geser_dtk": 0.0,
+     "tunggu_dtk": 0.0
+    }
+   },
+   "mt": {
+    "event": "ev_026",
+    "ketuk": "panel",
+    "panel": {
+     "judul": "John Summoned",
+     "teks": "Philip summoned John to Paris in 1202; John refused — and lost his French lands.",
+     "mode": "fakta",
+     "sumber_baris": "V050",
+     "aset_ref": "s27-v050-john-dipanggil",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tahan_dtk": 9.8,
+     "fase_peta_dtk": 0.0
+    },
+    "ticker": "1202",
+    "rel": {
+     "aktif": "ev_026",
+     "tampil": [
+      "ev_016",
+      "ev_017",
+      "ev_018",
+      "ev_019",
+      "ev_020",
+      "ev_021",
+      "ev_022",
+      "ev_023",
+      "ev_024",
+      "ev_025",
+      "ev_026"
+     ],
+     "keluarga": "C"
+    },
+    "polity_aktif": [
+     "kingdom-of-france",
+     "angevin-empire"
+    ],
+    "border_tampak": [
+     "kingdom-of-france",
+     "angevin-empire",
+     "county-of-blois",
+     "county-of-boulogne",
+     "county-of-champagne",
+     "county-of-flanders",
+     "county-of-nevers",
+     "county-of-toulouse",
+     "county-of-vermandois",
+     "holy-roman-empire",
+     "kingdom-of-arles",
+     "brythons",
+     "county-of-berga",
+     "county-of-urgell",
+     "crown-of-aragon",
+     "kingdom-of-alba",
+     "kingdom-of-castile",
+     "kingdom-of-gwynedd",
+     "kingdom-of-navarre",
+     "kingdom-of-powys-fadog",
+     "kingdom-of-powys-wenwynwyn",
+     "viking-settlements"
+    ],
+    "k": {
+     "byzantine-empire": 0.45,
+     "angevin-empire": 1,
+     "kingdom-of-france": 1
+    },
+    "wash": {
+     "mulai_s": 168.217,
+     "durasi_dtk": 0.9,
+     "slug": "kingdom-of-france"
+    },
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Paris",
+      "tag": "PARIS",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_025",
+      "lokasi": "Le Goulet",
+      "tipe": "titik",
+      "tag": "LE GOULET",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_024",
+      "lokasi": "London",
+      "tipe": "titik",
+      "tag": "LONDON",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_023",
+      "lokasi": "Châlus",
+      "tipe": "titik",
+      "tag": "CHÂLUS",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 168.217,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 16,
+     "cincin_denyut": true
+    },
+    "sfx_popup": true
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "In 1202, Philip summoned",
+       "John to his court. John refused —"
+      ],
+      "mulai_s": 169.517,
+      "selesai_s": 173.813,
+      "karakter_per_detik": 13.3
+     },
+     {
+      "teks": [
+       "and Philip declared him a rebel,",
+       "and took his lands in France."
+      ],
+      "mulai_s": 173.879,
+      "selesai_s": 178.644,
+      "karakter_per_detik": 12.8
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null,
+   "jeda_alasan": "lompat_narasi"
+  },
+  {
+   "id": "SH026",
+   "baris": [
+    "V051"
+   ],
+   "bab": "I.4",
+   "teks": "At Mirebeau, in August 1202, John's men captured his nephew Arthur — his rival for Richard's lands.",
+   "jenis_beat": "ADEGAN",
+   "kelas": "ILUSTRASI-GENERATE",
+   "rute": "generate",
+   "klaim_narasi": "At Mirebeau, in August 1202, John's men captured his nephew Arthur — his rival for Richard's lands.",
+   "bukti_visual": "Still panel Mirebeau ala Delacroix; Mirebeau dikenali; tanpa wajah tokoh terlihat",
+   "durasi": 9.299,
+   "gerak": "kamera",
+   "peran_ritme": "biasa",
+   "metode": "GEMINI-GENERATE",
+   "pengeksekusi": "kowalski-browser",
+   "label_layar": "AI generated",
+   "brief": "Panel Mirebeau: At Mirebeau, in August 1202, John's men captured his nephew Arthur — his rival for Richard's lands. — gaya Delacroix, August 1202, Mirebeau; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+   "aset_ref": "s28-v051-mirebeau",
+   "benda_bergerak_utama": "crop Ken Burns pull_out atas still Mirebeau",
+   "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.5]",
+   "wav": "vo/V051.wav",
+   "durasi_wav_dtk": 8.662,
+   "onset_s": 0.067,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 179.281,
+   "t_selesai_s": 188.58,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": {
+    "id": "ev_027",
+    "direktori": 15,
+    "sumber_baris": "V051",
+    "baris": [
+     "V051"
+    ],
+    "ticker": "August 1202",
+    "tanggal_presisi": "hari",
+    "tanggal_sumber": "direktori#15",
+    "keluarga": "C",
+    "mode": "panel",
+    "polity_pihak": [
+     "angevin-empire"
+    ],
+    "offset_s": 0.0,
+    "offset_sumber": "nol-kata-kunci-dtk",
+    "rel": {
+     "tanggal": "1 Aug 1202",
+     "teks": "Mirebeau",
+     "keluarga": "C",
+     "kilas_balik": false,
+     "lompat_maju": false
+    },
+    "pendamping_dari": null,
+    "panel": {
+     "aset": "s28-v051-mirebeau",
+     "judul": "Mirebeau",
+     "teks": "August 1202: at Mirebeau, Arthur — John's nephew and rival — was taken prisoner.",
+     "mode": "fakta",
+     "status_teks": "kartu-fakta",
+     "sumber_baris": "V051",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.5
+      ],
+      "jenis": "pull_out",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tampil_dtk": 9.4,
+     "tahan_dtk": 9.4,
+     "fase_peta_dtk": 0.0,
+     "digabung_ke": null,
+     "masuk_s": 179.148,
+     "masuk_s_aktual": 179.148,
+     "sinkron_keputusan": "normal",
+     "s7_geser_dtk": 0.0,
+     "tunggu_dtk": 0.0
+    }
+   },
+   "mt": {
+    "event": "ev_027",
+    "ketuk": "panel",
+    "panel": {
+     "judul": "Mirebeau",
+     "teks": "August 1202: at Mirebeau, Arthur — John's nephew and rival — was taken prisoner.",
+     "mode": "fakta",
+     "sumber_baris": "V051",
+     "aset_ref": "s28-v051-mirebeau",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.5
+      ],
+      "jenis": "pull_out",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tahan_dtk": 9.4,
+     "fase_peta_dtk": 0.0
+    },
+    "ticker": "August 1202",
+    "rel": {
+     "aktif": "ev_027",
+     "tampil": [
+      "ev_016",
+      "ev_017",
+      "ev_018",
+      "ev_019",
+      "ev_020",
+      "ev_021",
+      "ev_022",
+      "ev_023",
+      "ev_024",
+      "ev_025",
+      "ev_026",
+      "ev_027"
+     ],
+     "keluarga": "C"
+    },
+    "polity_aktif": [
+     "angevin-empire",
+     "kingdom-of-france"
+    ],
+    "border_tampak": [
+     "angevin-empire",
+     "brythons",
+     "county-of-berga",
+     "county-of-blois",
+     "county-of-boulogne",
+     "county-of-champagne",
+     "county-of-flanders",
+     "county-of-nevers",
+     "county-of-toulouse",
+     "county-of-urgell",
+     "county-of-vermandois",
+     "crown-of-aragon",
+     "holy-roman-empire",
+     "kingdom-of-alba",
+     "kingdom-of-arles",
+     "kingdom-of-castile",
+     "kingdom-of-france",
+     "kingdom-of-gwynedd",
+     "kingdom-of-navarre",
+     "kingdom-of-powys-fadog",
+     "kingdom-of-powys-wenwynwyn",
+     "viking-settlements"
+    ],
+    "k": {
+     "byzantine-empire": 0.45,
+     "angevin-empire": 1,
+     "kingdom-of-france": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "battle",
+      "lokasi": "Mirebeau",
+      "tag": "MIREBEAU",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_026",
+      "lokasi": "Paris",
+      "tipe": "titik",
+      "tag": "PARIS",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_025",
+      "lokasi": "Le Goulet",
+      "tipe": "titik",
+      "tag": "LE GOULET",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_024",
+      "lokasi": "London",
+      "tipe": "titik",
+      "tag": "LONDON",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_023",
+      "lokasi": "Châlus",
+      "tipe": "titik",
+      "tag": "CHÂLUS",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 179.281,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": true
+    },
+    "sfx_popup": true
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "At Mirebeau, in August 1202,",
+       "John's men captured his nephew Arthur —"
+      ],
+      "mulai_s": 179.348,
+      "selesai_s": 185.184,
+      "karakter_per_detik": 11.5
+     },
+     {
+      "teks": [
+       "his rival for Richard's lands."
+      ],
+      "mulai_s": 185.25,
+      "selesai_s": 187.943,
+      "karakter_per_detik": 11.1
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  }
+ ],
+ "tag_tanpa_vo": [],
+ "skema_catatan": [
+  "Segmen 2 pilot 1204 (naskah v3.4.3 DISETUJUI Skipper 2026-12-10 21:00): V027-V051 + V045a = 26 baris VO; total 177,352 dtk (bukan 178,5 estimasi peta segmen); jeda antar-baris 0,637 dtk terukur. Segmen mulai 179,827 dtk episode (akhir terukur S1).",
+  "Plan TIDAK memuat jeda pra-VO 1,2 dtk (S7: VO segmen 2 direkam tanpa jeda itu; jeda_pra_vo_dtk = 0,0 semua shot).",
+  "K17 DICABUT untuk segmen ini (keputusan Skipper 2026-12-11 06:57 atas rekomendasi Opus T5): TIDAK ada pin_keluarga / k17_tag di plan ini — teks K17 plan TIDAK dipakai. Tag pin keluarga tidak ditulis di plan segmen 2.",
+  "Wash pertama di segmen ini DUA: Bizantium (V040, ev_020) dan Angevin (V045, ev_023) — keduanya k=1 bersama sapuan wash (invarian k S1 §4). Wash pertama lain (Ayyubid) sudah lewat di S1; polity ber-wash lain (Champa, Great Jin, Khwarezmid, Sena, Southern Song) belum muncul di segmen ini.",
+  "Penanda kilas balik N1=A (label fase dari tanggal entri sendiri): hanya ev_023 (V045, 6 Apr 1199 — mundur dari maks Bagian I Mar 1204) yang kilas_balik=true. V045a/V046 mengikuti event yang sama.",
+  "Aturan kartu basi (keputusan Skipper 2026-12-11 06:57, Opus T2): kartu dikosongkan pada shot montase atau putar — TIDAK terpicu di segmen ini (tidak ada shot montase/putar; semua bab I.3/I.4, peran_ritme biasa). Kartu 12/12 terisi.",
+  "H-6: TIDAK relevan di segmen ini — celah terpanjang antar-baris-taruhan terdefinisi (V026–V027) = 15,866 dtk < 20 dtk (laporan VO segmen 2 §5). Pengecualian H-6 Skipper atas V012–V014 TIDAK dipakai di sini.",
+  "G-VO: laju_naskah 2,249 kata/dtk (+2,2% dari target 2,20 — LOLOS atas basis yang diterima Skipper untuk S1); pace agregat basis teks_tts 2,335 (+6,1%) adalah artefak tahun dieja, seperti S1 (laporan VO segmen 2 §4).",
+  "Kartu ev_027 (Mirebeau) memakai 1 Agu 1202 (direktori#15, naskah V051) — kartu pilot ev_024 '1 Aug 1203' SALAH tahun dan TIDAK dipakai.",
+  "Kartu-kartu ditulis ulang dari naskah v3.4.3 (bukan salinan pilot): tiap kartu dicek 6-gram terhadap jendela VO panel oleh builder (assert). Kartu ev_016 memakai angka direktori#84 (33.500/85.000) — angka itu ADA di naskah V027–V028, jadi sah sebagai fakta kartu (beda dengan kartu V026 S1 yang angkanya tidak ada di naskah).",
+  "Aturan 6a opsi A: zoom plan tetap 0,989 untuk shot dunia ber-panel — tidak ada shot dunia ber-panel di segmen ini (semua shot ber-event, zoom 2,2/3,2). Aturan 6b: pengecualian panel-min6 dicatat builder bila panel berikut masuk >= akhir shot - 0,40 dtk.",
+  "Kosakata fase PRE FALL / THE FALL / POST FALL dipakai di semua teks (kepala rel warisan format v6.5)."
+ ],
+ "jeda_ekor_dtk": 0.637,
+ "s7_mode": "jeda-napas",
+ "wash_sudah": [
+  "ayyubid-sultanate",
+  "byzantine-empire",
+  "angevin-empire"
+ ],
+ "catatan_v36": [
+  "Plan v3.6 2026-12-12: wash dipersempit (jendela dibahas k=1 anti-kedip, past 0,45 maks 2 aktif+2 lampau, padam per jendela), zoom ambang 0,30 frame, transit 4,0 dtk panel +2,4, jeda ekor 0,637, cue rentang suara.",
+  "Keputusan berat: segmen-02/jawaban-opus-plan-v36-s2s3-20261212.md.",
+  "Kamera kontinu antar-segmen di plan (zoom_dari shot pertama = posisi akhir segmen sebelumnya); builder belum punya kamera_awal — usulan."
+ ]
+}

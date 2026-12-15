@@ -1,0 +1,3782 @@
+{
+  "proyek": "The World When Constantinople Fell (1198–1210)",
+  "format": "map-timeline",
+  "versi_skema": 2,
+  "versi_rencana": "segmen-05-v36",
+  "naskah": {
+    "berkas": "produksi-1204/naskah/naskah-1204-v3.6-padat.md",
+    "sha256": "e1a38f7aebaa3f6443f22641e37c047c16e5ae2f8767859a530271cc6a761cac",
+    "baris": [
+      "V098a",
+      "V099",
+      "V099a",
+      "V100",
+      "V106",
+      "V107",
+      "V108",
+      "V110",
+      "V111",
+      "V112",
+      "V113",
+      "V114",
+      "V115",
+      "V116",
+      "V117",
+      "V118",
+      "V119",
+      "V118a",
+      "V130",
+      "V131",
+      "V132",
+      "V134",
+      "V134a",
+      "V135"
+    ]
+  },
+  "perangkat": [],
+  "target_durasi": 205.235,
+  "durasi_bicara_dtk": 185.41,
+  "faktor_jeda": null,
+  "jeda_antar_baris_dtk": 0.637,
+  "fps": 30,
+  "rentang_bab": {
+    "I": [
+      "1198-01-01",
+      "1204-03-31"
+    ],
+    "II": [
+      "1204-01-01",
+      "1204-12-31"
+    ],
+    "III": [
+      "1205-01-01",
+      "1210-12-31"
+    ],
+    "LOMPAT-MAJU": [
+      "1198-01-01",
+      "1204-03-31"
+    ]
+  },
+  "shots": [
+    {
+      "id": "SH001",
+      "baris": [
+        "V098a"
+      ],
+      "bab": "II.2",
+      "teks": "One city had fallen. The rest of the world had not stopped. Two questions remained: what would the victory cost its makers — and who was coming next?",
+      "jenis_beat": "ADEGAN",
+      "kelas": "ILUSTRASI-GENERATE",
+      "rute": "generate",
+      "klaim_narasi": "One city had fallen. The rest of the world had not stopped. Two questions remained: what would the victory cost its makers — and who was coming next?",
+      "bukti_visual": "Still panel Baldwin Chosen ala Delacroix; Constantinople dikenali; tanpa wajah tokoh terlihat",
+      "durasi": 12.169,
+      "gerak": "kamera",
+      "peran_ritme": "biasa",
+      "metode": "GEMINI-GENERATE",
+      "pengeksekusi": "kowalski-browser",
+      "label_layar": "AI generated",
+      "brief": "Panel Baldwin Chosen: One city had fallen. The rest of the world had not stopped. Two questions remained: what would the victory cos — gaya Delacroix, Constantinople; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+      "aset_ref": "s53-v099-baldwin-dipilih",
+      "benda_bergerak_utama": "crop Ken Burns push_in atas still Baldwin Chosen",
+      "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.45]",
+      "wav": "vo-v36/V098a.wav",
+      "durasi_wav_dtk": 11.532,
+      "onset_s": 0.082,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 0.0,
+      "t_selesai_s": 12.169,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": {
+        "id": "ev_049",
+        "direktori": 31,
+        "sumber_baris": "V098a",
+        "baris": [
+          "V098a",
+          "V099",
+          "V099a"
+        ],
+        "ticker": "May 1204",
+        "tanggal_presisi": "hari",
+        "tanggal_sumber": "direktori#31",
+        "keluarga": "B",
+        "mode": "panel",
+        "polity_pihak": [
+          "byzantine-empire"
+        ],
+        "offset_s": 0.0,
+        "offset_sumber": "nol-kata-kunci-dtk",
+        "rel": {
+          "tanggal": "9 May 1204",
+          "teks": "Baldwin Chosen",
+          "keluarga": "B",
+          "kilas_balik": false,
+          "lompat_maju": false
+        },
+        "pendamping_dari": null,
+        "panel": {
+          "aset": "s53-v099-baldwin-dipilih",
+          "judul": "Baldwin Chosen",
+          "teks": "9 May 1204: Baldwin of Flanders was chosen emperor.",
+          "mode": "fakta",
+          "status_teks": "kartu-fakta",
+          "sumber_baris": "V098a",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.45
+            ],
+            "jenis": "push_in",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tampil_dtk": 27.3,
+          "tahan_dtk": 12.0,
+          "fase_peta_dtk": 15.3,
+          "digabung_ke": null,
+          "masuk_s": 0.0,
+          "masuk_s_aktual": 0.0,
+          "sinkron_keputusan": "normal",
+          "s7_geser_dtk": 0.0,
+          "tunggu_dtk": 0.0
+        }
+      },
+      "mt": {
+        "event": "ev_049",
+        "ketuk": "panel",
+        "panel": {
+          "judul": "Baldwin Chosen",
+          "teks": "9 May 1204: Baldwin of Flanders was chosen emperor.",
+          "mode": "fakta",
+          "sumber_baris": "V098a",
+          "aset_ref": "s53-v099-baldwin-dipilih",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.45
+            ],
+            "jenis": "push_in",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tahan_dtk": 12.0,
+          "fase_peta_dtk": 15.3
+        },
+        "ticker": "May 1204",
+        "rel": {
+          "aktif": "ev_049",
+          "tampil": [
+            "ev_049"
+          ],
+          "keluarga": "B"
+        },
+        "polity_aktif": [
+          "byzantine-empire"
+        ],
+        "border_tampak": [
+          "byzantine-empire",
+          "despotate-of-epirus",
+          "empire-of-trebizond",
+          "grand-principality-of-serbia",
+          "halych-volhynia-occupation",
+          "kingdom-of-georgia",
+          "latin-empire",
+          "nicaean-empire",
+          "second-bulgarian-empire",
+          "sultanate-of-rum",
+          "zengid-dynasty"
+        ],
+        "k": {
+          "byzantine-empire": 1
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "Constantinople",
+            "tag": "CONSTANTINOPLE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 3.2,
+          "zoom_dari": 0.989,
+          "mulai_s": 0.0,
+          "gerak_durasi_s": 1.6,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": true
+        },
+        "sfx_popup": true
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "One city had fallen. The rest of the world",
+              "had not stopped. Two questions remained:"
+            ],
+            "mulai_s": 0.082,
+            "selesai_s": 6.565,
+            "karakter_per_detik": 12.6
+          },
+          {
+            "teks": [
+              "what would the victory cost its makers —",
+              "and who was coming next?"
+            ],
+            "mulai_s": 6.631,
+            "selesai_s": 11.532,
+            "karakter_per_detik": 13.1
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH002",
+      "baris": [
+        "V099"
+      ],
+      "bab": "II.2",
+      "teks": "On the ninth of May, the crusade's leaders chose one of their own, Baldwin of Flanders, as emperor.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "On the ninth of May, the crusade's leaders chose one of their own, Baldwin of Flanders, as emperor.",
+      "bukti_visual": "Peta v4 Constantinople; panel Baldwin Chosen tetap tampil",
+      "durasi": 7.169,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di Constantinople",
+      "keadaan_awal_akhir": "peta Constantinople; panel Baldwin Chosen tetap tampil",
+      "wav": "vo-v36/V099.wav",
+      "durasi_wav_dtk": 6.532,
+      "onset_s": 0.072,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 12.169,
+      "t_selesai_s": 19.338,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "May 1204",
+        "rel": {
+          "aktif": "ev_049",
+          "tampil": [
+            "ev_049"
+          ],
+          "keluarga": "B"
+        },
+        "polity_aktif": [
+          "byzantine-empire"
+        ],
+        "border_tampak": [
+          "byzantine-empire",
+          "despotate-of-epirus",
+          "empire-of-trebizond",
+          "grand-principality-of-serbia",
+          "halych-volhynia-occupation",
+          "kingdom-of-georgia",
+          "latin-empire",
+          "nicaean-empire",
+          "second-bulgarian-empire",
+          "sultanate-of-rum",
+          "zengid-dynasty"
+        ],
+        "k": {
+          "byzantine-empire": 1
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "Constantinople",
+            "tag": "CONSTANTINOPLE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 3.2,
+          "zoom_dari": 3.2,
+          "mulai_s": 12.169,
+          "gerak_durasi_s": 0.0,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "On the ninth of May, the crusade's",
+              "leaders chose one of their own,"
+            ],
+            "mulai_s": 12.241,
+            "selesai_s": 16.526,
+            "karakter_per_detik": 15.2
+          },
+          {
+            "teks": [
+              "Baldwin of Flanders, as emperor."
+            ],
+            "mulai_s": 16.592,
+            "selesai_s": 18.701,
+            "karakter_per_detik": 15.2
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH003",
+      "baris": [
+        "V099a"
+      ],
+      "bab": "II.2",
+      "teks": "Western Christians were called Latins — so his realm is known as the Latin Empire.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "Western Christians were called Latins — so his realm is known as the Latin Empire.",
+      "bukti_visual": "Peta v4 Constantinople; panel Baldwin Chosen tetap tampil",
+      "durasi": 6.995,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di Constantinople",
+      "keadaan_awal_akhir": "peta Constantinople; panel Baldwin Chosen tetap tampil",
+      "wav": "vo-v36/V099a.wav",
+      "durasi_wav_dtk": 6.358,
+      "onset_s": 0.094,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 19.338,
+      "t_selesai_s": 26.333,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "May 1204",
+        "rel": {
+          "aktif": "ev_049",
+          "tampil": [
+            "ev_049"
+          ],
+          "keluarga": "B"
+        },
+        "polity_aktif": [
+          "byzantine-empire",
+          "latin-empire"
+        ],
+        "border_tampak": [
+          "byzantine-empire",
+          "despotate-of-epirus",
+          "empire-of-trebizond",
+          "grand-principality-of-serbia",
+          "halych-volhynia-occupation",
+          "kingdom-of-georgia",
+          "latin-empire",
+          "nicaean-empire",
+          "second-bulgarian-empire",
+          "sultanate-of-rum",
+          "zengid-dynasty"
+        ],
+        "k": {
+          "byzantine-empire": 1
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "Constantinople",
+            "tag": "CONSTANTINOPLE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 3.2,
+          "zoom_dari": 3.2,
+          "mulai_s": 19.338,
+          "gerak_durasi_s": 0.0,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "Western Christians were called Latins —",
+              "so his realm is known as the Latin Empire."
+            ],
+            "mulai_s": 19.432,
+            "selesai_s": 25.696,
+            "karakter_per_detik": 12.9
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH004",
+      "baris": [
+        "V100"
+      ],
+      "bab": "II.2",
+      "teks": "From the wreck, four states would rise — the Latin Empire, and three Greek states in exile: Nicaea, Trebizond, and Epirus.",
+      "jenis_beat": "ADEGAN",
+      "kelas": "ILUSTRASI-GENERATE",
+      "rute": "generate",
+      "klaim_narasi": "From the wreck, four states would rise — the Latin Empire, and three Greek states in exile: Nicaea, Trebizond, and Epirus.",
+      "bukti_visual": "Still panel Four Successor States ala Delacroix; Constantinople dikenali; tanpa wajah tokoh terlihat",
+      "durasi": 12.825,
+      "gerak": "kamera",
+      "peran_ritme": "biasa",
+      "metode": "GEMINI-GENERATE",
+      "pengeksekusi": "kowalski-browser",
+      "label_layar": "AI generated",
+      "brief": "Panel Four Successor States: From the wreck, four states would rise — the Latin Empire, and three Greek states in exile: Nicaea, Trebizond, — gaya Delacroix, Constantinople; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+      "aset_ref": "s54-v101-trebizond-berdiri",
+      "benda_bergerak_utama": "kamera peta diam di Constantinople",
+      "keadaan_awal_akhir": "peta Constantinople; panel Baldwin Chosen tetap tampil",
+      "wav": "vo-v36/V100.wav",
+      "durasi_wav_dtk": 9.488,
+      "onset_s": 0.0,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 26.333,
+      "t_selesai_s": 39.158,
+      "jeda_pra_vo_dtk": 1.2,
+      "event": {
+        "id": "ev_081",
+        "direktori": 30,
+        "sumber_baris": "V100",
+        "baris": [
+          "V100"
+        ],
+        "ticker": "1204",
+        "tanggal_presisi": "tahun",
+        "tanggal_sumber": "naskah V100 (direktori#30 Trebizond + lembar fakta)",
+        "keluarga": "B",
+        "mode": "panel",
+        "polity_pihak": [
+          "latin-empire",
+          "nicaean-empire",
+          "empire-of-trebizond",
+          "despotate-of-epirus"
+        ],
+        "offset_s": 0.0,
+        "offset_sumber": "nol-kata-kunci-dtk",
+        "rel": {
+          "tanggal": "1204",
+          "teks": "Four Successor States",
+          "keluarga": "B",
+          "kilas_balik": false,
+          "lompat_maju": false
+        },
+        "pendamping_dari": null,
+        "panel": {
+          "aset": "s54-v101-trebizond-berdiri",
+          "judul": "Four Successor States",
+          "teks": "Latin, Nicaea, Trebizond, and Epirus divided the Byzantine wreck.",
+          "mode": "fakta",
+          "status_teks": "kartu-fakta",
+          "sumber_baris": "V100",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.45
+            ],
+            "jenis": "push_in",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tampil_dtk": 11.7,
+          "tahan_dtk": 5.5,
+          "fase_peta_dtk": 6.2,
+          "digabung_ke": null,
+          "masuk_s": 27.333,
+          "masuk_s_aktual": 27.333,
+          "sinkron_keputusan": "normal",
+          "s7_geser_dtk": 0.0,
+          "tunggu_dtk": 0.0
+        }
+      },
+      "mt": {
+        "event": "ev_081",
+        "ketuk": "panel",
+        "panel": {
+          "judul": "Four Successor States",
+          "teks": "Latin, Nicaea, Trebizond, and Epirus divided the Byzantine wreck.",
+          "mode": "fakta",
+          "sumber_baris": "V100",
+          "aset_ref": "s54-v101-trebizond-berdiri",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.45
+            ],
+            "jenis": "push_in",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tahan_dtk": 5.5,
+          "fase_peta_dtk": 6.2
+        },
+        "ticker": "1204",
+        "rel": {
+          "aktif": "ev_081",
+          "tampil": [
+            "ev_049",
+            "ev_081"
+          ],
+          "keluarga": "B"
+        },
+        "polity_aktif": [
+          "latin-empire",
+          "nicaean-empire",
+          "empire-of-trebizond",
+          "despotate-of-epirus"
+        ],
+        "border_tampak": [
+          "latin-empire",
+          "byzantine-empire",
+          "nicaean-empire",
+          "second-bulgarian-empire",
+          "sultanate-of-rum",
+          "empire-of-trebizond",
+          "kingdom-of-georgia",
+          "zengid-dynasty",
+          "despotate-of-epirus",
+          "grand-principality-of-serbia"
+        ],
+        "k": {
+          "latin-empire": 1,
+          "nicaean-empire": 1,
+          "empire-of-trebizond": 1,
+          "despotate-of-epirus": 1,
+          "byzantine-empire": 0.45
+        },
+        "wash": {
+          "mulai_s": 26.333,
+          "durasi_dtk": 0.85
+        },
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "Constantinople",
+            "tag": "CONSTANTINOPLE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [
+          {
+            "ev": "ev_049",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          }
+        ],
+        "kamera": {
+          "zoom": 3.2,
+          "zoom_dari": 3.2,
+          "mulai_s": 26.333,
+          "gerak_durasi_s": 0.0,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0
+        },
+        "transisi": {
+          "panel_x": 210,
+          "cincin_denyut": true
+        },
+        "sfx_popup": true,
+        "pudar": [
+          {
+            "slug": "byzantine-empire",
+            "tag": "CONSTANTINOPLE",
+            "kata": "three",
+            "durasi_dtk": 0.6,
+            "alasan": "VO 'three Greek states': wash+border+tag Byzantine memudar, titik Konstantinopel tetap (vonis Opus). Durasi 1.8->0.6 dtk 2026-12-13 (vonis Opus B: titik tengah pudar lama jatuh saat panel ev_081 mengecil sehingga tag tidak digambar; tengah kini 32.733 fase full).",
+            "mulai_s": 32.433
+          }
+        ],
+        "nama_wajib": [
+          {
+            "jenis": "dinamis",
+            "nama": "Latin Empire",
+            "polity": "Latin Empire"
+          },
+          {
+            "jenis": "dinamis",
+            "nama": "Nicaean Empire",
+            "polity": "Nicaean Empire"
+          },
+          {
+            "jenis": "dinamis",
+            "nama": "Empire of Trebizond",
+            "polity": "Empire of Trebizond"
+          },
+          {
+            "jenis": "dinamis",
+            "nama": "Despotate of Epirus",
+            "polity": "Despotate of Epirus"
+          }
+        ]
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "From the wreck, four states",
+              "would rise — the Latin Empire,"
+            ],
+            "mulai_s": 27.533,
+            "selesai_s": 31.962,
+            "karakter_per_detik": 12.9
+          },
+          {
+            "teks": [
+              "and three Greek states in exile:",
+              "Nicaea, Trebizond, and Epirus."
+            ],
+            "mulai_s": 32.028,
+            "selesai_s": 37.021,
+            "karakter_per_detik": 12.4
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null,
+      "tahan_peta_dtk": 1.5,
+      "jeda_alasan": "lompat_narasi"
+    },
+    {
+      "id": "SH005",
+      "baris": [
+        "V106"
+      ],
+      "bab": "II.3",
+      "teks": "While the crusaders divided one empire, Philip of France was dismantling another. Château Gaillard had fallen in March.",
+      "jenis_beat": "ADEGAN",
+      "kelas": "ILUSTRASI-GENERATE",
+      "rute": "generate",
+      "klaim_narasi": "While the crusaders divided one empire, Philip of France was dismantling another. Château Gaillard had fallen in March.",
+      "bukti_visual": "Still panel Rouen Surrenders ala Delacroix; Rouen dikenali; tanpa wajah tokoh terlihat",
+      "durasi": 9.342,
+      "gerak": "kamera",
+      "peran_ritme": "biasa",
+      "metode": "GEMINI-GENERATE",
+      "pengeksekusi": "kowalski-browser",
+      "label_layar": "AI generated",
+      "brief": "Panel Rouen Surrenders: While the crusaders divided one empire, Philip of France was dismantling another. Château Gaillard had fallen  — gaya Delacroix, Rouen; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+      "aset_ref": "s55-v107-rouen-menyerah",
+      "benda_bergerak_utama": "crop Ken Burns pan_kanan atas still Rouen Surrenders",
+      "keadaan_awal_akhir": "skala 1.05 → 1.09, fokus [0.45, 0.5]",
+      "wav": "vo-v36/V106.wav",
+      "durasi_wav_dtk": 8.705,
+      "onset_s": 0.08,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 39.158,
+      "t_selesai_s": 48.5,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": {
+        "id": "ev_050",
+        "direktori": 34,
+        "sumber_baris": "V106",
+        "baris": [
+          "V106",
+          "V107",
+          "V108",
+          "V110"
+        ],
+        "ticker": "Jun 1204",
+        "tanggal_presisi": "bulan",
+        "tanggal_sumber": "direktori#34",
+        "keluarga": "C",
+        "mode": "panel",
+        "polity_pihak": [
+          "kingdom-of-france",
+          "angevin-empire"
+        ],
+        "offset_s": 0.0,
+        "offset_sumber": "nol-kata-kunci-dtk",
+        "rel": {
+          "tanggal": "Jun 1204",
+          "teks": "Rouen Surrenders",
+          "keluarga": "C",
+          "kilas_balik": false,
+          "lompat_maju": false
+        },
+        "pendamping_dari": null,
+        "panel": {
+          "aset": "s55-v107-rouen-menyerah",
+          "judul": "Rouen Surrenders",
+          "teks": "June 1204: Rouen surrendered, and Normandy returned to the French crown.",
+          "mode": "fakta",
+          "status_teks": "kartu-fakta",
+          "sumber_baris": "V106",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.45,
+              0.5
+            ],
+            "jenis": "pan_kanan",
+            "skala": [
+              1.05,
+              1.09
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tampil_dtk": 23.6,
+          "tahan_dtk": 12.0,
+          "fase_peta_dtk": 11.6,
+          "digabung_ke": null,
+          "masuk_s": 39.038,
+          "masuk_s_aktual": 39.038,
+          "sinkron_keputusan": "normal",
+          "s7_geser_dtk": 0.0,
+          "tunggu_dtk": 0.0
+        }
+      },
+      "mt": {
+        "event": "ev_050",
+        "ketuk": "panel",
+        "panel": {
+          "judul": "Rouen Surrenders",
+          "teks": "June 1204: Rouen surrendered, and Normandy returned to the French crown.",
+          "mode": "fakta",
+          "sumber_baris": "V106",
+          "aset_ref": "s55-v107-rouen-menyerah",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.45,
+              0.5
+            ],
+            "jenis": "pan_kanan",
+            "skala": [
+              1.05,
+              1.09
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tahan_dtk": 12.0,
+          "fase_peta_dtk": 11.6
+        },
+        "ticker": "Jun 1204",
+        "rel": {
+          "aktif": "ev_050",
+          "tampil": [
+            "ev_049",
+            "ev_081",
+            "ev_050"
+          ],
+          "keluarga": "C"
+        },
+        "polity_aktif": [
+          "kingdom-of-france",
+          "angevin-empire"
+        ],
+        "border_tampak": [
+          "kingdom-of-france",
+          "angevin-empire",
+          "county-of-blois",
+          "county-of-boulogne",
+          "county-of-champagne",
+          "county-of-flanders",
+          "county-of-nevers",
+          "county-of-toulouse",
+          "county-of-vermandois",
+          "holy-roman-empire",
+          "kingdom-of-arles",
+          "brythons",
+          "county-of-berga",
+          "county-of-urgell",
+          "crown-of-aragon",
+          "kingdom-of-alba",
+          "kingdom-of-castile",
+          "kingdom-of-gwynedd",
+          "kingdom-of-navarre",
+          "kingdom-of-powys-fadog",
+          "kingdom-of-powys-wenwynwyn",
+          "viking-settlements"
+        ],
+        "k": {
+          "kingdom-of-france": 1,
+          "angevin-empire": 1,
+          "latin-empire": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "city",
+            "lokasi": "Rouen",
+            "tag": "ROUEN",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 3.2,
+          "mulai_s": 39.038,
+          "gerak_durasi_s": 2.0,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": true
+        },
+        "sfx_popup": true
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "While the crusaders divided one empire,",
+              "Philip of France was dismantling another."
+            ],
+            "mulai_s": 39.238,
+            "selesai_s": 45.09,
+            "karakter_per_detik": 13.7
+          },
+          {
+            "teks": [
+              "Château Gaillard had fallen in March."
+            ],
+            "mulai_s": 45.156,
+            "selesai_s": 47.863,
+            "karakter_per_detik": 13.7
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH006",
+      "baris": [
+        "V107"
+      ],
+      "bab": "II.3",
+      "teks": "Three months later, in June 1204, Rouen surrendered too.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "Three months later, in June 1204, Rouen surrendered too.",
+      "bukti_visual": "Peta v4 Rouen; panel Rouen Surrenders tetap tampil",
+      "durasi": 5.734,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di Normandy",
+      "keadaan_awal_akhir": "peta Normandy; panel Rouen Surrenders tetap tampil",
+      "wav": "vo-v36/V107.wav",
+      "durasi_wav_dtk": 5.097,
+      "onset_s": 0.0,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 48.5,
+      "t_selesai_s": 54.234,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "Jun 1204",
+        "rel": {
+          "aktif": "ev_050",
+          "tampil": [
+            "ev_049",
+            "ev_081",
+            "ev_050"
+          ],
+          "keluarga": "C"
+        },
+        "polity_aktif": [
+          "kingdom-of-france",
+          "angevin-empire"
+        ],
+        "border_tampak": [
+          "kingdom-of-france",
+          "angevin-empire",
+          "county-of-blois",
+          "county-of-boulogne",
+          "county-of-champagne",
+          "county-of-flanders",
+          "county-of-nevers",
+          "county-of-toulouse",
+          "county-of-vermandois",
+          "holy-roman-empire",
+          "kingdom-of-arles",
+          "brythons",
+          "county-of-berga",
+          "county-of-urgell",
+          "crown-of-aragon",
+          "kingdom-of-alba",
+          "kingdom-of-castile",
+          "kingdom-of-gwynedd",
+          "kingdom-of-navarre",
+          "kingdom-of-powys-fadog",
+          "kingdom-of-powys-wenwynwyn",
+          "viking-settlements"
+        ],
+        "k": {
+          "kingdom-of-france": 1,
+          "angevin-empire": 1,
+          "latin-empire": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "city",
+            "lokasi": "Rouen",
+            "tag": "ROUEN",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "mulai_s": 48.5,
+          "gerak_durasi_s": 0.0,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false,
+        "nama_wajib": [
+          {
+            "jenis": "tag",
+            "nama": "Rouen",
+            "tag": "ROUEN"
+          }
+        ]
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "Three months later, in June 1204,",
+              "Rouen surrendered too."
+            ],
+            "mulai_s": 48.5,
+            "selesai_s": 53.597,
+            "karakter_per_detik": 10.8
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH007",
+      "baris": [
+        "V108"
+      ],
+      "bab": "II.3",
+      "teks": "Normandy was French again.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "Normandy was French again.",
+      "bukti_visual": "Peta v4 Rouen; panel Rouen Surrenders tetap tampil",
+      "durasi": 2.995,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di Normandy",
+      "keadaan_awal_akhir": "peta Normandy; panel Rouen Surrenders tetap tampil",
+      "wav": "vo-v36/V108.wav",
+      "durasi_wav_dtk": 2.358,
+      "onset_s": 0.082,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 54.234,
+      "t_selesai_s": 57.229,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "Jun 1204",
+        "rel": {
+          "aktif": "ev_050",
+          "tampil": [
+            "ev_049",
+            "ev_081",
+            "ev_050"
+          ],
+          "keluarga": "C"
+        },
+        "polity_aktif": [
+          "kingdom-of-france",
+          "angevin-empire"
+        ],
+        "border_tampak": [
+          "kingdom-of-france",
+          "angevin-empire",
+          "county-of-blois",
+          "county-of-boulogne",
+          "county-of-champagne",
+          "county-of-flanders",
+          "county-of-nevers",
+          "county-of-toulouse",
+          "county-of-vermandois",
+          "holy-roman-empire",
+          "kingdom-of-arles",
+          "brythons",
+          "county-of-berga",
+          "county-of-urgell",
+          "crown-of-aragon",
+          "kingdom-of-alba",
+          "kingdom-of-castile",
+          "kingdom-of-gwynedd",
+          "kingdom-of-navarre",
+          "kingdom-of-powys-fadog",
+          "kingdom-of-powys-wenwynwyn",
+          "viking-settlements"
+        ],
+        "k": {
+          "kingdom-of-france": 1,
+          "angevin-empire": 1,
+          "latin-empire": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "city",
+            "lokasi": "Rouen",
+            "tag": "ROUEN",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "mulai_s": 54.234,
+          "gerak_durasi_s": 0.0,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false,
+        "wash_snapshot": {
+          "kingdom-of-france": 1206,
+          "angevin-empire": 1206
+        }
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "Normandy was French again."
+            ],
+            "mulai_s": 54.316,
+            "selesai_s": 56.592,
+            "karakter_per_detik": 11.4
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH008",
+      "baris": [
+        "V110"
+      ],
+      "bab": "II.3",
+      "teks": "The English king's lands that had straddled the Channel were broken in two.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "The English king's lands that had straddled the Channel were broken in two.",
+      "bukti_visual": "Peta v4 Rouen; panel Rouen Surrenders tetap tampil",
+      "durasi": 5.516,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di Normandy",
+      "keadaan_awal_akhir": "peta Normandy; panel Rouen Surrenders tetap tampil",
+      "wav": "vo-v36/V110.wav",
+      "durasi_wav_dtk": 4.879,
+      "onset_s": 0.096,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 57.229,
+      "t_selesai_s": 62.745,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "Jun 1204",
+        "rel": {
+          "aktif": "ev_050",
+          "tampil": [
+            "ev_049",
+            "ev_081",
+            "ev_050"
+          ],
+          "keluarga": "C"
+        },
+        "polity_aktif": [
+          "kingdom-of-france",
+          "angevin-empire"
+        ],
+        "border_tampak": [
+          "kingdom-of-france",
+          "angevin-empire",
+          "county-of-blois",
+          "county-of-boulogne",
+          "county-of-champagne",
+          "county-of-flanders",
+          "county-of-nevers",
+          "county-of-toulouse",
+          "county-of-vermandois",
+          "holy-roman-empire",
+          "kingdom-of-arles",
+          "brythons",
+          "county-of-berga",
+          "county-of-urgell",
+          "crown-of-aragon",
+          "kingdom-of-alba",
+          "kingdom-of-castile",
+          "kingdom-of-gwynedd",
+          "kingdom-of-navarre",
+          "kingdom-of-powys-fadog",
+          "kingdom-of-powys-wenwynwyn",
+          "viking-settlements"
+        ],
+        "k": {
+          "kingdom-of-france": 1,
+          "angevin-empire": 1,
+          "latin-empire": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "city",
+            "lokasi": "Rouen",
+            "tag": "ROUEN",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "mulai_s": 57.229,
+          "gerak_durasi_s": 0.0,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false,
+        "wash_snapshot": {
+          "kingdom-of-france": 1206,
+          "angevin-empire": 1206
+        }
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "The English king's lands",
+              "that had straddled the Channel",
+              "were broken in two."
+            ],
+            "mulai_s": 57.325,
+            "selesai_s": 62.108,
+            "karakter_per_detik": 15.3
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH009",
+      "baris": [
+        "V111"
+      ],
+      "bab": "II.4",
+      "teks": "And who was coming next? On the steppe, in 1204, Temujin turned on the Naiman — and destroyed them at Chakirmaut.",
+      "jenis_beat": "ADEGAN",
+      "kelas": "ILUSTRASI-GENERATE",
+      "rute": "generate",
+      "klaim_narasi": "And who was coming next? On the steppe, in 1204, Temujin turned on the Naiman — and destroyed them at Chakirmaut.",
+      "bukti_visual": "Still panel Naiman Destroyed ala Delacroix; the steppe dikenali; tanpa wajah tokoh terlihat",
+      "durasi": 9.038,
+      "gerak": "kamera",
+      "peran_ritme": "biasa",
+      "metode": "GEMINI-GENERATE",
+      "pengeksekusi": "kowalski-browser",
+      "label_layar": "AI generated",
+      "brief": "Panel Naiman Destroyed: And who was coming next? On the steppe, in 1204, Temujin turned on the Naiman — and destroyed them at Chakirma — gaya Delacroix, the steppe; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+      "aset_ref": "s56-v111-chakirmaut",
+      "benda_bergerak_utama": "crop Ken Burns pull_out atas still Naiman Destroyed",
+      "keadaan_awal_akhir": "skala 1.09 → 1.04, fokus [0.55, 0.45]",
+      "wav": "vo-v36/V111.wav",
+      "durasi_wav_dtk": 8.401,
+      "onset_s": 0.081,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 62.745,
+      "t_selesai_s": 71.783,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": {
+        "id": "ev_051",
+        "direktori": 35,
+        "sumber_baris": "V111",
+        "baris": [
+          "V111",
+          "V112",
+          "V113",
+          "V114"
+        ],
+        "ticker": "1204",
+        "tanggal_presisi": "tahun",
+        "tanggal_sumber": "direktori#35",
+        "keluarga": "E",
+        "mode": "panel",
+        "polity_pihak": [
+          "mongol-empire"
+        ],
+        "offset_s": 0.0,
+        "offset_sumber": "nol-kata-kunci-dtk",
+        "rel": {
+          "tanggal": "1204",
+          "teks": "Naiman Destroyed",
+          "keluarga": "E",
+          "kilas_balik": false,
+          "lompat_maju": false
+        },
+        "pendamping_dari": null,
+        "panel": {
+          "aset": "s56-v111-chakirmaut",
+          "judul": "Naiman Destroyed",
+          "teks": "1204: Temujin destroyed the Naiman at Chakirmaut; the steppe had one master.",
+          "mode": "fakta",
+          "status_teks": "kartu-fakta",
+          "sumber_baris": "V111",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.55,
+              0.45
+            ],
+            "jenis": "pull_out",
+            "skala": [
+              1.09,
+              1.04
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tampil_dtk": 33.1,
+          "tahan_dtk": 12.0,
+          "fase_peta_dtk": 21.1,
+          "digabung_ke": null,
+          "masuk_s": 62.626,
+          "masuk_s_aktual": 62.626,
+          "sinkron_keputusan": "normal",
+          "s7_geser_dtk": 0.0,
+          "tunggu_dtk": 0.0
+        }
+      },
+      "mt": {
+        "event": "ev_051",
+        "ketuk": "panel",
+        "panel": {
+          "judul": "Naiman Destroyed",
+          "teks": "1204: Temujin destroyed the Naiman at Chakirmaut; the steppe had one master.",
+          "mode": "fakta",
+          "sumber_baris": "V111",
+          "aset_ref": "s56-v111-chakirmaut",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.55,
+              0.45
+            ],
+            "jenis": "pull_out",
+            "skala": [
+              1.09,
+              1.04
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tahan_dtk": 12.0,
+          "fase_peta_dtk": 21.1
+        },
+        "ticker": "1204",
+        "rel": {
+          "aktif": "ev_051",
+          "tampil": [
+            "ev_049",
+            "ev_081",
+            "ev_050",
+            "ev_051"
+          ],
+          "keluarga": "E"
+        },
+        "polity_aktif": [
+          "mongol-empire"
+        ],
+        "border_tampak": [
+          "mongol-empire",
+          "great-jin",
+          "kara-khitans",
+          "western-xia",
+          "yenisei-kyrgyz"
+        ],
+        "k": {
+          "mongol-empire": 1,
+          "kingdom-of-france": 0.45,
+          "angevin-empire": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "wilayah",
+            "jenis": "wilayah",
+            "lokasi": "the steppe",
+            "tag": "THE STEPPE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "mulai_s": 62.626,
+          "gerak_durasi_s": 1.6,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": 1.4,
+          "transit_durasi_s": 1.4,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 1.0
+        },
+        "transisi": {
+          "panel_x": 210,
+          "cincin_denyut": true
+        },
+        "sfx_popup": true,
+        "wash_snapshot": {
+          "kingdom-of-france": 1206,
+          "angevin-empire": 1206
+        }
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "And who was coming next? On the steppe,",
+              "in 1204, Temujin turned on the Naiman —"
+            ],
+            "mulai_s": 62.826,
+            "selesai_s": 68.581,
+            "karakter_per_detik": 13.6
+          },
+          {
+            "teks": [
+              "and destroyed them at Chakirmaut."
+            ],
+            "mulai_s": 68.647,
+            "selesai_s": 71.146,
+            "karakter_per_detik": 13.2
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH010",
+      "baris": [
+        "V112"
+      ],
+      "bab": "II.4",
+      "teks": "Temujin commanded some sixty-six thousand men — and the coalition against him, led by the Naiman and joined by his old friend Jamukha, was larger still.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "Temujin commanded some sixty-six thousand men — and the coalition against him, led by the Naiman and joined by his old friend Jamukha, was larger still.",
+      "bukti_visual": "Peta v4 the steppe; panel Naiman Destroyed tetap tampil",
+      "durasi": 11.212,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di the steppe",
+      "keadaan_awal_akhir": "peta the steppe; panel Naiman Destroyed tetap tampil",
+      "wav": "vo-v36/V112.wav",
+      "durasi_wav_dtk": 10.575,
+      "onset_s": 0.098,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 71.783,
+      "t_selesai_s": 82.995,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "1204",
+        "rel": {
+          "aktif": "ev_051",
+          "tampil": [
+            "ev_049",
+            "ev_081",
+            "ev_050",
+            "ev_051"
+          ],
+          "keluarga": "E"
+        },
+        "polity_aktif": [
+          "mongol-empire"
+        ],
+        "border_tampak": [
+          "mongol-empire",
+          "great-jin",
+          "kara-khitans",
+          "western-xia",
+          "yenisei-kyrgyz"
+        ],
+        "k": {
+          "mongol-empire": 1,
+          "kingdom-of-france": 0.45,
+          "angevin-empire": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "wilayah",
+            "jenis": "wilayah",
+            "lokasi": "the steppe",
+            "tag": "THE STEPPE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "mulai_s": 71.783,
+          "gerak_durasi_s": 0.0,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false,
+        "wash_snapshot": {
+          "kingdom-of-france": 1206,
+          "angevin-empire": 1206
+        },
+        "nama_wajib": [
+          {
+            "jenis": "dinamis",
+            "nama": "Mongols",
+            "polity": "Mongols"
+          }
+        ]
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "Temujin commanded some sixty-six thousand",
+              "men — and the coalition against him,"
+            ],
+            "mulai_s": 71.881,
+            "selesai_s": 77.195,
+            "karakter_per_detik": 14.5
+          },
+          {
+            "teks": [
+              "led by the Naiman and joined",
+              "by his old friend Jamukha,"
+            ],
+            "mulai_s": 77.261,
+            "selesai_s": 81.087,
+            "karakter_per_detik": 14.1
+          },
+          {
+            "teks": [
+              "was larger still."
+            ],
+            "mulai_s": 81.153,
+            "selesai_s": 82.358,
+            "karakter_per_detik": 14.1
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH011",
+      "baris": [
+        "V113"
+      ],
+      "bab": "II.4",
+      "teks": "With the Kereit and the Naiman gone, the steppe had one master.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "With the Kereit and the Naiman gone, the steppe had one master.",
+      "bukti_visual": "Peta v4 the steppe; panel Naiman Destroyed tetap tampil",
+      "durasi": 5.734,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di the steppe",
+      "keadaan_awal_akhir": "peta the steppe; panel Naiman Destroyed tetap tampil",
+      "wav": "vo-v36/V113.wav",
+      "durasi_wav_dtk": 5.097,
+      "onset_s": 0.1,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 82.995,
+      "t_selesai_s": 88.729,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "1204",
+        "rel": {
+          "aktif": "ev_051",
+          "tampil": [
+            "ev_049",
+            "ev_081",
+            "ev_050",
+            "ev_051"
+          ],
+          "keluarga": "E"
+        },
+        "polity_aktif": [
+          "mongol-empire"
+        ],
+        "border_tampak": [
+          "mongol-empire",
+          "great-jin",
+          "kara-khitans",
+          "western-xia",
+          "yenisei-kyrgyz"
+        ],
+        "k": {
+          "mongol-empire": 1,
+          "kingdom-of-france": 0.45,
+          "angevin-empire": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "wilayah",
+            "jenis": "wilayah",
+            "lokasi": "the steppe",
+            "tag": "THE STEPPE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "mulai_s": 82.995,
+          "gerak_durasi_s": 0.0,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false,
+        "wash_snapshot": {
+          "kingdom-of-france": 1206,
+          "angevin-empire": 1206
+        }
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "With the Kereit and the Naiman gone,",
+              "the steppe had one master."
+            ],
+            "mulai_s": 83.095,
+            "selesai_s": 88.092,
+            "karakter_per_detik": 12.4
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH012",
+      "baris": [
+        "V114"
+      ],
+      "bab": "II.4",
+      "teks": "No European map had ever shown his name — and none would for years.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "No European map had ever shown his name — and none would for years.",
+      "bukti_visual": "Peta v4 the steppe; panel Naiman Destroyed tetap tampil",
+      "durasi": 5.864,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di the steppe",
+      "keadaan_awal_akhir": "peta the steppe; panel Naiman Destroyed tetap tampil",
+      "wav": "vo-v36/V114.wav",
+      "durasi_wav_dtk": 5.227,
+      "onset_s": 0.082,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 88.729,
+      "t_selesai_s": 94.593,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "1204",
+        "rel": {
+          "aktif": "ev_051",
+          "tampil": [
+            "ev_049",
+            "ev_081",
+            "ev_050",
+            "ev_051"
+          ],
+          "keluarga": "E"
+        },
+        "polity_aktif": [
+          "mongol-empire"
+        ],
+        "border_tampak": [
+          "mongol-empire",
+          "great-jin",
+          "kara-khitans",
+          "western-xia",
+          "yenisei-kyrgyz"
+        ],
+        "k": {
+          "mongol-empire": 1,
+          "kingdom-of-france": 0.45,
+          "angevin-empire": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "wilayah",
+            "jenis": "wilayah",
+            "lokasi": "the steppe",
+            "tag": "THE STEPPE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "mulai_s": 88.729,
+          "gerak_durasi_s": 0.0,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false,
+        "wash_snapshot": {
+          "kingdom-of-france": 1206,
+          "angevin-empire": 1206
+        }
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "No European map had ever shown his name —",
+              "and none would for years."
+            ],
+            "mulai_s": 88.811,
+            "selesai_s": 93.956,
+            "karakter_per_detik": 12.8
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH013",
+      "baris": [
+        "V115"
+      ],
+      "bab": "II.5",
+      "teks": "Not every conqueror was rising. Far to the south-west, that same year, 1204, the Ghurid sultan Muhammad had pushed north to Andkhud, near the Oxus river — and there, his army was destroyed.",
+      "jenis_beat": "ADEGAN",
+      "kelas": "ILUSTRASI-GENERATE",
+      "rute": "generate",
+      "klaim_narasi": "Not every conqueror was rising. Far to the south-west, that same year, 1204, the Ghurid sultan Muhammad had pushed north to Andkhud, near the Oxus river — and there, his army was destroyed.",
+      "bukti_visual": "Still panel Andkhud ala Delacroix; Andkhud dikenali; tanpa wajah tokoh terlihat",
+      "durasi": 17.021,
+      "gerak": "kamera",
+      "peran_ritme": "biasa",
+      "metode": "GEMINI-GENERATE",
+      "pengeksekusi": "kowalski-browser",
+      "label_layar": "AI generated",
+      "brief": "Panel Andkhud: Not every conqueror was rising. Far to the south-west, that same year, 1204, the Ghurid sultan Muhammad had pu — gaya Delacroix, Andkhud; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+      "aset_ref": "s57-v115-andkhud",
+      "benda_bergerak_utama": "crop Ken Burns pan_atas atas still Andkhud",
+      "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.55]",
+      "wav": "vo-v36/V115.wav",
+      "durasi_wav_dtk": 15.184,
+      "onset_s": 0.095,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 94.593,
+      "t_selesai_s": 111.614,
+      "jeda_pra_vo_dtk": 1.2,
+      "event": {
+        "id": "ev_052",
+        "direktori": 32,
+        "sumber_baris": "V115",
+        "baris": [
+          "V115",
+          "V116",
+          "V117",
+          "V118",
+          "V119",
+          "V118a"
+        ],
+        "ticker": "1204",
+        "tanggal_presisi": "tahun",
+        "tanggal_sumber": "direktori#32",
+        "keluarga": "D",
+        "mode": "panel",
+        "polity_pihak": [
+          "ghurid-dynasty",
+          "khwarezmid-empire",
+          "kara-khitans"
+        ],
+        "offset_s": 0.0,
+        "offset_sumber": "nol-kata-kunci-dtk",
+        "rel": {
+          "tanggal": "1204",
+          "teks": "Andkhud",
+          "keluarga": "D",
+          "kilas_balik": false,
+          "lompat_maju": false
+        },
+        "pendamping_dari": null,
+        "panel": {
+          "aset": "s57-v115-andkhud",
+          "judul": "Andkhud",
+          "teks": "1204: Khwarezm and Qara Khitai destroyed the Ghurid army; Khurasan was lost.",
+          "mode": "fakta",
+          "status_teks": "kartu-fakta",
+          "sumber_baris": "V115",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.55
+            ],
+            "jenis": "pan_atas",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tampil_dtk": 57.9,
+          "tahan_dtk": 12.0,
+          "fase_peta_dtk": 45.9,
+          "digabung_ke": null,
+          "masuk_s": 95.688,
+          "masuk_s_aktual": 95.688,
+          "sinkron_keputusan": "normal",
+          "s7_geser_dtk": 0.0,
+          "tunggu_dtk": 0.0
+        }
+      },
+      "mt": {
+        "event": "ev_052",
+        "ketuk": "panel",
+        "panel": {
+          "judul": "Andkhud",
+          "teks": "1204: Khwarezm and Qara Khitai destroyed the Ghurid army; Khurasan was lost.",
+          "mode": "fakta",
+          "sumber_baris": "V115",
+          "aset_ref": "s57-v115-andkhud",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.55
+            ],
+            "jenis": "pan_atas",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tahan_dtk": 12.0,
+          "fase_peta_dtk": 45.9
+        },
+        "ticker": "1204",
+        "rel": {
+          "aktif": "ev_052",
+          "tampil": [
+            "ev_049",
+            "ev_081",
+            "ev_050",
+            "ev_051",
+            "ev_052"
+          ],
+          "keluarga": "D"
+        },
+        "polity_aktif": [
+          "ghurid-dynasty",
+          "khwarezmid-empire"
+        ],
+        "border_tampak": [
+          "ghurid-dynasty",
+          "chandela-kingdom",
+          "chaulukya-dynasty",
+          "kara-khitans",
+          "kashmir",
+          "khwarezmid-empire",
+          "lohara-dynasty",
+          "nabhani-dynasty",
+          "paramara-dynasty",
+          "sena-dynasty",
+          "tibetans",
+          "abbasid-caliphate",
+          "kimek-kipchak-confederation",
+          "uyunid-emirate",
+          "zengid-dynasty"
+        ],
+        "k": {
+          "ghurid-dynasty": 1,
+          "khwarezmid-empire": 1,
+          "mongol-empire": 0.45
+        },
+        "wash": {
+          "mulai_s": 94.593,
+          "durasi_dtk": 0.9
+        },
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "battle",
+            "lokasi": "Andkhud",
+            "tag": "ANDKHUD",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "mulai_s": 94.593,
+          "gerak_durasi_s": 1.1,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": true
+        },
+        "sfx_popup": true,
+        "nama_wajib": [
+          {
+            "jenis": "tag",
+            "nama": "Andkhud",
+            "tag": "ANDKHUD"
+          }
+        ]
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "Not every conqueror was rising.",
+              "Far to the south-west,",
+              "that same year, 1204, the"
+            ],
+            "mulai_s": 95.888,
+            "selesai_s": 102.345,
+            "karakter_per_detik": 12.1
+          },
+          {
+            "teks": [
+              "Ghurid sultan Muhammad",
+              "had pushed north to Andkhud,",
+              "near the Oxus river — and there,"
+            ],
+            "mulai_s": 102.411,
+            "selesai_s": 109.031,
+            "karakter_per_detik": 12.4
+          },
+          {
+            "teks": [
+              "his army was destroyed."
+            ],
+            "mulai_s": 109.097,
+            "selesai_s": 110.977,
+            "karakter_per_detik": 12.2
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null,
+      "jeda_alasan": "transit_z"
+    },
+    {
+      "id": "SH014",
+      "baris": [
+        "V116"
+      ],
+      "bab": "II.5",
+      "teks": "Two enemies struck together — Khwarezm from the west, and from the east the Qara Khitai, an empire beyond the Oxus.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "Two enemies struck together — Khwarezm from the west, and from the east the Qara Khitai, an empire beyond the Oxus.",
+      "bukti_visual": "Peta v4 Andkhud; panel Andkhud tetap tampil",
+      "durasi": 9.56,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di Andkhud",
+      "keadaan_awal_akhir": "peta Andkhud; panel Andkhud tetap tampil",
+      "wav": "vo-v36/V116.wav",
+      "durasi_wav_dtk": 8.923,
+      "onset_s": 0.067,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 111.614,
+      "t_selesai_s": 121.174,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "1204",
+        "rel": {
+          "aktif": "ev_052",
+          "tampil": [
+            "ev_049",
+            "ev_081",
+            "ev_050",
+            "ev_051",
+            "ev_052"
+          ],
+          "keluarga": "D"
+        },
+        "polity_aktif": [
+          "ghurid-dynasty",
+          "khwarezmid-empire",
+          "kara-khitans"
+        ],
+        "border_tampak": [
+          "ghurid-dynasty",
+          "chandela-kingdom",
+          "chaulukya-dynasty",
+          "kara-khitans",
+          "kashmir",
+          "khwarezmid-empire",
+          "lohara-dynasty",
+          "nabhani-dynasty",
+          "paramara-dynasty",
+          "sena-dynasty",
+          "tibetans",
+          "abbasid-caliphate",
+          "kimek-kipchak-confederation",
+          "uyunid-emirate",
+          "zengid-dynasty",
+          "mongol-empire",
+          "western-xia"
+        ],
+        "k": {
+          "ghurid-dynasty": 1,
+          "khwarezmid-empire": 1,
+          "mongol-empire": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "battle",
+            "lokasi": "Andkhud",
+            "tag": "ANDKHUD",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "mulai_s": 111.614,
+          "gerak_durasi_s": 0.0,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "Two enemies struck together —",
+              "Khwarezm from the west,"
+            ],
+            "mulai_s": 111.681,
+            "selesai_s": 115.676,
+            "karakter_per_detik": 13.0
+          },
+          {
+            "teks": [
+              "and from the east the Qara Khitai,",
+              "an empire beyond the Oxus."
+            ],
+            "mulai_s": 115.742,
+            "selesai_s": 120.537,
+            "karakter_per_detik": 12.5
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH015",
+      "baris": [
+        "V117"
+      ],
+      "bab": "II.5",
+      "teks": "The Ghurids lost Khurasan — the road between Persia and India.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "The Ghurids lost Khurasan — the road between Persia and India.",
+      "bukti_visual": "Peta v4 Andkhud; panel Andkhud tetap tampil",
+      "durasi": 5.69,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di Andkhud",
+      "keadaan_awal_akhir": "peta Andkhud; panel Andkhud tetap tampil",
+      "wav": "vo-v36/V117.wav",
+      "durasi_wav_dtk": 5.053,
+      "onset_s": 0.082,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 121.174,
+      "t_selesai_s": 126.864,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "1204",
+        "rel": {
+          "aktif": "ev_052",
+          "tampil": [
+            "ev_049",
+            "ev_081",
+            "ev_050",
+            "ev_051",
+            "ev_052"
+          ],
+          "keluarga": "D"
+        },
+        "polity_aktif": [
+          "ghurid-dynasty",
+          "khwarezmid-empire"
+        ],
+        "border_tampak": [
+          "ghurid-dynasty",
+          "chandela-kingdom",
+          "chaulukya-dynasty",
+          "kara-khitans",
+          "kashmir",
+          "khwarezmid-empire",
+          "lohara-dynasty",
+          "nabhani-dynasty",
+          "paramara-dynasty",
+          "sena-dynasty",
+          "tibetans",
+          "abbasid-caliphate",
+          "kimek-kipchak-confederation",
+          "uyunid-emirate",
+          "zengid-dynasty"
+        ],
+        "k": {
+          "ghurid-dynasty": 1,
+          "khwarezmid-empire": 1,
+          "mongol-empire": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "battle",
+            "lokasi": "Andkhud",
+            "tag": "ANDKHUD",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "mulai_s": 121.174,
+          "gerak_durasi_s": 0.0,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false,
+        "wash_snapshot": {
+          "ghurid-dynasty": 1206
+        }
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "The Ghurids lost Khurasan —",
+              "the road between Persia and India."
+            ],
+            "mulai_s": 121.256,
+            "selesai_s": 126.227,
+            "karakter_per_detik": 12.3
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH016",
+      "baris": [
+        "V118"
+      ],
+      "bab": "II.5",
+      "teks": "The road was closed. The empire that joined two worlds was broken.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "The road was closed. The empire that joined two worlds was broken.",
+      "bukti_visual": "Peta v4 Andkhud; panel Andkhud tetap tampil",
+      "durasi": 5.908,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di Andkhud",
+      "keadaan_awal_akhir": "peta Andkhud; panel Andkhud tetap tampil",
+      "wav": "vo-v36/V118.wav",
+      "durasi_wav_dtk": 5.271,
+      "onset_s": 0.096,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 126.864,
+      "t_selesai_s": 132.772,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "1204",
+        "rel": {
+          "aktif": "ev_052",
+          "tampil": [
+            "ev_049",
+            "ev_081",
+            "ev_050",
+            "ev_051",
+            "ev_052"
+          ],
+          "keluarga": "D"
+        },
+        "polity_aktif": [
+          "ghurid-dynasty",
+          "khwarezmid-empire"
+        ],
+        "border_tampak": [
+          "ghurid-dynasty",
+          "chandela-kingdom",
+          "chaulukya-dynasty",
+          "kara-khitans",
+          "kashmir",
+          "khwarezmid-empire",
+          "lohara-dynasty",
+          "nabhani-dynasty",
+          "paramara-dynasty",
+          "sena-dynasty",
+          "tibetans",
+          "abbasid-caliphate",
+          "kimek-kipchak-confederation",
+          "uyunid-emirate",
+          "zengid-dynasty"
+        ],
+        "k": {
+          "ghurid-dynasty": 1,
+          "khwarezmid-empire": 1,
+          "mongol-empire": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "battle",
+            "lokasi": "Andkhud",
+            "tag": "ANDKHUD",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "mulai_s": 126.864,
+          "gerak_durasi_s": 0.0,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false,
+        "wash_snapshot": {
+          "ghurid-dynasty": 1206
+        }
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "The road was closed. The empire",
+              "that joined two worlds was broken."
+            ],
+            "mulai_s": 126.96,
+            "selesai_s": 132.135,
+            "karakter_per_detik": 12.6
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH017",
+      "baris": [
+        "V119"
+      ],
+      "bab": "II.5",
+      "teks": "But Muhammad's generals still held northern India — among them Qutb al-Din Aibak, who would one day build a sultanate there.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "But Muhammad's generals still held northern India — among them Qutb al-Din Aibak, who would one day build a sultanate there.",
+      "bukti_visual": "Peta v4 Andkhud; panel Andkhud tetap tampil",
+      "durasi": 9.647,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di Andkhud",
+      "keadaan_awal_akhir": "peta Andkhud; panel Andkhud tetap tampil",
+      "wav": "vo-v36/V119.wav",
+      "durasi_wav_dtk": 9.01,
+      "onset_s": 0.083,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 132.772,
+      "t_selesai_s": 142.419,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "1204",
+        "rel": {
+          "aktif": "ev_052",
+          "tampil": [
+            "ev_049",
+            "ev_081",
+            "ev_050",
+            "ev_051",
+            "ev_052"
+          ],
+          "keluarga": "D"
+        },
+        "polity_aktif": [
+          "ghurid-dynasty",
+          "khwarezmid-empire"
+        ],
+        "border_tampak": [
+          "ghurid-dynasty",
+          "chandela-kingdom",
+          "chaulukya-dynasty",
+          "kara-khitans",
+          "kashmir",
+          "khwarezmid-empire",
+          "lohara-dynasty",
+          "nabhani-dynasty",
+          "paramara-dynasty",
+          "sena-dynasty",
+          "tibetans",
+          "abbasid-caliphate",
+          "kimek-kipchak-confederation",
+          "uyunid-emirate",
+          "zengid-dynasty"
+        ],
+        "k": {
+          "ghurid-dynasty": 1,
+          "khwarezmid-empire": 1,
+          "mongol-empire": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "battle",
+            "lokasi": "Andkhud",
+            "tag": "ANDKHUD",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "mulai_s": 132.772,
+          "gerak_durasi_s": 0.0,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false,
+        "wash_snapshot": {
+          "ghurid-dynasty": 1206
+        }
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "But Muhammad's generals",
+              "still held northern India —"
+            ],
+            "mulai_s": 132.855,
+            "selesai_s": 136.429,
+            "karakter_per_detik": 14.0
+          },
+          {
+            "teks": [
+              "among them Qutb al-Din Aibak,",
+              "who would one day build a sultanate there."
+            ],
+            "mulai_s": 136.495,
+            "selesai_s": 141.782,
+            "karakter_per_detik": 13.4
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH018",
+      "baris": [
+        "V118a"
+      ],
+      "bab": "II.5",
+      "teks": "Khwarezm had won at Andkhud. Fifteen years later, between 1219 and 1221, the Mongols of Genghis Khan would destroy its empire.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "Khwarezm had won at Andkhud. Fifteen years later, between 1219 and 1221, the Mongols of Genghis Khan would destroy its empire.",
+      "bukti_visual": "Peta v4 Andkhud; panel Andkhud tetap tampil",
+      "durasi": 11.255,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di Andkhud",
+      "keadaan_awal_akhir": "peta Andkhud; panel Andkhud tetap tampil",
+      "wav": "vo-v36/V118a.wav",
+      "durasi_wav_dtk": 10.618,
+      "onset_s": 1.709,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 142.419,
+      "t_selesai_s": 153.674,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "1204",
+        "rel": {
+          "aktif": "ev_052",
+          "tampil": [
+            "ev_049",
+            "ev_081",
+            "ev_050",
+            "ev_051",
+            "ev_052"
+          ],
+          "keluarga": "D"
+        },
+        "polity_aktif": [
+          "ghurid-dynasty",
+          "khwarezmid-empire"
+        ],
+        "border_tampak": [
+          "ghurid-dynasty",
+          "chandela-kingdom",
+          "chaulukya-dynasty",
+          "kara-khitans",
+          "kashmir",
+          "khwarezmid-empire",
+          "lohara-dynasty",
+          "nabhani-dynasty",
+          "paramara-dynasty",
+          "sena-dynasty",
+          "tibetans",
+          "abbasid-caliphate",
+          "kimek-kipchak-confederation",
+          "uyunid-emirate",
+          "zengid-dynasty"
+        ],
+        "k": {
+          "ghurid-dynasty": 1,
+          "khwarezmid-empire": 1,
+          "mongol-empire": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "battle",
+            "lokasi": "Andkhud",
+            "tag": "ANDKHUD",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "mulai_s": 142.419,
+          "gerak_durasi_s": 0.0,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false,
+        "wash_snapshot": {
+          "ghurid-dynasty": 1206
+        },
+        "pudar": [
+          {
+            "slug": "khwarezmid-empire",
+            "tag": "ANDKHUD",
+            "kata": "destroy",
+            "durasi_dtk": 0.5,
+            "alasan": "VO 'would destroy its empire': wash Khwarezm turun di kata destroy (vonis Opus); tag Andkhud ikut faktor pudar builder. Durasi 1.8->0.5 dtk 2026-12-13 (vonis Opus B: pudar lama mulai 0.53 dtk sebelum SH018 habis; kini selesai 153.645 di dalam shot).",
+            "mulai_s": 153.145
+          }
+        ]
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "Khwarezm had won at Andkhud. Fifteen",
+              "years later, between 1219 and 1221, the"
+            ],
+            "mulai_s": 144.128,
+            "selesai_s": 149.52,
+            "karakter_per_detik": 13.9
+          },
+          {
+            "teks": [
+              "Mongols of Genghis Khan",
+              "would destroy its empire."
+            ],
+            "mulai_s": 149.586,
+            "selesai_s": 153.037,
+            "karakter_per_detik": 13.9
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH019",
+      "baris": [
+        "V130"
+      ],
+      "bab": "II.6",
+      "teks": "At the end of 1204, Moses Maimonides died in Egypt — in the city the crusade never reached.",
+      "jenis_beat": "TOKOH",
+      "kelas": "ILUSTRASI-GENERATE",
+      "rute": "generate",
+      "klaim_narasi": "At the end of 1204, Moses Maimonides died in Egypt — in the city the crusade never reached.",
+      "bukti_visual": "Still panel Maimonides Dies ala Delacroix; Fustat dikenali; tanpa wajah tokoh terlihat",
+      "durasi": 8.342,
+      "gerak": "kamera",
+      "peran_ritme": "biasa",
+      "metode": "GEMINI-GENERATE",
+      "pengeksekusi": "kowalski-browser",
+      "label_layar": "AI generated",
+      "brief": "Panel Maimonides Dies: At the end of 1204, Moses Maimonides died in Egypt — in the city the crusade never reached. — gaya Delacroix, Fustat; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+      "aset_ref": "s70-v133-maimonides-tiberias",
+      "benda_bergerak_utama": "crop Ken Burns push_in atas still Maimonides Dies",
+      "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.45]",
+      "wav": "vo-v36/V130.wav",
+      "durasi_wav_dtk": 7.705,
+      "onset_s": 0.082,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 153.674,
+      "t_selesai_s": 162.016,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": {
+        "id": "ev_053",
+        "direktori": 40,
+        "sumber_baris": "V130",
+        "baris": [
+          "V130",
+          "V131",
+          "V132",
+          "V134",
+          "V134a",
+          "V135"
+        ],
+        "ticker": "Dec 1204",
+        "tanggal_presisi": "bulan",
+        "tanggal_sumber": "direktori#40",
+        "keluarga": "G",
+        "mode": "panel",
+        "polity_pihak": [
+          "ayyubid-sultanate"
+        ],
+        "offset_s": 0.0,
+        "offset_sumber": "nol-kata-kunci-dtk",
+        "rel": {
+          "tanggal": "Dec 1204",
+          "teks": "Maimonides Dies",
+          "keluarga": "G",
+          "kilas_balik": false,
+          "lompat_maju": false
+        },
+        "pendamping_dari": null,
+        "panel": {
+          "aset": "s70-v133-maimonides-tiberias",
+          "judul": "Maimonides Dies",
+          "teks": "December 1204: Maimonides died at Fustat; he was buried at Tiberias.",
+          "mode": "fakta",
+          "status_teks": "kartu-fakta",
+          "sumber_baris": "V130",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.45
+            ],
+            "jenis": "push_in",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tampil_dtk": 51.7,
+          "tahan_dtk": 12.0,
+          "fase_peta_dtk": 39.7,
+          "digabung_ke": null,
+          "masuk_s": 153.556,
+          "masuk_s_aktual": 153.556,
+          "sinkron_keputusan": "normal",
+          "s7_geser_dtk": 0.0,
+          "tunggu_dtk": 0.0
+        }
+      },
+      "mt": {
+        "event": "ev_053",
+        "ketuk": "panel",
+        "panel": {
+          "judul": "Maimonides Dies",
+          "teks": "December 1204: Maimonides died at Fustat; he was buried at Tiberias.",
+          "mode": "fakta",
+          "sumber_baris": "V130",
+          "aset_ref": "s70-v133-maimonides-tiberias",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.45
+            ],
+            "jenis": "push_in",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tahan_dtk": 12.0,
+          "fase_peta_dtk": 39.7
+        },
+        "ticker": "Dec 1204",
+        "rel": {
+          "aktif": "ev_053",
+          "tampil": [
+            "ev_049",
+            "ev_081",
+            "ev_050",
+            "ev_051",
+            "ev_052",
+            "ev_053"
+          ],
+          "keluarga": "G"
+        },
+        "polity_aktif": [
+          "ayyubid-sultanate"
+        ],
+        "border_tampak": [
+          "ayyubid-sultanate",
+          "almohad-caliphate",
+          "armenian-kingdom-of-cilicia",
+          "county-of-tripoli",
+          "kingdom-of-jerusalem",
+          "makuria",
+          "principality-of-antioch",
+          "sultanate-of-rum",
+          "zengid-dynasty"
+        ],
+        "k": {
+          "ayyubid-sultanate": 1,
+          "ghurid-dynasty": 0.45,
+          "khwarezmid-empire": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "Fustat",
+            "tag": "FUSTAT",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "mulai_s": 153.556,
+          "gerak_durasi_s": 0.95,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0
+        },
+        "transisi": {
+          "panel_x": 210,
+          "cincin_denyut": true
+        },
+        "sfx_popup": true,
+        "wash_snapshot": {
+          "ghurid-dynasty": 1206
+        }
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "At the end of 1204,",
+              "Moses Maimonides died in Egypt —"
+            ],
+            "mulai_s": 153.756,
+            "selesai_s": 158.012,
+            "karakter_per_detik": 12.0
+          },
+          {
+            "teks": [
+              "in the city the crusade never reached."
+            ],
+            "mulai_s": 158.078,
+            "selesai_s": 161.379,
+            "karakter_per_detik": 11.5
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH020",
+      "baris": [
+        "V131"
+      ],
+      "bab": "II.6",
+      "teks": "His own signature survives — in a copy of the Mishneh Torah made in his lifetime.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "His own signature survives — in a copy of the Mishneh Torah made in his lifetime.",
+      "bukti_visual": "Peta v4 Fustat; panel Maimonides Dies tetap tampil",
+      "durasi": 6.429,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di Fustat",
+      "keadaan_awal_akhir": "peta Fustat; panel Maimonides Dies tetap tampil",
+      "wav": "vo-v36/V131.wav",
+      "durasi_wav_dtk": 5.792,
+      "onset_s": 0.096,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 162.016,
+      "t_selesai_s": 168.445,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "Dec 1204",
+        "rel": {
+          "aktif": "ev_053",
+          "tampil": [
+            "ev_049",
+            "ev_081",
+            "ev_050",
+            "ev_051",
+            "ev_052",
+            "ev_053"
+          ],
+          "keluarga": "G"
+        },
+        "polity_aktif": [
+          "ayyubid-sultanate"
+        ],
+        "border_tampak": [
+          "ayyubid-sultanate",
+          "almohad-caliphate",
+          "armenian-kingdom-of-cilicia",
+          "county-of-tripoli",
+          "kingdom-of-jerusalem",
+          "makuria",
+          "principality-of-antioch",
+          "sultanate-of-rum",
+          "zengid-dynasty"
+        ],
+        "k": {
+          "ayyubid-sultanate": 1,
+          "ghurid-dynasty": 0.45,
+          "khwarezmid-empire": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "Fustat",
+            "tag": "FUSTAT",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "mulai_s": 162.016,
+          "gerak_durasi_s": 0.0,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false,
+        "wash_snapshot": {
+          "ghurid-dynasty": 1206
+        }
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "His own signature survives — in a copy",
+              "of the Mishneh Torah made in his lifetime."
+            ],
+            "mulai_s": 162.112,
+            "selesai_s": 167.808,
+            "karakter_per_detik": 14.0
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH021",
+      "baris": [
+        "V132"
+      ],
+      "bab": "II.6",
+      "teks": "In his own hand, he wrote: 'It has been corrected from my own book. I am Moses son of Rabbi Maimon, of blessed memory.'",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "In his own hand, he wrote: 'It has been corrected from my own book. I am Moses son of Rabbi Maimon, of blessed memory.'",
+      "bukti_visual": "Peta v4 Fustat; panel Maimonides Dies tetap tampil",
+      "durasi": 9.908,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di Fustat",
+      "keadaan_awal_akhir": "peta Fustat; panel Maimonides Dies tetap tampil",
+      "wav": "vo-v36/V132.wav",
+      "durasi_wav_dtk": 9.271,
+      "onset_s": 0.115,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 168.445,
+      "t_selesai_s": 178.353,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "Dec 1204",
+        "rel": {
+          "aktif": "ev_053",
+          "tampil": [
+            "ev_049",
+            "ev_081",
+            "ev_050",
+            "ev_051",
+            "ev_052",
+            "ev_053"
+          ],
+          "keluarga": "G"
+        },
+        "polity_aktif": [
+          "ayyubid-sultanate"
+        ],
+        "border_tampak": [
+          "ayyubid-sultanate",
+          "almohad-caliphate",
+          "armenian-kingdom-of-cilicia",
+          "county-of-tripoli",
+          "kingdom-of-jerusalem",
+          "makuria",
+          "principality-of-antioch",
+          "sultanate-of-rum",
+          "zengid-dynasty"
+        ],
+        "k": {
+          "ayyubid-sultanate": 1,
+          "ghurid-dynasty": 0.45,
+          "khwarezmid-empire": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "Fustat",
+            "tag": "FUSTAT",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "mulai_s": 168.445,
+          "gerak_durasi_s": 0.0,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false,
+        "wash_snapshot": {
+          "ghurid-dynasty": 1206
+        }
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "In his own hand, he wrote:",
+              "'It has been corrected",
+              "from my own book. I am Moses son"
+            ],
+            "mulai_s": 168.56,
+            "selesai_s": 174.853,
+            "karakter_per_detik": 12.7
+          },
+          {
+            "teks": [
+              "of Rabbi Maimon, of blessed memory.'"
+            ],
+            "mulai_s": 174.919,
+            "selesai_s": 177.716,
+            "karakter_per_detik": 12.9
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH022",
+      "baris": [
+        "V134"
+      ],
+      "bab": "II.6",
+      "teks": "The exile from Spain was buried in Tiberias — on the shore of the Sea of Galilee.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "The exile from Spain was buried in Tiberias — on the shore of the Sea of Galilee.",
+      "bukti_visual": "Peta v4 Tiberias; panel Maimonides Dies tetap tampil",
+      "durasi": 6.908,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di Fustat",
+      "keadaan_awal_akhir": "peta Fustat; panel Maimonides Dies tetap tampil",
+      "wav": "vo-v36/V134.wav",
+      "durasi_wav_dtk": 6.271,
+      "onset_s": 0.091,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 178.353,
+      "t_selesai_s": 185.261,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "Dec 1204",
+        "rel": {
+          "aktif": "ev_053",
+          "tampil": [
+            "ev_049",
+            "ev_081",
+            "ev_050",
+            "ev_051",
+            "ev_052",
+            "ev_053"
+          ],
+          "keluarga": "G"
+        },
+        "polity_aktif": [
+          "ayyubid-sultanate"
+        ],
+        "border_tampak": [
+          "ayyubid-sultanate",
+          "almohad-caliphate",
+          "armenian-kingdom-of-cilicia",
+          "county-of-tripoli",
+          "kingdom-of-jerusalem",
+          "makuria",
+          "principality-of-antioch",
+          "sultanate-of-rum",
+          "zengid-dynasty"
+        ],
+        "k": {
+          "ayyubid-sultanate": 1,
+          "ghurid-dynasty": 0.45,
+          "khwarezmid-empire": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "city",
+            "lokasi": "Tiberias",
+            "tag": "TIBERIAS",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "mulai_s": 178.353,
+          "gerak_durasi_s": 0.0,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false,
+        "wash_snapshot": {
+          "ghurid-dynasty": 1206
+        },
+        "nama_wajib": [
+          {
+            "jenis": "tag",
+            "nama": "Tiberias",
+            "tag": "TIBERIAS"
+          }
+        ]
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "The exile from Spain",
+              "was buried in Tiberias —"
+            ],
+            "mulai_s": 178.444,
+            "selesai_s": 181.779,
+            "karakter_per_detik": 13.2
+          },
+          {
+            "teks": [
+              "on the shore of the Sea of Galilee."
+            ],
+            "mulai_s": 181.845,
+            "selesai_s": 184.624,
+            "karakter_per_detik": 12.6
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH023",
+      "baris": [
+        "V134a"
+      ],
+      "bab": "II.2",
+      "teks": "Fourteen years later, another crusade did land in Egypt — and by 1221, it too had failed. But as 1204 ended, no one could know that.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "Fourteen years later, another crusade did land in Egypt — and by 1221, it too had failed. But as 1204 ended, no one could know that.",
+      "bukti_visual": "Peta v4 Fustat; panel Maimonides Dies tetap tampil",
+      "durasi": 11.212,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "crop Ken Burns push_in atas still Baldwin Chosen",
+      "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.45]",
+      "wav": "vo-v36/V134a.wav",
+      "durasi_wav_dtk": 10.575,
+      "onset_s": 0.0,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 185.261,
+      "t_selesai_s": 196.473,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "Dec 1204",
+        "rel": {
+          "aktif": "ev_053",
+          "tampil": [
+            "ev_049",
+            "ev_081",
+            "ev_050",
+            "ev_051",
+            "ev_052",
+            "ev_053"
+          ],
+          "keluarga": "G"
+        },
+        "polity_aktif": [
+          "ayyubid-sultanate"
+        ],
+        "border_tampak": [
+          "ayyubid-sultanate",
+          "almohad-caliphate",
+          "armenian-kingdom-of-cilicia",
+          "county-of-tripoli",
+          "kingdom-of-jerusalem",
+          "makuria",
+          "principality-of-antioch",
+          "sultanate-of-rum",
+          "zengid-dynasty"
+        ],
+        "k": {
+          "ayyubid-sultanate": 1,
+          "ghurid-dynasty": 0.45,
+          "khwarezmid-empire": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "Fustat",
+            "tag": "FUSTAT",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [
+          {
+            "ev": "ev_081",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_049",
+            "lokasi": "Constantinople",
+            "tipe": "titik",
+            "tag": "CONSTANTINOPLE",
+            "ukuran_px": 14,
+            "k": 0.45
+          }
+        ],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "mulai_s": 185.261,
+          "gerak_durasi_s": 0.0,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false,
+        "wash_snapshot": {
+          "ghurid-dynasty": 1206
+        }
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "Fourteen years later,",
+              "another crusade did land in Egypt —"
+            ],
+            "mulai_s": 185.261,
+            "selesai_s": 189.729,
+            "karakter_per_detik": 12.5
+          },
+          {
+            "teks": [
+              "and by 1221, it too had failed.",
+              "But as 1204 ended, no one could know that."
+            ],
+            "mulai_s": 189.795,
+            "selesai_s": 195.836,
+            "karakter_per_detik": 12.1
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH024",
+      "baris": [
+        "V135"
+      ],
+      "bab": "II.6",
+      "teks": "One year — and the world had changed at Constantinople, in Normandy, on the steppe, and near the Oxus.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "One year — and the world had changed at Constantinople, in Normandy, on the steppe, and near the Oxus.",
+      "bukti_visual": "Peta v4 Fustat; panel Maimonides Dies tetap tampil",
+      "durasi": 8.762,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di Fustat",
+      "keadaan_awal_akhir": "peta Fustat; panel Maimonides Dies tetap tampil",
+      "wav": "vo-v36/V135.wav",
+      "durasi_wav_dtk": 7.488,
+      "onset_s": 0.079,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 196.473,
+      "t_selesai_s": 205.235,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "Dec 1204",
+        "rel": {
+          "aktif": "ev_053",
+          "tampil": [
+            "ev_049",
+            "ev_081",
+            "ev_050",
+            "ev_051",
+            "ev_052",
+            "ev_053"
+          ],
+          "keluarga": "G"
+        },
+        "polity_aktif": [
+          "ayyubid-sultanate"
+        ],
+        "border_tampak": [
+          "ayyubid-sultanate",
+          "almohad-caliphate",
+          "armenian-kingdom-of-cilicia",
+          "county-of-tripoli",
+          "kingdom-of-jerusalem",
+          "makuria",
+          "principality-of-antioch",
+          "sultanate-of-rum",
+          "zengid-dynasty"
+        ],
+        "k": {
+          "ayyubid-sultanate": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "Fustat",
+            "tag": "FUSTAT",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "mulai_s": 196.473,
+          "gerak_durasi_s": 0.0,
+          "easing": "sine_in_out",
+          "drift_pct_per_dtk": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false,
+        "wash_snapshot": {
+          "ghurid-dynasty": 1206
+        }
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "One year — and the world had changed",
+              "at Constantinople, in Normandy,"
+            ],
+            "mulai_s": 196.552,
+            "selesai_s": 201.422,
+            "karakter_per_detik": 13.8
+          },
+          {
+            "teks": [
+              "on the steppe, and near the Oxus."
+            ],
+            "mulai_s": 201.488,
+            "selesai_s": 203.961,
+            "karakter_per_detik": 13.3
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    }
+  ],
+  "tag_tanpa_vo": [],
+  "skema_catatan": [
+    "v3.6 2026-12-12: V098a+V134+V134a vo-v3.6, V106+V111 klausa jembatan, V109+V133 dipotong, urutan V118->V119->V118a->V130 (vonis Opus), V115 teks BARU Opus MENUNGGU REKAM izin Skipper (durasi taksiran 14,4 dtk, WAV sengaja tidak ada). 24 baris/shot. ev_081 baru untuk V100 (still s54 Trebizond, ledger LOLOS; cek mata).",
+    "Wash dipersempit (vonis Opus): Byzantine k=1 V098a-V099a, pudar di 'three' V100; empat penerus k=1 V100 (pengecualian maks-2, sesaat; bertahap per kata butuh builder) + tahan peta 1,5 dtk sesudah V100; Prancis+Angevin k=1 V106-V110 snapshot 1206 mulai V108, Latin 0,45; Mongol k=1 V111-V114 label Mongols mulai V112, Prancis+Angevin 0,45; Ghurid+Khwarezm k=1 V115-V118a (Khwarezm dimajukan dari V116 vonis Opus demi gerbang S7/dua-pihak) (Ghurid snapshot 1206 mulai V117, Khwarezm pudar di 'destroy' V118a, Qara Khitai label+border V116, Mongol 0,45 sebutan sambil lalu V118a); Ayyubid k=1 V130-V134a titik Tiberias V134, Ghurid+Khwarezm 0,45; V135 Ayyubid 0,45 saja. Bulgaria TIDAK di-wash S5 (simpan V137a).",
+    "Zoom (vonis Opus): awal Z3 Konstantinopel = akhir S4 (tanpa kaki masuk); V106 Z3->Z2+pan Rouen 2,0 (1 kaki); transit hanya V111 Rouen->stepa (0,55 frame); stepa->Andkhud pan 1,1, Andkhud->Fustat pan 0,95, Fustat->Tiberias diam. Total 3 kaki. Marker Rouen titik+tag ROUEN (perbaiki leader tag wilayah Normandy 3,61px); label wilayah Normandy tanpa leader belum didukung builder (usulan).",
+    "2026-12-12 malam: V115 VO NYATA terpasang (vo-v3.6/V115.wav, disetujui Skipper; 15.184 dtk, onset 0.095 silencedetect) menggantikan taksiran 14.4 dtk; timing SH013-SH024 dibangun ulang (bangun-ulang-timing-v115.py), total 204.451 -> 205.235 dtk. Urutan V118->V119->V118a->V130 tetap."
+  ],
+  "lokasi_latlon": {
+    "Andkhud": [
+      36.95,
+      65.12
+    ],
+    "Rouen": [
+      49.4432,
+      1.0993
+    ],
+    "Tiberias": [
+      32.795,
+      35.531
+    ]
+  },
+  "label_tambahan": [
+    {
+      "alasan": "Empat negara penerus V100: label dinamis spec manual vonis Opus, jangan hidupkan overlay M1; jangkar centroid mask paket A snapshot 1206.",
+      "label": "Latin Empire",
+      "leader_line": false,
+      "polity": "Latin Empire",
+      "shot": [
+        "SH003",
+        "SH004"
+      ],
+      "slug": "latin-empire",
+      "spec_x": 2100,
+      "spec_y": 505,
+      "x": 2176.3,
+      "y": 615.1
+    },
+    {
+      "alasan": "Empat negara penerus V100: label dinamis spec manual vonis Opus, jangan hidupkan overlay M1; jangkar centroid mask paket A snapshot 1206.",
+      "label": "Nicaea",
+      "leader_line": false,
+      "polity": "Nicaean Empire",
+      "shot": [
+        "SH004"
+      ],
+      "slug": "nicaean-empire",
+      "spec_x": 2220,
+      "spec_y": 710,
+      "x": 2195.0,
+      "y": 627.9
+    },
+    {
+      "alasan": "Empat negara penerus V100: label dinamis spec manual vonis Opus, jangan hidupkan overlay M1; jangkar centroid mask paket A snapshot 1206.",
+      "label": "Trebizond",
+      "leader_line": false,
+      "polity": "Empire of Trebizond",
+      "shot": [
+        "SH004"
+      ],
+      "slug": "empire-of-trebizond",
+      "spec_x": 2350,
+      "spec_y": 505,
+      "x": 2260.5,
+      "y": 605.0
+    },
+    {
+      "alasan": "Empat negara penerus V100: label dinamis spec manual vonis Opus, jangan hidupkan overlay M1; jangkar centroid mask paket A snapshot 1206.",
+      "label": "Epirus",
+      "leader_line": false,
+      "polity": "Despotate of Epirus",
+      "shot": [
+        "SH004"
+      ],
+      "slug": "despotate-of-epirus",
+      "spec_x": 1920,
+      "spec_y": 560,
+      "x": 2113.8,
+      "y": 617.7
+    },
+    {
+      "alasan": "Wash Mongol beat Naiman 1204: label 'Mongols' (bukan Mongol Empire); tampil mulai V112 karena label tertutup panel 4px pada frame transit V111 (vonis Opus: tunda, jangan geser spec).",
+      "label": "Mongols",
+      "leader_line": true,
+      "polity": "Mongols",
+      "shot": [
+        "SH010",
+        "SH011",
+        "SH012"
+      ],
+      "slug": "mongol-empire",
+      "spec_x": 2892.2,
+      "spec_y": 455.0,
+      "x": 2892.2,
+      "y": 530.9
+    }
+  ],
+  "jeda_ekor_dtk": 0.637,
+  "wash_sudah": [
+    "angevin-empire",
+    "ayyubid-sultanate",
+    "byzantine-empire",
+    "kingdom-of-france",
+    "mongol-empire"
+  ],
+  "s7_mode": "jeda-napas"
+}

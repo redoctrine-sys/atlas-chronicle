@@ -1,0 +1,1239 @@
+{
+  "baris": [
+    {
+      "bab": "III.1",
+      "id": "V136",
+      "teks": "But for Baldwin and Dandolo, the victory of 1204 at Constantinople did not last a year."
+    },
+    {
+      "bab": "III.1",
+      "id": "V137",
+      "teks": "One year and a day after the city fell, its conquerors were broken."
+    },
+    {
+      "bab": "III.1",
+      "id": "V137a",
+      "teks": "The new empire had pushed north — toward the lands of Kaloyan, king of the Bulgarians."
+    },
+    {
+      "bab": "III.1",
+      "id": "V138",
+      "teks": "On the fourteenth of April, 1205, at Adrianople, the Bulgarians broke the new emperor's army."
+    },
+    {
+      "bab": "III.1",
+      "id": "V139",
+      "teks": "The Latins counted some three hundred knights. Villehardouin put the enemy at fifty-four thousand."
+    },
+    {
+      "bab": "III.1",
+      "id": "V140",
+      "teks": "The knights were almost all killed — among them Louis of Blois, who had taken the cross at Écry."
+    },
+    {
+      "bab": "III.1",
+      "id": "V141",
+      "teks": "Baldwin was taken prisoner — by Kaloyan himself."
+    },
+    {
+      "bab": "III.1",
+      "id": "V142",
+      "teks": "He had been emperor for eleven months."
+    },
+    {
+      "bab": "III.1",
+      "id": "V143",
+      "teks": "He was held in a tower at Tarnovo, the Bulgarian capital."
+    },
+    {
+      "bab": "III.1",
+      "id": "V144",
+      "teks": "He died in captivity, about 1205. How he died is not known — one account says his skull was made into a drinking cup."
+    },
+    {
+      "bab": "III.1",
+      "id": "V145",
+      "teks": "Dandolo was with the army — and he came back with the retreat."
+    },
+    {
+      "bab": "III.1",
+      "id": "V146",
+      "teks": "He died in Constantinople, in 1205."
+    },
+    {
+      "bab": "III.1",
+      "id": "V147",
+      "teks": "He was buried in the Hagia Sophia."
+    },
+    {
+      "bab": "III.1",
+      "id": "V148",
+      "teks": "He had taken the city in his nineties — and he died in it, in his nineties."
+    },
+    {
+      "bab": "III.1",
+      "id": "V149",
+      "teks": "The victory of 1204 had cost its makers everything."
+    },
+    {
+      "bab": "III.1",
+      "id": "V150",
+      "teks": "Elsewhere, in 1205, the Greeks in exile built states of their own — at Nicaea, under Theodore Laskaris."
+    },
+    {
+      "bab": "III.1",
+      "id": "V154",
+      "teks": "From Nicaea, the Greeks would one day take Constantinople back."
+    },
+    {
+      "bab": "III.1",
+      "id": "V149a",
+      "teks": "In the west, the victory was consuming its makers. On the steppe, the next power was finishing its own war."
+    },
+    {
+      "bab": "III.3",
+      "id": "V159",
+      "teks": "On the steppe, in 1205, one rival remained: Jamukha, Temujin's old friend."
+    },
+    {
+      "bab": "III.3",
+      "id": "V160",
+      "teks": "That year, he was betrayed by five of his own followers and brought before Temujin."
+    },
+    {
+      "bab": "III.3",
+      "id": "V161",
+      "teks": "Temujin executed the traitors — and offered Jamukha reconciliation."
+    },
+    {
+      "bab": "III.3",
+      "id": "V162",
+      "teks": "Jamukha refused, and asked for a death without spilled blood."
+    },
+    {
+      "bab": "III.3",
+      "id": "V163",
+      "teks": "He was put to death without spilled blood — as befitted a nobleman of the steppe."
+    },
+    {
+      "bab": "III.4",
+      "id": "V166",
+      "teks": "Now, 1206. On the steppe, Temujin had united the tribes."
+    },
+    {
+      "bab": "III.4",
+      "id": "V167",
+      "teks": "The Kereit, the Naiman, and Jamukha were gone."
+    },
+    {
+      "bab": "III.4",
+      "id": "V168",
+      "teks": "In the spring of 1206, the Mongol clans gathered at the source of the Onon river."
+    },
+    {
+      "bab": "III.4",
+      "id": "V169",
+      "teks": "The gathering was a kurultai — the assembly of the Mongol clans."
+    },
+    {
+      "bab": "III.4",
+      "id": "V170",
+      "teks": "They gave Temujin a new name: Genghis Khan."
+    }
+  ],
+  "catatan": [
+    "v3.6 2026-12-12: V136-V170 (28 baris/shot); potong Secret History V164-V165 (nama buku ke kartu ev_059), pulihkan V150+V154 antara V149-V149a; tirai POST FALL penanda sebelum V138 tetap, dipasang perakitan akhir.",
+    "Event: ev_054 Latin ke utara, ev_055 Adrianopel, ev_056 Baldwin, ev_057 Dandolo V145-V149, ev_058 Nicaea V150+V154+V149a (still s86; s85 penobatan 1208 ditolak Opus), ev_059 Jamukha, ev_060 kurultai.",
+    "Wash dipersempit + zoom Opus: lihat v36 di berkas ini; skrip terapkan-v36.py membangun plan (registry builder diganti di memori, berkas bersama tidak disentuh).",
+    "VO vo-v36/ symlink sumber; V150/V154 dari segmen-07/vo. Tanpa render, tanpa rekam.",
+    "Label Latin/Nicaea: manifest M1 tertunda 14 pasangan (B4); label_tambahan dicoba 2026-12-12 gagal assert poligon 1204 di bangun_manifest_label (Latin/Nicaea poligon mulai 1206, hanya Mongol dikecualikan) — usulan builder manifest di laporan.",
+    "Iterasi gerbang 2026-12-12: panel_x ev_054/ev_055 dibalik (tag Adrianople tertutup kliping/panel pada sisi asal)."
+  ],
+  "events": [
+    {
+      "aset": "s71-v137a-latin-ke-utara",
+      "dir": 42,
+      "gerak": {
+        "fokus": [
+          0.45,
+          0.5
+        ],
+        "jenis": "pan_kanan",
+        "skala": [
+          1.05,
+          1.09
+        ]
+      },
+      "id": "ev_054",
+      "jenis_beat": "ADEGAN",
+      "kartu": "1205: the Latin Empire pushed north into Kaloyan's Bulgarian lands.",
+      "keluarga": "B",
+      "lines": [
+        "V136",
+        "V137",
+        "V137a"
+      ],
+      "marker_jenis": "battle",
+      "pendamping_dari": null,
+      "polity": "latin-empire",
+      "polity_pihak": [
+        "latin-empire"
+      ],
+      "rel_tanggal": "Apr 1205",
+      "rel_teks": "Latin Push North",
+      "start": "V136",
+      "subject": "Latin Push North",
+      "tanggal_presisi": "bulan",
+      "tanggal_sumber": "direktori#42",
+      "tempat": "Adrianople",
+      "ticker": "Apr 1205",
+      "wilayah": "balkans"
+    },
+    {
+      "aset": "s72-v138-adrianopel-1205",
+      "dir": 42,
+      "gerak": {
+        "fokus": [
+          0.55,
+          0.45
+        ],
+        "jenis": "pull_out",
+        "skala": [
+          1.09,
+          1.04
+        ]
+      },
+      "id": "ev_055",
+      "jenis_beat": "ADEGAN",
+      "kartu": "14 April 1205: Bulgarians broke the Latin army outside Adrianople.",
+      "keluarga": "B",
+      "lines": [
+        "V138",
+        "V139",
+        "V140"
+      ],
+      "marker_jenis": "battle",
+      "pendamping_dari": null,
+      "polity": "second-bulgarian-empire",
+      "polity_pihak": [
+        "second-bulgarian-empire",
+        "latin-empire"
+      ],
+      "rel_tanggal": "14 Apr 1205",
+      "rel_teks": "Adrianople",
+      "start": "V138",
+      "subject": "Adrianople",
+      "tanggal_presisi": "hari",
+      "tanggal_sumber": "direktori#42",
+      "tempat": "Adrianople",
+      "ticker": "14 Apr 1205",
+      "wilayah": "balkans"
+    },
+    {
+      "aset": "s73-v143-baldwin-tarnovo",
+      "dir": 42,
+      "gerak": {
+        "fokus": [
+          0.5,
+          0.55
+        ],
+        "jenis": "pan_atas",
+        "skala": [
+          1.04,
+          1.08
+        ]
+      },
+      "id": "ev_056",
+      "jenis_beat": "TOKOH",
+      "kartu": "Baldwin, emperor for eleven months, died a prisoner at Tarnovo.",
+      "keluarga": "B",
+      "lines": [
+        "V141",
+        "V142",
+        "V143",
+        "V144"
+      ],
+      "marker_jenis": "capital",
+      "pendamping_dari": null,
+      "polity": "second-bulgarian-empire",
+      "polity_pihak": [
+        "second-bulgarian-empire"
+      ],
+      "rel_tanggal": "1205",
+      "rel_teks": "Baldwin Captive",
+      "start": "V141",
+      "subject": "Baldwin Captive",
+      "tanggal_presisi": "tahun",
+      "tanggal_sumber": "direktori#42",
+      "tempat": "Tarnovo",
+      "ticker": "1205",
+      "wilayah": "balkans"
+    },
+    {
+      "aset": "s74-v147-dandolo-hagia-sophia",
+      "dir": 44,
+      "gerak": {
+        "fokus": [
+          0.5,
+          0.45
+        ],
+        "jenis": "push_in",
+        "skala": [
+          1.04,
+          1.08
+        ]
+      },
+      "id": "ev_057",
+      "jenis_beat": "TOKOH",
+      "kartu": "1205: Dandolo died in Constantinople and was buried in Hagia Sophia.",
+      "keluarga": "B",
+      "lines": [
+        "V145",
+        "V146",
+        "V147",
+        "V148",
+        "V149"
+      ],
+      "marker_jenis": "capital",
+      "pendamping_dari": null,
+      "polity": "latin-empire",
+      "polity_pihak": [
+        "latin-empire"
+      ],
+      "rel_tanggal": "1205",
+      "rel_teks": "Dandolo Dies",
+      "start": "V145",
+      "subject": "Dandolo Dies",
+      "tanggal_presisi": "tahun",
+      "tanggal_sumber": "direktori#44",
+      "tempat": "Constantinople",
+      "ticker": "1205",
+      "wilayah": "balkans"
+    },
+    {
+      "aset": "s86-v153-nicaea-kota-tembok",
+      "dir": null,
+      "gerak": {
+        "fokus": [
+          0.5,
+          0.5
+        ],
+        "jenis": "pan_kanan",
+        "skala": [
+          1.05,
+          1.09
+        ]
+      },
+      "id": "ev_058",
+      "jenis_beat": "ADEGAN",
+      "kartu": "1205: Theodore Laskaris took the imperial title at Nicaea; he was crowned in 1208.",
+      "keluarga": "B",
+      "lines": [
+        "V150",
+        "V154",
+        "V149a"
+      ],
+      "marker_jenis": "capital",
+      "pendamping_dari": null,
+      "polity": "nicaean-empire",
+      "polity_pihak": [
+        "nicaean-empire"
+      ],
+      "rel_tanggal": "1205",
+      "rel_teks": "Nicaea",
+      "start": "V150",
+      "subject": "Nicaea",
+      "tanggal_presisi": "tahun",
+      "tanggal_sumber": "naskah V150",
+      "tempat": "Nicaea",
+      "ticker": "1205",
+      "wilayah": "balkans"
+    },
+    {
+      "aset": "s88-v159-jamukha-di-hadapan-temujin",
+      "dir": null,
+      "gerak": {
+        "fokus": [
+          0.45,
+          0.5
+        ],
+        "jenis": "pan_kanan",
+        "skala": [
+          1.05,
+          1.09
+        ]
+      },
+      "id": "ev_059",
+      "jenis_beat": "ADEGAN",
+      "kartu": "1205: Jamukha refused reconciliation and asked for a bloodless death, says the Secret History.",
+      "keluarga": "E",
+      "lines": [
+        "V159",
+        "V160",
+        "V161",
+        "V162",
+        "V163"
+      ],
+      "marker_jenis": "wilayah",
+      "pendamping_dari": null,
+      "polity": "mongol-empire",
+      "polity_pihak": [
+        "mongol-empire"
+      ],
+      "rel_tanggal": "1205",
+      "rel_teks": "Jamukha Executed",
+      "start": "V159",
+      "subject": "Jamukha Executed",
+      "tanggal_presisi": "tahun",
+      "tanggal_sumber": "naskah V159-V163",
+      "tempat": "the steppe",
+      "ticker": "1205",
+      "wilayah": "steppe"
+    },
+    {
+      "aset": "s90-v166-kurultai-onon-1206",
+      "dir": 50,
+      "gerak": {
+        "fokus": [
+          0.5,
+          0.55
+        ],
+        "jenis": "pan_atas",
+        "skala": [
+          1.04,
+          1.08
+        ]
+      },
+      "id": "ev_060",
+      "jenis_beat": "ADEGAN",
+      "kartu": "Spring 1206: at the Onon kurultai, Temujin received the name Genghis Khan.",
+      "keluarga": "E",
+      "lines": [
+        "V166",
+        "V167",
+        "V168",
+        "V169",
+        "V170"
+      ],
+      "marker_jenis": "wilayah",
+      "pendamping_dari": null,
+      "polity": "mongol-empire",
+      "polity_pihak": [
+        "mongol-empire"
+      ],
+      "rel_tanggal": "Spring 1206",
+      "rel_teks": "Kurultai 1206",
+      "start": "V166",
+      "subject": "Kurultai 1206",
+      "tanggal_presisi": "musim",
+      "tanggal_sumber": "direktori#50",
+      "tempat": "the Onon river",
+      "ticker": "Spring 1206",
+      "wilayah": "steppe"
+    }
+  ],
+  "k17_tag": [],
+  "label_tambahan": [
+    {
+      "alasan": "Wash Mongol keluarga E; jendela stepa V159-V170 (SH019-SH028). Jangkar centroid Cliopatria 1206.",
+      "label": "Mongol Empire",
+      "lat": 47.848,
+      "leader_line": true,
+      "lon": 108.658,
+      "polity": "Mongol Empire",
+      "shot": [
+        "SH019",
+        "SH020",
+        "SH021",
+        "SH022",
+        "SH023",
+        "SH024",
+        "SH025",
+        "SH026",
+        "SH027",
+        "SH028"
+      ],
+      "slug": "mongol-empire",
+      "spec_x": 2892.2,
+      "spec_y": 455.0,
+      "x": 2892.2,
+      "y": 530.9
+    }
+  ],
+  "lokasi_latlon": {
+    "Adrianople": [
+      41.6771,
+      26.5557
+    ],
+    "Tarnovo": [
+      43.0757,
+      25.6172
+    ],
+    "the Onon river": [
+      48.8,
+      109.5
+    ],
+    "Nicaea": [
+      40.43,
+      29.72
+    ],
+    "Constantinople": [
+      41.0082,
+      28.9784
+    ]
+  },
+  "nama_wajib_baris": {
+    "V138": [
+      {
+        "jenis": "tag",
+        "nama": "Adrianople",
+        "tag": "ADRIANOPLE"
+      }
+    ],
+    "V143": [
+      {
+        "jenis": "tag",
+        "nama": "Tarnovo",
+        "tag": "TARNOVO"
+      }
+    ],
+    "V150": [
+      {
+        "jenis": "tag",
+        "nama": "Nicaea",
+        "tag": "NICAEA"
+      }
+    ],
+    "V166": [
+      {
+        "jenis": "dinamis",
+        "nama": "Mongol Empire",
+        "polity": "Mongol Empire"
+      }
+    ],
+    "V168": [
+      {
+        "jenis": "tag",
+        "nama": "the Onon river",
+        "tag": "THE ONON RIVER"
+      }
+    ]
+  },
+  "naskah": "naskah-1204-v3.6-padat.md",
+  "pin_prolog": {},
+  "segmen": "segmen-06",
+  "tirai_penanda": [
+    {
+      "catatan": "Keputusan Skipper: tirai POST FALL sebelum V138. Penanda saja; tirai dipasang saat perakitan akhir, jangan render ke dalam segmen.",
+      "durasi_dtk": 4.0,
+      "fase": "POST FALL",
+      "sebelum_baris": "V138",
+      "status": "belum-diintegrasikan"
+    }
+  ],
+  "wash_pertama": {
+    "V138": 0.9,
+    "V150": 0.9,
+    "V159": 0.9
+  },
+  "zoom_override_baris": {},
+  "v36": {
+    "wash_sudah": [
+      "latin-empire",
+      "mongol-empire"
+    ],
+    "wash": {
+      "V136": {
+        "k": {
+          "latin-empire": 1
+        }
+      },
+      "V137": {
+        "k": {
+          "latin-empire": 1
+        }
+      },
+      "V137a": {
+        "k": {
+          "latin-empire": 1
+        }
+      },
+      "V138": {
+        "k": {
+          "latin-empire": 1,
+          "second-bulgarian-empire": 1
+        }
+      },
+      "V139": {
+        "k": {
+          "latin-empire": 1,
+          "second-bulgarian-empire": 1
+        }
+      },
+      "V140": {
+        "k": {
+          "latin-empire": 1,
+          "second-bulgarian-empire": 1
+        }
+      },
+      "V141": {
+        "k": {
+          "latin-empire": 1,
+          "second-bulgarian-empire": 1
+        }
+      },
+      "V142": {
+        "k": {
+          "latin-empire": 1,
+          "second-bulgarian-empire": 1
+        }
+      },
+      "V143": {
+        "k": {
+          "latin-empire": 1,
+          "second-bulgarian-empire": 1
+        }
+      },
+      "V144": {
+        "k": {
+          "latin-empire": 1,
+          "second-bulgarian-empire": 1
+        }
+      },
+      "V145": {
+        "k": {
+          "latin-empire": 1,
+          "second-bulgarian-empire": 0.45
+        }
+      },
+      "V146": {
+        "k": {
+          "latin-empire": 1,
+          "second-bulgarian-empire": 0.45
+        }
+      },
+      "V147": {
+        "k": {
+          "latin-empire": 1,
+          "second-bulgarian-empire": 0.45
+        }
+      },
+      "V148": {
+        "k": {
+          "latin-empire": 1,
+          "second-bulgarian-empire": 0.45
+        }
+      },
+      "V149": {
+        "k": {
+          "latin-empire": 1,
+          "second-bulgarian-empire": 0.45
+        }
+      },
+      "V150": {
+        "k": {
+          "nicaean-empire": 1,
+          "latin-empire": 0.45
+        }
+      },
+      "V154": {
+        "k": {
+          "nicaean-empire": 1,
+          "latin-empire": 0.45
+        }
+      },
+      "V149a": {
+        "k": {
+          "nicaean-empire": 0.45,
+          "latin-empire": 0.45
+        }
+      },
+      "V159": {
+        "k": {
+          "mongol-empire": 1
+        }
+      },
+      "V160": {
+        "k": {
+          "mongol-empire": 1
+        }
+      },
+      "V161": {
+        "k": {
+          "mongol-empire": 1
+        }
+      },
+      "V162": {
+        "k": {
+          "mongol-empire": 1
+        }
+      },
+      "V163": {
+        "k": {
+          "mongol-empire": 1
+        }
+      },
+      "V166": {
+        "k": {
+          "mongol-empire": 1
+        }
+      },
+      "V167": {
+        "k": {
+          "mongol-empire": 1
+        }
+      },
+      "V168": {
+        "k": {
+          "mongol-empire": 1
+        }
+      },
+      "V169": {
+        "k": {
+          "mongol-empire": 1
+        }
+      },
+      "V170": {
+        "k": {
+          "mongol-empire": 1
+        }
+      }
+    },
+    "polity_aktif": {
+      "V136": [
+        "latin-empire"
+      ],
+      "V137": [
+        "latin-empire"
+      ],
+      "V137a": [
+        "latin-empire",
+        "second-bulgarian-empire"
+      ],
+      "V138": [
+        "latin-empire",
+        "second-bulgarian-empire"
+      ],
+      "V139": [
+        "latin-empire",
+        "second-bulgarian-empire"
+      ],
+      "V140": [
+        "latin-empire",
+        "second-bulgarian-empire"
+      ],
+      "V141": [
+        "second-bulgarian-empire"
+      ],
+      "V142": [
+        "second-bulgarian-empire"
+      ],
+      "V143": [
+        "second-bulgarian-empire"
+      ],
+      "V144": [
+        "second-bulgarian-empire"
+      ],
+      "V145": [
+        "latin-empire"
+      ],
+      "V146": [
+        "latin-empire"
+      ],
+      "V147": [
+        "latin-empire"
+      ],
+      "V148": [
+        "latin-empire"
+      ],
+      "V149": [
+        "latin-empire"
+      ],
+      "V150": [
+        "nicaean-empire"
+      ],
+      "V154": [
+        "nicaean-empire"
+      ],
+      "V149a": [
+        "nicaean-empire"
+      ],
+      "V159": [
+        "mongol-empire"
+      ],
+      "V160": [
+        "mongol-empire"
+      ],
+      "V161": [
+        "mongol-empire"
+      ],
+      "V162": [
+        "mongol-empire"
+      ],
+      "V163": [
+        "mongol-empire"
+      ],
+      "V166": [
+        "mongol-empire"
+      ],
+      "V167": [
+        "mongol-empire"
+      ],
+      "V168": [
+        "mongol-empire"
+      ],
+      "V169": [
+        "mongol-empire"
+      ],
+      "V170": [
+        "mongol-empire"
+      ]
+    },
+    "border": {
+      "V136": [
+        "latin-empire",
+        "second-bulgarian-empire",
+        "nicaean-empire"
+      ],
+      "V137": [
+        "latin-empire",
+        "second-bulgarian-empire",
+        "nicaean-empire"
+      ],
+      "V137a": [
+        "latin-empire",
+        "second-bulgarian-empire",
+        "nicaean-empire"
+      ],
+      "V138": [
+        "latin-empire",
+        "second-bulgarian-empire",
+        "nicaean-empire"
+      ],
+      "V139": [
+        "latin-empire",
+        "second-bulgarian-empire",
+        "nicaean-empire"
+      ],
+      "V140": [
+        "latin-empire",
+        "second-bulgarian-empire",
+        "nicaean-empire"
+      ],
+      "V141": [
+        "latin-empire",
+        "second-bulgarian-empire",
+        "nicaean-empire"
+      ],
+      "V142": [
+        "latin-empire",
+        "second-bulgarian-empire",
+        "nicaean-empire"
+      ],
+      "V143": [
+        "latin-empire",
+        "second-bulgarian-empire",
+        "nicaean-empire"
+      ],
+      "V144": [
+        "latin-empire",
+        "second-bulgarian-empire",
+        "nicaean-empire"
+      ],
+      "V145": [
+        "latin-empire",
+        "second-bulgarian-empire",
+        "nicaean-empire"
+      ],
+      "V146": [
+        "latin-empire",
+        "second-bulgarian-empire",
+        "nicaean-empire"
+      ],
+      "V147": [
+        "latin-empire",
+        "second-bulgarian-empire",
+        "nicaean-empire"
+      ],
+      "V148": [
+        "latin-empire",
+        "second-bulgarian-empire",
+        "nicaean-empire"
+      ],
+      "V149": [
+        "latin-empire",
+        "second-bulgarian-empire",
+        "nicaean-empire"
+      ],
+      "V150": [
+        "nicaean-empire",
+        "latin-empire",
+        "second-bulgarian-empire"
+      ],
+      "V154": [
+        "nicaean-empire",
+        "latin-empire",
+        "second-bulgarian-empire"
+      ],
+      "V149a": [
+        "nicaean-empire",
+        "latin-empire",
+        "second-bulgarian-empire"
+      ],
+      "V159": [
+        "mongol-empire",
+        "great-jin",
+        "kara-khitans",
+        "western-xia",
+        "yenisei-kyrgyz"
+      ],
+      "V160": [
+        "mongol-empire",
+        "great-jin",
+        "kara-khitans",
+        "western-xia",
+        "yenisei-kyrgyz"
+      ],
+      "V161": [
+        "mongol-empire",
+        "great-jin",
+        "kara-khitans",
+        "western-xia",
+        "yenisei-kyrgyz"
+      ],
+      "V162": [
+        "mongol-empire",
+        "great-jin",
+        "kara-khitans",
+        "western-xia",
+        "yenisei-kyrgyz"
+      ],
+      "V163": [
+        "mongol-empire",
+        "great-jin",
+        "kara-khitans",
+        "western-xia",
+        "yenisei-kyrgyz"
+      ],
+      "V166": [
+        "mongol-empire",
+        "great-jin",
+        "kara-khitans",
+        "western-xia",
+        "yenisei-kyrgyz"
+      ],
+      "V167": [
+        "mongol-empire",
+        "great-jin",
+        "kara-khitans",
+        "western-xia",
+        "yenisei-kyrgyz"
+      ],
+      "V168": [
+        "mongol-empire",
+        "great-jin",
+        "kara-khitans",
+        "western-xia",
+        "yenisei-kyrgyz"
+      ],
+      "V169": [
+        "mongol-empire",
+        "great-jin",
+        "kara-khitans",
+        "western-xia",
+        "yenisei-kyrgyz"
+      ],
+      "V170": [
+        "mongol-empire",
+        "great-jin",
+        "kara-khitans",
+        "western-xia",
+        "yenisei-kyrgyz"
+      ]
+    },
+    "kamera": {
+      "V136": {
+        "zoom": 2.2,
+        "zoom_dari": 2.2,
+        "gerak_durasi_s": 0.0,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V137": {
+        "zoom": 2.2,
+        "zoom_dari": 2.2,
+        "gerak_durasi_s": 0.0,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V137a": {
+        "zoom": 2.2,
+        "zoom_dari": 2.2,
+        "gerak_durasi_s": 0.0,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V138": {
+        "zoom": 2.2,
+        "zoom_dari": 2.2,
+        "gerak_durasi_s": 0.0,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V139": {
+        "zoom": 2.2,
+        "zoom_dari": 2.2,
+        "gerak_durasi_s": 0.0,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V140": {
+        "zoom": 2.2,
+        "zoom_dari": 2.2,
+        "gerak_durasi_s": 0.0,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V141": {
+        "zoom": 2.2,
+        "zoom_dari": 2.2,
+        "gerak_durasi_s": 0.0,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V142": {
+        "zoom": 2.2,
+        "zoom_dari": 2.2,
+        "gerak_durasi_s": 0.0,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V143": {
+        "zoom": 2.2,
+        "zoom_dari": 2.2,
+        "gerak_durasi_s": 0.0,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V144": {
+        "zoom": 2.2,
+        "zoom_dari": 2.2,
+        "gerak_durasi_s": 0.0,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V145": {
+        "zoom": 2.2,
+        "zoom_dari": 2.2,
+        "gerak_durasi_s": 0.0,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V146": {
+        "zoom": 2.2,
+        "zoom_dari": 2.2,
+        "gerak_durasi_s": 0.0,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V147": {
+        "zoom": 2.2,
+        "zoom_dari": 2.2,
+        "gerak_durasi_s": 0.0,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V148": {
+        "zoom": 2.2,
+        "zoom_dari": 2.2,
+        "gerak_durasi_s": 0.0,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V149": {
+        "zoom": 2.2,
+        "zoom_dari": 2.2,
+        "gerak_durasi_s": 0.0,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V150": {
+        "zoom": 2.2,
+        "zoom_dari": 2.2,
+        "gerak_durasi_s": 0.0,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V154": {
+        "zoom": 2.2,
+        "zoom_dari": 2.2,
+        "gerak_durasi_s": 0.0,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V149a": {
+        "zoom": 2.2,
+        "zoom_dari": 2.2,
+        "gerak_durasi_s": 4.0,
+        "transit_z": 1.4,
+        "transit_durasi_s": 4.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0,
+        "mulai_kata": "On the steppe"
+      },
+      "V159": {
+        "zoom": 2.2,
+        "zoom_dari": 2.2,
+        "gerak_durasi_s": 0.0,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V160": {
+        "zoom": 2.2,
+        "zoom_dari": 2.2,
+        "gerak_durasi_s": 0.0,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V161": {
+        "zoom": 2.2,
+        "zoom_dari": 2.2,
+        "gerak_durasi_s": 0.0,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V162": {
+        "zoom": 2.2,
+        "zoom_dari": 2.2,
+        "gerak_durasi_s": 0.0,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V163": {
+        "zoom": 2.2,
+        "zoom_dari": 2.2,
+        "gerak_durasi_s": 0.0,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V166": {
+        "zoom": 2.2,
+        "zoom_dari": 2.2,
+        "gerak_durasi_s": 0.0,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V167": {
+        "zoom": 2.2,
+        "zoom_dari": 2.2,
+        "gerak_durasi_s": 0.0,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V168": {
+        "zoom": 2.2,
+        "zoom_dari": 2.2,
+        "gerak_durasi_s": 0.0,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V169": {
+        "zoom": 2.2,
+        "zoom_dari": 2.2,
+        "gerak_durasi_s": 0.0,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V170": {
+        "zoom": 3.2,
+        "zoom_dari": 2.2,
+        "gerak_durasi_s": 2.0,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      }
+    },
+    "wash_slug": {
+      "V138": "second-bulgarian-empire",
+      "V150": "nicaean-empire",
+      "V159": "mongol-empire"
+    },
+    "marker_lampau_padam_jendela": true,
+    "panel_tahan_sampai_baris": {
+      "ev_058": "V149a"
+    },
+    "catatan": "Vonis Opus 2026-12-12 S6: Z2 diam Balkans-Nicaea, transit V149a, Z3 hanya V170; wash Latin/Bulgaria/Nicaea/Mongol per jendela; Byzantine keluar; Venice label saja (tidak dituntut).",
+    "jendela_event": [
+      [
+        "ev_054",
+        "ev_055",
+        "ev_056",
+        "ev_057"
+      ],
+      [
+        "ev_058"
+      ],
+      [
+        "ev_059",
+        "ev_060"
+      ]
+    ],
+    "panel_x_override": {
+      "ev_054": 210,
+      "ev_055": 16
+    }
+  }
+}

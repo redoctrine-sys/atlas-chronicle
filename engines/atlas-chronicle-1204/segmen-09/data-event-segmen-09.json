@@ -1,0 +1,290 @@
+{
+ "baris": [
+  {
+   "bab": "WHAT-IF",
+   "id": "V230",
+   "teks": "A question, now — not a fact. What if the crusade had sailed to Egypt, as it meant to?"
+  },
+  {
+   "bab": "WHAT-IF",
+   "id": "V231",
+   "teks": "Constantinople might have stood. The empire might have held its lands for another century."
+  },
+  {
+   "bab": "WHAT-IF",
+   "id": "V232",
+   "teks": "Venice would have been paid — and the Latins would have had no empire to lose at Adrianople."
+  },
+  {
+   "bab": "WHAT-IF",
+   "id": "V235",
+   "teks": "But the Mongols would still have come. The steppe did not wait for the crusade's decision."
+  },
+  {
+   "bab": "WHAT-IF",
+   "id": "V236",
+   "teks": "Temujin would still have united the tribes, and his grandsons would still have ridden west."
+  },
+  {
+   "bab": "WHAT-IF",
+   "id": "V237",
+   "teks": "The map would have looked different. The storm from the steppe would have come all the same — and Constantinople would have met it standing."
+  },
+  {
+   "bab": "WHAT-IF",
+   "id": "V238",
+   "teks": "That is the question. What happened is what you have just seen: the world when Constantinople fell."
+  }
+ ],
+ "catatan": [
+  "v3.6 2026-12-12 (vonis Opus jawaban-opus-plan-v36-s8s9.md di segmen-08): WHAT-IF V230-V232+V235-V238, V233-V234 dipotong, V238 vo-v3.6 gema judul. 7 baris VO = 7 shot. Label WHAT-IF melekat rel+panel.",
+  "Wash dipersempit: Ayyubid k=1 V230; Byzantine k=1 V231-V238 (inti what-if, anti-kedip) + Ayyubid 0,45 V231-V232 lalu padam; Venesia label+border; Mongol baku 1206 k=1 V235-V238; Byzantine pudar V238 di Constantinople fell.",
+  "Zoom 2 kaki: dunia sampai V230+1,6 lalu masuk Z2 Mesir (panel +1,6), pan Z2 V231/V232, keluar 1,1 V235 (panel tutup +12,0), diam V236-V238. Tanpa Z3, tanpa transit stepa. Pasca-olah: pasca-olah-plan-v36-segmen-09.py."
+ ],
+ "events": [
+  {
+   "aset": "s133-v230-armada-ke-mesir",
+   "dir": null,
+   "gerak": {
+    "fokus": [
+     0.5,
+     0.45
+    ],
+    "jenis": "push_in",
+    "skala": [
+     1.04,
+     1.08
+    ]
+   },
+   "id": "ev_075",
+   "jenis_beat": "ADEGAN",
+   "kartu": "WHAT-IF: the crusade sails for Egypt, as originally intended.",
+   "keluarga": "-",
+   "lines": [
+    "V230"
+   ],
+   "marker_jenis": "capital",
+   "pendamping_dari": null,
+   "polity": "ayyubid-sultanate",
+   "polity_pihak": [
+    "ayyubid-sultanate"
+   ],
+   "rel_tanggal": "1204",
+   "rel_teks": "WHAT-IF: Sail to Egypt",
+   "start": "V230",
+   "subject": "WHAT-IF Sail to Egypt",
+   "tanggal_presisi": "tahun",
+   "tanggal_sumber": "naskah V230",
+   "tempat": "Egypt",
+   "ticker": "WHAT-IF",
+   "wilayah": "egypt",
+   "zoom_override": 2.2
+  },
+  {
+   "aset": "s134-v231-konstantinopel-berdiri",
+   "dir": null,
+   "gerak": {
+    "fokus": [
+     0.5,
+     0.45
+    ],
+    "jenis": "push_in",
+    "skala": [
+     1.04,
+     1.08
+    ]
+   },
+   "id": "ev_076",
+   "jenis_beat": "ADEGAN",
+   "kartu": "WHAT-IF: Constantinople stands and the empire keeps its lands.",
+   "keluarga": "-",
+   "lines": [
+    "V231"
+   ],
+   "marker_jenis": "capital",
+   "pendamping_dari": null,
+   "polity": "byzantine-empire",
+   "polity_pihak": [
+    "byzantine-empire"
+   ],
+   "rel_tanggal": "1204",
+   "rel_teks": "WHAT-IF: City Stands",
+   "start": "V231",
+   "subject": "WHAT-IF City Stands",
+   "tanggal_presisi": "tahun",
+   "tanggal_sumber": "naskah V231",
+   "tempat": "Constantinople",
+   "ticker": "WHAT-IF",
+   "wilayah": "balkans",
+   "zoom_override": 2.2
+  },
+  {
+   "aset": "s135-v232-venzia-dibayar",
+   "dir": null,
+   "gerak": {
+    "fokus": [
+     0.5,
+     0.45
+    ],
+    "jenis": "push_in",
+    "skala": [
+     1.04,
+     1.08
+    ]
+   },
+   "id": "ev_077",
+   "jenis_beat": "ADEGAN",
+   "kartu": "WHAT-IF: Venice is paid; the Latins have no empire to lose.",
+   "keluarga": "-",
+   "lines": [
+    "V232"
+   ],
+   "marker_jenis": "capital",
+   "pendamping_dari": null,
+   "polity": "byzantine-empire",
+   "polity_pihak": [
+    "byzantine-empire",
+    "republic-of-venice"
+   ],
+   "rel_tanggal": "1204",
+   "rel_teks": "WHAT-IF: Venice Paid",
+   "start": "V232",
+   "subject": "WHAT-IF Venice Paid",
+   "tanggal_presisi": "tahun",
+   "tanggal_sumber": "naskah V232",
+   "tempat": "Venice",
+   "ticker": "WHAT-IF",
+   "wilayah": "italy",
+   "zoom_override": 2.2
+  },
+  {
+   "aset": "s138-v235-cucu-temujin-ke-barat",
+   "dir": null,
+   "gerak": {
+    "fokus": [
+     0.5,
+     0.45
+    ],
+    "jenis": "push_in",
+    "skala": [
+     1.04,
+     1.08
+    ]
+   },
+   "id": "ev_080",
+   "jenis_beat": "ADEGAN",
+   "kartu": "WHAT-IF: the steppe still unites and the Mongol storm still comes west.",
+   "keluarga": "-",
+   "lines": [
+    "V235",
+    "V236",
+    "V237",
+    "V238"
+   ],
+   "marker_jenis": "wilayah",
+   "pendamping_dari": null,
+   "polity": "mongol-empire",
+   "polity_pihak": [
+    "mongol-empire",
+    "byzantine-empire"
+   ],
+   "rel_tanggal": "1204",
+   "rel_teks": "WHAT-IF: Storm Comes",
+   "start": "V235",
+   "subject": "WHAT-IF Storm Comes",
+   "tanggal_presisi": "tahun",
+   "tanggal_sumber": "naskah V235-V238",
+   "tempat": "the steppe",
+   "ticker": "WHAT-IF",
+   "wilayah": "steppe",
+   "zoom_override": 1.1
+  }
+ ],
+ "k17_tag": [],
+ "label_tambahan": [
+  {
+   "alasan": "Wash Mongol snapshot 1206; label dinamis wajib; jangkar centroid Cliopatria (metadata mask).",
+   "label": "Mongol Empire",
+   "lat": 47.848,
+   "leader_line": true,
+   "lon": 108.658,
+   "polity": "Mongol Empire",
+   "shot": [
+    "SH004",
+    "SH005",
+    "SH006",
+    "SH007"
+   ],
+   "slug": "mongol-empire",
+   "spec_x": 2892.2,
+   "spec_y": 455.0,
+   "x": 2892.2,
+   "y": 530.9
+  }
+ ],
+ "lokasi_latlon": {
+  "Egypt": [
+   30.03,
+   31.23
+  ]
+ },
+ "nama_wajib_baris": {
+  "V230": [
+   {
+    "jenis": "tag",
+    "nama": "Egypt",
+    "tag": "EGYPT"
+   }
+  ],
+  "V231": [
+   {
+    "jenis": "tag",
+    "nama": "Constantinople",
+    "tag": "CONSTANTINOPLE"
+   }
+  ],
+  "V232": [
+   {
+    "jenis": "dinamis",
+    "nama": "Venice",
+    "polity": "Republic of Venice"
+   }
+  ],
+  "V235": [
+   {
+    "jenis": "dinamis",
+    "nama": "Mongol Empire",
+    "polity": "Mongol Empire"
+   }
+  ]
+ },
+ "naskah": "naskah-1204-v3.6-padat.md",
+ "pin_prolog": {},
+ "segmen": "segmen-09",
+ "tirai_penanda": [],
+ "wash_pertama": {},
+ "zoom_override_baris": {
+  "V236": 1.1,
+  "V237": 1.1,
+  "V238": 1.1
+ },
+ "pudar_narasi": {
+  "V238": {
+   "slug": "byzantine-empire",
+   "kata": "Constantinople fell",
+   "durasi_dtk": 1.2,
+   "alasan": "Vonis Opus v3.6: kota yang tetap berdiri padam saat narasi kembali ke fakta."
+  }
+ },
+ "label_override": {
+  "Republic of Venice": {
+   "tampil_false_shot": [
+    "SH004",
+    "SH005",
+    "SH006",
+    "SH007"
+   ],
+   "alasan": "jendela Venesia selesai V232; label padam per pergantian jendela (vonis Opus v3.6)"
+  }
+ }
+}

@@ -1,0 +1,791 @@
+{
+ "format": "label_dinamis_detail v2 segmen-01 (L16 rev. 2026-12-09, revisi Opus Berat 1/B2/B4; adaptasi prosedur pilot untuk plan segmen-01)",
+ "shot_plan_sha256": "e480b6676da7d09b34deeacb44b249c31a2af15756d4b5dec10d38cbdb8ac3b0",
+ "geser_maks_x_tinggi_huruf": 0.5,
+ "cek_format": "label_dinamis.json = JSON list nama kanonik (format yang dibaca cek_label_polity.py); daftar itu = sorted(set(polity entri detail ini)) — diturunkan dari komputasi yang sama, 0 divergen.",
+ "proyeksi": "proj() render_peta_dunia_1204_v4.py via sidecar map-collage/img/base4k.proj.json (K14); koordinat px base 4K (3840x2160)",
+ "font_px_base": 44,
+ "char_w_px_base": 22.9,
+ "label_baked": [
+  "Angevin Empire",
+  "Ayyubid Sultanate",
+  "Byzantine Empire",
+  "Chámpa",
+  "Great Jin",
+  "Khwarezmid Empire",
+  "Sena Dynasty",
+  "Southern Song"
+ ],
+ "jangkar": {
+  "Almohad Caliphate": {
+   "lon": -1.054,
+   "lat": 34.461,
+   "metode": "centroid",
+   "di_dalam_poligon": true,
+   "poligon": "Almohad Caliphate",
+   "x": 1909.9,
+   "y": 683.4
+  },
+  "County of Champagne": {
+   "lon": 4.355,
+   "lat": 48.65,
+   "metode": "centroid",
+   "di_dalam_poligon": true,
+   "poligon": "County of Champagne",
+   "x": 1958.8,
+   "y": 521.9
+  },
+  "County of Toulouse": {
+   "lon": 2.486,
+   "lat": 43.833,
+   "metode": "centroid",
+   "di_dalam_poligon": true,
+   "poligon": "County of Toulouse",
+   "x": 1942.8,
+   "y": 576.2
+  },
+  "Despotate of Epirus": {
+   "lon": 20.98,
+   "lat": 39.15,
+   "metode": "kota-Arta",
+   "di_dalam_poligon_induk": true,
+   "poligon": "Byzantine Empire (M1, tanpa poligon sendiri 1204)",
+   "x": 2117.3,
+   "y": 629.6
+  },
+  "Empire of Trebizond": {
+   "lon": 39.67,
+   "lat": 40.95,
+   "metode": "titik-dalam-terdekat-Trebizond",
+   "di_dalam_poligon_induk": true,
+   "poligon": "Byzantine Empire (M1, tanpa poligon sendiri 1204)",
+   "x": 2289.7,
+   "y": 609.0
+  },
+  "Ghurid Dynasty": {
+   "lon": 69.588,
+   "lat": 29.686,
+   "metode": "centroid",
+   "di_dalam_poligon": true,
+   "poligon": "Ghurid Dynasty",
+   "x": 2599.8,
+   "y": 738.3
+  },
+  "Holy Roman Empire": {
+   "lon": 9.662,
+   "lat": 48.565,
+   "metode": "centroid",
+   "di_dalam_poligon": true,
+   "poligon": "Holy Roman Empire",
+   "x": 2006.1,
+   "y": 522.9
+  },
+  "Khmer Empire": {
+   "lon": 103.181,
+   "lat": 15.205,
+   "metode": "centroid",
+   "di_dalam_poligon": true,
+   "poligon": "Khmer Empire",
+   "x": 2958.2,
+   "y": 905.0
+  },
+  "Kingdom of France": {
+   "lon": 2.855,
+   "lat": 48.27,
+   "metode": "centroid",
+   "di_dalam_poligon": true,
+   "poligon": "Kingdom of France",
+   "x": 1945.5,
+   "y": 526.2
+  },
+  "Kingdom of Hungary": {
+   "lon": 20.149,
+   "lat": 46.678,
+   "metode": "centroid",
+   "di_dalam_poligon": true,
+   "poligon": "Kingdom of Hungary",
+   "x": 2101.6,
+   "y": 544.1
+  },
+  "Kingdom of Jerusalem": {
+   "lon": 35.242,
+   "lat": 32.751,
+   "metode": "centroid",
+   "di_dalam_poligon": true,
+   "poligon": "Kingdom of Jerusalem",
+   "x": 2260.6,
+   "y": 703.1
+  },
+  "Kingdom of Scotland": {
+   "lon": -3.974,
+   "lat": 56.592,
+   "metode": "centroid",
+   "di_dalam_poligon": true,
+   "poligon": "Kingdom of Alba",
+   "x": 1886.7,
+   "y": 434.7
+  },
+  "Latin Empire": {
+   "lon": 28.98,
+   "lat": 41.11,
+   "metode": "titik-dalam-terdekat-Constantinople",
+   "di_dalam_poligon_induk": true,
+   "poligon": "Byzantine Empire (M1, tanpa poligon sendiri 1204)",
+   "x": 2189.9,
+   "y": 607.2
+  },
+  "Nicaean Empire": {
+   "lon": 29.72,
+   "lat": 40.43,
+   "metode": "kota-Nicaea",
+   "di_dalam_poligon_induk": true,
+   "poligon": "Byzantine Empire (M1, tanpa poligon sendiri 1204)",
+   "x": 2197.8,
+   "y": 614.9
+  },
+  "Papal States": {
+   "lon": 12.713,
+   "lat": 42.047,
+   "metode": "centroid",
+   "di_dalam_poligon": true,
+   "poligon": "Papal States",
+   "x": 2037.8,
+   "y": 596.5
+  },
+  "Republic of Pisa": {
+   "lon": 10.4,
+   "lat": 43.72,
+   "metode": "kota-Pisa",
+   "di_dalam_poligon": true,
+   "poligon": "Republic of Pisa",
+   "x": 2015.4,
+   "y": 577.5
+  },
+  "Republic of Venice": {
+   "lon": 12.32,
+   "lat": 45.5,
+   "metode": "titik-dalam-terdekat-Venice",
+   "di_dalam_poligon": true,
+   "poligon": "Republic of Venice",
+   "x": 2031.9,
+   "y": 557.3
+  },
+  "Second Bulgarian Empire": {
+   "lon": 24.525,
+   "lat": 43.276,
+   "metode": "centroid",
+   "di_dalam_poligon": true,
+   "poligon": "Second Bulgarian Empire",
+   "x": 2145.6,
+   "y": 582.5
+  },
+  "Western Xia": {
+   "lon": 103.445,
+   "lat": 39.944,
+   "metode": "centroid",
+   "di_dalam_poligon": true,
+   "poligon": "Western Xia",
+   "x": 2889.5,
+   "y": 620.5
+  },
+  "Ayyubid Sultanate": {
+   "lon": 39.613,
+   "lat": 34.755,
+   "metode": "titik-di-wash",
+   "di_dalam_poligon": true,
+   "poligon": "Ayyubid Sultanate",
+   "x": 2300.0,
+   "y": 680.0
+  }
+ },
+ "entri": [
+  {
+   "shot": "SH015",
+   "polity": "Ayyubid Sultanate",
+   "slug": "ayyubid-sultanate",
+   "label": "Ayyubid Sultanate",
+   "tampil": true,
+   "lon": 39.613,
+   "lat": 34.755,
+   "x": 2300.0,
+   "y": 680.0,
+   "x_centroid": 2221.0,
+   "y_centroid": 775.0,
+   "sumber": [
+    "polity_aktif",
+    "shot.teks"
+   ],
+   "posisi_metode": "titik-di-wash",
+   "digeser_px": {
+    "dx_px": 79.0,
+    "dy_px": -95.0
+   },
+   "leader_line": false,
+   "pusat_di_poligon": true,
+   "catatan": "v10: label baked tertutup panel di SH015-SH021 (alpha 0,00); label dinamis di titik wash Syria yang bersih dari panel."
+  },
+  {
+   "shot": "SH016",
+   "polity": "Ayyubid Sultanate",
+   "slug": "ayyubid-sultanate",
+   "label": "Ayyubid Sultanate",
+   "tampil": true,
+   "lon": 39.613,
+   "lat": 34.755,
+   "x": 2300.0,
+   "y": 680.0,
+   "x_centroid": 2221.0,
+   "y_centroid": 775.0,
+   "sumber": [
+    "polity_aktif",
+    "shot.teks"
+   ],
+   "posisi_metode": "titik-di-wash",
+   "digeser_px": {
+    "dx_px": 79.0,
+    "dy_px": -95.0
+   },
+   "leader_line": false,
+   "pusat_di_poligon": true,
+   "catatan": "v10: label baked tertutup panel di SH015-SH021 (alpha 0,00); label dinamis di titik wash Syria yang bersih dari panel."
+  },
+  {
+   "shot": "SH017",
+   "polity": "Ayyubid Sultanate",
+   "slug": "ayyubid-sultanate",
+   "label": "Ayyubid Sultanate",
+   "tampil": true,
+   "lon": 39.613,
+   "lat": 34.755,
+   "x": 2300.0,
+   "y": 680.0,
+   "x_centroid": 2221.0,
+   "y_centroid": 775.0,
+   "sumber": [
+    "polity_aktif",
+    "shot.teks"
+   ],
+   "posisi_metode": "titik-di-wash",
+   "digeser_px": {
+    "dx_px": 79.0,
+    "dy_px": -95.0
+   },
+   "leader_line": false,
+   "pusat_di_poligon": true,
+   "catatan": "v10: label baked tertutup panel di SH015-SH021 (alpha 0,00); label dinamis di titik wash Syria yang bersih dari panel."
+  },
+  {
+   "shot": "SH018",
+   "polity": "Ayyubid Sultanate",
+   "slug": "ayyubid-sultanate",
+   "label": "Ayyubid Sultanate",
+   "tampil": true,
+   "lon": 39.613,
+   "lat": 34.755,
+   "x": 2300.0,
+   "y": 680.0,
+   "x_centroid": 2221.0,
+   "y_centroid": 775.0,
+   "sumber": [
+    "polity_aktif",
+    "shot.teks"
+   ],
+   "posisi_metode": "titik-di-wash",
+   "digeser_px": {
+    "dx_px": 79.0,
+    "dy_px": -95.0
+   },
+   "leader_line": false,
+   "pusat_di_poligon": true,
+   "catatan": "v10: label baked tertutup panel di SH015-SH021 (alpha 0,00); label dinamis di titik wash Syria yang bersih dari panel."
+  },
+  {
+   "shot": "SH019",
+   "polity": "Ayyubid Sultanate",
+   "slug": "ayyubid-sultanate",
+   "label": "Ayyubid Sultanate",
+   "tampil": true,
+   "lon": 39.613,
+   "lat": 34.755,
+   "x": 2300.0,
+   "y": 680.0,
+   "x_centroid": 2221.0,
+   "y_centroid": 775.0,
+   "sumber": [
+    "polity_aktif",
+    "shot.teks"
+   ],
+   "posisi_metode": "titik-di-wash",
+   "digeser_px": {
+    "dx_px": 79.0,
+    "dy_px": -95.0
+   },
+   "leader_line": false,
+   "pusat_di_poligon": true,
+   "catatan": "v10: label baked tertutup panel di SH015-SH021 (alpha 0,00); label dinamis di titik wash Syria yang bersih dari panel."
+  },
+  {
+   "shot": "SH020",
+   "polity": "Ayyubid Sultanate",
+   "slug": "ayyubid-sultanate",
+   "label": "Ayyubid Sultanate",
+   "tampil": true,
+   "lon": 39.613,
+   "lat": 34.755,
+   "x": 2300.0,
+   "y": 680.0,
+   "x_centroid": 2221.0,
+   "y_centroid": 775.0,
+   "sumber": [
+    "polity_aktif",
+    "shot.teks"
+   ],
+   "posisi_metode": "titik-di-wash",
+   "digeser_px": {
+    "dx_px": 79.0,
+    "dy_px": -95.0
+   },
+   "leader_line": false,
+   "pusat_di_poligon": true,
+   "catatan": "v10: label baked tertutup panel di SH015-SH021 (alpha 0,00); label dinamis di titik wash Syria yang bersih dari panel."
+  },
+  {
+   "shot": "SH021",
+   "polity": "Ayyubid Sultanate",
+   "slug": "ayyubid-sultanate",
+   "label": "Ayyubid Sultanate",
+   "tampil": true,
+   "lon": 39.613,
+   "lat": 34.755,
+   "x": 2300.0,
+   "y": 680.0,
+   "x_centroid": 2221.0,
+   "y_centroid": 775.0,
+   "sumber": [
+    "polity_aktif",
+    "shot.teks"
+   ],
+   "posisi_metode": "titik-di-wash",
+   "digeser_px": {
+    "dx_px": 79.0,
+    "dy_px": -95.0
+   },
+   "leader_line": false,
+   "pusat_di_poligon": true,
+   "catatan": "v10: label baked tertutup panel di SH015-SH021 (alpha 0,00); label dinamis di titik wash Syria yang bersih dari panel."
+  },
+  {
+   "shot": "SH022",
+   "polity": "Ayyubid Sultanate",
+   "slug": "ayyubid-sultanate",
+   "label": "Ayyubid Sultanate",
+   "tampil": true,
+   "lon": 39.613,
+   "lat": 34.755,
+   "x": 2300.0,
+   "y": 680.0,
+   "x_centroid": 2221.0,
+   "y_centroid": 775.0,
+   "sumber": [
+    "polity_aktif",
+    "shot.teks"
+   ],
+   "posisi_metode": "titik-di-wash",
+   "digeser_px": {
+    "dx_px": 79.0,
+    "dy_px": -95.0
+   },
+   "leader_line": false,
+   "pusat_di_poligon": true,
+   "catatan": "v10 (butir 3a): label baked tertutup kliping panel di SH022-SH024 (alpha 0,00; kliping (316,312,519,490)); label dinamis di titik wash Syria yang sama — tampil 100%/100%/99% (probe v10m)."
+  },
+  {
+   "shot": "SH023",
+   "polity": "Ayyubid Sultanate",
+   "slug": "ayyubid-sultanate",
+   "label": "Ayyubid Sultanate",
+   "tampil": true,
+   "lon": 39.613,
+   "lat": 34.755,
+   "x": 2300.0,
+   "y": 680.0,
+   "x_centroid": 2221.0,
+   "y_centroid": 775.0,
+   "sumber": [
+    "polity_aktif",
+    "shot.teks"
+   ],
+   "posisi_metode": "titik-di-wash",
+   "digeser_px": {
+    "dx_px": 79.0,
+    "dy_px": -95.0
+   },
+   "leader_line": false,
+   "pusat_di_poligon": true,
+   "catatan": "v10 (butir 3a): label baked tertutup kliping panel di SH022-SH024 (alpha 0,00; kliping (316,312,519,490)); label dinamis di titik wash Syria yang sama — tampil 100%/100%/99% (probe v10m)."
+  },
+  {
+   "shot": "SH024",
+   "polity": "Ayyubid Sultanate",
+   "slug": "ayyubid-sultanate",
+   "label": "Ayyubid Sultanate",
+   "tampil": true,
+   "lon": 39.613,
+   "lat": 34.755,
+   "x": 2300.0,
+   "y": 680.0,
+   "x_centroid": 2221.0,
+   "y_centroid": 775.0,
+   "sumber": [
+    "polity_aktif",
+    "shot.teks"
+   ],
+   "posisi_metode": "titik-di-wash",
+   "digeser_px": {
+    "dx_px": 79.0,
+    "dy_px": -95.0
+   },
+   "leader_line": false,
+   "pusat_di_poligon": true,
+   "catatan": "v10 (butir 3a): label baked tertutup kliping panel di SH022-SH024 (alpha 0,00; kliping (316,312,519,490)); label dinamis di titik wash Syria yang sama — tampil 100%/100%/99% (probe v10m)."
+  },
+  {
+   "shot": "SH025",
+   "polity": "County of Champagne",
+   "slug": "county-of-champagne",
+   "label": "Champagne",
+   "tampil": true,
+   "lon": 4.355,
+   "lat": 48.65,
+   "x": 1958.8,
+   "y": 521.9,
+   "x_centroid": 1958.8,
+   "y_centroid": 521.9,
+   "sumber": [
+    "polity_aktif"
+   ],
+   "posisi_metode": "centroid",
+   "digeser_px": null,
+   "leader_line": true,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH025",
+   "polity": "Kingdom of France",
+   "slug": "kingdom-of-france",
+   "label": "France",
+   "tampil": true,
+   "lon": 2.855,
+   "lat": 48.27,
+   "x": 1945.5,
+   "y": 504.2,
+   "x_centroid": 1945.5,
+   "y_centroid": 526.2,
+   "sumber": [
+    "shot.subtitle.cues[0].teks[1]",
+    "shot.teks"
+   ],
+   "posisi_metode": "centroid",
+   "digeser_px": {
+    "dx_px": 0.0,
+    "dy_px": -22.0
+   },
+   "leader_line": false,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH014",
+   "polity": "Kingdom of Jerusalem",
+   "slug": "kingdom-of-jerusalem",
+   "label": "Kingdom of Jerusalem",
+   "tampil": false,
+   "lon": 35.242,
+   "lat": 32.751,
+   "x": 2260.6,
+   "y": 703.1,
+   "x_centroid": 2260.6,
+   "y_centroid": 703.1,
+   "sumber": [
+    "shot.subtitle.cues[1].teks[0]",
+    "shot.teks"
+   ],
+   "posisi_metode": "centroid",
+   "digeser_px": null,
+   "leader_line": false,
+   "pusat_di_poligon": true,
+   "catatan": "v10: disembunyikan — kamera SH014 (cx~1779) tidak membingkai Levant; label terpotong di tepi kanan (Opus: sembunyikan bila tak ada ruang)."
+  },
+  {
+   "shot": "SH016",
+   "polity": "Kingdom of Jerusalem",
+   "slug": "kingdom-of-jerusalem",
+   "label": "Kingdom of Jerusalem",
+   "tampil": false,
+   "lon": 35.242,
+   "lat": 32.751,
+   "x": 2260.6,
+   "y": 703.1,
+   "x_centroid": 2260.6,
+   "y_centroid": 703.1,
+   "sumber": [
+    "shot.subtitle.cues[1].teks[0]",
+    "shot.teks"
+   ],
+   "posisi_metode": "centroid",
+   "digeser_px": null,
+   "leader_line": true,
+   "pusat_di_poligon": true,
+   "arah_utama": [
+    0,
+    1
+   ],
+   "catatan": "final S1: disembunyikan (review Opus v10 prioritas tertinggi; sebutan sambil lalu \"held Jerusalem\", label tampil di SH020 saat disebut sebagai subjek)."
+  },
+  {
+   "shot": "SH020",
+   "polity": "Kingdom of Jerusalem",
+   "slug": "kingdom-of-jerusalem",
+   "label": "Kingdom of Jerusalem",
+   "tampil": true,
+   "lon": 35.242,
+   "lat": 32.751,
+   "x": 2260.6,
+   "y": 703.1,
+   "x_centroid": 2260.6,
+   "y_centroid": 703.1,
+   "sumber": [
+    "shot.subtitle.cues[0].teks[0]",
+    "shot.teks"
+   ],
+   "posisi_metode": "centroid",
+   "digeser_px": null,
+   "leader_line": true,
+   "pusat_di_poligon": true,
+   "arah_utama": [
+    0,
+    1
+   ],
+   "catatan": "final S1: spec eksplisit tenggara wash Ayyubid (Arabia); spec (2677,716) beririsan kotak label Ayyubid sehingga S1 menyembunyikan keduanya 0/215 — posisi leader selatan lama tertutup panel/kliping ev_012 pada zoom 2,2 (0/215 frame uji); leader ke centroid 2260,6/703,1.",
+   "spec_x": 2677.0,
+   "spec_y": 920.0
+  },
+  {
+   "shot": "SH014",
+   "polity": "Papal States",
+   "slug": "papal-states",
+   "label": "Papal States",
+   "tampil": true,
+   "lon": 12.713,
+   "lat": 42.047,
+   "x": 2037.8,
+   "y": 596.5,
+   "x_centroid": 2037.8,
+   "y_centroid": 596.5,
+   "sumber": [
+    "polity_aktif",
+    "shot.mt.marker[0].lokasi"
+   ],
+   "posisi_metode": "centroid",
+   "digeser_px": null,
+   "leader_line": true,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH011",
+   "polity": "Republic of Pisa",
+   "slug": "republic-of-pisa",
+   "label": "Pisa",
+   "tampil": true,
+   "lon": 10.4,
+   "lat": 43.72,
+   "x": 2015.4,
+   "y": 577.5,
+   "x_centroid": 2015.4,
+   "y_centroid": 577.5,
+   "sumber": [
+    "polity_aktif",
+    "shot.mt.marker[0].lokasi"
+   ],
+   "posisi_metode": "kota-Pisa",
+   "digeser_px": null,
+   "leader_line": true,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH012",
+   "polity": "Republic of Pisa",
+   "slug": "republic-of-pisa",
+   "label": "Pisa",
+   "tampil": true,
+   "lon": 10.4,
+   "lat": 43.72,
+   "x": 2015.4,
+   "y": 577.5,
+   "x_centroid": 2015.4,
+   "y_centroid": 577.5,
+   "sumber": [
+    "shot.mt.marker_lampau[0].lokasi"
+   ],
+   "posisi_metode": "kota-Pisa",
+   "digeser_px": null,
+   "leader_line": true,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH002",
+   "polity": "Republic of Venice",
+   "slug": "republic-of-venice",
+   "label": "Venice",
+   "tampil": true,
+   "lon": 12.32,
+   "lat": 45.5,
+   "x": 2031.9,
+   "y": 557.3,
+   "x_centroid": 2031.9,
+   "y_centroid": 557.3,
+   "sumber": [
+    "polity_aktif",
+    "shot.event.panel.teks",
+    "shot.mt.panel.teks",
+    "teks-panel ev_002.teks"
+   ],
+   "posisi_metode": "titik-dalam-terdekat-Venice",
+   "digeser_px": null,
+   "leader_line": true,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH009",
+   "polity": "Republic of Venice",
+   "slug": "republic-of-venice",
+   "label": "Venice",
+   "tampil": true,
+   "lon": 12.32,
+   "lat": 45.5,
+   "x": 2031.9,
+   "y": 557.3,
+   "x_centroid": 2031.9,
+   "y_centroid": 557.3,
+   "sumber": [
+    "polity_aktif",
+    "shot.mt.marker[0].lokasi"
+   ],
+   "posisi_metode": "titik-dalam-terdekat-Venice",
+   "digeser_px": null,
+   "leader_line": true,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH010",
+   "polity": "Republic of Venice",
+   "slug": "republic-of-venice",
+   "label": "Venice",
+   "tampil": true,
+   "lon": 12.32,
+   "lat": 45.5,
+   "x": 2031.9,
+   "y": 557.3,
+   "x_centroid": 2031.9,
+   "y_centroid": 557.3,
+   "sumber": [
+    "shot.mt.marker_lampau[0].lokasi"
+   ],
+   "posisi_metode": "titik-dalam-terdekat-Venice",
+   "digeser_px": null,
+   "leader_line": true,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH011",
+   "polity": "Republic of Venice",
+   "slug": "republic-of-venice",
+   "label": "Venice",
+   "tampil": true,
+   "lon": 12.32,
+   "lat": 45.5,
+   "x": 2031.9,
+   "y": 557.3,
+   "x_centroid": 2031.9,
+   "y_centroid": 557.3,
+   "sumber": [
+    "shot.mt.marker_lampau[1].lokasi"
+   ],
+   "posisi_metode": "titik-dalam-terdekat-Venice",
+   "digeser_px": null,
+   "leader_line": true,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH012",
+   "polity": "Republic of Venice",
+   "slug": "republic-of-venice",
+   "label": "Venice",
+   "tampil": true,
+   "lon": 12.32,
+   "lat": 45.5,
+   "x": 2031.9,
+   "y": 557.3,
+   "x_centroid": 2031.9,
+   "y_centroid": 557.3,
+   "sumber": [
+    "shot.mt.marker_lampau[2].lokasi"
+   ],
+   "posisi_metode": "titik-dalam-terdekat-Venice",
+   "digeser_px": null,
+   "leader_line": true,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH026",
+   "polity": "Republic of Venice",
+   "slug": "republic-of-venice",
+   "label": "Venice",
+   "tampil": true,
+   "lon": 12.32,
+   "lat": 45.5,
+   "x": 2031.9,
+   "y": 557.3,
+   "x_centroid": 2031.9,
+   "y_centroid": 557.3,
+   "sumber": [
+    "polity_aktif",
+    "shot.mt.marker[0].lokasi"
+   ],
+   "posisi_metode": "titik-dalam-terdekat-Venice",
+   "digeser_px": null,
+   "leader_line": true,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH027",
+   "polity": "Republic of Venice",
+   "slug": "republic-of-venice",
+   "label": "Venice",
+   "tampil": true,
+   "lon": 12.32,
+   "lat": 45.5,
+   "x": 2031.9,
+   "y": 557.3,
+   "x_centroid": 2031.9,
+   "y_centroid": 557.3,
+   "sumber": [
+    "polity_aktif",
+    "shot.event.panel.judul",
+    "shot.event.panel.teks",
+    "shot.event.rel.teks",
+    "shot.mt.marker[0].lokasi",
+    "shot.mt.marker_lampau[0].lokasi",
+    "shot.mt.panel.judul",
+    "shot.mt.panel.teks",
+    "shot.subtitle.cues[0].teks[1]",
+    "shot.teks",
+    "teks-panel ev_015.judul",
+    "teks-panel ev_015.teks"
+   ],
+   "posisi_metode": "titik-dalam-terdekat-Venice",
+   "digeser_px": null,
+   "leader_line": true,
+   "pusat_di_poligon": true
+  }
+ ]
+}

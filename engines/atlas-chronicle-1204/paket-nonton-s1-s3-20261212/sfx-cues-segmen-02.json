@@ -1,0 +1,158 @@
+{
+ "skema": "sfx-cues/1",
+ "fps": 30,
+ "placeholder": false,
+ "catatan": "Paket nonton S1-S3 ANIMATIC: cue dikunci dari shot plan; cue tirai sfx_cues.json tidak dipakai (tirai belum terintegrasi); gain -18..-14 dB; pitch bervariasi per slap.",
+ "aset": {
+  "slap-panel": {
+   "berkas": "../paket-nonton-s1-s3-20261212/sfx-48k/1204_sfx_slap-panel.wav",
+   "placeholder": false,
+   "sumber": "Mixkit SFX",
+   "kata_kunci": "paper slap",
+   "lisensi": "Mixkit Sound Effects Free License (tanpa atribusi)",
+   "kejadian": "panel/screen muncul (slap tempel kertas)",
+   "gain_db_awal": -14,
+   "aturan_pemicu": "tiap panel/kartu event masuk; 1 per kemunculan; gabung <3 frame",
+   "sha256": "503469acdc6074df12f3ecff316c018120cdc28d08da44802f76769b679487cf",
+   "durasi_dtk": 0.614,
+   "judul_mixkit": "Newspaper falling to the floor",
+   "url_halaman": "https://mixkit.co/free-sound-effects/download/386/",
+   "url_berkas": "https://assets.mixkit.co/active_storage/sfx/386/386-preview.mp3",
+   "berkas_asli": "../audio/masuk/1204_sfx_slap-panel.wav",
+   "sha256_asli": "ad3148ea5a8634480e7097c0aacf3c9574c3d38c583c7a466aa0e661fe4a272c",
+   "catatan_resample": "salinan resample 44,1->48 kHz untuk alat mix; berkas asli + sha256 asli tercatat"
+  },
+  "wash-sapu": {
+   "berkas": "../paket-nonton-s1-s3-20261212/sfx-48k/1204_sfx_wash-sapu.wav",
+   "placeholder": false,
+   "sumber": "Mixkit SFX",
+   "kata_kunci": "soft brush sweep / magic transition sweep",
+   "lisensi": "Mixkit Sound Effects Free License (tanpa atribusi)",
+   "kejadian": "wash colour menyapu wilayah",
+   "gain_db_awal": -18,
+   "aturan_pemicu": "wash mulai menyapu wilayah yang disebut narasi; ikuti durasi sapuan 0,7-0,9 dtk",
+   "sha256": "f0e91af6ae3f8057faed482270329bdb9713cfa0acd7ef4d6f90a32cb60e8f65",
+   "durasi_dtk": 1.165,
+   "judul_mixkit": "Whoosh wind sweep",
+   "url_halaman": "https://mixkit.co/free-sound-effects/download/2632/",
+   "url_berkas": "https://assets.mixkit.co/active_storage/sfx/2632/2632-preview.mp3",
+   "berkas_asli": "../audio/masuk/1204_sfx_wash-sapu.wav",
+   "sha256_asli": "bcca409de62cafed76e432f6cc65c59ef44572b54ad033aa0348a453c35cd8ea",
+   "catatan_resample": "salinan resample 44,1->48 kHz untuk alat mix; berkas asli + sha256 asli tercatat"
+  }
+ },
+ "cues": [
+  {
+   "id": "s2-SH001-slap",
+   "frame": 0,
+   "aset": "slap-panel",
+   "gain_db": -15,
+   "pitch_semitones": -0.35,
+   "jangkar": "panel V027 masuk (onset-0,20)"
+  },
+  {
+   "id": "s2-SH005-slap",
+   "frame": 740,
+   "aset": "slap-panel",
+   "gain_db": -16,
+   "pitch_semitones": 0.0,
+   "jangkar": "panel V031 masuk (onset-0,20)"
+  },
+  {
+   "id": "s2-SH006-slap",
+   "frame": 918,
+   "aset": "slap-panel",
+   "gain_db": -14,
+   "pitch_semitones": 0.3,
+   "jangkar": "panel V032 masuk (onset-0,20)"
+  },
+  {
+   "id": "s2-SH008-slap",
+   "frame": 1269,
+   "aset": "slap-panel",
+   "gain_db": -16,
+   "pitch_semitones": -0.2,
+   "jangkar": "panel V034 masuk (onset-0,20)"
+  },
+  {
+   "id": "s2-SH014-wash",
+   "frame": 2374,
+   "aset": "wash-sapu",
+   "gain_db": -18,
+   "pitch_semitones": 0.0,
+   "jangkar": "wash pertama V040 menyapu"
+  },
+  {
+   "id": "s2-SH014-slap",
+   "frame": 2394,
+   "aset": "slap-panel",
+   "gain_db": -15,
+   "pitch_semitones": 0.45,
+   "jangkar": "panel V040 masuk (onset-0,20)"
+  },
+  {
+   "id": "s2-SH015-slap",
+   "frame": 2725,
+   "aset": "slap-panel",
+   "gain_db": -17,
+   "pitch_semitones": -0.5,
+   "jangkar": "panel V041 masuk (onset-0,20)"
+  },
+  {
+   "id": "s2-SH018-slap",
+   "frame": 3267,
+   "aset": "slap-panel",
+   "gain_db": -16,
+   "pitch_semitones": 0.15,
+   "jangkar": "panel V044 masuk (onset-0,20)"
+  },
+  {
+   "id": "s2-SH019-wash",
+   "frame": 3473,
+   "aset": "wash-sapu",
+   "gain_db": -18,
+   "pitch_semitones": 0.0,
+   "jangkar": "wash pertama V045 menyapu"
+  },
+  {
+   "id": "s2-SH019-slap",
+   "frame": 3492,
+   "aset": "slap-panel",
+   "gain_db": -15,
+   "pitch_semitones": -0.35,
+   "jangkar": "panel V045 masuk (onset-0,20)"
+  },
+  {
+   "id": "s2-SH022-slap",
+   "frame": 4123,
+   "aset": "slap-panel",
+   "gain_db": -16,
+   "pitch_semitones": 0.0,
+   "jangkar": "panel V047 masuk (onset-0,20)"
+  },
+  {
+   "id": "s2-SH023-slap",
+   "frame": 4274,
+   "aset": "slap-panel",
+   "gain_db": -14,
+   "pitch_semitones": 0.3,
+   "jangkar": "panel V048 masuk (onset-0,20)"
+  },
+  {
+   "id": "s2-SH025-slap",
+   "frame": 4762,
+   "aset": "slap-panel",
+   "gain_db": -16,
+   "pitch_semitones": -0.2,
+   "jangkar": "panel V050 masuk (onset-0,20)"
+  },
+  {
+   "id": "s2-SH026-slap",
+   "frame": 5057,
+   "aset": "slap-panel",
+   "gain_db": -15,
+   "pitch_semitones": 0.45,
+   "jangkar": "panel V051 masuk (onset-0,20)"
+  }
+ ]
+}

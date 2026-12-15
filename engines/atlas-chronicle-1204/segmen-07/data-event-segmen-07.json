@@ -1,0 +1,1112 @@
+{
+  "baris": [
+    {
+      "bab": "III.4",
+      "id": "V171",
+      "teks": "The name is often translated 'Universal Ruler' — but its meaning is still debated."
+    },
+    {
+      "bab": "III.4",
+      "id": "V172",
+      "teks": "A miniature painted two centuries later shows him enthroned, a white standard beside him — the sign of peace."
+    },
+    {
+      "bab": "III.4",
+      "id": "V173",
+      "teks": "On the map, the Mongol Empire first appears in 1206."
+    },
+    {
+      "bab": "III.4",
+      "id": "V174",
+      "teks": "The same year that made a khan killed a sultan. In India, on the fifteenth of March, 1206, the Ghurid sultan Muhammad was murdered at Damyak, on the Indus."
+    },
+    {
+      "bab": "III.4",
+      "id": "V176",
+      "teks": "He left no son to follow him."
+    },
+    {
+      "bab": "III.4",
+      "id": "V177",
+      "teks": "His slave-general, Qutb al-Din Aibak, was declared sultan in his place — the first of the Slave Kings of Delhi."
+    },
+    {
+      "bab": "III.4",
+      "id": "V177a",
+      "teks": "Aibak had begun life as a slave, bought and trained as a soldier."
+    },
+    {
+      "bab": "III.4",
+      "id": "V179",
+      "teks": "The sultanate he founded would rule northern India for three centuries."
+    },
+    {
+      "bab": "III.4",
+      "id": "V186",
+      "teks": "Far to the east, China was divided. The Jin had taken the north in 1127, and left the Song the south. In the spring of 1204 — the same season Constantinople fell — the Song court resolved on war. Now, in 1206, the war came."
+    },
+    {
+      "bab": "III.4",
+      "id": "V186a",
+      "teks": "In June, the Song launched a war to win back the north — the Kaixi campaign."
+    },
+    {
+      "bab": "III.4",
+      "id": "V187",
+      "teks": "The war failed."
+    },
+    {
+      "bab": "III.4",
+      "id": "V188",
+      "teks": "In late 1207, Han Tuozhou, the minister who had started the war, was murdered — and his head was sent to the Jin."
+    },
+    {
+      "bab": "III.4",
+      "id": "V189",
+      "teks": "In 1208, the Song made peace at Jiading — and paid the Jin more tribute than before."
+    },
+    {
+      "bab": "III.4",
+      "id": "V190",
+      "teks": "The year 1206 remade three empires at once."
+    },
+    {
+      "bab": "III.4",
+      "id": "V191",
+      "teks": "The steppe had a khan, India had a sultan — and China was at war."
+    },
+    {
+      "bab": "III.4",
+      "id": "V192",
+      "teks": "The world of 1204 was gone. A new map had begun."
+    },
+    {
+      "bab": "III.5",
+      "id": "V193",
+      "teks": "In 1208, in France, the pope's legate, Pierre de Castelnau, was murdered — and a new crusade would turn on Christians."
+    },
+    {
+      "bab": "III.5",
+      "id": "V194",
+      "teks": "He was killed on the fourteenth of January, on the banks of the Rhône, near Saint-Gilles."
+    },
+    {
+      "bab": "III.5",
+      "id": "V194a",
+      "teks": "The south was home to the Cathars — a faith the Church called heresy — and Count Raymond of Toulouse tolerated them."
+    },
+    {
+      "bab": "III.5",
+      "id": "V195",
+      "teks": "His murder gave the pope his cause."
+    },
+    {
+      "bab": "III.5",
+      "id": "V196",
+      "teks": "Innocent the Third — the pope who had called the crusade in 1198 — excommunicated Raymond the Sixth of Toulouse, and called for a new one in March 1208."
+    },
+    {
+      "bab": "III.5",
+      "id": "V197",
+      "teks": "The target was not Jerusalem, and not Egypt. It was the south of France."
+    }
+  ],
+  "catatan": [
+    "v3.6 2026-12-12: V171-V197 (22 baris/shot); potong V175, pulihkan V179 sesudah V177a, V174 klausa jembatan vo-jembatan, V186 teks pengganti wajib Opus review-ulang (spring 1204 resolved, now 1206 war came) DIREKAM+DISETUJUI Skipper — vo-v3.6/V186.wav nyata 19,184 dtk onset 0,098 terpasang vo-v36/ 2026-12-12 (V186-lama-salah.wav tidak dipakai); total plan 171,499 dtk (sebelumnya taksir 171,315).",
+    "Wash/zoom/label per vonis Opus; skrip terapkan-v36.py. Tanpa render.",
+    "Iterasi gerbang 2026-12-12: panel_x ev_065/ev_067 ke 210 (tag Saint-Gilles/Toulouse 0 frame); jangkar label Ghurid digeser spec 2550,800."
+  ],
+  "events": [
+    {
+      "aset": "s90-v166-kurultai-onon-1206",
+      "dir": 50,
+      "gerak": {
+        "fokus": [
+          0.5,
+          0.45
+        ],
+        "jenis": "push_in",
+        "skala": [
+          1.04,
+          1.08
+        ]
+      },
+      "id": "ev_061",
+      "jenis_beat": "ADEGAN",
+      "kartu": "1206: Temujin's new name, Genghis Khan, marked one ruler over the steppe tribes.",
+      "keluarga": "E",
+      "lines": [
+        "V171",
+        "V172",
+        "V173"
+      ],
+      "marker_jenis": "wilayah",
+      "pendamping_dari": null,
+      "polity": "mongol-empire",
+      "polity_pihak": [
+        "mongol-empire"
+      ],
+      "rel_tanggal": "Spring 1206",
+      "rel_teks": "Genghis Khan",
+      "start": "V171",
+      "subject": "Genghis Khan",
+      "tanggal_presisi": "musim",
+      "tanggal_sumber": "direktori#50",
+      "tempat": "the Onon river",
+      "ticker": "1206",
+      "wilayah": "steppe"
+    },
+    {
+      "aset": "s91-v174-damyak-indus-senja",
+      "dir": 51,
+      "gerak": {
+        "fokus": [
+          0.5,
+          0.45
+        ],
+        "jenis": "push_in",
+        "skala": [
+          1.04,
+          1.08
+        ]
+      },
+      "id": "ev_062",
+      "jenis_beat": "ADEGAN",
+      "kartu": "15 March 1206: Sultan Muhammad of Ghor was murdered at Damyak; the killer is disputed.",
+      "keluarga": "D",
+      "lines": [
+        "V174",
+        "V176"
+      ],
+      "marker_jenis": "capital",
+      "pendamping_dari": null,
+      "polity": "ghurid-dynasty",
+      "polity_pihak": [
+        "ghurid-dynasty"
+      ],
+      "rel_tanggal": "15 Mar 1206",
+      "rel_teks": "Ghori Murdered",
+      "start": "V174",
+      "subject": "Ghori Murdered",
+      "tanggal_presisi": "hari",
+      "tanggal_sumber": "direktori#51",
+      "tempat": "Damyak",
+      "ticker": "Mar 1206",
+      "wilayah": "india"
+    },
+    {
+      "aset": "s92-v177-aibak-dinobatkan-lahore",
+      "dir": 52,
+      "gerak": {
+        "fokus": [
+          0.5,
+          0.45
+        ],
+        "jenis": "push_in",
+        "skala": [
+          1.04,
+          1.08
+        ]
+      },
+      "id": "ev_063",
+      "jenis_beat": "TOKOH",
+      "kartu": "1206: Qutb al-Din Aibak, once enslaved, became sultan at Lahore; his sultanate endured.",
+      "keluarga": "D",
+      "lines": [
+        "V177",
+        "V177a",
+        "V179"
+      ],
+      "marker_jenis": "capital",
+      "pendamping_dari": null,
+      "polity": "ghurid-dynasty",
+      "polity_pihak": [
+        "ghurid-dynasty"
+      ],
+      "rel_tanggal": "1206",
+      "rel_teks": "Aibak Sultan",
+      "start": "V177",
+      "subject": "Aibak Sultan",
+      "tanggal_presisi": "tahun",
+      "tanggal_sumber": "direktori#52",
+      "tempat": "Lahore",
+      "ticker": "1206",
+      "wilayah": "india"
+    },
+    {
+      "aset": "s103-v186-kaixi-pasukan-song",
+      "dir": 53,
+      "gerak": {
+        "fokus": [
+          0.5,
+          0.45
+        ],
+        "jenis": "push_in",
+        "skala": [
+          1.04,
+          1.08
+        ]
+      },
+      "id": "ev_064",
+      "jenis_beat": "ADEGAN",
+      "kartu": "June 1206: Song armies marched north in the Kaixi campaign; by 1208 peace cost more tribute.",
+      "keluarga": "F",
+      "lines": [
+        "V186",
+        "V186a",
+        "V187",
+        "V188",
+        "V189",
+        "V190",
+        "V191",
+        "V192"
+      ],
+      "marker_jenis": "capital",
+      "pendamping_dari": null,
+      "polity": "southern-song",
+      "polity_pihak": [
+        "southern-song",
+        "great-jin"
+      ],
+      "rel_tanggal": "Jun 1206",
+      "rel_teks": "Kaixi War",
+      "start": "V186",
+      "subject": "Kaixi War",
+      "tanggal_presisi": "bulan",
+      "tanggal_sumber": "direktori#53",
+      "tempat": "China",
+      "ticker": "1206",
+      "wilayah": "china"
+    },
+    {
+      "aset": "s106-v193-castelnau-rhone",
+      "dir": 103,
+      "gerak": {
+        "fokus": [
+          0.5,
+          0.45
+        ],
+        "jenis": "push_in",
+        "skala": [
+          1.04,
+          1.08
+        ]
+      },
+      "id": "ev_065",
+      "jenis_beat": "ADEGAN",
+      "kartu": "14 January 1208: Pierre de Castelnau, the pope's envoy, was killed near Saint-Gilles.",
+      "keluarga": "C",
+      "lines": [
+        "V193",
+        "V194"
+      ],
+      "marker_jenis": "capital",
+      "pendamping_dari": null,
+      "polity": "county-of-toulouse",
+      "polity_pihak": [
+        "county-of-toulouse"
+      ],
+      "rel_tanggal": "Jan 1208",
+      "rel_teks": "Castelnau Murdered",
+      "start": "V193",
+      "subject": "Castelnau Murdered",
+      "tanggal_presisi": "bulan",
+      "tanggal_sumber": "direktori#103",
+      "tempat": "Saint-Gilles",
+      "ticker": "1208",
+      "wilayah": "france"
+    },
+    {
+      "aset": "s107-v194a-kathar-toulouse",
+      "dir": null,
+      "gerak": {
+        "fokus": [
+          0.5,
+          0.45
+        ],
+        "jenis": "push_in",
+        "skala": [
+          1.04,
+          1.08
+        ]
+      },
+      "id": "ev_066",
+      "jenis_beat": "ADEGAN",
+      "kartu": "Southern France sheltered Cathars whom the Church condemned; Raymond tolerated them.",
+      "keluarga": "C",
+      "lines": [
+        "V194a",
+        "V195"
+      ],
+      "marker_jenis": "capital",
+      "pendamping_dari": null,
+      "polity": "county-of-toulouse",
+      "polity_pihak": [
+        "county-of-toulouse"
+      ],
+      "rel_tanggal": "1208",
+      "rel_teks": "Cathars in the South",
+      "start": "V194a",
+      "subject": "Cathars in the South",
+      "tanggal_presisi": "tahun",
+      "tanggal_sumber": "naskah V194a-V195",
+      "tempat": "Toulouse",
+      "ticker": "1208",
+      "wilayah": "france"
+    },
+    {
+      "aset": "s108-v196-paus-ekskomunikasi-raymond",
+      "dir": 103,
+      "gerak": {
+        "fokus": [
+          0.5,
+          0.45
+        ],
+        "jenis": "push_in",
+        "skala": [
+          1.04,
+          1.08
+        ]
+      },
+      "id": "ev_067",
+      "jenis_beat": "ADEGAN",
+      "kartu": "March 1208: Innocent III excommunicated Raymond VI and called a crusade into southern France.",
+      "keluarga": "C",
+      "lines": [
+        "V196",
+        "V197"
+      ],
+      "marker_jenis": "capital",
+      "pendamping_dari": null,
+      "polity": "county-of-toulouse",
+      "polity_pihak": [
+        "county-of-toulouse"
+      ],
+      "rel_tanggal": "Mar 1208",
+      "rel_teks": "Crusade Called",
+      "start": "V196",
+      "subject": "Crusade Called",
+      "tanggal_presisi": "bulan",
+      "tanggal_sumber": "direktori#103",
+      "tempat": "Toulouse",
+      "ticker": "1208",
+      "wilayah": "france"
+    }
+  ],
+  "k17_tag": [],
+  "label_tambahan": [
+    {
+      "alasan": "Wash wilayah Mongol keluarga E umber; kata kunci wilayah di narasi. Label dinamis wajib; jangkar centroid Cliopatria snapshot 1206 (metadata segmen-04).",
+      "label": "Mongol Empire",
+      "lat": 47.848,
+      "leader_line": true,
+      "lon": 108.658,
+      "polity": "Mongol Empire",
+      "shot": [
+        "SH001",
+        "SH002",
+        "SH003"
+      ],
+      "slug": "mongol-empire",
+      "spec_x": 2892.2,
+      "spec_y": 455.0,
+      "x": 2892.2,
+      "y": 530.9
+    }
+  ],
+  "lokasi_latlon": {
+    "China": [
+      34.5,
+      108.0
+    ],
+    "Damyak": [
+      32.9,
+      71.9
+    ],
+    "Lahore": [
+      31.55,
+      74.34
+    ],
+    "Saint-Gilles": [
+      43.68,
+      4.43
+    ],
+    "Toulouse": [
+      43.6,
+      1.44
+    ],
+    "the Onon river": [
+      48.8,
+      109.5
+    ]
+  },
+  "nama_wajib_baris": {
+    "V173": [
+      {
+        "jenis": "dinamis",
+        "nama": "Mongol Empire",
+        "polity": "Mongol Empire"
+      }
+    ],
+    "V174": [
+      {
+        "jenis": "tag",
+        "nama": "Damyak",
+        "tag": "DAMYAK"
+      }
+    ],
+    "V177": [
+      {
+        "jenis": "tag",
+        "nama": "Lahore",
+        "tag": "LAHORE"
+      }
+    ],
+    "V193": [
+      {
+        "jenis": "tag",
+        "nama": "Saint-Gilles",
+        "tag": "SAINT-GILLES"
+      }
+    ],
+    "V196": [
+      {
+        "jenis": "tag",
+        "nama": "Toulouse",
+        "tag": "TOULOUSE"
+      }
+    ]
+  },
+  "naskah": "naskah-1204-v3.6-padat.md",
+  "pin_prolog": {},
+  "segmen": "segmen-07",
+  "tirai_penanda": [],
+  "wash_pertama": {
+    "V174": 0.9,
+    "V186": 0.9
+  },
+  "zoom_override_baris": {},
+  "label_override": {
+    "Kingdom of Jerusalem": {
+      "tampil_false_shot": [
+        "SH022"
+      ],
+      "alasan": "sebutan sambil lalu V197 \"not Jerusalem\" — aturan wash dipersempit: cukup border, label dinamis tidak dituntut (vonis Opus 2026-12-12)"
+    },
+    "Ghurid Dynasty": {
+      "spec_x": 2550.0,
+      "spec_y": 800.0,
+      "leader_line": true,
+      "alasan": "jangkar centroid Ghurid dilintasi leader tag Lahore V177-V179 (cek_label_dinamis_tampil gagal 2 rentang); spec digeser ke barat-daya di dalam wilayah Ghurid, vonis Opus pindahkan jangkar label"
+    }
+  },
+  "v36": {
+    "wash_sudah": [
+      "mongol-empire"
+    ],
+    "wash": {
+      "V171": {
+        "k": {
+          "mongol-empire": 1
+        }
+      },
+      "V172": {
+        "k": {
+          "mongol-empire": 1
+        }
+      },
+      "V173": {
+        "k": {
+          "mongol-empire": 1
+        }
+      },
+      "V174": {
+        "k": {
+          "ghurid-dynasty": 1,
+          "mongol-empire": 0.45
+        }
+      },
+      "V176": {
+        "k": {
+          "ghurid-dynasty": 1,
+          "mongol-empire": 0.45
+        }
+      },
+      "V177": {
+        "k": {
+          "ghurid-dynasty": 1,
+          "mongol-empire": 0.45
+        }
+      },
+      "V177a": {
+        "k": {
+          "ghurid-dynasty": 1,
+          "mongol-empire": 0.45
+        }
+      },
+      "V179": {
+        "k": {
+          "ghurid-dynasty": 1,
+          "mongol-empire": 0.45
+        }
+      },
+      "V186": {
+        "k": {
+          "southern-song": 1,
+          "great-jin": 1,
+          "mongol-empire": 0.45,
+          "ghurid-dynasty": 0.45
+        }
+      },
+      "V186a": {
+        "k": {
+          "southern-song": 1,
+          "great-jin": 1,
+          "mongol-empire": 0.45,
+          "ghurid-dynasty": 0.45
+        }
+      },
+      "V187": {
+        "k": {
+          "southern-song": 1,
+          "great-jin": 1,
+          "mongol-empire": 0.45,
+          "ghurid-dynasty": 0.45
+        }
+      },
+      "V188": {
+        "k": {
+          "southern-song": 1,
+          "great-jin": 1,
+          "mongol-empire": 0.45,
+          "ghurid-dynasty": 0.45
+        }
+      },
+      "V189": {
+        "k": {
+          "southern-song": 1,
+          "great-jin": 1,
+          "mongol-empire": 0.45,
+          "ghurid-dynasty": 0.45
+        }
+      },
+      "V190": {
+        "k": {
+          "southern-song": 1,
+          "great-jin": 1,
+          "mongol-empire": 0.45,
+          "ghurid-dynasty": 0.45
+        }
+      },
+      "V191": {
+        "k": {
+          "southern-song": 1,
+          "great-jin": 1,
+          "mongol-empire": 0.45,
+          "ghurid-dynasty": 0.45
+        }
+      },
+      "V192": {
+        "k": {
+          "southern-song": 1,
+          "great-jin": 1,
+          "mongol-empire": 0.45,
+          "ghurid-dynasty": 0.45
+        }
+      },
+      "V193": {
+        "k": {}
+      },
+      "V194": {
+        "k": {}
+      },
+      "V194a": {
+        "k": {}
+      },
+      "V195": {
+        "k": {}
+      },
+      "V196": {
+        "k": {}
+      },
+      "V197": {
+        "k": {}
+      }
+    },
+    "wash_snapshot": {
+      "V177": {
+        "ghurid-dynasty": 1206
+      },
+      "V177a": {
+        "ghurid-dynasty": 1206
+      },
+      "V179": {
+        "ghurid-dynasty": 1206
+      },
+      "V186": {
+        "ghurid-dynasty": 1206
+      },
+      "V186a": {
+        "ghurid-dynasty": 1206
+      },
+      "V187": {
+        "ghurid-dynasty": 1206
+      },
+      "V188": {
+        "ghurid-dynasty": 1206
+      },
+      "V189": {
+        "ghurid-dynasty": 1206
+      },
+      "V190": {
+        "ghurid-dynasty": 1206
+      },
+      "V191": {
+        "ghurid-dynasty": 1206
+      },
+      "V192": {
+        "ghurid-dynasty": 1206
+      },
+      "V193": {
+        "kingdom-of-france": 1206
+      },
+      "V194": {
+        "kingdom-of-france": 1206
+      },
+      "V194a": {
+        "kingdom-of-france": 1206
+      },
+      "V195": {
+        "kingdom-of-france": 1206
+      },
+      "V196": {
+        "kingdom-of-france": 1206
+      },
+      "V197": {
+        "kingdom-of-france": 1206
+      }
+    },
+    "polity_aktif": {
+      "V171": [
+        "mongol-empire"
+      ],
+      "V172": [
+        "mongol-empire"
+      ],
+      "V173": [
+        "mongol-empire"
+      ],
+      "V174": [
+        "ghurid-dynasty"
+      ],
+      "V176": [
+        "ghurid-dynasty"
+      ],
+      "V177": [
+        "ghurid-dynasty"
+      ],
+      "V177a": [
+        "ghurid-dynasty"
+      ],
+      "V179": [
+        "ghurid-dynasty"
+      ],
+      "V186": [
+        "southern-song",
+        "great-jin"
+      ],
+      "V186a": [
+        "southern-song",
+        "great-jin"
+      ],
+      "V187": [
+        "southern-song",
+        "great-jin"
+      ],
+      "V188": [
+        "southern-song",
+        "great-jin"
+      ],
+      "V189": [
+        "southern-song",
+        "great-jin"
+      ],
+      "V190": [
+        "southern-song",
+        "great-jin"
+      ],
+      "V191": [
+        "southern-song",
+        "great-jin"
+      ],
+      "V192": [
+        "southern-song",
+        "great-jin"
+      ],
+      "V193": [
+        "county-of-toulouse"
+      ],
+      "V194": [
+        "county-of-toulouse"
+      ],
+      "V194a": [
+        "county-of-toulouse"
+      ],
+      "V195": [
+        "county-of-toulouse"
+      ],
+      "V196": [
+        "county-of-toulouse"
+      ],
+      "V197": [
+        "county-of-toulouse"
+      ]
+    },
+    "border": {
+      "V171": [
+        "mongol-empire",
+        "great-jin",
+        "kara-khitans",
+        "western-xia",
+        "yenisei-kyrgyz"
+      ],
+      "V172": [
+        "mongol-empire",
+        "great-jin",
+        "kara-khitans",
+        "western-xia",
+        "yenisei-kyrgyz"
+      ],
+      "V173": [
+        "mongol-empire",
+        "great-jin",
+        "kara-khitans",
+        "western-xia",
+        "yenisei-kyrgyz"
+      ],
+      "V174": [
+        "ghurid-dynasty",
+        "khwarezmid-empire",
+        "kara-khitans"
+      ],
+      "V176": [
+        "ghurid-dynasty",
+        "khwarezmid-empire",
+        "kara-khitans"
+      ],
+      "V177": [
+        "ghurid-dynasty",
+        "khwarezmid-empire",
+        "kara-khitans"
+      ],
+      "V177a": [
+        "ghurid-dynasty",
+        "khwarezmid-empire",
+        "kara-khitans"
+      ],
+      "V179": [
+        "ghurid-dynasty",
+        "khwarezmid-empire",
+        "kara-khitans"
+      ],
+      "V186": [
+        "southern-song",
+        "great-jin",
+        "mongol-empire",
+        "western-xia"
+      ],
+      "V186a": [
+        "southern-song",
+        "great-jin",
+        "mongol-empire",
+        "western-xia"
+      ],
+      "V187": [
+        "southern-song",
+        "great-jin",
+        "mongol-empire",
+        "western-xia"
+      ],
+      "V188": [
+        "southern-song",
+        "great-jin",
+        "mongol-empire",
+        "western-xia"
+      ],
+      "V189": [
+        "southern-song",
+        "great-jin",
+        "mongol-empire",
+        "western-xia"
+      ],
+      "V190": [
+        "southern-song",
+        "great-jin",
+        "mongol-empire",
+        "western-xia"
+      ],
+      "V191": [
+        "southern-song",
+        "great-jin",
+        "mongol-empire",
+        "western-xia"
+      ],
+      "V192": [
+        "southern-song",
+        "great-jin",
+        "mongol-empire",
+        "western-xia"
+      ],
+      "V193": [
+        "county-of-toulouse",
+        "kingdom-of-france"
+      ],
+      "V194": [
+        "county-of-toulouse",
+        "kingdom-of-france"
+      ],
+      "V194a": [
+        "county-of-toulouse",
+        "kingdom-of-france"
+      ],
+      "V195": [
+        "county-of-toulouse",
+        "kingdom-of-france"
+      ],
+      "V196": [
+        "county-of-toulouse",
+        "kingdom-of-france"
+      ],
+      "V197": [
+        "county-of-toulouse",
+        "kingdom-of-france"
+      ]
+    },
+    "kamera": {
+      "V171": {
+        "zoom": 3.2,
+        "zoom_dari": 3.2,
+        "gerak_durasi_s": 0.0,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V172": {
+        "zoom": 3.2,
+        "zoom_dari": 3.2,
+        "gerak_durasi_s": 0.0,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V173": {
+        "zoom": 2.2,
+        "zoom_dari": 3.2,
+        "gerak_durasi_s": 1.6,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V174": {
+        "zoom": 2.2,
+        "zoom_dari": 2.2,
+        "gerak_durasi_s": 1.0,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V176": {
+        "zoom": 2.2,
+        "zoom_dari": 2.2,
+        "gerak_durasi_s": 0.0,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V177": {
+        "zoom": 2.2,
+        "zoom_dari": 2.2,
+        "gerak_durasi_s": 0.0,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V177a": {
+        "zoom": 2.2,
+        "zoom_dari": 2.2,
+        "gerak_durasi_s": 0.0,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V179": {
+        "zoom": 2.2,
+        "zoom_dari": 2.2,
+        "gerak_durasi_s": 0.0,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V186": {
+        "zoom": 2.2,
+        "zoom_dari": 2.2,
+        "gerak_durasi_s": 0.95,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V186a": {
+        "zoom": 2.2,
+        "zoom_dari": 2.2,
+        "gerak_durasi_s": 0.0,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V187": {
+        "zoom": 2.2,
+        "zoom_dari": 2.2,
+        "gerak_durasi_s": 0.0,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V188": {
+        "zoom": 2.2,
+        "zoom_dari": 2.2,
+        "gerak_durasi_s": 0.0,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V189": {
+        "zoom": 2.2,
+        "zoom_dari": 2.2,
+        "gerak_durasi_s": 0.0,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V190": {
+        "zoom": 1.0,
+        "zoom_dari": 2.2,
+        "gerak_durasi_s": 1.6,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V191": {
+        "zoom": 1.0,
+        "zoom_dari": 1.0,
+        "gerak_durasi_s": 0.0,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V192": {
+        "zoom": 1.0,
+        "zoom_dari": 1.0,
+        "gerak_durasi_s": 0.0,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V193": {
+        "zoom": 2.2,
+        "zoom_dari": 1.0,
+        "gerak_durasi_s": 1.6,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V194": {
+        "zoom": 2.2,
+        "zoom_dari": 2.2,
+        "gerak_durasi_s": 0.0,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V194a": {
+        "zoom": 2.2,
+        "zoom_dari": 2.2,
+        "gerak_durasi_s": 0.0,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V195": {
+        "zoom": 2.2,
+        "zoom_dari": 2.2,
+        "gerak_durasi_s": 0.0,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V196": {
+        "zoom": 2.2,
+        "zoom_dari": 2.2,
+        "gerak_durasi_s": 0.0,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      },
+      "V197": {
+        "zoom": 2.2,
+        "zoom_dari": 2.2,
+        "gerak_durasi_s": 0.0,
+        "transit_z": null,
+        "transit_durasi_s": 0.0,
+        "sapuan_bab": false,
+        "sapuan_tahan_dtk": 0.0
+      }
+    },
+    "wash_slug": {
+      "V174": "ghurid-dynasty"
+    },
+    "marker_lampau_padam_jendela": true,
+    "catatan": "Vonis Opus 2026-12-12 S7: Z3 meneruskan S6 V171-V172, keluar Z2 V173, pan Damyak/China, dunia zoom 1,0 V190-V192, masuk Z2 Prancis V193 tanpa transit; Prancis tidak di-wash (demesne utara, VO selatan) border snapshot 1206+label; Ghurid snapshot 1206 mulai V177.",
+    "jendela_event": [
+      [
+        "ev_061"
+      ],
+      [
+        "ev_062",
+        "ev_063"
+      ],
+      [
+        "ev_064"
+      ],
+      [
+        "ev_065",
+        "ev_066",
+        "ev_067"
+      ]
+    ],
+    "panel_x_override": {
+      "ev_065": 210,
+      "ev_067": 210
+    }
+  }
+}

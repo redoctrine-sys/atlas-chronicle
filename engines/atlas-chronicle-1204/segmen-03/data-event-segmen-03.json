@@ -1,0 +1,488 @@
+{
+ "baris": [
+  {
+   "bab": "I.4",
+   "id": "V052",
+   "teks": "In April 1203, Arthur vanished. One chronicle says John killed him with his own hand, at Rouen — but how he died is not known for certain."
+  },
+  {
+   "bab": "I.5",
+   "id": "V053",
+   "teks": "While kings fought over France, the crusade's original target lay untouched by it: the Egypt of al-Adil. There, back in 1202, in Fustat, lived Moses Maimonides — scholar and physician."
+  },
+  {
+   "bab": "I.5",
+   "id": "V054",
+   "teks": "He was born in Córdoba, in Muslim Spain. Then new rulers, the Almohads, outlawed his faith — and his family fled."
+  },
+  {
+   "bab": "I.5",
+   "id": "V055",
+   "teks": "By way of Fez and Acre, he came to Fustat — and became physician to the wazir of the sultan Saladin."
+  },
+  {
+   "bab": "I.5",
+   "id": "V056",
+   "teks": "There he wrote the Mishneh Torah, his code of Jewish law — fourteen books, completed in 1180."
+  },
+  {
+   "bab": "I.5",
+   "id": "V056a",
+   "teks": "A Jew, born in Muslim Spain, he served a Muslim court — in the very land the crusade meant to strike."
+  },
+  {
+   "bab": "I.5",
+   "id": "V057",
+   "teks": "In the west, another book was about to conquer Europe — without an army. In 1202, Leonardo of Pisa wrote a book that would change how Europe counted."
+  },
+  {
+   "bab": "I.5",
+   "id": "V058",
+   "teks": "He had learned the numerals of the Arabs as a young man — at Bugia, in North Africa."
+  },
+  {
+   "bab": "I.5",
+   "id": "V058a",
+   "teks": "Until then, Europe wrote its numbers in Roman numerals — and did its sums on counting boards."
+  },
+  {
+   "bab": "I.5",
+   "id": "V059",
+   "teks": "He called it Liber Abaci, the Book of Calculation — and it taught Europe to count with nine figures, and zero."
+  },
+  {
+   "bab": "I.5",
+   "id": "V060",
+   "teks": "In it, he posed a puzzle about breeding rabbits — and the numbers, 1, 2, 3, 5, 8, 13, still carry his name, Fibonacci — son of Bonacci."
+  },
+  {
+   "bab": "I.6",
+   "id": "V065",
+   "teks": "While Europe gained new numbers, the east was about to lose an empire. In 1203, the empire of the Ghurids began to break."
+  },
+  {
+   "bab": "I.6",
+   "id": "V066",
+   "teks": "From what is now Afghanistan, it joined Persia to India."
+  },
+  {
+   "bab": "I.6",
+   "id": "V067",
+   "teks": "Its two sultans were brothers — and in March 1203, the elder, Ghiyath al-Din, died at Herat."
+  },
+  {
+   "bab": "I.6",
+   "id": "V068",
+   "teks": "The younger, Muhammad, ruled alone — and turned his armies north, to Khurasan."
+  },
+  {
+   "bab": "I.6",
+   "id": "V068a",
+   "teks": "There, his rival was Khwarezm — an empire of Central Asia, ruled by a shah."
+  },
+  {
+   "bab": "I.7",
+   "id": "V069",
+   "teks": "Far to the east, in 1203 — the year the crusade reached Constantinople — a kingdom was vanishing: Champa."
+  },
+  {
+   "bab": "I.7",
+   "id": "V070",
+   "teks": "It lay on the coast of what is now Vietnam. In 1177, it had invaded its neighbour, the Khmer Empire of Cambodia. Under Jayavarman the Seventh, the Khmer struck back — and in 1203, the reckoning came."
+  },
+  {
+   "bab": "I.7",
+   "id": "V071",
+   "teks": "That year, the Khmer swallowed it whole — and Champa became a province."
+  },
+  {
+   "bab": "I.7",
+   "id": "V072",
+   "teks": "On the map, the name Champa fades — for seventeen years. In 1220, it would return."
+  }
+ ],
+ "catatan": [
+  "V3.6 2026-12-12: plan diperbarui perbarui-plan-v36.py; total 186.935 dtk; wash jendela manual di mt.k plan (builder plan otomatis belum mendukung — usulan); keputusan Opus segmen-02/jawaban-opus-plan-v36-s2s3-20261212.md.",
+  "V3.6 2026-12-12: plan diperbarui perbarui-plan-v36.py; total 186.437 dtk; wash jendela manual di mt.k plan (builder plan otomatis belum mendukung — usulan); keputusan Opus segmen-02/jawaban-opus-plan-v36-s2s3-20261212.md.",
+  "DRAFT 2026-12-11 19:17+ (brief Kowalski/Skipper): rencana shot segmen 3, V052–V072 (24 baris VO = 24 shot); total 181,275 dtk (VO terukur; estimasi peta 179,9). Segmen mulai 357,179 dtk episode (akhir terukur S1 179,827 + S2 177,352). WAJIB di-gate ulang sesudah segmen 1–2 tutup dan builder stabil (v8).",
+  "8 event panel ev_028–ev_035 (8 still s29–s36) + 1 baris peta-saja (V064). Brief menyebut ev_028–ev_040 (13 peristiwa) — tidak cocok dengan 8 still yang ada; lihat laporan Q1.",
+  "Plan TIDAK memuat jeda pra-VO 1,2 dtk (S7): jeda_pra_vo_dtk = 0,0 semua shot. K17 DICABUT: tanpa pin_keluarga/k17_tag.",
+  "Penanda kilas balik N1=A (label fase dari tanggal entri sendiri): ev_029 (Maimonides, 1202, V053 'Back in') dan ev_032 (Acre, 1165, keputusan Skipper) kilas_balik=true; lompat_maju = [].",
+  "Wash pertama di segmen ini SATU: Champa (V069, ev_035). Angevin (S2 V045) dan Ayyubid (S1 V015) TIDAK menyapu ulang (keputusan Skipper 2026-12-11): akibatnya lint rencana_cek melaporkan 2x [s7-field-wash-hilang] (SH001, SH002) — PENGECUALIAN LINT tertulis (laporan §4). Khwarezmid (V068a) hanya disebut, bukan pihak event.",
+  "Plan membawa lokasi_latlon sendiri (Rouen, Bugia, Acre, Syria, Herat, Khurasan, Champa) — mencegah bug MARKER_LATLON yang berulang di S1 dan S2 tanpa menyentuh anim_3menit.py.",
+  "Aturan kartu basi: tidak terpicu (tidak ada shot montase/putar; V064 shot peta biasa).",
+  "REVISI V2 2026-12-12 (review Opus asli v1): V072 pudar narasi Champa (tag CHAMPA + label baked Chámpa + wash/border champa memudar mulai kata fades selama 1,8 dtk, marker tetap); label Kingdom of Jerusalem digeser spec ke timur laut + leader dan disembunyikan SH012 (VO hanya menyebut Syria); label Khmer digeser spec ke selatan + leader (leader lembar fakta horizontal memotong inti label di posisi centroid); label tambahan Khwarezmid Empire SH019-SH020 tanpa wash (Q-G hanya mencabut sorotan, bukan nama); nama wajib per baris untuk gerbang cek_nama_vo_tampak."
+ ],
+ "events": [
+  {
+   "aset": "s29-v052-arthur-hilang-rouen",
+   "dir": 19,
+   "gerak": {
+    "fokus": [
+     0.5,
+     0.45
+    ],
+    "jenis": "push_in",
+    "skala": [
+     1.04,
+     1.08
+    ]
+   },
+   "id": "ev_028",
+   "jenis_beat": "TOKOH",
+   "kartu": "April 1203: Arthur, John's nephew and rival, disappeared — his fate is uncertain.",
+   "keluarga": "C",
+   "lines": [
+    "V052"
+   ],
+   "marker_jenis": "city",
+   "pendamping_dari": null,
+   "polity": "angevin-empire",
+   "polity_pihak": [
+    "angevin-empire"
+   ],
+   "rel_tanggal": "Apr 1203",
+   "rel_teks": "Arthur Vanishes",
+   "start": "V052",
+   "subject": "Arthur Vanishes",
+   "tanggal_presisi": "bulan",
+   "tanggal_sumber": "naskah V052 (dir#19 validitas 0 — naskah menghedge cara mati)",
+   "tempat": "Rouen",
+   "ticker": "April 1203",
+   "wilayah": "france"
+  },
+  {
+   "aset": "s30-v053-maimonides-fustat",
+   "dir": null,
+   "gerak": {
+    "fokus": [
+     0.5,
+     0.5
+    ],
+    "jenis": "pan_kanan",
+    "skala": [
+     1.04,
+     1.08
+    ]
+   },
+   "id": "ev_029",
+   "jenis_beat": "TOKOH",
+   "kartu": "Moses Maimonides: born in Córdoba, physician to Saladin's wazir, author of the Mishneh Torah (1180).",
+   "keluarga": "G",
+   "lines": [
+    "V053",
+    "V054",
+    "V055",
+    "V056",
+    "V056a"
+   ],
+   "marker_jenis": "capital",
+   "pendamping_dari": null,
+   "polity": "ayyubid-sultanate",
+   "polity_pihak": [
+    "ayyubid-sultanate"
+   ],
+   "rel_tanggal": "1202",
+   "rel_teks": "Maimonides",
+   "start": "V053",
+   "subject": "Maimonides",
+   "tanggal_presisi": "tahun",
+   "tanggal_sumber": "naskah V053",
+   "tempat": "Fustat",
+   "ticker": "1202",
+   "wilayah": "egypt"
+  },
+  {
+   "aset": "s31-v057-fibonacci-bugia",
+   "dir": 12,
+   "gerak": {
+    "fokus": [
+     0.5,
+     0.45
+    ],
+    "jenis": "pan_kiri",
+    "skala": [
+     1.04,
+     1.09
+    ]
+   },
+   "id": "ev_030",
+   "jenis_beat": "ADEGAN",
+   "kartu": "Liber Abaci (1202): Europe's way into nine figures and zero — and into the rabbit puzzle.",
+   "keluarga": "G",
+   "lines": [
+    "V057",
+    "V058",
+    "V058a",
+    "V059",
+    "V060"
+   ],
+   "marker_jenis": "city",
+   "pendamping_dari": null,
+   "polity": "almohad-caliphate",
+   "polity_pihak": [
+    "almohad-caliphate"
+   ],
+   "rel_tanggal": "1202",
+   "rel_teks": "Liber Abaci",
+   "start": "V057",
+   "subject": "Liber Abaci",
+   "tanggal_presisi": "tahun",
+   "tanggal_sumber": "naskah V057",
+   "tempat": "Bugia",
+   "ticker": "1202",
+   "wilayah": "north-africa"
+  },
+  {
+   "aset": "s34-v067-ghiyath-wafat-herat",
+   "dir": 18,
+   "gerak": {
+    "fokus": [
+     0.5,
+     0.45
+    ],
+    "jenis": "push_in",
+    "skala": [
+     1.04,
+     1.08
+    ]
+   },
+   "id": "ev_033",
+   "jenis_beat": "TOKOH",
+   "kartu": "March 1203: at Herat, Ghiyath al-Din dies — and his brother Muhammad inherits sole rule.",
+   "keluarga": "D",
+   "lines": [
+    "V065",
+    "V066",
+    "V067"
+   ],
+   "marker_jenis": "city",
+   "pendamping_dari": null,
+   "polity": "ghurid-dynasty",
+   "polity_pihak": [
+    "ghurid-dynasty"
+   ],
+   "rel_tanggal": "Mar 1203",
+   "rel_teks": "Ghiyath Dies at Herat",
+   "start": "V065",
+   "subject": "Ghiyath Dies at Herat",
+   "tanggal_presisi": "bulan",
+   "tanggal_sumber": "naskah V067 (dir#18)",
+   "tempat": "Herat",
+   "ticker": "March 1203",
+   "wilayah": "central-asia"
+  },
+  {
+   "aset": "s35-v068-ghurid-ke-utara",
+   "dir": null,
+   "gerak": {
+    "fokus": [
+     0.5,
+     0.5
+    ],
+    "jenis": "pan_kiri",
+    "skala": [
+     1.04,
+     1.08
+    ]
+   },
+   "id": "ev_034",
+   "jenis_beat": "ADEGAN",
+   "kartu": "1203: Muhammad, ruling alone, marches into Khurasan; his rival is the shah of Khwarezm.",
+   "keluarga": "D",
+   "lines": [
+    "V068",
+    "V068a"
+   ],
+   "marker_jenis": "wilayah",
+   "pendamping_dari": null,
+   "polity": "ghurid-dynasty",
+   "polity_pihak": [
+    "ghurid-dynasty"
+   ],
+   "rel_tanggal": "1203",
+   "rel_teks": "Into Khurasan",
+   "start": "V068",
+   "subject": "Into Khurasan",
+   "tanggal_presisi": "tahun",
+   "tanggal_sumber": "naskah V065/V068",
+   "tempat": "Khurasan",
+   "ticker": "1203",
+   "wilayah": "central-asia"
+  },
+  {
+   "aset": "s36-v069-champa-hilang",
+   "dir": 20,
+   "gerak": {
+    "fokus": [
+     0.5,
+     0.45
+    ],
+    "jenis": "push_in",
+    "skala": [
+     1.04,
+     1.08
+    ]
+   },
+   "id": "ev_035",
+   "jenis_beat": "ADEGAN",
+   "kartu": "1203: Champa, on the coast of Vietnam, became a province of Jayavarman VII's Khmer Empire.",
+   "keluarga": "F",
+   "lines": [
+    "V069",
+    "V070",
+    "V071",
+    "V072"
+   ],
+   "marker_jenis": "city",
+   "pendamping_dari": null,
+   "polity": "champa",
+   "polity_pihak": [
+    "champa"
+   ],
+   "rel_tanggal": "1203",
+   "rel_teks": "Champa Vanishes",
+   "start": "V069",
+   "subject": "Champa Vanishes",
+   "tanggal_presisi": "tahun",
+   "tanggal_sumber": "naskah V069 (dir#20)",
+   "tempat": "Champa",
+   "ticker": "1203",
+   "wilayah": "vietnam"
+  }
+ ],
+ "k17_tag": [],
+ "naskah": "produksi-1204/naskah/naskah-1204-v3.6-padat.md",
+ "pin_prolog": {},
+ "segmen": "segmen-03",
+ "wash_pertama": {
+  "V065": 0.9,
+  "V069": 0.9
+ },
+ "zoom_override_baris": {},
+ "lokasi_latlon": {
+  "Rouen": [
+   49.4432,
+   1.0993
+  ],
+  "Bugia": [
+   36.7509,
+   5.0567
+  ],
+  "Acre": [
+   32.9281,
+   35.0818
+  ],
+  "Syria": [
+   35.0,
+   38.0
+  ],
+  "Herat": [
+   34.3529,
+   62.204
+  ],
+  "Khurasan": [
+   36.3,
+   59.6
+  ],
+  "Champa": [
+   13.8,
+   109.2
+  ]
+ },
+ "pudar_narasi": {
+  "V072": {
+   "slug": "champa",
+   "tag": "CHAMPA",
+   "label_baked": "Chámpa",
+   "kotak_label_baked": [
+    3011,
+    923,
+    3139,
+    959
+   ],
+   "kata": "fades",
+   "durasi_dtk": 1.8,
+   "alasan": "VO v3.6: the name Champa fades; pudar menyingkap wash Khmer."
+  }
+ },
+ "label_override": {
+  "Khmer Empire": {
+   "spec_x": 2820.0,
+   "spec_y": 850.0,
+   "leader_line": true,
+   "alasan": "Centroid (2947.2,905.0) sejajar marker Champa sehingga leader lembar fakta horizontal y=311 memotong inti label 71 px (bukan leader tag CHAMPA vertikal); spec selatan bebas leader/kliping/tag, leader_line menunjuk centroid. Spec x digeser 2947.2->2900: pada fase kliping SH023 kotak label menumpang kotak kliping (tepi kanan label melewati tepi kiri kliping) sehingga alpha 0 sepanjang SH023; x=2900 bebas kliping dan lembar fakta fase penuh. Terukur t=172: kotak kliping (383,312)-(586,490), label spec y=1010 rect (480,354)-(554,383) utuh di dalamnya. Spec y=870 rect utara kliping, bebas lembar fakta fase penuh dan tag CHAMPA; leader pendek ke centroid. Spec x 2900->2820: x=2900 menutup kandidat tag CHAMPA A(0,-70) sehingga resolver memilih L(-24,8) yang tertutup kliping (cek_leader 52/55); x=2820 bebas kotak tag CHAMPA. Spec y 870->850: cek_terpotong SH021 f4652 label tertutup 5px tinta oleh tepi lembar fakta saat sapuan."
+  },
+  "Almohad Caliphate": {
+   "spec_x": 1909.9,
+   "spec_y": 600.0,
+   "leader_line": true,
+   "alasan": "Centroid (1909.9,683.4) sejajar marker Bugia: kotak label menutup jalur leader tag BUGIA ke tenggara, sedangkan kotak tag tenggara menumpang label baked Ayyubid dan pin Fustat memveto Voronoi selatan jauh — semua 20 kandidat baku + 10 kandidat jauh gagal (debug MC_DEBUG_LOCTAG). Spec utara bebas panel/label baked Angevin, leader_line menunjuk centroid; tag BUGIA bebas di tenggara marker."
+  },
+  "Republic of Pisa": {
+   "spec_x": 2015.4,
+   "spec_y": 489.5,
+   "leader_line": true,
+   "alasan": "Posisi v1 dipertahankan: sesudah spec Almohad pindah utara, resolver memilih selatan (2015.4,665.5) yang kotaknya (800,300)-(863,333) di SH008 menutup kandidat tag BUGIA R(24,8)/R(24,-46). Spec utara = posisi terukur v1."
+  }
+ },
+ "label_tambahan": [
+  {
+   "polity": "Khwarezmid Empire",
+   "slug": "khwarezmid-empire",
+   "label": "Khwarezmid Empire",
+   "shot": [
+    "SH015",
+    "SH016"
+   ],
+   "x": 2497.5,
+   "y": 643.5,
+   "spec_x": 2497.5,
+   "spec_y": 560.0,
+   "leader_line": true,
+   "alasan": "Label baked Khwarezmid Empire disembunyikan S1 di SH019-SH020 (leader lembar fakta menyentuh tepi bawah kotak baked) padahal V068a menyebut Khwarezm; Q-G mencabut wash/sorotan saja, bukan nama. Label dinamis di utara kotak baked dengan leader ke jangkar baked, tanpa wash."
+  }
+ ],
+ "nama_wajib_baris": {
+  "V058": [
+   {
+    "nama": "Bugia",
+    "jenis": "tag",
+    "tag": "BUGIA"
+   }
+  ],
+  "V068a": [
+   {
+    "nama": "Khwarezmid Empire",
+    "jenis": "dinamis",
+    "polity": "Khwarezmid Empire"
+   }
+  ],
+  "V070": [
+   {
+    "nama": "Khmer",
+    "jenis": "dinamis",
+    "polity": "Khmer Empire"
+   }
+  ],
+  "V071": [
+   {
+    "nama": "Khmer",
+    "jenis": "dinamis",
+    "polity": "Khmer Empire"
+   }
+  ],
+  "V072": [
+   {
+    "nama": "Champa sebelum pudar",
+    "jenis": "tag",
+    "tag": "CHAMPA",
+    "sebelum_pudar": true
+   }
+  ]
+ },
+ "wash_tengah_event": {
+  "V068a": "khwarezmid-empire",
+  "V070": "khmer-empire"
+ }
+}

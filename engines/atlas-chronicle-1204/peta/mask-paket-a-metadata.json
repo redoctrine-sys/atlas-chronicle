@@ -1,0 +1,574 @@
+{
+ "paket": "A (audit-transisi-wash-20261212 + jawaban-opus-transisi-wash-20261212; disetujui Skipper 2026-12-12 14:48)",
+ "sumber": "Cliopatria cliopatria.geojson",
+ "proyeksi": "proj() render_peta_dunia_1204_v4.py diekstrak apa adanya (K14); mask 3840x2160",
+ "metode_mask": "isian poligon snapshot ∩ darat Natural Earth ∩ globe; wash() render script (EVENT_DENS) lalu alpha/0,05 seperti ekspor mask-*-v4",
+ "catatan": {
+  "negara_penerus_1206": "Latin/Nicaea/Trebizond/Epirus: poligon Cliopatria mulai 1206; beat pembagian V100 (1204) memakai wilayah 1206 ini, bukan klaim batas persis 1204.",
+  "latin_1261": "Poligon Latin Empire Cliopatria bertahan s.d. 1278; padamkan manual di V220 (vonis Opus) — urusan plan.",
+  "prancis_demesne": "Kingdom of France Cliopatria = demesne kerajaan (1204: 37.161 km2; 1206: 131.340 km2 sesudah Normandia/Anjou), bukan klaim seluruh kerajaan; poligon klaim '(Kingdom of France)' 185.679/398.607 km2 ada di data tetapi tidak dipakai (border v4 memakai demesne).",
+  "khmer_1204": "Snapshot 1188-1205 sudah memuat Champa yang dianeksasi 1203; wash Khmer menelan wilayah Champa sesuai beat S3."
+ },
+ "polity": {
+  "kingdom-of-france": {
+   "polity": "Kingdom of France",
+   "warna_wash": [
+    186,
+    36,
+    58
+   ],
+   "keluarga": "C",
+   "event": "France",
+   "snapshot": {
+    "1204": {
+     "from_year": 1188,
+     "to_year": 1205,
+     "area_km2_cliopatria": 37160.89414156026,
+     "mask": "peta/mask-kingdom-of-france-v4.png",
+     "border": "peta/garis-v4/kingdom-of-france.png",
+     "border_dibuat_baru": false,
+     "bbox_1x": {
+      "x0": 1902,
+      "y0": 464,
+      "w": 95,
+      "h": 126
+     },
+     "mask_px_nonzero": 2049,
+     "mask_px_penuh": 692,
+     "mask_bbox_nonzero_1x": [
+      1926,
+      489,
+      1974,
+      567
+     ],
+     "jangkar_label": {
+      "lon": 2.855,
+      "lat": 48.27,
+      "x": 1945.5,
+      "y": 526.2,
+      "metode": "centroid-luas",
+      "di_dalam_poligon": true
+     },
+     "mask_sha256": "e29a54266a5ccf94d89efb0f2daf3970a1502b67f6488fa15bb368dda1deb2c2",
+     "border_sha256": "f274a34a55dda1f78cab93edca146432d1a437e20850240fa47b9bcd45ebae08"
+    },
+    "1206": {
+     "from_year": 1206,
+     "to_year": 1209,
+     "area_km2_cliopatria": 131340.066655338,
+     "mask": "peta/mask-kingdom-of-france-1206-v4.png",
+     "border": "peta/garis-v4/kingdom-of-france-1206.png",
+     "border_dibuat_baru": true,
+     "bbox_1x": {
+      "x0": 1872,
+      "y0": 464,
+      "w": 125,
+      "h": 126
+     },
+     "mask_px_nonzero": 3861,
+     "mask_px_penuh": 1737,
+     "mask_bbox_nonzero_1x": [
+      1896,
+      489,
+      1973,
+      567
+     ],
+     "jangkar_label": {
+      "lon": 1.118,
+      "lat": 47.88,
+      "x": 1930.0,
+      "y": 530.6,
+      "metode": "titik-dalam-terdekat-centroid",
+      "di_dalam_poligon": true
+     },
+     "mask_sha256": "d6706f3f04506e288dc6b790e81dcd79e5cd668e66ed616a33b725b5fa965fab",
+     "border_sha256": "2a6f99a1d7b26d22c774d1d85ca7846a66f3c19d982b7770a22db4dc35481b54"
+    }
+   }
+  },
+  "angevin-empire": {
+   "polity": "Angevin Empire",
+   "warna_wash": [
+    46,
+    92,
+    168
+   ],
+   "keluarga": "C",
+   "event": "Angevin",
+   "snapshot": {
+    "1206": {
+     "from_year": 1206,
+     "to_year": 1209,
+     "area_km2_cliopatria": 213281.27905610608,
+     "mask": "peta/mask-angevin-empire-1206-v4.png",
+     "border": "peta/garis-v4/angevin-empire-1206.png",
+     "border_dibuat_baru": true,
+     "bbox_1x": {
+      "x0": 1808,
+      "y0": 412,
+      "w": 156,
+      "h": 207
+     },
+     "mask_px_nonzero": 6586,
+     "mask_px_penuh": 3868,
+     "mask_bbox_nonzero_1x": [
+      1832,
+      436,
+      1941,
+      597
+     ],
+     "jangkar_label": {
+      "lon": -2.469,
+      "lat": 51.562,
+      "x": 1898.5,
+      "y": 489.6,
+      "metode": "centroid-luas",
+      "di_dalam_poligon": true
+     },
+     "mask_sha256": "5d2684a27268c837d26a0a5280d15d53b4893a479d692675ec862d2f8d9a3f37",
+     "border_sha256": "edd31a1bde831d0893f00f91b15676f46c2274582b8b77e8171d3b00a012da10"
+    }
+   }
+  },
+  "latin-empire": {
+   "polity": "Latin Empire",
+   "warna_wash": [
+    158,
+    30,
+    38
+   ],
+   "keluarga": "B",
+   "event": "Latin",
+   "snapshot": {
+    "1206": {
+     "from_year": 1206,
+     "to_year": 1209,
+     "area_km2_cliopatria": 60085.10825065168,
+     "mask": "peta/mask-latin-empire-v4.png",
+     "border": "peta/garis-v4/latin-empire.png",
+     "border_dibuat_baru": true,
+     "bbox_1x": {
+      "x0": 2124,
+      "y0": 565,
+      "w": 113,
+      "h": 112
+     },
+     "mask_px_nonzero": 1932,
+     "mask_px_penuh": 681,
+     "mask_bbox_nonzero_1x": [
+      2151,
+      589,
+      2212,
+      651
+     ],
+     "jangkar_label": {
+      "lon": 27.421,
+      "lat": 40.418,
+      "x": 2176.3,
+      "y": 615.1,
+      "metode": "titik-dalam-terdekat-centroid",
+      "di_dalam_poligon": true
+     },
+     "mask_sha256": "63482cf88f6a86ab1c309827f34bd645def340c90e8999e312f01f1b4e7cf533",
+     "border_sha256": "9ad843da261a27bedfde3a926aa8650d70a5bddf68e34bf887139db88c3c8216"
+    }
+   },
+   "tetangga_vs_snapshot_1204": [
+    "byzantine-empire",
+    "nicaean-empire",
+    "second-bulgarian-empire",
+    "sultanate-of-rum"
+   ]
+  },
+  "nicaean-empire": {
+   "polity": "Nicaean Empire",
+   "warna_wash": [
+    84,
+    72,
+    180
+   ],
+   "keluarga": "B",
+   "event": "Nicaea",
+   "snapshot": {
+    "1206": {
+     "from_year": 1206,
+     "to_year": 1209,
+     "area_km2_cliopatria": 94072.1198097327,
+     "mask": "peta/mask-nicaean-empire-v4.png",
+     "border": "peta/garis-v4/nicaean-empire.png",
+     "border_dibuat_baru": true,
+     "bbox_1x": {
+      "x0": 2138,
+      "y0": 568,
+      "w": 119,
+      "h": 113
+     },
+     "mask_px_nonzero": 2677,
+     "mask_px_penuh": 1619,
+     "mask_bbox_nonzero_1x": [
+      2163,
+      591,
+      2234,
+      659
+     ],
+     "jangkar_label": {
+      "lon": 29.261,
+      "lat": 39.296,
+      "x": 2195.0,
+      "y": 627.9,
+      "metode": "centroid-luas",
+      "di_dalam_poligon": true
+     },
+     "mask_sha256": "e081f2d12e19a61bf3ab59c4eec1547571a6bc148132cb79cd27455155133da7",
+     "border_sha256": "fd68fffe96b06472230ed9b8a540d0f9497347247f1adcf6c182a6f6b6788e9b"
+    }
+   },
+   "tetangga_vs_snapshot_1204": [
+    "byzantine-empire",
+    "empire-of-trebizond",
+    "latin-empire",
+    "sultanate-of-rum"
+   ]
+  },
+  "empire-of-trebizond": {
+   "polity": "Empire of Trebizond",
+   "warna_wash": [
+    32,
+    150,
+    140
+   ],
+   "keluarga": "B",
+   "event": "Trebizond",
+   "snapshot": {
+    "1206": {
+     "from_year": 1206,
+     "to_year": 1209,
+     "area_km2_cliopatria": 32745.016580325722,
+     "mask": "peta/mask-empire-of-trebizond-v4.png",
+     "border": "peta/garis-v4/empire-of-trebizond.png",
+     "border_dibuat_baru": true,
+     "bbox_1x": {
+      "x0": 2195,
+      "y0": 535,
+      "w": 138,
+      "h": 107
+     },
+     "mask_px_nonzero": 2045,
+     "mask_px_penuh": 788,
+     "mask_bbox_nonzero_1x": [
+      2219,
+      559,
+      2311,
+      619
+     ],
+     "jangkar_label": {
+      "lon": 36.605,
+      "lat": 41.304,
+      "x": 2260.5,
+      "y": 605.0,
+      "metode": "titik-dalam-terdekat-centroid",
+      "di_dalam_poligon": true
+     },
+     "mask_sha256": "e7cf2441886b71c9862baaa715b4ce1792dfd82f63b8d9b15b369904db1ac613",
+     "border_sha256": "a4dd0eafb0bd757b3e91ea30406b9d6a472a9f6fdf77a55402cd763fda064349"
+    }
+   },
+   "tetangga_vs_snapshot_1204": [
+    "byzantine-empire",
+    "kingdom-of-georgia",
+    "nicaean-empire",
+    "sultanate-of-rum",
+    "zengid-dynasty"
+   ]
+  },
+  "despotate-of-epirus": {
+   "polity": "Despotate of Epirus",
+   "warna_wash": [
+    222,
+    128,
+    32
+   ],
+   "keluarga": "B",
+   "event": "Epirus",
+   "snapshot": {
+    "1206": {
+     "from_year": 1206,
+     "to_year": 1215,
+     "area_km2_cliopatria": 48177.336959229186,
+     "mask": "peta/mask-despotate-of-epirus-v4.png",
+     "border": "peta/garis-v4/despotate-of-epirus.png",
+     "border_dibuat_baru": true,
+     "bbox_1x": {
+      "x0": 2069,
+      "y0": 561,
+      "w": 93,
+      "h": 107
+     },
+     "mask_px_nonzero": 1781,
+     "mask_px_penuh": 967,
+     "mask_bbox_nonzero_1x": [
+      2094,
+      585,
+      2139,
+      647
+     ],
+     "jangkar_label": {
+      "lon": 20.707,
+      "lat": 40.188,
+      "x": 2113.8,
+      "y": 617.7,
+      "metode": "centroid-luas",
+      "di_dalam_poligon": true
+     },
+     "mask_sha256": "c97295513eb3a396bae2004a5aed2a7a2f7f23ee3c81beb2065e09c989abfded",
+     "border_sha256": "8be5d5a0a829e00abcd82aa329bc778f87c298aa96e9823e12f2642662c7c947"
+    }
+   },
+   "tetangga_vs_snapshot_1204": [
+    "byzantine-empire",
+    "grand-principality-of-serbia",
+    "second-bulgarian-empire"
+   ]
+  },
+  "khmer-empire": {
+   "polity": "Khmer Empire",
+   "warna_wash": [
+    204,
+    102,
+    30
+   ],
+   "keluarga": "F",
+   "event": "Khmer",
+   "snapshot": {
+    "1204": {
+     "from_year": 1188,
+     "to_year": 1205,
+     "area_km2_cliopatria": 830310.7951058632,
+     "mask": "peta/mask-khmer-empire-v4.png",
+     "border": "peta/garis-v4/khmer-empire.png",
+     "border_dibuat_baru": false,
+     "bbox_1x": {
+      "x0": 2870,
+      "y0": 805,
+      "w": 166,
+      "h": 206
+     },
+     "mask_px_nonzero": 11934,
+     "mask_px_penuh": 9093,
+     "mask_bbox_nonzero_1x": [
+      2894,
+      828,
+      3011,
+      986
+     ],
+     "jangkar_label": {
+      "lon": 103.181,
+      "lat": 15.205,
+      "x": 2958.2,
+      "y": 905.0,
+      "metode": "centroid-luas",
+      "di_dalam_poligon": true
+     },
+     "mask_sha256": "91c8232f3597c1c84c3332c7c22a56b601b884c7a529b1e23533906f2cb74a88",
+     "border_sha256": "71d4ef1be9c418c98db121019624811999b68ee38f306778b1b4320de26a255d"
+    }
+   }
+  },
+  "ghurid-dynasty": {
+   "polity": "Ghurid Dynasty",
+   "warna_wash": [
+    70,
+    80,
+    170
+   ],
+   "keluarga": "D",
+   "event": "Ghurid",
+   "snapshot": {
+    "1204": {
+     "from_year": 1202,
+     "to_year": 1205,
+     "area_km2_cliopatria": 2142463.4041635026,
+     "mask": "peta/mask-ghurid-dynasty-v4.png",
+     "border": "peta/garis-v4/ghurid-dynasty.png",
+     "border_dibuat_baru": false,
+     "bbox_1x": {
+      "x0": 2455,
+      "y0": 617,
+      "w": 360,
+      "h": 222
+     },
+     "mask_px_nonzero": 28933,
+     "mask_px_penuh": 24132,
+     "mask_bbox_nonzero_1x": [
+      2478,
+      641,
+      2791,
+      815
+     ],
+     "jangkar_label": {
+      "lon": 69.588,
+      "lat": 29.686,
+      "x": 2599.8,
+      "y": 738.3,
+      "metode": "centroid-luas",
+      "di_dalam_poligon": true
+     },
+     "mask_sha256": "b93fe0353a5960503c33e7c3f39c0b3763c4014b254cea167722bdd9d9c3d5c8",
+     "border_sha256": "f76d4e67c4088213e7a44b95ba569d5e5a6183886965ccf6cbf80cc1d9fb2643"
+    },
+    "1206": {
+     "from_year": 1206,
+     "to_year": 1209,
+     "area_km2_cliopatria": 1827411.8538430165,
+     "mask": "peta/mask-ghurid-dynasty-1206-v4.png",
+     "border": "peta/garis-v4/ghurid-dynasty-1206.png",
+     "border_dibuat_baru": true,
+     "bbox_1x": {
+      "x0": 2455,
+      "y0": 638,
+      "w": 360,
+      "h": 201
+     },
+     "mask_px_nonzero": 25202,
+     "mask_px_penuh": 20363,
+     "mask_bbox_nonzero_1x": [
+      2476,
+      663,
+      2791,
+      815
+     ],
+     "jangkar_label": {
+      "lon": 70.517,
+      "lat": 28.919,
+      "x": 2610.3,
+      "y": 747.2,
+      "metode": "centroid-luas",
+      "di_dalam_poligon": true
+     },
+     "mask_sha256": "a5bf97e3a80d348a751ca9b0ff223861f8cc2d9e4ba50c4d726c43954f7f95dd",
+     "border_sha256": "2b5259df136e1b4fc0eabdea9907bc6c1bbd2f28ebdbcdb13d9d372e02392c79"
+    }
+   }
+  },
+  "second-bulgarian-empire": {
+   "polity": "Second Bulgarian Empire",
+   "warna_wash": [
+    44,
+    128,
+    72
+   ],
+   "keluarga": "B",
+   "event": "Bulgaria",
+   "snapshot": {
+    "1204": {
+     "from_year": 1202,
+     "to_year": 1205,
+     "area_km2_cliopatria": 125567.78319073489,
+     "mask": "peta/mask-second-bulgarian-empire-v4.png",
+     "border": "peta/garis-v4/second-bulgarian-empire.png",
+     "border_dibuat_baru": false,
+     "bbox_1x": {
+      "x0": 2079,
+      "y0": 528,
+      "w": 140,
+      "h": 110
+     },
+     "mask_px_nonzero": 2896,
+     "mask_px_penuh": 1480,
+     "mask_bbox_nonzero_1x": [
+      2105,
+      552,
+      2195,
+      612
+     ],
+     "jangkar_label": {
+      "lon": 24.525,
+      "lat": 43.276,
+      "x": 2145.6,
+      "y": 582.5,
+      "metode": "centroid-luas",
+      "di_dalam_poligon": true
+     },
+     "mask_sha256": "97075deaf2d3a561a638c82bc00ee3fb43b5557caffa8774403ac030eef62b24",
+     "border_sha256": "c2ed83d20cd29450d0e9efab96128abd0b07e42892a9c07931f0da43ee540678"
+    },
+    "1206": {
+     "from_year": 1206,
+     "to_year": 1209,
+     "area_km2_cliopatria": 290247.153442721,
+     "mask": "peta/mask-second-bulgarian-empire-1206-v4.png",
+     "border": "peta/garis-v4/second-bulgarian-empire-1206.png",
+     "border_dibuat_baru": true,
+     "bbox_1x": {
+      "x0": 2064,
+      "y0": 523,
+      "w": 155,
+      "h": 125
+     },
+     "mask_px_nonzero": 5321,
+     "mask_px_penuh": 3405,
+     "mask_bbox_nonzero_1x": [
+      2088,
+      548,
+      2195,
+      624
+     ],
+     "jangkar_label": {
+      "lon": 24.219,
+      "lat": 43.402,
+      "x": 2142.7,
+      "y": 581.1,
+      "metode": "centroid-luas",
+      "di_dalam_poligon": true
+     },
+     "mask_sha256": "d01397ef1271c1a1ab07b4707becba4e421d0cb61cb51e0f709450f5fd010b8f",
+     "border_sha256": "40fe858793f49d224e7c4baeefde1fda79c2e65b343a74909182244342698f28"
+    }
+   }
+  },
+  "western-xia": {
+   "polity": "Western Xia",
+   "warna_wash": [
+    92,
+    118,
+    146
+   ],
+   "keluarga": "F",
+   "event": "Western Xia",
+   "snapshot": {
+    "1204": {
+     "from_year": 1139,
+     "to_year": 1205,
+     "area_km2_cliopatria": 474705.5663403941,
+     "mask": "peta/mask-western-xia-v4.png",
+     "border": "peta/garis-v4/western-xia.png",
+     "border_dibuat_baru": false,
+     "bbox_1x": {
+      "x0": 2791,
+      "y0": 559,
+      "w": 208,
+      "h": 117
+     },
+     "mask_px_nonzero": 7933,
+     "mask_px_penuh": 5825,
+     "mask_bbox_nonzero_1x": [
+      2815,
+      582,
+      2976,
+      652
+     ],
+     "jangkar_label": {
+      "lon": 103.445,
+      "lat": 39.944,
+      "x": 2889.5,
+      "y": 620.5,
+      "metode": "centroid-luas",
+      "di_dalam_poligon": true
+     },
+     "mask_sha256": "df8bdd03aa84e97b51106763b12159eabad55c808e638879628b8c42e81f6947",
+     "border_sha256": "a80f564742855ece18acd34a28b3b8110e293e8d01d164b3af42f8b63b4f1e1f"
+    }
+   }
+  }
+ }
+}

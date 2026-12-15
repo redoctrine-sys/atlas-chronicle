@@ -1,0 +1,1413 @@
+{
+ "proyek": "The World When Constantinople Fell (1198–1210)",
+ "format": "map-timeline",
+ "versi_skema": 2,
+ "versi_rencana": "segmen-09-v36-v1",
+ "kamera_awal": {
+  "zoom": 1.0,
+  "cx": 1920.0,
+  "cy": 1080.0
+ },
+ "naskah": {
+  "berkas": "produksi-1204/naskah/naskah-1204-v3.6-padat.md",
+  "sha256": "e1a38f7aebaa3f6443f22641e37c047c16e5ae2f8767859a530271cc6a761cac",
+  "baris": [
+   "V230",
+   "V231",
+   "V232",
+   "V235",
+   "V236",
+   "V237",
+   "V238"
+  ]
+ },
+ "perangkat": [],
+ "target_durasi": 50.439,
+ "durasi_bicara_dtk": 45.98,
+ "faktor_jeda": null,
+ "jeda_antar_baris_dtk": 0.637,
+ "fps": 30,
+ "rentang_bab": {
+  "I": [
+   "1198-01-01",
+   "1204-03-31"
+  ],
+  "II": [
+   "1204-01-01",
+   "1204-12-31"
+  ],
+  "III": [
+   "1205-01-01",
+   "1210-12-31"
+  ],
+  "LOMPAT-MAJU": [
+   "1198-01-01",
+   "1204-03-31"
+  ]
+ },
+ "shots": [
+  {
+   "id": "SH001",
+   "baris": [
+    "V230"
+   ],
+   "bab": "WHAT-IF",
+   "teks": "A question, now — not a fact. What if the crusade had sailed to Egypt, as it meant to?",
+   "jenis_beat": "ADEGAN",
+   "kelas": "ILUSTRASI-GENERATE",
+   "rute": "generate",
+   "klaim_narasi": "A question, now — not a fact. What if the crusade had sailed to Egypt, as it meant to?",
+   "bukti_visual": "Still panel WHAT-IF Sail to Egypt ala Delacroix; Egypt dikenali; tanpa wajah tokoh terlihat",
+   "durasi": 7.777,
+   "gerak": "kamera",
+   "peran_ritme": "biasa",
+   "metode": "GEMINI-GENERATE",
+   "pengeksekusi": "kowalski-browser",
+   "label_layar": "AI generated",
+   "brief": "Panel WHAT-IF Sail to Egypt: A question, now — not a fact. What if the crusade had sailed to Egypt, as it meant to? — gaya Delacroix, WHAT-IF, Egypt; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+   "aset_ref": "s133-v230-armada-ke-mesir",
+   "benda_bergerak_utama": "crop Ken Burns push_in atas still WHAT-IF Sail to Egypt",
+   "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.45]",
+   "wav": "vo-v36/V230.wav",
+   "durasi_wav_dtk": 7.14,
+   "onset_s": 0.11,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 0.0,
+   "t_selesai_s": 7.777,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": {
+    "id": "ev_075",
+    "direktori": null,
+    "sumber_baris": "V230",
+    "baris": [
+     "V230"
+    ],
+    "ticker": "WHAT-IF",
+    "tanggal_presisi": "tahun",
+    "tanggal_sumber": "naskah V230",
+    "keluarga": "-",
+    "mode": "panel",
+    "polity_pihak": [
+     "ayyubid-sultanate"
+    ],
+    "offset_s": 0.0,
+    "offset_sumber": "nol-kata-kunci-dtk",
+    "rel": {
+     "tanggal": "1204",
+     "teks": "WHAT-IF: Sail to Egypt",
+     "keluarga": "-",
+     "kilas_balik": false,
+     "lompat_maju": false
+    },
+    "pendamping_dari": null,
+    "panel": {
+     "aset": "s133-v230-armada-ke-mesir",
+     "judul": "WHAT-IF: Sail to Egypt",
+     "teks": "WHAT-IF: the crusade sails for Egypt, as originally intended.",
+     "mode": "fakta",
+     "status_teks": "kartu-fakta",
+     "sumber_baris": "V230",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tampil_dtk": 6.1,
+     "tahan_dtk": 6.1,
+     "fase_peta_dtk": 0.0,
+     "digabung_ke": null,
+     "masuk_s": 1.6,
+     "masuk_s_aktual": 1.6,
+     "sinkron_keputusan": "normal",
+     "s7_geser_dtk": 0.0,
+     "tunggu_dtk": 0.0
+    }
+   },
+   "mt": {
+    "event": "ev_075",
+    "ketuk": "panel",
+    "panel": {
+     "judul": "WHAT-IF: Sail to Egypt",
+     "teks": "WHAT-IF: the crusade sails for Egypt, as originally intended.",
+     "mode": "fakta",
+     "sumber_baris": "V230",
+     "aset_ref": "s133-v230-armada-ke-mesir",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tahan_dtk": 6.1,
+     "fase_peta_dtk": 0.0
+    },
+    "ticker": "WHAT-IF",
+    "rel": {
+     "aktif": "ev_075",
+     "tampil": [
+      "ev_075"
+     ],
+     "keluarga": "-"
+    },
+    "polity_aktif": [
+     "ayyubid-sultanate"
+    ],
+    "border_tampak": [
+     "ayyubid-sultanate",
+     "almohad-caliphate",
+     "armenian-kingdom-of-cilicia",
+     "county-of-tripoli",
+     "kingdom-of-jerusalem",
+     "makuria",
+     "principality-of-antioch",
+     "sultanate-of-rum",
+     "zengid-dynasty"
+    ],
+    "k": {
+     "ayyubid-sultanate": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Egypt",
+      "tag": "EGYPT",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 1.0,
+     "mulai_s": 1.6,
+     "gerak_durasi_s": 1.6,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 16,
+     "cincin_denyut": true
+    },
+    "sfx_popup": true,
+    "nama_wajib": [
+     {
+      "jenis": "tag",
+      "nama": "Egypt",
+      "tag": "EGYPT"
+     }
+    ]
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "A question, now — not a fact.",
+       "What if the crusade had sailed to Egypt,"
+      ],
+      "mulai_s": 0.11,
+      "selesai_s": 5.8,
+      "karakter_per_detik": 12.1
+     },
+     {
+      "teks": [
+       "as it meant to?"
+      ],
+      "mulai_s": 5.866,
+      "selesai_s": 7.14,
+      "karakter_per_detik": 11.8
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH002",
+   "baris": [
+    "V231"
+   ],
+   "bab": "WHAT-IF",
+   "teks": "Constantinople might have stood. The empire might have held its lands for another century.",
+   "jenis_beat": "ADEGAN",
+   "kelas": "ILUSTRASI-GENERATE",
+   "rute": "generate",
+   "klaim_narasi": "Constantinople might have stood. The empire might have held its lands for another century.",
+   "bukti_visual": "Still panel WHAT-IF City Stands ala Delacroix; Constantinople dikenali; tanpa wajah tokoh terlihat",
+   "durasi": 6.169,
+   "gerak": "kamera",
+   "peran_ritme": "biasa",
+   "metode": "GEMINI-GENERATE",
+   "pengeksekusi": "kowalski-browser",
+   "label_layar": "AI generated",
+   "brief": "Panel WHAT-IF City Stands: Constantinople might have stood. The empire might have held its lands for another century. — gaya Delacroix, WHAT-IF, Constantinople; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+   "aset_ref": "s134-v231-konstantinopel-berdiri",
+   "benda_bergerak_utama": "crop Ken Burns push_in atas still WHAT-IF City Stands",
+   "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.45]",
+   "wav": "vo-v36/V231.wav",
+   "durasi_wav_dtk": 5.532,
+   "onset_s": 0.088,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 7.777,
+   "t_selesai_s": 13.946,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": {
+    "id": "ev_076",
+    "direktori": null,
+    "sumber_baris": "V231",
+    "baris": [
+     "V231"
+    ],
+    "ticker": "WHAT-IF",
+    "tanggal_presisi": "tahun",
+    "tanggal_sumber": "naskah V231",
+    "keluarga": "-",
+    "mode": "panel",
+    "polity_pihak": [
+     "byzantine-empire"
+    ],
+    "offset_s": 0.0,
+    "offset_sumber": "nol-kata-kunci-dtk",
+    "rel": {
+     "tanggal": "1204",
+     "teks": "WHAT-IF: City Stands",
+     "keluarga": "-",
+     "kilas_balik": false,
+     "lompat_maju": false
+    },
+    "pendamping_dari": null,
+    "panel": {
+     "aset": "s134-v231-konstantinopel-berdiri",
+     "judul": "WHAT-IF: City Stands",
+     "teks": "WHAT-IF: Constantinople stands and the empire keeps its lands.",
+     "mode": "fakta",
+     "status_teks": "kartu-fakta",
+     "sumber_baris": "V231",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tampil_dtk": 6.2,
+     "tahan_dtk": 6.2,
+     "fase_peta_dtk": 0.0,
+     "digabung_ke": null,
+     "masuk_s": 7.665,
+     "masuk_s_aktual": 7.665,
+     "sinkron_keputusan": "normal",
+     "s7_geser_dtk": 0.0,
+     "tunggu_dtk": 0.0
+    }
+   },
+   "mt": {
+    "event": "ev_076",
+    "ketuk": "panel",
+    "panel": {
+     "judul": "WHAT-IF: City Stands",
+     "teks": "WHAT-IF: Constantinople stands and the empire keeps its lands.",
+     "mode": "fakta",
+     "sumber_baris": "V231",
+     "aset_ref": "s134-v231-konstantinopel-berdiri",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tahan_dtk": 6.2,
+     "fase_peta_dtk": 0.0
+    },
+    "ticker": "WHAT-IF",
+    "rel": {
+     "aktif": "ev_076",
+     "tampil": [
+      "ev_075",
+      "ev_076"
+     ],
+     "keluarga": "-"
+    },
+    "polity_aktif": [
+     "byzantine-empire"
+    ],
+    "border_tampak": [
+     "byzantine-empire",
+     "despotate-of-epirus",
+     "empire-of-trebizond",
+     "grand-principality-of-serbia",
+     "halych-volhynia-occupation",
+     "kingdom-of-georgia",
+     "latin-empire",
+     "nicaean-empire",
+     "second-bulgarian-empire",
+     "sultanate-of-rum",
+     "zengid-dynasty"
+    ],
+    "k": {
+     "byzantine-empire": 1,
+     "ayyubid-sultanate": 0.45
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Constantinople",
+      "tag": "CONSTANTINOPLE",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_075",
+      "lokasi": "Egypt",
+      "tipe": "titik",
+      "tag": "EGYPT",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 7.777,
+     "gerak_durasi_s": 0.8,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": true
+    },
+    "sfx_popup": true,
+    "nama_wajib": [
+     {
+      "jenis": "tag",
+      "nama": "Constantinople",
+      "tag": "CONSTANTINOPLE"
+     }
+    ]
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "Constantinople might have stood.",
+       "The empire might have held its lands"
+      ],
+      "mulai_s": 7.865,
+      "selesai_s": 12.021,
+      "karakter_per_detik": 16.4
+     },
+     {
+      "teks": [
+       "for another century."
+      ],
+      "mulai_s": 12.087,
+      "selesai_s": 13.309,
+      "karakter_per_detik": 16.4
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH003",
+   "baris": [
+    "V232"
+   ],
+   "bab": "WHAT-IF",
+   "teks": "Venice would have been paid — and the Latins would have had no empire to lose at Adrianople.",
+   "jenis_beat": "ADEGAN",
+   "kelas": "ILUSTRASI-GENERATE",
+   "rute": "generate",
+   "klaim_narasi": "Venice would have been paid — and the Latins would have had no empire to lose at Adrianople.",
+   "bukti_visual": "Still panel WHAT-IF Venice Paid ala Delacroix; Venice dikenali; tanpa wajah tokoh terlihat",
+   "durasi": 6.603,
+   "gerak": "kamera",
+   "peran_ritme": "biasa",
+   "metode": "GEMINI-GENERATE",
+   "pengeksekusi": "kowalski-browser",
+   "label_layar": "AI generated",
+   "brief": "Panel WHAT-IF Venice Paid: Venice would have been paid — and the Latins would have had no empire to lose at Adrianople. — gaya Delacroix, WHAT-IF, Venice; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+   "aset_ref": "s135-v232-venzia-dibayar",
+   "benda_bergerak_utama": "crop Ken Burns push_in atas still WHAT-IF Venice Paid",
+   "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.45]",
+   "wav": "vo-v36/V232.wav",
+   "durasi_wav_dtk": 5.966,
+   "onset_s": 0.072,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 13.946,
+   "t_selesai_s": 20.549,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": {
+    "id": "ev_077",
+    "direktori": null,
+    "sumber_baris": "V232",
+    "baris": [
+     "V232"
+    ],
+    "ticker": "WHAT-IF",
+    "tanggal_presisi": "tahun",
+    "tanggal_sumber": "naskah V232",
+    "keluarga": "-",
+    "mode": "panel",
+    "polity_pihak": [
+     "byzantine-empire",
+     "republic-of-venice"
+    ],
+    "offset_s": 0.0,
+    "offset_sumber": "nol-kata-kunci-dtk",
+    "rel": {
+     "tanggal": "1204",
+     "teks": "WHAT-IF: Venice Paid",
+     "keluarga": "-",
+     "kilas_balik": false,
+     "lompat_maju": false
+    },
+    "pendamping_dari": null,
+    "panel": {
+     "aset": "s135-v232-venzia-dibayar",
+     "judul": "WHAT-IF: Venice Paid",
+     "teks": "WHAT-IF: Venice is paid; the Latins have no empire to lose.",
+     "mode": "fakta",
+     "status_teks": "kartu-fakta",
+     "sumber_baris": "V232",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tampil_dtk": 6.7,
+     "tahan_dtk": 6.7,
+     "fase_peta_dtk": 0.0,
+     "digabung_ke": null,
+     "masuk_s": 13.818,
+     "masuk_s_aktual": 13.818,
+     "sinkron_keputusan": "normal",
+     "s7_geser_dtk": 0.0,
+     "tunggu_dtk": 0.0
+    }
+   },
+   "mt": {
+    "event": "ev_077",
+    "ketuk": "panel",
+    "panel": {
+     "judul": "WHAT-IF: Venice Paid",
+     "teks": "WHAT-IF: Venice is paid; the Latins have no empire to lose.",
+     "mode": "fakta",
+     "sumber_baris": "V232",
+     "aset_ref": "s135-v232-venzia-dibayar",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tahan_dtk": 6.7,
+     "fase_peta_dtk": 0.0
+    },
+    "ticker": "WHAT-IF",
+    "rel": {
+     "aktif": "ev_077",
+     "tampil": [
+      "ev_075",
+      "ev_076",
+      "ev_077"
+     ],
+     "keluarga": "-"
+    },
+    "polity_aktif": [
+     "byzantine-empire",
+     "republic-of-venice"
+    ],
+    "border_tampak": [
+     "byzantine-empire",
+     "despotate-of-epirus",
+     "empire-of-trebizond",
+     "grand-principality-of-serbia",
+     "halych-volhynia-occupation",
+     "kingdom-of-georgia",
+     "latin-empire",
+     "nicaean-empire",
+     "second-bulgarian-empire",
+     "sultanate-of-rum",
+     "zengid-dynasty",
+     "republic-of-venice",
+     "banate-of-bosnia",
+     "holy-roman-empire",
+     "kingdom-of-hungary"
+    ],
+    "k": {
+     "byzantine-empire": 1,
+     "ayyubid-sultanate": 0.45
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "titik",
+      "jenis": "capital",
+      "lokasi": "Venice",
+      "tag": "VENICE",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_076",
+      "lokasi": "Constantinople",
+      "tipe": "titik",
+      "tag": "CONSTANTINOPLE",
+      "ukuran_px": 14,
+      "k": 0.45
+     },
+     {
+      "ev": "ev_075",
+      "lokasi": "Egypt",
+      "tipe": "titik",
+      "tag": "EGYPT",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 13.946,
+     "gerak_durasi_s": 0.8,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 16,
+     "cincin_denyut": true
+    },
+    "sfx_popup": true,
+    "nama_wajib": [
+     {
+      "jenis": "dinamis",
+      "nama": "Venice",
+      "polity": "Republic of Venice"
+     }
+    ]
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "Venice would have been paid —",
+       "and the Latins",
+       "would have had no empire to lose"
+      ],
+      "mulai_s": 14.018,
+      "selesai_s": 18.846,
+      "karakter_per_detik": 15.5
+     },
+     {
+      "teks": [
+       "at Adrianople."
+      ],
+      "mulai_s": 18.912,
+      "selesai_s": 19.912,
+      "karakter_per_detik": 14.0
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH004",
+   "baris": [
+    "V235"
+   ],
+   "bab": "WHAT-IF",
+   "teks": "But the Mongols would still have come. The steppe did not wait for the crusade's decision.",
+   "jenis_beat": "ADEGAN",
+   "kelas": "ILUSTRASI-GENERATE",
+   "rute": "generate",
+   "klaim_narasi": "But the Mongols would still have come. The steppe did not wait for the crusade's decision.",
+   "bukti_visual": "Still panel WHAT-IF Storm Comes ala Delacroix; the steppe dikenali; tanpa wajah tokoh terlihat",
+   "durasi": 6.603,
+   "gerak": "kamera",
+   "peran_ritme": "biasa",
+   "metode": "GEMINI-GENERATE",
+   "pengeksekusi": "kowalski-browser",
+   "label_layar": "AI generated",
+   "brief": "Panel WHAT-IF Storm Comes: But the Mongols would still have come. The steppe did not wait for the crusade's decision. — gaya Delacroix, WHAT-IF, the steppe; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+   "aset_ref": "s138-v235-cucu-temujin-ke-barat",
+   "benda_bergerak_utama": "crop Ken Burns push_in atas still WHAT-IF Storm Comes",
+   "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.45]",
+   "wav": "vo-v36/V235.wav",
+   "durasi_wav_dtk": 5.966,
+   "onset_s": 0.082,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 20.549,
+   "t_selesai_s": 27.152,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": {
+    "id": "ev_080",
+    "direktori": null,
+    "sumber_baris": "V235",
+    "baris": [
+     "V235",
+     "V236",
+     "V237",
+     "V238"
+    ],
+    "ticker": "WHAT-IF",
+    "tanggal_presisi": "tahun",
+    "tanggal_sumber": "naskah V235-V238",
+    "keluarga": "-",
+    "mode": "panel",
+    "polity_pihak": [
+     "mongol-empire",
+     "byzantine-empire"
+    ],
+    "offset_s": 0.0,
+    "offset_sumber": "nol-kata-kunci-dtk",
+    "rel": {
+     "tanggal": "1204",
+     "teks": "WHAT-IF: Storm Comes",
+     "keluarga": "-",
+     "kilas_balik": false,
+     "lompat_maju": false
+    },
+    "pendamping_dari": null,
+    "panel": {
+     "aset": "s138-v235-cucu-temujin-ke-barat",
+     "judul": "WHAT-IF: Storm Comes",
+     "teks": "WHAT-IF: the steppe still unites and the Mongol storm still comes west.",
+     "mode": "fakta",
+     "status_teks": "kartu-fakta",
+     "sumber_baris": "V235",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tampil_dtk": 12.0,
+     "tahan_dtk": 12.0,
+     "fase_peta_dtk": 0.0,
+     "digabung_ke": null,
+     "masuk_s": 20.549,
+     "masuk_s_aktual": 20.549,
+     "sinkron_keputusan": "normal",
+     "s7_geser_dtk": 0.0,
+     "tunggu_dtk": 0.0
+    }
+   },
+   "mt": {
+    "event": "ev_080",
+    "ketuk": "panel",
+    "panel": {
+     "judul": "WHAT-IF: Storm Comes",
+     "teks": "WHAT-IF: the steppe still unites and the Mongol storm still comes west.",
+     "mode": "fakta",
+     "sumber_baris": "V235",
+     "aset_ref": "s138-v235-cucu-temujin-ke-barat",
+     "asal": "ai-ala-delacroix",
+     "kredit": null,
+     "label_ai": true,
+     "gerak": {
+      "fokus": [
+       0.5,
+       0.45
+      ],
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ],
+      "easing": "sine_in_out",
+      "parallax": false
+     },
+     "reframe": null,
+     "tahan_dtk": 12.0,
+     "fase_peta_dtk": 0.0
+    },
+    "ticker": "WHAT-IF",
+    "rel": {
+     "aktif": "ev_080",
+     "tampil": [
+      "ev_075",
+      "ev_076",
+      "ev_077",
+      "ev_080"
+     ],
+     "keluarga": "-"
+    },
+    "polity_aktif": [
+     "mongol-empire",
+     "byzantine-empire"
+    ],
+    "border_tampak": [
+     "mongol-empire",
+     "great-jin",
+     "kara-khitans",
+     "western-xia",
+     "yenisei-kyrgyz",
+     "byzantine-empire",
+     "despotate-of-epirus",
+     "empire-of-trebizond",
+     "grand-principality-of-serbia",
+     "halych-volhynia-occupation",
+     "kingdom-of-georgia",
+     "latin-empire",
+     "nicaean-empire",
+     "second-bulgarian-empire",
+     "sultanate-of-rum",
+     "zengid-dynasty"
+    ],
+    "k": {
+     "byzantine-empire": 1,
+     "mongol-empire": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "wilayah",
+      "jenis": "wilayah",
+      "lokasi": "the steppe",
+      "tag": "THE STEPPE",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_076",
+      "lokasi": "Constantinople",
+      "tipe": "titik",
+      "tag": "CONSTANTINOPLE",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 1.1,
+     "zoom_dari": 2.2,
+     "mulai_s": 20.549,
+     "gerak_durasi_s": 1.6,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": true
+    },
+    "sfx_popup": true,
+    "nama_wajib": [
+     {
+      "jenis": "dinamis",
+      "nama": "Mongol Empire",
+      "polity": "Mongol Empire"
+     }
+    ]
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "But the Mongols would still have come.",
+       "The steppe did not wait for the"
+      ],
+      "mulai_s": 20.631,
+      "selesai_s": 25.193,
+      "karakter_per_detik": 15.1
+     },
+     {
+      "teks": [
+       "crusade's decision."
+      ],
+      "mulai_s": 25.259,
+      "selesai_s": 26.515,
+      "karakter_per_detik": 15.1
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH005",
+   "baris": [
+    "V236"
+   ],
+   "bab": "WHAT-IF",
+   "teks": "Temujin would still have united the tribes, and his grandsons would still have ridden west.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "Temujin would still have united the tribes, and his grandsons would still have ridden west.",
+   "bukti_visual": "Peta v4 the steppe; panel WHAT-IF Storm Comes tetap tampil; rel menyorot WHAT-IF: Storm Comes",
+   "durasi": 6.516,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di the steppe",
+   "keadaan_awal_akhir": "peta the steppe; panel WHAT-IF Storm Comes tetap tampil",
+   "wav": "vo-v36/V236.wav",
+   "durasi_wav_dtk": 5.879,
+   "onset_s": 0.072,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 27.152,
+   "t_selesai_s": 33.668,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "WHAT-IF",
+    "rel": {
+     "aktif": "ev_080",
+     "tampil": [
+      "ev_075",
+      "ev_076",
+      "ev_077",
+      "ev_080"
+     ],
+     "keluarga": "-"
+    },
+    "polity_aktif": [
+     "mongol-empire",
+     "byzantine-empire"
+    ],
+    "border_tampak": [
+     "mongol-empire",
+     "great-jin",
+     "kara-khitans",
+     "western-xia",
+     "yenisei-kyrgyz",
+     "byzantine-empire",
+     "despotate-of-epirus",
+     "empire-of-trebizond",
+     "grand-principality-of-serbia",
+     "halych-volhynia-occupation",
+     "kingdom-of-georgia",
+     "latin-empire",
+     "nicaean-empire",
+     "second-bulgarian-empire",
+     "sultanate-of-rum",
+     "zengid-dynasty"
+    ],
+    "k": {
+     "byzantine-empire": 1,
+     "mongol-empire": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "wilayah",
+      "jenis": "wilayah",
+      "lokasi": "the steppe",
+      "tag": "THE STEPPE",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_076",
+      "lokasi": "Constantinople",
+      "tipe": "titik",
+      "tag": "CONSTANTINOPLE",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 1.1,
+     "zoom_dari": 1.1,
+     "mulai_s": 27.152,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "Temujin would still",
+       "have united the tribes,",
+       "and his grandsons would still have"
+      ],
+      "mulai_s": 27.224,
+      "selesai_s": 31.965,
+      "karakter_per_detik": 16.0
+     },
+     {
+      "teks": [
+       "ridden west."
+      ],
+      "mulai_s": 32.031,
+      "selesai_s": 33.031,
+      "karakter_per_detik": 12.0
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH006",
+   "baris": [
+    "V237"
+   ],
+   "bab": "WHAT-IF",
+   "teks": "The map would have looked different. The storm from the steppe would have come all the same — and Constantinople would have met it standing.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "The map would have looked different. The storm from the steppe would have come all the same — and Constantinople would have met it standing.",
+   "bukti_visual": "Peta v4 the steppe; panel WHAT-IF Storm Comes tetap tampil; rel menyorot WHAT-IF: Storm Comes",
+   "durasi": 9.429,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di the steppe",
+   "keadaan_awal_akhir": "peta the steppe; panel WHAT-IF Storm Comes tetap tampil",
+   "wav": "vo-v36/V237.wav",
+   "durasi_wav_dtk": 8.792,
+   "onset_s": 0.08,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 33.668,
+   "t_selesai_s": 43.097,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "WHAT-IF",
+    "rel": {
+     "aktif": "ev_080",
+     "tampil": [
+      "ev_075",
+      "ev_076",
+      "ev_077",
+      "ev_080"
+     ],
+     "keluarga": "-"
+    },
+    "polity_aktif": [
+     "mongol-empire",
+     "byzantine-empire"
+    ],
+    "border_tampak": [
+     "mongol-empire",
+     "great-jin",
+     "kara-khitans",
+     "western-xia",
+     "yenisei-kyrgyz",
+     "byzantine-empire",
+     "despotate-of-epirus",
+     "empire-of-trebizond",
+     "grand-principality-of-serbia",
+     "halych-volhynia-occupation",
+     "kingdom-of-georgia",
+     "latin-empire",
+     "nicaean-empire",
+     "second-bulgarian-empire",
+     "sultanate-of-rum",
+     "zengid-dynasty"
+    ],
+    "k": {
+     "byzantine-empire": 1,
+     "mongol-empire": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "wilayah",
+      "jenis": "wilayah",
+      "lokasi": "the steppe",
+      "tag": "THE STEPPE",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_076",
+      "lokasi": "Constantinople",
+      "tipe": "titik",
+      "tag": "CONSTANTINOPLE",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 1.1,
+     "zoom_dari": 1.1,
+     "mulai_s": 33.668,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "The map would have looked different.",
+       "The storm from the steppe",
+       "would have come all"
+      ],
+      "mulai_s": 33.748,
+      "selesai_s": 38.936,
+      "karakter_per_detik": 15.4
+     },
+     {
+      "teks": [
+       "the same — and Constantinople",
+       "would have met it standing."
+      ],
+      "mulai_s": 39.002,
+      "selesai_s": 42.46,
+      "karakter_per_detik": 16.2
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  },
+  {
+   "id": "SH007",
+   "baris": [
+    "V238"
+   ],
+   "bab": "WHAT-IF",
+   "teks": "That is the question. What happened is what you have just seen: the world when Constantinople fell.",
+   "jenis_beat": "LOKASI",
+   "kelas": "PETA",
+   "rute": "buat",
+   "klaim_narasi": "That is the question. What happened is what you have just seen: the world when Constantinople fell.",
+   "bukti_visual": "Peta v4 the steppe; panel WHAT-IF Storm Comes tetap tampil; rel menyorot WHAT-IF: Storm Comes",
+   "durasi": 7.342,
+   "gerak": "bangun",
+   "peran_ritme": "biasa",
+   "metode": "PETA-V4",
+   "pengeksekusi": "skrip-renderer",
+   "label_layar": null,
+   "brief": null,
+   "aset_ref": null,
+   "benda_bergerak_utama": "kamera peta diam di the steppe",
+   "keadaan_awal_akhir": "peta the steppe; panel WHAT-IF Storm Comes tetap tampil",
+   "wav": "vo-v36/V238.wav",
+   "durasi_wav_dtk": 6.705,
+   "onset_s": 0.095,
+   "onset_metode": "silencedetect-terukur",
+   "t_mulai_s": 43.097,
+   "t_selesai_s": 50.439,
+   "jeda_pra_vo_dtk": 0.0,
+   "event": null,
+   "mt": {
+    "event": null,
+    "ketuk": "peta",
+    "panel": null,
+    "ticker": "WHAT-IF",
+    "rel": {
+     "aktif": "ev_080",
+     "tampil": [
+      "ev_075",
+      "ev_076",
+      "ev_077",
+      "ev_080"
+     ],
+     "keluarga": "-"
+    },
+    "polity_aktif": [
+     "mongol-empire",
+     "byzantine-empire"
+    ],
+    "border_tampak": [
+     "mongol-empire",
+     "great-jin",
+     "kara-khitans",
+     "western-xia",
+     "yenisei-kyrgyz",
+     "byzantine-empire",
+     "despotate-of-epirus",
+     "empire-of-trebizond",
+     "grand-principality-of-serbia",
+     "halych-volhynia-occupation",
+     "kingdom-of-georgia",
+     "latin-empire",
+     "nicaean-empire",
+     "second-bulgarian-empire",
+     "sultanate-of-rum",
+     "zengid-dynasty"
+    ],
+    "k": {
+     "byzantine-empire": 1,
+     "mongol-empire": 1
+    },
+    "wash": null,
+    "m1_m2": "sembunyi",
+    "marker": [
+     {
+      "tipe": "wilayah",
+      "jenis": "wilayah",
+      "lokasi": "the steppe",
+      "tag": "THE STEPPE",
+      "keadaan": "aktif",
+      "ukuran_px": 22,
+      "k": 1
+     }
+    ],
+    "marker_lampau": [
+     {
+      "ev": "ev_076",
+      "lokasi": "Constantinople",
+      "tipe": "titik",
+      "tag": "CONSTANTINOPLE",
+      "ukuran_px": 14,
+      "k": 0.45
+     }
+    ],
+    "kamera": {
+     "zoom": 1.1,
+     "zoom_dari": 1.1,
+     "mulai_s": 43.097,
+     "gerak_durasi_s": 0.0,
+     "easing": "sine_in_out",
+     "drift_pct_per_dtk": 0.0,
+     "transit_z": null,
+     "transit_durasi_s": 0.0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0.0
+    },
+    "transisi": {
+     "panel_x": 210,
+     "cincin_denyut": false
+    },
+    "sfx_popup": false,
+    "pudar": [
+     {
+      "slug": "byzantine-empire",
+      "kata": "Constantinople fell",
+      "durasi_dtk": 1.2,
+      "alasan": "Vonis Opus v3.6: kota yang tetap berdiri padam saat narasi kembali ke fakta.",
+      "mulai_s": 48.542
+     }
+    ]
+   },
+   "subtitle": {
+    "cues": [
+     {
+      "teks": [
+       "That is the question. What happened",
+       "is what you have just seen: the world"
+      ],
+      "mulai_s": 43.192,
+      "selesai_s": 48.049,
+      "karakter_per_detik": 14.8
+     },
+     {
+      "teks": [
+       "when Constantinople fell."
+      ],
+      "mulai_s": 48.115,
+      "selesai_s": 49.802,
+      "karakter_per_detik": 14.8
+     }
+    ]
+   },
+   "reframe": null,
+   "sinkron_catatan": null
+  }
+ ],
+ "tag_tanpa_vo": [],
+ "skema_catatan": [
+  "v3.6 2026-12-12 (vonis Opus jawaban-opus-plan-v36-s8s9.md di segmen-08): WHAT-IF V230-V232+V235-V238, V233-V234 dipotong, V238 vo-v3.6 gema judul. 7 baris VO = 7 shot. Label WHAT-IF melekat rel+panel.",
+  "Wash dipersempit: Ayyubid k=1 V230; Byzantine k=1 V231-V238 (inti what-if, anti-kedip) + Ayyubid 0,45 V231-V232 lalu padam; Venesia label+border; Mongol baku 1206 k=1 V235-V238; Byzantine pudar V238 di Constantinople fell.",
+  "Zoom 2 kaki: dunia sampai V230+1,6 lalu masuk Z2 Mesir (panel +1,6), pan Z2 V231/V232, keluar 1,1 V235 (panel tutup +12,0), diam V236-V238. Tanpa Z3, tanpa transit stepa. Pasca-olah: pasca-olah-plan-v36-segmen-09.py.",
+  "Pasca-olah v3.6 (pasca-olah-plan-v36-segmen-09.py, vonis Opus): wash Byzantine k=1 V231-V238 anti-kedip, Ayyubid 0,45 V231-V232, Mongol baku 1206 V235-V238, Byzantine pudar V238; zoom 2 kaki (masuk Z2 V230+1,6, pan V231/V232, keluar 1,1 V235), tanpa Z3/transit stepa; panel ev_075 masuk +1,6, ev_080 tutup +12,0 tanpa kliping. Batas S8->S9 cocok: V229 berakhir zoom 1,0 dunia."
+ ],
+ "lokasi_latlon": {
+  "Egypt": [
+   30.03,
+   31.23
+  ]
+ },
+ "label_override": {
+  "Republic of Venice": {
+   "tampil_false_shot": [
+    "SH004",
+    "SH005",
+    "SH006",
+    "SH007"
+   ],
+   "alasan": "jendela Venesia selesai V232; label padam per pergantian jendela (vonis Opus v3.6)"
+  }
+ },
+ "label_tambahan": [
+  {
+   "alasan": "Wash Mongol snapshot 1206; label dinamis wajib; jangkar centroid Cliopatria (metadata mask).",
+   "label": "Mongol Empire",
+   "lat": 47.848,
+   "leader_line": true,
+   "lon": 108.658,
+   "polity": "Mongol Empire",
+   "shot": [
+    "SH004",
+    "SH005",
+    "SH006",
+    "SH007"
+   ],
+   "slug": "mongol-empire",
+   "spec_x": 2892.2,
+   "spec_y": 455.0,
+   "x": 2892.2,
+   "y": 530.9
+  }
+ ],
+ "jeda_ekor_dtk": 0.637,
+ "wash_sudah": [
+  "ayyubid-sultanate",
+  "byzantine-empire",
+  "mongol-empire"
+ ],
+ "s7_mode": "jeda-napas"
+}

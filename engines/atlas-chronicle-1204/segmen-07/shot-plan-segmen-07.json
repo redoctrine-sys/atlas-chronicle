@@ -1,0 +1,3333 @@
+{
+  "proyek": "The World When Constantinople Fell (1198–1210)",
+  "format": "map-timeline",
+  "versi_skema": 2,
+  "versi_rencana": "segmen-07-v36-draft-v1",
+  "kamera_awal": {
+    "zoom": 3.2,
+    "cx": 2893.750869,
+    "cy": 520.2488570232169
+  },
+  "naskah": {
+    "berkas": "produksi-1204/naskah/naskah-1204-v3.6-padat.md",
+    "sha256": "e1a38f7aebaa3f6443f22641e37c047c16e5ae2f8767859a530271cc6a761cac",
+    "baris": [
+      "V171",
+      "V172",
+      "V173",
+      "V174",
+      "V176",
+      "V177",
+      "V177a",
+      "V179",
+      "V186",
+      "V186a",
+      "V187",
+      "V188",
+      "V189",
+      "V190",
+      "V191",
+      "V192",
+      "V193",
+      "V194",
+      "V194a",
+      "V195",
+      "V196",
+      "V197"
+    ]
+  },
+  "perangkat": [],
+  "target_durasi": 171.499,
+  "durasi_bicara_dtk": 155.085,
+  "faktor_jeda": null,
+  "jeda_antar_baris_dtk": 0.637,
+  "fps": 30,
+  "rentang_bab": {
+    "I": [
+      "1198-01-01",
+      "1204-03-31"
+    ],
+    "II": [
+      "1204-01-01",
+      "1204-12-31"
+    ],
+    "III": [
+      "1205-01-01",
+      "1210-12-31"
+    ],
+    "LOMPAT-MAJU": [
+      "1198-01-01",
+      "1204-03-31"
+    ]
+  },
+  "shots": [
+    {
+      "id": "SH001",
+      "baris": [
+        "V171"
+      ],
+      "bab": "III.4",
+      "teks": "The name is often translated 'Universal Ruler' — but its meaning is still debated.",
+      "jenis_beat": "ADEGAN",
+      "kelas": "ILUSTRASI-GENERATE",
+      "rute": "generate",
+      "klaim_narasi": "The name is often translated 'Universal Ruler' — but its meaning is still debated.",
+      "bukti_visual": "Still panel Genghis Khan ala Delacroix; the Onon river dikenali; tanpa wajah tokoh terlihat",
+      "durasi": 6.908,
+      "gerak": "kamera",
+      "peran_ritme": "biasa",
+      "metode": "GEMINI-GENERATE",
+      "pengeksekusi": "kowalski-browser",
+      "label_layar": "AI generated",
+      "brief": "Panel Genghis Khan: The name is often translated 'Universal Ruler' — but its meaning is still debated. — gaya Delacroix, 1206, the Onon river; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+      "aset_ref": "s90-v166-kurultai-onon-1206",
+      "benda_bergerak_utama": "crop Ken Burns push_in atas still Genghis Khan",
+      "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.45]",
+      "wav": "vo-v36/V171.wav",
+      "durasi_wav_dtk": 6.271,
+      "onset_s": 0.113,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 0.0,
+      "t_selesai_s": 6.908,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": {
+        "id": "ev_061",
+        "direktori": 50,
+        "sumber_baris": "V171",
+        "baris": [
+          "V171",
+          "V172",
+          "V173"
+        ],
+        "ticker": "1206",
+        "tanggal_presisi": "musim",
+        "tanggal_sumber": "direktori#50",
+        "keluarga": "E",
+        "mode": "panel",
+        "polity_pihak": [
+          "mongol-empire"
+        ],
+        "offset_s": 0.0,
+        "offset_sumber": "nol-kata-kunci-dtk",
+        "rel": {
+          "tanggal": "Spring 1206",
+          "teks": "Genghis Khan",
+          "keluarga": "E",
+          "kilas_balik": false,
+          "lompat_maju": false
+        },
+        "pendamping_dari": null,
+        "panel": {
+          "aset": "s90-v166-kurultai-onon-1206",
+          "judul": "Genghis Khan",
+          "teks": "1206: Temujin's new name, Genghis Khan, marked one ruler over the steppe tribes.",
+          "mode": "fakta",
+          "status_teks": "kartu-fakta",
+          "sumber_baris": "V171",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.45
+            ],
+            "jenis": "push_in",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tampil_dtk": 22.3,
+          "tahan_dtk": 12.0,
+          "fase_peta_dtk": 10.3,
+          "digabung_ke": null,
+          "masuk_s": 0.0,
+          "masuk_s_aktual": 0.0,
+          "sinkron_keputusan": "normal",
+          "s7_geser_dtk": 0.0,
+          "tunggu_dtk": 0.0
+        }
+      },
+      "mt": {
+        "event": "ev_061",
+        "ketuk": "panel",
+        "panel": {
+          "judul": "Genghis Khan",
+          "teks": "1206: Temujin's new name, Genghis Khan, marked one ruler over the steppe tribes.",
+          "mode": "fakta",
+          "sumber_baris": "V171",
+          "aset_ref": "s90-v166-kurultai-onon-1206",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.45
+            ],
+            "jenis": "push_in",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tahan_dtk": 12.0,
+          "fase_peta_dtk": 10.3
+        },
+        "ticker": "1206",
+        "rel": {
+          "aktif": "ev_061",
+          "tampil": [
+            "ev_061"
+          ],
+          "keluarga": "E"
+        },
+        "polity_aktif": [
+          "mongol-empire"
+        ],
+        "border_tampak": [
+          "mongol-empire",
+          "great-jin",
+          "kara-khitans",
+          "western-xia",
+          "yenisei-kyrgyz"
+        ],
+        "k": {
+          "mongol-empire": 1
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "wilayah",
+            "jenis": "wilayah",
+            "lokasi": "the Onon river",
+            "tag": "THE ONON RIVER",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 3.2,
+          "zoom_dari": 3.2,
+          "gerak_durasi_s": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 0.0,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": true
+        },
+        "sfx_popup": true
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "The name is often translated 'Universal",
+              "Ruler' — but its meaning is still debated."
+            ],
+            "mulai_s": 0.113,
+            "selesai_s": 6.271,
+            "karakter_per_detik": 13.2
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH002",
+      "baris": [
+        "V172"
+      ],
+      "bab": "III.4",
+      "teks": "A miniature painted two centuries later shows him enthroned, a white standard beside him — the sign of peace.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "A miniature painted two centuries later shows him enthroned, a white standard beside him — the sign of peace.",
+      "bukti_visual": "Peta v4 the Onon river; panel Genghis Khan tetap tampil; rel menyorot Genghis Khan",
+      "durasi": 7.995,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di the Onon river",
+      "keadaan_awal_akhir": "peta the Onon river; panel Genghis Khan tetap tampil",
+      "wav": "vo-v36/V172.wav",
+      "durasi_wav_dtk": 7.358,
+      "onset_s": 0.091,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 6.908,
+      "t_selesai_s": 14.903,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "1206",
+        "rel": {
+          "aktif": "ev_061",
+          "tampil": [
+            "ev_061"
+          ],
+          "keluarga": "E"
+        },
+        "polity_aktif": [
+          "mongol-empire"
+        ],
+        "border_tampak": [
+          "mongol-empire",
+          "great-jin",
+          "kara-khitans",
+          "western-xia",
+          "yenisei-kyrgyz"
+        ],
+        "k": {
+          "mongol-empire": 1
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "wilayah",
+            "jenis": "wilayah",
+            "lokasi": "the Onon river",
+            "tag": "THE ONON RIVER",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 3.2,
+          "zoom_dari": 3.2,
+          "gerak_durasi_s": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 6.908,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "A miniature painted two centuries",
+              "later shows him enthroned,"
+            ],
+            "mulai_s": 6.999,
+            "selesai_s": 11.084,
+            "karakter_per_detik": 14.4
+          },
+          {
+            "teks": [
+              "a white standard beside him —",
+              "the sign of peace."
+            ],
+            "mulai_s": 11.15,
+            "selesai_s": 14.266,
+            "karakter_per_detik": 15.1
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH003",
+      "baris": [
+        "V173"
+      ],
+      "bab": "III.4",
+      "teks": "On the map, the Mongol Empire first appears in 1206.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "On the map, the Mongol Empire first appears in 1206.",
+      "bukti_visual": "Peta v4 the Onon river; panel Genghis Khan tetap tampil; rel menyorot Genghis Khan",
+      "durasi": 6.299,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di the Onon river",
+      "keadaan_awal_akhir": "peta the Onon river; panel Genghis Khan tetap tampil",
+      "wav": "vo-v36/V173.wav",
+      "durasi_wav_dtk": 5.662,
+      "onset_s": 0.101,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 14.903,
+      "t_selesai_s": 21.202,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "1206",
+        "rel": {
+          "aktif": "ev_061",
+          "tampil": [
+            "ev_061"
+          ],
+          "keluarga": "E"
+        },
+        "polity_aktif": [
+          "mongol-empire"
+        ],
+        "border_tampak": [
+          "mongol-empire",
+          "great-jin",
+          "kara-khitans",
+          "western-xia",
+          "yenisei-kyrgyz"
+        ],
+        "k": {
+          "mongol-empire": 1
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "wilayah",
+            "jenis": "wilayah",
+            "lokasi": "the Onon river",
+            "tag": "THE ONON RIVER",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 3.2,
+          "gerak_durasi_s": 1.6,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 14.903,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false,
+        "nama_wajib": [
+          {
+            "jenis": "dinamis",
+            "nama": "Mongol Empire",
+            "polity": "Mongol Empire"
+          }
+        ]
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "On the map, the Mongol",
+              "Empire first appears in 1206."
+            ],
+            "mulai_s": 15.004,
+            "selesai_s": 20.565,
+            "karakter_per_detik": 9.2
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH004",
+      "baris": [
+        "V174"
+      ],
+      "bab": "III.4",
+      "teks": "The same year that made a khan killed a sultan. In India, on the fifteenth of March, 1206, the Ghurid sultan Muhammad was murdered at Damyak, on the Indus.",
+      "jenis_beat": "ADEGAN",
+      "kelas": "ILUSTRASI-GENERATE",
+      "rute": "generate",
+      "klaim_narasi": "The same year that made a khan killed a sultan. In India, on the fifteenth of March, 1206, the Ghurid sultan Muhammad was murdered at Damyak, on the Indus.",
+      "bukti_visual": "Still panel Ghori Murdered ala Delacroix; Damyak dikenali; tanpa wajah tokoh terlihat",
+      "durasi": 13.89,
+      "gerak": "kamera",
+      "peran_ritme": "biasa",
+      "metode": "GEMINI-GENERATE",
+      "pengeksekusi": "kowalski-browser",
+      "label_layar": "AI generated",
+      "brief": "Panel Ghori Murdered: The same year that made a khan killed a sultan. In India, on the fifteenth of March, 1206, the Ghurid sultan M — gaya Delacroix, Mar 1206, Damyak; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+      "aset_ref": "s91-v174-damyak-indus-senja",
+      "benda_bergerak_utama": "crop Ken Burns push_in atas still Ghori Murdered",
+      "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.45]",
+      "wav": "vo-v36/V174.wav",
+      "durasi_wav_dtk": 12.053,
+      "onset_s": 0.087,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 21.202,
+      "t_selesai_s": 35.092,
+      "jeda_pra_vo_dtk": 1.2,
+      "event": {
+        "id": "ev_062",
+        "direktori": 51,
+        "sumber_baris": "V174",
+        "baris": [
+          "V174",
+          "V176"
+        ],
+        "ticker": "Mar 1206",
+        "tanggal_presisi": "hari",
+        "tanggal_sumber": "direktori#51",
+        "keluarga": "D",
+        "mode": "panel",
+        "polity_pihak": [
+          "ghurid-dynasty"
+        ],
+        "offset_s": 0.0,
+        "offset_sumber": "nol-kata-kunci-dtk",
+        "rel": {
+          "tanggal": "15 Mar 1206",
+          "teks": "Ghori Murdered",
+          "keluarga": "D",
+          "kilas_balik": false,
+          "lompat_maju": false
+        },
+        "pendamping_dari": null,
+        "panel": {
+          "aset": "s91-v174-damyak-indus-senja",
+          "judul": "Ghori Murdered",
+          "teks": "15 March 1206: Sultan Muhammad of Ghor was murdered at Damyak; the killer is disputed.",
+          "mode": "fakta",
+          "status_teks": "kartu-fakta",
+          "sumber_baris": "V174",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.45
+            ],
+            "jenis": "push_in",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tampil_dtk": 15.9,
+          "tahan_dtk": 15.9,
+          "fase_peta_dtk": 0.0,
+          "digabung_ke": null,
+          "masuk_s": 22.289,
+          "masuk_s_aktual": 22.289,
+          "sinkron_keputusan": "normal",
+          "s7_geser_dtk": 0.0,
+          "tunggu_dtk": 0.0
+        }
+      },
+      "mt": {
+        "event": "ev_062",
+        "ketuk": "panel",
+        "panel": {
+          "judul": "Ghori Murdered",
+          "teks": "15 March 1206: Sultan Muhammad of Ghor was murdered at Damyak; the killer is disputed.",
+          "mode": "fakta",
+          "sumber_baris": "V174",
+          "aset_ref": "s91-v174-damyak-indus-senja",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.45
+            ],
+            "jenis": "push_in",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tahan_dtk": 15.9,
+          "fase_peta_dtk": 0.0
+        },
+        "ticker": "Mar 1206",
+        "rel": {
+          "aktif": "ev_062",
+          "tampil": [
+            "ev_061",
+            "ev_062"
+          ],
+          "keluarga": "D"
+        },
+        "polity_aktif": [
+          "ghurid-dynasty"
+        ],
+        "border_tampak": [
+          "ghurid-dynasty",
+          "khwarezmid-empire",
+          "kara-khitans"
+        ],
+        "k": {
+          "ghurid-dynasty": 1,
+          "mongol-empire": 0.45
+        },
+        "wash": {
+          "mulai_s": 21.202,
+          "durasi_dtk": 0.9,
+          "slug": "ghurid-dynasty"
+        },
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "Damyak",
+            "tag": "DAMYAK",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "gerak_durasi_s": 1.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 21.202,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 210,
+          "cincin_denyut": true
+        },
+        "sfx_popup": true,
+        "nama_wajib": [
+          {
+            "jenis": "tag",
+            "nama": "Damyak",
+            "tag": "DAMYAK"
+          }
+        ]
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "The same year that made a khan",
+              "killed a sultan. In India,"
+            ],
+            "mulai_s": 22.489,
+            "selesai_s": 26.878,
+            "karakter_per_detik": 12.8
+          },
+          {
+            "teks": [
+              "on the fifteenth of March, 1206,",
+              "the Ghurid sultan Muhammad was murdered"
+            ],
+            "mulai_s": 26.944,
+            "selesai_s": 32.508,
+            "karakter_per_detik": 12.8
+          },
+          {
+            "teks": [
+              "at Damyak, on the Indus."
+            ],
+            "mulai_s": 32.574,
+            "selesai_s": 34.455,
+            "karakter_per_detik": 12.8
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null,
+      "jeda_alasan": "transit_z"
+    },
+    {
+      "id": "SH005",
+      "baris": [
+        "V176"
+      ],
+      "bab": "III.4",
+      "teks": "He left no son to follow him.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "He left no son to follow him.",
+      "bukti_visual": "Peta v4 Damyak; panel Ghori Murdered tetap tampil; rel menyorot Ghori Murdered",
+      "durasi": 3.212,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di Damyak",
+      "keadaan_awal_akhir": "peta Damyak; panel Ghori Murdered tetap tampil",
+      "wav": "vo-v36/V176.wav",
+      "durasi_wav_dtk": 2.575,
+      "onset_s": 0.063,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 35.092,
+      "t_selesai_s": 38.304,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "Mar 1206",
+        "rel": {
+          "aktif": "ev_062",
+          "tampil": [
+            "ev_061",
+            "ev_062"
+          ],
+          "keluarga": "D"
+        },
+        "polity_aktif": [
+          "ghurid-dynasty"
+        ],
+        "border_tampak": [
+          "ghurid-dynasty",
+          "khwarezmid-empire",
+          "kara-khitans"
+        ],
+        "k": {
+          "ghurid-dynasty": 1,
+          "mongol-empire": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "Damyak",
+            "tag": "DAMYAK",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "gerak_durasi_s": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 35.092,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 210,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "He left no son to follow him."
+            ],
+            "mulai_s": 35.155,
+            "selesai_s": 37.667,
+            "karakter_per_detik": 11.5
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH006",
+      "baris": [
+        "V177"
+      ],
+      "bab": "III.4",
+      "teks": "His slave-general, Qutb al-Din Aibak, was declared sultan in his place — the first of the Slave Kings of Delhi.",
+      "jenis_beat": "TOKOH",
+      "kelas": "ILUSTRASI-GENERATE",
+      "rute": "generate",
+      "klaim_narasi": "His slave-general, Qutb al-Din Aibak, was declared sultan in his place — the first of the Slave Kings of Delhi.",
+      "bukti_visual": "Still panel Aibak Sultan ala Delacroix; Lahore dikenali; tanpa wajah tokoh terlihat",
+      "durasi": 8.603,
+      "gerak": "kamera",
+      "peran_ritme": "biasa",
+      "metode": "GEMINI-GENERATE",
+      "pengeksekusi": "kowalski-browser",
+      "label_layar": "AI generated",
+      "brief": "Panel Aibak Sultan: His slave-general, Qutb al-Din Aibak, was declared sultan in his place — the first of the Slave Kings of Delhi — gaya Delacroix, 1206, Lahore; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+      "aset_ref": "s92-v177-aibak-dinobatkan-lahore",
+      "benda_bergerak_utama": "crop Ken Burns push_in atas still Aibak Sultan",
+      "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.45]",
+      "wav": "vo-v36/V177.wav",
+      "durasi_wav_dtk": 7.966,
+      "onset_s": 0.09,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 38.304,
+      "t_selesai_s": 46.907,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": {
+        "id": "ev_063",
+        "direktori": 52,
+        "sumber_baris": "V177",
+        "baris": [
+          "V177",
+          "V177a",
+          "V179"
+        ],
+        "ticker": "1206",
+        "tanggal_presisi": "tahun",
+        "tanggal_sumber": "direktori#52",
+        "keluarga": "D",
+        "mode": "panel",
+        "polity_pihak": [
+          "ghurid-dynasty"
+        ],
+        "offset_s": 0.0,
+        "offset_sumber": "nol-kata-kunci-dtk",
+        "rel": {
+          "tanggal": "1206",
+          "teks": "Aibak Sultan",
+          "keluarga": "D",
+          "kilas_balik": false,
+          "lompat_maju": false
+        },
+        "pendamping_dari": null,
+        "panel": {
+          "aset": "s92-v177-aibak-dinobatkan-lahore",
+          "judul": "Aibak Sultan",
+          "teks": "1206: Qutb al-Din Aibak, once enslaved, became sultan at Lahore; his sultanate endured.",
+          "mode": "fakta",
+          "status_teks": "kartu-fakta",
+          "sumber_baris": "V177",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.45
+            ],
+            "jenis": "push_in",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tampil_dtk": 20.9,
+          "tahan_dtk": 12.0,
+          "fase_peta_dtk": 8.9,
+          "digabung_ke": null,
+          "masuk_s": 38.194,
+          "masuk_s_aktual": 38.194,
+          "sinkron_keputusan": "normal",
+          "s7_geser_dtk": 0.0,
+          "tunggu_dtk": 0.0
+        }
+      },
+      "mt": {
+        "event": "ev_063",
+        "ketuk": "panel",
+        "panel": {
+          "judul": "Aibak Sultan",
+          "teks": "1206: Qutb al-Din Aibak, once enslaved, became sultan at Lahore; his sultanate endured.",
+          "mode": "fakta",
+          "sumber_baris": "V177",
+          "aset_ref": "s92-v177-aibak-dinobatkan-lahore",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.45
+            ],
+            "jenis": "push_in",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tahan_dtk": 12.0,
+          "fase_peta_dtk": 8.9
+        },
+        "ticker": "1206",
+        "rel": {
+          "aktif": "ev_063",
+          "tampil": [
+            "ev_061",
+            "ev_062",
+            "ev_063"
+          ],
+          "keluarga": "D"
+        },
+        "polity_aktif": [
+          "ghurid-dynasty"
+        ],
+        "border_tampak": [
+          "ghurid-dynasty",
+          "khwarezmid-empire",
+          "kara-khitans"
+        ],
+        "k": {
+          "ghurid-dynasty": 1,
+          "mongol-empire": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "Lahore",
+            "tag": "LAHORE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [
+          {
+            "ev": "ev_062",
+            "lokasi": "Damyak",
+            "tipe": "titik",
+            "tag": "DAMYAK",
+            "ukuran_px": 14,
+            "k": 0.45
+          }
+        ],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "gerak_durasi_s": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 38.304,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": true
+        },
+        "sfx_popup": true,
+        "nama_wajib": [
+          {
+            "jenis": "tag",
+            "nama": "Lahore",
+            "tag": "LAHORE"
+          }
+        ],
+        "wash_snapshot": {
+          "ghurid-dynasty": 1206
+        }
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "His slave-general, Qutb al-Din Aibak,",
+              "was declared sultan in his place —"
+            ],
+            "mulai_s": 38.394,
+            "selesai_s": 43.43,
+            "karakter_per_detik": 14.1
+          },
+          {
+            "teks": [
+              "the first of the Slave Kings of Delhi."
+            ],
+            "mulai_s": 43.496,
+            "selesai_s": 46.27,
+            "karakter_per_detik": 13.7
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH007",
+      "baris": [
+        "V177a"
+      ],
+      "bab": "III.4",
+      "teks": "Aibak had begun life as a slave, bought and trained as a soldier.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "Aibak had begun life as a slave, bought and trained as a soldier.",
+      "bukti_visual": "Peta v4 Lahore; panel Aibak Sultan tetap tampil; rel menyorot Aibak Sultan",
+      "durasi": 5.516,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di Lahore",
+      "keadaan_awal_akhir": "peta Lahore; panel Aibak Sultan tetap tampil",
+      "wav": "vo-v36/V177a.wav",
+      "durasi_wav_dtk": 4.879,
+      "onset_s": 0.09,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 46.907,
+      "t_selesai_s": 52.423,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "1206",
+        "rel": {
+          "aktif": "ev_063",
+          "tampil": [
+            "ev_061",
+            "ev_062",
+            "ev_063"
+          ],
+          "keluarga": "D"
+        },
+        "polity_aktif": [
+          "ghurid-dynasty"
+        ],
+        "border_tampak": [
+          "ghurid-dynasty",
+          "khwarezmid-empire",
+          "kara-khitans"
+        ],
+        "k": {
+          "ghurid-dynasty": 1,
+          "mongol-empire": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "Lahore",
+            "tag": "LAHORE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [
+          {
+            "ev": "ev_062",
+            "lokasi": "Damyak",
+            "tipe": "titik",
+            "tag": "DAMYAK",
+            "ukuran_px": 14,
+            "k": 0.45
+          }
+        ],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "gerak_durasi_s": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 46.907,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false,
+        "wash_snapshot": {
+          "ghurid-dynasty": 1206
+        }
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "Aibak had begun life as a slave,",
+              "bought and trained as a soldier."
+            ],
+            "mulai_s": 46.997,
+            "selesai_s": 51.786,
+            "karakter_per_detik": 13.4
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH008",
+      "baris": [
+        "V179"
+      ],
+      "bab": "III.4",
+      "teks": "The sultanate he founded would rule northern India for three centuries.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "The sultanate he founded would rule northern India for three centuries.",
+      "bukti_visual": "Peta v4 Lahore; panel Aibak Sultan tetap tampil; rel menyorot Aibak Sultan",
+      "durasi": 5.603,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di Lahore",
+      "keadaan_awal_akhir": "peta Lahore; panel Aibak Sultan tetap tampil",
+      "wav": "vo-v36/V179.wav",
+      "durasi_wav_dtk": 4.966,
+      "onset_s": 0.079,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 52.423,
+      "t_selesai_s": 58.026,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "1206",
+        "rel": {
+          "aktif": "ev_063",
+          "tampil": [
+            "ev_061",
+            "ev_062",
+            "ev_063"
+          ],
+          "keluarga": "D"
+        },
+        "polity_aktif": [
+          "ghurid-dynasty"
+        ],
+        "border_tampak": [
+          "ghurid-dynasty",
+          "khwarezmid-empire",
+          "kara-khitans"
+        ],
+        "k": {
+          "ghurid-dynasty": 1,
+          "mongol-empire": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "Lahore",
+            "tag": "LAHORE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [
+          {
+            "ev": "ev_062",
+            "lokasi": "Damyak",
+            "tipe": "titik",
+            "tag": "DAMYAK",
+            "ukuran_px": 14,
+            "k": 0.45
+          }
+        ],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "gerak_durasi_s": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 52.423,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 16,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false,
+        "wash_snapshot": {
+          "ghurid-dynasty": 1206
+        }
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "The sultanate he founded would rule",
+              "northern India for three centuries."
+            ],
+            "mulai_s": 52.502,
+            "selesai_s": 57.389,
+            "karakter_per_detik": 14.3
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH009",
+      "baris": [
+        "V186"
+      ],
+      "bab": "III.4",
+      "teks": "Far to the east, China was divided. The Jin had taken the north in 1127, and left the Song the south. In the spring of 1204 — the same season Constantinople fell — the Song court resolved on war. Now, in 1206, the war came.",
+      "jenis_beat": "ADEGAN",
+      "kelas": "ILUSTRASI-GENERATE",
+      "rute": "generate",
+      "klaim_narasi": "Far to the east, China was divided. The Jin had taken the north in 1127, and left the Song the south. In the spring of 1204 — the same season Constantinople fell — the Song court resolved on war. Now, in 1206, the war came.",
+      "bukti_visual": "Still panel Kaixi War ala Delacroix; China dikenali; tanpa wajah tokoh terlihat",
+      "durasi": 21.021,
+      "gerak": "kamera",
+      "peran_ritme": "biasa",
+      "metode": "GEMINI-GENERATE",
+      "pengeksekusi": "kowalski-browser",
+      "label_layar": "AI generated",
+      "brief": "Panel Kaixi War: Far to the east, China was divided. The Jin had taken the north in 1127, and left the Song the south. In the s — gaya Delacroix, 1206, China; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+      "aset_ref": "s103-v186-kaixi-pasukan-song",
+      "benda_bergerak_utama": "crop Ken Burns push_in atas still Kaixi War",
+      "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.45]",
+      "wav": "vo-v36/V186.wav",
+      "durasi_wav_dtk": 19.184,
+      "onset_s": 0.098,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 58.026,
+      "t_selesai_s": 79.047,
+      "jeda_pra_vo_dtk": 1.2,
+      "event": {
+        "id": "ev_064",
+        "direktori": 53,
+        "sumber_baris": "V186",
+        "baris": [
+          "V186",
+          "V186a",
+          "V187",
+          "V188",
+          "V189",
+          "V190",
+          "V191",
+          "V192"
+        ],
+        "ticker": "1206",
+        "tanggal_presisi": "bulan",
+        "tanggal_sumber": "direktori#53",
+        "keluarga": "F",
+        "mode": "panel",
+        "polity_pihak": [
+          "southern-song",
+          "great-jin"
+        ],
+        "offset_s": 0.0,
+        "offset_sumber": "nol-kata-kunci-dtk",
+        "rel": {
+          "tanggal": "Jun 1206",
+          "teks": "Kaixi War",
+          "keluarga": "F",
+          "kilas_balik": false,
+          "lompat_maju": false
+        },
+        "pendamping_dari": null,
+        "panel": {
+          "aset": "s103-v186-kaixi-pasukan-song",
+          "judul": "Kaixi War",
+          "teks": "June 1206: Song armies marched north in the Kaixi campaign; by 1208 peace cost more tribute.",
+          "mode": "fakta",
+          "status_teks": "kartu-fakta",
+          "sumber_baris": "V186",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.45
+            ],
+            "jenis": "push_in",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tampil_dtk": 63.5,
+          "tahan_dtk": 12.0,
+          "fase_peta_dtk": 51.5,
+          "digabung_ke": null,
+          "masuk_s": 59.124,
+          "masuk_s_aktual": 59.124,
+          "sinkron_keputusan": "normal",
+          "s7_geser_dtk": 0.0,
+          "tunggu_dtk": 0.0
+        }
+      },
+      "mt": {
+        "event": "ev_064",
+        "ketuk": "panel",
+        "panel": {
+          "judul": "Kaixi War",
+          "teks": "June 1206: Song armies marched north in the Kaixi campaign; by 1208 peace cost more tribute.",
+          "mode": "fakta",
+          "sumber_baris": "V186",
+          "aset_ref": "s103-v186-kaixi-pasukan-song",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.45
+            ],
+            "jenis": "push_in",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tahan_dtk": 12.0,
+          "fase_peta_dtk": 51.5
+        },
+        "ticker": "1206",
+        "rel": {
+          "aktif": "ev_064",
+          "tampil": [
+            "ev_061",
+            "ev_062",
+            "ev_063",
+            "ev_064"
+          ],
+          "keluarga": "F"
+        },
+        "polity_aktif": [
+          "southern-song",
+          "great-jin"
+        ],
+        "border_tampak": [
+          "southern-song",
+          "great-jin",
+          "mongol-empire",
+          "western-xia"
+        ],
+        "k": {
+          "southern-song": 1,
+          "great-jin": 1,
+          "mongol-empire": 0.45,
+          "ghurid-dynasty": 0.45
+        },
+        "wash": {
+          "mulai_s": 58.026,
+          "durasi_dtk": 0.9
+        },
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "China",
+            "tag": "CHINA",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "gerak_durasi_s": 0.95,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 58.026,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 210,
+          "cincin_denyut": true
+        },
+        "sfx_popup": true,
+        "wash_snapshot": {
+          "ghurid-dynasty": 1206
+        }
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "Far to the east, China was divided.",
+              "The Jin had taken the north",
+              "in 1127, and left"
+            ],
+            "mulai_s": 59.324,
+            "selesai_s": 66.324,
+            "karakter_per_detik": 11.3
+          },
+          {
+            "teks": [
+              "the Song the south.",
+              "In the spring of 1204 —",
+              "the same season Constantinople fell —"
+            ],
+            "mulai_s": 66.39,
+            "selesai_s": 73.207,
+            "karakter_per_detik": 11.6
+          },
+          {
+            "teks": [
+              "the Song court resolved on war.",
+              "Now, in 1206, the war came."
+            ],
+            "mulai_s": 73.273,
+            "selesai_s": 78.41,
+            "karakter_per_detik": 11.3
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null,
+      "jeda_alasan": "transit_z"
+    },
+    {
+      "id": "SH010",
+      "baris": [
+        "V186a"
+      ],
+      "bab": "III.4",
+      "teks": "In June, the Song launched a war to win back the north — the Kaixi campaign.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "In June, the Song launched a war to win back the north — the Kaixi campaign.",
+      "bukti_visual": "Peta v4 China; panel Kaixi War tetap tampil; rel menyorot Kaixi War",
+      "durasi": 6.082,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di China",
+      "keadaan_awal_akhir": "peta China; panel Kaixi War tetap tampil",
+      "wav": "vo-v36/V186a.wav",
+      "durasi_wav_dtk": 5.445,
+      "onset_s": 0.088,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 79.047,
+      "t_selesai_s": 85.129,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "1206",
+        "rel": {
+          "aktif": "ev_064",
+          "tampil": [
+            "ev_061",
+            "ev_062",
+            "ev_063",
+            "ev_064"
+          ],
+          "keluarga": "F"
+        },
+        "polity_aktif": [
+          "southern-song",
+          "great-jin"
+        ],
+        "border_tampak": [
+          "southern-song",
+          "great-jin",
+          "mongol-empire",
+          "western-xia"
+        ],
+        "k": {
+          "southern-song": 1,
+          "great-jin": 1,
+          "mongol-empire": 0.45,
+          "ghurid-dynasty": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "China",
+            "tag": "CHINA",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "gerak_durasi_s": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 79.047,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 210,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false,
+        "wash_snapshot": {
+          "ghurid-dynasty": 1206
+        }
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "In June, the Song launched a war to win",
+              "back the north — the Kaixi campaign."
+            ],
+            "mulai_s": 79.135,
+            "selesai_s": 84.492,
+            "karakter_per_detik": 14.0
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH011",
+      "baris": [
+        "V187"
+      ],
+      "bab": "III.4",
+      "teks": "The war failed.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "The war failed.",
+      "bukti_visual": "Peta v4 China; panel Kaixi War tetap tampil; rel menyorot Kaixi War",
+      "durasi": 2.69,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di China",
+      "keadaan_awal_akhir": "peta China; panel Kaixi War tetap tampil",
+      "wav": "vo-v36/V187.wav",
+      "durasi_wav_dtk": 2.053,
+      "onset_s": 0.086,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 85.129,
+      "t_selesai_s": 87.819,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "1206",
+        "rel": {
+          "aktif": "ev_064",
+          "tampil": [
+            "ev_061",
+            "ev_062",
+            "ev_063",
+            "ev_064"
+          ],
+          "keluarga": "F"
+        },
+        "polity_aktif": [
+          "southern-song",
+          "great-jin"
+        ],
+        "border_tampak": [
+          "southern-song",
+          "great-jin",
+          "mongol-empire",
+          "western-xia"
+        ],
+        "k": {
+          "southern-song": 1,
+          "great-jin": 1,
+          "mongol-empire": 0.45,
+          "ghurid-dynasty": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "China",
+            "tag": "CHINA",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "gerak_durasi_s": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 85.129,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 210,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false,
+        "wash_snapshot": {
+          "ghurid-dynasty": 1206
+        }
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "The war failed."
+            ],
+            "mulai_s": 85.215,
+            "selesai_s": 87.182,
+            "karakter_per_detik": 7.6
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH012",
+      "baris": [
+        "V188"
+      ],
+      "bab": "III.4",
+      "teks": "In late 1207, Han Tuozhou, the minister who had started the war, was murdered — and his head was sent to the Jin.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "In late 1207, Han Tuozhou, the minister who had started the war, was murdered — and his head was sent to the Jin.",
+      "bukti_visual": "Peta v4 China; panel Kaixi War tetap tampil; rel menyorot Kaixi War",
+      "durasi": 9.473,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di China",
+      "keadaan_awal_akhir": "peta China; panel Kaixi War tetap tampil",
+      "wav": "vo-v36/V188.wav",
+      "durasi_wav_dtk": 8.836,
+      "onset_s": 0.113,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 87.819,
+      "t_selesai_s": 97.292,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "1206",
+        "rel": {
+          "aktif": "ev_064",
+          "tampil": [
+            "ev_061",
+            "ev_062",
+            "ev_063",
+            "ev_064"
+          ],
+          "keluarga": "F"
+        },
+        "polity_aktif": [
+          "southern-song",
+          "great-jin"
+        ],
+        "border_tampak": [
+          "southern-song",
+          "great-jin",
+          "mongol-empire",
+          "western-xia"
+        ],
+        "k": {
+          "southern-song": 1,
+          "great-jin": 1,
+          "mongol-empire": 0.45,
+          "ghurid-dynasty": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "China",
+            "tag": "CHINA",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "gerak_durasi_s": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 87.819,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 210,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false,
+        "wash_snapshot": {
+          "ghurid-dynasty": 1206
+        }
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "In late 1207, Han Tuozhou,",
+              "the minister who had started the war,"
+            ],
+            "mulai_s": 87.932,
+            "selesai_s": 92.982,
+            "karakter_per_detik": 12.5
+          },
+          {
+            "teks": [
+              "was murdered — and his head",
+              "was sent to the Jin."
+            ],
+            "mulai_s": 93.048,
+            "selesai_s": 96.655,
+            "karakter_per_detik": 13.0
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH013",
+      "baris": [
+        "V189"
+      ],
+      "bab": "III.4",
+      "teks": "In 1208, the Song made peace at Jiading — and paid the Jin more tribute than before.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "In 1208, the Song made peace at Jiading — and paid the Jin more tribute than before.",
+      "bukti_visual": "Peta v4 China; panel Kaixi War tetap tampil; rel menyorot Kaixi War",
+      "durasi": 7.429,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di China",
+      "keadaan_awal_akhir": "peta China; panel Kaixi War tetap tampil",
+      "wav": "vo-v36/V189.wav",
+      "durasi_wav_dtk": 6.792,
+      "onset_s": 0.08,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 97.292,
+      "t_selesai_s": 104.721,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "1206",
+        "rel": {
+          "aktif": "ev_064",
+          "tampil": [
+            "ev_061",
+            "ev_062",
+            "ev_063",
+            "ev_064"
+          ],
+          "keluarga": "F"
+        },
+        "polity_aktif": [
+          "southern-song",
+          "great-jin"
+        ],
+        "border_tampak": [
+          "southern-song",
+          "great-jin",
+          "mongol-empire",
+          "western-xia"
+        ],
+        "k": {
+          "southern-song": 1,
+          "great-jin": 1,
+          "mongol-empire": 0.45,
+          "ghurid-dynasty": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "China",
+            "tag": "CHINA",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "gerak_durasi_s": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 97.292,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 210,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false,
+        "wash_snapshot": {
+          "ghurid-dynasty": 1206
+        }
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "In 1208, the Song made peace at Jiading —",
+              "and paid the Jin more tribute than before."
+            ],
+            "mulai_s": 97.372,
+            "selesai_s": 104.084,
+            "karakter_per_detik": 12.4
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH014",
+      "baris": [
+        "V190"
+      ],
+      "bab": "III.4",
+      "teks": "The year 1206 remade three empires at once.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "The year 1206 remade three empires at once.",
+      "bukti_visual": "Peta v4 China; panel Kaixi War tetap tampil; rel menyorot Kaixi War",
+      "durasi": 5.734,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di China",
+      "keadaan_awal_akhir": "peta China; panel Kaixi War tetap tampil",
+      "wav": "vo-v36/V190.wav",
+      "durasi_wav_dtk": 5.097,
+      "onset_s": 0.083,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 104.721,
+      "t_selesai_s": 110.455,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "1206",
+        "rel": {
+          "aktif": "ev_064",
+          "tampil": [
+            "ev_061",
+            "ev_062",
+            "ev_063",
+            "ev_064"
+          ],
+          "keluarga": "F"
+        },
+        "polity_aktif": [
+          "southern-song",
+          "great-jin"
+        ],
+        "border_tampak": [
+          "southern-song",
+          "great-jin",
+          "mongol-empire",
+          "western-xia"
+        ],
+        "k": {
+          "southern-song": 1,
+          "great-jin": 1,
+          "mongol-empire": 0.45,
+          "ghurid-dynasty": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "China",
+            "tag": "CHINA",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 1.0,
+          "zoom_dari": 2.2,
+          "gerak_durasi_s": 1.6,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 104.721,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 210,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false,
+        "wash_snapshot": {
+          "ghurid-dynasty": 1206
+        }
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "The year 1206 remade",
+              "three empires at once."
+            ],
+            "mulai_s": 104.804,
+            "selesai_s": 109.818,
+            "karakter_per_detik": 8.4
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH015",
+      "baris": [
+        "V191"
+      ],
+      "bab": "III.4",
+      "teks": "The steppe had a khan, India had a sultan — and China was at war.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "The steppe had a khan, India had a sultan — and China was at war.",
+      "bukti_visual": "Peta v4 China; panel Kaixi War tetap tampil; rel menyorot Kaixi War",
+      "durasi": 6.734,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di China",
+      "keadaan_awal_akhir": "peta China; panel Kaixi War tetap tampil",
+      "wav": "vo-v36/V191.wav",
+      "durasi_wav_dtk": 6.097,
+      "onset_s": 0.08,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 110.455,
+      "t_selesai_s": 117.189,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "1206",
+        "rel": {
+          "aktif": "ev_064",
+          "tampil": [
+            "ev_061",
+            "ev_062",
+            "ev_063",
+            "ev_064"
+          ],
+          "keluarga": "F"
+        },
+        "polity_aktif": [
+          "southern-song",
+          "great-jin"
+        ],
+        "border_tampak": [
+          "southern-song",
+          "great-jin",
+          "mongol-empire",
+          "western-xia"
+        ],
+        "k": {
+          "southern-song": 1,
+          "great-jin": 1,
+          "mongol-empire": 0.45,
+          "ghurid-dynasty": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "China",
+            "tag": "CHINA",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 1.0,
+          "zoom_dari": 1.0,
+          "gerak_durasi_s": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 110.455,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 210,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false,
+        "wash_snapshot": {
+          "ghurid-dynasty": 1206
+        }
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "The steppe had a khan, India",
+              "had a sultan — and China was at war."
+            ],
+            "mulai_s": 110.535,
+            "selesai_s": 116.552,
+            "karakter_per_detik": 10.6
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH016",
+      "baris": [
+        "V192"
+      ],
+      "bab": "III.4",
+      "teks": "The world of 1204 was gone. A new map had begun.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "The world of 1204 was gone. A new map had begun.",
+      "bukti_visual": "Peta v4 China; panel Kaixi War tetap tampil; rel menyorot Kaixi War",
+      "durasi": 5.516,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di China",
+      "keadaan_awal_akhir": "peta China; panel Kaixi War tetap tampil",
+      "wav": "vo-v36/V192.wav",
+      "durasi_wav_dtk": 4.879,
+      "onset_s": 0.105,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 117.189,
+      "t_selesai_s": 122.705,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "1206",
+        "rel": {
+          "aktif": "ev_064",
+          "tampil": [
+            "ev_061",
+            "ev_062",
+            "ev_063",
+            "ev_064"
+          ],
+          "keluarga": "F"
+        },
+        "polity_aktif": [
+          "southern-song",
+          "great-jin"
+        ],
+        "border_tampak": [
+          "southern-song",
+          "great-jin",
+          "mongol-empire",
+          "western-xia"
+        ],
+        "k": {
+          "southern-song": 1,
+          "great-jin": 1,
+          "mongol-empire": 0.45,
+          "ghurid-dynasty": 0.45
+        },
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "China",
+            "tag": "CHINA",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 1.0,
+          "zoom_dari": 1.0,
+          "gerak_durasi_s": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 117.189,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 210,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false,
+        "wash_snapshot": {
+          "ghurid-dynasty": 1206
+        }
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "The world of 1204 was gone.",
+              "A new map had begun."
+            ],
+            "mulai_s": 117.294,
+            "selesai_s": 122.068,
+            "karakter_per_detik": 9.8
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH017",
+      "baris": [
+        "V193"
+      ],
+      "bab": "III.5",
+      "teks": "In 1208, in France, the pope's legate, Pierre de Castelnau, was murdered — and a new crusade would turn on Christians.",
+      "jenis_beat": "ADEGAN",
+      "kelas": "ILUSTRASI-GENERATE",
+      "rute": "generate",
+      "klaim_narasi": "In 1208, in France, the pope's legate, Pierre de Castelnau, was murdered — and a new crusade would turn on Christians.",
+      "bukti_visual": "Still panel Castelnau Murdered ala Delacroix; Saint-Gilles dikenali; tanpa wajah tokoh terlihat",
+      "durasi": 10.169,
+      "gerak": "kamera",
+      "peran_ritme": "biasa",
+      "metode": "GEMINI-GENERATE",
+      "pengeksekusi": "kowalski-browser",
+      "label_layar": "AI generated",
+      "brief": "Panel Castelnau Murdered: In 1208, in France, the pope's legate, Pierre de Castelnau, was murdered — and a new crusade would turn on Chr — gaya Delacroix, 1208, Saint-Gilles; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+      "aset_ref": "s106-v193-castelnau-rhone",
+      "benda_bergerak_utama": "crop Ken Burns push_in atas still Castelnau Murdered",
+      "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.45]",
+      "wav": "vo-v36/V193.wav",
+      "durasi_wav_dtk": 9.532,
+      "onset_s": 0.102,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 122.705,
+      "t_selesai_s": 132.874,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": {
+        "id": "ev_065",
+        "direktori": 103,
+        "sumber_baris": "V193",
+        "baris": [
+          "V193",
+          "V194"
+        ],
+        "ticker": "1208",
+        "tanggal_presisi": "bulan",
+        "tanggal_sumber": "direktori#103",
+        "keluarga": "C",
+        "mode": "panel",
+        "polity_pihak": [
+          "county-of-toulouse"
+        ],
+        "offset_s": 0.0,
+        "offset_sumber": "nol-kata-kunci-dtk",
+        "rel": {
+          "tanggal": "Jan 1208",
+          "teks": "Castelnau Murdered",
+          "keluarga": "C",
+          "kilas_balik": false,
+          "lompat_maju": false
+        },
+        "pendamping_dari": null,
+        "panel": {
+          "aset": "s106-v193-castelnau-rhone",
+          "judul": "Castelnau Murdered",
+          "teks": "14 January 1208: Pierre de Castelnau, the pope's envoy, was killed near Saint-Gilles.",
+          "mode": "fakta",
+          "status_teks": "kartu-fakta",
+          "sumber_baris": "V193",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.45
+            ],
+            "jenis": "push_in",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tampil_dtk": 17.2,
+          "tahan_dtk": 12.0,
+          "fase_peta_dtk": 5.2,
+          "digabung_ke": null,
+          "masuk_s": 122.607,
+          "masuk_s_aktual": 122.607,
+          "sinkron_keputusan": "normal",
+          "s7_geser_dtk": 0.0,
+          "tunggu_dtk": 0.0
+        }
+      },
+      "mt": {
+        "event": "ev_065",
+        "ketuk": "panel",
+        "panel": {
+          "judul": "Castelnau Murdered",
+          "teks": "14 January 1208: Pierre de Castelnau, the pope's envoy, was killed near Saint-Gilles.",
+          "mode": "fakta",
+          "sumber_baris": "V193",
+          "aset_ref": "s106-v193-castelnau-rhone",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.45
+            ],
+            "jenis": "push_in",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tahan_dtk": 12.0,
+          "fase_peta_dtk": 5.2
+        },
+        "ticker": "1208",
+        "rel": {
+          "aktif": "ev_065",
+          "tampil": [
+            "ev_061",
+            "ev_062",
+            "ev_063",
+            "ev_064",
+            "ev_065"
+          ],
+          "keluarga": "C"
+        },
+        "polity_aktif": [
+          "county-of-toulouse"
+        ],
+        "border_tampak": [
+          "county-of-toulouse",
+          "kingdom-of-france"
+        ],
+        "k": {},
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "Saint-Gilles",
+            "tag": "SAINT-GILLES",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 1.0,
+          "gerak_durasi_s": 1.6,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 122.705,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 210,
+          "cincin_denyut": true
+        },
+        "sfx_popup": true,
+        "nama_wajib": [
+          {
+            "jenis": "tag",
+            "nama": "Saint-Gilles",
+            "tag": "SAINT-GILLES"
+          }
+        ],
+        "wash_snapshot": {
+          "kingdom-of-france": 1206
+        }
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "In 1208, in France, the pope's legate,",
+              "Pierre de Castelnau, was murdered — and"
+            ],
+            "mulai_s": 122.807,
+            "selesai_s": 128.968,
+            "karakter_per_detik": 12.5
+          },
+          {
+            "teks": [
+              "a new crusade would turn on Christians."
+            ],
+            "mulai_s": 129.034,
+            "selesai_s": 132.237,
+            "karakter_per_detik": 12.2
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH018",
+      "baris": [
+        "V194"
+      ],
+      "bab": "III.5",
+      "teks": "He was killed on the fourteenth of January, on the banks of the Rhône, near Saint-Gilles.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "He was killed on the fourteenth of January, on the banks of the Rhône, near Saint-Gilles.",
+      "bukti_visual": "Peta v4 Saint-Gilles; panel Castelnau Murdered tetap tampil; rel menyorot Castelnau Murdered",
+      "durasi": 7.082,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di Saint-Gilles",
+      "keadaan_awal_akhir": "peta Saint-Gilles; panel Castelnau Murdered tetap tampil",
+      "wav": "vo-v36/V194.wav",
+      "durasi_wav_dtk": 6.445,
+      "onset_s": 0.088,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 132.874,
+      "t_selesai_s": 139.956,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "1208",
+        "rel": {
+          "aktif": "ev_065",
+          "tampil": [
+            "ev_061",
+            "ev_062",
+            "ev_063",
+            "ev_064",
+            "ev_065"
+          ],
+          "keluarga": "C"
+        },
+        "polity_aktif": [
+          "county-of-toulouse"
+        ],
+        "border_tampak": [
+          "county-of-toulouse",
+          "kingdom-of-france"
+        ],
+        "k": {},
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "Saint-Gilles",
+            "tag": "SAINT-GILLES",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "gerak_durasi_s": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 132.874,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 210,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false,
+        "wash_snapshot": {
+          "kingdom-of-france": 1206
+        }
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "He was killed on the fourteenth",
+              "of January, on the banks of the Rhône,"
+            ],
+            "mulai_s": 132.962,
+            "selesai_s": 137.951,
+            "karakter_per_detik": 13.8
+          },
+          {
+            "teks": [
+              "near Saint-Gilles."
+            ],
+            "mulai_s": 138.017,
+            "selesai_s": 139.319,
+            "karakter_per_detik": 13.8
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH019",
+      "baris": [
+        "V194a"
+      ],
+      "bab": "III.5",
+      "teks": "The south was home to the Cathars — a faith the Church called heresy — and Count Raymond of Toulouse tolerated them.",
+      "jenis_beat": "ADEGAN",
+      "kelas": "ILUSTRASI-GENERATE",
+      "rute": "generate",
+      "klaim_narasi": "The south was home to the Cathars — a faith the Church called heresy — and Count Raymond of Toulouse tolerated them.",
+      "bukti_visual": "Still panel Cathars in the South ala Delacroix; Toulouse dikenali; tanpa wajah tokoh terlihat",
+      "durasi": 8.69,
+      "gerak": "kamera",
+      "peran_ritme": "biasa",
+      "metode": "GEMINI-GENERATE",
+      "pengeksekusi": "kowalski-browser",
+      "label_layar": "AI generated",
+      "brief": "Panel Cathars in the South: The south was home to the Cathars — a faith the Church called heresy — and Count Raymond of Toulouse tolerated — gaya Delacroix, 1208, Toulouse; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+      "aset_ref": "s107-v194a-kathar-toulouse",
+      "benda_bergerak_utama": "crop Ken Burns push_in atas still Cathars in the South",
+      "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.45]",
+      "wav": "vo-v36/V194a.wav",
+      "durasi_wav_dtk": 8.053,
+      "onset_s": 0.081,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 139.956,
+      "t_selesai_s": 148.646,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": {
+        "id": "ev_066",
+        "direktori": null,
+        "sumber_baris": "V194a",
+        "baris": [
+          "V194a",
+          "V195"
+        ],
+        "ticker": "1208",
+        "tanggal_presisi": "tahun",
+        "tanggal_sumber": "naskah V194a-V195",
+        "keluarga": "C",
+        "mode": "panel",
+        "polity_pihak": [
+          "county-of-toulouse"
+        ],
+        "offset_s": 0.0,
+        "offset_sumber": "nol-kata-kunci-dtk",
+        "rel": {
+          "tanggal": "1208",
+          "teks": "Cathars in the South",
+          "keluarga": "C",
+          "kilas_balik": false,
+          "lompat_maju": false
+        },
+        "pendamping_dari": null,
+        "panel": {
+          "aset": "s107-v194a-kathar-toulouse",
+          "judul": "Cathars in the South",
+          "teks": "Southern France sheltered Cathars whom the Church condemned; Raymond tolerated them.",
+          "mode": "fakta",
+          "status_teks": "kartu-fakta",
+          "sumber_baris": "V194a",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.45
+            ],
+            "jenis": "push_in",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tampil_dtk": 12.3,
+          "tahan_dtk": 12.3,
+          "fase_peta_dtk": 0.0,
+          "digabung_ke": null,
+          "masuk_s": 139.837,
+          "masuk_s_aktual": 139.837,
+          "sinkron_keputusan": "normal",
+          "s7_geser_dtk": 0.0,
+          "tunggu_dtk": 0.0
+        }
+      },
+      "mt": {
+        "event": "ev_066",
+        "ketuk": "panel",
+        "panel": {
+          "judul": "Cathars in the South",
+          "teks": "Southern France sheltered Cathars whom the Church condemned; Raymond tolerated them.",
+          "mode": "fakta",
+          "sumber_baris": "V194a",
+          "aset_ref": "s107-v194a-kathar-toulouse",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.45
+            ],
+            "jenis": "push_in",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tahan_dtk": 12.3,
+          "fase_peta_dtk": 0.0
+        },
+        "ticker": "1208",
+        "rel": {
+          "aktif": "ev_066",
+          "tampil": [
+            "ev_061",
+            "ev_062",
+            "ev_063",
+            "ev_064",
+            "ev_065",
+            "ev_066"
+          ],
+          "keluarga": "C"
+        },
+        "polity_aktif": [
+          "county-of-toulouse"
+        ],
+        "border_tampak": [
+          "county-of-toulouse",
+          "kingdom-of-france"
+        ],
+        "k": {},
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "Toulouse",
+            "tag": "TOULOUSE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [
+          {
+            "ev": "ev_065",
+            "lokasi": "Saint-Gilles",
+            "tipe": "titik",
+            "tag": "SAINT-GILLES",
+            "ukuran_px": 14,
+            "k": 0.45
+          }
+        ],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "gerak_durasi_s": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 139.956,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 210,
+          "cincin_denyut": true
+        },
+        "sfx_popup": true,
+        "wash_snapshot": {
+          "kingdom-of-france": 1206
+        }
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "The south was home to the Cathars —",
+              "a faith the Church",
+              "called heresy — and Count"
+            ],
+            "mulai_s": 140.037,
+            "selesai_s": 145.427,
+            "karakter_per_detik": 14.5
+          },
+          {
+            "teks": [
+              "Raymond of Toulouse tolerated them."
+            ],
+            "mulai_s": 145.493,
+            "selesai_s": 148.009,
+            "karakter_per_detik": 13.9
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH020",
+      "baris": [
+        "V195"
+      ],
+      "bab": "III.5",
+      "teks": "His murder gave the pope his cause.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "His murder gave the pope his cause.",
+      "bukti_visual": "Peta v4 Toulouse; panel Cathars in the South tetap tampil; rel menyorot Cathars in the South",
+      "durasi": 3.603,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di Toulouse",
+      "keadaan_awal_akhir": "peta Toulouse; panel Cathars in the South tetap tampil",
+      "wav": "vo-v36/V195.wav",
+      "durasi_wav_dtk": 2.966,
+      "onset_s": 0.107,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 148.646,
+      "t_selesai_s": 152.249,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "1208",
+        "rel": {
+          "aktif": "ev_066",
+          "tampil": [
+            "ev_061",
+            "ev_062",
+            "ev_063",
+            "ev_064",
+            "ev_065",
+            "ev_066"
+          ],
+          "keluarga": "C"
+        },
+        "polity_aktif": [
+          "county-of-toulouse"
+        ],
+        "border_tampak": [
+          "county-of-toulouse",
+          "kingdom-of-france"
+        ],
+        "k": {},
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "Toulouse",
+            "tag": "TOULOUSE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [
+          {
+            "ev": "ev_065",
+            "lokasi": "Saint-Gilles",
+            "tipe": "titik",
+            "tag": "SAINT-GILLES",
+            "ukuran_px": 14,
+            "k": 0.45
+          }
+        ],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "gerak_durasi_s": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 148.646,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 210,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false,
+        "wash_snapshot": {
+          "kingdom-of-france": 1206
+        }
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "His murder gave the pope his cause."
+            ],
+            "mulai_s": 148.753,
+            "selesai_s": 151.612,
+            "karakter_per_detik": 12.2
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH021",
+      "baris": [
+        "V196"
+      ],
+      "bab": "III.5",
+      "teks": "Innocent the Third — the pope who had called the crusade in 1198 — excommunicated Raymond the Sixth of Toulouse, and called for a new one in March 1208.",
+      "jenis_beat": "ADEGAN",
+      "kelas": "ILUSTRASI-GENERATE",
+      "rute": "generate",
+      "klaim_narasi": "Innocent the Third — the pope who had called the crusade in 1198 — excommunicated Raymond the Sixth of Toulouse, and called for a new one in March 1208.",
+      "bukti_visual": "Still panel Crusade Called ala Delacroix; Toulouse dikenali; tanpa wajah tokoh terlihat",
+      "durasi": 12.516,
+      "gerak": "kamera",
+      "peran_ritme": "biasa",
+      "metode": "GEMINI-GENERATE",
+      "pengeksekusi": "kowalski-browser",
+      "label_layar": "AI generated",
+      "brief": "Panel Crusade Called: Innocent the Third — the pope who had called the crusade in 1198 — excommunicated Raymond the Sixth of Toulous — gaya Delacroix, 1208, Toulouse; tokoh dari belakang/jauh/siluet, wajah tidak terlihat; tanpa benda anakronistik.",
+      "aset_ref": "s108-v196-paus-ekskomunikasi-raymond",
+      "benda_bergerak_utama": "crop Ken Burns push_in atas still Crusade Called",
+      "keadaan_awal_akhir": "skala 1.04 → 1.08, fokus [0.5, 0.45]",
+      "wav": "vo-v36/V196.wav",
+      "durasi_wav_dtk": 11.879,
+      "onset_s": 0.081,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 152.249,
+      "t_selesai_s": 164.765,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": {
+        "id": "ev_067",
+        "direktori": 103,
+        "sumber_baris": "V196",
+        "baris": [
+          "V196",
+          "V197"
+        ],
+        "ticker": "1208",
+        "tanggal_presisi": "bulan",
+        "tanggal_sumber": "direktori#103",
+        "keluarga": "C",
+        "mode": "panel",
+        "polity_pihak": [
+          "county-of-toulouse"
+        ],
+        "offset_s": 0.0,
+        "offset_sumber": "nol-kata-kunci-dtk",
+        "rel": {
+          "tanggal": "Mar 1208",
+          "teks": "Crusade Called",
+          "keluarga": "C",
+          "kilas_balik": false,
+          "lompat_maju": false
+        },
+        "pendamping_dari": null,
+        "panel": {
+          "aset": "s108-v196-paus-ekskomunikasi-raymond",
+          "judul": "Crusade Called",
+          "teks": "March 1208: Innocent III excommunicated Raymond VI and called a crusade into southern France.",
+          "mode": "fakta",
+          "status_teks": "kartu-fakta",
+          "sumber_baris": "V196",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.45
+            ],
+            "jenis": "push_in",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tampil_dtk": 19.4,
+          "tahan_dtk": 12.0,
+          "fase_peta_dtk": 7.4,
+          "digabung_ke": null,
+          "masuk_s": 152.13,
+          "masuk_s_aktual": 152.13,
+          "sinkron_keputusan": "normal",
+          "s7_geser_dtk": 0.0,
+          "tunggu_dtk": 0.0
+        }
+      },
+      "mt": {
+        "event": "ev_067",
+        "ketuk": "panel",
+        "panel": {
+          "judul": "Crusade Called",
+          "teks": "March 1208: Innocent III excommunicated Raymond VI and called a crusade into southern France.",
+          "mode": "fakta",
+          "sumber_baris": "V196",
+          "aset_ref": "s108-v196-paus-ekskomunikasi-raymond",
+          "asal": "ai-ala-delacroix",
+          "kredit": null,
+          "label_ai": true,
+          "gerak": {
+            "fokus": [
+              0.5,
+              0.45
+            ],
+            "jenis": "push_in",
+            "skala": [
+              1.04,
+              1.08
+            ],
+            "easing": "sine_in_out",
+            "parallax": false
+          },
+          "reframe": null,
+          "tahan_dtk": 12.0,
+          "fase_peta_dtk": 7.4
+        },
+        "ticker": "1208",
+        "rel": {
+          "aktif": "ev_067",
+          "tampil": [
+            "ev_061",
+            "ev_062",
+            "ev_063",
+            "ev_064",
+            "ev_065",
+            "ev_066",
+            "ev_067"
+          ],
+          "keluarga": "C"
+        },
+        "polity_aktif": [
+          "county-of-toulouse"
+        ],
+        "border_tampak": [
+          "county-of-toulouse",
+          "kingdom-of-france"
+        ],
+        "k": {},
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "Toulouse",
+            "tag": "TOULOUSE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [
+          {
+            "ev": "ev_066",
+            "lokasi": "Toulouse",
+            "tipe": "titik",
+            "tag": "TOULOUSE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_065",
+            "lokasi": "Saint-Gilles",
+            "tipe": "titik",
+            "tag": "SAINT-GILLES",
+            "ukuran_px": 14,
+            "k": 0.45
+          }
+        ],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "gerak_durasi_s": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 152.249,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 210,
+          "cincin_denyut": true
+        },
+        "sfx_popup": true,
+        "nama_wajib": [
+          {
+            "jenis": "tag",
+            "nama": "Toulouse",
+            "tag": "TOULOUSE"
+          }
+        ],
+        "wash_snapshot": {
+          "kingdom-of-france": 1206
+        }
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "Innocent the Third —",
+              "the pope who had called the crusade",
+              "in 1198 — excommunicated"
+            ],
+            "mulai_s": 152.33,
+            "selesai_s": 158.479,
+            "karakter_per_detik": 12.8
+          },
+          {
+            "teks": [
+              "Raymond the Sixth of Toulouse,",
+              "and called for a new one in March 1208."
+            ],
+            "mulai_s": 158.545,
+            "selesai_s": 164.128,
+            "karakter_per_detik": 12.4
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    },
+    {
+      "id": "SH022",
+      "baris": [
+        "V197"
+      ],
+      "bab": "III.5",
+      "teks": "The target was not Jerusalem, and not Egypt. It was the south of France.",
+      "jenis_beat": "LOKASI",
+      "kelas": "PETA",
+      "rute": "buat",
+      "klaim_narasi": "The target was not Jerusalem, and not Egypt. It was the south of France.",
+      "bukti_visual": "Peta v4 Toulouse; panel Crusade Called tetap tampil; rel menyorot Crusade Called",
+      "durasi": 6.734,
+      "gerak": "bangun",
+      "peran_ritme": "biasa",
+      "metode": "PETA-V4",
+      "pengeksekusi": "skrip-renderer",
+      "label_layar": null,
+      "brief": null,
+      "aset_ref": null,
+      "benda_bergerak_utama": "kamera peta diam di Toulouse",
+      "keadaan_awal_akhir": "peta Toulouse; panel Crusade Called tetap tampil",
+      "wav": "vo-v36/V197.wav",
+      "durasi_wav_dtk": 6.097,
+      "onset_s": 0.096,
+      "onset_metode": "silencedetect-terukur",
+      "t_mulai_s": 164.765,
+      "t_selesai_s": 171.499,
+      "jeda_pra_vo_dtk": 0.0,
+      "event": null,
+      "mt": {
+        "event": null,
+        "ketuk": "peta",
+        "panel": null,
+        "ticker": "1208",
+        "rel": {
+          "aktif": "ev_067",
+          "tampil": [
+            "ev_061",
+            "ev_062",
+            "ev_063",
+            "ev_064",
+            "ev_065",
+            "ev_066",
+            "ev_067"
+          ],
+          "keluarga": "C"
+        },
+        "polity_aktif": [
+          "county-of-toulouse"
+        ],
+        "border_tampak": [
+          "county-of-toulouse",
+          "kingdom-of-france"
+        ],
+        "k": {},
+        "wash": null,
+        "m1_m2": "sembunyi",
+        "marker": [
+          {
+            "tipe": "titik",
+            "jenis": "capital",
+            "lokasi": "Toulouse",
+            "tag": "TOULOUSE",
+            "keadaan": "aktif",
+            "ukuran_px": 22,
+            "k": 1
+          }
+        ],
+        "marker_lampau": [
+          {
+            "ev": "ev_066",
+            "lokasi": "Toulouse",
+            "tipe": "titik",
+            "tag": "TOULOUSE",
+            "ukuran_px": 14,
+            "k": 0.45
+          },
+          {
+            "ev": "ev_065",
+            "lokasi": "Saint-Gilles",
+            "tipe": "titik",
+            "tag": "SAINT-GILLES",
+            "ukuran_px": 14,
+            "k": 0.45
+          }
+        ],
+        "kamera": {
+          "zoom": 2.2,
+          "zoom_dari": 2.2,
+          "gerak_durasi_s": 0.0,
+          "transit_z": null,
+          "transit_durasi_s": 0.0,
+          "sapuan_bab": false,
+          "sapuan_tahan_dtk": 0.0,
+          "mulai_s": 164.765,
+          "drift_pct_per_dtk": 0.0,
+          "easing": "sine_in_out"
+        },
+        "transisi": {
+          "panel_x": 210,
+          "cincin_denyut": false
+        },
+        "sfx_popup": false,
+        "wash_snapshot": {
+          "kingdom-of-france": 1206
+        }
+      },
+      "subtitle": {
+        "cues": [
+          {
+            "teks": [
+              "The target was not Jerusalem,",
+              "and not Egypt. It was the south of France."
+            ],
+            "mulai_s": 164.861,
+            "selesai_s": 170.862,
+            "karakter_per_detik": 11.8
+          }
+        ]
+      },
+      "reframe": null,
+      "sinkron_catatan": null
+    }
+  ],
+  "tag_tanpa_vo": [],
+  "skema_catatan": [
+    "v3.6 2026-12-12: V171-V197 (22 baris/shot); potong V175, pulihkan V179 sesudah V177a, V174 klausa jembatan vo-jembatan, V186 teks pengganti wajib Opus review-ulang (spring 1204 resolved, now 1206 war came) DIREKAM+DISETUJUI Skipper — vo-v3.6/V186.wav nyata 19,184 dtk onset 0,098 terpasang vo-v36/ 2026-12-12 (V186-lama-salah.wav tidak dipakai); total plan 171,499 dtk (sebelumnya taksir 171,315).",
+    "Wash/zoom/label per vonis Opus; skrip terapkan-v36.py. Tanpa render.",
+    "Iterasi gerbang 2026-12-12: panel_x ev_065/ev_067 ke 210 (tag Saint-Gilles/Toulouse 0 frame); jangkar label Ghurid digeser spec 2550,800."
+  ],
+  "lokasi_latlon": {
+    "China": [
+      34.5,
+      108.0
+    ],
+    "Damyak": [
+      32.9,
+      71.9
+    ],
+    "Lahore": [
+      31.55,
+      74.34
+    ],
+    "Saint-Gilles": [
+      43.68,
+      4.43
+    ],
+    "Toulouse": [
+      43.6,
+      1.44
+    ],
+    "the Onon river": [
+      48.8,
+      109.5
+    ]
+  },
+  "label_override": {
+    "Kingdom of Jerusalem": {
+      "tampil_false_shot": [
+        "SH022"
+      ],
+      "alasan": "sebutan sambil lalu V197 \"not Jerusalem\" — aturan wash dipersempit: cukup border, label dinamis tidak dituntut (vonis Opus 2026-12-12)"
+    },
+    "Ghurid Dynasty": {
+      "spec_x": 2550.0,
+      "spec_y": 800.0,
+      "leader_line": true,
+      "alasan": "jangkar centroid Ghurid dilintasi leader tag Lahore V177-V179 (cek_label_dinamis_tampil gagal 2 rentang); spec digeser ke barat-daya di dalam wilayah Ghurid, vonis Opus pindahkan jangkar label"
+    }
+  },
+  "label_tambahan": [
+    {
+      "alasan": "Wash wilayah Mongol keluarga E umber; kata kunci wilayah di narasi. Label dinamis wajib; jangkar centroid Cliopatria snapshot 1206 (metadata segmen-04).",
+      "label": "Mongol Empire",
+      "lat": 47.848,
+      "leader_line": true,
+      "lon": 108.658,
+      "polity": "Mongol Empire",
+      "shot": [
+        "SH001",
+        "SH002",
+        "SH003"
+      ],
+      "slug": "mongol-empire",
+      "spec_x": 2892.2,
+      "spec_y": 455.0,
+      "x": 2892.2,
+      "y": 530.9
+    }
+  ],
+  "jeda_ekor_dtk": 0.637,
+  "wash_sudah": [
+    "mongol-empire"
+  ],
+  "s7_mode": "jeda-napas",
+  "v36": {
+    "catatan": "Vonis Opus 2026-12-12 S7: Z3 meneruskan S6 V171-V172, keluar Z2 V173, pan Damyak/China, dunia zoom 1,0 V190-V192, masuk Z2 Prancis V193 tanpa transit; Prancis tidak di-wash (demesne utara, VO selatan) border snapshot 1206+label; Ghurid snapshot 1206 mulai V177.",
+    "wash_sudah": [
+      "mongol-empire"
+    ],
+    "sumber": "vonis Opus konsultasi S6/S7 2026-12-12; terapkan-v36.py"
+  }
+}

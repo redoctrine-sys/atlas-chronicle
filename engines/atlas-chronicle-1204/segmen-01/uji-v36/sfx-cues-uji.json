@@ -1,0 +1,348 @@
+{
+ "skema": "sfx-cues/1",
+ "fps": 30,
+ "placeholder": false,
+ "catatan": "S1 uji v3.6 ANIMATIC: cue dari plan uji + tirai PRE FALL; gain -18..-14 dB; pitch bervariasi.",
+ "aset": {
+  "pin-konstantinopel": {
+   "berkas": "../../paket-nonton-s1-s3-20261212/sfx-48k/1204_sfx_pin-konstantinopel.wav",
+   "placeholder": false,
+   "sumber": "Mixkit SFX",
+   "kata_kunci": "soft bell ding",
+   "lisensi": "Mixkit Sound Effects Free License (tanpa atribusi)",
+   "kejadian": "pin jangkar Konstantinopel berdenyut",
+   "gain_db_awal": -16,
+   "aturan_pemicu": "pin jangkar pertama tampil + cincin denyut event Konstantinopel",
+   "sha256": "0df991456e66369e5db233de59edca2117b6d8610fbc03fb4bf9d40643fd985c",
+   "durasi_dtk": 1.678,
+   "judul_mixkit": "Relaxing bell chime",
+   "url_halaman": "https://mixkit.co/free-sound-effects/download/3109/",
+   "url_berkas": "https://assets.mixkit.co/active_storage/sfx/3109/3109-preview.mp3",
+   "berkas_asli": "../../audio/masuk/1204_sfx_pin-konstantinopel.wav",
+   "sha256_asli": "98e34f596f58d8bf4902c7edf5aab0f8ad5382234a3420365e72ba4c2e3bb36a",
+   "catatan_resample": "salinan resample 44,1->48 kHz untuk alat mix; berkas asli + sha256 asli tercatat"
+  },
+  "rewind-1198": {
+   "berkas": "../../paket-nonton-s1-s3-20261212/sfx-48k/1204_sfx_rewind-1198.wav",
+   "placeholder": false,
+   "sumber": "Mixkit SFX",
+   "kata_kunci": "reverse cymbal swell / reverse whoosh",
+   "lisensi": "Mixkit Sound Effects Free License (tanpa atribusi)",
+   "kejadian": "putar balik ke 1198",
+   "gain_db_awal": -14,
+   "aturan_pemicu": "V013 putar balik sesudah prolog",
+   "sha256": "5af72e63946387cbec1a0218e74e109c464271062f7656e5157cef4dc3f6fcff",
+   "durasi_dtk": 1.917,
+   "judul_mixkit": "Fast tape rewind cinematic transition",
+   "url_halaman": "https://mixkit.co/free-sound-effects/download/1092/",
+   "url_berkas": "https://assets.mixkit.co/active_storage/sfx/1092/1092-preview.mp3",
+   "berkas_asli": "../../audio/masuk/1204_sfx_rewind-1198.wav",
+   "sha256_asli": "2e8cec58c383cbf55a5501c3d6df534ecb4debbb90b2475bedf798512b346db1",
+   "catatan_resample": "salinan resample 44,1->48 kHz untuk alat mix; berkas asli + sha256 asli tercatat"
+  },
+  "slap-panel": {
+   "berkas": "../../paket-nonton-s1-s3-20261212/sfx-48k/1204_sfx_slap-panel.wav",
+   "placeholder": false,
+   "sumber": "Mixkit SFX",
+   "kata_kunci": "paper slap",
+   "lisensi": "Mixkit Sound Effects Free License (tanpa atribusi)",
+   "kejadian": "panel/screen muncul (slap tempel kertas)",
+   "gain_db_awal": -14,
+   "aturan_pemicu": "tiap panel/kartu event masuk; 1 per kemunculan; gabung <3 frame",
+   "sha256": "503469acdc6074df12f3ecff316c018120cdc28d08da44802f76769b679487cf",
+   "durasi_dtk": 0.614,
+   "judul_mixkit": "Newspaper falling to the floor",
+   "url_halaman": "https://mixkit.co/free-sound-effects/download/386/",
+   "url_berkas": "https://assets.mixkit.co/active_storage/sfx/386/386-preview.mp3",
+   "berkas_asli": "../../audio/masuk/1204_sfx_slap-panel.wav",
+   "sha256_asli": "ad3148ea5a8634480e7097c0aacf3c9574c3d38c583c7a466aa0e661fe4a272c",
+   "catatan_resample": "salinan resample 44,1->48 kHz untuk alat mix; berkas asli + sha256 asli tercatat"
+  },
+  "wash-sapu": {
+   "berkas": "../../paket-nonton-s1-s3-20261212/sfx-48k/1204_sfx_wash-sapu.wav",
+   "placeholder": false,
+   "sumber": "Mixkit SFX",
+   "kata_kunci": "soft brush sweep / magic transition sweep",
+   "lisensi": "Mixkit Sound Effects Free License (tanpa atribusi)",
+   "kejadian": "wash colour menyapu wilayah",
+   "gain_db_awal": -18,
+   "aturan_pemicu": "wash mulai menyapu wilayah yang disebut narasi; ikuti durasi sapuan 0,7-0,9 dtk",
+   "sha256": "f0e91af6ae3f8057faed482270329bdb9713cfa0acd7ef4d6f90a32cb60e8f65",
+   "durasi_dtk": 1.165,
+   "judul_mixkit": "Whoosh wind sweep",
+   "url_halaman": "https://mixkit.co/free-sound-effects/download/2632/",
+   "url_berkas": "https://assets.mixkit.co/active_storage/sfx/2632/2632-preview.mp3",
+   "berkas_asli": "../../audio/masuk/1204_sfx_wash-sapu.wav",
+   "sha256_asli": "bcca409de62cafed76e432f6cc65c59ef44572b54ad033aa0348a453c35cd8ea",
+   "catatan_resample": "salinan resample 44,1->48 kHz untuk alat mix; berkas asli + sha256 asli tercatat"
+  },
+  "whoosh-tirai-keluar": {
+   "berkas": "../../segmen-01/uji-v36/aset48/whoosh-tirai-keluar.wav",
+   "placeholder": false,
+   "sumber": "Mixkit SFX",
+   "kata_kunci": "fast small sweep transition",
+   "lisensi": "Mixkit Sound Effects Free License (tanpa atribusi)",
+   "kejadian": "tirai fase keluar (nama fase terbang ke rel)",
+   "gain_db_awal": -18,
+   "aturan_pemicu": "0,5 dtk sebelum tirai selesai",
+   "sha256": "d061e7ae2e6643a3a9f29622a8fe9a9dbe985b3ac22406c747b7f284daa0e70e",
+   "durasi_dtk": 0.781,
+   "judul_mixkit": "Fast small sweep transition",
+   "url_halaman": "https://mixkit.co/free-sound-effects/download/166/",
+   "url_berkas": "https://assets.mixkit.co/active_storage/sfx/166/166-preview.mp3",
+   "catatan": "resample 44100->48000 lokal; sha256 asli f25839a3090aff605e522fe03846ab42364b13a9d60cbeaaabba114aad626f47"
+  },
+  "whoosh-tirai-masuk": {
+   "berkas": "../../segmen-01/uji-v36/aset48/whoosh-tirai-masuk.wav",
+   "placeholder": false,
+   "sumber": "Mixkit SFX",
+   "kata_kunci": "cinematic whoosh fast transition",
+   "lisensi": "Mixkit Sound Effects Free License (tanpa atribusi)",
+   "kejadian": "tirai fase masuk",
+   "gain_db_awal": -16,
+   "aturan_pemicu": "frame 0 tiap tirai (Prolog/PRE/THE/POST FALL)",
+   "sha256": "4e932d10aa7ee5a2219567e6107688a19611e19f96ccd5bc13260923369bf066",
+   "durasi_dtk": 1.334,
+   "judul_mixkit": "Cinematic whoosh fast transition",
+   "url_halaman": "https://mixkit.co/free-sound-effects/download/1492/",
+   "url_berkas": "https://assets.mixkit.co/active_storage/sfx/1492/1492-preview.mp3",
+   "catatan": "resample 44100->48000 lokal; sha256 asli 85115cbe53679796030d84bad48038eb152aec29961c1d37aab3782289d648b2"
+  },
+  "zoom-peta": {
+   "berkas": "../../paket-nonton-s1-s3-20261212/sfx-48k/1204_sfx_zoom-peta.wav",
+   "placeholder": false,
+   "sumber": "Mixkit SFX",
+   "kata_kunci": "air zoom vacuum",
+   "lisensi": "Mixkit Sound Effects Free License (tanpa atribusi)",
+   "kejadian": "transisi zoom peta Z1/Z2/Z3",
+   "gain_db_awal": -18,
+   "aturan_pemicu": "awal gerak kamera zoom antarjendela; maks 1 per transisi",
+   "sha256": "c01006cbb9853c5560c6460d6f221b700db8b8b851db8fa4044922b9011137b5",
+   "durasi_dtk": 1.282,
+   "judul_mixkit": "Fast air zoom",
+   "url_halaman": "https://mixkit.co/free-sound-effects/download/2625/",
+   "url_berkas": "https://assets.mixkit.co/active_storage/sfx/2625/2625-preview.mp3",
+   "berkas_asli": "../../audio/masuk/1204_sfx_zoom-peta.wav",
+   "sha256_asli": "d25de73fd2515064568cd66626ad741499c7223201f33bfff006d084bdb1296c",
+   "catatan_resample": "salinan resample 44,1->48 kHz untuk alat mix; berkas asli + sha256 asli tercatat"
+  }
+ },
+ "cues": [
+  {
+   "id": "SH001-slap",
+   "frame": 0,
+   "aset": "slap-panel",
+   "gain_db": -15,
+   "pitch_semitones": -0.35,
+   "jangkar": "panel V001 masuk"
+  },
+  {
+   "id": "k03-pin",
+   "frame": 150,
+   "aset": "pin-konstantinopel",
+   "gain_db": -16,
+   "pitch_semitones": 0.0,
+   "jangkar": "pin jangkar Konstantinopel pertama"
+  },
+  {
+   "id": "SH002-slap",
+   "frame": 247,
+   "aset": "slap-panel",
+   "gain_db": -16,
+   "pitch_semitones": 0.0,
+   "jangkar": "panel V002 masuk"
+  },
+  {
+   "id": "SH003-slap",
+   "frame": 467,
+   "aset": "slap-panel",
+   "gain_db": -14,
+   "pitch_semitones": 0.3,
+   "jangkar": "panel V003 masuk"
+  },
+  {
+   "id": "SH004-slap",
+   "frame": 635,
+   "aset": "slap-panel",
+   "gain_db": -16,
+   "pitch_semitones": -0.2,
+   "jangkar": "panel V004 masuk"
+  },
+  {
+   "id": "SH004-zoom",
+   "frame": 639,
+   "aset": "zoom-peta",
+   "gain_db": -18,
+   "pitch_semitones": 0.0,
+   "jangkar": "zoom keluar ke dunia V004"
+  },
+  {
+   "id": "SH005-slap",
+   "frame": 893,
+   "aset": "slap-panel",
+   "gain_db": -15,
+   "pitch_semitones": 0.45,
+   "jangkar": "panel V005 masuk"
+  },
+  {
+   "id": "SH005-wash",
+   "frame": 894,
+   "aset": "wash-sapu",
+   "gain_db": -18,
+   "pitch_semitones": 0.0,
+   "jangkar": "wash byzantine-empire menyapu V005"
+  },
+  {
+   "id": "SH006-slap",
+   "frame": 1111,
+   "aset": "slap-panel",
+   "gain_db": -17,
+   "pitch_semitones": -0.5,
+   "jangkar": "panel V006 masuk"
+  },
+  {
+   "id": "SH006-wash",
+   "frame": 1111,
+   "aset": "wash-sapu",
+   "gain_db": -18,
+   "pitch_semitones": 0.0,
+   "jangkar": "wash angevin-empire menyapu V006"
+  },
+  {
+   "id": "SH007-slap",
+   "frame": 1269,
+   "aset": "slap-panel",
+   "gain_db": -16,
+   "pitch_semitones": 0.15,
+   "jangkar": "panel V007 masuk"
+  },
+  {
+   "id": "SH007-wash",
+   "frame": 1269,
+   "aset": "wash-sapu",
+   "gain_db": -18,
+   "pitch_semitones": 0.0,
+   "jangkar": "wash mongol-empire menyapu V007"
+  },
+  {
+   "id": "SH009-slap",
+   "frame": 1579,
+   "aset": "slap-panel",
+   "gain_db": -15,
+   "pitch_semitones": -0.35,
+   "jangkar": "panel V009 masuk"
+  },
+  {
+   "id": "SH010-slap",
+   "frame": 1717,
+   "aset": "slap-panel",
+   "gain_db": -16,
+   "pitch_semitones": 0.0,
+   "jangkar": "panel V010 masuk"
+  },
+  {
+   "id": "SH010-wash",
+   "frame": 1717,
+   "aset": "wash-sapu",
+   "gain_db": -18,
+   "pitch_semitones": 0.0,
+   "jangkar": "wash ayyubid-sultanate menyapu V010"
+  },
+  {
+   "id": "SH011-slap",
+   "frame": 1868,
+   "aset": "slap-panel",
+   "gain_db": -14,
+   "pitch_semitones": 0.3,
+   "jangkar": "panel V011 masuk"
+  },
+  {
+   "id": "SH011-wash",
+   "frame": 1966,
+   "aset": "wash-sapu",
+   "gain_db": -18,
+   "pitch_semitones": 0.0,
+   "jangkar": "wash mongol-empire menyapu V011"
+  },
+  {
+   "id": "SH012-zoom",
+   "frame": 2126,
+   "aset": "zoom-peta",
+   "gain_db": -18,
+   "pitch_semitones": 0.0,
+   "jangkar": "zoom keluar ke dunia V012"
+  },
+  {
+   "id": "tirai-masuk",
+   "frame": 2288,
+   "aset": "whoosh-tirai-masuk",
+   "gain_db": -16,
+   "pitch_semitones": 0.0,
+   "jangkar": "tirai PRE FALL masuk"
+  },
+  {
+   "id": "tirai-keluar",
+   "frame": 2393,
+   "aset": "whoosh-tirai-keluar",
+   "gain_db": -18,
+   "pitch_semitones": 0.0,
+   "jangkar": "tirai PRE FALL keluar"
+  },
+  {
+   "id": "k05-rewind",
+   "frame": 2574,
+   "aset": "rewind-1198",
+   "gain_db": -14,
+   "pitch_semitones": 0.0,
+   "jangkar": "V013 putar balik ke 1198"
+  },
+  {
+   "id": "SH014-slap",
+   "frame": 2836,
+   "aset": "slap-panel",
+   "gain_db": -16,
+   "pitch_semitones": -0.2,
+   "jangkar": "panel V014 masuk"
+  },
+  {
+   "id": "SH015-wash",
+   "frame": 3100,
+   "aset": "wash-sapu",
+   "gain_db": -18,
+   "pitch_semitones": 0.0,
+   "jangkar": "wash ayyubid-sultanate menyapu V015"
+  },
+  {
+   "id": "SH015-slap",
+   "frame": 3112,
+   "aset": "slap-panel",
+   "gain_db": -15,
+   "pitch_semitones": 0.45,
+   "jangkar": "panel V015 masuk"
+  },
+  {
+   "id": "SH025-slap",
+   "frame": 4945,
+   "aset": "slap-panel",
+   "gain_db": -17,
+   "pitch_semitones": -0.5,
+   "jangkar": "panel V024 masuk"
+  },
+  {
+   "id": "SH026-slap",
+   "frame": 5322,
+   "aset": "slap-panel",
+   "gain_db": -16,
+   "pitch_semitones": 0.15,
+   "jangkar": "panel V025 masuk"
+  },
+  {
+   "id": "SH027-slap",
+   "frame": 5479,
+   "aset": "slap-panel",
+   "gain_db": -15,
+   "pitch_semitones": -0.35,
+   "jangkar": "panel V026 masuk"
+  }
+ ]
+}

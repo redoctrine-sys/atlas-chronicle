@@ -1,0 +1,1919 @@
+{
+ "border_tampak": [
+  126,
+  119,
+  93
+ ],
+ "border_tampak_std": [
+  11,
+  13,
+  11
+ ],
+ "polities": {
+  "abbasid-caliphate": {
+   "polity": "Abbasid Caliphate",
+   "x0": 2298,
+   "y0": 637,
+   "w": 125,
+   "h": 135,
+   "event": null,
+   "neighbors": [
+    "khwarezmid-empire",
+    "uyunid-emirate",
+    "zengid-dynasty"
+   ]
+  },
+  "almohad-caliphate": {
+   "polity": "Almohad Caliphate",
+   "x0": 1776,
+   "y0": 581,
+   "w": 358,
+   "h": 207,
+   "event": null,
+   "neighbors": [
+    "ayyubid-sultanate",
+    "crown-of-aragon",
+    "kingdom-of-castile",
+    "kingdom-of-leon",
+    "kingdom-of-portugal"
+   ]
+  },
+  "almoravid-dynasty": {
+   "polity": "Almoravid Dynasty",
+   "x0": 1901,
+   "y0": 588,
+   "w": 89,
+   "h": 75,
+   "event": null,
+   "neighbors": []
+  },
+  "alodia": {
+   "polity": "Alodia",
+   "x0": 2201,
+   "y0": 839,
+   "w": 110,
+   "h": 95,
+   "event": null,
+   "neighbors": [
+    "makuria"
+   ]
+  },
+  "angevin-empire": {
+   "polity": "Angevin Empire",
+   "x0": 1808,
+   "y0": 412,
+   "w": 181,
+   "h": 207,
+   "event": "Angevin",
+   "neighbors": [
+    "brythons",
+    "county-of-berga",
+    "county-of-blois",
+    "county-of-boulogne",
+    "county-of-champagne",
+    "county-of-flanders",
+    "county-of-nevers",
+    "county-of-toulouse",
+    "county-of-urgell",
+    "county-of-vermandois",
+    "crown-of-aragon",
+    "holy-roman-empire",
+    "kingdom-of-alba",
+    "kingdom-of-arles",
+    "kingdom-of-castile",
+    "kingdom-of-france",
+    "kingdom-of-gwynedd",
+    "kingdom-of-navarre",
+    "kingdom-of-powys-fadog",
+    "kingdom-of-powys-wenwynwyn",
+    "viking-settlements"
+   ]
+  },
+  "armenian-kingdom-of-cilicia": {
+   "polity": "Armenian Kingdom of Cilicia",
+   "x0": 2181,
+   "y0": 608,
+   "w": 126,
+   "h": 86,
+   "event": null,
+   "neighbors": [
+    "ayyubid-sultanate",
+    "kingdom-of-cyprus",
+    "principality-of-antioch",
+    "sultanate-of-rum"
+   ]
+  },
+  "ayyubid-sultanate": {
+   "polity": "Ayyubid Sultanate",
+   "x0": 2073,
+   "y0": 607,
+   "w": 375,
+   "h": 357,
+   "event": "Ayyubid",
+   "neighbors": [
+    "almohad-caliphate",
+    "armenian-kingdom-of-cilicia",
+    "county-of-tripoli",
+    "kingdom-of-jerusalem",
+    "makuria",
+    "principality-of-antioch",
+    "sultanate-of-rum",
+    "zengid-dynasty"
+   ]
+  },
+  "banate-of-bosnia": {
+   "polity": "Banate of Bosnia",
+   "x0": 2038,
+   "y0": 531,
+   "w": 90,
+   "h": 81,
+   "event": null,
+   "neighbors": [
+    "grand-principality-of-serbia",
+    "kingdom-of-hungary",
+    "republic-of-venice"
+   ]
+  },
+  "brythons": {
+   "polity": "Brythons",
+   "x0": 1844,
+   "y0": 414,
+   "w": 75,
+   "h": 102,
+   "event": null,
+   "neighbors": [
+    "angevin-empire",
+    "kingdom-of-alba",
+    "kingdom-of-gwynedd",
+    "viking-settlements"
+   ]
+  },
+  "byzantine-empire": {
+   "polity": "Byzantine Empire",
+   "x0": 2069,
+   "y0": 532,
+   "w": 269,
+   "h": 175,
+   "event": "Byzantine",
+   "neighbors": [
+    "despotate-of-epirus",
+    "empire-of-trebizond",
+    "grand-principality-of-serbia",
+    "halych-volhynia-occupation",
+    "kingdom-of-georgia",
+    "latin-empire",
+    "nicaean-empire",
+    "second-bulgarian-empire",
+    "sultanate-of-rum",
+    "zengid-dynasty"
+   ]
+  },
+  "chandela-kingdom": {
+   "polity": "Chandela Kingdom",
+   "x0": 2669,
+   "y0": 749,
+   "w": 108,
+   "h": 92,
+   "event": null,
+   "neighbors": [
+    "ghurid-dynasty",
+    "paramara-dynasty"
+   ]
+  },
+  "chaulukya-dynasty": {
+   "polity": "Chaulukya Dynasty",
+   "x0": 2565,
+   "y0": 743,
+   "w": 120,
+   "h": 129,
+   "event": null,
+   "neighbors": [
+    "ghurid-dynasty",
+    "paramara-dynasty",
+    "yadava-dynasty"
+   ]
+  },
+  "chimu-empire": {
+   "polity": "Chimu Empire",
+   "x0": 1080,
+   "y0": 1129,
+   "w": 71,
+   "h": 77,
+   "event": null,
+   "neighbors": []
+  },
+  "chola-empire": {
+   "polity": "Chola Empire",
+   "x0": 2656,
+   "y0": 875,
+   "w": 104,
+   "h": 142,
+   "event": null,
+   "neighbors": [
+    "hoysala-kingdom",
+    "kakatiya-dynasty",
+    "kingdom-of-polonnaruwa"
+   ]
+  },
+  "champa": {
+   "polity": "Chámpa",
+   "x0": 2959,
+   "y0": 851,
+   "w": 95,
+   "h": 139,
+   "event": "Champa",
+   "neighbors": [
+    "khmer-empire",
+    "ai-viet"
+   ]
+  },
+  "classic-veracruz-culture": {
+   "polity": "Classic Veracruz Culture",
+   "x0": 918,
+   "y0": 815,
+   "w": 69,
+   "h": 69,
+   "event": null,
+   "neighbors": []
+  },
+  "county-of-ampuria": {
+   "polity": "County of Ampuria",
+   "x0": 1916,
+   "y0": 561,
+   "w": 63,
+   "h": 66,
+   "event": null,
+   "neighbors": []
+  },
+  "county-of-berga": {
+   "polity": "County of Berga",
+   "x0": 1900,
+   "y0": 555,
+   "w": 78,
+   "h": 74,
+   "event": null,
+   "neighbors": [
+    "angevin-empire",
+    "county-of-toulouse",
+    "county-of-urgell",
+    "crown-of-aragon"
+   ]
+  },
+  "county-of-blois": {
+   "polity": "County of Blôis",
+   "x0": 1897,
+   "y0": 491,
+   "w": 70,
+   "h": 77,
+   "event": null,
+   "neighbors": [
+    "angevin-empire",
+    "county-of-nevers",
+    "county-of-vermandois",
+    "kingdom-of-france"
+   ]
+  },
+  "county-of-boulogne": {
+   "polity": "County of Boulogne",
+   "x0": 1902,
+   "y0": 466,
+   "w": 63,
+   "h": 63,
+   "event": null,
+   "neighbors": [
+    "angevin-empire",
+    "county-of-flanders",
+    "county-of-vermandois",
+    "kingdom-of-france"
+   ]
+  },
+  "county-of-champagne": {
+   "polity": "County of Champagne",
+   "x0": 1914,
+   "y0": 476,
+   "w": 87,
+   "h": 87,
+   "event": null,
+   "neighbors": [
+    "angevin-empire",
+    "county-of-flanders",
+    "county-of-nevers",
+    "county-of-vermandois",
+    "holy-roman-empire",
+    "kingdom-of-arles",
+    "kingdom-of-france"
+   ]
+  },
+  "county-of-flanders": {
+   "polity": "County of Flanders",
+   "x0": 1908,
+   "y0": 461,
+   "w": 77,
+   "h": 71,
+   "event": null,
+   "neighbors": [
+    "angevin-empire",
+    "county-of-boulogne",
+    "county-of-champagne",
+    "county-of-vermandois",
+    "holy-roman-empire",
+    "kingdom-of-france"
+   ]
+  },
+  "county-of-nevers": {
+   "polity": "County of Nevers",
+   "x0": 1911,
+   "y0": 499,
+   "w": 74,
+   "h": 76,
+   "event": null,
+   "neighbors": [
+    "angevin-empire",
+    "county-of-blois",
+    "county-of-champagne",
+    "kingdom-of-arles",
+    "kingdom-of-france"
+   ]
+  },
+  "county-of-toulouse": {
+   "polity": "County of Toulouse",
+   "x0": 1895,
+   "y0": 533,
+   "w": 97,
+   "h": 87,
+   "event": null,
+   "neighbors": [
+    "angevin-empire",
+    "county-of-berga",
+    "county-of-urgell",
+    "crown-of-aragon",
+    "holy-roman-empire",
+    "kingdom-of-france"
+   ]
+  },
+  "county-of-tripoli": {
+   "polity": "County of Tripoli",
+   "x0": 2232,
+   "y0": 644,
+   "w": 66,
+   "h": 72,
+   "event": null,
+   "neighbors": [
+    "ayyubid-sultanate"
+   ]
+  },
+  "county-of-urgell": {
+   "polity": "County of Urgell",
+   "x0": 1895,
+   "y0": 559,
+   "w": 71,
+   "h": 71,
+   "event": null,
+   "neighbors": [
+    "angevin-empire",
+    "county-of-berga",
+    "county-of-toulouse",
+    "crown-of-aragon"
+   ]
+  },
+  "county-of-vermandois": {
+   "polity": "County of Vermandois",
+   "x0": 1902,
+   "y0": 472,
+   "w": 84,
+   "h": 77,
+   "event": null,
+   "neighbors": [
+    "angevin-empire",
+    "county-of-blois",
+    "county-of-boulogne",
+    "county-of-champagne",
+    "county-of-flanders",
+    "holy-roman-empire",
+    "kingdom-of-france"
+   ]
+  },
+  "crown-of-aragon": {
+   "polity": "Crown of Aragon",
+   "x0": 1870,
+   "y0": 556,
+   "w": 108,
+   "h": 91,
+   "event": null,
+   "neighbors": [
+    "almohad-caliphate",
+    "angevin-empire",
+    "county-of-berga",
+    "county-of-toulouse",
+    "county-of-urgell",
+    "kingdom-of-castile",
+    "kingdom-of-navarre"
+   ]
+  },
+  "duchy-of-greater-poland": {
+   "polity": "Duchy of Greater Poland",
+   "x0": 2017,
+   "y0": 422,
+   "w": 127,
+   "h": 123,
+   "event": null,
+   "neighbors": [
+    "duchy-of-kuyavia",
+    "duchy-of-masovia",
+    "duchy-of-opole",
+    "duchy-of-sandomierz",
+    "duchy-of-silesia",
+    "holy-roman-empire",
+    "kingdom-of-bohemia",
+    "kingdom-of-denmark",
+    "kingdom-of-hungary",
+    "principality-of-galicia-volhynia"
+   ]
+  },
+  "duchy-of-kuyavia": {
+   "polity": "Duchy of Kuyavia",
+   "x0": 2047,
+   "y0": 440,
+   "w": 78,
+   "h": 77,
+   "event": null,
+   "neighbors": [
+    "duchy-of-greater-poland",
+    "duchy-of-masovia",
+    "duchy-of-sandomierz"
+   ]
+  },
+  "duchy-of-masovia": {
+   "polity": "Duchy of Masovia",
+   "x0": 2049,
+   "y0": 436,
+   "w": 95,
+   "h": 83,
+   "event": null,
+   "neighbors": [
+    "duchy-of-greater-poland",
+    "duchy-of-kuyavia",
+    "duchy-of-sandomierz",
+    "principality-of-galicia-volhynia"
+   ]
+  },
+  "duchy-of-opole": {
+   "polity": "Duchy of Opole",
+   "x0": 2045,
+   "y0": 472,
+   "w": 76,
+   "h": 70,
+   "event": null,
+   "neighbors": [
+    "duchy-of-greater-poland",
+    "duchy-of-silesia",
+    "kingdom-of-bohemia",
+    "kingdom-of-hungary"
+   ]
+  },
+  "duchy-of-sandomierz": {
+   "polity": "Duchy of Sandomierz",
+   "x0": 2067,
+   "y0": 454,
+   "w": 85,
+   "h": 85,
+   "event": null,
+   "neighbors": [
+    "duchy-of-greater-poland",
+    "duchy-of-kuyavia",
+    "duchy-of-masovia",
+    "kingdom-of-hungary",
+    "principality-of-galicia-volhynia"
+   ]
+  },
+  "duchy-of-silesia": {
+   "polity": "Duchy of Silesia",
+   "x0": 2011,
+   "y0": 441,
+   "w": 107,
+   "h": 94,
+   "event": null,
+   "neighbors": [
+    "duchy-of-greater-poland",
+    "duchy-of-opole",
+    "holy-roman-empire",
+    "kingdom-of-bohemia",
+    "kingdom-of-denmark",
+    "kingdom-of-hungary"
+   ]
+  },
+  "early-balinese-kingdoms": {
+   "polity": "Early Balinese Kingdoms",
+   "x0": 3047,
+   "y0": 1142,
+   "w": 73,
+   "h": 70,
+   "event": null,
+   "neighbors": [
+    "kediri-kingdom"
+   ]
+  },
+  "eastern-ganga-kingdom": {
+   "polity": "Eastern Ganga Kingdom",
+   "x0": 2707,
+   "y0": 788,
+   "w": 111,
+   "h": 112,
+   "event": null,
+   "neighbors": [
+    "kakatiya-dynasty",
+    "sena-dynasty"
+   ]
+  },
+  "empire-of-kanem": {
+   "polity": "Empire of Kanem",
+   "x0": 2042,
+   "y0": 903,
+   "w": 76,
+   "h": 77,
+   "event": null,
+   "neighbors": []
+  },
+  "ghaznavid-empire": {
+   "polity": "Ghaznavid Empire",
+   "x0": 2573,
+   "y0": 724,
+   "w": 61,
+   "h": 60,
+   "event": null,
+   "neighbors": []
+  },
+  "ghurid-dynasty": {
+   "polity": "Ghurid Dynasty",
+   "x0": 2455,
+   "y0": 617,
+   "w": 360,
+   "h": 222,
+   "event": "Ghurid",
+   "neighbors": [
+    "chandela-kingdom",
+    "chaulukya-dynasty",
+    "kara-khitans",
+    "kashmir",
+    "khwarezmid-empire",
+    "lohara-dynasty",
+    "nabhani-dynasty",
+    "paramara-dynasty",
+    "sena-dynasty",
+    "tibetans"
+   ]
+  },
+  "giudicato-of-arborea": {
+   "polity": "Giudicato of Arborea",
+   "x0": 1967,
+   "y0": 587,
+   "w": 69,
+   "h": 67,
+   "event": null,
+   "neighbors": [
+    "giudicato-of-gallura",
+    "giudicato-of-logudoro",
+    "republic-of-pisa"
+   ]
+  },
+  "giudicato-of-gallura": {
+   "polity": "Giudicato of Gallura",
+   "x0": 1973,
+   "y0": 575,
+   "w": 68,
+   "h": 72,
+   "event": null,
+   "neighbors": [
+    "giudicato-of-arborea",
+    "giudicato-of-logudoro",
+    "republic-of-genoa",
+    "republic-of-pisa"
+   ]
+  },
+  "giudicato-of-logudoro": {
+   "polity": "Giudicato of Logudoro",
+   "x0": 1966,
+   "y0": 576,
+   "w": 72,
+   "h": 72,
+   "event": null,
+   "neighbors": [
+    "giudicato-of-arborea",
+    "giudicato-of-gallura",
+    "republic-of-genoa",
+    "republic-of-pisa"
+   ]
+  },
+  "goryeo": {
+   "polity": "Goryeo",
+   "x0": 3068,
+   "y0": 596,
+   "w": 120,
+   "h": 119,
+   "event": null,
+   "neighbors": [
+    "great-jin"
+   ]
+  },
+  "grand-principality-of-serbia": {
+   "polity": "Grand Principality of Serbia",
+   "x0": 2051,
+   "y0": 541,
+   "w": 91,
+   "h": 87,
+   "event": null,
+   "neighbors": [
+    "banate-of-bosnia",
+    "byzantine-empire",
+    "despotate-of-epirus",
+    "kingdom-of-hungary",
+    "republic-of-venice",
+    "second-bulgarian-empire"
+   ]
+  },
+  "great-jin": {
+   "polity": "Great Jin",
+   "x0": 2880,
+   "y0": 467,
+   "w": 318,
+   "h": 263,
+   "event": "Great Jin",
+   "neighbors": [
+    "goryeo",
+    "mongol-empire",
+    "southern-song",
+    "western-xia"
+   ]
+  },
+  "halych-volhynia-occupation": {
+   "polity": "Halych-Volhynia occupation",
+   "x0": 2095,
+   "y0": 472,
+   "w": 205,
+   "h": 136,
+   "event": null,
+   "neighbors": [
+    "byzantine-empire",
+    "kimek-kipchak-confederation",
+    "kingdom-of-hungary",
+    "principality-of-galicia-volhynia",
+    "principality-of-kiev",
+    "principality-of-pereyaslavl",
+    "second-bulgarian-empire"
+   ]
+  },
+  "haripunjaya": {
+   "polity": "Haripuñjaya",
+   "x0": 2865,
+   "y0": 814,
+   "w": 91,
+   "h": 89,
+   "event": null,
+   "neighbors": [
+    "khmer-empire",
+    "pagan-kingdom"
+   ]
+  },
+  "holy-roman-empire": {
+   "polity": "Holy Roman Empire",
+   "x0": 1917,
+   "y0": 433,
+   "w": 184,
+   "h": 192,
+   "event": null,
+   "neighbors": [
+    "angevin-empire",
+    "county-of-champagne",
+    "county-of-flanders",
+    "county-of-toulouse",
+    "county-of-vermandois",
+    "duchy-of-greater-poland",
+    "duchy-of-silesia",
+    "kingdom-of-arles",
+    "kingdom-of-bohemia",
+    "kingdom-of-denmark",
+    "kingdom-of-france",
+    "kingdom-of-hungary",
+    "kingdom-of-sicily",
+    "papal-states",
+    "republic-of-genoa",
+    "republic-of-pisa",
+    "republic-of-venice"
+   ]
+  },
+  "hoysala-kingdom": {
+   "polity": "Hoysala Kingdom",
+   "x0": 2640,
+   "y0": 872,
+   "w": 97,
+   "h": 104,
+   "event": null,
+   "neighbors": [
+    "chola-empire",
+    "kakatiya-dynasty",
+    "yadava-dynasty"
+   ]
+  },
+  "icelandic-commonwealth": {
+   "polity": "Icelandic Commonwealth",
+   "x0": 1702,
+   "y0": 301,
+   "w": 143,
+   "h": 91,
+   "event": null,
+   "neighbors": []
+  },
+  "kakatiya-dynasty": {
+   "polity": "Kakatiya Dynasty",
+   "x0": 2667,
+   "y0": 817,
+   "w": 122,
+   "h": 128,
+   "event": null,
+   "neighbors": [
+    "chola-empire",
+    "eastern-ganga-kingdom",
+    "hoysala-kingdom",
+    "yadava-dynasty"
+   ]
+  },
+  "kamakura-shogunate": {
+   "polity": "Kamakura Shogunate",
+   "x0": 3131,
+   "y0": 572,
+   "w": 164,
+   "h": 190,
+   "event": null,
+   "neighbors": []
+  },
+  "kara-khitans": {
+   "polity": "Kara-Khitans",
+   "x0": 2444,
+   "y0": 502,
+   "w": 413,
+   "h": 199,
+   "event": null,
+   "neighbors": [
+    "ghurid-dynasty",
+    "kashmir",
+    "khwarezmid-empire",
+    "kimek-kipchak-confederation",
+    "lohara-dynasty",
+    "mongol-empire",
+    "tibetans",
+    "western-xia"
+   ]
+  },
+  "kashmir": {
+   "polity": "Kashmir",
+   "x0": 2597,
+   "y0": 632,
+   "w": 117,
+   "h": 114,
+   "event": null,
+   "neighbors": [
+    "ghurid-dynasty",
+    "kara-khitans",
+    "lohara-dynasty",
+    "tibetans"
+   ]
+  },
+  "kathmandu": {
+   "polity": "Kathmandu",
+   "x0": 2727,
+   "y0": 728,
+   "w": 63,
+   "h": 63,
+   "event": null,
+   "neighbors": []
+  },
+  "kediri-kingdom": {
+   "polity": "Kediri Kingdom",
+   "x0": 2997,
+   "y0": 1123,
+   "w": 111,
+   "h": 88,
+   "event": null,
+   "neighbors": [
+    "early-balinese-kingdoms",
+    "sunda-kingdom"
+   ]
+  },
+  "khmer-empire": {
+   "polity": "Khmer Empire",
+   "x0": 2870,
+   "y0": 805,
+   "w": 166,
+   "h": 206,
+   "event": "Khmer",
+   "neighbors": [
+    "champa",
+    "haripunjaya",
+    "pagan-kingdom",
+    "ai-viet"
+   ]
+  },
+  "khwarezmid-empire": {
+   "polity": "Khwarezmid Empire",
+   "x0": 2327,
+   "y0": 548,
+   "w": 273,
+   "h": 265,
+   "event": "Khwarezmid",
+   "neighbors": [
+    "abbasid-caliphate",
+    "ghurid-dynasty",
+    "kara-khitans",
+    "kimek-kipchak-confederation",
+    "nabhani-dynasty",
+    "uyunid-emirate",
+    "zengid-dynasty"
+   ]
+  },
+  "kievan-rus": {
+   "polity": "Kievan Rus'",
+   "x0": 2223,
+   "y0": 528,
+   "w": 65,
+   "h": 64,
+   "event": null,
+   "neighbors": []
+  },
+  "kimek-kipchak-confederation": {
+   "polity": "Kimek-Kipchak confederation",
+   "x0": 2224,
+   "y0": 406,
+   "w": 491,
+   "h": 234,
+   "event": null,
+   "neighbors": [
+    "halych-volhynia-occupation",
+    "kara-khitans",
+    "khwarezmid-empire",
+    "principality-of-chernigov",
+    "principality-of-pereyaslavl",
+    "principality-of-rostov-suzdal",
+    "principality-of-ryazan",
+    "volga-bulgaria"
+   ]
+  },
+  "kingdom-of-alba": {
+   "polity": "Kingdom of Alba",
+   "x0": 1839,
+   "y0": 389,
+   "w": 95,
+   "h": 92,
+   "event": null,
+   "neighbors": [
+    "angevin-empire",
+    "brythons",
+    "kingdom-of-mann",
+    "old-kingdom-of-norway",
+    "viking-settlements"
+   ]
+  },
+  "kingdom-of-arles": {
+   "polity": "Kingdom of Arles",
+   "x0": 1922,
+   "y0": 499,
+   "w": 78,
+   "h": 83,
+   "event": null,
+   "neighbors": [
+    "angevin-empire",
+    "county-of-champagne",
+    "county-of-nevers",
+    "holy-roman-empire",
+    "kingdom-of-france"
+   ]
+  },
+  "kingdom-of-bohemia": {
+   "polity": "Kingdom of Bohemia",
+   "x0": 2004,
+   "y0": 465,
+   "w": 111,
+   "h": 87,
+   "event": null,
+   "neighbors": [
+    "duchy-of-greater-poland",
+    "duchy-of-opole",
+    "duchy-of-silesia",
+    "holy-roman-empire",
+    "kingdom-of-hungary"
+   ]
+  },
+  "kingdom-of-castile": {
+   "polity": "Kingdom of Castile",
+   "x0": 1839,
+   "y0": 550,
+   "w": 96,
+   "h": 118,
+   "event": null,
+   "neighbors": [
+    "almohad-caliphate",
+    "angevin-empire",
+    "crown-of-aragon",
+    "kingdom-of-leon",
+    "kingdom-of-navarre"
+   ]
+  },
+  "kingdom-of-cyprus": {
+   "polity": "Kingdom of Cyprus",
+   "x0": 2198,
+   "y0": 639,
+   "w": 81,
+   "h": 73,
+   "event": null,
+   "neighbors": [
+    "armenian-kingdom-of-cilicia"
+   ]
+  },
+  "kingdom-of-dali": {
+   "polity": "Kingdom of Dali",
+   "x0": 2856,
+   "y0": 716,
+   "w": 147,
+   "h": 146,
+   "event": null,
+   "neighbors": [
+    "pagan-kingdom",
+    "southern-song",
+    "ai-viet"
+   ]
+  },
+  "kingdom-of-denmark": {
+   "polity": "Kingdom of Denmark",
+   "x0": 1956,
+   "y0": 392,
+   "w": 146,
+   "h": 113,
+   "event": null,
+   "neighbors": [
+    "duchy-of-greater-poland",
+    "duchy-of-silesia",
+    "holy-roman-empire",
+    "kingdom-of-sweden",
+    "old-kingdom-of-norway"
+   ]
+  },
+  "kingdom-of-france": {
+   "polity": "Kingdom of France",
+   "x0": 1902,
+   "y0": 464,
+   "w": 95,
+   "h": 126,
+   "event": "France",
+   "neighbors": [
+    "angevin-empire",
+    "county-of-blois",
+    "county-of-boulogne",
+    "county-of-champagne",
+    "county-of-flanders",
+    "county-of-nevers",
+    "county-of-toulouse",
+    "county-of-vermandois",
+    "holy-roman-empire",
+    "kingdom-of-arles"
+   ]
+  },
+  "kingdom-of-georgia": {
+   "polity": "Kingdom of Georgia",
+   "x0": 2247,
+   "y0": 542,
+   "w": 148,
+   "h": 120,
+   "event": null,
+   "neighbors": [
+    "byzantine-empire",
+    "empire-of-trebizond",
+    "shirvan",
+    "sultanate-of-rum",
+    "zengid-dynasty"
+   ]
+  },
+  "kingdom-of-gwynedd": {
+   "polity": "Kingdom of Gwynedd",
+   "x0": 1848,
+   "y0": 438,
+   "w": 73,
+   "h": 71,
+   "event": null,
+   "neighbors": [
+    "angevin-empire",
+    "brythons",
+    "kingdom-of-powys-fadog",
+    "kingdom-of-powys-wenwynwyn"
+   ]
+  },
+  "kingdom-of-hungary": {
+   "polity": "Kingdom of Hungary",
+   "x0": 2019,
+   "y0": 481,
+   "w": 164,
+   "h": 134,
+   "event": null,
+   "neighbors": [
+    "banate-of-bosnia",
+    "duchy-of-greater-poland",
+    "duchy-of-opole",
+    "duchy-of-sandomierz",
+    "duchy-of-silesia",
+    "grand-principality-of-serbia",
+    "halych-volhynia-occupation",
+    "holy-roman-empire",
+    "kingdom-of-bohemia",
+    "principality-of-galicia-volhynia",
+    "republic-of-venice",
+    "second-bulgarian-empire"
+   ]
+  },
+  "kingdom-of-jerusalem": {
+   "polity": "Kingdom of Jerusalem",
+   "x0": 2225,
+   "y0": 659,
+   "w": 69,
+   "h": 85,
+   "event": null,
+   "neighbors": [
+    "ayyubid-sultanate"
+   ]
+  },
+  "kingdom-of-leon": {
+   "polity": "Kingdom of León",
+   "x0": 1804,
+   "y0": 547,
+   "w": 110,
+   "h": 106,
+   "event": null,
+   "neighbors": [
+    "almohad-caliphate",
+    "kingdom-of-castile",
+    "kingdom-of-portugal"
+   ]
+  },
+  "kingdom-of-mann": {
+   "polity": "Kingdom of Mann",
+   "x0": 1829,
+   "y0": 383,
+   "w": 83,
+   "h": 108,
+   "event": null,
+   "neighbors": [
+    "kingdom-of-alba",
+    "old-kingdom-of-norway",
+    "viking-settlements"
+   ]
+  },
+  "kingdom-of-navarre": {
+   "polity": "Kingdom of Navarre",
+   "x0": 1869,
+   "y0": 551,
+   "w": 72,
+   "h": 76,
+   "event": null,
+   "neighbors": [
+    "angevin-empire",
+    "crown-of-aragon",
+    "kingdom-of-castile"
+   ]
+  },
+  "kingdom-of-polonnaruwa": {
+   "polity": "Kingdom of Polonnaruwa",
+   "x0": 2696,
+   "y0": 936,
+   "w": 83,
+   "h": 105,
+   "event": null,
+   "neighbors": [
+    "chola-empire"
+   ]
+  },
+  "kingdom-of-portugal": {
+   "polity": "Kingdom of Portugal",
+   "x0": 1799,
+   "y0": 565,
+   "w": 92,
+   "h": 102,
+   "event": null,
+   "neighbors": [
+    "almohad-caliphate",
+    "kingdom-of-leon"
+   ]
+  },
+  "kingdom-of-powys-fadog": {
+   "polity": "Kingdom of Powys Fadog",
+   "x0": 1858,
+   "y0": 440,
+   "w": 66,
+   "h": 65,
+   "event": null,
+   "neighbors": [
+    "angevin-empire",
+    "kingdom-of-gwynedd"
+   ]
+  },
+  "kingdom-of-powys-wenwynwyn": {
+   "polity": "Kingdom of Powys Wenwynwyn",
+   "x0": 1854,
+   "y0": 444,
+   "w": 68,
+   "h": 67,
+   "event": null,
+   "neighbors": [
+    "angevin-empire",
+    "kingdom-of-gwynedd"
+   ]
+  },
+  "kingdom-of-sicily": {
+   "polity": "Kingdom of Sicily",
+   "x0": 2008,
+   "y0": 556,
+   "w": 114,
+   "h": 142,
+   "event": null,
+   "neighbors": [
+    "holy-roman-empire",
+    "papal-states"
+   ]
+  },
+  "kingdom-of-sweden": {
+   "polity": "Kingdom of Sweden",
+   "x0": 1986,
+   "y0": 354,
+   "w": 121,
+   "h": 114,
+   "event": null,
+   "neighbors": [
+    "kingdom-of-denmark",
+    "old-kingdom-of-norway"
+   ]
+  },
+  "later-mayan-city-states": {
+   "polity": "Later Mayan City-States",
+   "x0": 977,
+   "y0": 801,
+   "w": 108,
+   "h": 107,
+   "event": null,
+   "neighbors": []
+  },
+  "livonian-brothers-of-the-sword": {
+   "polity": "Livonian Brothers of the Sword",
+   "x0": 2085,
+   "y0": 396,
+   "w": 69,
+   "h": 67,
+   "event": null,
+   "neighbors": [
+    "principality-of-jersika",
+    "principality-of-koknese"
+   ]
+  },
+  "lohara-dynasty": {
+   "polity": "Lohara Dynasty",
+   "x0": 2551,
+   "y0": 594,
+   "w": 124,
+   "h": 120,
+   "event": null,
+   "neighbors": [
+    "ghurid-dynasty",
+    "kara-khitans",
+    "kashmir"
+   ]
+  },
+  "makuria": {
+   "polity": "Makuria",
+   "x0": 2193,
+   "y0": 775,
+   "w": 110,
+   "h": 128,
+   "event": null,
+   "neighbors": [
+    "alodia",
+    "ayyubid-sultanate"
+   ]
+  },
+  "nabhani-dynasty": {
+   "polity": "Nabhani Dynasty",
+   "x0": 2439,
+   "y0": 746,
+   "w": 105,
+   "h": 118,
+   "event": null,
+   "neighbors": [
+    "ghurid-dynasty",
+    "khwarezmid-empire",
+    "uyunid-emirate"
+   ]
+  },
+  "namayan": {
+   "polity": "Namayan",
+   "x0": 3107,
+   "y0": 879,
+   "w": 64,
+   "h": 66,
+   "event": null,
+   "neighbors": []
+  },
+  "norse-greenland": {
+   "polity": "Norse Greenland",
+   "x0": 1484,
+   "y0": 314,
+   "w": 85,
+   "h": 105,
+   "event": null,
+   "neighbors": []
+  },
+  "novgorod-republic": {
+   "polity": "Novgorod Republic",
+   "x0": 2104,
+   "y0": 313,
+   "w": 201,
+   "h": 160,
+   "event": null,
+   "neighbors": [
+    "principality-of-jersika",
+    "principality-of-polotsky",
+    "principality-of-rostov-suzdal",
+    "principality-of-smolensk"
+   ]
+  },
+  "old-kingdom-of-norway": {
+   "polity": "Old Kingdom of Norway",
+   "x0": 1831,
+   "y0": 269,
+   "w": 261,
+   "h": 182,
+   "event": null,
+   "neighbors": [
+    "kingdom-of-alba",
+    "kingdom-of-denmark",
+    "kingdom-of-mann",
+    "kingdom-of-sweden"
+   ]
+  },
+  "pagan-kingdom": {
+   "polity": "Pagan Kingdom",
+   "x0": 2809,
+   "y0": 750,
+   "w": 146,
+   "h": 225,
+   "event": null,
+   "neighbors": [
+    "haripunjaya",
+    "khmer-empire",
+    "kingdom-of-dali"
+   ]
+  },
+  "papal-states": {
+   "polity": "Papal States",
+   "x0": 1996,
+   "y0": 551,
+   "w": 84,
+   "h": 85,
+   "event": null,
+   "neighbors": [
+    "holy-roman-empire",
+    "kingdom-of-sicily"
+   ]
+  },
+  "paramara-dynasty": {
+   "polity": "Paramara Dynasty",
+   "x0": 2616,
+   "y0": 741,
+   "w": 121,
+   "h": 108,
+   "event": null,
+   "neighbors": [
+    "chandela-kingdom",
+    "chaulukya-dynasty",
+    "ghurid-dynasty",
+    "yadava-dynasty"
+   ]
+  },
+  "principality-of-antioch": {
+   "polity": "Principality of Antioch",
+   "x0": 2231,
+   "y0": 626,
+   "w": 67,
+   "h": 73,
+   "event": null,
+   "neighbors": [
+    "armenian-kingdom-of-cilicia",
+    "ayyubid-sultanate"
+   ]
+  },
+  "principality-of-chernigov": {
+   "polity": "Principality of Chernigov",
+   "x0": 2148,
+   "y0": 412,
+   "w": 141,
+   "h": 114,
+   "event": null,
+   "neighbors": [
+    "kimek-kipchak-confederation",
+    "principality-of-drutsk",
+    "principality-of-kiev",
+    "principality-of-pereyaslavl",
+    "principality-of-rostov-suzdal",
+    "principality-of-ryazan",
+    "principality-of-smolensk",
+    "principality-of-turov-and-pinsk"
+   ]
+  },
+  "principality-of-drutsk": {
+   "polity": "Principality of Drutsk",
+   "x0": 2135,
+   "y0": 420,
+   "w": 76,
+   "h": 81,
+   "event": null,
+   "neighbors": [
+    "principality-of-chernigov",
+    "principality-of-minsk",
+    "principality-of-polotsky",
+    "principality-of-smolensk",
+    "principality-of-turov-and-pinsk"
+   ]
+  },
+  "principality-of-galicia-volhynia": {
+   "polity": "Principality of Galicia-Volhynia",
+   "x0": 2079,
+   "y0": 427,
+   "w": 131,
+   "h": 142,
+   "event": null,
+   "neighbors": [
+    "duchy-of-greater-poland",
+    "duchy-of-masovia",
+    "duchy-of-sandomierz",
+    "halych-volhynia-occupation",
+    "kingdom-of-hungary",
+    "principality-of-kiev",
+    "principality-of-minsk",
+    "principality-of-turov-and-pinsk"
+   ]
+  },
+  "principality-of-jersika": {
+   "polity": "Principality of Jersika",
+   "x0": 2095,
+   "y0": 396,
+   "w": 90,
+   "h": 77,
+   "event": null,
+   "neighbors": [
+    "livonian-brothers-of-the-sword",
+    "novgorod-republic",
+    "principality-of-koknese",
+    "principality-of-minsk",
+    "principality-of-polotsky"
+   ]
+  },
+  "principality-of-kiev": {
+   "polity": "Principality of Kiev",
+   "x0": 2115,
+   "y0": 458,
+   "w": 114,
+   "h": 85,
+   "event": null,
+   "neighbors": [
+    "halych-volhynia-occupation",
+    "principality-of-chernigov",
+    "principality-of-galicia-volhynia",
+    "principality-of-pereyaslavl",
+    "principality-of-turov-and-pinsk"
+   ]
+  },
+  "principality-of-koknese": {
+   "polity": "Principality of Koknese",
+   "x0": 2095,
+   "y0": 403,
+   "w": 69,
+   "h": 65,
+   "event": null,
+   "neighbors": [
+    "livonian-brothers-of-the-sword",
+    "principality-of-jersika"
+   ]
+  },
+  "principality-of-minsk": {
+   "polity": "Principality of Minsk",
+   "x0": 2099,
+   "y0": 412,
+   "w": 100,
+   "h": 88,
+   "event": null,
+   "neighbors": [
+    "principality-of-drutsk",
+    "principality-of-galicia-volhynia",
+    "principality-of-jersika",
+    "principality-of-polotsky",
+    "principality-of-turov-and-pinsk"
+   ]
+  },
+  "principality-of-pereyaslavl": {
+   "polity": "Principality of Pereyaslavl",
+   "x0": 2157,
+   "y0": 461,
+   "w": 130,
+   "h": 82,
+   "event": null,
+   "neighbors": [
+    "halych-volhynia-occupation",
+    "kimek-kipchak-confederation",
+    "principality-of-chernigov",
+    "principality-of-kiev",
+    "principality-of-ryazan",
+    "principality-of-turov-and-pinsk"
+   ]
+  },
+  "principality-of-polotsky": {
+   "polity": "Principality of Polotsky",
+   "x0": 2120,
+   "y0": 399,
+   "w": 92,
+   "h": 82,
+   "event": null,
+   "neighbors": [
+    "novgorod-republic",
+    "principality-of-drutsk",
+    "principality-of-jersika",
+    "principality-of-minsk",
+    "principality-of-smolensk"
+   ]
+  },
+  "principality-of-rostov-suzdal": {
+   "polity": "Principality of Rostov-Suzdal",
+   "x0": 2179,
+   "y0": 348,
+   "w": 143,
+   "h": 131,
+   "event": null,
+   "neighbors": [
+    "kimek-kipchak-confederation",
+    "novgorod-republic",
+    "principality-of-chernigov",
+    "principality-of-ryazan",
+    "principality-of-smolensk"
+   ]
+  },
+  "principality-of-ryazan": {
+   "polity": "Principality of Ryazan",
+   "x0": 2220,
+   "y0": 405,
+   "w": 85,
+   "h": 112,
+   "event": null,
+   "neighbors": [
+    "kimek-kipchak-confederation",
+    "principality-of-chernigov",
+    "principality-of-pereyaslavl",
+    "principality-of-rostov-suzdal"
+   ]
+  },
+  "principality-of-smolensk": {
+   "polity": "Principality of Smolensk",
+   "x0": 2145,
+   "y0": 392,
+   "w": 114,
+   "h": 110,
+   "event": null,
+   "neighbors": [
+    "novgorod-republic",
+    "principality-of-chernigov",
+    "principality-of-drutsk",
+    "principality-of-polotsky",
+    "principality-of-rostov-suzdal",
+    "principality-of-turov-and-pinsk"
+   ]
+  },
+  "principality-of-turov-and-pinsk": {
+   "polity": "Principality of Turov and Pinsk",
+   "x0": 2109,
+   "y0": 438,
+   "w": 108,
+   "h": 86,
+   "event": null,
+   "neighbors": [
+    "principality-of-chernigov",
+    "principality-of-drutsk",
+    "principality-of-galicia-volhynia",
+    "principality-of-kiev",
+    "principality-of-minsk",
+    "principality-of-pereyaslavl",
+    "principality-of-smolensk"
+   ]
+  },
+  "puebloans-aztec-regional-system": {
+   "polity": "Puebloans - Aztec Regional System",
+   "x0": 847,
+   "y0": 616,
+   "w": 76,
+   "h": 71,
+   "event": null,
+   "neighbors": []
+  },
+  "republic-of-genoa": {
+   "polity": "Republic of Genoa",
+   "x0": 1956,
+   "y0": 536,
+   "w": 85,
+   "h": 98,
+   "event": null,
+   "neighbors": [
+    "giudicato-of-gallura",
+    "giudicato-of-logudoro",
+    "holy-roman-empire",
+    "republic-of-pisa"
+   ]
+  },
+  "republic-of-pisa": {
+   "polity": "Republic of Pisa",
+   "x0": 1968,
+   "y0": 545,
+   "w": 81,
+   "h": 117,
+   "event": null,
+   "neighbors": [
+    "giudicato-of-arborea",
+    "giudicato-of-gallura",
+    "giudicato-of-logudoro",
+    "holy-roman-empire",
+    "republic-of-genoa"
+   ]
+  },
+  "republic-of-venice": {
+   "polity": "Republic of Venice",
+   "x0": 1998,
+   "y0": 523,
+   "w": 113,
+   "h": 94,
+   "event": null,
+   "neighbors": [
+    "banate-of-bosnia",
+    "grand-principality-of-serbia",
+    "holy-roman-empire",
+    "kingdom-of-hungary"
+   ]
+  },
+  "second-bulgarian-empire": {
+   "polity": "Second Bulgarian Empire",
+   "x0": 2079,
+   "y0": 528,
+   "w": 140,
+   "h": 110,
+   "event": "Bulgaria",
+   "neighbors": [
+    "byzantine-empire",
+    "despotate-of-epirus",
+    "grand-principality-of-serbia",
+    "halych-volhynia-occupation",
+    "kingdom-of-hungary",
+    "latin-empire"
+   ]
+  },
+  "sena-dynasty": {
+   "polity": "Sena Dynasty",
+   "x0": 2740,
+   "y0": 743,
+   "w": 124,
+   "h": 118,
+   "event": "Sena",
+   "neighbors": [
+    "eastern-ganga-kingdom",
+    "ghurid-dynasty"
+   ]
+  },
+  "shirvan": {
+   "polity": "Shirvan",
+   "x0": 2318,
+   "y0": 569,
+   "w": 101,
+   "h": 88,
+   "event": null,
+   "neighbors": [
+    "kingdom-of-georgia",
+    "zengid-dynasty"
+   ]
+  },
+  "shunten-dynasty": {
+   "polity": "Shunten Dynasty",
+   "x0": 3148,
+   "y0": 741,
+   "w": 65,
+   "h": 69,
+   "event": null,
+   "neighbors": []
+  },
+  "sosso-empire": {
+   "polity": "Sosso Empire",
+   "x0": 1803,
+   "y0": 846,
+   "w": 108,
+   "h": 110,
+   "event": null,
+   "neighbors": []
+  },
+  "southern-song": {
+   "polity": "Southern Song",
+   "x0": 2871,
+   "y0": 651,
+   "w": 271,
+   "h": 248,
+   "event": "Song",
+   "neighbors": [
+    "great-jin",
+    "kingdom-of-dali",
+    "tibetans",
+    "ai-viet"
+   ]
+  },
+  "srivijaya": {
+   "polity": "Srivijaya",
+   "x0": 2901,
+   "y0": 977,
+   "w": 148,
+   "h": 200,
+   "event": null,
+   "neighbors": [
+    "sultanate-of-kedah",
+    "sunda-kingdom"
+   ]
+  },
+  "sultanate-of-kedah": {
+   "polity": "Sultanate of Kedah",
+   "x0": 2900,
+   "y0": 972,
+   "w": 75,
+   "h": 80,
+   "event": null,
+   "neighbors": [
+    "srivijaya"
+   ]
+  },
+  "sultanate-of-rum": {
+   "polity": "Sultanate of Rum",
+   "x0": 2151,
+   "y0": 569,
+   "w": 188,
+   "h": 123,
+   "event": null,
+   "neighbors": [
+    "armenian-kingdom-of-cilicia",
+    "ayyubid-sultanate",
+    "byzantine-empire",
+    "empire-of-trebizond",
+    "kingdom-of-georgia",
+    "latin-empire",
+    "nicaean-empire",
+    "zengid-dynasty"
+   ]
+  },
+  "sunda-kingdom": {
+   "polity": "Sunda Kingdom",
+   "x0": 2958,
+   "y0": 1117,
+   "w": 106,
+   "h": 83,
+   "event": null,
+   "neighbors": [
+    "kediri-kingdom",
+    "srivijaya"
+   ]
+  },
+  "takrur": {
+   "polity": "Takrur",
+   "x0": 1723,
+   "y0": 855,
+   "w": 108,
+   "h": 89,
+   "event": null,
+   "neighbors": []
+  },
+  "tamna": {
+   "polity": "Tamna",
+   "x0": 3106,
+   "y0": 663,
+   "w": 67,
+   "h": 64,
+   "event": null,
+   "neighbors": []
+  },
+  "texcoco": {
+   "polity": "Texcoco",
+   "x0": 898,
+   "y0": 826,
+   "w": 65,
+   "h": 67,
+   "event": null,
+   "neighbors": []
+  },
+  "tibetans": {
+   "polity": "Tibetans",
+   "x0": 2639,
+   "y0": 616,
+   "w": 293,
+   "h": 179,
+   "event": null,
+   "neighbors": [
+    "ghurid-dynasty",
+    "kara-khitans",
+    "kashmir",
+    "southern-song"
+   ]
+  },
+  "uyunid-emirate": {
+   "polity": "Uyunid Emirate",
+   "x0": 2354,
+   "y0": 704,
+   "w": 150,
+   "h": 132,
+   "event": null,
+   "neighbors": [
+    "abbasid-caliphate",
+    "khwarezmid-empire",
+    "nabhani-dynasty"
+   ]
+  },
+  "viking-settlements": {
+   "polity": "Viking settlements",
+   "x0": 1816,
+   "y0": 280,
+   "w": 268,
+   "h": 227,
+   "event": null,
+   "neighbors": [
+    "angevin-empire",
+    "brythons",
+    "kingdom-of-alba",
+    "kingdom-of-mann"
+   ]
+  },
+  "volga-bulgaria": {
+   "polity": "Volga Bulgaria",
+   "x0": 2295,
+   "y0": 404,
+   "w": 94,
+   "h": 82,
+   "event": null,
+   "neighbors": [
+    "kimek-kipchak-confederation"
+   ]
+  },
+  "western-xia": {
+   "polity": "Western Xia",
+   "x0": 2791,
+   "y0": 559,
+   "w": 208,
+   "h": 117,
+   "event": "Western Xia",
+   "neighbors": [
+    "great-jin",
+    "kara-khitans",
+    "mongol-empire"
+   ]
+  },
+  "yadava-dynasty": {
+   "polity": "Yadava Dynasty",
+   "x0": 2611,
+   "y0": 778,
+   "w": 137,
+   "h": 154,
+   "event": null,
+   "neighbors": [
+    "chaulukya-dynasty",
+    "hoysala-kingdom",
+    "kakatiya-dynasty",
+    "paramara-dynasty"
+   ]
+  },
+  "yenisei-kyrgyz": {
+   "polity": "Yenisei Kyrgyz",
+   "x0": 2657,
+   "y0": 379,
+   "w": 203,
+   "h": 140,
+   "event": null,
+   "neighbors": [
+    "mongol-empire"
+   ]
+  },
+  "zagwe-dynasty": {
+   "polity": "Zagwe Dynasty",
+   "x0": 2274,
+   "y0": 902,
+   "w": 76,
+   "h": 72,
+   "event": null,
+   "neighbors": []
+  },
+  "zengid-dynasty": {
+   "polity": "Zengid Dynasty",
+   "x0": 2250,
+   "y0": 577,
+   "w": 163,
+   "h": 149,
+   "event": null,
+   "neighbors": [
+    "abbasid-caliphate",
+    "ayyubid-sultanate",
+    "byzantine-empire",
+    "empire-of-trebizond",
+    "khwarezmid-empire",
+    "kingdom-of-georgia",
+    "shirvan",
+    "sultanate-of-rum"
+   ]
+  },
+  "ai-viet": {
+   "polity": "Đại Việt",
+   "x0": 2916,
+   "y0": 781,
+   "w": 109,
+   "h": 133,
+   "event": null,
+   "neighbors": [
+    "champa",
+    "khmer-empire",
+    "kingdom-of-dali",
+    "southern-song"
+   ]
+  },
+  "mongol-empire": {
+   "polity": "Mongol Empire",
+   "x0": 2735,
+   "y0": 414,
+   "w": 306,
+   "h": 228,
+   "event": "Mongol",
+   "neighbors": [
+    "great-jin",
+    "kara-khitans",
+    "western-xia",
+    "yenisei-kyrgyz"
+   ],
+   "snapshot": "1206 (beat 1203-1204 memakai wilayah berkumpul ini)"
+  },
+  "latin-empire": {
+   "polity": "Latin Empire",
+   "x0": 2124,
+   "y0": 565,
+   "w": 113,
+   "h": 112,
+   "event": "Latin",
+   "neighbors": [
+    "byzantine-empire",
+    "nicaean-empire",
+    "second-bulgarian-empire",
+    "sultanate-of-rum"
+   ],
+   "snapshot": "1206 (beat pembagian 1204 memakai wilayah ini)"
+  },
+  "nicaean-empire": {
+   "polity": "Nicaean Empire",
+   "x0": 2138,
+   "y0": 568,
+   "w": 119,
+   "h": 113,
+   "event": "Nicaea",
+   "neighbors": [
+    "byzantine-empire",
+    "empire-of-trebizond",
+    "latin-empire",
+    "sultanate-of-rum"
+   ],
+   "snapshot": "1206 (beat pembagian 1204 memakai wilayah ini)"
+  },
+  "empire-of-trebizond": {
+   "polity": "Empire of Trebizond",
+   "x0": 2195,
+   "y0": 535,
+   "w": 138,
+   "h": 107,
+   "event": "Trebizond",
+   "neighbors": [
+    "byzantine-empire",
+    "kingdom-of-georgia",
+    "nicaean-empire",
+    "sultanate-of-rum",
+    "zengid-dynasty"
+   ],
+   "snapshot": "1206 (beat pembagian 1204 memakai wilayah ini)"
+  },
+  "despotate-of-epirus": {
+   "polity": "Despotate of Epirus",
+   "x0": 2069,
+   "y0": 561,
+   "w": 93,
+   "h": 107,
+   "event": "Epirus",
+   "neighbors": [
+    "byzantine-empire",
+    "grand-principality-of-serbia",
+    "second-bulgarian-empire"
+   ],
+   "snapshot": "1206 (beat pembagian 1204 memakai wilayah ini)"
+  }
+ }
+}

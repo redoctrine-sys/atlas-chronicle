@@ -1,0 +1,181 @@
+{
+  "r1": {
+    "r1_1203": {
+      "png": "r1-inggris-prancis-utara-1500km-1203.png",
+      "jpg720": "r1-inggris-prancis-utara-1500km-1203-720p.jpg",
+      "png_bytes": 12247684,
+      "jpg_bytes": 199721
+    },
+    "r1_1204": {
+      "png": "r1-inggris-prancis-utara-1500km-1204-normandia-biru.png",
+      "jpg720": "r1-inggris-prancis-utara-1500km-1204-normandia-biru-720p.jpg",
+      "png_bytes": 12252087,
+      "jpg_bytes": 200562
+    },
+    "ukur": {
+      "pusat_lonlat": [
+        0.8,
+        49.9
+      ],
+      "lebar_frame_km_di_lat_tengah": 1495.1,
+      "tinggi_frame_km_di_lon_tengah": 1040.0,
+      "lon_tepi": [
+        -9.67,
+        11.27
+      ],
+      "lat_tepi": [
+        45.27,
+        54.62
+      ],
+      "px_per_km_3840": 2.56,
+      "px_per_km_1280": 0.853,
+      "paris_rouen_px_1280": 89.8,
+      "paris_rouen_km_haversine": 112.0,
+      "rouen_gaillard_px_1280": 24.6,
+      "normandia_luas_km2_di_frame": 34439,
+      "normandia_cek_titik": {
+        "London": false,
+        "Rouen": true,
+        "Château Gaillard": true,
+        "Paris": false,
+        "Caen": true,
+        "Cherbourg": false
+      },
+      "sumber_mask_normandia": "Cliopatria Duchy of Normandy 1066-1071 ∩ diff, ∪ diff di utara 48.85N (Cotentin terpotong poligon Duchy kasar); diff = (Angevin 1204-Angevin 1206) ∩ (Kingdom of France 1206-1204) ∩ darat NE10m; komponen terbesar + isi lubang"
+    }
+  },
+  "rute": {
+    "rute": {
+      "png": "rute-armada-zara-konstantinopel-2100km.png",
+      "jpg720": "rute-armada-zara-konstantinopel-2100km-720p.jpg",
+      "png_bytes": 12257374,
+      "jpg_bytes": 214867
+    },
+    "ukur": {
+      "pusat_lonlat": [
+        22.0,
+        40.6
+      ],
+      "lebar_frame_km_di_lat_tengah": 2092.9,
+      "tinggi_frame_km_di_lon_tengah": 1274.1,
+      "lon_tepi": [
+        9.56,
+        34.44
+      ],
+      "lat_tepi": [
+        34.9,
+        46.36
+      ],
+      "px_per_km_3840": 1.829,
+      "px_per_km_1280": 0.61,
+      "panah_rute_laut_px_1280": 1125.5,
+      "jarak_lurus_zara_konstantinopel_px_1280": 745.3,
+      "titik_antara_rute_lonlat": [
+        [
+          15.231,
+          44.119
+        ],
+        [
+          16.3,
+          43.2
+        ],
+        [
+          17.8,
+          41.9
+        ],
+        [
+          18.9,
+          40.6
+        ],
+        [
+          19.35,
+          39.3
+        ],
+        [
+          19.9,
+          37.9
+        ],
+        [
+          20.9,
+          36.75
+        ],
+        [
+          22.35,
+          36.3
+        ],
+        [
+          23.75,
+          36.85
+        ],
+        [
+          24.35,
+          37.75
+        ],
+        [
+          25.15,
+          38.75
+        ],
+        [
+          25.85,
+          39.55
+        ],
+        [
+          26.02,
+          39.92
+        ],
+        [
+          26.38,
+          40.22
+        ],
+        [
+          26.62,
+          40.38
+        ],
+        [
+          27.05,
+          40.52
+        ],
+        [
+          27.55,
+          40.68
+        ],
+        [
+          28.45,
+          40.92
+        ],
+        [
+          28.978,
+          41.008
+        ]
+      ]
+    }
+  },
+  "selat": {
+    "selat": {
+      "png": "selat-thrace-600km-1206.png",
+      "jpg720": "selat-thrace-600km-1206-720p.jpg",
+      "png_bytes": 12254134,
+      "jpg_bytes": 184888
+    },
+    "ukur": {
+      "pusat_lonlat": [
+        27.6,
+        41.35
+      ],
+      "lebar_frame_km_di_lat_tengah": 599.8,
+      "tinggi_frame_km_di_lon_tengah": 367.2,
+      "lon_tepi": [
+        24.01,
+        31.19
+      ],
+      "lat_tepi": [
+        39.7,
+        43.0
+      ],
+      "px_per_km_3840": 6.4,
+      "px_per_km_1280": 2.133,
+      "panah_konstantinopel_nicaea_px_1280": 196.7,
+      "catatan": "wash negara penerus = poligon Cliopatria 1206 (beat 1204 memakai wilayah ini, pola paket A); panah = jalur pengungsi ke Nicaea"
+    }
+  }
+}

@@ -1,0 +1,873 @@
+{
+  "baris": [
+    {
+      "bab": "LOMPAT-MAJU",
+      "id": "V001",
+      "teks": "April the twelfth, 1204. A north wind drove the Venetian ships against the walls of Constantinople."
+    },
+    {
+      "bab": "LOMPAT-MAJU",
+      "id": "V002",
+      "teks": "The Venetians were led by their doge, Enrico Dandolo — about ninety-seven, and blind."
+    },
+    {
+      "bab": "LOMPAT-MAJU",
+      "id": "V003",
+      "teks": "How did an army of the cross come to storm a Christian city?"
+    },
+    {
+      "bab": "PROLOG",
+      "id": "V004",
+      "teks": "Eight centuries ago, the world was ruled by emperors and kings — and the map was drawn in their names."
+    },
+    {
+      "bab": "PROLOG",
+      "id": "V005",
+      "teks": "Constantinople stood at its centre — capital of the Byzantine Empire, the richest city in Christendom."
+    },
+    {
+      "bab": "PROLOG",
+      "id": "V006",
+      "teks": "In the west, a king of England was also duke of Normandy."
+    },
+    {
+      "bab": "PROLOG",
+      "id": "V007",
+      "teks": "In the east, the steppe had no empire — and no name the world knew."
+    },
+    {
+      "bab": "PROLOG",
+      "id": "V008",
+      "teks": "In 1204, all of that changed — in a single year."
+    },
+    {
+      "bab": "PROLOG",
+      "id": "V009",
+      "teks": "A crusade meant for Egypt took Constantinople instead."
+    },
+    {
+      "bab": "PROLOG",
+      "id": "V010",
+      "teks": "A scholar died in the city the crusade never reached."
+    },
+    {
+      "bab": "PROLOG",
+      "id": "V011",
+      "teks": "A book brought new numbers to Europe — and far to the east, a chief named Temujin united the steppe."
+    },
+    {
+      "bab": "PROLOG",
+      "id": "V012",
+      "teks": "Three continents. One fall. And a map remade."
+    },
+    {
+      "bab": "PUTAR",
+      "id": "V013",
+      "teks": "To see how, go back six years — to 1198 — and follow the world to 1210."
+    },
+    {
+      "bab": "I.1",
+      "id": "V014",
+      "teks": "In 1198, a new pope, Innocent the Third, called for a new crusade — a holy war for Jerusalem."
+    },
+    {
+      "bab": "I.2",
+      "id": "V015",
+      "teks": "The crusade's target was Egypt — and in Egypt, in 1200, al-Adil took the throne."
+    },
+    {
+      "bab": "I.2",
+      "id": "V015a",
+      "teks": "Egypt was the heart of the Ayyubid sultanate — the Muslim power that held Jerusalem."
+    },
+    {
+      "bab": "I.2",
+      "id": "V016",
+      "teks": "On the seventeenth of February, he proclaimed himself sultan."
+    },
+    {
+      "bab": "I.2",
+      "id": "V017",
+      "teks": "He deposed the young sultan, al-Mansur — a boy of twelve."
+    },
+    {
+      "bab": "I.2",
+      "id": "V018",
+      "teks": "The throne the crusade meant to strike had just changed hands."
+    },
+    {
+      "bab": "I.2",
+      "id": "V019",
+      "teks": "In 1198, the Kingdom of Jerusalem had made a truce with him — for five years and eight months."
+    },
+    {
+      "bab": "I.2",
+      "id": "V020",
+      "teks": "The target was not a name on a map. It was a kingdom — and it had just found a new ruler."
+    },
+    {
+      "bab": "I.2",
+      "id": "V021",
+      "teks": "The crusade would never meet him in battle."
+    },
+    {
+      "bab": "I.2",
+      "id": "V022",
+      "teks": "It never reached Egypt at all."
+    },
+    {
+      "bab": "I.2",
+      "id": "V023",
+      "teks": "And in that Egypt, four years later, a great scholar would die."
+    },
+    {
+      "bab": "I.3",
+      "id": "V024",
+      "teks": "Back in November 1199, at a tournament at Écry, in France, two great lords had taken the cross — and the crusade's army began to gather."
+    },
+    {
+      "bab": "I.3",
+      "id": "V025",
+      "teks": "But the crusade had no ships — and no money to pay for them."
+    },
+    {
+      "bab": "I.3",
+      "id": "V026",
+      "teks": "In the spring of 1201, Venice and its ruler, the blind doge Enrico Dandolo, signed a contract to carry the army east."
+    }
+  ],
+  "catatan": [
+    "Segmen 1 pilot 1204 (naskah v3.4.3 DISETUJUI Skipper 2026-12-10 21:00): V001-V026 + V015a = 27 baris VO; total 179,827 dtk (bukan 183,6 estimasi peta segmen); jeda antar-baris 0,637 dtk terukur.",
+    "Plan TIDAK memuat jeda pra-VO 1,2 dtk (VO segmen 1 direkam tanpa jeda itu). Wash pertama Ayyubid (V015) — RONDE 1: wash_mulai dimajukan ke 93,213 (0,754 dtk sebelum t_mulai V015) supaya wash selesai 94,113 = panel masuk 94,263 − margin 0,15 dtk; geser S7 tetap 0,4 (maks lint). Panel TIDAK digeser lebih dari 0,4 (lint s7-geser). Ramp wash di builder fungsi waktu absolut, jadi mulai sebelum shot tetap bekerja (pada t_mulai shot wash sudah ~94%).",
+    "H-6: celah V012-V014 terukur 21,086 dtk > 20 dtk (dari VO nyata, laporan VO segmen 1 pasal 5). Plan dibangun atas naskah APA ADANYA; menunggu keputusan Skipper.",
+    "K17 (koreksi tag prolog, review Opus v6.5 pasal 6): A VENICE · EGYPT (V009, kata Egypt), D EGYPT · SCHOLAR (V010, scholar), G PISA · EUROPE (V011, Europe), F SONG · CONTINENTS (V012, continents) — F dipendekkan dari SONG CHINA · CONTINENTS (24 kar, textlength 135,5/123,1 px > batas 116 px) jadi SONG · CONTINENTS (100,4/91,2 px). B/C/E tetap: CONSTANTINOPLE / NORMANDY / THE STEPPE. Slap = onset kata + 0,1 dtk, ts_sumber perkiraan (WARN K17: onset kata proporsional, bukan forced alignment). Pin F masuk di V012 (bersama slap tag-nya); di v3.3 pin F masuk di S011 (baris putar) dan tag slap di S012 — urutan kedua baris itu TERTUKAR di v3.4.3 (V012 tiga-benua mendahului V013 putar), jadi entri pin F dipindah ke V012.",
+    "SH010 opsi 2 (Skipper 2026-12-10 15:54): V011 SATU shot berurutan — panel Pisa dulu selagi kamera di Eropa, panel tutup, lalu kamera pindah ke stepa. Kartu Opus 9 (92 kar, dua paruh) DIPOTONG ke klausa pertama saja (48 kar) karena panel tutup sesudah paruh Pisa (tampil aktual ~3,3 dtk); paruh Temujin dibawa VO + marker THE STEPPE sesudah kamera tiba. Kartu Opus 9 penuh tercatat di laporan plan. Still s14 (Temujin) TIDAK dipakai panel di shot ini — tersedia untuk keputusan lanjut. RONDE 1: ev_010 fase_peta_override_dtk 0 — panel dua_beat TUTUP (bukan mengecil jadi kliping); fase peta sesudah tutup adalah beat kedua (stepa), bukan kliping Pisa, jadi tidak ada fase kliping dan resolver tag builder tidak memakai cek kotak kliping untuk rantai ini. Bukti: pada kamera tenang zoom 2,2 kandidat L lolos semua cek fase-penuh, hanya cek kotak kliping yang menggagalkannya; zoom 3,2 dicoba dan GAGAL (penghalang berganti ke marker lampau Venice — didiagnosis, lalu zoom dikembalikan ke 2,2). Fase kamera mt.kamera.fase kini memakai zoom shot, bukan 2,2 hardcode.",
+    "Aturan 6a opsi A (Skipper 2026-12-10 20:58): zoom plan tetap 0,989 untuk shot dunia ber-panel (V004); BUILDER yang menaikkan ke 1,1. Aturan 6b: 5 pengecualian panel-min6 (V003-V004, V006-V007, V009-V010, V010-V011, V025-V026) — panel berikut masuk >= akhir shot - 0,40 dtk.",
+    "V003 zoom 2,2 (override; preseden tes 30 dtk SH03 — tarik mundur untuk beat pertanyaan, bukan Z3 tahan). V012 tarik ke dunia Z1 0,989 (klimaks prolog: ketujuh pin tampak) + V013 tahan dunia — sapuan PROLOG/PUTAR ke I.1 dieksekusi eksplisit di sini; sapuan I.1 ke I.2 dan I.2 ke I.3 dicatat via sapuan_bab + zoom_dari = zoom AKTUAL shot sebelumnya (RONDE 1: sebelumnya Z1 fiktif — mematahkan SH004, lihat catatan SH004).",
+    "V004 tanpa marker event (bingkai dunia, tempat Dunia); anchor Konstantinopel digambar builder (K11). V007 tanpa polity (stepa tanpa kekaisaran — itu isinya).",
+    "RONDE 1 SH004: zoom_dari sapuan+panel kini zoom AKTUAL shot sebelumnya (2,2 dari SH003), bukan Z1 fiktif — SH004 kini gerak_durasi 1,6 dtk (zoom 2,2 → 0,989; builder menaikkan ke 1,1 per 6a opsi A) sehingga kamera kembali ke tampilan dunia; invarian pilot (zoom berubah hanya bila gerak > 0) terjaga, tidak dilanggar.",
+    "RONDE 1 SH007 anchor: terverifikasi tersembunyi di balik panel selama panel ev_007 penuh (cek_marker_di_balik_panel builder) — TIDAK diperbaiki di ronde ini; opsi plan-side (tahan panel dipendekkan) mengubah ritme panel dan memunculkan fase kliping, jadi diflag untuk keputusan Skipper (lihat laporan-perbaikan-plan-ronde1.md §6).",
+    "RONDE 1 SH011 fase 2 + pin keluarga prolog: CELAH BUILDER, bukan cacat ekspresi plan — builder tidak membaca mt.kamera.fase / event.dua_beat maupun mt.pin_keluarga (PROLOG_ROLLCALL False untuk plan non-pilot: AK.PIN_T memakai baris pilot S004–S011). Spesifikasi perubahan builder ada di laporan-perbaikan-plan-ronde1.md §5; plan ronde 1 TIDAK di-hack untuk menutup celah ini.",
+    "rel.tampil dikosongkan saat keluar dari rentang prolog (LOMPAT-MAJU/PROLOG/PUTAR) ke I.1 — adaptasi S8 v3.3 (yang hanya memeriksa bab PROLOG persis) karena v3.4.3 menambah bab PUTAR di antara PROLOG dan I.1. RONDE 1: reset JUGA saat masuk PUTAR (SH013 tampil []) — cek_rel butir (2) memakai BAB_PROLOG = HOOK/PROLOG saja, jadi entri prolog di bab PUTAR sudah pelanggaran; reset lama di SH014 terlambat satu shot.",
+    "rentang_bab LOMPAT-MAJU = rentang Bagian I (1198-01-01 s.d. 1204-03-31) supaya K3 bisa menilai lompat_maju ev_001 (12 Apr 1204 melewati akhir rentang).",
+    "V019 dipakai apa adanya dari naskah v3.4.3 (MENUNGGU keputusan Skipper: ganti vs potong).",
+    "Kartu V014 ditulis ulang (audit G-teks): kartu v3.3 'Elected 8 Jan 1198 ... he soon called a new crusade' DILARANG — seruan keluar 15 Agu 1198, bukan 8 Jan. Kartu baru tanpa tanggal seruan; tanggal rel 8 Jan 1198 = tanggal pemilihan (direktori#1).",
+    "Kartu V026 ditulis ulang (tanpa angka 33.500/4.500 — angka itu dari direktori#84, bukan dari naskah; aturan: fakta kartu hanya dari naskah sampai akhir jendela panel)."
+  ],
+  "events": [
+    {
+      "aset": "s01-v001-kapal-di-tembok",
+      "dir": 29,
+      "gerak": {
+        "fokus": [
+          0.5,
+          0.45
+        ],
+        "jenis": "push_in",
+        "skala": [
+          1.04,
+          1.08
+        ]
+      },
+      "id": "ev_001",
+      "jenis_beat": "ADEGAN",
+      "kartu": "12 April 1204: the Venetian fleet attacked Constantinople by sea.",
+      "keluarga": "A",
+      "lines": [
+        "V001"
+      ],
+      "marker_jenis": "capital",
+      "pendamping_dari": null,
+      "polity": "byzantine-empire",
+      "polity_pihak": [],
+      "rel_tanggal": "12–13 Apr 1204",
+      "rel_teks": "Constantinople Falls",
+      "start": "V001",
+      "subject": "Constantinople Falls",
+      "tanggal_presisi": "hari",
+      "tanggal_sumber": "direktori#29",
+      "tempat": "Constantinople",
+      "ticker": "April 1204",
+      "wilayah": "balkans"
+    },
+    {
+      "aset": "s02-v002-dandolo-dari-belakang",
+      "dir": null,
+      "gerak": {
+        "fokus": [
+          0.5,
+          0.5
+        ],
+        "jenis": "pan_kiri",
+        "skala": [
+          1.04,
+          1.08
+        ]
+      },
+      "id": "ev_002",
+      "jenis_beat": "TOKOH",
+      "kartu": "Dandolo, the blind doge of Venice, led the fleet himself.",
+      "keluarga": "A",
+      "lines": [
+        "V002"
+      ],
+      "marker_jenis": "capital",
+      "pendamping_dari": "ev_001",
+      "polity": "republic-of-venice",
+      "polity_pihak": [
+        "republic-of-venice"
+      ],
+      "rel_tanggal": null,
+      "rel_teks": "Constantinople Falls",
+      "start": "V002",
+      "subject": "Enrico Dandolo",
+      "tanggal_presisi": null,
+      "tanggal_sumber": null,
+      "tempat": "Constantinople",
+      "ticker": "April 1204",
+      "wilayah": "balkans"
+    },
+    {
+      "aset": "s03-v003-pasukan-salib-menyerbu-kota",
+      "dir": null,
+      "gerak": {
+        "fokus": [
+          0.5,
+          0.5
+        ],
+        "jenis": "pull_out",
+        "skala": [
+          1.07,
+          1.04
+        ]
+      },
+      "id": "ev_003",
+      "jenis_beat": "ADEGAN",
+      "kartu": "12 April 1204: crusaders stormed Constantinople, a Christian city.",
+      "keluarga": "A",
+      "lines": [
+        "V003"
+      ],
+      "marker_jenis": "capital",
+      "pendamping_dari": "ev_001",
+      "polity": "byzantine-empire",
+      "polity_pihak": [],
+      "rel_tanggal": null,
+      "rel_teks": "Constantinople Falls",
+      "start": "V003",
+      "subject": "The Question",
+      "tanggal_presisi": null,
+      "tanggal_sumber": null,
+      "tempat": "Constantinople",
+      "ticker": "April 1204",
+      "wilayah": "balkans",
+      "zoom_override": 2.2
+    },
+    {
+      "aset": "s04-v004-raja-dan-peta-dunia",
+      "dir": null,
+      "gerak": {
+        "fokus": [
+          0.5,
+          0.5
+        ],
+        "jenis": "pan_kanan",
+        "skala": [
+          1.04,
+          1.09
+        ]
+      },
+      "id": "ev_004",
+      "jenis_beat": "ADEGAN",
+      "kartu": "In 1204, emperors and kings ruled the world — and maps bore their names.",
+      "keluarga": "-",
+      "lines": [
+        "V004"
+      ],
+      "marker_jenis": null,
+      "pendamping_dari": null,
+      "polity": null,
+      "polity_pihak": [],
+      "rel_tanggal": "",
+      "rel_teks": "Emperors and Kings",
+      "start": "V004",
+      "subject": "Emperors and Kings",
+      "tanggal_presisi": "tahun",
+      "tanggal_sumber": "naskah",
+      "tempat": "Dunia",
+      "ticker": null,
+      "wilayah": "balkans",
+      "zoom_override": 0.989
+    },
+    {
+      "aset": "s05-v005-konstantinopel-kota-terkaya",
+      "dir": null,
+      "gerak": {
+        "fokus": [
+          0.5,
+          0.4
+        ],
+        "jenis": "pan_kiri",
+        "skala": [
+          1.04,
+          1.08
+        ]
+      },
+      "id": "ev_005",
+      "jenis_beat": "ADEGAN",
+      "kartu": "Constantinople, capital of Byzantium, richest city in Christendom.",
+      "keluarga": "B",
+      "lines": [
+        "V005"
+      ],
+      "marker_jenis": "capital",
+      "pendamping_dari": null,
+      "polity": "byzantine-empire",
+      "polity_pihak": [],
+      "rel_tanggal": "",
+      "rel_teks": "Constantinople",
+      "start": "V005",
+      "subject": "Constantinople",
+      "tanggal_presisi": "tahun",
+      "tanggal_sumber": "naskah",
+      "tempat": "Constantinople",
+      "ticker": null,
+      "wilayah": "balkans"
+    },
+    {
+      "aset": "s10-v006-raja-inggris-normandia",
+      "dir": null,
+      "gerak": {
+        "fokus": [
+          0.5,
+          0.5
+        ],
+        "jenis": "push_in",
+        "skala": [
+          1.04,
+          1.08
+        ]
+      },
+      "id": "ev_006",
+      "jenis_beat": "TOKOH",
+      "kartu": "The English king also ruled Normandy as duke.",
+      "keluarga": "C",
+      "lines": [
+        "V006"
+      ],
+      "marker_jenis": "wilayah",
+      "pendamping_dari": null,
+      "polity": "angevin-empire",
+      "polity_pihak": [],
+      "rel_tanggal": "",
+      "rel_teks": "A King in the West",
+      "start": "V006",
+      "subject": "King of England",
+      "tanggal_presisi": "tahun",
+      "tanggal_sumber": "naskah",
+      "tempat": "Normandy",
+      "ticker": null,
+      "wilayah": "france"
+    },
+    {
+      "aset": "s11-v007-stepa-tanpa-kekaisaran",
+      "dir": null,
+      "gerak": {
+        "fokus": [
+          0.5,
+          0.45
+        ],
+        "jenis": "pan_kanan",
+        "skala": [
+          1.04,
+          1.09
+        ]
+      },
+      "id": "ev_007",
+      "jenis_beat": "ADEGAN",
+      "kartu": "East of the empires, the steppe answered to no one.",
+      "keluarga": "E",
+      "lines": [
+        "V007"
+      ],
+      "marker_jenis": "wilayah",
+      "pendamping_dari": null,
+      "polity": null,
+      "polity_pihak": [],
+      "rel_tanggal": "",
+      "rel_teks": "The Steppe",
+      "start": "V007",
+      "subject": "The Steppe",
+      "tanggal_presisi": "tahun",
+      "tanggal_sumber": "naskah",
+      "tempat": "the steppe",
+      "ticker": null,
+      "wilayah": "steppe"
+    },
+    {
+      "aset": "s12-v009-pasukan-salib-menuju-mesir",
+      "dir": null,
+      "gerak": {
+        "fokus": [
+          0.5,
+          0.45
+        ],
+        "jenis": "push_in",
+        "skala": [
+          1.04,
+          1.08
+        ]
+      },
+      "id": "ev_008",
+      "jenis_beat": "ADEGAN",
+      "kartu": "Meant for Egypt, the crusade took Constantinople instead.",
+      "keluarga": "A",
+      "lines": [
+        "V009"
+      ],
+      "marker_jenis": "capital",
+      "pendamping_dari": null,
+      "polity": "republic-of-venice",
+      "polity_pihak": [
+        "republic-of-venice"
+      ],
+      "rel_tanggal": "",
+      "rel_teks": "A Crusade for Egypt",
+      "start": "V009",
+      "subject": "A Crusade for Egypt",
+      "tanggal_presisi": "tahun",
+      "tanggal_sumber": "naskah",
+      "tempat": "Venice",
+      "ticker": null,
+      "wilayah": "italy"
+    },
+    {
+      "aset": "s13-v010-sarjana-fustat",
+      "dir": null,
+      "gerak": {
+        "fokus": [
+          0.5,
+          0.5
+        ],
+        "jenis": "push_in",
+        "skala": [
+          1.04,
+          1.08
+        ]
+      },
+      "id": "ev_009",
+      "jenis_beat": "TOKOH",
+      "kartu": "The crusade never reached the city where a scholar died.",
+      "keluarga": "D",
+      "lines": [
+        "V010"
+      ],
+      "marker_jenis": "capital",
+      "pendamping_dari": null,
+      "polity": "ayyubid-sultanate",
+      "polity_pihak": [],
+      "rel_tanggal": "",
+      "rel_teks": "A Scholar Dies",
+      "start": "V010",
+      "subject": "A Scholar Dies",
+      "tanggal_presisi": "tahun",
+      "tanggal_sumber": "naskah",
+      "tempat": "Fustat",
+      "ticker": null,
+      "wilayah": "egypt"
+    },
+    {
+      "aset": "s06-v011-fibonacci-pisa",
+      "dir": null,
+      "dua_beat": {
+        "kamera_tujuan": "the steppe",
+        "kata_pisah": "and",
+        "panel_lokasi": "Pisa",
+        "transit_durasi_s": 2.0,
+        "transit_z": 1.4
+      },
+      "gerak": {
+        "fokus": [
+          0.5,
+          0.5
+        ],
+        "jenis": "push_in",
+        "skala": [
+          1.04,
+          1.08
+        ]
+      },
+      "id": "ev_010",
+      "jenis_beat": "ADEGAN",
+      "kartu": "Liber Abaci carried Arab numerals into Europe.",
+      "keluarga": "G",
+      "lines": [
+        "V011"
+      ],
+      "marker_jenis": "city",
+      "pendamping_dari": null,
+      "polity": "republic-of-pisa",
+      "polity_pihak": [
+        "republic-of-pisa"
+      ],
+      "rel_tanggal": "",
+      "rel_teks": "New Numbers",
+      "start": "V011",
+      "subject": "New Numbers",
+      "tanggal_presisi": "tahun",
+      "tanggal_sumber": "naskah",
+      "tempat": "Pisa",
+      "ticker": null,
+      "wilayah": "italy",
+      "fase_peta_override_dtk": 0
+    },
+    {
+      "aset": "s07-v014-paus-menyerukan-salib",
+      "dir": 1,
+      "gerak": {
+        "fokus": [
+          0.5,
+          0.4
+        ],
+        "jenis": "push_in",
+        "skala": [
+          1.04,
+          1.08
+        ]
+      },
+      "id": "ev_011",
+      "jenis_beat": "TOKOH",
+      "kartu": "Elected January 1198; months later he called…",
+      "keluarga": "A",
+      "lines": [
+        "V014"
+      ],
+      "marker_jenis": "capital",
+      "pendamping_dari": null,
+      "polity": "papal-states",
+      "polity_pihak": [
+        "papal-states"
+      ],
+      "rel_tanggal": "8 Jan 1198",
+      "rel_teks": "Innocent III",
+      "start": "V014",
+      "subject": "Innocent III",
+      "tanggal_presisi": "hari",
+      "tanggal_sumber": "direktori#1",
+      "tempat": "Rome",
+      "ticker": "January 1198",
+      "wilayah": "italy"
+    },
+    {
+      "aset": "s08-v015-al-adil-fustat",
+      "dir": 5,
+      "gerak": {
+        "fokus": [
+          0.5,
+          0.38
+        ],
+        "jenis": "pan_bawah",
+        "skala": [
+          1.04,
+          1.09
+        ]
+      },
+      "id": "ev_012",
+      "jenis_beat": "TOKOH",
+      "kartu": "Egypt was the target; al-Adil took the sultanate on 17 Feb 1200.",
+      "keluarga": "D",
+      "lines": [
+        "V015",
+        "V015a",
+        "V016",
+        "V017",
+        "V018",
+        "V019",
+        "V020",
+        "V021",
+        "V022",
+        "V023"
+      ],
+      "marker_jenis": "capital",
+      "pendamping_dari": null,
+      "polity": "ayyubid-sultanate",
+      "polity_pihak": [
+        "ayyubid-sultanate"
+      ],
+      "rel_tanggal": "17 Feb 1200",
+      "rel_teks": "New Sultan",
+      "start": "V015",
+      "subject": "New Sultan",
+      "tanggal_presisi": "hari",
+      "tanggal_sumber": "direktori#5",
+      "tempat": "Fustat",
+      "ticker": "February 1200",
+      "wilayah": "egypt"
+    },
+    {
+      "aset": "s09-v024-ecry-mengambil-salib",
+      "dir": 143,
+      "gerak": {
+        "fokus": [
+          0.5,
+          0.45
+        ],
+        "jenis": "pan_kiri",
+        "skala": [
+          1.04,
+          1.08
+        ]
+      },
+      "id": "ev_013",
+      "jenis_beat": "ADEGAN",
+      "kartu": "At a French tournament, the crusade found its army — lords taking the cross.",
+      "keluarga": "A",
+      "lines": [
+        "V024"
+      ],
+      "marker_jenis": "city",
+      "pendamping_dari": null,
+      "polity": "county-of-champagne",
+      "polity_pihak": [
+        "county-of-champagne"
+      ],
+      "rel_tanggal": "28 Nov 1199",
+      "rel_teks": "Écry Tournament",
+      "start": "V024",
+      "subject": "Écry Tournament",
+      "tanggal_presisi": "hari",
+      "tanggal_sumber": "direktori#143",
+      "tempat": "Écry-sur-Aisne",
+      "ticker": "November 1199",
+      "wilayah": "france"
+    },
+    {
+      "aset": "s15-v025-arsenal-venzia-tanpa-kapal",
+      "dir": null,
+      "gerak": {
+        "fokus": [
+          0.5,
+          0.5
+        ],
+        "jenis": "push_in",
+        "skala": [
+          1.04,
+          1.08
+        ]
+      },
+      "id": "ev_014",
+      "jenis_beat": "ADEGAN",
+      "kartu": "No ships, no money: the crusade could not pay for transport.",
+      "keluarga": "A",
+      "lines": [
+        "V025"
+      ],
+      "marker_jenis": "capital",
+      "pendamping_dari": null,
+      "polity": "republic-of-venice",
+      "polity_pihak": [
+        "republic-of-venice"
+      ],
+      "rel_tanggal": "1201",
+      "rel_teks": "No Ships, No Money",
+      "start": "V025",
+      "subject": "No Ships, No Money",
+      "tanggal_presisi": "tahun",
+      "tanggal_sumber": "override: Venesia konteks perjanjian 1201",
+      "tempat": "Venice",
+      "ticker": "1201",
+      "wilayah": "italy"
+    },
+    {
+      "aset": "s16-v026-kontrak-venzia-dandolo",
+      "dir": 84,
+      "gerak": {
+        "fokus": [
+          0.5,
+          0.45
+        ],
+        "jenis": "push_in",
+        "skala": [
+          1.04,
+          1.08
+        ]
+      },
+      "id": "ev_015",
+      "jenis_beat": "TOKOH",
+      "kartu": "Spring 1201: Venice agreed to carry the crusade's army east.",
+      "keluarga": "A",
+      "lines": [
+        "V026"
+      ],
+      "marker_jenis": "capital",
+      "pendamping_dari": null,
+      "polity": "republic-of-venice",
+      "polity_pihak": [
+        "republic-of-venice"
+      ],
+      "rel_tanggal": "Spring 1201",
+      "rel_teks": "Venice Contract",
+      "start": "V026",
+      "subject": "Venice Contract",
+      "tanggal_presisi": "musim",
+      "tanggal_sumber": "direktori#84",
+      "tempat": "Venice",
+      "ticker": "Spring 1201",
+      "wilayah": "italy"
+    }
+  ],
+  "k17_tag": [
+    {
+      "baris": "V005",
+      "kata": null,
+      "pin": "B",
+      "teks": "CONSTANTINOPLE"
+    },
+    {
+      "baris": "V006",
+      "kata": "Normandy",
+      "pin": "C",
+      "teks": "NORMANDY"
+    },
+    {
+      "baris": "V007",
+      "kata": null,
+      "pin": "E",
+      "teks": "THE STEPPE"
+    },
+    {
+      "baris": "V009",
+      "kata": "Egypt",
+      "pin": "A",
+      "teks": "VENICE · EGYPT"
+    },
+    {
+      "baris": "V010",
+      "kata": "scholar",
+      "pin": "D",
+      "teks": "EGYPT · SCHOLAR"
+    },
+    {
+      "baris": "V011",
+      "kata": "Europe",
+      "pin": "G",
+      "teks": "PISA · EUROPE"
+    },
+    {
+      "baris": "V012",
+      "kata": "continents",
+      "pin": "F",
+      "teks": "SONG · CONTINENTS"
+    }
+  ],
+  "naskah": "produksi-1204/naskah/naskah-1204-v3.4.3-padat.md",
+  "pin_prolog": {
+    "V004": {
+      "denyut": [],
+      "nyala": []
+    },
+    "V005": {
+      "denyut": [],
+      "nyala": [
+        "B"
+      ]
+    },
+    "V006": {
+      "denyut": [],
+      "nyala": [
+        "B",
+        "C"
+      ]
+    },
+    "V007": {
+      "denyut": [],
+      "nyala": [
+        "B",
+        "C",
+        "E"
+      ]
+    },
+    "V008": {
+      "denyut": [],
+      "nyala": [
+        "B",
+        "C",
+        "E"
+      ]
+    },
+    "V009": {
+      "denyut": [],
+      "nyala": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    "V010": {
+      "denyut": [
+        "D"
+      ],
+      "nyala": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    "V011": {
+      "denyut": [
+        "E"
+      ],
+      "nyala": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "G"
+      ]
+    },
+    "V012": {
+      "denyut": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "nyala": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ]
+    },
+    "V013": {
+      "denyut": [],
+      "nyala": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ]
+    }
+  },
+  "segmen": "segmen-01",
+  "wash_pertama": {
+    "V015": 0.9
+  },
+  "zoom_override_baris": {
+    "V012": 0.989
+  }
+}

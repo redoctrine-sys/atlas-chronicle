@@ -1,0 +1,797 @@
+{
+ "format": "label_dinamis_detail v2 segmen-04 (L16 rev. 2026-12-09, revisi Opus Berat 1/B2/B4; adaptasi prosedur pilot untuk plan segmen-04)",
+ "shot_plan_sha256": "0bb013585b989c8014216a16743cc1bb068dfeaa26944dbf1c4a404093676d53",
+ "geser_maks_x_tinggi_huruf": 0.5,
+ "cek_format": "label_dinamis.json = JSON list nama kanonik (format yang dibaca cek_label_polity.py); daftar itu = sorted(set(polity entri detail ini)) — diturunkan dari komputasi yang sama, 0 divergen.",
+ "proyeksi": "proj() render_peta_dunia_1204_v4.py via sidecar map-collage/img/base4k.proj.json (K14); koordinat px base 4K (3840x2160)",
+ "font_px_base": 44,
+ "char_w_px_base": 22.9,
+ "label_baked": [
+  "Angevin Empire",
+  "Ayyubid Sultanate",
+  "Byzantine Empire",
+  "Chámpa",
+  "Great Jin",
+  "Khwarezmid Empire",
+  "Sena Dynasty",
+  "Southern Song"
+ ],
+ "jangkar": {
+  "Almohad Caliphate": {
+   "lon": -1.054,
+   "lat": 34.461,
+   "metode": "centroid",
+   "di_dalam_poligon": true,
+   "poligon": "Almohad Caliphate",
+   "snapshot": 1204,
+   "x": 1909.9,
+   "y": 683.4
+  },
+  "County of Champagne": {
+   "lon": 4.355,
+   "lat": 48.65,
+   "metode": "centroid",
+   "di_dalam_poligon": true,
+   "poligon": "County of Champagne",
+   "snapshot": 1204,
+   "x": 1958.8,
+   "y": 521.9
+  },
+  "County of Toulouse": {
+   "lon": 2.486,
+   "lat": 43.833,
+   "metode": "centroid",
+   "di_dalam_poligon": true,
+   "poligon": "County of Toulouse",
+   "snapshot": 1204,
+   "x": 1942.8,
+   "y": 576.2
+  },
+  "Despotate of Epirus": {
+   "lon": 20.707,
+   "lat": 40.188,
+   "metode": "centroid",
+   "di_dalam_poligon": true,
+   "poligon": "Despotate of Epirus",
+   "snapshot": 1206,
+   "x": 2113.8,
+   "y": 617.7
+  },
+  "Empire of Trebizond": {
+   "lon": 36.722,
+   "lat": 41.217,
+   "metode": "centroid-bagian-terbesar",
+   "di_dalam_poligon": true,
+   "poligon": "Empire of Trebizond",
+   "snapshot": 1206,
+   "x": 2261.8,
+   "y": 606.0
+  },
+  "Ghurid Dynasty": {
+   "lon": 69.588,
+   "lat": 29.686,
+   "metode": "centroid",
+   "di_dalam_poligon": true,
+   "poligon": "Ghurid Dynasty",
+   "snapshot": 1204,
+   "x": 2599.8,
+   "y": 738.3
+  },
+  "Holy Roman Empire": {
+   "lon": 9.662,
+   "lat": 48.565,
+   "metode": "centroid",
+   "di_dalam_poligon": true,
+   "poligon": "Holy Roman Empire",
+   "snapshot": 1204,
+   "x": 2006.1,
+   "y": 522.9
+  },
+  "Khmer Empire": {
+   "lon": 103.181,
+   "lat": 15.205,
+   "metode": "centroid",
+   "di_dalam_poligon": true,
+   "poligon": "Khmer Empire",
+   "snapshot": 1204,
+   "x": 2958.2,
+   "y": 905.0
+  },
+  "Kingdom of France": {
+   "lon": 2.855,
+   "lat": 48.27,
+   "metode": "centroid",
+   "di_dalam_poligon": true,
+   "poligon": "Kingdom of France",
+   "snapshot": 1204,
+   "x": 1945.5,
+   "y": 526.2
+  },
+  "Kingdom of Hungary": {
+   "lon": 20.149,
+   "lat": 46.678,
+   "metode": "centroid",
+   "di_dalam_poligon": true,
+   "poligon": "Kingdom of Hungary",
+   "snapshot": 1204,
+   "x": 2101.6,
+   "y": 544.1
+  },
+  "Kingdom of Jerusalem": {
+   "lon": 35.242,
+   "lat": 32.751,
+   "metode": "centroid",
+   "di_dalam_poligon": true,
+   "poligon": "Kingdom of Jerusalem",
+   "snapshot": 1204,
+   "x": 2260.6,
+   "y": 703.1
+  },
+  "Kingdom of Scotland": {
+   "lon": -3.974,
+   "lat": 56.592,
+   "metode": "centroid",
+   "di_dalam_poligon": true,
+   "poligon": "Kingdom of Alba",
+   "snapshot": 1204,
+   "x": 1886.7,
+   "y": 434.7
+  },
+  "Latin Empire": {
+   "lon": 27.421,
+   "lat": 40.418,
+   "metode": "titik-dalam-terdekat-centroid",
+   "di_dalam_poligon": true,
+   "poligon": "Latin Empire",
+   "snapshot": 1206,
+   "x": 2176.3,
+   "y": 615.1
+  },
+  "Nicaean Empire": {
+   "lon": 29.261,
+   "lat": 39.296,
+   "metode": "centroid",
+   "di_dalam_poligon": true,
+   "poligon": "Nicaean Empire",
+   "snapshot": 1206,
+   "x": 2195.0,
+   "y": 627.9
+  },
+  "Papal States": {
+   "lon": 12.713,
+   "lat": 42.047,
+   "metode": "centroid",
+   "di_dalam_poligon": true,
+   "poligon": "Papal States",
+   "snapshot": 1204,
+   "x": 2037.8,
+   "y": 596.5
+  },
+  "Republic of Pisa": {
+   "lon": 10.4,
+   "lat": 43.72,
+   "metode": "kota-Pisa",
+   "di_dalam_poligon": true,
+   "poligon": "Republic of Pisa",
+   "snapshot": 1204,
+   "x": 2015.4,
+   "y": 577.5
+  },
+  "Republic of Venice": {
+   "lon": 12.32,
+   "lat": 45.5,
+   "metode": "titik-dalam-terdekat-Venice",
+   "di_dalam_poligon": true,
+   "poligon": "Republic of Venice",
+   "snapshot": 1204,
+   "x": 2031.9,
+   "y": 557.3
+  },
+  "Second Bulgarian Empire": {
+   "lon": 24.525,
+   "lat": 43.276,
+   "metode": "centroid",
+   "di_dalam_poligon": true,
+   "poligon": "Second Bulgarian Empire",
+   "snapshot": 1204,
+   "x": 2145.6,
+   "y": 582.5
+  },
+  "Western Xia": {
+   "lon": 103.445,
+   "lat": 39.944,
+   "metode": "centroid",
+   "di_dalam_poligon": true,
+   "poligon": "Western Xia",
+   "snapshot": 1204,
+   "x": 2889.5,
+   "y": 620.5
+  }
+ },
+ "entri": [
+  {
+   "shot": "SH001",
+   "polity": "Mongols",
+   "slug": "mongol-empire",
+   "label": "Mongols",
+   "tampil": true,
+   "lon": null,
+   "lat": null,
+   "x": 2892.2,
+   "y": 530.9,
+   "x_centroid": 2892.2,
+   "y_centroid": 530.9,
+   "sumber": [
+    "label_tambahan plan"
+   ],
+   "posisi_metode": "jangkar label baked + spec override",
+   "digeser_px": null,
+   "leader_line": true,
+   "pusat_di_poligon": true,
+   "spec_x": 2892.2,
+   "spec_y": 455.0,
+   "override_alasan": "Wash Mongol beat Kereit 1203: label 'Mongols' (bukan Mongol Empire, penahan Opus S4 v1); jangkar centroid Cliopatria 1206, spec utara jangkar."
+  },
+  {
+   "shot": "SH002",
+   "polity": "Mongols",
+   "slug": "mongol-empire",
+   "label": "Mongols",
+   "tampil": true,
+   "lon": null,
+   "lat": null,
+   "x": 2892.2,
+   "y": 530.9,
+   "x_centroid": 2892.2,
+   "y_centroid": 530.9,
+   "sumber": [
+    "label_tambahan plan"
+   ],
+   "posisi_metode": "jangkar label baked + spec override",
+   "digeser_px": null,
+   "leader_line": true,
+   "pusat_di_poligon": true,
+   "spec_x": 2892.2,
+   "spec_y": 455.0,
+   "override_alasan": "Wash Mongol beat Kereit 1203: label 'Mongols' (bukan Mongol Empire, penahan Opus S4 v1); jangkar centroid Cliopatria 1206, spec utara jangkar."
+  },
+  {
+   "shot": "SH003",
+   "polity": "Mongols",
+   "slug": "mongol-empire",
+   "label": "Mongols",
+   "tampil": true,
+   "lon": null,
+   "lat": null,
+   "x": 2892.2,
+   "y": 530.9,
+   "x_centroid": 2892.2,
+   "y_centroid": 530.9,
+   "sumber": [
+    "label_tambahan plan"
+   ],
+   "posisi_metode": "jangkar label baked + spec override",
+   "digeser_px": null,
+   "leader_line": true,
+   "pusat_di_poligon": true,
+   "spec_x": 2892.2,
+   "spec_y": 455.0,
+   "override_alasan": "Wash Mongol beat Kereit 1203: label 'Mongols' (bukan Mongol Empire, penahan Opus S4 v1); jangkar centroid Cliopatria 1206, spec utara jangkar."
+  },
+  {
+   "shot": "SH004",
+   "polity": "Kingdom of France",
+   "slug": "kingdom-of-france",
+   "label": "France",
+   "tampil": true,
+   "snapshot": 1204,
+   "polity_geo": "Kingdom of France",
+   "lon": 2.855,
+   "lat": 48.27,
+   "x": 1945.5,
+   "y": 504.2,
+   "x_centroid": 1945.5,
+   "y_centroid": 526.2,
+   "sumber": [
+    "polity_aktif",
+    "shot.subtitle.cues[0].teks[1]",
+    "shot.teks"
+   ],
+   "posisi_metode": "centroid",
+   "digeser_px": {
+    "dx_px": 0.0,
+    "dy_px": -22.0
+   },
+   "leader_line": false,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH005",
+   "polity": "Kingdom of France",
+   "slug": "kingdom-of-france",
+   "label": "France",
+   "tampil": true,
+   "snapshot": 1204,
+   "polity_geo": "Kingdom of France",
+   "lon": 2.855,
+   "lat": 48.27,
+   "x": 1945.5,
+   "y": 504.2,
+   "x_centroid": 1945.5,
+   "y_centroid": 526.2,
+   "sumber": [
+    "polity_aktif"
+   ],
+   "posisi_metode": "centroid",
+   "digeser_px": {
+    "dx_px": 0.0,
+    "dy_px": -22.0
+   },
+   "leader_line": false,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH006",
+   "polity": "Kingdom of France",
+   "slug": "kingdom-of-france",
+   "label": "France",
+   "tampil": true,
+   "snapshot": 1204,
+   "polity_geo": "Kingdom of France",
+   "lon": 2.855,
+   "lat": 48.27,
+   "x": 1945.5,
+   "y": 504.2,
+   "x_centroid": 1945.5,
+   "y_centroid": 526.2,
+   "sumber": [
+    "polity_aktif"
+   ],
+   "posisi_metode": "centroid",
+   "digeser_px": {
+    "dx_px": 0.0,
+    "dy_px": -22.0
+   },
+   "leader_line": false,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH007",
+   "polity": "Kingdom of France",
+   "slug": "kingdom-of-france",
+   "label": "France",
+   "tampil": true,
+   "snapshot": 1204,
+   "polity_geo": "Kingdom of France",
+   "lon": 2.855,
+   "lat": 48.27,
+   "x": 1945.5,
+   "y": 504.2,
+   "x_centroid": 1945.5,
+   "y_centroid": 526.2,
+   "sumber": [
+    "polity_aktif"
+   ],
+   "posisi_metode": "centroid",
+   "digeser_px": {
+    "dx_px": 0.0,
+    "dy_px": -22.0
+   },
+   "leader_line": false,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH008",
+   "polity": "Kingdom of France",
+   "slug": "kingdom-of-france",
+   "label": "France",
+   "tampil": true,
+   "snapshot": 1204,
+   "polity_geo": "Kingdom of France",
+   "lon": 2.855,
+   "lat": 48.27,
+   "x": 1945.5,
+   "y": 504.2,
+   "x_centroid": 1945.5,
+   "y_centroid": 526.2,
+   "sumber": [
+    "polity_aktif"
+   ],
+   "posisi_metode": "centroid",
+   "digeser_px": {
+    "dx_px": 0.0,
+    "dy_px": -22.0
+   },
+   "leader_line": false,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH009",
+   "polity": "Kingdom of France",
+   "slug": "kingdom-of-france",
+   "label": "France",
+   "tampil": true,
+   "snapshot": 1204,
+   "polity_geo": "Kingdom of France",
+   "lon": 2.855,
+   "lat": 48.27,
+   "x": 1945.5,
+   "y": 504.2,
+   "x_centroid": 1945.5,
+   "y_centroid": 526.2,
+   "sumber": [
+    "polity_aktif"
+   ],
+   "posisi_metode": "centroid",
+   "digeser_px": {
+    "dx_px": 0.0,
+    "dy_px": -22.0
+   },
+   "leader_line": false,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH010",
+   "polity": "Republic of Venice",
+   "slug": "republic-of-venice",
+   "label": "Venice",
+   "tampil": true,
+   "snapshot": 1204,
+   "polity_geo": "Republic of Venice",
+   "lon": 12.32,
+   "lat": 45.5,
+   "x": 2031.9,
+   "y": 557.3,
+   "x_centroid": 2031.9,
+   "y_centroid": 557.3,
+   "sumber": [
+    "polity_aktif"
+   ],
+   "posisi_metode": "titik-dalam-terdekat-Venice",
+   "digeser_px": null,
+   "leader_line": true,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH011",
+   "polity": "Republic of Venice",
+   "slug": "republic-of-venice",
+   "label": "Venice",
+   "tampil": true,
+   "snapshot": 1204,
+   "polity_geo": "Republic of Venice",
+   "lon": 12.32,
+   "lat": 45.5,
+   "x": 2031.9,
+   "y": 557.3,
+   "x_centroid": 2031.9,
+   "y_centroid": 557.3,
+   "sumber": [
+    "polity_aktif"
+   ],
+   "posisi_metode": "titik-dalam-terdekat-Venice",
+   "digeser_px": null,
+   "leader_line": true,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH012",
+   "polity": "Republic of Venice",
+   "slug": "republic-of-venice",
+   "label": "Venice",
+   "tampil": true,
+   "snapshot": 1204,
+   "polity_geo": "Republic of Venice",
+   "lon": 12.32,
+   "lat": 45.5,
+   "x": 2031.9,
+   "y": 557.3,
+   "x_centroid": 2031.9,
+   "y_centroid": 557.3,
+   "sumber": [
+    "polity_aktif"
+   ],
+   "posisi_metode": "titik-dalam-terdekat-Venice",
+   "digeser_px": null,
+   "leader_line": true,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH013",
+   "polity": "Republic of Venice",
+   "slug": "republic-of-venice",
+   "label": "Venice",
+   "tampil": true,
+   "snapshot": 1204,
+   "polity_geo": "Republic of Venice",
+   "lon": 12.32,
+   "lat": 45.5,
+   "x": 2031.9,
+   "y": 557.3,
+   "x_centroid": 2031.9,
+   "y_centroid": 557.3,
+   "sumber": [
+    "polity_aktif",
+    "shot.mt.marker[0].lokasi"
+   ],
+   "posisi_metode": "titik-dalam-terdekat-Venice",
+   "digeser_px": null,
+   "leader_line": true,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH014",
+   "polity": "Republic of Venice",
+   "slug": "republic-of-venice",
+   "label": "Venice",
+   "tampil": true,
+   "snapshot": 1204,
+   "polity_geo": "Republic of Venice",
+   "lon": 12.32,
+   "lat": 45.5,
+   "x": 2031.9,
+   "y": 557.3,
+   "x_centroid": 2031.9,
+   "y_centroid": 557.3,
+   "sumber": [
+    "polity_aktif",
+    "shot.mt.marker[0].lokasi"
+   ],
+   "posisi_metode": "titik-dalam-terdekat-Venice",
+   "digeser_px": null,
+   "leader_line": true,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH015",
+   "polity": "Republic of Venice",
+   "slug": "republic-of-venice",
+   "label": "Venice",
+   "tampil": true,
+   "snapshot": 1204,
+   "polity_geo": "Republic of Venice",
+   "lon": 12.32,
+   "lat": 45.5,
+   "x": 2031.9,
+   "y": 557.3,
+   "x_centroid": 2031.9,
+   "y_centroid": 557.3,
+   "sumber": [
+    "polity_aktif",
+    "shot.mt.marker[0].lokasi"
+   ],
+   "posisi_metode": "titik-dalam-terdekat-Venice",
+   "digeser_px": null,
+   "leader_line": true,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH016",
+   "polity": "Republic of Venice",
+   "slug": "republic-of-venice",
+   "label": "Venice",
+   "tampil": true,
+   "snapshot": 1204,
+   "polity_geo": "Republic of Venice",
+   "lon": 12.32,
+   "lat": 45.5,
+   "x": 2031.9,
+   "y": 557.3,
+   "x_centroid": 2031.9,
+   "y_centroid": 557.3,
+   "sumber": [
+    "polity_aktif",
+    "shot.mt.marker_lampau[0].lokasi"
+   ],
+   "posisi_metode": "titik-dalam-terdekat-Venice",
+   "digeser_px": null,
+   "leader_line": true,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH017",
+   "polity": "Republic of Venice",
+   "slug": "republic-of-venice",
+   "label": "Venice",
+   "tampil": true,
+   "snapshot": 1204,
+   "polity_geo": "Republic of Venice",
+   "lon": 12.32,
+   "lat": 45.5,
+   "x": 2031.9,
+   "y": 557.3,
+   "x_centroid": 2031.9,
+   "y_centroid": 557.3,
+   "sumber": [
+    "polity_aktif",
+    "shot.mt.marker_lampau[1].lokasi"
+   ],
+   "posisi_metode": "titik-dalam-terdekat-Venice",
+   "digeser_px": null,
+   "leader_line": true,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH018",
+   "polity": "Republic of Venice",
+   "slug": "republic-of-venice",
+   "label": "Venice",
+   "tampil": true,
+   "snapshot": 1204,
+   "polity_geo": "Republic of Venice",
+   "lon": 12.32,
+   "lat": 45.5,
+   "x": 2031.9,
+   "y": 557.3,
+   "x_centroid": 2031.9,
+   "y_centroid": 557.3,
+   "sumber": [
+    "polity_aktif",
+    "shot.mt.marker_lampau[2].lokasi"
+   ],
+   "posisi_metode": "titik-dalam-terdekat-Venice",
+   "digeser_px": null,
+   "leader_line": true,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH019",
+   "polity": "Republic of Venice",
+   "slug": "republic-of-venice",
+   "label": "Venice",
+   "tampil": true,
+   "snapshot": 1204,
+   "polity_geo": "Republic of Venice",
+   "lon": 12.32,
+   "lat": 45.5,
+   "x": 2031.9,
+   "y": 557.3,
+   "x_centroid": 2031.9,
+   "y_centroid": 557.3,
+   "sumber": [
+    "polity_aktif",
+    "shot.mt.marker_lampau[3].lokasi"
+   ],
+   "posisi_metode": "titik-dalam-terdekat-Venice",
+   "digeser_px": null,
+   "leader_line": true,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH020",
+   "polity": "Republic of Venice",
+   "slug": "republic-of-venice",
+   "label": "Venice",
+   "tampil": true,
+   "snapshot": 1204,
+   "polity_geo": "Republic of Venice",
+   "lon": 12.32,
+   "lat": 45.5,
+   "x": 2031.9,
+   "y": 557.3,
+   "x_centroid": 2031.9,
+   "y_centroid": 557.3,
+   "sumber": [
+    "polity_aktif",
+    "shot.mt.marker_lampau[4].lokasi"
+   ],
+   "posisi_metode": "titik-dalam-terdekat-Venice",
+   "digeser_px": null,
+   "leader_line": true,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH021",
+   "polity": "Republic of Venice",
+   "slug": "republic-of-venice",
+   "label": "Venice",
+   "tampil": true,
+   "snapshot": 1204,
+   "polity_geo": "Republic of Venice",
+   "lon": 12.32,
+   "lat": 45.5,
+   "x": 2031.9,
+   "y": 557.3,
+   "x_centroid": 2031.9,
+   "y_centroid": 557.3,
+   "sumber": [
+    "polity_aktif",
+    "shot.mt.marker_lampau[5].lokasi"
+   ],
+   "posisi_metode": "titik-dalam-terdekat-Venice",
+   "digeser_px": null,
+   "leader_line": true,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH022",
+   "polity": "Republic of Venice",
+   "slug": "republic-of-venice",
+   "label": "Venice",
+   "tampil": true,
+   "snapshot": 1204,
+   "polity_geo": "Republic of Venice",
+   "lon": 12.32,
+   "lat": 45.5,
+   "x": 2031.9,
+   "y": 557.3,
+   "x_centroid": 2031.9,
+   "y_centroid": 557.3,
+   "sumber": [
+    "polity_aktif",
+    "shot.mt.marker_lampau[5].lokasi"
+   ],
+   "posisi_metode": "titik-dalam-terdekat-Venice",
+   "digeser_px": null,
+   "leader_line": true,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH023",
+   "polity": "Republic of Venice",
+   "slug": "republic-of-venice",
+   "label": "Venice",
+   "tampil": true,
+   "snapshot": 1204,
+   "polity_geo": "Republic of Venice",
+   "lon": 12.32,
+   "lat": 45.5,
+   "x": 2031.9,
+   "y": 557.3,
+   "x_centroid": 2031.9,
+   "y_centroid": 557.3,
+   "sumber": [
+    "shot.mt.marker_lampau[6].lokasi"
+   ],
+   "posisi_metode": "titik-dalam-terdekat-Venice",
+   "digeser_px": null,
+   "leader_line": true,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH024",
+   "polity": "Kingdom of Jerusalem",
+   "slug": "kingdom-of-jerusalem",
+   "label": "Kingdom of Jerusalem",
+   "tampil": true,
+   "snapshot": 1204,
+   "polity_geo": "Kingdom of Jerusalem",
+   "lon": 35.242,
+   "lat": 32.751,
+   "x": 2260.6,
+   "y": 703.1,
+   "x_centroid": 2260.6,
+   "y_centroid": 703.1,
+   "sumber": [
+    "shot.subtitle.cues[1].teks[0]",
+    "shot.teks"
+   ],
+   "posisi_metode": "centroid",
+   "digeser_px": null,
+   "leader_line": false,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH024",
+   "polity": "Republic of Venice",
+   "slug": "republic-of-venice",
+   "label": "Venice",
+   "tampil": true,
+   "snapshot": 1204,
+   "polity_geo": "Republic of Venice",
+   "lon": 12.32,
+   "lat": 45.5,
+   "x": 2031.9,
+   "y": 557.3,
+   "x_centroid": 2031.9,
+   "y_centroid": 557.3,
+   "sumber": [
+    "shot.mt.marker_lampau[6].lokasi"
+   ],
+   "posisi_metode": "titik-dalam-terdekat-Venice",
+   "digeser_px": null,
+   "leader_line": true,
+   "pusat_di_poligon": true
+  }
+ ]
+}

@@ -1,0 +1,568 @@
+{
+ "format": "label_dinamis_detail v2 segmen-03 (L16 rev. 2026-12-09, revisi Opus Berat 1/B2/B4; adaptasi prosedur pilot untuk plan segmen-03)",
+ "shot_plan_sha256": "0682bf7dfff577a7f12e601c67b4e8185b31f49ec330388c685c46c16f02a127",
+ "geser_maks_x_tinggi_huruf": 0.5,
+ "cek_format": "label_dinamis.json = JSON list nama kanonik (format yang dibaca cek_label_polity.py); daftar itu = sorted(set(polity entri detail ini)) — diturunkan dari komputasi yang sama, 0 divergen.",
+ "proyeksi": "proj() render_peta_dunia_1204_v4.py via sidecar map-collage/img/base4k.proj.json (K14); koordinat px base 4K (3840x2160)",
+ "font_px_base": 44,
+ "char_w_px_base": 22.9,
+ "label_baked": [
+  "Angevin Empire",
+  "Ayyubid Sultanate",
+  "Byzantine Empire",
+  "Chámpa",
+  "Great Jin",
+  "Khwarezmid Empire",
+  "Sena Dynasty",
+  "Southern Song"
+ ],
+ "jangkar": {
+  "Almohad Caliphate": {
+   "lon": -1.054,
+   "lat": 34.461,
+   "metode": "centroid",
+   "di_dalam_poligon": true,
+   "poligon": "Almohad Caliphate",
+   "x": 1909.9,
+   "y": 683.4
+  },
+  "County of Champagne": {
+   "lon": 4.355,
+   "lat": 48.65,
+   "metode": "centroid",
+   "di_dalam_poligon": true,
+   "poligon": "County of Champagne",
+   "x": 1958.8,
+   "y": 521.9
+  },
+  "County of Toulouse": {
+   "lon": 2.486,
+   "lat": 43.833,
+   "metode": "centroid",
+   "di_dalam_poligon": true,
+   "poligon": "County of Toulouse",
+   "x": 1942.8,
+   "y": 576.2
+  },
+  "Despotate of Epirus": {
+   "lon": 20.98,
+   "lat": 39.15,
+   "metode": "kota-Arta",
+   "di_dalam_poligon_induk": true,
+   "poligon": "Byzantine Empire (M1, tanpa poligon sendiri 1204)",
+   "x": 2117.3,
+   "y": 629.6
+  },
+  "Empire of Trebizond": {
+   "lon": 39.67,
+   "lat": 40.95,
+   "metode": "titik-dalam-terdekat-Trebizond",
+   "di_dalam_poligon_induk": true,
+   "poligon": "Byzantine Empire (M1, tanpa poligon sendiri 1204)",
+   "x": 2289.7,
+   "y": 609.0
+  },
+  "Ghurid Dynasty": {
+   "lon": 69.588,
+   "lat": 29.686,
+   "metode": "centroid",
+   "di_dalam_poligon": true,
+   "poligon": "Ghurid Dynasty",
+   "x": 2599.8,
+   "y": 738.3
+  },
+  "Holy Roman Empire": {
+   "lon": 9.662,
+   "lat": 48.565,
+   "metode": "centroid",
+   "di_dalam_poligon": true,
+   "poligon": "Holy Roman Empire",
+   "x": 2006.1,
+   "y": 522.9
+  },
+  "Khmer Empire": {
+   "lon": 103.181,
+   "lat": 15.205,
+   "metode": "centroid",
+   "di_dalam_poligon": true,
+   "poligon": "Khmer Empire",
+   "x": 2958.2,
+   "y": 905.0
+  },
+  "Kingdom of France": {
+   "lon": 2.855,
+   "lat": 48.27,
+   "metode": "centroid",
+   "di_dalam_poligon": true,
+   "poligon": "Kingdom of France",
+   "x": 1945.5,
+   "y": 526.2
+  },
+  "Kingdom of Hungary": {
+   "lon": 20.149,
+   "lat": 46.678,
+   "metode": "centroid",
+   "di_dalam_poligon": true,
+   "poligon": "Kingdom of Hungary",
+   "x": 2101.6,
+   "y": 544.1
+  },
+  "Kingdom of Jerusalem": {
+   "lon": 35.242,
+   "lat": 32.751,
+   "metode": "centroid",
+   "di_dalam_poligon": true,
+   "poligon": "Kingdom of Jerusalem",
+   "x": 2260.6,
+   "y": 703.1
+  },
+  "Kingdom of Scotland": {
+   "lon": -3.974,
+   "lat": 56.592,
+   "metode": "centroid",
+   "di_dalam_poligon": true,
+   "poligon": "Kingdom of Alba",
+   "x": 1886.7,
+   "y": 434.7
+  },
+  "Latin Empire": {
+   "lon": 28.98,
+   "lat": 41.11,
+   "metode": "titik-dalam-terdekat-Constantinople",
+   "di_dalam_poligon_induk": true,
+   "poligon": "Byzantine Empire (M1, tanpa poligon sendiri 1204)",
+   "x": 2189.9,
+   "y": 607.2
+  },
+  "Nicaean Empire": {
+   "lon": 29.72,
+   "lat": 40.43,
+   "metode": "kota-Nicaea",
+   "di_dalam_poligon_induk": true,
+   "poligon": "Byzantine Empire (M1, tanpa poligon sendiri 1204)",
+   "x": 2197.8,
+   "y": 614.9
+  },
+  "Papal States": {
+   "lon": 12.713,
+   "lat": 42.047,
+   "metode": "centroid",
+   "di_dalam_poligon": true,
+   "poligon": "Papal States",
+   "x": 2037.8,
+   "y": 596.5
+  },
+  "Republic of Pisa": {
+   "lon": 10.4,
+   "lat": 43.72,
+   "metode": "kota-Pisa",
+   "di_dalam_poligon": true,
+   "poligon": "Republic of Pisa",
+   "x": 2015.4,
+   "y": 577.5
+  },
+  "Republic of Venice": {
+   "lon": 12.32,
+   "lat": 45.5,
+   "metode": "titik-dalam-terdekat-Venice",
+   "di_dalam_poligon": true,
+   "poligon": "Republic of Venice",
+   "x": 2031.9,
+   "y": 557.3
+  },
+  "Second Bulgarian Empire": {
+   "lon": 24.525,
+   "lat": 43.276,
+   "metode": "centroid",
+   "di_dalam_poligon": true,
+   "poligon": "Second Bulgarian Empire",
+   "x": 2145.6,
+   "y": 582.5
+  },
+  "Western Xia": {
+   "lon": 103.445,
+   "lat": 39.944,
+   "metode": "centroid",
+   "di_dalam_poligon": true,
+   "poligon": "Western Xia",
+   "x": 2889.5,
+   "y": 620.5
+  }
+ },
+ "entri": [
+  {
+   "shot": "SH007",
+   "polity": "Almohad Caliphate",
+   "slug": "almohad-caliphate",
+   "label": "Almohad",
+   "tampil": true,
+   "lon": -1.054,
+   "lat": 34.461,
+   "x": 1909.9,
+   "y": 683.4,
+   "x_centroid": 1909.9,
+   "y_centroid": 683.4,
+   "sumber": [
+    "polity_aktif"
+   ],
+   "posisi_metode": "centroid",
+   "digeser_px": null,
+   "leader_line": false,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH007",
+   "polity": "Republic of Pisa",
+   "slug": "republic-of-pisa",
+   "label": "Pisa",
+   "tampil": true,
+   "lon": 10.4,
+   "lat": 43.72,
+   "x": 2015.4,
+   "y": 577.5,
+   "x_centroid": 2015.4,
+   "y_centroid": 577.5,
+   "sumber": [
+    "shot.subtitle.cues[0].teks[0]",
+    "shot.teks"
+   ],
+   "posisi_metode": "kota-Pisa",
+   "digeser_px": null,
+   "leader_line": true,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH008",
+   "polity": "Almohad Caliphate",
+   "slug": "almohad-caliphate",
+   "label": "Almohad",
+   "tampil": true,
+   "lon": -1.054,
+   "lat": 34.461,
+   "x": 1909.9,
+   "y": 683.4,
+   "x_centroid": 1909.9,
+   "y_centroid": 683.4,
+   "sumber": [
+    "polity_aktif"
+   ],
+   "posisi_metode": "centroid",
+   "digeser_px": null,
+   "leader_line": false,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH009",
+   "polity": "Almohad Caliphate",
+   "slug": "almohad-caliphate",
+   "label": "Almohad",
+   "tampil": true,
+   "lon": -1.054,
+   "lat": 34.461,
+   "x": 1909.9,
+   "y": 683.4,
+   "x_centroid": 1909.9,
+   "y_centroid": 683.4,
+   "sumber": [
+    "polity_aktif"
+   ],
+   "posisi_metode": "centroid",
+   "digeser_px": null,
+   "leader_line": false,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH010",
+   "polity": "Almohad Caliphate",
+   "slug": "almohad-caliphate",
+   "label": "Almohad",
+   "tampil": true,
+   "lon": -1.054,
+   "lat": 34.461,
+   "x": 1909.9,
+   "y": 683.4,
+   "x_centroid": 1909.9,
+   "y_centroid": 683.4,
+   "sumber": [
+    "polity_aktif"
+   ],
+   "posisi_metode": "centroid",
+   "digeser_px": null,
+   "leader_line": false,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH011",
+   "polity": "Almohad Caliphate",
+   "slug": "almohad-caliphate",
+   "label": "Almohad",
+   "tampil": true,
+   "lon": -1.054,
+   "lat": 34.461,
+   "x": 1909.9,
+   "y": 683.4,
+   "x_centroid": 1909.9,
+   "y_centroid": 683.4,
+   "sumber": [
+    "polity_aktif"
+   ],
+   "posisi_metode": "centroid",
+   "digeser_px": null,
+   "leader_line": false,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH012",
+   "polity": "Kingdom of Jerusalem",
+   "slug": "kingdom-of-jerusalem",
+   "label": "Kingdom of Jerusalem",
+   "tampil": true,
+   "lon": 35.242,
+   "lat": 32.751,
+   "x": 2260.6,
+   "y": 703.1,
+   "x_centroid": 2260.6,
+   "y_centroid": 703.1,
+   "sumber": [
+    "polity_aktif"
+   ],
+   "posisi_metode": "centroid",
+   "digeser_px": null,
+   "leader_line": false,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH013",
+   "polity": "Kingdom of Jerusalem",
+   "slug": "kingdom-of-jerusalem",
+   "label": "Kingdom of Jerusalem",
+   "tampil": true,
+   "lon": 35.242,
+   "lat": 32.751,
+   "x": 2260.6,
+   "y": 703.1,
+   "x_centroid": 2260.6,
+   "y_centroid": 703.1,
+   "sumber": [
+    "polity_aktif"
+   ],
+   "posisi_metode": "centroid",
+   "digeser_px": null,
+   "leader_line": false,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH014",
+   "polity": "Kingdom of Jerusalem",
+   "slug": "kingdom-of-jerusalem",
+   "label": "Kingdom of Jerusalem",
+   "tampil": true,
+   "lon": 35.242,
+   "lat": 32.751,
+   "x": 2260.6,
+   "y": 703.1,
+   "x_centroid": 2260.6,
+   "y_centroid": 703.1,
+   "sumber": [
+    "polity_aktif"
+   ],
+   "posisi_metode": "centroid",
+   "digeser_px": null,
+   "leader_line": false,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH015",
+   "polity": "Kingdom of Jerusalem",
+   "slug": "kingdom-of-jerusalem",
+   "label": "Kingdom of Jerusalem",
+   "tampil": true,
+   "lon": 35.242,
+   "lat": 32.751,
+   "x": 2260.6,
+   "y": 703.1,
+   "x_centroid": 2260.6,
+   "y_centroid": 703.1,
+   "sumber": [
+    "polity_aktif"
+   ],
+   "posisi_metode": "centroid",
+   "digeser_px": null,
+   "leader_line": false,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH016",
+   "polity": "Ghurid Dynasty",
+   "slug": "ghurid-dynasty",
+   "label": "Ghurid",
+   "tampil": true,
+   "lon": 69.588,
+   "lat": 29.686,
+   "x": 2599.8,
+   "y": 738.3,
+   "x_centroid": 2599.8,
+   "y_centroid": 738.3,
+   "sumber": [
+    "polity_aktif"
+   ],
+   "posisi_metode": "centroid",
+   "digeser_px": null,
+   "leader_line": false,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH017",
+   "polity": "Ghurid Dynasty",
+   "slug": "ghurid-dynasty",
+   "label": "Ghurid",
+   "tampil": true,
+   "lon": 69.588,
+   "lat": 29.686,
+   "x": 2599.8,
+   "y": 738.3,
+   "x_centroid": 2599.8,
+   "y_centroid": 738.3,
+   "sumber": [
+    "polity_aktif"
+   ],
+   "posisi_metode": "centroid",
+   "digeser_px": null,
+   "leader_line": false,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH018",
+   "polity": "Ghurid Dynasty",
+   "slug": "ghurid-dynasty",
+   "label": "Ghurid",
+   "tampil": true,
+   "lon": 69.588,
+   "lat": 29.686,
+   "x": 2599.8,
+   "y": 738.3,
+   "x_centroid": 2599.8,
+   "y_centroid": 738.3,
+   "sumber": [
+    "polity_aktif"
+   ],
+   "posisi_metode": "centroid",
+   "digeser_px": null,
+   "leader_line": false,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH019",
+   "polity": "Ghurid Dynasty",
+   "slug": "ghurid-dynasty",
+   "label": "Ghurid",
+   "tampil": true,
+   "lon": 69.588,
+   "lat": 29.686,
+   "x": 2599.8,
+   "y": 738.3,
+   "x_centroid": 2599.8,
+   "y_centroid": 738.3,
+   "sumber": [
+    "polity_aktif"
+   ],
+   "posisi_metode": "centroid",
+   "digeser_px": null,
+   "leader_line": false,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH020",
+   "polity": "Ghurid Dynasty",
+   "slug": "ghurid-dynasty",
+   "label": "Ghurid",
+   "tampil": true,
+   "lon": 69.588,
+   "lat": 29.686,
+   "x": 2599.8,
+   "y": 738.3,
+   "x_centroid": 2599.8,
+   "y_centroid": 738.3,
+   "sumber": [
+    "polity_aktif"
+   ],
+   "posisi_metode": "centroid",
+   "digeser_px": null,
+   "leader_line": false,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH021",
+   "polity": "Khmer Empire",
+   "slug": "khmer-empire",
+   "label": "Khmer",
+   "tampil": true,
+   "lon": 103.181,
+   "lat": 15.205,
+   "x": 2947.2,
+   "y": 905.0,
+   "x_centroid": 2958.2,
+   "y_centroid": 905.0,
+   "sumber": [
+    "shot.event.panel.teks",
+    "shot.mt.panel.teks",
+    "teks-panel ev_035.teks"
+   ],
+   "posisi_metode": "centroid",
+   "digeser_px": {
+    "dx_px": -11.0,
+    "dy_px": 0.0
+   },
+   "leader_line": false,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH022",
+   "polity": "Khmer Empire",
+   "slug": "khmer-empire",
+   "label": "Khmer",
+   "tampil": true,
+   "lon": 103.181,
+   "lat": 15.205,
+   "x": 2947.2,
+   "y": 905.0,
+   "x_centroid": 2958.2,
+   "y_centroid": 905.0,
+   "sumber": [
+    "shot.subtitle.cues[0].teks[2]",
+    "shot.teks"
+   ],
+   "posisi_metode": "centroid",
+   "digeser_px": {
+    "dx_px": -11.0,
+    "dy_px": 0.0
+   },
+   "leader_line": false,
+   "pusat_di_poligon": true
+  },
+  {
+   "shot": "SH023",
+   "polity": "Khmer Empire",
+   "slug": "khmer-empire",
+   "label": "Khmer",
+   "tampil": true,
+   "lon": 103.181,
+   "lat": 15.205,
+   "x": 2947.2,
+   "y": 905.0,
+   "x_centroid": 2958.2,
+   "y_centroid": 905.0,
+   "sumber": [
+    "shot.subtitle.cues[0].teks[0]",
+    "shot.teks"
+   ],
+   "posisi_metode": "centroid",
+   "digeser_px": {
+    "dx_px": -11.0,
+    "dy_px": 0.0
+   },
+   "leader_line": false,
+   "pusat_di_poligon": true
+  }
+ ]
+}

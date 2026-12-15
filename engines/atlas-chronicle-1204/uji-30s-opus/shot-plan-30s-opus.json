@@ -1,0 +1,610 @@
+{
+ "format": "map-timeline",
+ "versi_rencana": "uji-30s-opus-1",
+ "versi_skema": 2,
+ "catatan": "Uji 30 dtk V001-V004 (cold open v3.4.3). Dibangun oleh skrip/bangun_plan_30s.py.",
+ "naskah": {
+  "berkas": "produksi-1204/vo/uji-30s-kowalski/naskah-fragmen-v001-v004.md",
+  "sha256": "a3d6e2cf2768d6b82520a36d4065503a16bf73bfee33c946dd89e5098e8b59f0",
+  "baris": [
+   "V001",
+   "V002",
+   "V003",
+   "V004"
+  ]
+ },
+ "vo_manifest": {
+  "berkas": "produksi-1204/vo/uji-30s-kowalski/vo-manifest.json",
+  "sha256": "0956423ddebd4b85eebe858588793a6554be631187e9116cb5fecbfd27f330f3"
+ },
+ "format_episode": "produksi-1204/format/v6.5.json",
+ "fps": 30,
+ "target_durasi": 30.0,
+ "durasi_bicara_dtk": 27.342,
+ "jeda_antar_baris_dtk": 0.637,
+ "faktor_jeda": null,
+ "rentang_bab": {
+  "0": [
+   0.0,
+   30.0
+  ]
+ },
+ "perangkat": [
+  "rel-v6.5",
+  "kartu-kiri-atas",
+  "anchor-konstantinopel"
+ ],
+ "tag_tanpa_vo": [],
+ "shots": [
+  {
+   "id": "V001",
+   "baris": [
+    "V001"
+   ],
+   "bab": 0,
+   "t_mulai_s": 0.0,
+   "t_selesai_s": 8.342,
+   "durasi": 8.342,
+   "wav": "vo/uji-30s-kowalski/V001.wav",
+   "wav_sha256": "75efd3a2f6f70071274070dc283daa24723664d0db13cfea23da8b96802e8fbd",
+   "durasi_wav_dtk": 7.705,
+   "onset_s": 0.1,
+   "onset_metode": "ffmpeg silencedetect -45 dB d=0,05 (onset-terukur.json)",
+   "jeda_pra_vo_dtk": 0,
+   "jeda_alasan": null,
+   "kelas": "ILUSTRASI-GENERATE+PETA",
+   "rute": "generate",
+   "metode": "PETA-V4+GEMINI-GENERATE",
+   "pengeksekusi": "skrip-renderer (peta) / kowalski-browser (still)",
+   "aset_ref": "still/uji-30s-kowalski/s01-v001-kapal-di-tembok.png",
+   "klaim_narasi": "12 Apr 1204: kapal Venesia didorong angin utara ke tembok laut Konstantinopel.",
+   "bukti_visual": "peta Z1->Z2 ke Konstantinopel, wash Bizantium, still s01 kapal di tembok",
+   "benda_bergerak_utama": "kamera peta + Ken Burns still",
+   "gerak": "kamera",
+   "peran_ritme": "biasa",
+   "subtitle": {
+    "cues": [
+     {
+      "mulai_s": 0.1,
+      "selesai_s": 2.337,
+      "teks": [
+       "April the twelfth, 1204."
+      ],
+      "batas": "jeda-terukur"
+     },
+     {
+      "mulai_s": 2.886,
+      "selesai_s": 7.705,
+      "teks": [
+       "A north wind drove the Venetian ships",
+       "against the walls of Constantinople."
+      ],
+      "batas": "akhir-suara"
+     }
+    ]
+   },
+   "event": {
+    "id": "ev_v001",
+    "direktori": null,
+    "keluarga": "A",
+    "mode": "panel",
+    "baris": "V001",
+    "sumber_baris": "V001",
+    "tanggal_sumber": "naskah-v3.4.3:V001",
+    "tanggal_presisi": "hari",
+    "ticker": "April 1204",
+    "offset_s": 1.2,
+    "offset_sumber": "S7: wash pertama Bizantium 0,9 dtk + 0,15 selesai sebelum panel",
+    "pendamping_dari": null,
+    "polity_pihak": [
+     "republic-of-venice",
+     "byzantine-empire"
+    ],
+    "rel": {
+     "tanggal": "12 Apr 1204",
+     "teks": "Sea-wall assault",
+     "keluarga": "A",
+     "kilas_balik": false,
+     "lompat_maju": false,
+     "tahun_cerita": 1204.28
+    },
+    "panel": {
+     "mode": "kolase-panel",
+     "judul": "Sea-wall assault",
+     "teks": "Venetian ships at the sea walls of Constantinople. Wind: north.",
+     "status_teks": "ditulis-opus-uji-30s",
+     "kredit": "",
+     "asal": "ai-ala-delacroix",
+     "label_ai": true,
+     "aset": "pnl_s01",
+     "masuk_s": 1.1,
+     "masuk_s_aktual": 1.1,
+     "s7_geser_dtk": 0,
+     "tahan_dtk": 7.642,
+     "tampil_dtk": 7.642,
+     "fase_peta_dtk": 0,
+     "tunggu_dtk": 0,
+     "gerak": {
+      "jenis": "push_in",
+      "skala": [
+       1.04,
+       1.08
+      ]
+     },
+     "reframe": null,
+     "digabung_ke": null,
+     "sinkron_keputusan": "masuk = max(t_mulai, t_mulai + onset + offset - 0,20); keluar = masuk panel berikut + 0,40 (crossfade 400 ms)",
+     "sumber_baris": "V001"
+    }
+   },
+   "mt": {
+    "ketuk": "peta+panel",
+    "polity_aktif": [
+     "byzantine-empire",
+     "republic-of-venice"
+    ],
+    "border_tampak": [
+     "byzantine-empire",
+     "grand-principality-of-serbia",
+     "second-bulgarian-empire",
+     "sultanate-of-rum",
+     "republic-of-venice"
+    ],
+    "k": {
+     "byzantine-empire": 1.0
+    },
+    "wash": {
+     "mulai_s": 0.0,
+     "durasi_dtk": 0.9,
+     "alasan": "wash pertama Bizantium (S7)"
+    },
+    "m1_m2": null,
+    "marker": [
+     {
+      "lokasi": "Constantinople",
+      "jenis": "capital",
+      "tipe": "titik",
+      "ukuran_px": 22,
+      "tag": "CONSTANTINOPLE"
+     }
+    ],
+    "marker_lampau": [],
+    "rel": {
+     "aktif": "ev_v001",
+     "keluarga": "A",
+     "tampil": [
+      "ev_v001"
+     ]
+    },
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 0.989,
+     "mulai_s": 0.0,
+     "gerak_durasi_s": 1.6,
+     "easing": "sine_in_out",
+     "transit_z": null,
+     "transit_durasi_s": 0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0,
+     "drift_pct_per_dtk": 0.5
+    }
+   }
+  },
+  {
+   "id": "V002",
+   "baris": [
+    "V002"
+   ],
+   "bab": 0,
+   "t_mulai_s": 8.342,
+   "t_selesai_s": 15.684,
+   "durasi": 7.342,
+   "wav": "vo/uji-30s-kowalski/V002.wav",
+   "wav_sha256": "fb06460ff15b6128ef1169bf7ac70d5771ea5d225a37e0be0fac1c37bc3bf766",
+   "durasi_wav_dtk": 6.705,
+   "onset_s": 0.106,
+   "onset_metode": "ffmpeg silencedetect -45 dB d=0,05 (onset-terukur.json)",
+   "jeda_pra_vo_dtk": 0,
+   "jeda_alasan": null,
+   "kelas": "ILUSTRASI-GENERATE+PETA",
+   "rute": "generate",
+   "metode": "PETA-V4+GEMINI-GENERATE",
+   "pengeksekusi": "skrip-renderer (peta) / kowalski-browser (still)",
+   "aset_ref": "still/uji-30s-kowalski/s02-v002-dandolo-dari-belakang.png",
+   "klaim_narasi": "Pasukan Venesia dipimpin doge Enrico Dandolo, ±97 tahun, buta.",
+   "bukti_visual": "still s02 Dandolo dari belakang (wajah tak terlihat)",
+   "benda_bergerak_utama": "kamera peta + Ken Burns still",
+   "gerak": "isi",
+   "peran_ritme": "biasa",
+   "subtitle": {
+    "cues": [
+     {
+      "mulai_s": 8.448,
+      "selesai_s": 11.288,
+      "teks": [
+       "The Venetians were led by their doge,"
+      ],
+      "batas": "proporsional-karakter"
+     },
+     {
+      "mulai_s": 11.355,
+      "selesai_s": 15.047,
+      "teks": [
+       "Enrico Dandolo —",
+       "about ninety-seven, and blind."
+      ],
+      "batas": "akhir-suara"
+     }
+    ]
+   },
+   "event": {
+    "id": "ev_v002",
+    "direktori": null,
+    "keluarga": "A",
+    "mode": "panel",
+    "baris": "V002",
+    "sumber_baris": "V002",
+    "tanggal_sumber": "naskah-v3.4.3:V001",
+    "tanggal_presisi": "hari",
+    "ticker": "April 1204",
+    "offset_s": 0.0,
+    "offset_sumber": "onset",
+    "pendamping_dari": "ev_v001",
+    "polity_pihak": [
+     "republic-of-venice"
+    ],
+    "rel": null,
+    "panel": {
+     "mode": "kolase-panel",
+     "judul": "Enrico Dandolo",
+     "teks": "Doge of the Venetians. Age: about 97. Blind.",
+     "status_teks": "ditulis-opus-uji-30s",
+     "kredit": "",
+     "asal": "ai-ala-delacroix",
+     "label_ai": true,
+     "aset": "pnl_s02",
+     "masuk_s": 8.342,
+     "masuk_s_aktual": 8.342,
+     "s7_geser_dtk": 0,
+     "tahan_dtk": 7.742,
+     "tampil_dtk": 7.742,
+     "fase_peta_dtk": 0,
+     "tunggu_dtk": 0,
+     "gerak": {
+      "jenis": "pan_kanan",
+      "skala": [
+       1.04,
+       1.08
+      ]
+     },
+     "reframe": null,
+     "digabung_ke": null,
+     "sinkron_keputusan": "masuk = max(t_mulai, t_mulai + onset + offset - 0,20); keluar = masuk panel berikut + 0,40 (crossfade 400 ms)",
+     "sumber_baris": "V002"
+    }
+   },
+   "mt": {
+    "ketuk": "panel-pendamping",
+    "polity_aktif": [
+     "byzantine-empire",
+     "republic-of-venice"
+    ],
+    "border_tampak": [
+     "byzantine-empire",
+     "grand-principality-of-serbia",
+     "second-bulgarian-empire",
+     "sultanate-of-rum",
+     "republic-of-venice"
+    ],
+    "k": {
+     "byzantine-empire": 1.0
+    },
+    "wash": null,
+    "m1_m2": null,
+    "marker": [
+     {
+      "lokasi": "Constantinople",
+      "jenis": "capital",
+      "tipe": "titik",
+      "ukuran_px": 22,
+      "tag": "CONSTANTINOPLE"
+     }
+    ],
+    "marker_lampau": [],
+    "rel": {
+     "aktif": "ev_v001",
+     "keluarga": "A",
+     "tampil": [
+      "ev_v001"
+     ]
+    },
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 8.342,
+     "gerak_durasi_s": 0,
+     "easing": "sine_in_out",
+     "transit_z": null,
+     "transit_durasi_s": 0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0,
+     "drift_pct_per_dtk": 0.5
+    }
+   }
+  },
+  {
+   "id": "V003",
+   "baris": [
+    "V003"
+   ],
+   "bab": 0,
+   "t_mulai_s": 15.684,
+   "t_selesai_s": 21.287,
+   "durasi": 5.603,
+   "wav": "vo/uji-30s-kowalski/V003.wav",
+   "wav_sha256": "e0a3d06c5cd3d421c83f5e8251f56d7d6165f9a8117d05fb81b21758d90adeb9",
+   "durasi_wav_dtk": 4.966,
+   "onset_s": 0.067,
+   "onset_metode": "ffmpeg silencedetect -45 dB d=0,05 (onset-terukur.json)",
+   "jeda_pra_vo_dtk": 0,
+   "jeda_alasan": null,
+   "kelas": "ILUSTRASI-GENERATE+PETA",
+   "rute": "generate",
+   "metode": "PETA-V4+GEMINI-GENERATE",
+   "pengeksekusi": "skrip-renderer (peta) / kowalski-browser (still)",
+   "aset_ref": "still/uji-30s-kowalski/s03-v003-pasukan-salib-menyerbu-kota.png",
+   "klaim_narasi": "Pertanyaan: bagaimana tentara salib menyerbu kota Kristen.",
+   "bukti_visual": "still s03 penyerbuan tembok darat",
+   "benda_bergerak_utama": "kamera peta + Ken Burns still",
+   "gerak": "isi",
+   "peran_ritme": "biasa",
+   "subtitle": {
+    "cues": [
+     {
+      "mulai_s": 15.751,
+      "selesai_s": 20.65,
+      "teks": [
+       "How did an army of the cross",
+       "come to storm a Christian city?"
+      ],
+      "batas": "akhir-suara"
+     }
+    ]
+   },
+   "event": {
+    "id": "ev_v003",
+    "direktori": null,
+    "keluarga": "A",
+    "mode": "panel",
+    "baris": "V003",
+    "sumber_baris": "V003",
+    "tanggal_sumber": "naskah-v3.4.3:V001",
+    "tanggal_presisi": "hari",
+    "ticker": "April 1204",
+    "offset_s": 0.0,
+    "offset_sumber": "onset",
+    "pendamping_dari": "ev_v001",
+    "polity_pihak": [
+     "byzantine-empire"
+    ],
+    "rel": null,
+    "panel": {
+     "mode": "kolase-panel",
+     "judul": "Army of the Cross",
+     "teks": "Crusaders against a Christian city: Constantinople.",
+     "status_teks": "ditulis-opus-uji-30s",
+     "kredit": "",
+     "asal": "ai-ala-delacroix",
+     "label_ai": true,
+     "aset": "pnl_s03",
+     "masuk_s": 15.684,
+     "masuk_s_aktual": 15.684,
+     "s7_geser_dtk": 0,
+     "tahan_dtk": 6.003,
+     "tampil_dtk": 6.003,
+     "fase_peta_dtk": 0,
+     "tunggu_dtk": 0,
+     "gerak": {
+      "jenis": "pull_out",
+      "skala": [
+       1.04,
+       1.08
+      ]
+     },
+     "reframe": null,
+     "digabung_ke": null,
+     "sinkron_keputusan": "masuk = max(t_mulai, t_mulai + onset + offset - 0,20); keluar = masuk panel berikut + 0,40 (crossfade 400 ms)",
+     "sumber_baris": "V003"
+    }
+   },
+   "mt": {
+    "ketuk": "panel-pendamping",
+    "polity_aktif": [
+     "byzantine-empire"
+    ],
+    "border_tampak": [
+     "byzantine-empire",
+     "grand-principality-of-serbia",
+     "second-bulgarian-empire",
+     "sultanate-of-rum"
+    ],
+    "k": {
+     "byzantine-empire": 1.0
+    },
+    "wash": null,
+    "m1_m2": null,
+    "marker": [
+     {
+      "lokasi": "Constantinople",
+      "jenis": "capital",
+      "tipe": "titik",
+      "ukuran_px": 22,
+      "tag": "CONSTANTINOPLE"
+     }
+    ],
+    "marker_lampau": [],
+    "rel": {
+     "aktif": "ev_v001",
+     "keluarga": "A",
+     "tampil": [
+      "ev_v001"
+     ]
+    },
+    "kamera": {
+     "zoom": 2.2,
+     "zoom_dari": 2.2,
+     "mulai_s": 15.684,
+     "gerak_durasi_s": 0,
+     "easing": "sine_in_out",
+     "transit_z": null,
+     "transit_durasi_s": 0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0,
+     "drift_pct_per_dtk": 0.5
+    }
+   }
+  },
+  {
+   "id": "V004",
+   "baris": [
+    "V004"
+   ],
+   "bab": 0,
+   "t_mulai_s": 21.287,
+   "t_selesai_s": 30.0,
+   "durasi": 8.713,
+   "wav": "vo/uji-30s-kowalski/V004.wav",
+   "wav_sha256": "ed0d3ca812435725a52adf6c11f68bf870e0948552fa6aeb546a106928d7b2b3",
+   "durasi_wav_dtk": 7.966,
+   "onset_s": 0.066,
+   "onset_metode": "ffmpeg silencedetect -45 dB d=0,05 (onset-terukur.json)",
+   "jeda_pra_vo_dtk": 0,
+   "jeda_alasan": null,
+   "kelas": "ILUSTRASI-GENERATE+PETA",
+   "rute": "generate",
+   "metode": "PETA-V4+GEMINI-GENERATE",
+   "pengeksekusi": "skrip-renderer (peta) / kowalski-browser (still)",
+   "aset_ref": "still/uji-30s-kowalski/s04-v004-raja-dan-peta-dunia.png",
+   "klaim_narasi": "Delapan abad lalu dunia diperintah kaisar dan raja; peta digambar atas nama mereka.",
+   "bukti_visual": "kamera mundur ke dunia Z1, rel zoom out, still s04 raja + peta mural",
+   "benda_bergerak_utama": "kamera peta + Ken Burns still",
+   "gerak": "kamera",
+   "peran_ritme": "biasa",
+   "subtitle": {
+    "cues": [
+     {
+      "mulai_s": 21.353,
+      "selesai_s": 26.043,
+      "teks": [
+       "Eight centuries ago, the world",
+       "was ruled by emperors and kings —"
+      ],
+      "batas": "jeda-terukur"
+     },
+     {
+      "mulai_s": 26.176,
+      "selesai_s": 29.253,
+      "teks": [
+       "and the map was drawn in their names."
+      ],
+      "batas": "akhir-suara"
+     }
+    ]
+   },
+   "event": {
+    "id": "ev_v004",
+    "direktori": null,
+    "keluarga": "-",
+    "mode": "panel",
+    "baris": "V004",
+    "sumber_baris": "V004",
+    "tanggal_sumber": null,
+    "tanggal_presisi": null,
+    "ticker": "",
+    "offset_s": 0.0,
+    "offset_sumber": "onset",
+    "pendamping_dari": null,
+    "polity_pihak": [],
+    "rel": {
+     "tanggal": "",
+     "teks": "Emperors and kings",
+     "keluarga": "-",
+     "kilas_balik": false,
+     "lompat_maju": false
+    },
+    "panel": {
+     "mode": "kolase-panel",
+     "judul": "Emperors and kings",
+     "teks": "Eight centuries ago: a world of emperors and kings, and borders named for them.",
+     "status_teks": "ditulis-opus-uji-30s",
+     "kredit": "",
+     "asal": "ai-ala-delacroix",
+     "label_ai": true,
+     "aset": "pnl_s04",
+     "masuk_s": 21.287,
+     "masuk_s_aktual": 21.287,
+     "s7_geser_dtk": 0,
+     "tahan_dtk": 8.713,
+     "tampil_dtk": 8.713,
+     "fase_peta_dtk": 0,
+     "tunggu_dtk": 0,
+     "gerak": {
+      "jenis": "pan_kiri",
+      "skala": [
+       1.04,
+       1.08
+      ]
+     },
+     "reframe": null,
+     "digabung_ke": null,
+     "sinkron_keputusan": "masuk = max(t_mulai, t_mulai + onset + offset - 0,20); keluar = masuk panel berikut + 0,40 (crossfade 400 ms)",
+     "sumber_baris": "V004"
+    }
+   },
+   "mt": {
+    "ketuk": "dunia+panel",
+    "polity_aktif": [],
+    "border_tampak": [],
+    "k": {},
+    "wash": null,
+    "m1_m2": null,
+    "marker": [
+     {
+      "lokasi": null,
+      "jenis": "wilayah",
+      "tipe": "wilayah",
+      "ukuran_px": 0,
+      "tag": "THE WORLD"
+     }
+    ],
+    "marker_lampau": [
+     {
+      "lokasi": "Constantinople",
+      "ev": "ev_v001",
+      "ukuran_px": 14
+     }
+    ],
+    "rel": {
+     "aktif": "ev_v004",
+     "keluarga": "-",
+     "tampil": [
+      "ev_v001",
+      "ev_v004"
+     ]
+    },
+    "kamera": {
+     "zoom": 0.989,
+     "zoom_dari": 2.2,
+     "mulai_s": 21.287,
+     "gerak_durasi_s": 1.6,
+     "easing": "sine_in_out",
+     "transit_z": null,
+     "transit_durasi_s": 0,
+     "sapuan_bab": false,
+     "sapuan_tahan_dtk": 0,
+     "drift_pct_per_dtk": 0.5
+    }
+   }
+  }
+ ]
+}

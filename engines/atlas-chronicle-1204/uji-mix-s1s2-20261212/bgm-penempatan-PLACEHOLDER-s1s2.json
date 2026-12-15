@@ -1,0 +1,195 @@
+{
+ "skema": "bgm-penempatan/1",
+ "episode": "UJI S1+S2 PLACEHOLDER — bukan penempatan episode sungguhan",
+ "placeholder": true,
+ "trek": [
+  {
+   "id": "bgm01",
+   "berkas": "../uji-mix-s1s2-20261212/aset-placeholder/PLACEHOLDER-bgm01-pad-sintetis-BUKAN-LISENSI.wav",
+   "placeholder": true,
+   "catatan": "PLACEHOLDER sintetis uji mix; bukan aset berlisensi"
+  },
+  {
+   "id": "bgm02",
+   "berkas": "../uji-mix-s1s2-20261212/aset-placeholder/PLACEHOLDER-bgm02-pad-sintetis-BUKAN-LISENSI.wav",
+   "placeholder": true,
+   "catatan": "PLACEHOLDER sintetis uji mix; bukan aset berlisensi"
+  },
+  {
+   "id": "bgm03",
+   "berkas": "../uji-mix-s1s2-20261212/aset-placeholder/PLACEHOLDER-bgm03-pad-sintetis-BUKAN-LISENSI.wav",
+   "placeholder": true,
+   "catatan": "PLACEHOLDER sintetis uji mix; bukan aset berlisensi"
+  },
+  {
+   "id": "bgm04",
+   "berkas": "../uji-mix-s1s2-20261212/aset-placeholder/PLACEHOLDER-bgm04-pad-sintetis-BUKAN-LISENSI.wav",
+   "placeholder": true,
+   "catatan": "PLACEHOLDER sintetis uji mix; bukan aset berlisensi"
+  },
+  {
+   "id": "bgm05",
+   "berkas": "../uji-mix-s1s2-20261212/aset-placeholder/PLACEHOLDER-bgm05-pad-sintetis-BUKAN-LISENSI.wav",
+   "placeholder": true,
+   "catatan": "PLACEHOLDER sintetis uji mix; bukan aset berlisensi"
+  },
+  {
+   "id": "bgm06",
+   "berkas": "../uji-mix-s1s2-20261212/aset-placeholder/PLACEHOLDER-bgm06-pad-sintetis-BUKAN-LISENSI.wav",
+   "placeholder": true,
+   "catatan": "PLACEHOLDER sintetis uji mix; bukan aset berlisensi"
+  },
+  {
+   "id": "bgm07",
+   "berkas": "../uji-mix-s1s2-20261212/aset-placeholder/PLACEHOLDER-bgm07-pad-sintetis-BUKAN-LISENSI.wav",
+   "placeholder": true,
+   "catatan": "PLACEHOLDER sintetis uji mix; bukan aset berlisensi"
+  }
+ ],
+ "penempatan": [
+  {
+   "id": "p01",
+   "trek": "bgm01",
+   "mulai": {
+    "baris": "V001",
+    "tepi": "awal",
+    "offset_s": 0.0
+   },
+   "selesai": {
+    "t_s": 42.0
+   },
+   "lu_di_bawah_vo": 20,
+   "fade_masuk_s": 3.0,
+   "fade_keluar_s": 3.0,
+   "loop": true
+  },
+  {
+   "id": "p02",
+   "trek": "bgm02",
+   "mulai": {
+    "t_s": 42.0
+   },
+   "selesai": {
+    "t_s": 84.0
+   },
+   "lu_di_bawah_vo": 21,
+   "fade_masuk_s": 2.0,
+   "fade_keluar_s": 2.0,
+   "loop": true
+  },
+  {
+   "id": "p03",
+   "trek": "bgm03",
+   "mulai": {
+    "t_s": 84.0
+   },
+   "selesai": {
+    "t_s": 126.0
+   },
+   "lu_di_bawah_vo": 19,
+   "fade_masuk_s": 2.0,
+   "fade_keluar_s": 2.0,
+   "loop": false
+  },
+  {
+   "id": "p04",
+   "trek": "bgm04",
+   "mulai": {
+    "t_s": 126.0
+   },
+   "selesai": {
+    "t_s": 170.0
+   },
+   "lu_di_bawah_vo": 22,
+   "fade_masuk_s": 2.0,
+   "fade_keluar_s": 1.0,
+   "loop": true
+  },
+  {
+   "id": "p05-lintas-batas",
+   "trek": "bgm05",
+   "mulai": {
+    "t_s": 170.0
+   },
+   "selesai": {
+    "t_s": 195.0
+   },
+   "lu_di_bawah_vo": 18,
+   "fade_masuk_s": 1.0,
+   "fade_keluar_s": 2.0,
+   "loop": false
+  },
+  {
+   "id": "p06",
+   "trek": "bgm06",
+   "mulai": {
+    "t_s": 195.0
+   },
+   "selesai": {
+    "t_s": 237.0
+   },
+   "lu_di_bawah_vo": 20,
+   "fade_masuk_s": 2.0,
+   "fade_keluar_s": 2.0,
+   "loop": true
+  },
+  {
+   "id": "p07",
+   "trek": "bgm07",
+   "mulai": {
+    "t_s": 237.0
+   },
+   "selesai": {
+    "t_s": 270.0
+   },
+   "lu_di_bawah_vo": 21,
+   "fade_masuk_s": 2.0,
+   "fade_keluar_s": 2.0,
+   "loop": false
+  },
+  {
+   "id": "p08",
+   "trek": "bgm01",
+   "mulai": {
+    "t_s": 270.0
+   },
+   "selesai": {
+    "t_s": 300.0
+   },
+   "lu_di_bawah_vo": 20,
+   "fade_masuk_s": 2.0,
+   "fade_keluar_s": 2.0,
+   "loop": true
+  },
+  {
+   "id": "p09",
+   "trek": "bgm03",
+   "mulai": {
+    "t_s": 300.0
+   },
+   "selesai": {
+    "t_s": 335.0
+   },
+   "lu_di_bawah_vo": 19,
+   "fade_masuk_s": 2.0,
+   "fade_keluar_s": 2.0,
+   "loop": true
+  },
+  {
+   "id": "p10",
+   "trek": "bgm02",
+   "mulai": {
+    "t_s": 335.0
+   },
+   "selesai": {
+    "baris": "V051",
+    "tepi": "akhir",
+    "offset_s": 0.0
+   },
+   "lu_di_bawah_vo": 22,
+   "fade_masuk_s": 2.0,
+   "fade_keluar_s": 3.0,
+   "loop": true
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+#!/usr/bin/env python3
+"""Ukur onset tiap unit segmen 07 (ffmpeg silencedetect noise=-45dB:d=0.05).
+
+PENTING (pelajaran S2): regex HARUS memakai re.S (DOTALL) — tanpa itu pasangan
+hening-awal terlewat dan onset dilaporkan 0,000. onset = akhir hening awal
+(silence_end pertama yang pasangannya bermula di silence_start 0); 0.0 bila
+berkas bermula langsung dengan bicara. Keluaran: onset-terukur.json +
+timeline-segmen-07.json (jeda antar-baris 0,637 dtk).
+"""
+import json, re, subprocess, wave
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent
+ORDER = ["V150", "V151", "V152", "V153", "V154", "V155", "V156", "V157", "V158", "V159", "V160", "V161", "V162", "V163", "V164", "V165", "V166", "V167", "V168", "V169", "V170", "V171", "V172", "V173", "V174", "V175", "V176", "V177", "V177a"]
+JEDA = 0.637
+
+PAIR = re.compile(r"silence_start:\s*([\d.]+).*?silence_end:\s*([\d.]+)",
+                  re.S)
+
+
+def onset_dan_durasi(path):
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", str(path), "-af",
+                        "silencedetect=noise=-45dB:d=0.05", "-f", "null", "-"],
+                       capture_output=True, text=True)
+    onset = 0.0
+    for m in PAIR.finditer(r.stderr):
+        start, end = float(m.group(1)), float(m.group(2))
+        if start == 0.0:
+            onset = end
+            break
+    with wave.open(str(path), "rb") as w:
+        dur = w.getnframes() / w.getframerate()
+    return round(onset, 3), round(dur, 3)
+
+
+def main():
+    units = []
+    for id_baris in ORDER:
+        onset, dur = onset_dan_durasi(BASE / f"{id_baris}.wav")
+        units.append({"id_baris": id_baris, "berkas": f"{id_baris}.wav",
+                      "durasi_dtk": dur, "onset_s": onset})
+        print(f"{id_baris}: onset {onset} dur {dur}", flush=True)
+    out = {
+        "metode": "ffmpeg silencedetect noise=-45dB:d=0.05; onset_s = akhir hening awal "
+                  "(silence_start 0); 0.0 bila berkas bermula langsung dengan bicara "
+                  "(produksi-vo SKILL.md §12)",
+        "unit": units,
+    }
+    with open(BASE / "onset-terukur.json", "w", encoding="utf-8") as f:
+        json.dump(out, f, ensure_ascii=False, indent=1)
+
+    timeline, t = {}, 0.0
+    for u in units:
+        timeline[u["id_baris"]] = {
+            "mulai_file": round(t, 3),
+            "mulai_bicara": round(t + u["onset_s"], 3),
+            "akhir_file": round(t + u["durasi_dtk"], 3),
+        }
+        t += u["durasi_dtk"] + JEDA
+    total = round(t - JEDA, 3)
+    with open(BASE / "timeline-segmen-07.json", "w", encoding="utf-8") as f:
+        json.dump({"jeda_antar_baris_dtk": JEDA, "total_segmen_dtk": total,
+                   "timeline": timeline}, f, ensure_ascii=False, indent=1)
+    print(f"total segmen: {total} dtk (bicara "
+          f"{round(sum(u['durasi_dtk'] for u in units), 3)} + "
+          f"{len(units) - 1} jeda x {JEDA})")
+    print("onset min/maks:",
+          min(u["onset_s"] for u in units), max(u["onset_s"] for u in units))
+
+
+if __name__ == "__main__":
+    main()

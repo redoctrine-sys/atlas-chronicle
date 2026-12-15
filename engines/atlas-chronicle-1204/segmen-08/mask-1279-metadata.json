@@ -1,0 +1,94 @@
+{
+ "paket": "snapshot 1279 S8 (vonis Opus plan v3.6 S8+S9 2026-12-12)",
+ "sumber": "Cliopatria cliopatria.geojson poligon 1279-1284",
+ "proyeksi": "proj() render_peta_dunia_1204_v4.py (K14); mask 3840x2160",
+ "metode_mask": "pola buat-mask-paket-a.py; border 1279 dibuat tetapi TIDAK terdaftar di builder (keluarkan slug dari border_tampak)",
+ "polity": {
+  "byzantine-empire": {
+   "polity": "Byzantine Empire",
+   "warna_wash": [
+    122,
+    52,
+    132
+   ],
+   "keluarga": "B",
+   "event": "Byzantine",
+   "snapshot": {
+    "1279": {
+     "from_year": 1279,
+     "to_year": 1284,
+     "area_km2_cliopatria": 255536.9455106565,
+     "mask": "peta/mask-byzantine-empire-1279-v4.png",
+     "border": "peta/garis-v4/byzantine-empire-1279.png",
+     "bbox_1x": {
+      "x0": 2078,
+      "y0": 560,
+      "w": 179,
+      "h": 136
+     },
+     "mask_px_nonzero": 6235,
+     "mask_px_penuh": 3653,
+     "mask_bbox_nonzero_1x": [
+      2101,
+      584,
+      2233,
+      663
+     ],
+     "jangkar_label": {
+      "lon": 26.3,
+      "lat": 40.258,
+      "x": 2166.1,
+      "y": 616.9,
+      "metode": "titik-dalam-terdekat-centroid",
+      "di_dalam_poligon": true
+     },
+     "mask_sha256": "b8367bfd84daf72aa5a627a693a8f296cb879b486399a09daa39c73e852e9e8d",
+     "border_sha256": "c25c612cffa61166878c49e1762865c4bc20aa323b7bed7807a3c5a66cac035e"
+    }
+   }
+  },
+  "mongol-empire": {
+   "polity": "Mongol Empire",
+   "warna_wash": [
+    150,
+    98,
+    58
+   ],
+   "keluarga": "E",
+   "event": "Mongol",
+   "snapshot": {
+    "1279": {
+     "from_year": 1279,
+     "to_year": 1284,
+     "area_km2_cliopatria": 27426792.300467595,
+     "mask": "peta/mask-mongol-empire-1279-v4.png",
+     "border": "peta/garis-v4/mongol-empire-1279.png",
+     "bbox_1x": {
+      "x0": 2079,
+      "y0": 344,
+      "w": 1120,
+      "h": 555
+     },
+     "mask_px_nonzero": 352398,
+     "mask_px_penuh": 328135,
+     "mask_bbox_nonzero_1x": [
+      2103,
+      366,
+      3174,
+      877
+     ],
+     "jangkar_label": {
+      "lon": 83.947,
+      "lat": 44.545,
+      "x": 2686.8,
+      "y": 568.1,
+      "metode": "centroid-luas",
+      "di_dalam_poligon": true
+     },
+     "mask_sha256": "3a4d6de9d2bd29b4a02fd94f33e4d1f557296f5ab7c46a9b0191227b7c68d644",
+     "border_sha256": "3c6c89404a77ab3b91373ba2e22c4fb55b4f041e2bd8b9a277d549c7e5456224"
+    }
+   }
+  }
+ }
+}

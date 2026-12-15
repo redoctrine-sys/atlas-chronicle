@@ -1,0 +1,291 @@
+{
+ "audio": {
+  "akhir_vo_s": 29.253,
+  "ekor_sunyi_s": 0.747,
+  "susunan": "V001 @0.000 + jeda 0,637 + V002 @8.342 + jeda 0,637 + V003 @15.684 + jeda 0,637 + V004 @21.287, sunyi sampai 30,0",
+  "vo_dir": "~/workspace/produksi-1204/vo/uji-30s-kowalski/"
+ },
+ "durasi_s": 30.0,
+ "event": {
+  "fase": "THE FALL",
+  "id": "ev_029",
+  "jenis": "capital",
+  "keluarga": "A",
+  "label": "Constantinople Falls",
+  "nama_keluarga": "THE CRUSADE",
+  "sumber": "direktori-event.md #29 — 12–13 Apr 1204, Konstantinopel jatuh; penjarahan 3 hari",
+  "tahun": 1204.25,
+  "tanggal": "12–13 Apr 1204"
+ },
+ "format": "v6.5 (~/workspace/produksi-1204/format/v6.5.json)",
+ "fps": 30,
+ "frame_total": 900,
+ "jeda_antar_baris_s": 0.637,
+ "kamera": {
+  "drift": "0,5%/dtk, reset tiap shot",
+  "gerak": "sine in-out 1,6 dtk tiap perpindahan",
+  "kunci": [
+   {
+    "cx": 1920.0,
+    "cy": 1080.0,
+    "ket": "dunia, tengah",
+    "t": 0.0,
+    "zoom": 0.989
+   },
+   {
+    "cx": 1932.9,
+    "cy": 608.9,
+    "ket": "Z3 Konstantinopel, marker di (800,311)",
+    "t": 1.6,
+    "zoom": 3.2
+   },
+   {
+    "cx": 1932.9,
+    "cy": 608.9,
+    "ket": "tahan Z3 (SH02)",
+    "t": 15.684,
+    "zoom": 3.2
+   },
+   {
+    "cx": 1816.0,
+    "cy": 609.1,
+    "ket": "Z2 Konstantinopel, marker di (800,311)",
+    "t": 17.284,
+    "zoom": 2.2
+   },
+   {
+    "cx": 1816.0,
+    "cy": 609.1,
+    "ket": "tahan Z2 (SH03)",
+    "t": 21.287,
+    "zoom": 2.2
+   },
+   {
+    "cx": 1920.0,
+    "cy": 1080.0,
+    "ket": "Z1 dunia, tengah",
+    "t": 22.887,
+    "zoom": 0.989
+   },
+   {
+    "cx": 1920.0,
+    "cy": 1080.0,
+    "ket": "tahan Z1",
+    "t": 30.0,
+    "zoom": 0.989
+   }
+  ]
+ },
+ "level": "animatic — VO + peta + rel + panel + subtitle burn-in, TANPA BGM/SFX (kode mix belum ada, S-3)",
+ "naskah": "v3.4.3, baris V001–V004 (61 kata)",
+ "penyimpangan_tercatat": [
+  "Panel menahan penuh sampai diganti panel berikutnya (crossfade 400 mdtk); TANPA fase mengecil-ke-kliping — shot 5,6–8,3 dtk tidak memberi ruang fase peta; siklus hidup klip/mengecil milik episode penuh.",
+  "Panel SH03 tampil 5,60 dtk (< 6 dtk minimum) karena event berikutnya datang lebih cepat — melekat pada naskah, bukan kesalahan rakit.",
+  "Judul panel SH04 'Emperors and Kings' diambil dari baris VO-nya; V004 bukan event (tidak ada entri rel) — kartu atas-kiri dan slot rel tetap E1 sepanjang 30 detik.",
+  "Kartu fakta SH01–SH03 memakai tanggal 12 April 1204 (hari penyerangan, sesuai VO V001); tanggal rel memakai rentang direktori 12–13 Apr 1204.",
+  "SH04 (pandangan dunia Z1): marker + anchor Konstantinopel TERSEMBUNYI — posisi layarnya (638,175) jatuh di balik panel (B1-c). Kamera Z1 dunia tidak bisa digeser menahan marker di (800,311) tanpa merobek peta (kotak pandang 3882 px > lebar dasar 3840 px). Rel tetap menunjukkan E1 sebagai slot aktif; leader panel SH04 tidak ada (tidak ada marker).",
+  "Dasar peta = plain-v4.png (POLOS, L16). img/base4k-tanpa-label.png DITOLAK karena masih mengandung wash event (18 ribu px teal, 24 ribu px oranye) — rakitan pertama keliru memakainya dan peta tampak ber-wash; diperbaiki sebelum render penuh. Pasangan label tetap img/peta-dunia-1204-label-v4.png (geometri sama, label sejajar).",
+  "Tag lokasi CONSTANTINOPLE di bawah anchor (offset beku A 0,+24) — satu-satunya kandidat yang lolos dari label baked peta (\"Byzantine Empire\" dsb.) pada kamera Z3 maupun Z2; kandidat kanan (24,-46) menutupi \"Byzantine Empire\" dan ditolak."
+ ],
+ "peta": {
+  "anchor": "Konstantinopel, state 'intact' (kota jatuh 13 April, setelah jendela ini)",
+  "border": "TIDAK ADA — hanya polity event aktif + tetangga (tidak ada di 30 detik ini)",
+  "dasar": "produksi-1204/peta/peta-dunia-1204-plain-v4.png (POLOS: tanpa wash, tanpa label; 0 px warna wash) + lapisan label img/peta-dunia-1204-label-v4.png",
+  "marker_aktif": "bintang ibu kota di Konstantinopel, SH01–SH04",
+  "wash": "TIDAK ADA — prolog polos (L16) untuk kilas-balik pembuka; wash Bizantium pertama menyala di SH101 penomoran lama"
+ },
+ "rel": {
+  "baris": [
+   [
+    "12–13 Apr 1204",
+    "Constantinople Falls",
+    "A",
+    "capital"
+   ]
+  ],
+  "crossfade_s": [
+   20.887,
+   21.287
+  ],
+  "ganti_mode_s": 21.287,
+  "header": "THE FALL · 1204 / THE CRUSADE",
+  "kilas_balik": "TIDAK ADA — E1 entri pertama, tidak ada yang mendahuluinya",
+  "mode": "zoom-in SH01–SH03, zoom-out SH04"
+ },
+ "shots": [
+  {
+   "id": "SH01",
+   "onset_s": 0.1,
+   "panel": {
+    "gerak": {
+     "jenis": "push_in",
+     "skala": [
+      1.04,
+      1.08
+     ]
+    },
+    "judul": "Constantinople Falls",
+    "kartu": "12 April 1204: the Venetian fleet attacked Constantinople by sea.",
+    "kartu_huruf": 65,
+    "tag_lokasi": "CONSTANTINOPLE",
+    "ticker": "APRIL 1204"
+   },
+   "panel_masuk_s": 0.0,
+   "panel_tampil_s": 8.248,
+   "still": "s01-v001-kapal-di-tembok.png",
+   "subtitle": [
+    {
+     "baris": [
+      "April the twelfth, 1204.",
+      "A north wind drove the Venetian ships"
+     ],
+     "mulai_s": 0.1,
+     "selesai_s": 4.844
+    },
+    {
+     "baris": [
+      "against the walls of Constantinople."
+     ],
+     "mulai_s": 4.844,
+     "selesai_s": 7.522
+    }
+   ],
+   "t_mulai_s": 0.0,
+   "ucapan_s": [
+    0.1,
+    7.522
+   ],
+   "vo": "V001",
+   "wav_dur_s": 7.705
+  },
+  {
+   "id": "SH02",
+   "onset_s": 8.448,
+   "panel": {
+    "gerak": {
+     "jenis": "pan_kiri",
+     "skala": [
+      1.04,
+      1.08
+     ]
+    },
+    "judul": "Constantinople Falls",
+    "kartu": "Dandolo, doge of Venice, led the fleet — aged about 97, and blind.",
+    "kartu_huruf": 66,
+    "tag_lokasi": "CONSTANTINOPLE",
+    "ticker": "APRIL 1204"
+   },
+   "panel_masuk_s": 8.248,
+   "panel_tampil_s": 15.551,
+   "still": "s02-v002-dandolo-dari-belakang.png",
+   "subtitle": [
+    {
+     "baris": [
+      "The Venetians were led by their doge,"
+     ],
+     "mulai_s": 8.448,
+     "selesai_s": 11.446
+    },
+    {
+     "baris": [
+      "Enrico Dandolo —",
+      "about ninety-seven, and blind."
+     ],
+     "mulai_s": 11.446,
+     "selesai_s": 14.904
+    }
+   ],
+   "t_mulai_s": 8.342,
+   "ucapan_s": [
+    8.448,
+    14.904
+   ],
+   "vo": "V002",
+   "wav_dur_s": 6.705
+  },
+  {
+   "id": "SH03",
+   "onset_s": 15.751,
+   "panel": {
+    "gerak": {
+     "jenis": "pull_out",
+     "skala": [
+      1.07,
+      1.04
+     ]
+    },
+    "judul": "Constantinople Falls",
+    "kartu": "12 April 1204: crusaders stormed Constantinople, a Christian city.",
+    "kartu_huruf": 66,
+    "tag_lokasi": "CONSTANTINOPLE",
+    "ticker": "APRIL 1204"
+   },
+   "panel_masuk_s": 15.551,
+   "panel_tampil_s": 21.153,
+   "still": "s03-v003-pasukan-salib-menyerbu-kota.png",
+   "subtitle": [
+    {
+     "baris": [
+      "How did an army of the cross",
+      "come to storm a Christian city?"
+     ],
+     "mulai_s": 15.751,
+     "selesai_s": 20.5
+    }
+   ],
+   "t_mulai_s": 15.684,
+   "ucapan_s": [
+    15.751,
+    20.5
+   ],
+   "vo": "V003",
+   "wav_dur_s": 4.966
+  },
+  {
+   "id": "SH04",
+   "onset_s": 21.353,
+   "panel": {
+    "gerak": {
+     "jenis": "pan_kanan",
+     "skala": [
+      1.04,
+      1.09
+     ]
+    },
+    "judul": "Emperors and Kings",
+    "kartu": "In 1204, emperors and kings ruled the world — and maps bore their names.",
+    "kartu_huruf": 72,
+    "tag_lokasi": null,
+    "ticker": "1204"
+   },
+   "panel_masuk_s": 21.153,
+   "panel_tampil_s": 30.0,
+   "still": "s04-v004-raja-dan-peta-dunia.png",
+   "subtitle": [
+    {
+     "baris": [
+      "Eight centuries ago, the world",
+      "was ruled by emperors and kings —"
+     ],
+     "mulai_s": 21.353,
+     "selesai_s": 26.119
+    },
+    {
+     "baris": [
+      "and the map was drawn in their names."
+     ],
+     "mulai_s": 26.119,
+     "selesai_s": 29.126
+    }
+   ],
+   "t_mulai_s": 21.287,
+   "ucapan_s": [
+    21.353,
+    29.126
+   ],
+   "vo": "V004",
+   "wav_dur_s": 7.966
+  }
+ ],
+ "test": "30 detik pertama (Dandolo) — sisi KOWALSKI, tes Kowalski vs Opus"
+}

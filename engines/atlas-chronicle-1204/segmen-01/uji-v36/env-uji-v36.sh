@@ -1,0 +1,13 @@
+U=../../segmen-01
+export MC_WORK=../../external/map-collage
+export MC_PROD=../..
+export MC_PLAN=$U/uji-v36/shot-plan-segmen-01-uji-v36.json
+export MC_RENTANG=SH001-SH027
+export MC_STILL_DIR=$U/still-tautan
+export MC_LABEL_DINAMIS_DETAIL=$U/uji-v36/label-dinamais-detail-uji-v36.json
+export MC_LABEL_DINAMIS=$U/uji-v36/label-dinamais-uji-v36.json
+export MC_SHOTPLAN=$U/uji-v36/shot-plan-segmen-01-uji-v36.json
+export MC_TEKS_PANEL=$U/teks-panel-segmen-01.json
+export MC_OUT=$U/uji-v36/render
+export MC_NAMA=segmen-01-uji-v36
+export MC_T_END=182.871

@@ -1,0 +1,545 @@
+{
+  "baris": [
+    {
+      "bab": "II.2",
+      "id": "V098a",
+      "teks": "One city had fallen. The rest of the world had not stopped. Two questions remained: what would the victory cost its makers — and who was coming next?"
+    },
+    {
+      "bab": "II.2",
+      "id": "V099",
+      "teks": "On the ninth of May, the crusade's leaders chose one of their own, Baldwin of Flanders, as emperor."
+    },
+    {
+      "bab": "II.2",
+      "id": "V099a",
+      "teks": "Western Christians were called Latins — so his realm is known as the Latin Empire."
+    },
+    {
+      "bab": "II.2",
+      "id": "V100",
+      "teks": "From the wreck, four states would rise — the Latin Empire, and three Greek states in exile: Nicaea, Trebizond, and Epirus."
+    },
+    {
+      "bab": "II.3",
+      "id": "V106",
+      "teks": "While the crusaders divided one empire, Philip of France was dismantling another. Château Gaillard had fallen in March."
+    },
+    {
+      "bab": "II.3",
+      "id": "V107",
+      "teks": "Three months later, in June 1204, Rouen surrendered too."
+    },
+    {
+      "bab": "II.3",
+      "id": "V108",
+      "teks": "Normandy was French again."
+    },
+    {
+      "bab": "II.3",
+      "id": "V110",
+      "teks": "The English king's lands that had straddled the Channel were broken in two."
+    },
+    {
+      "bab": "II.4",
+      "id": "V111",
+      "teks": "And who was coming next? On the steppe, in 1204, Temujin turned on the Naiman — and destroyed them at Chakirmaut."
+    },
+    {
+      "bab": "II.4",
+      "id": "V112",
+      "teks": "Temujin commanded some sixty-six thousand men — and the coalition against him, led by the Naiman and joined by his old friend Jamukha, was larger still."
+    },
+    {
+      "bab": "II.4",
+      "id": "V113",
+      "teks": "With the Kereit and the Naiman gone, the steppe had one master."
+    },
+    {
+      "bab": "II.4",
+      "id": "V114",
+      "teks": "No European map had ever shown his name — and none would for years."
+    },
+    {
+      "bab": "II.5",
+      "id": "V115",
+      "teks": "Not every conqueror was rising. Far to the south-west, that same year, 1204, the Ghurid sultan Muhammad had pushed north to Andkhud, near the Oxus river — and there, his army was destroyed."
+    },
+    {
+      "bab": "II.5",
+      "id": "V116",
+      "teks": "Two enemies struck together — Khwarezm from the west, and from the east the Qara Khitai, an empire beyond the Oxus."
+    },
+    {
+      "bab": "II.5",
+      "id": "V117",
+      "teks": "The Ghurids lost Khurasan — the road between Persia and India."
+    },
+    {
+      "bab": "II.5",
+      "id": "V118",
+      "teks": "The road was closed. The empire that joined two worlds was broken."
+    },
+    {
+      "bab": "II.5",
+      "id": "V119",
+      "teks": "But Muhammad's generals still held northern India — among them Qutb al-Din Aibak, who would one day build a sultanate there."
+    },
+    {
+      "bab": "II.5",
+      "id": "V118a",
+      "teks": "Khwarezm had won at Andkhud. Fifteen years later, between 1219 and 1221, the Mongols of Genghis Khan would destroy its empire."
+    },
+    {
+      "bab": "II.6",
+      "id": "V130",
+      "teks": "At the end of 1204, Moses Maimonides died in Egypt — in the city the crusade never reached."
+    },
+    {
+      "bab": "II.6",
+      "id": "V131",
+      "teks": "His own signature survives — in a copy of the Mishneh Torah made in his lifetime."
+    },
+    {
+      "bab": "II.6",
+      "id": "V132",
+      "teks": "In his own hand, he wrote: 'It has been corrected from my own book. I am Moses son of Rabbi Maimon, of blessed memory.'"
+    },
+    {
+      "bab": "II.6",
+      "id": "V134",
+      "teks": "The exile from Spain was buried in Tiberias — on the shore of the Sea of Galilee."
+    },
+    {
+      "id": "V134a",
+      "bab": "II.2",
+      "teks": "Fourteen years later, another crusade did land in Egypt — and by 1221, it too had failed. But as 1204 ended, no one could know that."
+    },
+    {
+      "bab": "II.6",
+      "id": "V135",
+      "teks": "One year — and the world had changed at Constantinople, in Normandy, on the steppe, and near the Oxus."
+    }
+  ],
+  "catatan": [
+    "v3.6 2026-12-12: V098a+V134+V134a vo-v3.6, V106+V111 klausa jembatan, V109+V133 dipotong, urutan V118->V119->V118a->V130 (vonis Opus), V115 teks BARU Opus MENUNGGU REKAM izin Skipper (durasi taksiran 14,4 dtk, WAV sengaja tidak ada). 24 baris/shot. ev_081 baru untuk V100 (still s54 Trebizond, ledger LOLOS; cek mata).",
+    "Wash dipersempit (vonis Opus): Byzantine k=1 V098a-V099a, pudar di 'three' V100; empat penerus k=1 V100 (pengecualian maks-2, sesaat; bertahap per kata butuh builder) + tahan peta 1,5 dtk sesudah V100; Prancis+Angevin k=1 V106-V110 snapshot 1206 mulai V108, Latin 0,45; Mongol k=1 V111-V114 label Mongols mulai V112, Prancis+Angevin 0,45; Ghurid+Khwarezm k=1 V115-V118a (Khwarezm dimajukan dari V116 vonis Opus demi gerbang S7/dua-pihak) (Ghurid snapshot 1206 mulai V117, Khwarezm pudar di 'destroy' V118a, Qara Khitai label+border V116, Mongol 0,45 sebutan sambil lalu V118a); Ayyubid k=1 V130-V134a titik Tiberias V134, Ghurid+Khwarezm 0,45; V135 Ayyubid 0,45 saja. Bulgaria TIDAK di-wash S5 (simpan V137a).",
+    "Zoom (vonis Opus): awal Z3 Konstantinopel = akhir S4 (tanpa kaki masuk); V106 Z3->Z2+pan Rouen 2,0 (1 kaki); transit hanya V111 Rouen->stepa (0,55 frame); stepa->Andkhud pan 1,1, Andkhud->Fustat pan 0,95, Fustat->Tiberias diam. Total 3 kaki. Marker Rouen titik+tag ROUEN (perbaiki leader tag wilayah Normandy 3,61px); label wilayah Normandy tanpa leader belum didukung builder (usulan).",
+    "2026-12-12 malam: V115 VO NYATA terpasang (vo-v3.6/V115.wav, disetujui Skipper; 15.184 dtk, onset 0.095 silencedetect) menggantikan taksiran 14.4 dtk; timing SH013-SH024 dibangun ulang (bangun-ulang-timing-v115.py), total 204.451 -> 205.235 dtk. Urutan V118->V119->V118a->V130 tetap."
+  ],
+  "events": [
+    {
+      "aset": "s53-v099-baldwin-dipilih",
+      "dir": 31,
+      "gerak": {
+        "fokus": [
+          0.5,
+          0.45
+        ],
+        "jenis": "push_in",
+        "skala": [
+          1.04,
+          1.08
+        ]
+      },
+      "id": "ev_049",
+      "jenis_beat": "ADEGAN",
+      "kartu": "9 May 1204: Baldwin of Flanders was chosen emperor.",
+      "keluarga": "B",
+      "lines": [
+        "V098a",
+        "V099",
+        "V099a"
+      ],
+      "marker_jenis": "capital",
+      "pendamping_dari": null,
+      "polity": "byzantine-empire",
+      "polity_pihak": [
+        "byzantine-empire"
+      ],
+      "rel_tanggal": "9 May 1204",
+      "rel_teks": "Baldwin Chosen",
+      "start": "V098a",
+      "subject": "Baldwin Chosen",
+      "tanggal_presisi": "hari",
+      "tanggal_sumber": "direktori#31",
+      "tempat": "Constantinople",
+      "ticker": "May 1204",
+      "wilayah": "balkans"
+    },
+    {
+      "aset": "s54-v101-trebizond-berdiri",
+      "dir": 30,
+      "gerak": {
+        "fokus": [
+          0.5,
+          0.45
+        ],
+        "jenis": "push_in",
+        "skala": [
+          1.04,
+          1.08
+        ]
+      },
+      "id": "ev_081",
+      "jenis_beat": "ADEGAN",
+      "kartu": "Latin, Nicaea, Trebizond, and Epirus divided the Byzantine wreck.",
+      "keluarga": "B",
+      "lines": [
+        "V100"
+      ],
+      "marker_jenis": "capital",
+      "pendamping_dari": null,
+      "polity": "latin-empire",
+      "polity_pihak": [
+        "latin-empire",
+        "nicaean-empire",
+        "empire-of-trebizond",
+        "despotate-of-epirus"
+      ],
+      "rel_tanggal": "1204",
+      "rel_teks": "Four Successor States",
+      "start": "V100",
+      "subject": "Four Successor States",
+      "tanggal_presisi": "tahun",
+      "tanggal_sumber": "naskah V100 (direktori#30 Trebizond + lembar fakta)",
+      "tempat": "Constantinople",
+      "ticker": "1204",
+      "wilayah": "balkans"
+    },
+    {
+      "aset": "s55-v107-rouen-menyerah",
+      "dir": 34,
+      "gerak": {
+        "fokus": [
+          0.45,
+          0.5
+        ],
+        "jenis": "pan_kanan",
+        "skala": [
+          1.05,
+          1.09
+        ]
+      },
+      "id": "ev_050",
+      "jenis_beat": "ADEGAN",
+      "kartu": "June 1204: Rouen surrendered, and Normandy returned to the French crown.",
+      "keluarga": "C",
+      "lines": [
+        "V106",
+        "V107",
+        "V108",
+        "V110"
+      ],
+      "marker_jenis": "city",
+      "pendamping_dari": null,
+      "polity": "kingdom-of-france",
+      "polity_pihak": [
+        "kingdom-of-france",
+        "angevin-empire"
+      ],
+      "rel_tanggal": "Jun 1204",
+      "rel_teks": "Rouen Surrenders",
+      "start": "V106",
+      "subject": "Rouen Surrenders",
+      "tanggal_presisi": "bulan",
+      "tanggal_sumber": "direktori#34",
+      "tempat": "Rouen",
+      "ticker": "Jun 1204",
+      "wilayah": "normandy"
+    },
+    {
+      "aset": "s56-v111-chakirmaut",
+      "dir": 35,
+      "gerak": {
+        "fokus": [
+          0.55,
+          0.45
+        ],
+        "jenis": "pull_out",
+        "skala": [
+          1.09,
+          1.04
+        ]
+      },
+      "id": "ev_051",
+      "jenis_beat": "ADEGAN",
+      "kartu": "1204: Temujin destroyed the Naiman at Chakirmaut; the steppe had one master.",
+      "keluarga": "E",
+      "lines": [
+        "V111",
+        "V112",
+        "V113",
+        "V114"
+      ],
+      "marker_jenis": "wilayah",
+      "pendamping_dari": null,
+      "polity": "mongol-empire",
+      "polity_pihak": [
+        "mongol-empire"
+      ],
+      "rel_tanggal": "1204",
+      "rel_teks": "Naiman Destroyed",
+      "start": "V111",
+      "subject": "Naiman Destroyed",
+      "tanggal_presisi": "tahun",
+      "tanggal_sumber": "direktori#35",
+      "tempat": "the steppe",
+      "ticker": "1204",
+      "wilayah": "steppe"
+    },
+    {
+      "aset": "s57-v115-andkhud",
+      "dir": 32,
+      "gerak": {
+        "fokus": [
+          0.5,
+          0.55
+        ],
+        "jenis": "pan_atas",
+        "skala": [
+          1.04,
+          1.08
+        ]
+      },
+      "id": "ev_052",
+      "jenis_beat": "ADEGAN",
+      "kartu": "1204: Khwarezm and Qara Khitai destroyed the Ghurid army; Khurasan was lost.",
+      "keluarga": "D",
+      "lines": [
+        "V115",
+        "V116",
+        "V117",
+        "V118",
+        "V119",
+        "V118a"
+      ],
+      "marker_jenis": "battle",
+      "pendamping_dari": null,
+      "polity": "khwarezmid-empire",
+      "polity_pihak": [
+        "ghurid-dynasty",
+        "khwarezmid-empire",
+        "kara-khitans"
+      ],
+      "rel_tanggal": "1204",
+      "rel_teks": "Andkhud",
+      "start": "V115",
+      "subject": "Andkhud",
+      "tanggal_presisi": "tahun",
+      "tanggal_sumber": "direktori#32",
+      "tempat": "Andkhud",
+      "ticker": "1204",
+      "wilayah": "khurasan"
+    },
+    {
+      "aset": "s70-v133-maimonides-tiberias",
+      "dir": 40,
+      "gerak": {
+        "fokus": [
+          0.5,
+          0.45
+        ],
+        "jenis": "push_in",
+        "skala": [
+          1.04,
+          1.08
+        ]
+      },
+      "id": "ev_053",
+      "jenis_beat": "TOKOH",
+      "kartu": "December 1204: Maimonides died at Fustat; he was buried at Tiberias.",
+      "keluarga": "G",
+      "lines": [
+        "V130",
+        "V131",
+        "V132",
+        "V134",
+        "V134a",
+        "V135"
+      ],
+      "marker_jenis": "capital",
+      "pendamping_dari": null,
+      "polity": "ayyubid-sultanate",
+      "polity_pihak": [
+        "ayyubid-sultanate"
+      ],
+      "rel_tanggal": "Dec 1204",
+      "rel_teks": "Maimonides Dies",
+      "start": "V130",
+      "subject": "Maimonides Dies",
+      "tanggal_presisi": "bulan",
+      "tanggal_sumber": "direktori#40",
+      "tempat": "Fustat",
+      "ticker": "Dec 1204",
+      "wilayah": "egypt"
+    }
+  ],
+  "k17_tag": [],
+  "label_tambahan": [
+    {
+      "alasan": "Empat negara penerus V100: label dinamis spec manual vonis Opus, jangan hidupkan overlay M1; jangkar centroid mask paket A snapshot 1206.",
+      "label": "Latin Empire",
+      "leader_line": false,
+      "polity": "Latin Empire",
+      "shot": [
+        "SH003",
+        "SH004"
+      ],
+      "slug": "latin-empire",
+      "spec_x": 2100,
+      "spec_y": 505,
+      "x": 2176.3,
+      "y": 615.1
+    },
+    {
+      "alasan": "Empat negara penerus V100: label dinamis spec manual vonis Opus, jangan hidupkan overlay M1; jangkar centroid mask paket A snapshot 1206.",
+      "label": "Nicaea",
+      "leader_line": false,
+      "polity": "Nicaean Empire",
+      "shot": [
+        "SH004"
+      ],
+      "slug": "nicaean-empire",
+      "spec_x": 2220,
+      "spec_y": 710,
+      "x": 2195.0,
+      "y": 627.9
+    },
+    {
+      "alasan": "Empat negara penerus V100: label dinamis spec manual vonis Opus, jangan hidupkan overlay M1; jangkar centroid mask paket A snapshot 1206.",
+      "label": "Trebizond",
+      "leader_line": false,
+      "polity": "Empire of Trebizond",
+      "shot": [
+        "SH004"
+      ],
+      "slug": "empire-of-trebizond",
+      "spec_x": 2350,
+      "spec_y": 505,
+      "x": 2260.5,
+      "y": 605.0
+    },
+    {
+      "alasan": "Empat negara penerus V100: label dinamis spec manual vonis Opus, jangan hidupkan overlay M1; jangkar centroid mask paket A snapshot 1206.",
+      "label": "Epirus",
+      "leader_line": false,
+      "polity": "Despotate of Epirus",
+      "shot": [
+        "SH004"
+      ],
+      "slug": "despotate-of-epirus",
+      "spec_x": 1920,
+      "spec_y": 560,
+      "x": 2113.8,
+      "y": 617.7
+    },
+    {
+      "alasan": "Wash Mongol beat Naiman 1204: label 'Mongols' (bukan Mongol Empire); tampil mulai V112 karena label tertutup panel 4px pada frame transit V111 (vonis Opus: tunda, jangan geser spec).",
+      "label": "Mongols",
+      "leader_line": true,
+      "polity": "Mongols",
+      "shot": [
+        "SH010",
+        "SH011",
+        "SH012"
+      ],
+      "slug": "mongol-empire",
+      "spec_x": 2892.2,
+      "spec_y": 455.0,
+      "x": 2892.2,
+      "y": 530.9
+    }
+  ],
+  "lokasi_latlon": {
+    "Andkhud": [
+      36.95,
+      65.12
+    ],
+    "Rouen": [
+      49.4432,
+      1.0993
+    ],
+    "Tiberias": [
+      32.795,
+      35.531
+    ]
+  },
+  "nama_wajib_baris": {
+    "V100": [
+      {
+        "jenis": "dinamis",
+        "nama": "Latin Empire",
+        "polity": "Latin Empire"
+      },
+      {
+        "jenis": "dinamis",
+        "nama": "Nicaean Empire",
+        "polity": "Nicaean Empire"
+      },
+      {
+        "jenis": "dinamis",
+        "nama": "Empire of Trebizond",
+        "polity": "Empire of Trebizond"
+      },
+      {
+        "jenis": "dinamis",
+        "nama": "Despotate of Epirus",
+        "polity": "Despotate of Epirus"
+      }
+    ],
+    "V107": [
+      {
+        "jenis": "tag",
+        "nama": "Rouen",
+        "tag": "ROUEN"
+      }
+    ],
+    "V112": [
+      {
+        "jenis": "dinamis",
+        "nama": "Mongols",
+        "polity": "Mongols"
+      }
+    ],
+    "V115": [
+      {
+        "jenis": "tag",
+        "nama": "Andkhud",
+        "tag": "ANDKHUD"
+      }
+    ],
+    "V134": [
+      {
+        "jenis": "tag",
+        "nama": "Tiberias",
+        "tag": "TIBERIAS"
+      }
+    ]
+  },
+  "naskah": "produksi-1204/naskah/naskah-1204-v3.6-padat.md",
+  "pin_prolog": {},
+  "segmen": "segmen-05",
+  "tirai_penanda": [],
+  "wash_pertama": {
+    "V100": 0.85,
+    "V115": 0.9
+  },
+  "zoom_override_baris": {},
+  "pudar_narasi": {
+    "V100": {
+      "slug": "byzantine-empire",
+      "tag": "CONSTANTINOPLE",
+      "kata": "three",
+      "durasi_dtk": 1.8,
+      "alasan": "VO 'three Greek states': wash+border+tag Byzantine memudar, titik Konstantinopel tetap (vonis Opus)."
+    },
+    "V118a": {
+      "slug": "khwarezmid-empire",
+      "tag": "ANDKHUD",
+      "kata": "destroy",
+      "durasi_dtk": 1.8,
+      "alasan": "VO 'would destroy its empire': wash Khwarezm turun di kata destroy (vonis Opus); tag Andkhud ikut faktor pudar builder."
+    }
+  }
+}

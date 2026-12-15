@@ -1,0 +1,618 @@
+{
+ "baris": [
+  {
+   "bab": "I.3",
+   "id": "V027",
+   "teks": "The fleet would carry 33,500 men — and 4,500 horses."
+  },
+  {
+   "bab": "I.3",
+   "id": "V028",
+   "teks": "The price was 85,000 silver marks — and half of everything the crusade conquered."
+  },
+  {
+   "bab": "I.3",
+   "id": "V029",
+   "teks": "Venice built the ships. The crusaders could not pay for them."
+  },
+  {
+   "bab": "I.3",
+   "id": "V030",
+   "teks": "The crusade had to find a way to pay its debt — before it ever reached the enemy."
+  },
+  {
+   "bab": "I.3",
+   "id": "V031",
+   "teks": "On the eighth of September, 1202, Dandolo took the cross himself."
+  },
+  {
+   "bab": "I.3",
+   "id": "V032",
+   "teks": "The crusade turned on Zara, a Christian city across the Adriatic — to pay its debt to Venice."
+  },
+  {
+   "bab": "I.3",
+   "id": "V033",
+   "teks": "In November 1202, Zara fell."
+  },
+  {
+   "bab": "I.3",
+   "id": "V034",
+   "teks": "In January 1203, an offer reached the crusade at Zara."
+  },
+  {
+   "bab": "I.3",
+   "id": "V035",
+   "teks": "It came from Alexios Angelos — son of Isaac, the deposed emperor of Constantinople, blinded by his own brother."
+  },
+  {
+   "bab": "I.3",
+   "id": "V036",
+   "teks": "He offered two hundred thousand silver marks — more than twice the debt to Venice."
+  },
+  {
+   "bab": "I.3",
+   "id": "V037",
+   "teks": "He offered ten thousand soldiers — and the submission of the Orthodox Church to the pope."
+  },
+  {
+   "bab": "I.3",
+   "id": "V038",
+   "teks": "In return, the crusade would put him on his father's throne."
+  },
+  {
+   "bab": "I.3",
+   "id": "V039",
+   "teks": "The leaders agreed. Constantinople first — and Egypt after."
+  },
+  {
+   "bab": "I.3",
+   "id": "V040",
+   "teks": "In June 1203, the fleet reached Constantinople. The usurper fled — and in August, Alexios was crowned beside his freed father."
+  },
+  {
+   "bab": "I.3",
+   "id": "V041",
+   "teks": "Alexios raised only about half the sum he had promised."
+  },
+  {
+   "bab": "I.3",
+   "id": "V042",
+   "teks": "In January 1204, he was deposed. On the eighth of February, he was murdered."
+  },
+  {
+   "bab": "I.3",
+   "id": "V043",
+   "teks": "With him died the bargain — and the crusade decided on conquest."
+  },
+  {
+   "bab": "I.3",
+   "id": "V044",
+   "teks": "By March 1204, the leaders had drawn up a treaty — to conquer the empire, and divide it between them."
+  },
+  {
+   "bab": "I.4",
+   "id": "V045",
+   "teks": "No king led this crusade. The kings of the west were busy with each other. Step back to 1199: in France, Richard of England was dying at Châlus."
+  },
+  {
+   "bab": "I.4",
+   "id": "V045a",
+   "teks": "Richard was king of England — but in France he held Normandy and Anjou as a vassal of the French king, Philip. Philip wanted them for himself — and only Richard stood in the way."
+  },
+  {
+   "bab": "I.4",
+   "id": "V046",
+   "teks": "He died in April — and his lands began to break apart."
+  },
+  {
+   "bab": "I.4",
+   "id": "V047",
+   "teks": "Seven weeks later, his brother John was crowned king of England."
+  },
+  {
+   "bab": "I.4",
+   "id": "V048",
+   "teks": "In May 1200, at Le Goulet, Philip of France recognised John as Richard's heir — for border lands, and twenty thousand marks."
+  },
+  {
+   "bab": "I.4",
+   "id": "V049",
+   "teks": "The treaty had bought John time. It had not bought him France."
+  },
+  {
+   "bab": "I.4",
+   "id": "V050",
+   "teks": "In 1202, Philip summoned John to his court. John refused — and Philip declared him a rebel, and took his lands in France."
+  },
+  {
+   "bab": "I.4",
+   "id": "V051",
+   "teks": "At Mirebeau, in August 1202, John's men captured his nephew Arthur — his rival for Richard's lands."
+  }
+ ],
+ "catatan": [
+  "V3.6 2026-12-12: plan diperbarui perbarui-plan-v36.py; total 188.58 dtk; wash jendela manual di mt.k plan (builder plan otomatis belum mendukung — usulan); keputusan Opus segmen-02/jawaban-opus-plan-v36-s2s3-20261212.md.",
+  "Segmen 2 pilot 1204 (naskah v3.4.3 DISETUJUI Skipper 2026-12-10 21:00): V027-V051 + V045a = 26 baris VO; total 177,352 dtk (bukan 178,5 estimasi peta segmen); jeda antar-baris 0,637 dtk terukur. Segmen mulai 179,827 dtk episode (akhir terukur S1).",
+  "Plan TIDAK memuat jeda pra-VO 1,2 dtk (S7: VO segmen 2 direkam tanpa jeda itu; jeda_pra_vo_dtk = 0,0 semua shot).",
+  "K17 DICABUT untuk segmen ini (keputusan Skipper 2026-12-11 06:57 atas rekomendasi Opus T5): TIDAK ada pin_keluarga / k17_tag di plan ini — teks K17 plan TIDAK dipakai. Tag pin keluarga tidak ditulis di plan segmen 2.",
+  "Wash pertama di segmen ini DUA: Bizantium (V040, ev_020) dan Angevin (V045, ev_023) — keduanya k=1 bersama sapuan wash (invarian k S1 §4). Wash pertama lain (Ayyubid) sudah lewat di S1; polity ber-wash lain (Champa, Great Jin, Khwarezmid, Sena, Southern Song) belum muncul di segmen ini.",
+  "Penanda kilas balik N1=A (label fase dari tanggal entri sendiri): hanya ev_023 (V045, 6 Apr 1199 — mundur dari maks Bagian I Mar 1204) yang kilas_balik=true. V045a/V046 mengikuti event yang sama.",
+  "Aturan kartu basi (keputusan Skipper 2026-12-11 06:57, Opus T2): kartu dikosongkan pada shot montase atau putar — TIDAK terpicu di segmen ini (tidak ada shot montase/putar; semua bab I.3/I.4, peran_ritme biasa). Kartu 12/12 terisi.",
+  "H-6: TIDAK relevan di segmen ini — celah terpanjang antar-baris-taruhan terdefinisi (V026–V027) = 15,866 dtk < 20 dtk (laporan VO segmen 2 §5). Pengecualian H-6 Skipper atas V012–V014 TIDAK dipakai di sini.",
+  "G-VO: laju_naskah 2,249 kata/dtk (+2,2% dari target 2,20 — LOLOS atas basis yang diterima Skipper untuk S1); pace agregat basis teks_tts 2,335 (+6,1%) adalah artefak tahun dieja, seperti S1 (laporan VO segmen 2 §4).",
+  "Kartu ev_027 (Mirebeau) memakai 1 Agu 1202 (direktori#15, naskah V051) — kartu pilot ev_024 '1 Aug 1203' SALAH tahun dan TIDAK dipakai.",
+  "Kartu-kartu ditulis ulang dari naskah v3.4.3 (bukan salinan pilot): tiap kartu dicek 6-gram terhadap jendela VO panel oleh builder (assert). Kartu ev_016 memakai angka direktori#84 (33.500/85.000) — angka itu ADA di naskah V027–V028, jadi sah sebagai fakta kartu (beda dengan kartu V026 S1 yang angkanya tidak ada di naskah).",
+  "Aturan 6a opsi A: zoom plan tetap 0,989 untuk shot dunia ber-panel — tidak ada shot dunia ber-panel di segmen ini (semua shot ber-event, zoom 2,2/3,2). Aturan 6b: pengecualian panel-min6 dicatat builder bila panel berikut masuk >= akhir shot - 0,40 dtk.",
+  "Kosakata fase PRE FALL / THE FALL / POST FALL dipakai di semua teks (kepala rel warisan format v6.5)."
+ ],
+ "events": [
+  {
+   "aset": "s17-v027-armada-harga",
+   "dir": 84,
+   "gerak": {
+    "fokus": [
+     0.5,
+     0.45
+    ],
+    "jenis": "push_in",
+    "skala": [
+     1.04,
+     1.08
+    ]
+   },
+   "id": "ev_016",
+   "jenis_beat": "ADEGAN",
+   "kartu": "A fleet for 33,500 men, priced at 85,000 marks — a debt before a single battle.",
+   "keluarga": "A",
+   "lines": [
+    "V027",
+    "V028",
+    "V029",
+    "V030"
+   ],
+   "marker_jenis": "capital",
+   "pendamping_dari": null,
+   "polity": "republic-of-venice",
+   "polity_pihak": [
+    "republic-of-venice"
+   ],
+   "rel_tanggal": "Spring 1201",
+   "rel_teks": "The Debt",
+   "start": "V027",
+   "subject": "The Debt",
+   "tanggal_presisi": "musim",
+   "tanggal_sumber": "direktori#84",
+   "tempat": "Venice",
+   "ticker": "Spring 1201",
+   "wilayah": "italy"
+  },
+  {
+   "aset": "s18-v031-dandolo-mengangkat-salib",
+   "dir": 16,
+   "gerak": {
+    "fokus": [
+     0.5,
+     0.45
+    ],
+    "jenis": "pan_kiri",
+    "skala": [
+     1.04,
+     1.08
+    ]
+   },
+   "id": "ev_017",
+   "jenis_beat": "TOKOH",
+   "kartu": "On 8 September 1202, the blind doge took the cross himself.",
+   "keluarga": "A",
+   "lines": [
+    "V031"
+   ],
+   "marker_jenis": "capital",
+   "pendamping_dari": null,
+   "polity": "republic-of-venice",
+   "polity_pihak": [
+    "republic-of-venice"
+   ],
+   "rel_tanggal": "8 Sep 1202",
+   "rel_teks": "Dandolo Takes the Cross",
+   "start": "V031",
+   "subject": "Dandolo Takes the Cross",
+   "tanggal_presisi": "hari",
+   "tanggal_sumber": "direktori#16",
+   "tempat": "Venice",
+   "ticker": "September 1202",
+   "wilayah": "italy"
+  },
+  {
+   "aset": "s19-v032-zara-jatuh",
+   "dir": 17,
+   "gerak": {
+    "fokus": [
+     0.5,
+     0.45
+    ],
+    "jenis": "push_in",
+    "skala": [
+     1.04,
+     1.08
+    ]
+   },
+   "id": "ev_018",
+   "jenis_beat": "ADEGAN",
+   "kartu": "November 1202: the crusade stormed Zara, a Christian city, to pay its debt.",
+   "keluarga": "A",
+   "lines": [
+    "V032",
+    "V033"
+   ],
+   "marker_jenis": "city",
+   "pendamping_dari": null,
+   "polity": "kingdom-of-hungary",
+   "polity_pihak": [
+    "republic-of-venice"
+   ],
+   "rel_tanggal": "24 Nov 1202",
+   "rel_teks": "Zara Falls",
+   "start": "V032",
+   "subject": "Zara Falls",
+   "tanggal_presisi": "hari",
+   "tanggal_sumber": "direktori#17",
+   "tempat": "Zara",
+   "ticker": "November 1202",
+   "wilayah": "dalmatia"
+  },
+  {
+   "aset": "s20-v035-alexios-menawarkan",
+   "dir": null,
+   "gerak": {
+    "fokus": [
+     0.5,
+     0.45
+    ],
+    "jenis": "pan_kanan",
+    "skala": [
+     1.04,
+     1.08
+    ]
+   },
+   "id": "ev_019",
+   "jenis_beat": "TOKOH",
+   "kartu": "Alexios offered 200,000 marks, 10,000 men, and the Church's submission — for his father's throne.",
+   "keluarga": "A",
+   "lines": [
+    "V034",
+    "V035",
+    "V036",
+    "V037",
+    "V038",
+    "V039"
+   ],
+   "marker_jenis": "city",
+   "pendamping_dari": null,
+   "polity": "kingdom-of-hungary",
+   "polity_pihak": [
+    "kingdom-of-hungary"
+   ],
+   "rel_tanggal": "Jan 1203",
+   "rel_teks": "Alexios's Offer",
+   "start": "V034",
+   "subject": "Alexios's Offer",
+   "tanggal_presisi": "bulan",
+   "tanggal_sumber": "naskah:V034",
+   "tempat": "Zara",
+   "ticker": "January 1203",
+   "wilayah": "dalmatia"
+  },
+  {
+   "aset": "s21-v040-armada-tiba",
+   "dir": null,
+   "gerak": {
+    "fokus": [
+     0.5,
+     0.45
+    ],
+    "jenis": "push_in",
+    "skala": [
+     1.04,
+     1.08
+    ]
+   },
+   "id": "ev_020",
+   "jenis_beat": "ADEGAN",
+   "kartu": "June 1203: the fleet anchored before Constantinople; Alexios was crowned in August.",
+   "keluarga": "A",
+   "lines": [
+    "V040"
+   ],
+   "marker_jenis": "capital",
+   "pendamping_dari": null,
+   "polity": "byzantine-empire",
+   "polity_pihak": [
+    "byzantine-empire"
+   ],
+   "rel_tanggal": "Jun 1203",
+   "rel_teks": "Fleet Arrives",
+   "start": "V040",
+   "subject": "Fleet Arrives",
+   "tanggal_presisi": "bulan",
+   "tanggal_sumber": "naskah:V040",
+   "tempat": "Constantinople",
+   "ticker": "June 1203",
+   "wilayah": "balkans"
+  },
+  {
+   "aset": "s22-v041-alexios-jatuh",
+   "dir": null,
+   "gerak": {
+    "fokus": [
+     0.5,
+     0.45
+    ],
+    "jenis": "pan_kiri",
+    "skala": [
+     1.04,
+     1.08
+    ]
+   },
+   "id": "ev_021",
+   "jenis_beat": "TOKOH",
+   "kartu": "Alexios raised only half the promised sum — then he was deposed and murdered.",
+   "keluarga": "A",
+   "lines": [
+    "V041",
+    "V042",
+    "V043"
+   ],
+   "marker_jenis": "capital",
+   "pendamping_dari": null,
+   "polity": "byzantine-empire",
+   "polity_pihak": [
+    "byzantine-empire"
+   ],
+   "rel_tanggal": "Jan 1204",
+   "rel_teks": "Alexios Falls",
+   "start": "V041",
+   "subject": "Alexios Falls",
+   "tanggal_presisi": "bulan",
+   "tanggal_sumber": "naskah:V042",
+   "tempat": "Constantinople",
+   "ticker": "January 1204",
+   "wilayah": "balkans"
+  },
+  {
+   "aset": "s23-v044-perjanjian-partitio",
+   "dir": null,
+   "gerak": {
+    "fokus": [
+     0.5,
+     0.45
+    ],
+    "jenis": "push_in",
+    "skala": [
+     1.04,
+     1.08
+    ]
+   },
+   "id": "ev_022",
+   "jenis_beat": "ADEGAN",
+   "kartu": "The treaty: conquer the empire, then split its lands between them.",
+   "keluarga": "A",
+   "lines": [
+    "V044"
+   ],
+   "marker_jenis": "capital",
+   "pendamping_dari": null,
+   "polity": "byzantine-empire",
+   "polity_pihak": [
+    "byzantine-empire"
+   ],
+   "rel_tanggal": "Mar 1204",
+   "rel_teks": "The Partition Treaty",
+   "start": "V044",
+   "subject": "Partitio Romaniae",
+   "tanggal_presisi": "bulan",
+   "tanggal_sumber": "naskah:V044 (lf:C8)",
+   "tempat": "Constantinople",
+   "ticker": "March 1204",
+   "wilayah": "balkans"
+  },
+  {
+   "aset": "s24-v045-richard-wafat",
+   "dir": 4,
+   "gerak": {
+    "fokus": [
+     0.5,
+     0.45
+    ],
+    "jenis": "pan_kanan",
+    "skala": [
+     1.04,
+     1.08
+    ]
+   },
+   "id": "ev_023",
+   "jenis_beat": "TOKOH",
+   "kartu": "April 1199: Richard died at Châlus, and the Angevin lands began to break apart.",
+   "keluarga": "C",
+   "lines": [
+    "V045",
+    "V045a",
+    "V046"
+   ],
+   "marker_jenis": "city",
+   "pendamping_dari": null,
+   "polity": "angevin-empire",
+   "polity_pihak": [
+    "angevin-empire"
+   ],
+   "rel_tanggal": "6 Apr 1199",
+   "rel_teks": "Richard Dies",
+   "start": "V045",
+   "subject": "Richard Dies",
+   "tanggal_presisi": "hari",
+   "tanggal_sumber": "direktori#4",
+   "tempat": "Châlus",
+   "ticker": "April 1199",
+   "wilayah": "france"
+  },
+  {
+   "aset": "s25-v047-john-dinobatkan",
+   "dir": null,
+   "gerak": {
+    "fokus": [
+     0.5,
+     0.45
+    ],
+    "jenis": "push_in",
+    "skala": [
+     1.04,
+     1.08
+    ]
+   },
+   "id": "ev_024",
+   "jenis_beat": "TOKOH",
+   "kartu": "Seven weeks after Richard died, his brother John took England's crown.",
+   "keluarga": "C",
+   "lines": [
+    "V047"
+   ],
+   "marker_jenis": "capital",
+   "pendamping_dari": null,
+   "polity": "angevin-empire",
+   "polity_pihak": [
+    "angevin-empire"
+   ],
+   "rel_tanggal": "1199",
+   "rel_teks": "John Crowned",
+   "start": "V047",
+   "subject": "John Crowned",
+   "tanggal_presisi": "tahun",
+   "tanggal_sumber": "override: penobatan John 27 Mei 1199 (dir#4)",
+   "tempat": "London",
+   "ticker": "1199",
+   "wilayah": "england"
+  },
+  {
+   "aset": "s26-v048-le-goulet",
+   "dir": 6,
+   "gerak": {
+    "fokus": [
+     0.5,
+     0.45
+    ],
+    "jenis": "pan_kiri",
+    "skala": [
+     1.04,
+     1.08
+    ]
+   },
+   "id": "ev_025",
+   "jenis_beat": "ADEGAN",
+   "kartu": "22 May 1200: at Le Goulet, the kings made peace — John kept the crown, Philip took lands.",
+   "keluarga": "C",
+   "lines": [
+    "V048",
+    "V049"
+   ],
+   "marker_jenis": "city",
+   "pendamping_dari": null,
+   "polity": "angevin-empire",
+   "polity_pihak": [
+    "angevin-empire"
+   ],
+   "rel_tanggal": "22 May 1200",
+   "rel_teks": "Le Goulet",
+   "start": "V048",
+   "subject": "Le Goulet",
+   "tanggal_presisi": "hari",
+   "tanggal_sumber": "direktori#6",
+   "tempat": "Le Goulet",
+   "ticker": "May 1200",
+   "wilayah": "france"
+  },
+  {
+   "aset": "s27-v050-john-dipanggil",
+   "dir": null,
+   "gerak": {
+    "fokus": [
+     0.5,
+     0.45
+    ],
+    "jenis": "push_in",
+    "skala": [
+     1.04,
+     1.08
+    ]
+   },
+   "id": "ev_026",
+   "jenis_beat": "TOKOH",
+   "kartu": "Philip summoned John to Paris in 1202; John refused — and lost his French lands.",
+   "keluarga": "C",
+   "lines": [
+    "V050"
+   ],
+   "marker_jenis": "capital",
+   "pendamping_dari": null,
+   "polity": "kingdom-of-france",
+   "polity_pihak": [
+    "kingdom-of-france"
+   ],
+   "rel_tanggal": "1202",
+   "rel_teks": "John Summoned",
+   "start": "V050",
+   "subject": "John Summoned",
+   "tanggal_presisi": "tahun",
+   "tanggal_sumber": "naskah:V050",
+   "tempat": "Paris",
+   "ticker": "1202",
+   "wilayah": "france"
+  },
+  {
+   "aset": "s28-v051-mirebeau",
+   "dir": 15,
+   "gerak": {
+    "fokus": [
+     0.5,
+     0.5
+    ],
+    "jenis": "pull_out",
+    "skala": [
+     1.04,
+     1.08
+    ]
+   },
+   "id": "ev_027",
+   "jenis_beat": "ADEGAN",
+   "kartu": "August 1202: at Mirebeau, Arthur — John's nephew and rival — was taken prisoner.",
+   "keluarga": "C",
+   "lines": [
+    "V051"
+   ],
+   "marker_jenis": "battle",
+   "pendamping_dari": null,
+   "polity": "angevin-empire",
+   "polity_pihak": [
+    "angevin-empire"
+   ],
+   "rel_tanggal": "1 Aug 1202",
+   "rel_teks": "Mirebeau",
+   "start": "V051",
+   "subject": "Mirebeau",
+   "tanggal_presisi": "hari",
+   "tanggal_sumber": "direktori#15",
+   "tempat": "Mirebeau",
+   "ticker": "August 1202",
+   "wilayah": "france"
+  }
+ ],
+ "k17_tag": [],
+ "naskah": "produksi-1204/naskah/naskah-1204-v3.6-padat.md",
+ "pin_prolog": {},
+ "segmen": "segmen-02",
+ "wash_pertama": {
+  "V050": 0.9
+ },
+ "zoom_override_baris": {},
+ "wash_tengah_event": {}
+}

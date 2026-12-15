@@ -1,0 +1,13 @@
+U=../../segmen-01
+export MC_WORK=$U/final-v36/builder-beku
+export MC_PROD=../..
+export MC_PLAN=$U/final-v36/shot-plan-segmen-01-final-v36.json
+export MC_RENTANG=SH001-SH027
+export MC_STILL_DIR=$U/still-tautan
+export MC_LABEL_DINAMIS_DETAIL=$U/final-v36/label-dinamais-detail-final-v36.json
+export MC_LABEL_DINAMIS=$U/final-v36/label-dinamais-final-v36.json
+export MC_SHOTPLAN=$U/final-v36/shot-plan-segmen-01-final-v36.json
+export MC_TEKS_PANEL=$U/teks-panel-segmen-01.json
+export MC_OUT=$U/final-v36/render
+export MC_NAMA=segmen-01-final-v36
+export MC_T_END=193.941

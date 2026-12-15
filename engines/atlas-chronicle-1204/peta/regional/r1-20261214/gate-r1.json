@@ -1,0 +1,58 @@
+{
+ "kanvas": {
+  "extent_km": 2100,
+  "pusat": [
+   1.6,
+   49.9
+  ],
+  "wilayah_terwarnai": [
+   "Angevin Empire",
+   "Brythons",
+   "County of Blôis",
+   "County of Boulogne",
+   "County of Champagne",
+   "County of Flanders",
+   "County of Nevers",
+   "County of Toulouse",
+   "County of Vermandois",
+   "Duchy of Greater Poland",
+   "Duchy of Silesia",
+   "Holy Roman Empire",
+   "Kingdom of Alba",
+   "Kingdom of Arles",
+   "Kingdom of Bohemia",
+   "Kingdom of Denmark",
+   "Kingdom of France",
+   "Kingdom of Gwynedd",
+   "Kingdom of Hungary",
+   "Kingdom of Mann",
+   "Kingdom of Powys Fadog",
+   "Kingdom of Powys Wenwynwyn",
+   "Republic of Genoa",
+   "Republic of Venice"
+  ]
+ },
+ "panah_r1": {
+  "panjang_px": 60.0,
+  "frac": 1.0
+ },
+ "label_r1": [
+  "ANGEVIN",
+  "NORMANDY",
+  "FRANCE",
+  "HRE",
+  "FLANDERS",
+  "CHAMPAGNE",
+  "BRITTANY",
+  "VERMANDOIS",
+  "IRELAND"
+ ],
+ "tabrakan_r1": 3,
+ "zona_aman": {
+  "y": [
+   24,
+   607
+  ],
+  "chrome": "tanggal y24-92; legenda y<=607; skala y<=607"
+ }
+}
