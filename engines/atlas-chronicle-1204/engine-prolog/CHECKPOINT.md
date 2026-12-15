@@ -23,7 +23,7 @@ Camera gates currently FAIL for the prolog (baseline, by design of v3): max pan 
 * `fixes.panel_slots`: still slot picked per row from `panel.slots` (left-bottom, right-bottom, left-top, right-top), shrinking 560x315 -> `min_w` 440 in `step_w` 40 steps, first slot not overlapping the event box (pin + label reserve); fixed for the whole still (no jump). Slot + size per shot in `engine_report.json` `panel_slots`. `panel_aware_camera` now off (slots replace it).
 * layout search `dy_max_px` 130; unresolved labels are logged (`unresolved`).
 * gates G1-G5 on stride-10 render (401 frames): 0 failures.
-* TODO: G6 explicit panel/event-box overlap number in check_prolog, wash/arrow/troop boxes in event box (only pins+labels now), slide animation when slot changes between consecutive stills, full-render audio/loudness numbers after run `prolog_r2full`.
+* TODO: G6 explicit panel/event-box overlap number in check_prolog, wash/arrow/troop boxes in event box (only pins+labels now), slide animation when slot changes between consecutive stills, (done) full render: 4008 frames, gates 0 failures; -16.2 LUFS, TP -1.8 dBTP, LRA 4.7.
 
 ## Next steps
 1. Rebase on origin/claude/map-collage-events (fe70ea0), use real `peta/mask-prolog-20261214/` (16 masks now in repo); re-run equivalence + final render.
