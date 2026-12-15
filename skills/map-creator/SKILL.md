@@ -3,7 +3,7 @@ name: map-creator
 description: 'Create the base maps themselves for Atlas Chronicle / map-timeline episodes: one label-free DEM (Terrarium tiles only) for region/tactical/war, historical border and location masking from a reference dataset (Cliopatria) selected by year, styled in the locked v4 watercolour wash + torn-paper language. Use when building, fixing, or QC-ing a map base, relief, territory colouring, border mask, or map style — before any episode rendering.'
 ---
 
-# Map Creator — pembuat peta dasar (v0.1.9, 2026-12-15)
+# Map Creator — pembuat peta dasar (v0.1.10, 2026-12-15)
 
 **Referensi terkunci (Skipper, 2026-12-15):** empat map acuan styling —
 world v4, region frame Blok 1 v3, taktis Seine lembut wash, war Gaillard
@@ -19,6 +19,17 @@ A region relief mengikuti referensi (±3,9); B rel timeline tetap wajib
 sengketa (arsir vasal/HRE referensi tidak ditiru); E legenda war tidak
 wajib (ikut referensi); F label bertumpuk referensi (JERUSALEM/ACRE,
 FRANCE/Paris) tidak ditiru — label 0 tumpang tindih tetap gate.
+
+**Perbaikan v14 (review Duet atas v13, 2026-12-15):** region relief ±4
+ikut referensi dengan wash nation lebih pekat (densitas naik, relief
+tetap di atas wash), label HOLY ROMAN EMPIRE wajib aman di dalam
+wilayahnya — tidak di tepi atas kanvas, tidak bertumpuk FRANCE; taktis
+wash lebih gelap/pekat dan **HRE abu netral** (digambar terakhir supaya
+tidak tertutup wash vasal Prancis, entri legenda HRE); war relief
+terukur 18–22 dan darat **tidak kuning** (tint hijau-abu dingin, grade
+kertas dingin); arsir tanah sengketa (Normandia) **penuh** menutup
+seluruh wilayah sengketa mengikuti garis pantai dan terbaca jelas,
+bukan arsir sebagian/samar.
 
 Skill ini **membuat petanya**. `map-timeline` membuat episodenya (naskah, shot, VO, rakit, QC episode); `map-creator` menyediakan kanvas peta yang benar untuk dirender episode itu. Keputusan Skipper 2026-12-15: *"sepertinya map creator perlu dibuat skill sendiri deh? dari map dasar terrarium copernicus 30 di masking border dan location berdasarkan map acuan seperti cliopatria tergantung tahun-tahun, terus di styling menggunakan styling map kita."*
 

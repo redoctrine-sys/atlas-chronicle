@@ -1,4 +1,4 @@
-# Set review peta v13 — rekomendasi Duet A-F + 9 item banding
+# Set review peta v14 — perbaikan review Duet atas v13
 
 - WORLD v4 TETAP: aset terkunci peta-dunia-1204-plain-v4 dipakai apa
   adanya (hanya diskalakan), tanpa pewarnaan ulang/overlay/panah.
@@ -25,11 +25,12 @@
   kedua pihak (Philip 6, Roger 4); D arsir hanya tanah sengketa
   (Normandia; vasal/HRE tanpa arsir); E legenda war tidak wajib
   (dihapus seperti referensi); F label bertumpuk referensi tidak ditiru.
-- 9 item banding: relief war diturunkan ke referensi, darat war
-  beige-abu lembah hijau, Seine garis ganda tepi gelap, wash taktis
-  setengah jenuh, arsir tipis + HRE abu, label NORMANDY utuh,
-  wash region lebih pekat + relief lembut, label region 26px,
-  halo abu pantai di laut region/taktis.
+- v14 (review Duet): region relief ~4 (ikut referensi) + wash lebih
+  pekat, label HOLY ROMAN EMPIRE aman di dalam wilayah (tidak di tepi
+  atas/bertumpuk FRANCE); taktis wash lebih gelap, HRE abu netral +
+  entri legenda HRE; war relief 18-22, darat tidak kuning (hijau-abu
+  dingin); arsir Normandia penuh menutup seluruh wilayah sengketa dan
+  terbaca jelas. A-F + 9 item banding v13 tetap berlaku.
 
 Atribusi DEM: Mapzen; Europe terrain data produced using Copernicus data
 and information funded by the European Union — EU-DEM layers; United
