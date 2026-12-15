@@ -1,4 +1,4 @@
-# Set review peta v12 — styling terkunci keempat map
+# Set review peta v13 — rekomendasi Duet A-F + 9 item banding
 
 - WORLD v4 TETAP: aset terkunci peta-dunia-1204-plain-v4 dipakai apa
   adanya (hanya diskalakan), tanpa pewarnaan ulang/overlay/panah.
@@ -20,6 +20,16 @@
   relief bertingkat, wash di bawah relief, topo tajam, datar bukan 3D.
 - Year labeling ada di semua frame; still bawah kiri 560x315 kertas
   sobek + label AI generated; panah hanya perjalanan, dilarang world.
+- A-F (Skipper ikut rekomendasi Duet): A region relief ikut referensi
+  (~3,9, lembut); B rel timeline tetap wajib; C blok war 3-8/pihak
+  kedua pihak (Philip 6, Roger 4); D arsir hanya tanah sengketa
+  (Normandia; vasal/HRE tanpa arsir); E legenda war tidak wajib
+  (dihapus seperti referensi); F label bertumpuk referensi tidak ditiru.
+- 9 item banding: relief war diturunkan ke referensi, darat war
+  beige-abu lembah hijau, Seine garis ganda tepi gelap, wash taktis
+  setengah jenuh, arsir tipis + HRE abu, label NORMANDY utuh,
+  wash region lebih pekat + relief lembut, label region 26px,
+  halo abu pantai di laut region/taktis.
 
 Atribusi DEM: Mapzen; Europe terrain data produced using Copernicus data
 and information funded by the European Union — EU-DEM layers; United

@@ -3,7 +3,7 @@ name: map-creator
 description: 'Create the base maps themselves for Atlas Chronicle / map-timeline episodes: one label-free DEM (Terrarium tiles only) for region/tactical/war, historical border and location masking from a reference dataset (Cliopatria) selected by year, styled in the locked v4 watercolour wash + torn-paper language. Use when building, fixing, or QC-ing a map base, relief, territory colouring, border mask, or map style — before any episode rendering.'
 ---
 
-# Map Creator — pembuat peta dasar (v0.1.8, 2026-12-15)
+# Map Creator — pembuat peta dasar (v0.1.9, 2026-12-15)
 
 **Referensi terkunci (Skipper, 2026-12-15):** empat map acuan styling —
 world v4, region frame Blok 1 v3, taktis Seine lembut wash, war Gaillard
@@ -11,6 +11,14 @@ lembut wash — diunggah di repo `review-image/referensi-terkunci/` supaya
 reviewer (Duet) bisa membandingkan set terbaru dengan referensi Skipper,
 bukan hanya dengan aturan teks. Set terbaru yang menyimpang dari referensi
 levelnya = perbaiki stylingnya, jangan ubah referensinya.
+
+**Keputusan A–F (Skipper ikut rekomendasi Duet, 2026-12-15, banding v12 vs referensi):**
+A region relief mengikuti referensi (±3,9); B rel timeline tetap wajib
+(referensi taktis/war fullscreen tanpa rel tidak ditiru); C blok war
+3–8/pihak kedua pihak (referensi 36/0 direvisi); D arsir hanya tanah
+sengketa (arsir vasal/HRE referensi tidak ditiru); E legenda war tidak
+wajib (ikut referensi); F label bertumpuk referensi (JERUSALEM/ACRE,
+FRANCE/Paris) tidak ditiru — label 0 tumpang tindih tetap gate.
 
 Skill ini **membuat petanya**. `map-timeline` membuat episodenya (naskah, shot, VO, rakit, QC episode); `map-creator` menyediakan kanvas peta yang benar untuk dirender episode itu. Keputusan Skipper 2026-12-15: *"sepertinya map creator perlu dibuat skill sendiri deh? dari map dasar terrarium copernicus 30 di masking border dan location berdasarkan map acuan seperti cliopatria tergantung tahun-tahun, terus di styling menggunakan styling map kita."*
 
@@ -52,7 +60,7 @@ Skill ini **membuat petanya**. `map-timeline` membuat episodenya (naskah, shot, 
 - Referensi warna saja (bukan DEM): ESA WorldCover (CC BY 4.0, data modern — hanya referensi warna lokasi) dan Natural Earth II / HYP_50M_SR (public domain, warna ketinggian bagus, resolusi terlalu kasar untuk taktis/war).
 
 ### 2.3 Relief bertingkat satu bahasa
-- Arah cahaya + palet kertas **sama** semua level; yang beda hanya kekuatan: **region relief 10–14** (pewarnaan wilayah 60–70% dipertahankan), **taktis 14–18** (relief war + warna wilayah ±30%), **war 18–22** (tanpa wash wilayah).
+- Arah cahaya + palet kertas **sama** semua level; yang beda hanya kekuatan: **region relief ikut referensi terkunci ±3,9** (A: aturan mengikuti referensi Blok 1 v3, bukan 10–14 lama; pewarnaan wilayah dipertahankan), **taktis 14–18** (relief war + warna wilayah ±30%), **war 18–22** (tanpa wash wilayah, acuan referensi ±21,1).
 - Tint hypsometric dari elevasi sebagai referensi warna lokasi: dataran rendah sage → tan → cokelat tinggi → pucat puncak; laut KERTAS tanpa warna konsisten semua level (keputusan Skipper: laut kertas seperti map world v4), pantai sepia lembut.
 - Render langsung pada resolusi frame (1280×720 atau kelipatannya untuk supersample); sampel review disimpan PNG atau JPEG kualitas ≥92 — kompresi kasar mengaburkan topo dan border.
 
@@ -79,7 +87,7 @@ Mengacu **region map basis-v4 terkunci** (`region-r1-basis-v4-persis.jpg`, vonis
 8. **Still bawah kiri 560×315** (keputusan Skipper, menggantikan 640×360 dan 830×467 lama); titik kejadian dibingkai kamera ke kanan/atas still, tidak tertutup still, ≥60 px bebas dari panel.
 9. **Legenda satu saja, maks 3 baris**, hanya simbol yang benar-benar tergambar, muncul saat simbol pertama dipakai, tidak menetap, tidak tertutup still/panel, tidak menumpuk legenda lama.
 10. **Panah hanya perjalanan:** kata gerak + asal + tujuan + jalur bersumber; mengikuti jalur asli (laut menyusuri laut/selat, darat jalan/lembah/koridor historis), kepala satu siluet, gate piksel rute laut 0 sampel darat kecuali ujung pelabuhan/pengecualian tercatat. **Dilarang di world map/prolog**; boleh region/taktis/pertempuran (battle maks 2/pihak). Panggilan/perintah tanpa perjalanan (mis. Innocent memanggil crusade) tanpa panah.
-11. **Simbol per level:** world/prolog tanpa bendera/perisai/panah (pin + label sobek + wash arc + still); region semua wilayah berwarna + kota penting/event + perisai pihak event, tanpa blok pasukan; taktis semua berwarna/berlabel + arsir sengketa + panah bila gerak penting; battle tanpa wash wilayah, terrain tajam, blok pasukan kecil datar (1 blok = 1 kompi, 3–8/pihak sebanding angka bersumber), legenda wajib, perisai+nama pemimpin dekat formasi, ✕ kontak. Pohon pinus/logo pohon DILARANG (dihapus, vonis Skipper jelek); hutan cukup tekstur terrain.
+11. **Simbol per level:** world/prolog tanpa bendera/perisai/panah (pin + label sobek + wash arc + still); region semua wilayah berwarna + kota penting/event + perisai pihak event, tanpa blok pasukan; taktis semua berwarna/berlabel + arsir sengketa + panah bila gerak penting; battle tanpa wash wilayah, terrain tajam, blok pasukan kecil datar (1 blok = 1 kompi, **3–8/pihak KEDUA pihak** sebanding angka bersumber — C: blok referensi 36 biru/0 merah direvisi, tidak ditiru), legenda war **tidak wajib** (E: ikut referensi Gaillard tanpa legenda; bila tampil maks 3 baris simbol tergambar), perisai+nama pemimpin dekat formasi, ✕ kontak. Pohon pinus/logo pohon DILARANG (dihapus, vonis Skipper jelek); hutan cukup tekstur terrain.
 12. **Seluruh arc terkait menyala bersama** saat arc disebut (daftar wilayah arc wajib di shot plan); subjek bold, anggota lain redup terbaca.
 13. **STYLING WAR MAP TERKUNCI (Skipper, 2026-12-15):** acuan visual war/pertempuran adalah `frame-gaillard-perang-lembut-wash-v4-20261214.jpg` (frame Gaillard lembut wash v4). Base map tetap DEM Terrarium saja terkunci (§2); styling war mengikuti frame acuan ini, bukan gaya war lain:
     - **Terrain:** relief topo tajam di atas kertas parchment beige/sepia lembut wash v4, datar (bukan 3D), **tanpa nation wash**; lembah/bukit terbaca dari bayangan relief.
@@ -104,13 +112,13 @@ Mengacu **region map basis-v4 terkunci** (`region-r1-basis-v4-persis.jpg`, vonis
     - Menyimpang dari acuan ini (laut berwarna, wilayah tanpa wash/flat jenuh, label sans/tag menutupi lokasi, border solid modern, arsir bukan sengketa, year hilang) = GAGAL, kecuali perintah Skipper.
 15. **STYLING TACTICAL MAP TERKUNCI (Skipper, 2026-12-15):** acuan visual taktis adalah `frame-seine-taktis-lembut-wash-v4-20261214.jpg` (frame Seine taktis lembut wash v4). Base map tetap DEM Terrarium saja terkunci (§2), world tetap v4 tidak diubah (§0.2), region mengikuti §4.14 dan war mengikuti §4.13; styling taktis mengikuti frame acuan ini, bukan gaya taktis lain:
     - **Kanvas:** kertas parchment beige/sepia, **laut kertas krem tanpa warna** berlabel serif miring nama perairan (English Channel pada acuan), relief topo lembut terbaca di bawah wash (datar, bukan 3D), bingkai peta garis ganda tipis sepia.
-    - **Nation colouring wash cat-air redup translusen di SEMUA wilayah** tampil: wilayah subjek/event lebih pekat (Normandy rose-maroon pada acuan), pihak lawan wash warna pihaknya (France biru-abu), wilayah latar/vasal lebih redup (Flanders, Vermandois, Champagne, HRE, Blois, Maine–Anjou); kertas + relief tetap tembus, bukan flat jenuh. Status vasal/HRE pada acuan ditandai arsir diagonal halus sewarna status + entri legenda (French vassal, HRE); tanah sengketa tetap arsir §4.2 — arsir tanpa status/legenda yang jelas = GAGAL.
+    - **Nation colouring wash cat-air redup translusen di SEMUA wilayah** tampil: wilayah subjek/event lebih pekat (Normandy rose-maroon pada acuan), pihak lawan wash warna pihaknya (France biru-abu), wilayah latar/vasal lebih redup (Flanders, Vermandois, Champagne, HRE, Blois, Maine–Anjou); kertas + relief tetap tembus, bukan flat jenuh. Arsir vasal/HRE pada acuan TIDAK ditiru (D: arsir hanya tanah sengketa §4.2, mis. Normandia; vasal/HRE tanpa arsir).
     - **Border tepi wash** mengikuti poligon historis tahun shot, garis sepia tipis samar; bukan garis solid hitam modern, bukan border hilang di taktis.
     - **Sungai berkelok** mengikuti alur asli (Seine pada acuan): pita biru-abu lembut bertepi gelap tipis menembus wilayah; jalan/rute hanya bila bersumber.
     - **Label wilayah** serif renggang huruf besar tinta gelap berhalo kertas di dalam wilayahnya (NORMANDY, FRANCE, FLANDERS, VERMANDOIS, CHAMPAGNE, HRE, BLOIS, MAINE–ANJOU pada acuan), tidak bertumpuk/dobel.
     - **Kota/kastil:** banner pita parchment berteks serif nama tempat (Caen, Rouen, Paris, Château Gaillard pada acuan) di samping titiknya, tidak menutupi lokasi; kastil = logo sederhana putih di lingkaran warna pihak, target utama lingkaran lebih besar bertepi ganda; pelabuhan = ikon jangkar dalam lingkaran warna pihak; ibu kota = bintang emas dalam cakram biru pihak.
     - **Gerak pemimpin:** panah tebal warna pihak dari asal menuju target perjalanan/serangan (§4.10, mengikuti koridor jalur asli), dengan **satu blok/token pemimpin datar warna pihak + nama pemimpin** di dekat asal panah (blok biru Philip pada acuan) — pengecualian taktis dari §4.11 hanya untuk satu token pemimpin ini, bukan formasi blok pasukan battle; formasi banyak blok tetap battle saja.
-    - **Kartu taktis:** kartu tanggal kanan atas (bulan + tahun, mis. Mar 1204, subjudul pihak England–France, garis aksen warna pihak), legenda kotak parchment kiri bawah maks 3 entri hanya simbol/status tergambar (Troops, French vassal, HRE pada acuan), skala batang kanan bawah (0–50–100 km pada acuan). Khusus taktis, kartu/banner/legenda gaya frame acuan ini berlaku menggantikan kertas sobek §4.6 untuk elemen taktis tersebut.
+    - **Kartu taktis:** kartu tanggal kanan atas (bulan + tahun, mis. Mar 1204, subjudul pihak England–France, garis aksen warna pihak), legenda kotak parchment kiri bawah maks 3 entri hanya simbol/status tergambar (Troops, Disputed …), skala batang kanan bawah (0–50–100 km pada acuan). Khusus taktis, kartu/banner/legenda gaya frame acuan ini berlaku menggantikan kertas sobek §4.6 untuk elemen taktis tersebut.
     - **Year labeling** kartu tanggal di atas + rel timeline kanan penuh + band subtitle bawah sesuai format episode; year/labeling hilang = GAGAL (§4.7). Posisi/ukuran still mengikuti kunci terbaru §4.8 (bawah kiri 560×315), bukan komposisi frame acuan lama.
     - Menyimpang dari acuan ini (laut berwarna, wilayah tanpa wash/flat jenuh, sungai lurus/karangan, label sans/banner menutupi lokasi, kastil tanpa logo, panah bukan perjalanan, legenda memuat simbol tak tergambar, kartu tanggal/skala hilang) = GAGAL, kecuali perintah Skipper.
 
@@ -134,11 +142,11 @@ Mengacu **region map basis-v4 terkunci** (`region-r1-basis-v4-persis.jpg`, vonis
 - UI kertas bergaris lurus/outline; bantalan abu-abu; kertas kosong >1%; legenda >3 baris/menumpuk/tertutup still/memuat simbol tak tergambar.
 - Still menutupi titik kejadian atau <60 px darinya; still bukan bawah kiri 560×315 tanpa perintah Skipper.
 - Panah di world/prolog, panah bukan perjalanan, panah memotong darat yang tidak dilalui jalur asli.
-- Blok pasukan di region, atau formasi blok pasukan di taktis selain satu token pemimpin §4.15; battle tanpa legenda/✕ kontak/perisai pemimpin.
+- Blok pasukan di region, atau formasi blok pasukan di taktis selain satu token pemimpin §4.15; battle tanpa ✕ kontak/perisai pemimpin (legenda war tidak wajib, E).
 - War map menyimpang dari styling terkunci frame Gaillard lembut wash v4 (§4.13): nation wash di war, sungai tidak mengikuti alur asli, kastil tanpa logo sederhana, pasukan tanpa perisai+nama pemimpin, kartu tanggal/skala hilang.
 - Region map menyimpang dari styling terkunci render Blok 1 v3 (§4.14): laut berwarna, wilayah tanpa wash/flat jenuh, label wilayah hilang/bertumpuk/dobel, border solid modern, arsir bukan sengketa, chip year hilang.
 - Tactical map menyimpang dari styling terkunci frame Seine taktis lembut wash v4 (§4.15): laut berwarna, wilayah tanpa wash/flat jenuh, sungai tidak mengikuti alur asli, banner/label menutupi lokasi, kastil tanpa logo sederhana, panah bukan perjalanan, legenda memuat simbol/status tak tergambar, kartu tanggal/skala hilang, formasi blok pasukan battle di taktis (selain satu token pemimpin §4.15).
-- Relief di luar gate bertingkat (region 10–14/taktis 14–18/war 18–22 terukur), DEM beda sumber per level, label AI generated hilang dari still, label region hilang/di luar wilayah, tanah sengketa (mis. Normandia John–Philip) tanpa arsir, marker <60 px dari still, shield di luar wilayahnya, kota dua titik, legenda simbol contact tidak tergambar/bertumpuk.
+- Relief di luar gate bertingkat (region ±3,9 ikut referensi/taktis 14–18/war 18–22 terukur), DEM beda sumber per level, label AI generated hilang dari still, label region hilang/di luar wilayah, tanah sengketa (mis. Normandia John–Philip) tanpa arsir, marker <60 px dari still, shield di luar wilayahnya, kota dua titik, legenda simbol contact tidak tergambar/bertumpuk.
 - Atribusi DEM hilang dari README set/kartu kredit.
 
 ## 7. Hubungan dengan skill lain
