@@ -15709,7 +15709,7 @@
   {
    "blok_nomor": 15,
    "blok": "Blok 15 — China, utuh (s.d. 1208)",
-   "babak": "BABAK II — 1204–1206 · THE MAP BREAKS",
+   "babak": "BABAK III — 1207–1211",
    "render_terpisah": true,
    "offset_global_dtk": 2049.988,
    "durasi_blok_dtk": 198.447,
@@ -17040,7 +17040,7 @@
   {
    "blok_nomor": 16,
    "blok": "Blok 16 — Albigensian (1207–1209)",
-   "babak": "BABAK II — 1204–1206 · THE MAP BREAKS",
+   "babak": "BABAK III — 1207–1211",
    "render_terpisah": true,
    "offset_global_dtk": 2248.435,
    "durasi_blok_dtk": 184.079,
@@ -18250,7 +18250,7 @@
   {
    "blok_nomor": 17,
    "blok": "Blok 17 — Stepa III (1209–1215, ekor family)",
-   "babak": "BABAK II — 1204–1206 · THE MAP BREAKS",
+   "babak": "BABAK III — 1207–1211",
    "render_terpisah": true,
    "offset_global_dtk": 2432.514,
    "durasi_blok_dtk": 206.219,
@@ -19705,7 +19705,7 @@
   {
    "blok_nomor": 18,
    "blok": "Blok 18 — Khwarezm, utuh (1204–1221, ekor family)",
-   "babak": "BABAK II — 1204–1206 · THE MAP BREAKS",
+   "babak": "BABAK III — 1207–1211",
    "render_terpisah": true,
    "offset_global_dtk": 2638.733,
    "durasi_blok_dtk": 200.316,
@@ -21058,7 +21058,7 @@
   {
    "blok_nomor": 19,
    "blok": "Blok 19 — Las Navas–Muret (1195–1229)",
-   "babak": "BABAK II — 1204–1206 · THE MAP BREAKS",
+   "babak": "BABAK IV — 1212–1215",
    "render_terpisah": true,
    "offset_global_dtk": 2839.049,
    "durasi_blok_dtk": 198.36,
@@ -22443,7 +22443,7 @@
   {
    "blok_nomor": 20,
    "blok": "Blok 20 — Inggris III (1207–1215)",
-   "babak": "BABAK II — 1204–1206 · THE MAP BREAKS",
+   "babak": "BABAK IV — 1212–1215",
    "render_terpisah": true,
    "offset_global_dtk": 3037.409,
    "durasi_blok_dtk": 288.713,
@@ -24124,7 +24124,7 @@
   {
    "blok_nomor": 21,
    "blok": "Blok 21 — Epilog (1215–1261, ekor tiap family)",
-   "babak": "BABAK II — 1204–1206 · THE MAP BREAKS",
+   "babak": "BABAK IV — 1212–1215",
    "render_terpisah": true,
    "offset_global_dtk": 3326.122,
    "durasi_blok_dtk": 224.923,

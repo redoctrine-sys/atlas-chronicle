@@ -42,14 +42,52 @@ def cek_shot_plan(path):
           (f"; tanpa VO: {tanpa_vo[:8]}" if tanpa_vo else ""))
 
 
-def cek_format():
-    p = os.path.join(ROOT, "format", "v6.5.json")
-    d = json.load(open(p, encoding="utf-8"))
-    panel = d.get("panel_still", {})
-    if panel.get("ukuran_px") == [560, 315] and panel.get("posisi") == "bawah-kiri":
-        lapor("LOLOS", "format/v6.5.json panel_still 560x315 bawah-kiri (terkunci Skipper)")
+def baca_config():
+    """episode-1204.yaml = kontrak config episode (audit Duet): panel,
+    loudness, jeda dibaca dari sini, bukan angka hardcoded di qc.py."""
+    p = os.path.join(ROOT, "episode-1204.yaml")
+    try:
+        import yaml
+        return yaml.safe_load(open(p, encoding="utf-8"))
+    except ImportError:
+        lapor("GAGAL", "episode-1204.yaml: PyYAML tidak ada, config tidak terbaca")
+        return {}
+
+
+def cek_config_dan_format(shot_plan_path):
+    cfg = baca_config()
+    panel_cfg = cfg.get("panel_still", {})
+    audio = cfg.get("audio", {})
+    vo = audio.get("vo", {})
+    ukuran = panel_cfg.get("ukuran_px")
+    if ukuran == [560, 315] and panel_cfg.get("posisi") == "bawah-kiri":
+        lapor("LOLOS", "episode-1204.yaml panel_still 560x315 bawah-kiri (terkunci Skipper)")
     else:
-        lapor("GAGAL", f"format/v6.5.json panel_still={panel} != 560x315 bawah-kiri")
+        lapor("GAGAL", f"episode-1204.yaml panel_still={panel_cfg} != 560x315 bawah-kiri")
+    if audio.get("loudness_lufs") == -16.0 and audio.get("true_peak_maks_dbtp") == -1.0 \
+            and audio.get("satu_gain_episode") is True:
+        lapor("LOLOS", "episode-1204.yaml loudness -16 LUFS, TP maks -1.0, satu gain episode")
+    else:
+        lapor("GAGAL", f"episode-1204.yaml audio loudness/TP/gain menyimpang: {audio}")
+    jeda = {vo.get("jeda_antar_baris_dtk"), vo.get("jeda_napas_dtk")}
+    d = json.load(open(shot_plan_path, encoding="utf-8"))
+    jeda_plan = {s.get("jeda_sesudah_dtk") for s in d.get("baris", [])}
+    if jeda == {0.4, 1.2} and jeda_plan <= jeda:
+        lapor("LOLOS", f"jeda config {sorted(jeda)} = jeda shot_plan {sorted(jeda_plan)}")
+    else:
+        lapor("GAGAL", f"jeda config {jeda} vs shot_plan {jeda_plan}")
+    p = os.path.join(ROOT, "format", "v6.5.json")
+    fmt = json.load(open(p, encoding="utf-8"))
+    panel = fmt.get("panel_still", {})
+    if panel.get("ukuran_px") == ukuran and panel.get("posisi") == panel_cfg.get("posisi"):
+        lapor("LOLOS", "format/v6.5.json panel_still cocok episode-1204.yaml")
+    else:
+        lapor("GAGAL", f"format/v6.5.json panel_still={panel} != config {panel_cfg}")
+    pk = fmt.get("panel_kolase", {}).get("panel_still_kanonik", {})
+    if pk.get("wh") == ukuran:
+        lapor("LOLOS", "format/v6.5.json panel_kolase.panel_still_kanonik cocok config")
+    else:
+        lapor("GAGAL", f"format/v6.5.json panel_kolase wh={pk.get('wh')} != config {ukuran}")
 
 
 def jalankan(nama, cmd):
@@ -69,7 +107,7 @@ def main():
     ap.add_argument("--vo-dir")
     a = ap.parse_args()
 
-    cek_format()
+    cek_config_dan_format(a.shot_plan)
     cek_shot_plan(a.shot_plan)
     jalankan("rencana_cek (adapter blok/baris)",
              [sys.executable, os.path.join(REPO, "skills/story-and-shots/scripts/rencana_cek.py"),

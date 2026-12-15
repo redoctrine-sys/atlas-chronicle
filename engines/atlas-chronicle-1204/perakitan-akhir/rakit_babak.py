@@ -570,17 +570,35 @@ def main():
     B = sp['baris']
     # Adapter format produksi sekarang (audit Duet 2026-12-15): baris produksi
     # tidak punya babak/offset_dtk/rincian_jeda/mt; turunkan dari blok shot_plan.
+    # Label babak per nomor blok (keputusan struktur episode): I Blok 1-7,
+    # II Blok 8-14, III Blok 15-18, IV Blok 19-21. Turunkan dari nomor blok
+    # bila label di data kosong/salah (temuan Duet: Blok 16-21 sempat
+    # berlabel BABAK II sehingga rakit_babak galat).
+    def _babak_dari_nomor(n):
+        if n == 0: return 'PROLOG'
+        if 1 <= n <= 7: return 'BABAK I — 1198–1203'
+        if 8 <= n <= 14: return 'BABAK II — 1204–1206'
+        if 15 <= n <= 18: return 'BABAK III — 1207–1211'
+        if 19 <= n <= 21: return 'BABAK IV — 1212–1215'
+        return ''
     _babak = {}
     for _b in sp.get('blok', []):
+        _label = _babak_dari_nomor(_b.get('blok_nomor', -1)) or _b.get('babak') or ''
         for _s in _b.get('shots', []):
-            _babak[_s.get('kode')] = _b.get('babak') or _b.get('blok') or ''
+            _babak[_s.get('kode')] = _label
     for _r in B:
-        _r.setdefault('babak', _babak.get(_r.get('kode'), ''))
+        if not _r.get('babak'):
+            _r['babak'] = _babak.get(_r.get('kode'), '')
+        _r.setdefault('blok', _r.get('kode', ''))
         _r.setdefault('offset_dtk', _r.get('offset_global_dtk', 0.0))
+        _r.setdefault('jeda_sesudah_dtk', 0.4)
         _r.setdefault('rincian_jeda', [])
-        _r.setdefault('mt', {'subtitle': {'cue': [{'mulai_relatif_dtk': 0.0,
+        _mt = _r.setdefault('mt', {})
+        _mt.setdefault('subtitle', {'cue': [{'mulai_relatif_dtk': 0.0,
             'durasi_dtk': (_r.get('vo') or {}).get('durasi_dtk', 0.0),
-            'baris': [_r.get('teks', '')]}]}})
+            'baris': [_r.get('teks', '')]}]})
+        _mt.setdefault('suara', {})
+        _mt.setdefault('peta_baru', None)
     os.makedirs(OUT, exist_ok=True)
 
     # SRT semua babak + penuh (cue bertumpuk diperbaiki)

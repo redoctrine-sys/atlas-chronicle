@@ -678,7 +678,7 @@
   "ck3": "panel muncul -> garis dot ke lokasi -> panel mengecil +-1 dtk -> memudar; garis dot memudar; marker tetap",
   "panel_masuk_crossfade_ms": 400,
   "kilasan_lokasi_0_6_detik": "DITOLAK (Opus 5-9 #7, disetujui Skipper 2026-12-09 06:36) — melanggar toleransi sinkron -0,40 detik",
-  "panel_geser": "panel kanonik 830x467 tetap di kiri x24-854; lokasi aktif marker (979,311) jalur sisa kanan panel",
+  "panel_geser": "panel still 560x315 bawah-kiri x24-584 y308-623 (keputusan Skipper 2026-12-15, menggantikan 830x467); lokasi aktif marker (979,311) jalur sisa kanan panel",
   "cincin_denyut": "DISETUJUI — sekali per event, di ujung garis titik",
   "panel_tahan_amandemen_7c": "bila event berikutnya >=16 detik lagi, panel ditahan 12 detik (jangkar 16 detik) lalu fase peta; bila <16 detik, aturan lama (tahan min 6 detik)",
   "peta_terlihat_persen_durasi": 41
@@ -753,50 +753,50 @@
   "label_dinamis": "FONT_PX base 44 (em 13 px @720p); geser maks 0,5x tinggi huruf; pusat label WAJIB di dalam poligon polity (PIP px); bila tidak -> leader line; label M1 tersembunyi sampai overlay M1 berpartisi; manifest menyimpan sha256 shot_plan.json."
  },
  "panel_kolase": {
-  "sumber": "map-timeline v0.3.48 review Duet 4613692: panel still kanonik 830x467 di kiri",
+  "sumber": "keputusan Skipper 2026-12-15: panel still 560x315 bawah-kiri (menggantikan 830x467 map-timeline v0.3.48)",
   "panel_still_kanonik": {
    "xy": [
     24,
-    78
+    308
    ],
    "wh": [
-    830,
-    467
+    560,
+    315
    ],
    "x_rentang": [
     24,
-    854
+    584
    ],
    "marker_aktif_xy": [
     979,
     311
    ],
    "jalur_sisa_x": [
-    854,
+    584,
     1120
    ],
-   "catatan": "lokasi aktif di tengah jalur sisa kanan panel, tidak tertutup panel"
+   "catatan": "bawah-kiri area peta 1120x623; lokasi aktif di jalur sisa kanan panel, tidak tertutup panel"
   },
   "lukisan": {
    "xy": [
     24,
-    78
+    308
    ],
    "wh": [
-    830,
-    467
+    560,
+    315
    ],
    "rasio": 1.778
   },
   "kotak_blok_layout": [
    24,
-   78,
-   854,
-   545
+   308,
+   584,
+   623
   ],
   "kliping_skala": 0.42,
-  "still_sumber_min": "16:9 untuk panel 830x467; sisi pendek >=960 px, lebar >=1280 px",
-  "riwayat": "kolase 360x302 + lembar fakta 250x300 DIGANTIKAN 2026-12-15"
+  "still_sumber_min": "16:9 untuk panel 560x315; sisi pendek >=960 px, lebar >=1280 px",
+  "riwayat": "830x467 di kiri DIGANTIKAN 2026-12-15 keputusan Skipper (still bawah kiri 560x315); kolase 360x302 + lembar fakta 250x300 DIGANTIKAN 2026-12-15"
  },
  "label_ai": {
   "teks": "AI generated",
