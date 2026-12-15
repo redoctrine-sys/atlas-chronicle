@@ -1,0 +1,1042 @@
+{
+ "episode": "prolog-1204",
+ "inputs": {
+  "format": "format/v6.5.json",
+  "shot_plan": "shot_plan.json",
+  "block_index": 0,
+  "expect_rows": 12,
+  "expect_first_code": "P01",
+  "base_map": "peta/peta-dunia-1204-plain-v4-borderless.png",
+  "fonts_dir": "peta/fonts",
+  "collage_dir": "segmen-01/final-v36/builder-beku",
+  "masks": {
+   "world": "peta",
+   "prolog": "peta/mask-prolog-20261214"
+  }
+ },
+ "frame": {
+  "W": 1280,
+  "H": 720,
+  "FPS": 30,
+  "MW": 1120,
+  "MH": 623,
+  "bg": [
+   43,
+   36,
+   29
+  ],
+  "base_size": [
+   2560,
+   1440
+  ],
+  "tail_sec": 0.4
+ },
+ "projection": {
+  "RX": [
+   1.0,
+   0.9986,
+   0.9954,
+   0.99,
+   0.9822,
+   0.973,
+   0.96,
+   0.9427,
+   0.9216,
+   0.8962,
+   0.8679,
+   0.835,
+   0.7986,
+   0.7597,
+   0.7186,
+   0.6732,
+   0.6213,
+   0.5722,
+   0.5322
+  ],
+  "RY": [
+   0.0,
+   0.062,
+   0.124,
+   0.186,
+   0.248,
+   0.31,
+   0.372,
+   0.434,
+   0.4958,
+   0.5571,
+   0.6176,
+   0.6769,
+   0.7346,
+   0.7903,
+   0.8435,
+   0.8936,
+   0.9394,
+   0.9761,
+   1.0
+  ],
+  "ss": 2,
+  "cw": 3840,
+  "ch": 2160,
+  "wx": 0.8487,
+  "wy": 1.3523,
+  "width_ref": 2440.0
+ },
+ "colors": {
+  "BYZ": [
+   122,
+   52,
+   132
+  ],
+  "VEN": [
+   20,
+   130,
+   130
+  ],
+  "BUL": [
+   60,
+   140,
+   70
+  ],
+  "GEO": [
+   210,
+   130,
+   30
+  ],
+  "TRE": [
+   230,
+   170,
+   40
+  ],
+  "NIC": [
+   70,
+   160,
+   200
+  ],
+  "LAT": [
+   200,
+   60,
+   60
+  ],
+  "ENG": [
+   172,
+   38,
+   56
+  ],
+  "ANG": [
+   200,
+   120,
+   40
+  ],
+  "FRA": [
+   34,
+   74,
+   168
+  ],
+  "FLA": [
+   90,
+   140,
+   190
+  ],
+  "AYY": [
+   200,
+   160,
+   40
+  ],
+  "CRU": [
+   240,
+   240,
+   230
+  ],
+  "GHU": [
+   190,
+   110,
+   30
+  ],
+  "KHW": [
+   20,
+   120,
+   110
+  ],
+  "MON": [
+   150,
+   90,
+   40
+  ],
+  "SONG": [
+   34,
+   110,
+   60
+  ],
+  "JIN": [
+   170,
+   60,
+   60
+  ],
+  "XIA": [
+   190,
+   150,
+   40
+  ],
+  "TOU": [
+   205,
+   165,
+   35
+  ],
+  "PAP": [
+   240,
+   220,
+   180
+  ],
+  "ARA": [
+   200,
+   170,
+   40
+  ],
+  "QAR": [
+   110,
+   80,
+   170
+  ],
+  "ALM": [
+   190,
+   110,
+   30
+  ],
+  "CAS": [
+   170,
+   40,
+   50
+  ],
+  "NAV": [
+   60,
+   120,
+   80
+  ],
+  "ZARA": [
+   240,
+   110,
+   160
+  ]
+ },
+ "arcs": {
+  "const": [
+   {
+    "mask": "@world/mask-byzantine-v4.png",
+    "color": "BYZ",
+    "alpha": 0.5,
+    "hatch": false
+   },
+   {
+    "mask": "@prolog/mask-venice.png",
+    "color": "VEN",
+    "alpha": 0.5,
+    "hatch": false
+   },
+   {
+    "point": [
+     15.23,
+     45.11
+    ],
+    "radius": 8,
+    "color": "ZARA",
+    "alpha": 0.5,
+    "hatch": false,
+    "mask": null
+   },
+   {
+    "mask": "@world/mask-second-bulgarian-empire-v4.png",
+    "color": "BUL",
+    "alpha": 0.5,
+    "hatch": false
+   },
+   {
+    "mask": "@prolog/mask-georgia.png",
+    "color": "GEO",
+    "alpha": 0.5,
+    "hatch": false
+   },
+   {
+    "mask": "@world/mask-empire-of-trebizond-v4.png",
+    "color": "TRE",
+    "alpha": 0.42,
+    "hatch": false
+   },
+   {
+    "mask": "@world/mask-nicaean-empire-v4.png",
+    "color": "NIC",
+    "alpha": 0.42,
+    "hatch": false
+   },
+   {
+    "mask": "@world/mask-latin-empire-v4.png",
+    "color": "LAT",
+    "alpha": 0.42,
+    "hatch": false
+   }
+  ],
+  "eng": [
+   {
+    "mask": "@prolog/mask-england.png",
+    "color": "ENG",
+    "alpha": 0.55,
+    "hatch": false
+   },
+   {
+    "mask": "@prolog/mask-angevin.png",
+    "color": "ANG",
+    "alpha": 0.5,
+    "hatch": false,
+    "split_lat": 48.5,
+    "part": "south"
+   },
+   {
+    "mask": "@prolog/mask-angevin.png",
+    "color": "ANG",
+    "alpha": 0.5,
+    "hatch": true,
+    "split_lat": 48.5,
+    "part": "north"
+   },
+   {
+    "mask": "@prolog/mask-france2.png",
+    "color": "FRA",
+    "alpha": 0.5,
+    "hatch": false
+   },
+   {
+    "mask": "@prolog/mask-flanders-1204.png",
+    "color": "FRA",
+    "alpha": 0.28,
+    "hatch": false
+   }
+  ],
+  "ayy": [
+   {
+    "mask": "@world/mask-ayyubid-v4.png",
+    "color": "AYY",
+    "alpha": 0.55,
+    "hatch": false
+   },
+   {
+    "mask": "@prolog/mask-jerusalem-1204.png",
+    "color": "CRU",
+    "alpha": 0.45,
+    "hatch": false
+   },
+   {
+    "mask": "@prolog/mask-antioch-1204.png",
+    "color": "CRU",
+    "alpha": 0.45,
+    "hatch": false
+   },
+   {
+    "mask": "@prolog/mask-tripoli-1204.png",
+    "color": "CRU",
+    "alpha": 0.45,
+    "hatch": false
+   },
+   {
+    "mask": "@world/mask-byzantine-v4.png",
+    "color": "BYZ",
+    "alpha": 0.18,
+    "hatch": false
+   }
+  ],
+  "ghu": [
+   {
+    "mask": "@world/mask-ghurid-dynasty-v4.png",
+    "color": "GHU",
+    "alpha": 0.55,
+    "hatch": false
+   },
+   {
+    "mask": "@world/mask-khwarezmid-v4.png",
+    "color": "KHW",
+    "alpha": 0.22,
+    "hatch": false
+   }
+  ],
+  "steppe": [
+   {
+    "mask": "@world/mask-mongol-empire-1206-v4.png",
+    "color": "MON",
+    "alpha": 0.55,
+    "hatch": false
+   },
+   {
+    "mask": "@world/mask-western-xia-v4.png",
+    "color": "XIA",
+    "alpha": 0.28,
+    "hatch": false
+   },
+   {
+    "mask": "@world/mask-great-jin-v4.png",
+    "color": "JIN",
+    "alpha": 0.28,
+    "hatch": false
+   },
+   {
+    "mask": "@world/mask-khwarezmid-v4.png",
+    "color": "KHW",
+    "alpha": 0.22,
+    "hatch": false
+   }
+  ],
+  "china": [
+   {
+    "mask": "@world/mask-song-v4.png",
+    "color": "SONG",
+    "alpha": 0.6,
+    "hatch": false
+   },
+   {
+    "mask": "@world/mask-great-jin-v4.png",
+    "color": "JIN",
+    "alpha": 0.55,
+    "hatch": false
+   },
+   {
+    "mask": "@world/mask-western-xia-v4.png",
+    "color": "XIA",
+    "alpha": 0.5,
+    "hatch": false
+   },
+   {
+    "mask": "@world/mask-mongol-empire-1206-v4.png",
+    "color": "MON",
+    "alpha": 0.25,
+    "hatch": false
+   }
+  ],
+  "alb": [
+   {
+    "mask": "@prolog/mask-toulouse.png",
+    "color": "TOU",
+    "alpha": 0.55,
+    "hatch": false
+   },
+   {
+    "mask": "@prolog/mask-france2.png",
+    "color": "FRA",
+    "alpha": 0.45,
+    "hatch": false
+   },
+   {
+    "mask": "@prolog/mask-papal.png",
+    "color": "PAP",
+    "alpha": 0.4,
+    "hatch": false
+   },
+   {
+    "mask": "@prolog/mask-aragon-1212.png",
+    "color": "ARA",
+    "alpha": 0.4,
+    "hatch": false
+   }
+  ],
+  "khw": [
+   {
+    "mask": "@world/mask-khwarezmid-v4.png",
+    "color": "KHW",
+    "alpha": 0.55,
+    "hatch": false
+   },
+   {
+    "mask": "@prolog/mask-qara-khitai-1204.png",
+    "color": "QAR",
+    "alpha": 0.5,
+    "hatch": false
+   },
+   {
+    "mask": "@world/mask-ghurid-dynasty-v4.png",
+    "color": "GHU",
+    "alpha": 0.22,
+    "hatch": false
+   },
+   {
+    "mask": "@world/mask-mongol-empire-1206-v4.png",
+    "color": "MON",
+    "alpha": 0.22,
+    "hatch": false
+   }
+  ],
+  "iberia": [
+   {
+    "mask": "@prolog/mask-almohad-1212.png",
+    "color": "ALM",
+    "alpha": 0.55,
+    "hatch": false,
+    "clip_lat_min": 35.8
+   },
+   {
+    "mask": "@prolog/mask-castile-1212.png",
+    "color": "CAS",
+    "alpha": 0.5,
+    "hatch": false
+   },
+   {
+    "mask": "@prolog/mask-aragon-1212.png",
+    "color": "ARA",
+    "alpha": 0.5,
+    "hatch": false
+   },
+   {
+    "mask": "@prolog/mask-navarre-1212.png",
+    "color": "NAV",
+    "alpha": 0.5,
+    "hatch": false
+   },
+   {
+    "mask": "@prolog/mask-toulouse.png",
+    "color": "TOU",
+    "alpha": 0.25,
+    "hatch": false
+   }
+  ]
+ },
+ "wash_states": [
+  {
+   "arcs": []
+  },
+  {
+   "arcs": [
+    "const"
+   ]
+  },
+  {
+   "arcs": [
+    "const",
+    "eng",
+    "ayy",
+    "ghu",
+    "steppe",
+    "china",
+    "alb",
+    "khw",
+    "iberia"
+   ],
+   "alpha_cap": 0.3
+  },
+  {
+   "arcs": [
+    "eng"
+   ]
+  },
+  {
+   "arcs": [
+    "ayy"
+   ]
+  },
+  {
+   "arcs": [
+    "ghu"
+   ]
+  },
+  {
+   "arcs": [
+    "steppe"
+   ]
+  },
+  {
+   "arcs": [
+    "china"
+   ]
+  },
+  {
+   "arcs": [
+    "alb"
+   ]
+  },
+  {
+   "arcs": [
+    "khw"
+   ]
+  },
+  {
+   "arcs": [
+    "iberia"
+   ]
+  },
+  {
+   "arcs": [
+    "const",
+    "eng",
+    "ayy",
+    "ghu",
+    "steppe",
+    "china",
+    "alb",
+    "khw",
+    "iberia"
+   ],
+   "alpha_cap": 0.38
+  }
+ ],
+ "wash_render": {
+  "hatch_period": 14,
+  "hatch_width": 4,
+  "hatch_alpha": 0.35,
+  "hatch_color": [
+   252,
+   242,
+   222
+  ]
+ },
+ "variants": {
+  "lost_normandy": [
+   {
+    "ref": "eng:0"
+   },
+   {
+    "ref": "eng:1"
+   },
+   {
+    "ref": "eng:2",
+    "color": "FRA",
+    "alpha": 0.6
+   },
+   {
+    "ref": "eng:3"
+   },
+   {
+    "ref": "eng:4"
+   }
+  ]
+ },
+ "camera": {
+  "intro": {
+   "row": 0,
+   "from_": [
+    35,
+    35,
+    1.55
+   ],
+   "to": [
+    20,
+    28,
+    1.0
+   ],
+   "dur": 4.0
+  },
+  "phase1": 1.4,
+  "phase2": 2.8,
+  "far_lon": 25,
+  "far_zoom_cap": 1.6,
+  "rows": [
+   [
+    20,
+    28,
+    1.0
+   ],
+   [
+    21,
+    42.3,
+    3.4
+   ],
+   [
+    20,
+    28,
+    1.0
+   ],
+   [
+    -1,
+    50.3,
+    3.6
+   ],
+   [
+    32,
+    31,
+    3.2
+   ],
+   [
+    71,
+    33,
+    3.2
+   ],
+   [
+    107,
+    47,
+    2.8
+   ],
+   [
+    110,
+    35,
+    3.0
+   ],
+   [
+    2,
+    45.5,
+    4.0
+   ],
+   [
+    69,
+    42,
+    2.8
+   ],
+   [
+    -4,
+    40.5,
+    3.8
+   ],
+   [
+    35,
+    32,
+    1.0
+   ]
+  ]
+ },
+ "labels": [
+  [],
+  [
+   {
+    "text": "CONSTANTINOPLE",
+    "lon": 28.97,
+    "lat": 41.0,
+    "color": "BYZ",
+    "side": "R",
+    "dy": 0
+   },
+   {
+    "text": "VENICE",
+    "lon": 12.34,
+    "lat": 45.44,
+    "color": "VEN",
+    "side": "L",
+    "dy": -22
+   },
+   {
+    "text": "BULGARIA",
+    "lon": 25.5,
+    "lat": 42.8,
+    "color": "BUL",
+    "side": "R",
+    "dy": -30
+   },
+   {
+    "text": "GEORGIA",
+    "lon": 43.5,
+    "lat": 42.0,
+    "color": "GEO",
+    "side": "R",
+    "dy": 14
+   }
+  ],
+  [],
+  [
+   {
+    "text": "ENGLAND",
+    "lon": -1.5,
+    "lat": 52.5,
+    "color": "ENG",
+    "side": "L",
+    "dy": 0
+   },
+   {
+    "text": "NORMANDY",
+    "lon": 0.5,
+    "lat": 49.2,
+    "color": "ANG",
+    "side": "R",
+    "dy": -30
+   },
+   {
+    "text": "FRANCE",
+    "lon": 2.35,
+    "lat": 48.85,
+    "color": "FRA",
+    "side": "R",
+    "dy": 20
+   }
+  ],
+  [
+   {
+    "text": "EGYPT",
+    "lon": 31.2,
+    "lat": 29.9,
+    "color": "AYY",
+    "side": "R",
+    "dy": 16
+   },
+   {
+    "text": "SYRIA",
+    "lon": 38,
+    "lat": 35,
+    "color": "AYY",
+    "side": "R",
+    "dy": -28
+   },
+   {
+    "text": "CONSTANTINOPLE",
+    "lon": 28.97,
+    "lat": 41.0,
+    "color": "BYZ",
+    "side": "R",
+    "dy": 0
+   }
+  ],
+  [
+   {
+    "text": "DELHI",
+    "lon": 77.2,
+    "lat": 28.6,
+    "color": "GHU",
+    "side": "R",
+    "dy": 0
+   },
+   {
+    "text": "GHURID",
+    "lon": 65,
+    "lat": 34,
+    "color": "GHU",
+    "side": "L",
+    "dy": 0
+   }
+  ],
+  [
+   {
+    "text": "TEMUJIN",
+    "lon": 110,
+    "lat": 48.5,
+    "color": "MON",
+    "side": "R",
+    "dy": -6
+   },
+   {
+    "text": "THE STEPPE",
+    "lon": 100,
+    "lat": 50,
+    "color": "MON",
+    "side": "L",
+    "dy": 0
+   }
+  ],
+  [
+   {
+    "text": "SONG",
+    "lon": 112,
+    "lat": 30,
+    "color": "SONG",
+    "side": "R",
+    "dy": 0
+   },
+   {
+    "text": "JIN",
+    "lon": 116,
+    "lat": 39,
+    "color": "JIN",
+    "side": "R",
+    "dy": 0
+   },
+   {
+    "text": "WESTERN XIA",
+    "lon": 106,
+    "lat": 38,
+    "color": "XIA",
+    "side": "L",
+    "dy": 0
+   }
+  ],
+  [
+   {
+    "text": "SOUTHERN FRANCE",
+    "lon": 1.5,
+    "lat": 43.6,
+    "color": "TOU",
+    "side": "R",
+    "dy": -30
+   },
+   {
+    "text": "THE CATHARS",
+    "lon": 2.2,
+    "lat": 43.2,
+    "color": "TOU",
+    "side": "R",
+    "dy": 18
+   }
+  ],
+  [
+   {
+    "text": "KHWAREZM",
+    "lon": 60,
+    "lat": 41.5,
+    "color": "KHW",
+    "side": "L",
+    "dy": 0
+   },
+   {
+    "text": "QARA KHITAI",
+    "lon": 80,
+    "lat": 43,
+    "color": "QAR",
+    "side": "R",
+    "dy": 0
+   }
+  ],
+  [
+   {
+    "text": "ALMOHADS",
+    "lon": -5,
+    "lat": 37.5,
+    "color": "ALM",
+    "side": "R",
+    "dy": 18
+   },
+   {
+    "text": "CASTILE",
+    "lon": -4,
+    "lat": 42,
+    "color": "CAS",
+    "side": "L",
+    "dy": -12
+   },
+   {
+    "text": "ARAGON",
+    "lon": 0.5,
+    "lat": 41.5,
+    "color": "ARA",
+    "side": "R",
+    "dy": 0
+   }
+  ],
+  [
+   {
+    "text": "CONSTANTINOPLE",
+    "lon": 28.97,
+    "lat": 41.0,
+    "color": "BYZ",
+    "side": "R",
+    "dy": 0
+   },
+   {
+    "text": "ENGLAND",
+    "lon": -1.5,
+    "lat": 52.5,
+    "color": "ENG",
+    "side": "L",
+    "dy": 0
+   },
+   {
+    "text": "CHINA",
+    "lon": 112,
+    "lat": 32,
+    "color": "SONG",
+    "side": "R",
+    "dy": 0
+   }
+  ]
+ ],
+ "captions": [
+  null,
+  "Constantinople · 1204",
+  null,
+  "John Lackland · 1199–1204",
+  "Ayyubid Egypt · c. 1200",
+  "Delhi · 1206",
+  "Temujin · 1202–1206",
+  "Song and Jin · 1206",
+  "Southern France · 1209",
+  "Khwarezm · c. 1200",
+  "Iberia · 1195–1212",
+  null
+ ],
+ "rail": {
+  "title": "THE WORLD",
+  "subtitle": "1198–1215",
+  "names": [
+   "World c. 1200",
+   "Constantinople",
+   "One fire",
+   "England",
+   "Egypt",
+   "Delhi",
+   "The steppe",
+   "China",
+   "Southern France",
+   "Khwarezm",
+   "Spain",
+   "1198–1215"
+  ]
+ },
+ "timing": {
+  "label_delay": 2.6,
+  "row_blend": 0.8,
+  "panel": {
+   "default_in": 3.2,
+   "in_overrides": {
+    "1": 6.1
+   },
+   "out_pad": 1.2,
+   "out_max": 11.0,
+   "out_overrides": {
+    "3": 11.0
+   },
+   "fade": 0.5,
+   "kenburns": [
+    1.04,
+    0.06
+   ]
+  },
+  "events": [
+   {
+    "row": 3,
+    "type": "variant_blend",
+    "variant": "lost_normandy",
+    "start": 11.5,
+    "dur": 1.5
+   }
+  ]
+ },
+ "subtitles": {
+  "max_chars": 42,
+  "max_lines": 2,
+  "font_px": 22
+ },
+ "audio": {
+  "bgm": "audio/masuk/1204_bgm02_the-pyre.mp3",
+  "bgm_ss": 4,
+  "bgm_volume": 0.1,
+  "bgm_fade": 1.2,
+  "loudnorm": {
+   "I": -16,
+   "TP": -2,
+   "LRA": 11
+  },
+  "limiter": 0.79
+ },
+ "label_style": {
+  "font_px": 15,
+  "pad": [
+   20,
+   23
+  ],
+  "strip_w": 4,
+  "seed_mode": "crc32",
+  "paper": {
+   "edge": 4,
+   "jag": 2.6,
+   "angle": -0.8
+  }
+ },
+ "fixes": {
+  "ocean_labels_edge_guard": true,
+  "label_pin_collision": true,
+  "label_leader": true
+ },
+ "fix_params": {
+  "ocean_ink": {
+   "b_minus_r": 16,
+   "max_channel": 170,
+   "density": 0.1,
+   "dilate": [
+    9,
+    41
+   ]
+  },
+  "edge_margin_px": 6,
+  "pin_ring_max_r": 16,
+  "label_margin_px": 2,
+  "dy_step_px": 6,
+  "dy_max_px": 90,
+  "leader_min_gap_px": 18
+ }
+}
