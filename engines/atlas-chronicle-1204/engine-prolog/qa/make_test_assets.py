@@ -22,6 +22,8 @@ NEED = ['venice', 'georgia', 'england', 'france2', 'flanders-1204', 'angevin', '
         'toulouse', 'papal', 'aragon-1212', 'qara-khitai-1204', 'almohad-1212', 'castile-1212', 'navarre-1212']
 log = []
 for n in NEED:
+    real = os.path.join(root, 'peta', 'mask-prolog-20261214', f'mask-{n}.png')
+    if os.path.exists(real): shutil.copy2(real, os.path.join(md, f'mask-{n}.png')); log.append(f'{n}: REAL'); continue
     if n in SUB: shutil.copy2(os.path.join(root, 'peta', SUB[n]), os.path.join(md, f'mask-{n}.png')); log.append(f'{n}: substitute {SUB[n]}')
     else: Image.new('L', (2560, 1440), 0).save(os.path.join(md, f'mask-{n}.png')); log.append(f'{n}: EMPTY mask')
 open(os.path.join(dest, 'SUBSTITUTES.txt'), 'w').write('\n'.join(log))
