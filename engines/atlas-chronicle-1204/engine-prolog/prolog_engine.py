@@ -22,19 +22,28 @@ from scipy import ndimage as ndi
 HERE = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser()
 ap.add_argument('config'); ap.add_argument('--assets', default=os.path.dirname(HERE)); ap.add_argument('--out', default='out')
-ap.add_argument('--frames', default=''); ap.add_argument('--times', default='', help='seconds, comma separated (frames at these times)')
+ap.add_argument('--frames', default=''); ap.add_argument('--stride', type=int, default=0, help='also render every Nth frame (QA sampling)')
+ap.add_argument('--times', default='', help='seconds, comma separated (frames at these times)')
 ap.add_argument('--sheet-frames', action='store_true', help='also render the 12 contact-sheet frames')
 ap.add_argument('--audio', action='store_true'); ap.add_argument('--legacy-compat', action='store_true')
 ap.add_argument('--fix-set', default='', help='comma list: only these fixes ON (QA per-fix isolation)')
 ap.add_argument('--seed-mode', default='', help='override label seed: crc32 | python_hash (QA equivalence only)')
+ap.add_argument('--panel-size', default='', help='WxH override of config panel size (QA: 440x248 reproduces v3)')
+ap.add_argument('--set', action='append', default=[], help='config override a.b.c=<json> (QA, e.g. before/after styles)')
 ap.add_argument('--no-video', action='store_true'); ap.add_argument('--report', default='')
 args = ap.parse_args()
 CFG = json.load(open(args.config, encoding='utf8'))
+for kv in args.set:
+    k_, v_ = kv.split('=', 1); d_ = CFG
+    for part in k_.split('.')[:-1]: d_ = d_[part]
+    d_[k_.split('.')[-1]] = json.loads(v_)
 if args.legacy_compat:
     CFG['fixes'] = {k: False for k in CFG['fixes']}; CFG['label_style']['seed_mode'] = 'python_hash'
 if args.fix_set:
     on = set(args.fix_set.split(',')); CFG['fixes'] = {k: (k in on) for k in CFG['fixes']}
 if args.seed_mode: CFG['label_style']['seed_mode'] = args.seed_mode
+if args.legacy_compat and not args.panel_size: args.panel_size = '440x248'
+if args.panel_size: CFG['panel']['w'], CFG['panel']['h'] = (int(v) for v in args.panel_size.lower().split('x'))
 A = args.assets; OUT = args.out; os.makedirs(OUT, exist_ok=True)
 IN = CFG['inputs']; FR = CFG['frame']; FIX = CFG['fixes']; FP = CFG['fix_params']
 def P(rel): return os.path.join(A, rel)
@@ -130,6 +139,9 @@ def get_label(text, col):
     if text not in label_cache: label_cache[text] = make_label(text, col)
     return label_cache[text]
 
+LABEL_DELAY = CFG['timing']['label_delay']
+if FIX.get('label_after_camera_still'): LABEL_DELAY = max(LABEL_DELAY, CFG['camera']['phase2'] + CFG['timing'].get('label_after_camera_gap_s', 0.1))
+
 def smoother(t): return t * t * t * (t * (t * 6 - 15) + 10)
 def clamp01(x): return min(max(x, 0), 1)
 starts = [r['offset_lokal_dtk'] for r in rows]
@@ -139,7 +151,7 @@ def line_at(t):
         if t >= s: i = j
     return i
 CAMC = CFG['camera']; CAM = CAMC['rows']
-def cam(t):
+def _cam(t):
     li = line_at(t); lt = t - starts[li]; it = CAMC['intro']
     if li == it['row']:
         f, to = it['from_'], it['to']; u = smoother(clamp01(lt / it['dur'])); return f[0] + (to[0] - f[0]) * u, f[1] + (to[1] - f[1]) * u, math.exp(math.log(f[2]) * (1 - u) + math.log(to[2]) * u)
@@ -151,6 +163,14 @@ def cam(t):
         u = smoother((lt - p1) / (p2 - p1)); z0 = min(prev[2], cap) if far else prev[2]
         return cur[0], cur[1], math.exp(math.log(z0) * (1 - u) + math.log(cur[2]) * u)
     return cur
+
+def row_ax(li): return CAMC.get('panel_anchor_x', 0.5) if (FIX.get('panel_aware_camera') and rows[li]['still'].get('file')) else 0.5
+def cam(t):
+    """(lon, lat, zoom, ax): ax = screen fraction (0..1 of map width) where the camera centre lands; 0.5 = centred.
+    With panel_aware_camera, rows that show a still panel anchor the event right of the panel."""
+    li = line_at(t); lt = t - starts[li]; lon, lat, z = _cam(t)
+    if li == CAMC['intro']['row'] or lt >= CAMC['phase1']: return lon, lat, z, row_ax(li)
+    u = smoother(clamp01(lt / CAMC['phase1'])); a0, a1 = row_ax(li - 1), row_ax(li); return lon, lat, z, a0 + (a1 - a0) * u
 
 # ---- subtitles
 SUB = CFG['subtitles']; cues = []
@@ -167,14 +187,26 @@ for r in rows:
 
 # ---- panels
 TP = CFG['timing']['panel']; panels = {}
+import glob
+def find_asset(kind_dir, code, ext_glob, fallback):
+    if kind_dir:
+        hit = sorted(glob.glob(P(os.path.join(kind_dir, code + ext_glob))))
+        if hit: return hit[0]
+    return P(fallback) if fallback else None
 for i, r in enumerate(rows):
     f = r['still'].get('file')
-    if f: panels[i] = Image.open(P(f)).convert('RGB')
-PANEL_RECT = (24, MH - 248 - 18, 24 + 440, MH - 18)
+    if f: panels[i] = Image.open(find_asset(IN.get('still_dir'), r['kode'], '.*', f)).convert('RGB')
+PN = CFG['panel']; PW, PH = PN['w'], PN['h']; PX0, PY0 = PN['x'], MH - PH - PN['margin_bottom']
+PANEL_RECT = (PX0, PY0, PX0 + PW, PY0 + PH)
 def panel_img(i, u):
     im = panels[i]; scale = TP['kenburns'][0] + TP['kenburns'][1] * u
-    w, h = int(im.width / scale), int(im.height / scale); x = (im.width - w) // 2; y = (im.height - h) // 2
-    return im.crop((x, y, x + w, y + h)).resize((440, 248), Image.LANCZOS)
+    w, h = int(im.width / scale), int(im.height / scale)
+    if FIX['panel_cover_crop']:  # keep the still's aspect: crop to the panel aspect, no stretching
+        ta = PW / PH
+        if w / h > ta: w = int(round(h * ta))
+        else: h = int(round(w / ta))
+    x = (im.width - w) // 2; y = (im.height - h) // 2
+    return im.crop((x, y, x + w, y + h)).resize((PW, PH), Image.LANCZOS)
 def panel_times(li):
     pin_t = TP['in_overrides'].get(str(li), TP['default_in']); pout_t = min(rows[li]['vo']['durasi_dtk'] - TP['out_pad'], TP['out_max'])
     if str(li) in TP['out_overrides']: pout_t = TP['out_overrides'][str(li)]
@@ -203,11 +235,11 @@ if True:
     if OCEAN: states_clean = {i: clean_img(s) for i, s in enumerate(states)}; variants_clean = {k: clean_img(v) for k, v in VARIANTS.items()}
 
 # ---- label layout (collision resolution per row, at the row's final camera)
-def screen_for(lon, lat, camv):
+def screen_for(lon, lat, camv, ax=0.5):
     cx, cy = proj(camv[0], camv[1]); vw = BW / camv[2]; vh = vw * MH / MW
-    x0 = min(max(cx - vw / 2, 0), BW - vw); y0 = min(max(cy - vh / 2, 0), BH - vh)
+    x0 = min(max(cx - vw * ax, 0), BW - vw); y0 = min(max(cy - vh / 2, 0), BH - vh)
     px, py = proj(lon, lat); return (px - x0) / vw * MW, (py - y0) / vh * MH
-LAYOUT = {}; LAYOUT_NOTES = []
+LAYOUT = {}; LAYOUT_NOTES = []; MOVED = set()
 def label_rect(sx, sy, lab, side, dy, r=10):
     lx = int(sx + r + 14) if side == 'R' else int(sx - r - 14 - lab.width); lx = min(max(lx, 4), MW - lab.width - 4)
     ly = int(min(max(sy - lab.height / 2 + dy, 4), MH - lab.height - 4)); return (lx, ly, lx + lab.width, ly + lab.height)
@@ -219,7 +251,7 @@ for li in range(NR):
     if not (FIX['label_pin_collision'] and CFG['labels'][li]): continue
     camv = CAM[li]; pins = []; labs = CFG['labels'][li]; vis = []
     for l in labs:
-        sx, sy = screen_for(l['lon'], l['lat'], camv); vis.append((sx, sy) if (-40 < sx < MW + 40 and -20 < sy < MH + 20) else None)
+        sx, sy = screen_for(l['lon'], l['lat'], camv, row_ax(li)); vis.append((sx, sy) if (-40 < sx < MW + 40 and -20 < sy < MH + 20) else None)
     chosen = []
     for k, l in enumerate(labs):
         if vis[k] is None: continue
@@ -232,19 +264,58 @@ for li in range(NR):
             rc = label_rect(sx, sy, lab, side, dy)
             bad = any(rect_circle(rc, vis[j][0], vis[j][1], FP['pin_ring_max_r']) for j in range(len(labs)) if vis[j] is not None and j != k)
             bad = bad or any(rect_rect(rc, o, FP['label_margin_px']) for o in chosen)
+            if li in panels: bad = bad or rect_rect(rc, PANEL_RECT, FP['label_margin_px'] + 2)
             if not bad: pick = (side, dy, rc); break
         if pick is None: pick = (l['side'], l['dy'], label_rect(sx, sy, lab, l['side'], l['dy']))
-        if (pick[0], pick[1]) != (l['side'], l['dy']): LAYOUT_NOTES.append(dict(row=li, label=l['text'], from_=[l['side'], l['dy']], to=[pick[0], pick[1]]))
+        if (pick[0], pick[1]) != (l['side'], l['dy']): MOVED.add((li, k)); LAYOUT_NOTES.append(dict(row=li, label=l['text'], from_=[l['side'], l['dy']], to=[pick[0], pick[1]]))
         LAYOUT[li][k] = (pick[0], pick[1]); chosen.append(pick[2])
 print('label layout changes:', LAYOUT_NOTES)
+
+def draw_leader(frame, p0, p1, LW, col=(74, 63, 50)):
+    """One straight anti-aliased segment (4x supersampled), width/colour from config 'leader'."""
+    S4 = 4; pad = int(LW['width_px'] + LW.get('casing_px', 0)) + 4
+    x0 = int(min(p0[0], p1[0])) - pad; y0 = int(min(p0[1], p1[1])) - pad; x1 = int(max(p0[0], p1[0])) + pad; y1 = int(max(p0[1], p1[1])) + pad
+    lay = Image.new('RGBA', ((x1 - x0) * S4, (y1 - y0) * S4), (0, 0, 0, 0)); dl = ImageDraw.Draw(lay)
+    q0 = ((p0[0] - x0) * S4, (p0[1] - y0) * S4); q1 = ((p1[0] - x0) * S4, (p1[1] - y0) * S4)
+    if LW.get('casing_px', 0): dl.line([q0, q1], fill=(252, 242, 222, 235), width=int(round((LW['width_px'] + LW['casing_px']) * S4)))
+    dl.line([q0, q1], fill=(tuple(col) if LW['color'] == 'label' else tuple(LW['color'])) + (LW['alpha'],), width=max(1, int(round(LW['width_px'] * S4))))
+    lay = lay.resize((x1 - x0, y1 - y0), Image.LANCZOS); frame.paste(lay.convert('RGB'), (x0, y0), lay.split()[-1])
+
+# ---- camera metrics vs config 'cinematography' limits (always computed; written to engine_report.json)
+def camera_metrics():
+    CN = CFG['cinematography']; n = int(DUR * FPS); prev = None; mx = dict(pan=0.0, zoom=0.0); per_row = {}; vel = []
+    for i in range(n):
+        lon, lat, z, ax = cam(i / FPS); cx, cy = proj(lon, lat); vw = BW / z
+        if prev is not None:
+            pan = math.hypot(cx - prev[0], cy - prev[1]) / ((vw + prev[2]) / 2) * 100 * FPS      # % of frame width per second
+            zr = abs(math.log(z) - math.log(prev[3])) * FPS                                      # log-zoom per second
+            vel.append((pan, zr)); mx['pan'] = max(mx['pan'], pan); mx['zoom'] = max(mx['zoom'], zr)
+        prev = (cx, cy, vw, z)
+    out = dict(max_pan_pct_per_s=round(mx['pan'], 2), max_zoom_log_per_s=round(mx['zoom'], 3), limits=CN)
+    fails = []
+    if mx['pan'] > CN['pan_max_pct_per_s']: fails.append(f"pan {mx['pan']:.1f} > {CN['pan_max_pct_per_s']} %/s")
+    if mx['zoom'] > CN['zoom_log_max_per_s']: fails.append(f"zoom {mx['zoom']:.3f} > {CN['zoom_log_max_per_s']} log/s")
+    still = []
+    for li in range(NR):
+        if not CFG['labels'][li]: continue
+        t_lab = starts[li] + LABEL_DELAY; t_end = starts[li] + rows[li]['vo']['durasi_dtk']; lo = int(t_lab * FPS); hi = min(int((t_lab + CN['label_still_s']) * FPS), int(t_end * FPS))
+        moving = [j for j in range(lo, hi) if j < len(vel) and (vel[j][0] > 0.05 or vel[j][1] > 0.002)]
+        still.append(dict(row=li, label_at=round(t_lab, 2), moving_frames_in_still_window=len(moving), window_s=round((hi - lo) / FPS, 2)))
+        if moving: fails.append(f"row {li}: camera moves {len(moving)} frames inside the {CN['label_still_s']}s still window after labels appear")
+    bigs = sum(1 for li in range(1, NR) if line_at(starts[li]) is not None)   # every row change starts one pan+zoom move
+    out.update(label_still=still, big_moves=bigs, big_moves_per_min=round(bigs / (DUR / 60), 2), fails=fails)
+    if bigs / (DUR / 60) > CN['big_moves_per_min_max']: out['fails'].append(f"big moves {bigs/(DUR/60):.1f}/min > {CN['big_moves_per_min_max']}")
+    return out
+CAM_METRICS = camera_metrics(); print('camera metrics:', json.dumps({k: v for k, v in CAM_METRICS.items() if k != 'limits'}))
 
 # ---- frame loop
 sheet_times = [starts[i] + rows[i]['vo']['durasi_dtk'] * 0.65 for i in range(NR)]
 sel = set()
 if args.frames: sel |= {int(x) for x in args.frames.split(',') if x}
 if args.times: sel |= {int(round(float(x) * FPS)) for x in args.times.split(',') if x}
+if args.stride: sel |= set(range(0, N, args.stride))
 if args.sheet_frames: sel |= {int(round(s * FPS)) for s in sheet_times}
-EV = CFG['timing']['events']; RB = CFG['timing']['row_blend']; LD = CFG['timing']['label_delay']
+EV = CFG['timing']['events']; RB = CFG['timing']['row_blend']; LD = LABEL_DELAY
 RAIL = CFG['rail']; CAPT = CFG['captions']
 proc = None
 if not sel and not args.no_video:
@@ -254,8 +325,8 @@ if not sel and not args.no_video:
 frames = {}; crop_cache = {}; ocean_report = {}; FRAME_REP = {}
 def render_frame(i):
     t = i / FPS; li = line_at(t); lt = t - starts[li]
-    lon, lat, zoom = cam(t); cx, cy = proj(lon, lat); vw = BW / zoom; vh = vw * MH / MW
-    x0 = min(max(cx - vw / 2, 0), BW - vw); y0 = min(max(cy - vh / 2, 0), BH - vh)
+    lon, lat, zoom, ax = cam(t); cx, cy = proj(lon, lat); vw = BW / zoom; vh = vw * MH / MW
+    x0 = min(max(cx - vw * ax, 0), BW - vw); y0 = min(max(cy - vh / 2, 0), BH - vh)
     def crop(im): return im.transform((MW, MH), Image.AFFINE, (vw / MW, 0, x0, 0, vh / MH, y0), resample=Image.BICUBIC)
     # state selection (events generalise the P04 'lost Normandy' variant)
     cur_key = ('s', li); blends = []
@@ -327,11 +398,17 @@ def render_frame(i):
                 lx = int(sx + r + 14) if side == 'R' else int(sx - r - 14 - lab.width); lx = min(max(lx, 4), MW - lab.width - 4)
                 ly = int(min(max(sy - lab.height / 2 + dy, 4), MH - lab.height - 4))
                 if FIX['label_leader']:
-                    nx = min(max(sx, lx), lx + lab.width); ny = min(max(sy, ly), ly + lab.height); dd_ = math.hypot(nx - sx, ny - sy)
-                    off = abs(dy) > FP.get('leader_dy_px', 20) or dd_ > r + FP['leader_min_gap_px']
+                    ab = lab.split()[-1].point(lambda v: 255 if v > 100 else 0).getbbox() or (0, 0, lab.width, lab.height)   # visible (torn-edge) box of the label
+                    vx0, vy0, vx1, vy1 = lx + ab[0], ly + ab[1], lx + ab[2], ly + ab[3]
+                    nx = min(max(sx, vx0), vx1); ny = min(max(sy, vy0), vy1); dd_ = math.hypot(nx - sx, ny - sy)
+                    off = (li, k) in MOVED or dd_ > r + FP['leader_min_gap_px']   # moved by the layout search, or visibly detached
                     if off and dd_ > 4:
-                        ex, ey = sx + (nx - sx) / dd_ * (r + 1), sy + (ny - sy) / dd_ * (r + 1)
-                        d.line([ex, ey, nx, ny], fill=(252, 242, 222, 235), width=5); d.line([ex, ey, nx, ny], fill=col + (255,), width=2)  # one straight segment, label colour on cream casing
+                        ux, uy = (nx - sx) / dd_, (ny - sy) / dd_
+                        LW = CFG['leader']
+                        p0 = (sx + ux * (r - LW['into_ring_px']), sy + uy * (r - LW['into_ring_px']))      # starts inside the ring stroke: no gap
+                        p1 = (nx + ux * LW['into_label_px'], ny + uy * LW['into_label_px'])                # ends under the label (label is pasted after): no gap
+                        draw_leader(frame, p0, p1, LW, col)
+                        FRAME_REP[i].setdefault('leaders', []).append(dict(text=l['text'], p0=[round(p0[0], 1), round(p0[1], 1)], p1=[round(p1[0], 1), round(p1[1], 1)]))
                 frame.paste(lab, (lx, ly), lab)
                 FRAME_REP[i]['labels'].append(dict(text=l['text'], rect=[lx, ly, lx + lab.width, ly + lab.height]))
             items.append((pin, label))
@@ -343,13 +420,13 @@ def render_frame(i):
         d = ImageDraw.Draw(frame, 'RGBA')
     # panel still
     if li in panels and pu > 0:
-        pxx, pyy = 24, int(MH - 248 - 18 + (1 - pu) * 30)
+        pxx, pyy = PX0, int(PY0 + (1 - pu) * 30)
         fr = panel_img(li, clamp01((lt - pin_t) / max(pout_t - pin_t, 1))).convert('RGBA'); fr.putalpha(int(255 * pu))
         frame.paste(fr, (pxx, pyy), fr); d = ImageDraw.Draw(frame, 'RGBA')
-        d.rounded_rectangle([pxx, pyy, pxx + 440, pyy + 248], radius=10, outline=(120, 95, 60, 255), width=3)
-        d.rectangle([pxx, pyy + 248 - 34, pxx + 440, pyy + 248], fill=(43, 36, 29, 210))
-        d.text((pxx + 12, pyy + 248 - 27), CAPT[li], font=font(16, True), fill=(252, 242, 222, 255))
-        tw = d.textlength('AI generated imagery', font=font(12)); d.text((pxx + 440 - tw - 12, pyy + 248 - 24), 'AI generated imagery', font=font(12), fill=(255, 246, 220, 230))
+        d.rounded_rectangle([pxx, pyy, pxx + PW, pyy + PH], radius=PN['radius'], outline=(120, 95, 60, 255), width=3)
+        d.rectangle([pxx, pyy + PH - PN['caption_h'], pxx + PW, pyy + PH], fill=(43, 36, 29, 210))
+        d.text((pxx + 12, pyy + PH - 27), CAPT[li], font=font(16, True), fill=(252, 242, 222, 255))
+        tw = d.textlength('AI generated imagery', font=font(12)); d.text((pxx + PW - tw - 12, pyy + PH - 24), 'AI generated imagery', font=font(12), fill=(255, 246, 220, 230))
     # year chip
     year = rows[li]['tahun_layar']; tw = d.textlength(year, font=font(17, True)); bw_ = max(100, int(tw) + 28)
     d.rounded_rectangle([18, 14, 18 + bw_, 46], radius=6, fill=(74, 63, 50, 235)); d.text((18 + (bw_ - tw) / 2, 20), year, font=font(17, True), fill=(252, 242, 222, 255))
@@ -384,15 +461,15 @@ if frames and len(frames) == NR:
     sh = Image.new('RGB', (W // 2 * 4, H // 2 * 3), BG)
     for j in range(NR): sh.paste(frames[j].resize((W // 2, H // 2)), ((j % 4) * W // 2, (j // 4) * H // 2))
     sh.save(os.path.join(OUT, 'lembar.jpg'), quality=90)
-json.dump(dict(label_layout_changes=LAYOUT_NOTES, ocean_boxes=OCEAN_ALL, frames={str(k): v for k, v in FRAME_REP.items()}, map_size=[MW, MH]), open(os.path.join(OUT, 'engine_report.json'), 'w'), indent=1)
+json.dump(dict(camera=CAM_METRICS, label_layout_changes=LAYOUT_NOTES, ocean_boxes=OCEAN_ALL, frames={str(k): v for k, v in FRAME_REP.items()}, map_size=[MW, MH]), open(os.path.join(OUT, 'engine_report.json'), 'w'), indent=1)
 
 # ---- audio (optional): VO verbatim per offset + BGM, two-pass loudnorm — needs the VO wavs (kept outside the repo)
 if args.audio and not sel:
-    AU = CFG['audio']; miss = [r['vo']['file'] for r in rows if not os.path.exists(P(r['vo']['file']))]
+    AU = CFG['audio']; VOF = [find_asset(IN.get('vo_dir'), r['kode'], '.wav', r['vo']['file']) for r in rows]; miss = [v for v in VOF if not os.path.exists(v)]
     if miss: sys.exit('VO files missing (not in repo): ' + ', '.join(miss[:3]) + ' ...')
     inputs, filters, labels = [], [], []
     for idx, r in enumerate(rows):
-        inputs += ['-i', P(r['vo']['file'])]; ms = int(r['offset_lokal_dtk'] * 1000)
+        inputs += ['-i', VOF[idx]]; ms = int(r['offset_lokal_dtk'] * 1000)
         filters.append(f"[{idx + 1}:a]aresample=48000,pan=stereo|c0=c0|c1=c0,adelay={ms}:all=1[vo{idx}]"); labels.append(f"[vo{idx}]")
     inputs += ['-ss', str(AU['bgm_ss']), '-i', P(AU['bgm'])]
     filters.append(f"[{NR + 1}:a]aresample=48000,volume={AU['bgm_volume']},afade=t=in:st=0:d={AU['bgm_fade']},afade=t=out:st={DUR - AU['bgm_fade']:.2f}:d={AU['bgm_fade']}[bgm]"); labels.append('[bgm]')
