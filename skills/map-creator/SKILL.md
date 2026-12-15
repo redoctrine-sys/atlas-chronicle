@@ -3,7 +3,7 @@ name: map-creator
 description: 'Create the base maps themselves for Atlas Chronicle / map-timeline episodes: one label-free DEM (Terrarium tiles, or Copernicus GLO-30 converted to Terrarium) for region/tactical/war, historical border and location masking from a reference dataset (Cliopatria) selected by year, styled in the locked v4 watercolour wash + torn-paper language. Use when building, fixing, or QC-ing a map base, relief, territory colouring, border mask, or map style — before any episode rendering.'
 ---
 
-# Map Creator — pembuat peta dasar (v0.1.2, 2026-12-15)
+# Map Creator — pembuat peta dasar (v0.1.3, 2026-12-15)
 
 Skill ini **membuat petanya**. `map-timeline` membuat episodenya (naskah, shot, VO, rakit, QC episode); `map-creator` menyediakan kanvas peta yang benar untuk dirender episode itu. Keputusan Skipper 2026-12-15: *"sepertinya map creator perlu dibuat skill sendiri deh? dari map dasar terrarium copernicus 30 di masking border dan location berdasarkan map acuan seperti cliopatria tergantung tahun-tahun, terus di styling menggunakan styling map kita."*
 
@@ -27,6 +27,9 @@ Skill ini **membuat petanya**. `map-timeline` membuat episodenya (naskah, shot, 
 7. **UI kertas sobek** — still, kartu fakta, legenda, tag, label tahun: tepi sobek + bayangan, **tanpa garis border/outline**.
 
 ## 2. DEM dasar: Terrarium / Copernicus GLO-30
+
+**BASE MAP TERKUNCI (Skipper, 2026-12-15):** base map untuk **taktis, region, dan war** memakai DEM **Terrarium + Copernicus** ini — satu sumber elevasi tanpa label (Terrarium tile, atau Copernicus GLO-30 dikonversi ke Terrarium). Ini keputusan terkunci, bukan opsi: dilarang mengganti base map ketiga level itu dengan sumber lain tanpa perintah Skipper. **Styling menyusul / nanti dulu** (Skipper, 2026-12-15): kunci ini hanya mengunci base map-nya; styling (colour, labeling, dll.) diputuskan terpisah sesudahnya dan tidak mengubah pilihan base map. World tetap v4, tidak diubah (§0.2).
+
 
 ### 2.1 Sumber utama — AWS Terrain Tiles format Terrarium (Mapzen/Tilezen)
 - Data elevasi asli (bukan gambar peta), jadi **tanpa label secara konstruksi**.
