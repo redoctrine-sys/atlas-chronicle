@@ -116,8 +116,27 @@ class Terpotong:
             self._komp = [(sl[1].start, sl[0].start, sl[1].stop, sl[0].stop) for sl in find_objects(lab) if sl]
         return self._komp
 
-    def jejak_label_base(self, cam, box):
-        """(xs, ys) jejak layar alpha>=128 label base dalam box (px base) — tidak dipotong."""
+    def jejak_label_base(self, cam, box, lapis=None):
+        """(xs, ys) jejak layar alpha>=128 label base dalam box (px base) — tidak dipotong.
+        Rev. 2026-12-10 (rakit segmen-01): bila `lapis` (lapisan label hasil render
+        builder sendiri, M.label_view — transform BICUBIC seluruh lapisan) tersedia,
+        jejak diambil DARI LAPISAN ITU (piksel persis seperti dirender builder), bukan
+        dari resize BILINEAR crop komponen. Resize crop menyimpang ~1 px di tepi glif
+        dari transform builder (kasus: label base 'Khwarezmid Empire' 7 px di y=237 —
+        piksel tepi bawah glif yang di render builder tidak ada, di trace crop ada;
+        warna piksel = warna peta, bukan tertutup lapisan lain). Tanpa lapis, jatuh
+        ke metode crop-resize lama."""
+        if lapis is not None:
+            x0, y0, x1, y1 = box
+            sx0, sy0 = cam.to_screen(x0, y0)
+            sx1, sy1 = cam.to_screen(x1, y1)
+            ax0, ay0 = max(0, int(round(sx0))), max(0, int(round(sy0)))
+            ax1, ay1 = min(lapis.width, int(round(sx1))), min(lapis.height, int(round(sy1)))
+            if ax1 <= ax0 or ay1 <= ay0:
+                return np.array([], dtype=int), np.array([], dtype=int)
+            al = np.asarray(lapis.crop((ax0, ay0, ax1, ay1)).getchannel('A'))
+            ys, xs = np.nonzero(erosi(al >= 160))   # erosi 1 px: tepi anti-alias bukan glif
+            return xs + ax0, ys + ay0
         x0, y0, x1, y1 = box
         crop = self._al[y0:y1, x0:x1]
         sx0, sy0 = cam.to_screen(x0, y0)
@@ -203,7 +222,7 @@ class Terpotong:
                     sx1, sy1 = cam.to_screen(box[2], box[3])
                     if sx1 <= 0 or sy1 <= 0 or sx0 >= self.MW or sy0 >= self.MH:
                         continue          # seluruhnya di luar area peta: tidak tampak, bukan terpotong
-                    xs, ys = self.jejak_label_base(cam, box)
+                    xs, ys = self.jejak_label_base(cam, box, lapis=r.get('lapis'))
                     if xs.size == 0:
                         continue
                     # rev. 2026-12-10 (butir 3): kotak komponen TERDILATASI (7x21) bisa menyentuh area

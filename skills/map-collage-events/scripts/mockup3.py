@@ -55,20 +55,20 @@ def card_with_family(date, lines, fam, seed=3):
     # kosong tanpa nama, uji 30 dtk V004 2026-12-10). Teks pengganti tidak dikarang (S9).
     if fam not in ('*',) and not FAM.get(fam, ('', None))[0]:
         return card
-    f = font('sans_b', 11)
+    f = font('sans_m', 11)
     if fam == '*':
         name = 'ALL SEVEN STORIES'
         w = 7 * 12 + int(ImageDraw.Draw(card).textlength(name, font=f)) + 16
         strip = Image.new('RGBA', (w, 20), PAPER + (255,)); sd = ImageDraw.Draw(strip)
         for i, k in enumerate('ABCDEFG'): sd.rectangle([i * 12, 0, i * 12 + 9, 20], fill=fc(k))
-        tag_text(sd, (7 * 12 + 8, 3), name, f, INK)
+        tag_text(sd, (7 * 12 + 8, 3), name, f, INK, stroke=0)
     else:
         name, col = FAM[fam]
         w = int(ImageDraw.Draw(card).textlength(name, font=f)) + 38   # +4: stroke R1
         strip = Image.new('RGBA', (w, 20), PAPER + (255,))
         sd = ImageDraw.Draw(strip)
         sd.rectangle([0, 0, 14, 20], fill=col)
-        tag_text(sd, (22, 3), name, f, col)
+        tag_text(sd, (22, 3), name, f, col, stroke=0)
     strip = paper_piece(strip, seed + 7, edge=0, jag=1.0, angle=-0.8, edge_col=PAPER)
     out = Image.new('RGBA', (max(card.width, strip.width + 18), card.height + strip.height - 4), (0, 0, 0, 0))
     out.alpha_composite(card, (0, 0)); out.alpha_composite(strip, (18, card.height - 8))

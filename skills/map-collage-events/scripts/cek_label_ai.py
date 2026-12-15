@@ -28,6 +28,19 @@ sesudah kartunya hilang).
 --uji-negatif: (a) kontrol negatif — render dengan potongan biasa (tanpa label magenta) harus
 GAGAL; (b) kontrol positif — label magenta sintetis 16 px dicap di pojok kanan bawah gambar
 harus LOLOS. Keluar 0 LOLOS, 1 GAGAL, 2 tidak bisa jalan.
+
+Patch tirai fase (vonis Opus 2026-12-12, pilihan (b) staging dulu): shot
+ber-tipe persis 'buka_fase' cukup DILEWATI di gerbang ini — Mesin.
+ikat_rentang menyaringnya dari rentang dan Mesin.sampel_shot membuang semua
+frame sampel (termasuk tambahan sampel_panel/--frames) yang jatuh di
+jendela tirai, dicetak DILEWATI-TIRAI. Label kolektif tirai ('AI generated
+images', samar 50%) BUKAN label per-aset gerbang ini; keterbacaannya
+dinilai cek_tirai_fase.py butir 6 (kontras label >= 4,0:1, tinggi huruf
+>= 14 px, tampil sejak latar penuh). Mode kolektif di gerbang ini
+DITUNDA — deteksi magenta alpha>=~0,78 di sini tidak menangkap label 50%,
+jadi frame tirai tidak boleh dinilai (dan tidak boleh dianggap LOLOS)
+oleh gerbang ini.
+Status: DITERAPKAN ke asli 2026-12-12 (gerbang S1 uji selesai; regresi plan tanpa tirai di patch-cek-leader-staging-20261212/regresi-tanpa-tirai/); lolos uji sintetis; belum teruji render bertirai.
 """
 import argparse
 import contextlib
@@ -206,6 +219,28 @@ class LabelAI:
         finally:
             self._pakai(self.normal)
 
+    def _dalam_fade_in(self, ev, fi):
+        """True bila aset ev pada frame fi masih dalam fade-in (0,1 dtk pertama fase
+        full / kliping) — labelnya ada tapi alfanya < ambang deteksi magenta
+        (kasus SH011 f2039: kliping ev_010 mulai 67,958, sampel 67,97 = alfa 0,48;
+        label TAMPAK mata tapi magenta gagal ambang G<90; frame berikutnya LOLOS).
+        Rev. 2026-12-10 (rakit segmen-01): fade-in 2 frame bukan label hilang —
+        gerbang tidak boleh menggagalkan frame transien ini."""
+        B = self.m.B
+        t = fi / self.m.FPS
+        for p in getattr(B, 'PANELS', []) or []:
+            if p.get('ev') != ev:
+                continue
+            masuk = p['masuk']
+            if masuk <= t < masuk + 0.1:
+                return True
+            if p.get('fase_peta', 0) > 0:
+                klip_mulai = masuk + p['tahan'] + getattr(B, 'PANEL_SHRINK_S', 1.0)
+                if klip_mulai <= t < klip_mulai + 0.1:
+                    return True
+            return False
+        return False
+
     def cek_frame(self, fi, mode='normal'):
         """mode: normal | negatif (tanpa magenta) | positif (label sintetis dicap)."""
         full, ctx = self.m.render(fi)
@@ -222,6 +257,10 @@ class LabelAI:
         mk = magenta(probe)
         rows = []
         for ev, f, src, box, npx in aset:
+            if mode == 'normal' and self._dalam_fade_in(ev, fi):
+                # fade-in 2 frame: label ada tapi alfa < ambang deteksi — bukan
+                # pelanggaran; frame sampel berikutnya (aset penuh) yang menilai.
+                continue
             if mode == 'positif':
                 mk = mk.copy()
                 cv = Image.new('L', (mk.shape[1], mk.shape[0]), 0)
@@ -246,6 +285,10 @@ class LabelAI:
 
 
 def sampel_panel(mesin, sh):
+    # Patch tirai 2026-12-12: frame tambahan di sini BOLEH jatuh di jendela
+    # tirai (panel yang menyentuh tirai) — Mesin.sampel_shot membuangnya +
+    # mencetak DILEWATI-TIRAI sebelum gerbang menilai frame apa pun, jadi
+    # sampel_panel tidak menambah frame tirai ke daftar yang diperiksa.
     out = []
     f0, f1 = mesin.rentang_frame(sh)
     for p in getattr(mesin.B, 'PANELS', []) or []:

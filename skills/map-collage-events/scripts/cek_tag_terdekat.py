@@ -9,7 +9,18 @@ Di setiap frame sampel (sampel SAMA dengan cek_leader B1-a: frame pertama tiap t
 tengah shot, akhir shot — lewat kelas Mesin di cek_leader.py):
   (1) TERDEKAT: pusat kotak TAMPAK tag (alpha >= 200, geometri tempel persis builder, dipotong
       tepi frame) harus LEBIH DEKAT ke titik tampil pin miliknya daripada ke titik tampil
-      pin/marker/anchor lain mana pun yang tampak di frame itu.
+      pin/marker/anchor lain mana pun yang tampak di frame itu — KECUALI bila tag punya
+      leader (lihat (1b) di bawah).
+  (1b) BERBASIS LEADER (jawaban 2 review Opus v4 segmen-01, 2026-12-11; Fase A 2026-12-11):
+      tag yang punya leader MILIK pin tempat leader-nya berakhir (pin_xy sudah diambil
+      dari dot argumen leader() bila ada) — asal tidak menumpang marker lain (butir (2)
+      tetap GAGAL). Bila pusat tag lebih dekat ke pin lain daripada ke pin sendiri, itu
+      PERINGATAN (bukan GAGAL); margin pusat < 5 px juga PERINGATAN. Alasan: penonton
+      membaca kepemilikan dari leader, bukan dari kedekatan centroid semata; kasus nyata
+      tag A segmen-01 (80,3 vs 79,8 px; 80,5 vs 80,1 px — selisih 0,1–0,5 px) tidak
+      bermakna visual tapi GAGAL di aturan centroid lama. Tag TANPA leader tetap pakai
+      aturan centroid lama (GAGAL bila lebih dekat ke pin lain) — uji negatif (tag palsu
+      tanpa leader) tetap tertangkap.
   (2) TUMPANG: kotak tampak tag tidak boleh menutupi piksel marker lain (bintang, kotak, X,
       titik 5 px, cakram pin, anchor); tumpang = 0 px. Jejak marker diukur dari PIKSEL:
       render tanpa semua tag vs render tanpa semua tag + tanpa semua pin/marker/anchor;
@@ -20,8 +31,9 @@ tengah shot, akhir shot — lewat kelas Mesin di cek_leader.py):
       (zoom beda <= 1 %, pusat kamera beda <= 2 px base).
 Pin milik tag ditentukan seperti cek_leader (argumen dot leader(); tag lokasi = marker lokasi
 event di plan; tag irisan = titik tempatnya; tag tepi anchor = bintang anchor).
-GAGAL bila salah satu dilanggar di frame sampel mana pun, atau pin milik tag tidak bisa
-ditentukan / tidak tampak. Keluar 0 LOLOS, 1 GAGAL, 2 tidak bisa jalan.
+GAGAL bila (2) atau (3) dilanggar, atau pin milik tag tidak bisa ditentukan / tidak tampak,
+atau tag TANPA leader melanggar (1). PERINGATAN bila tag BER-leader melanggar (1) atau
+margin pusatnya < 5 px. Keluar 0 LOLOS, 1 GAGAL, 2 tidak bisa jalan.
 Tes negatif: --uji-negatif menyuntikkan satu tag palsu tepat di atas marker lain pada frame
 pertama yang punya >= 2 titik pin, dan memastikan gerbang menandainya GAGAL.
 """
@@ -56,7 +68,9 @@ def idx_marker(ctx):
 
 
 def cek_frame(mesin, fi, palsu=None):
-    """Kembalikan (baris, info offset). palsu = dict tag suntikan untuk uji negatif."""
+    """Kembalikan (baris, info offset, peringatan). palsu = dict tag suntikan untuk uji negatif.
+    baris = [(nama, ok, det)]; peringatan = [teks] untuk tag ber-leader yang melanggar
+    centroid/margin (Fase A Tugas 5)."""
     full, ctx = mesin.render(fi)
     shape = (full.height, full.width)
     tags = mesin.daftar_tag(ctx)
@@ -78,7 +92,7 @@ def cek_frame(mesin, fi, palsu=None):
         d2 = (xs[:, None] - P[None, :, 0]) ** 2 + (ys[:, None] - P[None, :, 1]) ** 2
         pemilik = np.full(shape, -1, int)
         pemilik[ys, xs] = np.array([titik[k][0] for k in d2.argmin(axis=1)])
-    rows, info = [], {}
+    rows, info, peringatan = [], {}, []
     cam = mesin.kamera_peta(ctx)
     for t in tags:
         mk = mask_layar(CL.Mesin.geom_paste(t['r']), shape)
@@ -91,11 +105,25 @@ def cek_frame(mesin, fi, palsu=None):
             rows.append((nama, False, f'pin milik tidak bisa ditentukan ({t["catatan"]})'))
             continue
         el = mesin.elemen_di_titik(ctx, t['pin_xy'])
+        virtual_dot = False
         if el is None:
-            rows.append((nama, False, f'pin milik tidak tampak di frame (titik {t["pin_xy"][0]:.0f},{t["pin_xy"][1]:.0f}) '
-                                      f'— tag tampil tanpa markernya (B1-c)'))
-            continue
-        own_idx, own_set = el[1], el[3]
+            # Perbaikan B (rakit segmen-01 2026-12-10): marker wilayah TIDAK digambar
+            # dot-nya (R6 builder) — gerbang tidak boleh menuntut jejak dot yang memang
+            # tidak ada. Titik marker sendiri (pin_xy) dipakai sebagai pin virtual untuk
+            # perbandingan Voronoi; tumpang tetap diukur dari piksel marker lain.
+            ev = (t['r'].get('g') or [None, None, None])[2] if nama.startswith('tag lokasi') else None
+            if ev is not None and mesin.wilayah_event(ev) \
+                    and 0 <= t['pin_xy'][0] < full.width and 0 <= t['pin_xy'][1] < full.height:
+                virtual_dot = True
+                own_idx, own_set = None, set()
+                nama_pin = 'pin wilayah (virtual, R6: tanpa dot)'
+            else:
+                rows.append((nama, False, f'pin milik tidak tampak di frame (titik {t["pin_xy"][0]:.0f},{t["pin_xy"][1]:.0f}) '
+                                          f'— tag tampil tanpa markernya (B1-c)'))
+                continue
+        else:
+            own_idx, own_set = el[1], el[3]
+            nama_pin = el[2]
         d_own = math.hypot(c[0] - t['pin_xy'][0], c[1] - t['pin_xy'][1])
         lain = []
         for idx, nm, p in titik:
@@ -103,15 +131,31 @@ def cek_frame(mesin, fi, palsu=None):
                 continue
             lain.append((math.hypot(c[0] - p[0], c[1] - p[1]), nm, p, idx))
         lain.sort(key=lambda z: z[0])
+        # (1)/(1b) TERDEKAT: tag ber-leader -> pelanggaran centroid/margin = PERINGATAN;
+        # tag tanpa leader -> GAGAL seperti dulu. Tumpang (2) tetap GAGAL untuk semua.
+        punya_leader = t.get('leader_idx') is not None
         ok1 = not lain or d_own < lain[0][0]
+        margin = (lain[0][0] - d_own) if lain else None
+        if not ok1 and punya_leader:
+            peringatan.append(f'f{fi} {nama}: pusat {d_own:.1f}px dari pin sendiri vs '
+                             f'{lain[0][0]:.1f}px dari {lain[0][1]} — LEBIH DEKAT ke pin lain, '
+                             f'tapi tag ber-leader ke pin sendiri (leader_idx={t["leader_idx"]}); '
+                             f'kepemilikan dibaca dari leader, bukan centroid')
+            ok1 = True
+        elif lain and punya_leader and margin is not None and margin < 5.0:
+            peringatan.append(f'f{fi} {nama}: margin pusat hanya {margin:.1f}px '
+                             f'(pin sendiri {d_own:.1f}px vs {lain[0][1]} {lain[0][0]:.1f}px) — '
+                             f'tag ber-leader, di bawah ambang peringatan 5 px')
         tumpang = 0
         if pemilik is not None:
             tumpang = int((mk & (pemilik >= 0) & ~np.isin(pemilik, list(own_set))).sum())
         ok2 = tumpang == 0
-        det = f'pusat ({c[0]:.0f},{c[1]:.0f}) -> pin sendiri ({el[2]}) {d_own:.1f}px'
+        det = f'pusat ({c[0]:.0f},{c[1]:.0f}) -> pin sendiri ({nama_pin}) {d_own:.1f}px'
         if lain:
             det += f'; terdekat lain: {lain[0][1]} {lain[0][0]:.1f}px'
         det += f'; tumpang marker lain={tumpang}px'
+        if punya_leader:
+            det += ' (ber-leader)'
         alasan = []
         if not ok1:
             alasan.append('LEBIH DEKAT ke pin lain')
@@ -120,7 +164,7 @@ def cek_frame(mesin, fi, palsu=None):
         rows.append((nama, ok1 and ok2, det + ('' if ok1 and ok2 else ' — ' + ' & '.join(alasan))))
         if cam is not None and not t.get('palsu'):
             info[nama] = ((c[0] - t['pin_xy'][0], c[1] - t['pin_xy'][1]), (cam.zoom, cam.cx, cam.cy))
-    return rows, info
+    return rows, info, peringatan
 
 
 def suntik_palsu(mesin, fi):
@@ -150,9 +194,12 @@ def main():
     args = ap.parse_args()
     mesin, shots = CL.siapkan('CEK_TAG_TERDEKAT', args)
     CL.kop('CEK_TAG_TERDEKAT (B1-b + B1-c offset)', mesin, shots,
-           ['ambang: jarak pusat tag->pin sendiri < jarak ke pin/marker/anchor lain mana pun; '
-            'tumpang tag ∩ marker lain = 0 px; offset tag beda <= 2 px antar-sampel kamera diam'])
+           ['ambang: tag TANPA leader — jarak pusat tag->pin sendiri < jarak ke pin/marker/anchor '
+            'lain mana pun; tag BER-leader — pelanggaran centroid/margin < 5 px = PERINGATAN '
+            '(kepemilikan dibaca dari leader); tumpang tag ∩ marker lain = 0 px (semua tag); '
+            'offset tag beda <= 2 px antar-sampel kamera diam'])
     gagal, diperiksa, n = [], [], 0
+    semua_peringatan = []
     jejak = {}            # nama tag -> [(fi, offset, cam)]
     for sh in shots:
         sampel = mesin.sampel_shot(sh, CL.frame_tambahan(args))
@@ -160,7 +207,8 @@ def main():
             gagal.append(f'{sh["id"]}: shot tanpa sampel')
             continue
         for fi, why in sampel.items():
-            rows, info = cek_frame(mesin, fi)
+            rows, info, peringatan = cek_frame(mesin, fi)
+            semua_peringatan.extend(f'{sh["id"]} {p}' for p in peringatan)
             diperiksa.append(fi)
             print(f'== {sh["id"]} frame {fi} (t={fi / mesin.FPS:.2f}; {", ".join(why)}) — {len(rows)} tag')
             for nama, ok, det in rows:
@@ -201,7 +249,7 @@ def main():
                     break
             if palsu is None:
                 continue
-            rows, _ = cek_frame(mesin, fi, palsu)
+            rows, _, _ = cek_frame(mesin, fi, palsu)
             r = [x for x in rows if x[0].startswith('TAG PALSU')]
             neg = bool(r) and not r[0][1]
             print(f'  {sh["id"]} f{fi}: {r[0][0] if r else "-"} -> '
@@ -216,11 +264,17 @@ def main():
     print()
     print(f'diperiksa: {len(diperiksa)} frame sampel, {n} pengukuran tag, {len(shots)} shot '
           f'({shots[0]["id"]}-{shots[-1]["id"]})')
-    print(f'CEK_TAG_TERDEKAT: {"GAGAL" if gagal else "LOLOS"} — {len(gagal)} pelanggaran; berlaku hanya untuk builder '
+    if semua_peringatan:
+        print()
+        print('-- peringatan berbasis leader (bukan GAGAL) --')
+        for w in semua_peringatan:
+            print(f'  PERINGATAN {w}')
+    print(f'CEK_TAG_TERDEKAT: {"GAGAL" if gagal else "LOLOS"} — {len(gagal)} pelanggaran, '
+          f'{len(semua_peringatan)} peringatan; berlaku hanya untuk builder '
           f'{mesin.nama_builder} sha256={mesin.sha_builder[:12]}…, plan sha256={mesin.sha_plan[:12]}…, '
           f'rentang {shots[0]["id"]}-{shots[-1]["id"]}')
     CL.tulis_hasil(args.hasil, CL.ringkasan('cek_tag_terdekat', mesin, shots, gagal, diperiksa,
-                                            dict(uji_negatif=neg)))
+                                            dict(uji_negatif=neg, peringatan=semua_peringatan)))
     return 1 if gagal else 0
 
 

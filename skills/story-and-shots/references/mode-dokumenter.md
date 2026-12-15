@@ -108,7 +108,7 @@ Kelas visual di §3 tidak bertambah. **REKONSTRUKSI adalah rute bernama**
 kejadian/mekanisme/ruang yang harus *dibangun ulang* karena rekaman
 aslinya tidak ada atau tidak terjangkau — bentuk bernama dari "animasi
 berlabel" yang selama ini hanya disebut sepintas di baris RANGKAIAN §3.
-Dua mesin, dipilih dari **bentuk isi beat**:
+Tiga mesin, dipilih dari **bentuk isi beat**:
 
 | Bentuk isi beat | Mesin | Kelas & gerak di rencana |
 |---|---|---|
@@ -116,6 +116,7 @@ Dua mesin, dipilih dari **bentuk isi beat**:
 | Klimaks kejadian di ruang yang tak terjangkau footage (kabin pesawat di dalam badai, ruang tertutup, bawah air/tanah) | **THREEJS-3D** | ANIMASI, `rute: buat`, `gerak=isi` |
 | Mekanisme di dalam ruang: cara kerja alat/kunci/sistem, sebab-akibat yang bagian-bagiannya bergerak | **THREEJS-3D** | ANIMASI, `rute: buat`, `gerak=isi` |
 | Gerak menembus ruang / perjalanan yang sudut pandangnya harus berubah selama shot | **THREEJS-3D** | ANIMASI, `rute: buat`, `gerak=isi` |
+| Momen aksi singkat yang tidak punya foto/arsip sama sekali, di dalam produksi yang dunia dasarnya papan bukti | **VINTAGE-2D** (sisipan film bisu sepia, disetujui Skipper 2026-12-15) | ANIMASI, `rute: buat`, `gerak=isi` |
 | Angka, dokumen, rekaman instrumen | **dilarang** | ARTEFAK-DATA / SKEMA (aturan kejujuran 1–3) |
 
 **Larangan keras pemilihan mesin.** Parallax adalah gerak *di atas gambar
@@ -134,7 +135,7 @@ shot (biaya G-BIAYA di video-creator berlaku).
 
 ```json
 "rekonstruksi": {
-  "mesin": "parallax-2.5d | threejs-3d",
+  "mesin": "parallax-2.5d | threejs-3d | vintage-2d",
   "acuan_ref": "id aset still dasar (parallax) / bahan acuan pemodelan (threejs)",
   "panggung_ref": "id panggung 3D terkunci seri (khusus threejs; null untuk parallax)",
   "label_layar": "REKONSTRUKSI"
@@ -164,6 +165,49 @@ Aturan yang mengikat perencana:
    di dalam isinya seperti footage; yang membedakannya dari FOOTAGE
    adalah kelasnya (ANIMASI), rutenya (`buat`), dan bidang
    `rekonstruksi`-nya. Parallax tetap `gerak=parallax` (§3a).
+6. **VINTAGE-2D adalah sisipan, bukan dunia kedua** (disetujui Skipper
+   2026-12-15; gagasan disadur dari kaz-documentary Grow With Kaz,
+   ditulis ulang — lihat Catatan saduran). Produksi yang memakainya punya
+   **satu dunia dasar**: papan bukti besar yang direkam satu kamera
+   kontinu tanpa potongan (kartu foto arsip, tag, tali/lingkaran penanda,
+   kartu tahun, kartu tesis). Sisipan film bisu sepia hanya untuk momen
+   aksi yang tidak punya foto. Pergantian dunia **hanya** lewat transisi
+   terkunci: **iris** (lingkaran menutup/membuka) masuk dan keluar
+   sisipan; **glitch hanya untuk judul akhir**. Transisi lain antar-dunia
+   dilarang. Sisipan ini bukan clip-on kedua, jadi tidak melanggar aturan
+   satu clip-on per produksi; ia tetap **dilarang untuk map-timeline**
+   (palet peta terkunci, label peta tanpa garis penunjuk — aturan pilot
+   tidak berubah).
+7. **Tanda muncul mengikuti kata.** Di dunia dasar, lingkaran/tali/cap/tag
+   muncul tepat saat VO menyebut hal yang ditandainya (durasi tanda
+   8–15 frame), berjangkar pada onset kata terukur — bukan tebakan suku
+   kata. Cap paling banyak 1–2 per video; kartu tesis berpola "ide lama
+   dicoret, lalu jawaban"; di penutup semua tag muncul kembali
+   memperlihatkan seluruh jaringan.
+8. **Intertitle adalah klaim.** Teks kartu ala film bisu di dalam sisipan
+   wajib diambil dari lembar fakta (sumber tercatat di `catatan` shot);
+   fakta yang tidak ada di naskah/lembar fakta tidak boleh muncul sebagai
+   tag atau intertitle. `label_layar` wajib seperti mesin lain, figur
+   siluet tanpa wajah (aturan 3), tanpa adegan sadis.
+9. **Resep perlakuan film VINTAGE-2D** (rujukan, disadur dari Kaz):
+   animasi *on twos* (gambar berganti tiap 2 frame, garis bergetar),
+   30 fps penuh hanya di momen dampak; grain σ±13, flicker ±7%,
+   goresan 0–2, gate weave halus, vignette berat; satu aksen merah
+   dipertahankan merah di atas sepia lewat mask selektif — hanya satu
+   warna bermakna di frame.
+
+**Grading per suasana untuk shot REKONSTRUKSI** (rujukan; gagasan tabel
+palet detailed-animation2 Grow With Kaz, ditulis ulang — **bukan** untuk
+PETA/map-timeline, palet peta terkunci sendiri):
+
+| Suasana | Grading |
+|---|---|
+| Interior hangat | Amber/cokelat, sumber cahaya praktis (lampu) di frame, bayangan cokelat tua |
+| Eksterior malam | Biru-navy dalam, lampu jalan oranye, jendela kuning menyala |
+| Tegang | Nyaris hitam, satu kerucut cahaya dari atas atau rim light oranye/merah pada siluet |
+| Kilas balik/ingatan | Overlay sepia (desaturasi + multiply cokelat pucat), figur hantu memudar |
+| Senja/eksotis | Langit gradasi ungu ke oranye, siluet pepohonan/bangunan |
+| Selalu | Vignette lembut + grain film ringan (±4 luma) di luar sisipan VINTAGE-2D yang resepnya butir 9 |
 
 ### Sadar-alat — metode eksekusi konkret per shot (perintah Owner, 2026-12-03 21:51)
 
@@ -191,6 +235,7 @@ Kosakata metode (tertutup; metode di luar daftar ini tidak sah):
 | `SKEMA-GERAK` | Pembangun skema yang sama, mode bangun bertahap | `agen-produksi` | SKEMA dengan `gerak=bangun` |
 | `PARALLAX-2.5D` | Jalur parallax Lane A (peta kedalaman + lapis + komposit) | `agen-produksi` | Still/ilustrasi dengan `gerak=parallax` (Rute REKONSTRUKSI) |
 | `THREEJS-3D` | Adegan threejs-scenes + render headless deterministik | `agen-produksi` | ANIMASI rekonstruksi ruang/aksi (Rute REKONSTRUKSI) |
+| `VINTAGE-2D` | Komposit kode 2D sepia on-twos + intertitle, transisi iris terkunci (Rute REKONSTRUKSI butir 6–9) | `agen-produksi` | ANIMASI sisipan film bisu dalam dunia dasar papan bukti |
 | `ANIMASI-2D` | Grafis bergerak 2D non-data/non-3D (Remotion/komposit kode: judul bergerak, grafis penjelas non-skema) | `agen-produksi` | ANIMASI, `rute: buat` (nama resmi ditambahkan tahap 3, 2026-12-03 — temuan Sonnet T2) |
 | `ILUSTRASI-PROSEDURAL` | Ilustrasi digambar prosedural dengan kode (bukan generate AI), berlabel ilustrasi | `agen-produksi` | ILUSTRASI-GENERATE, `rute: buat` (nama resmi ditambahkan tahap 3, 2026-12-03 — temuan Sonnet T2; pola substitusi berlabel pada St. Helens v2 C2-02) |
 | `GEMINI-GENERATE` | Gemini web — gambar diam (generate AI) | **`kowalski-browser`** | ILUSTRASI-GENERATE, `rute: generate` |
@@ -708,7 +753,8 @@ redundansi yang disengaja. Lint: `aset-ulang` (§5).
 (draw-on / count-up). `diam` hanya sah dengan `alasan_diam`. Shot
 REKONSTRUKSI threejs -> `gerak=isi`; shot rekonstruksi parallax ->
 `gerak=parallax` (sub-bab Rute REKONSTRUKSI, §3) (rekonstruksi v1,
-2026-12-03).
+2026-12-03). Sisipan VINTAGE-2D -> `gerak=isi`, masuk/keluar hanya
+transisi iris terkunci (2026-12-15).
 
 ## 4. Langkah 3 — Perangkat berulang
 
@@ -750,7 +796,7 @@ terstruktur mode ini. Per shot wajib ada:
 | `alasan_diam`, `benda_bergerak_utama`, `keadaan_awal_akhir` | Opsional; wajib sesuai §3a (PETA/SKEMA diam; beat >=8 dtk pada `versi_skema` 2) |
 | `aset_ref`, `crop_detail` | Opsional: `aset_ref` = id/path aset yang dimaksud; `crop_detail` = crop/detail yang jelas berbeda dari pemakaian lain aset itu. Wajib sesuai anggaran tampil aset §3a (perbaikan C3/A5, 2026-12-03) |
 | `label_layar`, `brief` | Wajib (non-kosong) pada shot ILUSTRASI-GENERATE bila `versi_skema` 2: `label_layar` = teks label "ILUSTRASI" di layar; `brief` = brief gambar turunan klaim_narasi + daftar yang tidak boleh diklaim (Standar eksekusi ILUSTRASI) (perbaikan C6/A1, 2026-12-03) |
-| `rekonstruksi` | Opsional; **wajib** bila shot memakai Rute REKONSTRUKSI: `{mesin: parallax-2.5d \| threejs-3d, acuan_ref, panggung_ref (threejs saja), label_layar}` — bentuk lengkap dan aturannya di sub-bab Rute REKONSTRUKSI (§3). Penegakan lint untuk bidang ini belum ada — statusnya [T], diperiksa manual di gerbang rencana sampai `rencana_cek.py` diperluas (rekonstruksi v1, 2026-12-03) |
+| `rekonstruksi` | Opsional; **wajib** bila shot memakai Rute REKONSTRUKSI: `{mesin: parallax-2.5d \| threejs-3d \| vintage-2d, acuan_ref, panggung_ref (threejs saja), label_layar}` — bentuk lengkap dan aturannya di sub-bab Rute REKONSTRUKSI (§3). Penegakan lint untuk bidang ini belum ada — statusnya [T], diperiksa manual di gerbang rencana sampai `rencana_cek.py` diperluas (rekonstruksi v1, 2026-12-03) |
 | `metode`, `pengeksekusi` | **Wajib pada setiap shot** (sadar-alat, perintah Owner 2026-12-03 21:51): `metode` = metode eksekusi konkret dari kosakata tertutup di sub-bab Sadar-alat (§3) — string untuk satu langkah, atau list string untuk shot dua langkah (berpasangan posisi dengan `pengeksekusi`); `pengeksekusi` = siapa yang benar-benar mengeksekusinya (`agen-produksi` · `footage-finder` · `kowalski-browser` · `skrip-renderer`). GEMINI-GENERATE dan I2V wajib ber-pengeksekusi `kowalski-browser`. **Ditegakkan `rencana_cek.py`** dengan tiga kode di bawah (penegakan dipasang tahap 3 rantai malam, 2026-12-03, menutup temuan Sonnet T1/T2) |
 
 Validasi: `python3 -I scripts/rencana_cek.py lint shot_plan.json`
@@ -823,6 +869,17 @@ atau kode — dari skill berlisensi MIT (menurut laporan riset
   doktrin kejujuran bukti: taksonomi tipe sumber, larangan menyamarkan
   generate sebagai bukti, dan aturan mengalihkan bukti lemah ke diagram,
   dokumen, atau kartu era yang jujur.
+
+- **Grow With Kaz (kaz-documentary, MIT; detailed-animation2, tanpa
+  lisensi)** — disetujui Skipper 2026-12-15 sesudah review Opus
+  (`workspace/cek-skill-kaz/review-opus-kaz-*.md`). Diambil gagasannya
+  saja, ditulis ulang, tanpa menyalin kode/teks/aset: mesin sisipan
+  film bisu VINTAGE-2D + dunia dasar papan bukti satu kamera kontinu +
+  transisi iris terkunci/glitch judul akhir + tanda mengikuti kata +
+  resep perlakuan film (Rute REKONSTRUKSI butir 6–9), dan tabel grading
+  per suasana untuk shot REKONSTRUKSI. Kode Kaz tidak dipakai (tidak
+  data-driven, konstanta waktu tertanam); gerbang fakta, label, dan
+  onset kata terukur tetap aturan kita.
 
 Jenis beat isi (§2) dan perencanaan perangkat berulang (§4) tidak ditemukan
 di satu pun kandidat riset; keduanya dibangun di sini dari vonis G-HUMAN

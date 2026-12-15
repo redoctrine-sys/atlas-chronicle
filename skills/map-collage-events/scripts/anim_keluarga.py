@@ -165,12 +165,47 @@ def draw_dyn_label(c, cam, spec, alpha):
     c.alpha_composite(tile, (int(sx - tw / 2), int(sy - th / 2)))
 
 
+def dyn_leader_seg(cam, spec):
+    """Segmen leader_line label dinamis ((ex, ey) -> (ax_, ay_)) seperti yang digambar
+    draw_dyn_label, atau None bila spec tak punya leader_line. Dipakai S1 builder
+    (anim_3menit._segmen_penutup): garis tipis 1 px ini menutupi label di bawahnya
+    (kasus: leader 'France' melintasi label base 'Angevin Empire', 15 px, SH025).
+    Geometri disalin dari draw_dyn_label supaya S1 dan render sepakat."""
+    if not spec.get('leader_line'):
+        return None
+    sx, sy = cam.to_screen(spec['x'], spec['y'])
+    size = max(8, int(round(DYN_FONT_PX * cam.s)))
+    f = font('serif_i', size)
+    d0 = ImageDraw.Draw(Image.new('RGBA', (8, 8)))
+    tw = int(d0.textlength(spec['label'], font=f)) + 12
+    th = size + 10
+    ax_, ay_ = cam.to_screen(spec['x_ref'], spec['y_ref'])
+    ex = min(max(ax_, sx - tw / 2), sx + tw / 2)
+    ey = min(max(ay_, sy - th / 2), sy + th / 2)
+    return ((ex, ey), (ax_, ay_))
+
+
 def dyn_screen_rect(cam, spec, pad=2):
     """Kotak layar label dinamis (untuk diblokir di Layout supaya tag tidak menutupinya)."""
     sx, sy = cam.to_screen(spec['x'], spec['y'])
     hw = len(spec['label']) * DYN_CHAR_W * cam.s / 2
     hh = DYN_FONT_PX * cam.s / 2
     return (sx - hw - pad, sy - hh - pad, sx + hw + pad, sy + hh + pad)
+
+
+def dyn_core_rect(cam, spec):
+    """Kotak INTI tinta label dinamis (Fase B 2026-12-11, Opus review v7 Temuan 4
+    butir 1): kotak glif TERUKUR (textlength x tinggi font, geometri sama dengan
+    tile draw_dyn_label tanpa margin +12/+10), BUKAN kotak estimasi dyn_screen_rect
+    (len x DYN_CHAR_W). Leader hanya menyembunyikan label bila melintasi kotak ini
+    — garis yang hanya menyentuh tepi kotak estimasi / halo tidak menyembunyikan.
+    Dipakai _label_vis (anim_3menit) untuk uji lintasan-inti."""
+    sx, sy = cam.to_screen(spec['x'], spec['y'])
+    size = max(8, int(round(DYN_FONT_PX * cam.s)))
+    f = font('serif_i', size)
+    d0 = ImageDraw.Draw(Image.new('RGBA', (8, 8)))
+    tw = d0.textlength(spec['label'], font=f)
+    return (sx - tw / 2, sy - size / 2, sx + tw / 2, sy + size / 2)
 
 
 # ---------------------------------------------------------------- timeline
@@ -504,11 +539,41 @@ def leader(c, dot, r_dot, tag_xy, img, s, a, seed):
     # menyisakan celah 4–9 px di bawah tepi cakram (cek_leader ambang 2 px).
     # Segmen padat 8 px dari e ke arah tag menjamin tinta tampak menyentuh
     # cakram — ia mulai di dalam cakram lalu keluar menembus tepinya.
+    # Rev. 2026-12-10 (rakit segmen-01): e dihitung di r_dot-1 dari pusat, yaitu
+    # di tepi LUAR bintang (ujung bintang 11 px, lembah ~8 px) — bila arah ke tag
+    # jatuh di dekat lembah, tinta mulai 2–3 px di luar glif bintang dan
+    # cek_leader mengukur celah 2,83 px (ambang 2 px; SH014 ev_011 ROME).
+    # Segmen padat kini mulai 4 px SEBELUM e (ke arah pusat) supaya tinta pasti
+    # menumpang glif cakram/bintang — jaminan 'menyentuh' yang dijanjikan komentar.
     _dx, _dy = e[0] - dot[0], e[1] - dot[1]
     _L = math.hypot(_dx, _dy)
     if _L > 0:
         _ux, _uy = _dx / _L, _dy / _L
-        d.line([(e[0], e[1]), (e[0] + _ux * 8, e[1] + _uy * 8)], fill=INK, width=2)
+        d.line([(e[0] - _ux * 4, e[1] - _uy * 4), (e[0] + _ux * 8, e[1] + _uy * 8)], fill=INK, width=2)
+    # (Fase B 2026-12-11, T2 review Opus v6 segmen-01 v6): tambat ujung leader ke
+    # tepi tag. leader_geom menjepit n ke tepi kotak TAMPAK tag +1 px, tapi bila
+    # sudut kotak itu transparan (tepi sobek chip tag — kasus nyata tag FUSTAT
+    # ev_012: n=(840,379) di dalam kotak, jejak tag terdekat (839,385), celah
+    # 6,08 px > ambang 2 px; 18 frame GAGAL), tinta putus-putus berhenti di
+    # piksel transparan dan cek_leader mengukur celah. Segmen padat 12 px dari n
+    # ke arah pusat tag menjembatani sudut transparan itu: bagian yang jatuh di
+    # atas chip buram tersembunyi di bawah tempelan tag (tag digambar sesudah
+    # leader), bagian yang jatuh di atas sudut transparan tampak dan menyentuh
+    # jejak. Panjang dibatasi jarak n->pusat tag supaya tidak menembus sisi jauh
+    # kotak (segmen dari titik tepi menuju pusat selalu di dalam kotak).
+    _vx, _vy = n[0] - dot[0], n[1] - dot[1]
+    _Ln = math.hypot(_vx, _vy)
+    if _Ln > 0:
+        _ux, _uy = _vx / _Ln, _vy / _Ln
+        _x0, _y0, _x1, _y1 = vis_bbox(img)
+        _cx_ = img.width / 2
+        _cy_ = img.height / 2
+        _ccx = tag_xy[0] + _cx_ + ((_x0 + _x1) / 2 - _cx_) * s
+        _ccy = tag_xy[1] + _cy_ + ((_y0 + _y1) / 2 - _cy_) * s
+        _dc = math.hypot(_ccx - n[0], _ccy - n[1])
+        _ext = min(12.0, _dc)
+        if _ext > 0:
+            d.line([(n[0], n[1]), (n[0] + _ux * _ext, n[1] + _uy * _ext)], fill=INK, width=2)
     return g
 
 

@@ -178,11 +178,15 @@ def paste_tl(canvas, img, x, y):
 
 
 # ---------------------------------------------------------------- collage elements
-def tag_text(d, xy, text, f, fill):
+def tag_text(d, xy, text, f, fill, stroke=1):
     """Teks tag (R1): stroke 1 px sewarna isi menebalkan glif tipis ('I' Alegreya
     Sans Bold) supaya kata tidak terbaca pecah ('CONSTANTI NOPLE'). Dipakai untuk
-    nama keluarga di strip kartu + tag keluarga (sans_b); font elite tidak perlu."""
-    d.text(xy, text, font=f, fill=fill, stroke_width=1, stroke_fill=fill)
+    nama keluarga di strip kartu + tag keluarga (sans_m); font elite tidak perlu.
+    stroke=0: nama keluarga di ftag() mockup4.py (vonis Skipper 2026-12-11 08:42,
+    varian (a) TIPIS: sans Medium 12, stroke 0) dan di strip kartu card_with_family()
+    mockup3.py (vonis Skipper 2026-12-11 11:46, perlakuan (a) yang sama: sans Medium
+    11, stroke 0). Bawaan stroke=1 kini tidak dipakai nama keluarga lagi."""
+    d.text(xy, text, font=f, fill=fill, stroke_width=stroke, stroke_fill=fill)
 
 
 def tag(text, seed=1, size=13, bg=TERRA, fg=(250, 240, 220), angle=0.0):

@@ -20,6 +20,12 @@ Cek polity/mask map-timeline (aturan baru 2026-12-09, review Opus revisi Song
 v2): untuk rencana format "map-timeline", lint juga memeriksa daftar EVENTS /
 mask dari berkas peta produksi (render script + garis-v4/indeks.json) —
 wash-tanpa-mask, wash-tanpa-warna, k-tanpa-mask, dua-pihak-tanpa-k (pihak ber-wash), wash-yatim.
+Peta dicari di <plan>/peta lalu <plan>/../peta (flag --peta); direktori-event.md
+untuk B3-b dicari di <plan>/ lalu <plan>/.. (flag --direktori). Bila tetap tidak
+ditemukan dan plan di bawah produksi-1204, itu PELANGGARAN (akar T3, 2026-12-11),
+bukan cek yang dilewati diam-diam. Cakupan wash-yatim opsi (b), 2026-12-11:
+plan segmen hanya menuntut k=1 bagi polity ber-wash yang polity_pihak event
+di plan itu; episode penuh tetap menuntut semua.
 """
 import argparse
 import json
@@ -127,19 +133,32 @@ def langkah_shot(s):
     return [(m, p)], None
 
 
-def cek_polity_mask(plan_path, shots, salah, catatan):
+def _di_bawah_produksi_1204(plan_path):
+    """True bila plan berada di bawah direktori produksi-1204 (episode 1204):
+    di sana berkas peta + direktori-event.md WAJIB ada — ketiadaannya adalah
+    pelanggaran, bukan cek yang dilewati (akar T3, 2026-12-11)."""
+    return "produksi-1204" in os.path.abspath(plan_path).split(os.sep)
+
+
+def cek_polity_mask(plan_path, shots, salah, catatan, peta_arg=None):
     """Cek polity/mask map-timeline (aturan baru 2026-12-09, review Opus revisi
     Song v2; L16 + data-peta.md §2/§3/§5).
 
     Sumber (berkas, bukan kamus tangan):
-    - daftar EVENTS + EVENT_COL: <plan_dir>/peta/render_peta_dunia_1204_v4.py
-    - slug polity ber-wash + tetangga: <plan_dir>/peta/garis-v4/indeks.json
+    - daftar EVENTS + EVENT_COL: <peta>/render_peta_dunia_1204_v4.py
+    - slug polity ber-wash + tetangga: <peta>/garis-v4/indeks.json
       (field "event" != null -> slug itu polity ber-wash)
-    - mask wash: <plan_dir>/peta/mask-<kunci>-v4.png (kunci EVENTS, huruf kecil)
+    - mask wash: <peta>/mask-<kunci>-v4.png (kunci EVENTS, huruf kecil)
     - kotak label (periksa jumlah saja — berkasnya anonim, tanpa nama polity):
-      <plan_dir>/peta/label_boxes.json, <plan_dir>/../map-collage/img/label_boxes.json,
+      <peta>/label_boxes.json, <plan_dir>/../map-collage/img/label_boxes.json,
       atau $MC_LABELS; bila tidak ditemukan, label tidak diperiksa di sini
       (tetap digerbang cek_label_polity per polity).
+
+    Pencarian <peta> (akar T3, 2026-12-11): flag --peta, lalu
+    <plan_dir>/peta, lalu <plan_dir>/../peta (plan segmen di subdirektori
+    memakai peta episode induk). Bila tidak ditemukan dan plan di bawah
+    produksi-1204, itu PELANGGARAN (peta-tidak-ditemukan); di luar 1204,
+    cek dilewati dengan catatan seperti sebelumnya.
 
     Cek:
     (1) wash-tanpa-mask / wash-tanpa-warna: tiap kunci EVENTS wajib punya
@@ -150,19 +169,33 @@ def cek_polity_mask(plan_path, shots, salah, catatan):
     (3) dua-pihak-tanpa-k: event dengan event.polity_pihak berisi >1 polity
         -> SEMUA pihak BER-WASH harus k=1 pada shot event itu (pihak tanpa
         mask hanya di polity_aktif/border; revisi 2026-12-09).
-    (4) wash-yatim: tiap slug ber-wash wajib k=1 di >=1 shot.
-
-    Bila berkas peta tidak ditemukan (rencana map-timeline di luar produksi
-    1204), cek dilewati dengan catatan — bukan pelanggaran.
+    (4) wash-yatim: tiap slug ber-wash wajib k=1 di >=1 shot — untuk plan
+        EPISODE PENUH. Plan segmen (bukan episode penuh; deteksi sama
+        dengan S7: semua shot S7 ada di plan) hanya menuntut k=1 bagi
+        polity ber-wash yang muncul sebagai polity_pihak event di plan itu
+        (cakupan opsi b, butir 13, 2026-12-11); polity ber-wash lain hanya
+        dicatat [wash-yatim-luar-cakupan].
     """
     plan_dir = os.path.dirname(os.path.abspath(plan_path))
-    peta_dir = os.path.join(plan_dir, "peta")
+    cands = ([peta_arg] if peta_arg else []) + [os.path.join(plan_dir, "peta"),
+                                                os.path.join(plan_dir, "..", "peta")]
+    peta_dir = None
+    for cand in cands:
+        if cand and os.path.isfile(os.path.join(cand, "render_peta_dunia_1204_v4.py")) \
+                and os.path.isfile(os.path.join(cand, "garis-v4", "indeks.json")):
+            peta_dir = cand
+            break
+    if peta_dir is None:
+        detail = ("berkas peta tidak ditemukan (render script / garis-v4/indeks.json) di "
+                  + ", ".join(cands) + " — cek polity/mask tidak bisa dijalankan")
+        if _di_bawah_produksi_1204(plan_path):
+            salah("-", "peta-tidak-ditemukan",
+                  detail + " (plan produksi-1204 wajib punya berkas peta; akar T3)")
+        else:
+            catatan.append(("-", "cek polity/mask dilewati: " + detail))
+        return
     render = os.path.join(peta_dir, "render_peta_dunia_1204_v4.py")
     indeks_path = os.path.join(peta_dir, "garis-v4", "indeks.json")
-    if not os.path.isfile(render) or not os.path.isfile(indeks_path):
-        catatan.append(("-", "cek polity/mask dilewati: render script / garis-v4/indeks.json "
-                            f"tidak ditemukan di {peta_dir}"))
-        return
     src = open(render, encoding="utf-8").read()
     m = re.search(r"EVENTS = \[(.*?)\n\]", src, re.S)
     events_keys = re.findall(r'\(\s*"([^"]+)"', m.group(1)) if m else []
@@ -171,7 +204,11 @@ def cek_polity_mask(plan_path, shots, salah, catatan):
     try:
         polities = json.load(open(indeks_path, encoding="utf-8")).get("polities", {})
     except (OSError, ValueError) as e:
-        catatan.append(("-", f"cek polity/mask dilewati: indeks.json tidak terbaca ({e})"))
+        detail = f"indeks.json tidak terbaca ({e}) — cek polity/mask tidak bisa dijalankan"
+        if _di_bawah_produksi_1204(plan_path):
+            salah("-", "peta-tidak-terbaca", f"cek polity/mask: {detail} (akar T3)")
+        else:
+            catatan.append(("-", f"cek polity/mask dilewati: {detail}"))
         return
     wash_slugs = {slug for slug, v in polities.items() if isinstance(v, dict) and v.get("event")}
     # (1) tiap kunci EVENTS: mask + warna harus ada.
@@ -242,16 +279,41 @@ def cek_polity_mask(plan_path, shots, salah, catatan):
                   "aturan: event dua pihak -> semua pihak ber-wash k=1")
     # (4) wash-yatim (Opus Berat 2, 2026-12-09): tiap slug ber-wash wajib k=1
     # di >=1 shot; bila tidak, wash itu tak pernah menyala = klaim kosong.
+    # Cakupan opsi (b) (butir 13, 2026-12-11; preseden [s7-daftar-dilewati]):
+    # daftar wash adalah daftar EPISODE PENUH. Plan segmen (bukan episode
+    # penuh — deteksi sama dengan S7: semua shot S7 ada di plan) hanya
+    # menuntut k=1 bagi polity ber-wash yang muncul sebagai polity_pihak
+    # event di plan itu; polity ber-wash lain hanya dicatat
+    # [wash-yatim-luar-cakupan] (satu baris agregat). Episode penuh tetap
+    # menuntut semua polity ber-wash.
     k1 = set()
     for s in shots:
         if isinstance(s, dict):
             kk = (s.get("mt") or {}).get("k") or {}
             if isinstance(kk, dict):
                 k1.update(slug for slug, v in kk.items() if v == 1)
-    for slug in sorted(wash_slugs - k1):
-        salah(slug, "wash-yatim",
-              f"wash {slug!r} tidak pernah k=1 di shot mana pun (wash yatim) — "
-              "setiap polity ber-wash wajib k=1 di >=1 shot; daftarkan polity_pihak event-nya")
+    ids_plan = {s.get("id") for s in shots if isinstance(s, dict)}
+    if set(WASH_PERTAMA_S7) <= ids_plan:
+        for slug in sorted(wash_slugs - k1):
+            salah(slug, "wash-yatim",
+                  f"wash {slug!r} tidak pernah k=1 di shot mana pun (wash yatim) — "
+                  "setiap polity ber-wash wajib k=1 di >=1 shot; daftarkan polity_pihak event-nya")
+    else:
+        pihak = set()
+        for s in shots:
+            if isinstance(s, dict):
+                pp = (s.get("event") or {}).get("polity_pihak")
+                if isinstance(pp, list):
+                    pihak.update(pp)
+        for slug in sorted((wash_slugs & pihak) - k1):
+            salah(slug, "wash-yatim",
+                  f"wash {slug!r} tidak pernah k=1 di shot mana pun (wash yatim) — "
+                  "polity ber-wash ini polity_pihak event di plan segmen ini, wajib k=1 di >=1 shot")
+        luar = sorted((wash_slugs - k1) - pihak)
+        if luar:
+            catatan.append(("-", "[wash-yatim-luar-cakupan] plan segmen: wash "
+                                 f"{', '.join(luar)} tidak k=1 di plan ini, tetapi tidak muncul sebagai "
+                                 "polity_pihak event plan ini — hanya dicatat, bukan pelanggaran (cakupan segmen, opsi b)"))
 
 
 # =====================================================================================
@@ -419,7 +481,10 @@ def cek_builder_s9(path):
             gagal.append((i, "penimpaan-field-plan", ln.strip()))
         if re.search(r"plan\s+tidak\s+diubah", ln, re.I):
             gagal.append((i, "komentar-'Plan TIDAK diubah'", ln.strip()))
-        if pola_teks.search(kode):
+        # Kata pemicu (label/teks/...) di DALAM literal bukan kode teks layar
+        # (mis. alasan pengecualian 6a "...cincin dan label utuh") — uji pola
+        # pada kode tanpa literal; literalnya sendiri tetap diperiksa.
+        if pola_teks.search(pola_lit.sub("", kode)):
             for m in pola_lit.finditer(kode):
                 s = m.group(2)
                 kata = s.split()
@@ -488,7 +553,8 @@ def cek_panel_min6(shots, pengecualian=None):
     return out
 
 
-def cek_gerbang_animatic(plan_path, plan, shots, salah, catatan, rentang=None, builders=None, ledger=None):
+def cek_gerbang_animatic(plan_path, plan, shots, salah, catatan, rentang=None, builders=None, ledger=None,
+                       direktori=None):
     """S9, K2, K3, S7, B3-b, R6, R3, S5/S6-a (lihat docstring modul / laporan gerbang 2026-12-09).
     rentang = set id shot yang dilaporkan (None = semua); konteks (mis. maks tanggal K3) tetap seluruh plan."""
     plan_dir = os.path.dirname(os.path.abspath(plan_path))
@@ -610,13 +676,18 @@ def cek_gerbang_animatic(plan_path, plan, shots, salah, catatan, rentang=None, b
     def _tgl(s):
         y, m, d = (int(v) for v in str(s).split("-"))
         return (y, m, d)
-    rentang = {}
+    # BUG 2026-12-10 (rakit segmen-01): nama `rentang` di sini dulu menimpa parameter
+    # `rentang` (set id shot) sehingga lambda `dalam()` di atas — yang menangkap
+    # `rentang` lewat closure — memeriksa `sid in {}` (dict batas bab) dan SEMUA
+    # cek sesudah K3 (S7, B3-b, R6, R3, S5/S6) diam-diam dilewati bila --rentang
+    # diberikan (S7 wash-telat SH015 lolos). Kini memakai nama sendiri.
+    rentang_k3 = {}
     for _b, (_a, _z) in rentang_bab.items():
         try:
-            rentang[_b] = (_tgl(_a), _tgl(_z))
+            rentang_k3[_b] = (_tgl(_a), _tgl(_z))
         except (ValueError, AttributeError):
             g("-", "k3-rentang-bab", f"plan.rentang_bab[{_b!r}] tidak terbaca: {_a!r}–{_z!r}")
-    if not rentang:
+    if not rentang_k3:
         g("-", "k3-rentang-bab", "plan.rentang_bab tidak ada — kilas balik/lompat-maju tidak bisa diputuskan (K3)")
     else:
         def bab_besar_k3(b):
@@ -635,7 +706,7 @@ def cek_gerbang_animatic(plan_path, plan, shots, salah, catatan, rentang=None, b
                 if dalam(sid):
                     g(sid, "k3-tanggal-tak-terbaca", f"rel.tanggal {tgl!r} ({eid}) tidak terbaca — kilas balik tidak bisa diputuskan")
                 continue
-            lm_harus = bb in rentang and iv[0] > rentang[bb][1]
+            lm_harus = bb in rentang_k3 and iv[0] > rentang_k3[bb][1]
             if dalam(sid):
                 if lm_harus and not lm:
                     g(sid, "k3-lompat-maju-tanpa-tanda",
@@ -684,10 +755,30 @@ def cek_gerbang_animatic(plan_path, plan, shots, salah, catatan, rentang=None, b
     data7 = {}
     for slug, sid in pertama.items():
         data7.setdefault(sid, []).append(slug)
-    if {k: sorted(v) for k, v in data7.items()} != {k: sorted(v) for k, v in WASH_PERTAMA_S7.items()}:
-        g("-", "s7-daftar", f"shot wash pertama di plan {dict(sorted(data7.items()))} != daftar skill S7 "
-                            f"{WASH_PERTAMA_S7} — perbarui skill atau plan")
-    for sid in WASH_PERTAMA_S7:
+    # s7-daftar hanya bermakna untuk plan episode penuh (pilot): daftar S7
+    # mengunci nomor shot episode penuh. Plan segmen (penomoran sendiri, hanya
+    # sebagian wash episode) tidak dibandingkan — 2026-12-10, rakit segmen-01:
+    # sebelumnya tiap segmen selalu GAGAL 2 pelanggaran palsu (SH015 segmen vs
+    # SH026 pilot). Syarat: semua shot S7 ada di plan (= episode penuh).
+    if set(WASH_PERTAMA_S7) <= set(urut):
+        if {k: sorted(v) for k, v in data7.items()} != {k: sorted(v) for k, v in WASH_PERTAMA_S7.items()}:
+            g("-", "s7-daftar", f"shot wash pertama di plan {dict(sorted(data7.items()))} != daftar skill S7 "
+                                f"{WASH_PERTAMA_S7} — perbarui skill atau plan")
+    else:
+        catatan.append(("-", "[s7-daftar-dilewati] plan bukan episode penuh (shot S7 tidak lengkap) — "
+                             "daftar wash pertama tidak dibandingkan; wash pertama plan diperiksa per shot di bawah"))
+    # Pemeriksaan field/waktu memakai wash pertama AKTUAL plan (data7), bukan
+    # kunci hardcode episode penuh — sebelumnya SH015 segmen tidak pernah
+    # diperiksa (loop hanya memakai kunci pilot) sehingga wash-telat aslinya
+    # lolos dari lint; untuk pilot data7 == WASH_PERTAMA_S7 sehingga perilaku
+    # tidak berubah.
+    # Butir 6 Opus (2026-12-12): geser panel DICABUT (ambang 0), wash tidak
+    # boleh mulai sebelum shot-nya, selesai >=0,15 dtk sebelum panel masuk,
+    # kamera mulai di t_mulai_s, jeda napas tepat 1,2 + jeda_alasan sah.
+    # Plan lama S1/S2 (geser 0,4 + wash sebelum shot) GAGAL di sini — itu
+    # utang retrofit (S1 v11 / S2 render penutup), bukan diloloskan.
+    wash_sudah = set(plan.get("wash_sudah") or [])
+    for sid in sorted(data7):
         if sid not in urut or not dalam(sid):
             continue
         s = sh[urut[sid]]
@@ -700,19 +791,77 @@ def cek_gerbang_animatic(plan_path, plan, shots, salah, catatan, rentang=None, b
         diag = (f"t_mulai_s={s.get('t_mulai_s')}, panel masuk_s={masuk}, masuk_s_aktual={aktual}"
                 + (f" (jarak potong->panel {aktual - s['t_mulai_s']:+.3f} dtk)"
                    if isinstance(aktual, (int, float)) and isinstance(s.get("t_mulai_s"), (int, float)) else ""))
+        slugs = data7.get(sid) or []
+        if slugs and all(slug in wash_sudah for slug in slugs) and not w:
+            catatan.append((sid, f"[s7-wash-sudah] wash pertama {', '.join(slugs)} "
+                                 "sudah terjadi di segmen sebelum ini (plan.wash_sudah, "
+                                 "pengecualian L-S3-1) — field wash tidak dituntut"))
+            continue
         if not isinstance(mulai, (int, float)) or not isinstance(dur, (int, float)):
             g(sid, "s7-field-wash-hilang", f"wash pertama tanpa mt.wash.mulai_s / mt.wash.durasi_dtk di plan — "
                                            f"S7 tidak bisa dibuktikan; {diag}")
             continue
         if not isinstance(aktual, (int, float)) or not isinstance(masuk, (int, float)):
+            # Wash pertama di TENGAH event (vonis Opus 2026-12-12, V035/V068a/
+            # V070): shot lanjutan tanpa panel sendiri (event null, rel.aktif
+            # menunjuk event yang panelnya sudah masuk di shot sebelumnya) —
+            # tidak ada panel yang bisa ditunggu, jadi periksa hanya durasi
+            # 0,8–1,0 dtk dan mulai >= t_mulai_s. Shot pembawa event yang
+            # panelnya hilang BUKAN tengah event: tetap s7-panel GAGAL.
+            rel_aktif = ((mt.get("rel") or {}).get("aktif"))
+            induk = ev_shot.get(rel_aktif) if rel_aktif else None
+            tengah_event = (
+                not s.get("event")
+                and induk is not None
+                and urut.get(induk.get("id"), 10 ** 9) < urut.get(sid, -1)
+                and (w.get("slug") in slugs if w.get("slug") else True))
+            if tengah_event:
+                if not 0.8 <= dur <= 1.0:
+                    g(sid, "s7-durasi", f"durasi wash tengah event {dur} dtk di luar 0,8–1,0 dtk")
+                t_mulai = s.get("t_mulai_s")
+                if isinstance(t_mulai, (int, float)) and mulai < t_mulai - 1e-6:
+                    g(sid, "s7-wash-sebelum-shot",
+                      f"wash_mulai {mulai} < t_mulai_s {t_mulai} — pre-roll dilarang (butir 6)")
+                catatan.append((sid, f"[s7-tengah-event] wash pertama {', '.join(slugs)} "
+                                     f"di tengah event {rel_aktif} tanpa panel sendiri — "
+                                     f"diperiksa durasi {dur} dtk (0,8–1,0) + mulai {mulai} "
+                                     f">= t_mulai_s {s.get('t_mulai_s')} (vonis Opus 2026-12-12)"))
+                continue
             g(sid, "s7-panel", f"shot wash pertama tanpa event.panel.masuk_s/_aktual; {diag}")
             continue
         if not 0.8 <= dur <= 1.0:
             g(sid, "s7-durasi", f"durasi wash {dur} dtk di luar 0,8–1,0 dtk")
-        if mulai + dur > aktual + 1e-6:
-            g(sid, "s7-wash-telat", f"wash_mulai {mulai} + durasi {dur} = {mulai + dur:.3f} > masuk_s_aktual {aktual}")
-        if aktual - masuk > 0.4 + 1e-6:
-            g(sid, "s7-geser", f"masuk_s_aktual − masuk_s = {aktual - masuk:.3f} dtk > 0,4")
+        t_mulai = s.get("t_mulai_s")
+        if isinstance(t_mulai, (int, float)) and mulai < t_mulai - 1e-6:
+            g(sid, "s7-wash-sebelum-shot",
+              f"wash_mulai {mulai} < t_mulai_s {t_mulai} — pre-roll dilarang (butir 6)")
+        if mulai + dur + 0.15 > masuk + 1e-6:
+            g(sid, "s7-wash-telat",
+              f"wash_mulai {mulai} + durasi {dur} + margin 0,15 = {mulai + dur + 0.15:.3f} "
+              f"> masuk_s {masuk} — beri jeda napas pra-VO 1,2 dtk")
+        if aktual - masuk > 1e-6:
+            g(sid, "s7-geser", f"masuk_s_aktual − masuk_s = {aktual - masuk:.3f} dtk > 0 "
+                               "(geser panel dicabut, butir 6)")
+        if isinstance(p.get("s7_geser_dtk"), (int, float)) and p["s7_geser_dtk"] > 1e-6:
+            g(sid, "s7-geser", f"event.panel.s7_geser_dtk = {p['s7_geser_dtk']} wajib 0 (butir 6)")
+        kam_mulai = (mt.get("kamera") or {}).get("mulai_s")
+        if isinstance(t_mulai, (int, float)) and isinstance(kam_mulai, (int, float)) \
+                and abs(kam_mulai - t_mulai) > 1e-6:
+            g(sid, "s7-kamera", f"mt.kamera.mulai_s {kam_mulai} != t_mulai_s {t_mulai} "
+                                "pada shot wash pertama")
+    # Jeda napas di shot mana pun: tepat 1,2 dtk + alasan sah.
+    for s in sh:
+        sid = s.get("id") or "-"
+        if not dalam(sid):
+            continue
+        jeda = s.get("jeda_pra_vo_dtk") or 0.0
+        if isinstance(jeda, (int, float)) and jeda > 1e-6:
+            if abs(jeda - 1.2) > 1e-6:
+                g(sid, "s7-jeda", f"jeda_pra_vo_dtk {jeda} != 1,2 dtk (jeda napas S7)")
+            if s.get("jeda_alasan") not in ("sapuan_bab", "transit_z", "lompat_narasi"):
+                g(sid, "s7-jeda-alasan",
+                  f"shot berjeda {jeda} dtk tanpa jeda_alasan sah "
+                  f"(sapuan_bab/transit_z/lompat_narasi): {s.get('jeda_alasan')!r}")
 
     # ---------- butir 6b (2026-12-10): panel tampil min 6 dtk
     _p6_kecuali = []
@@ -724,15 +873,34 @@ def cek_gerbang_animatic(plan_path, plan, shots, salah, catatan, rentang=None, b
             catatan.append((sid, f"[{kode}] {det}"))
 
     # ---------- B3-b (tanggal di layar)
+    # Pencarian direktori-event.md (akar T3, 2026-12-11): flag --direktori,
+    # lalu <plan_dir>/direktori-event.md, lalu <plan_dir>/../direktori-event.md
+    # (plan segmen memakai direktori episode induk). Bila tidak ditemukan dan
+    # plan di bawah produksi-1204, itu PELANGGARAN (b3b-direktori-tidak-ditemukan);
+    # di luar 1204, butir (4) dilewati dengan catatan seperti sebelumnya.
     dir_tgl = {}
-    dpath = os.path.join(plan_dir, "direktori-event.md")
-    try:
-        for ln in open(dpath, encoding="utf-8"):
-            m = re.match(r"^\|\s*(\d+)\s*\|\s*([^|]+?)\s*\|", ln)
-            if m:
-                dir_tgl.setdefault(int(m.group(1)), m.group(2))
-    except OSError:
-        catatan.append(("-", f"[b3b] direktori-event.md tidak terbaca di {dpath} — butir (4) tidak bisa dicek"))
+    dcands = ([direktori] if direktori else []) + [os.path.join(plan_dir, "direktori-event.md"),
+                                                   os.path.join(plan_dir, "..", "direktori-event.md")]
+    dpath = next((c for c in dcands if c and os.path.isfile(c)), None)
+    if dpath is None:
+        detail = ("direktori-event.md tidak ditemukan di " + ", ".join(dcands) +
+                  " — butir (4) B3-b tidak bisa dicek")
+        if _di_bawah_produksi_1204(plan_path):
+            g("-", "b3b-direktori-tidak-ditemukan", detail + " (plan produksi-1204 wajib punya direktori; akar T3)")
+        else:
+            catatan.append(("-", f"[b3b] {detail}"))
+    else:
+        try:
+            for ln in open(dpath, encoding="utf-8"):
+                m = re.match(r"^\|\s*(\d+)\s*\|\s*([^|]+?)\s*\|", ln)
+                if m:
+                    dir_tgl.setdefault(int(m.group(1)), m.group(2))
+        except OSError:
+            if _di_bawah_produksi_1204(plan_path):
+                g("-", "b3b-direktori-tidak-terbaca",
+                  f"[b3b] direktori-event.md tidak terbaca di {dpath} — butir (4) tidak bisa dicek (akar T3)")
+            else:
+                catatan.append(("-", f"[b3b] direktori-event.md tidak terbaca di {dpath} — butir (4) tidak bisa dicek"))
     for eid, e in ev_first.items():
         s = ev_shot[eid]
         sid = s.get("id") or "-"
@@ -885,7 +1053,7 @@ def muat(path):
         return json.load(f)
 
 
-def lint(path, rentang=None, builders=None, ledger=None):
+def lint(path, rentang=None, builders=None, ledger=None, peta_dir=None, direktori=None):
     try:
         plan = muat(path)
     except OSError as e:
@@ -1130,7 +1298,7 @@ def lint(path, rentang=None, builders=None, ledger=None):
 
     # --- cek polity/mask map-timeline (aturan baru 2026-12-09) ---
     if is_map_timeline:
-        cek_polity_mask(path, shots, salah, catatan)
+        cek_polity_mask(path, shots, salah, catatan, peta_dir)
 
     # --- gerbang animatic 3 menit (2026-12-09): S9, K2, K3, S7, B3-b, R6, R3, S5/S6-a ---
     ids_rentang = None
@@ -1143,7 +1311,7 @@ def lint(path, rentang=None, builders=None, ledger=None):
         else:
             ids_rentang = set(semua[semua.index(a):semua.index(b) + 1])
     if is_map_timeline:
-        cek_gerbang_animatic(path, plan, shots, salah, catatan, ids_rentang, builders, ledger)
+        cek_gerbang_animatic(path, plan, shots, salah, catatan, ids_rentang, builders, ledger, direktori)
 
     # --- peringatan (tidak menggagalkan) ---
     total = sum(s["durasi"] for s in shots
@@ -1258,6 +1426,10 @@ def main():
                                                       "atau <plan>/../map-collage/*.py yang membaca shot_plan.json")
     p.add_argument("--ledger", action="append", help="ledger still (Markdown) untuk S9/S5-6/R3; bawaan: "
                                                      "<plan>/still/ledger-still*.md")
+    p.add_argument("--peta", help="direktori peta produksi (render script + garis-v4/indeks.json) untuk "
+                                  "cek polity/mask; bawaan: <plan>/peta lalu <plan>/../peta")
+    p.add_argument("--direktori", help="berkas direktori-event.md untuk B3-b; bawaan: "
+                                       "<plan>/direktori-event.md lalu <plan>/../direktori-event.md")
     a = p.parse_args()
     if not a.perintah:
         p.print_help()
@@ -1278,7 +1450,7 @@ def main():
         print(f"PANEL6: {'GAGAL' if hasil else 'LOLOS'} — {len(hasil)} pelanggaran, "
               f"{len(kecuali)} pengecualian 6b ({a.berkas[0]})")
         return 1 if hasil else 0
-    return lint(a.berkas[0], a.rentang, a.builder, a.ledger)
+    return lint(a.berkas[0], a.rentang, a.builder, a.ledger, a.peta, a.direktori)
 
 
 if __name__ == "__main__":

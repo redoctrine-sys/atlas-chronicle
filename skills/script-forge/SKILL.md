@@ -288,6 +288,16 @@ Satu baris per bab/segmen:
 - **Teknik suasana** (pilih, catat): ironi dramatis · beat bantal · lembah tensi · teror→horor→jijik · subteks · suara dulu · klimaks di luar panggung · engsel waktu · jejak lingkungan · callback · memadatkan lalu melompat · masuk telat/keluar cepat · fakta kunci diisolasi · kalimat putaran · penutup paralel. **Audit generik:** bila suasana bisa diganti "kabut + cahaya lembut + ruangan sunyi" tanpa kehilangan, belum spesifik. Fabrikasi demi "kebenaran puitis" ditolak untuk FAKTA.
 - **Mesin survival untuk biografi** (diangkat dari v1): pinjam meteran, engsel waktu, keputusan nyata, harga terukur, penutup paralel **hanya** dengan bahan lembar fakta; orang kedua tak boleh menyatakan isi batin tokoh nyata.
 
+### 5.3 Tulang punggung sebab-akibat untuk episode peristiwa jangkar (ditanam 2026-12-12, konsultasi Opus + keputusan Skipper 11:31)
+
+Episode map-timeline ("World When") dan episode satu peristiwa jangkar lain **bukan survei dunia**: judul menjual keluasan dunia, tetapi yang menahan penonton adalah **satu pertanyaan sebab-akibat** yang hidup dari pembuka sampai penutup — bentuk kanoniknya: *berapa harga kemenangan/peristiwa itu bagi pembuatnya, dan siapa yang datang berikutnya?* (pilot 1204 v3.5: pertanyaan ditanam tepat sesudah peristiwa jangkar, dijawab paruh kedua; jembatan menandai peralihan harga → berikutnya).
+
+- **Risiko katalog (kegagalan kanonik):** paruh kedua berubah menjadi daftar "apa yang terjadi di tempat lain" tanpa pertanyaan terbuka — penonton yang datang untuk peristiwa jangkar tidak punya alasan menunggu. Pertanyaan terbuka wajib masih hidup **melewati titik tengah** episode; tirai fase/bab adalah penunjuk arah, bukan pengganti tensi ("POST FALL" bisa terbaca izin pergi).
+- **Jendela dunia sejajar hanya bila menyentuh tulang punggung atau ironi benang.** Event sejaman yang tidak menyentuh sebab, harga, berikutnya, atau benang lintas jendela dipotong dari narasi (boleh tetap entri timeline tanpa narasi) — kekayaan tahun bukan alasan masuk. Uji sementara-itu (map-timeline §3.4) tetap berlaku; jendela yang lolos uji itu tetapi tidak menyentuh tulang punggung tetap gugur di sini.
+- **Tahun jangkar disaring kekuatan pertanyaan harga/berikutnya**, bukan kekayaan event-nya: tahun tanpa harga yang terasa dan tanpa "siapa berikutnya" yang jelas tidak jadi episode, sepadat apa pun direktorinya.
+- **Cek klaim rawan bantah penonton:** klaim ringkas yang mudah dibantah dari naskah sendiri (mis. "semua berubah dalam satu tahun" padahal naskah menaruh beat di 1202/1206; "orang-orang yang tak pernah bertemu" padahal dua di antaranya berunding) diperbaiki sebelum kunci — penonton sejarah menangkapnya dan komentar bantahan merusak kepercayaan. FAIL di §7.1 kelas fakta.
+- **Klimaks diumumkan ≠ dirasakan:** narator tidak memberi tahu penonton bahwa ini klimaks ("Now, 1206 — the climax" dibuang di v3.5); bobot klimaks dibangun dari pertanyaan yang dijawab, bukan label.
+
 Rincian struktur per mode (bab, contoh peta beat, rewind, cliff): `references/mode-tutur.md`.
 
 ## 6. Penulisan baris

@@ -1,9 +1,12 @@
 ---
 name: video-qa
+version: 1.1.2
 description: "Review AI-generated clips like a QC department: per-shot checklists, frame evidence, continuity across joins, and honest verdicts. Use when deciding whether a clip ships, gets fixed, or gets cut."
 ---
 
 # Video QA
+
+Version 1.1.2 (2026-12-15, diadaptasi dari GeoStory Studio Pack v2.2, ditulis ulang; paket tanpa lisensi, tidak ada kode/teks/aset yang disalin; berlaku episode berikutnya, pilot 1204 tidak diubah): render peta di-QC dengan **contact sheet cadence tetap tiap 0,5 detik** (di samping contact sheet batas klip/beat yang sudah ada), plus cek frame pertama dan terakhir tiap shot untuk tepi kanvas yang terlihat. Tepi kanvas terlihat = FAIL.
 
 Every AI clip gets reviewed before it ships. Not watched, but reviewed: against
 its brief, frame by frame where it matters, with a written verdict. The
@@ -70,11 +73,10 @@ note, when it misses.
   `map-timeline/references/lensa-retensi-joos.md`) is part of G4 and must
   appear in the G4 report. Owner: video-analyzer layer (1)/(7) [proposal — pending Skipper, redoctrine-video §11.9].
 - **Panel–timeline–narration sync.** Panel/card text = the fact card from the shot plan (map-timeline §4; `kutipan` mode for sourced quotes with on-screen attribution; invented quotes = FAIL); the rail's active slot and the narration show the same event at the same time.
-- **Frame and rail.** Check against map-timeline §0 L13/§4 + the episode's `format/v<version>.json`; numbers are not copied here. Always: rail on the RIGHT, active event in the active slot, no future events, subtitle band burned in, top-left card follows the active event. Full-screen panels and timeline-left are FAILs.
-- **Map v4.** Base map shows NO polity borders (borders only for the active
-  polity + its direct neighbors); each event region in its own bold colour
-  (8 in the 1204 pilot, incl. Southern Song); M1/M2 hidden by default; sea = uncolored paper; no piano-key
-  frame, no globe edge line.
+- **Frame and rail.** Check against map-timeline L18/L33(0) + the episode's `format/v<version>.json`; numbers are not copied here. Rail on the RIGHT **when the rail shows** (curtains); during an arc the rail shrinks to the year at top-right — one prominent date per frame. No future events, subtitle band burned in, active-place label follows the narration. Fullscreen is a FAIL **except** the registered max-12 big scenes (still fills the map area, grows from/returns to its pin) and max-4 act curtains; timeline-left is a FAIL.
+- **Map v4 (world canvas only).** Base map shows NO polity borders (borders only for the active
+  polity + its direct neighbors); colour is **per party** (L19, no fixed colour count); M1/M2 hidden by default; sea = uncolored paper; no piano-key
+  frame, no globe edge line. Regional/tactical/battle canvases follow the L33(0) matrix instead (regional: all territories washed 0.16/0.38, party border solid, province/vassal dashed; battle ±60–100 km: NO wash, dashed borders, volume blocks, no arrows) — applying world-canvas border/wash/rail rules to them is a QC error.
 - **Panel images.** One style only (original Delacroix + Delacroix-style
   AI); a different image per event; generated images labeled
   "AI generated" on screen; no alternating original-painting styles.
@@ -98,20 +100,34 @@ note, when it misses.
   ±0,5 dtk = peringatan. Panel masuk pada `onset_s + offset_s − 0,20
   dtk`, crossfade 400 ms, ditahan menurut amandemen 7c (12 dtk bila event berikutnya ≥16 dtk; selain itu min 6 dtk). Report the measured offset
   in seconds and do not round it to a pass.
-- **Map state over time.** Active region full colour; past regions diluted
+- **Map state over time (world canvas).** Active region full colour; past regions diluted
   (k = 0.45); future-event regions NOT coloured (plain land). Borders only
   for the active polity + direct neighbours, and gone once the event is
-  past.
-- **Rail content.** Rail shows 10–20 events once filled (never sparse
-  after ±4 min); no future events. Rail starts from 1 line and fills
-  gradually — a sparse rail in the first minutes is correct, not a
-  defect (future events hidden, decided by Opus 2026-12-08).
-- **Legend honesty.** No legend entry for a symbol that is not drawn; the legend has 3 rows (Capital/City/Battle), "Approx. border" was removed (#10).
-- **Labels vs rail.** No map label inside or touching the rail zone (width from the episode format), especially at pull-backs.
+  past. Regional/tactical: every territory in frame washed + labelled (0.16 background / 0.38 event, status hatching); battle: no wash at all.
+- **Rail content (when the rail shows — curtains).** Rail shows 10–20 events once filled; no future events (future events hidden, decided by Opus 2026-12-08). During arcs the rail is shrunk to the year marker (L18), so an absent/sparse rail mid-arc is correct, not a defect.
+- **Legend honesty.** No legend entry for a symbol that is not drawn; max 3 entries, first appearance only, inside the safe zone y 24–607 (never in the subtitle band). "Approx. border" was removed (#10).
+- **Labels vs rail/safe zone.** No map label inside or touching the rail zone when the rail shows (width from the episode format), and no information element outside the L33(0) safe zone (y 24–607), especially at pull-backs.
 - **Panel credit line.** Original paintings carry painter + year
   (e.g. Delacroix, 1840) in the panel credit line; generated stills carry
   "AI generated".
 - **Reference warning.** `proyek-pilot/peta/tes-90-detik-v4.mp4` is NOT the
   locked map v4 / layout v6.4. Never compare against it.
 - Verdict per shot: ship / fix (one variable) / cut — same as above.
-- The past-marker rule (22/14/5 px, threshold 6 events, reset per chapter) was DECIDED (#3, 2026-12-09) and IS a gate. Panel position: the collage panel sits at a fixed left position and the camera keeps the event location visible (active marker on screen at (800,311), map-timeline §4); the gate is "event location not covered by the panel/fact sheet while the panel shows". "x=16/210" belonged to the retired v6.4 CK panel and is NOT a gate.
+- The past-marker rule (22/14/5 px, threshold 6 events, reset per chapter) was DECIDED (#3, 2026-12-09) and IS a gate. Panel position itself is a **warning**, not a gate (review Opus 02:50 §9): the gate is "active location / battle ✕ / contact terrain stays visible while the panel shows" — schedule the panel before/after contact or shift the camera. Fixed coordinates such as (800,311) or "x=16/210" (retired v6.4 CK panel) are NOT gates.
+
+## Pilot 1204 gates (added 2026-12-14, map-timeline L28/L33 v0.3.19)
+
+Version 1.1.1 (review Opus 02:50 §9/§16: fullscreen pengecualian 12 adegan besar + 4 tirai, border/wash/rel dibatasi kanvas dunia, posisi panel = peringatan dengan gate lokasi aktif terlihat, gate (ww)–(ggg) disalin). Each item is a FAIL / render held, never a note. Inspect eye-test frames one by one, not only contact sheets; for motion check start–mid–arrival–after the colour change. Full wording lives in review_kontinuitas §"Gate pilot 1204"; this is the per-shot checklist form.
+
+- **Colour/status gate (L28).** Every coloured territory has a gate-table row: border source + status on the frame date (direct rule / vassal / disputed-in-transition) + its visual treatment. Direct = solid party wash; vassal = same party colour at lowered opacity + hatching + its own label; disputed = hatched/lowered/neutral, NEVER solid as if directly ruled; non-party = neutral/dim. Colour with no table row = FAIL. Pixel checks reported as numbers: wash outside mask∩land = 0 px, opposing-party mask overlap = 0 px, monotone across frames (next mask ⊇ previous, lost px = 0 without a sourced event), sea-route samples on land = 0. Doubtful territories are decided before render, never left solid undecided.
+- **Province/vassal borders dashed (L33(8)).** Province-scale sub-polities and vassal territories = thin smooth anti-aliased DASHED line (dash 8 gap 5 @1280, ~1.3 px, Chaikin-smoothed along the polygon, land only), below the party border which stays SOLID. Solid/harsh province-vassal border, dashes crossing sea or leaving the polygon, or a dashed party border = FAIL. Regional/tactical scale only, sourced + status in the L28 table.
+- **City label attached to its logo (L33(4)).** City name visually connected to its city logo/disc (label edge a few px from the ring/logo), never floating far or ambiguously pointing at a neighbouring city. Floating label = FAIL. Holy Roman Empire reads "HRE" when label space is tight, never "Empire" alone.
+- **Arrowhead joined, never reversed (L33(3)).** Regional/long-distance arrow = ONE silhouette (left ribbon edge → wing → tip → wing → right ribbon edge); halo/ink/core are the same silhouette widened in steps. Separate head polygon, outline cutting/pinching the join, detached head, or head tangent off the ribbon centreline = FAIL. Head always at the DESTINATION end, arrow grows origin→destination: reversed head, pointing back at the origin, or mid-motion flip = FAIL. Battle zoom has NO arrows/direction lines (blocks move directly, red ✕ only on contact).
+- **Flat blocks, not 3D (L33(2)).** Regional: ONE flat axis-aligned block per commander = 1 platoon/group, no leader shield. Battle: small flat axis-aligned blocks, count proportional to volume scale (legend states the scale). Rotated/orthogonal blocks, multi-box grid at regional scale, gradient/shadow/bevel reading as 3D or diamond = FAIL. Leader shield option C (curved heater shield, flat 2D) appears on the battle map only.
+- **Leader in the correct territory.** Block/shield + leader name stand in the correct territory and group position per fact sheet/shot plan on the frame date — not in enemy, neighbouring, or across-border territory. Regional: leader name BELOW its block, no pointer line; battle: name attached beside the shield near its front/contact formation. Leader in the wrong territory, name detached from block/shield, or a pointer line on a person label = FAIL.
+- **Stills: only named figures hide their faces.** NAMED figures in AI stills are from behind/far/silhouette, face not visible (incl. partial profile/three-quarter) — visible = FAIL (exception: original paintings, e.g. Delacroix, with painter+year credit). Anonymous extras MAY face the camera; a dominant anonymous group with backs to camera and no narrative reason (facing subject/altar/throne/prisoners, walking away) = FAIL (K1-B). Never invert the two rules.
+- **Facing/movement direction.** Subjects move the way they face: nose/front line leads, tail-first = FAIL, judged across frames for the whole clip, not one frame. Troop-block front faces the opponent/target city; arrows/tokens/ships move toward the narrated destination, never away or reversing without an event. Listener/crowd groups face the subject they attend to.
+- **Mail, not plate armour.** Pilot-period (1198–1215) still armour = chainmail (ring hauberk, mail coif, surcoat over it where the territory's facts support it). Full plate (cuirass/plate harness of the 14th–15th century onward), later closed plate helmets, or shiny modern plate = anachronism = FAIL, even if the Delacroix style passes.
+- **No invented signatures.** Any glyph in an AI still (letters, numerals, signature, writing in a book/scroll) = FAIL. AI must not fabricate replicas of signatures, coins, or manuscripts; such artefacts appear only as a sourced original artefact panel, only when narration cites the object as evidence, with mandatory credit. A generator-invented signature — legible or not — = FAIL, not decoration.
+- **Gate fakta + bingkai (ww)–(ggg), salinan map-timeline L33 v0.3.22 — GAGAL bila:** (ww) sungai tidak mengikuti lembah: garis wajib dari vektor bersumber (NE/HydroRIVERS) atau ditelusur dari DEM, dan di frame ber-DEM ≥95% panjangnya ≤15 m di atas dasar lembah terdekat (±3 km) [T]; titik manual ditolak; (xx) posisi pasukan/leader tanpa sumber: tiap blok dan perisai punya catatan sumber + status (pasti/perkiraan/skematis); pihak yang terkepung digambar DI DALAM bentengnya, bukan berbaris dari luar; jumlah blok yang tak bersumber tidak boleh menyiratkan rasio kekuatan; (yy) batas wilayah dibuat dari ambang koordinat/piksel (`y > 565`) atau digeser supaya terbaca; (zz) keadaan peta mendahului atau tertinggal dari tanggal baris VO (polity, warna, panah, tanggal kartus); satu frame hanya satu tanggal, frame bukti tidak ditempeli tahun baru di atas tanggal lama; (aaa) formasi pertempuran disalin dari templat: letak, arah hadap, dan titik ✕ dua pertempuran berbeda identik tanpa dasar sumber, atau blok berada di laut padahal pasukan darat; (bbb) koordinat lokasi belum dicek silang ≥2 sumber; (ccc) frame pertempuran memakai relief dunia SR_50M, bukan DEM lokasi; (ddd) elemen informasi di luar zona aman L33(0) (y 24–607; y 623–720 milik subtitle), atau panel menutupi lokasi aktif/✕/medan kontak; (eee) simbol tanpa peristiwa (mis. kapal di selat tanpa armada yang dinarasikan); (fff) label wilayah masih nama mentah dataset, polity yang sudah tidak ada pada tahun frame, atau kota yang belum berdiri; (ggg) kanvas uji/keluarga gaya lama masuk ke rakitan, atau `mt.frame_km` berbeda dari `mt.peta_baru.kanvas.frame_km`.
+- **4 publish blockers.** S4–S10 standard: the episode does NOT publish with any one of (1) a wrong fact or VO contradicting the visual/text; (2) visible/audible damage (broken frames, defective audio, broken motion); (3) an important name spoken in narration not shown on screen; (4) a copyright breach or missing AI label (generated still without "AI generated", original painting without credit). Anything else is a recorded warning — not a blocker, and not a silent pass either.

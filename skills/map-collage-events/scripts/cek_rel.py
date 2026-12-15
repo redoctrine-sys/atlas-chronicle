@@ -14,7 +14,8 @@ topik (mis. roll-call prolog). Strip aktif = baris terakhir (konvensi rail2.rail
 Pelanggaran (GAGAL bila >= 1):
   (1) strip aktif != event panel/kartu yang sedang tampil (kartu pendamping dengan
       event.pendamping_dari dihitung sebagai event induknya; panel didahulukan dari kartu);
-  (2) sesudah batas bab prolog (shot ber-bab selain HOOK/PROLOG): masih ada entri prolog di rel
+  (2) sesudah batas bab prolog (shot ber-bab selain HOOK/PROLOG/PUTAR — PUTAR
+      = Bab 0, opsi (b) Skipper 2026-12-11): masih ada entri prolog di rel
       — pointer topik tanpa event, baris 'PROLOG', atau event yang shot pertamanya ber-bab
       PROLOG/HOOK (termasuk ev_001);
   (3) simbol node baris event != jenis marker peta event itu (mt.marker[0].jenis shot pertama
@@ -37,6 +38,19 @@ Sampel: sampel B1-a (alpha penuh tag, tengah, akhir) + tiap panel masuk/keluar d
 masuk (+0,1 dtk) yang jatuh di shot itu.
 --uji-negatif: baris aktif frame pertama yang menampilkan event diganti event lain -> harus GAGAL.
 Keluar 0 LOLOS, 1 GAGAL, 2 tidak bisa jalan.
+
+Patch tirai fase (vonis Opus 2026-12-12, pilihan (b) staging dulu): shot
+ber-tipe persis 'buka_fase' dilewati lewat Mesin.ikat_rentang/sampel_shot
+(cek_leader.py, dicetak DILEWATI-TIRAI) — rel tertutup tirai, tidak dinilai
+di sini. AturanMode mengabaikan shot tirai: tirai TIDAK memutus rangkaian
+zoom dan durasinya TIDAK dihitung ke min_s (dua shot zoom pendek yang hanya
+mencapai 4 dtk berkat tirai TIDAK menjadi mode out); bila mode berganti
+sesudah tirai, waktu switch = awal tirai, jadi crossfade 400 ms harus
+selesai SEBELUM tirai dibuka — crossfade yang masuk tirai tertangkap GAGAL
+oleh nilai_v65/jendela (frame batas sebelum tirai wajib ada di sampel dan
+menuntut crossfade berjalan; frame pertama sesudah tirai menuntut mode baru
+tanpa crossfade berjalan). hist()/kini() mengabaikan shot tirai.
+Status: DITERAPKAN ke asli 2026-12-12 (gerbang S1 uji selesai; regresi plan tanpa tirai di patch-cek-leader-staging-20261212/regresi-tanpa-tirai/); lolos uji sintetis; belum teruji render bertirai.
 """
 import argparse
 import os
@@ -45,7 +59,11 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cek_leader as CL   # noqa: E402
 
-BAB_PROLOG = ('HOOK', 'PROLOG')
+BAB_PROLOG = ('HOOK', 'PROLOG', 'PUTAR')   # (b) DIPUTUSKAN Skipper 2026-12-11 (SH013 opsi b):
+# shot PUTAR = montase putar Bab 0 — naskah mencatat V013 Bab 0, jadi gerbang
+# memperlakukannya sebagai prolog (butir 2 tidak menuntut rel bersih di sini).
+# Plan TIDAK berubah (bab PUTAR sudah di plan segmen-01 SH013); hanya gerbang.
+# Plan episode TIDAK PUNYA shot ber-bab PUTAR (0/355) — pilot tak tersentuh.
 
 
 class Rel:
@@ -63,6 +81,7 @@ class Rel:
             if e.get('rel'):
                 self.kunci.setdefault((e['rel'].get('tanggal'), e['rel'].get('teks')), i)
         self.panel_masuk = {p['ev']: p['masuk'] for p in getattr(mesin.B, 'PANELS', []) or []}
+        self.card_in = dict(getattr(mesin.B, 'CARD_IN', {}) or {})
 
     def induk(self, ev):
         e = self.ev.get(ev) or {}
@@ -83,14 +102,29 @@ class Rel:
         return False
 
     def tampil(self, ctx):
-        """event panel (didahulukan) / kartu yang ditempel di frame ini."""
-        panel = [r['g'][2] for r in ctx.rek if r['jenis'] == 'paste' and r['g']
-                 and r['g'][0] in ('lukisan', 'panel', 'kliping', 'tag_panel') and r['a'] > 0]
-        if panel:
-            return max(set(panel), key=lambda e: self.panel_masuk.get(e, -1)), 'panel'
+        """event panel / kartu / kliping yang ditempel di frame ini — yang TERBARU masuk.
+        Rev. 2026-12-10 (rakit segmen-01): 'yang tampil' = fokus penonton, yaitu panel/
+        kartu/kliping yang paling baru masuk (waktu masuk panel vs CARD_IN kartu vs
+        masuk panel untuk kliping). Panel lama yang sedang mengecil (fakta memudar)
+        tidak boleh mengalahkan kartu event baru yang baru masuk (kasus SH015 f2825:
+        fakta ev_011 memudar vs kartu ev_012 baru — rel benar ev_012). Kliping
+        (sisa event lama) juga kalah dari kartu yang lebih baru. Seri (waktu sama)
+        dimenangkan panel, lalu kartu, lalu kliping."""
+        cand = []
+        for r in ctx.rek:
+            if r['jenis'] != 'paste' or not r['g'] or r['a'] <= 0:
+                continue
+            g0 = r['g'][0]
+            if g0 in ('lukisan', 'panel', 'tag_panel'):
+                cand.append((self.panel_masuk.get(r['g'][2], -1), 3, r['g'][2], 'panel'))
+            elif g0 == 'kartu' and r['g'][2] in self.ev:
+                cand.append((self.card_in.get(r['g'][2], -1), 2, r['g'][2], 'kartu'))
+            elif g0 == 'kliping':
+                cand.append((self.panel_masuk.get(r['g'][2], -1), 1, r['g'][2], 'kliping'))
+        if cand:
+            _t, _p, ev, jenis = max(cand)
+            return ev, jenis
         kartu = [r['g'][2] for r in ctx.rek if r['jenis'] == 'paste' and r['g'] and r['g'][0] == 'kartu' and r['a'] > 0]
-        if kartu and kartu[-1] in self.ev:
-            return kartu[-1], 'kartu'
         return None, ('kartu ' + str(kartu[-1]) if kartu else 'tanpa kartu')
 
     def penanda_harap(self, e):
@@ -106,7 +140,8 @@ class Rel:
 
     def nilai_penanda(self, stats):
         """Butir (4) teks: tiap penanda yang DIGAMBAR rail2 (stats 'penanda_kb') harus sama
-        dengan label fase dari tanggal entrinya sendiri."""
+        dengan label fase dari tanggal entrinya sendiri. Fase A 2026-12-11 (Tugas 3):
+        penanda di SLOT digambar 'FLASHBACK · <fase>' — harapan ikut sadar-tempat."""
         out = []
         for p in (stats or {}).get('penanda_kb', []) or []:
             e = self.kunci.get((p['tanggal'], p['nama']))
@@ -117,13 +152,40 @@ class Rel:
             if e is None:
                 continue                    # bukan event plan: (5) menangani pointer bertanggal
             harap = self.penanda_harap(e)
+            if p['tempat'] == 'slot' and harap is not None:
+                harap = 'FLASHBACK · ' + harap
             if p['teks'] != harap:
                 out.append(f'(4) {e} "{p["tanggal"]} · {p["nama"]}" ({p["tempat"]}): penanda "{p["teks"]}" '
                            f'!= fase tanggal entri "{harap}"')
         return out
 
-    def nilai(self, rows, tampil, bab, stats=None):
-        """Daftar pelanggaran untuk satu frame."""
+    def ev_sebelum(self, t):
+        """Event shot terbaru (t_mulai <= t) yang punya event — 'event yang sedang
+        berjalan' menurut plan, untuk shot tanpa event sendiri (lanjutan cerita event
+        sebelumnya). Dipakai kelonggaran lead panel (D1)."""
+        cur = None
+        for s in self.m.plan['shots']:
+            if s['t_mulai_s'] > t:
+                break
+            e = (s.get('event') or {}).get('id')
+            if e:
+                cur = e
+        return cur
+
+    def nilai(self, rows, tampil, bab, stats=None, t=None):
+        """Daftar pelanggaran untuk satu frame.
+        Rev. 2026-12-10 (rakit segmen-01): butir (1) membolehkan lag rel dalam jendela
+        lead panel — panel masuk ~0,1 dtk SEBELUM t_mulai shot-nya (masuk_s =
+        t_mulai - 0,1, desain onset), sementara rel beralih di batas shot. Di jendela
+        [panel_masuk, t_mulai) strip aktif = event yang sedang berjalan (shot terbaru
+        yang punya event, bisa shot lanjutan tanpa event sendiri) adalah keadaan yang
+        dirancang, bukan rel yang salah. Epsilon 1e-6 di batas bawah menutup selisih
+        pembulatan frame (t = fi/FPS vs masuk_s plan). Di luar jendela itu (1) tetap
+        berlaku penuh; uji negatif (tanpa t) tidak mendapat kelonggaran ini.
+        Fase B 2026-12-11 (cek_rel 5): selama shot PUTAR rel wajar menunjukkan pointer
+        PROLOG (rewind) sementara panel berikutnya sudah lead-in — pengecualian lead
+        juga berlaku bila ev_aktif None (pointer topik) dan bab == 'PUTAR'
+        (perlakuan PUTAR yang sama seperti butir (2))."""
         out = self.nilai_penanda(stats)
         if not rows:
             return out
@@ -132,8 +194,25 @@ class Rel:
         if tampil[0] is not None:
             harap = self.induk(tampil[0])
             if ev_aktif != harap:
-                out.append(f'(1) strip aktif "{aktif[0]} · {aktif[1]}" ({ev_aktif or "pointer topik"}) != '
-                           f'event tampil {harap} lewat {tampil[1]}')
+                di_jendela_lead = False
+                if t is not None and tampil[1] == 'panel':
+                    t_mulai_harap = (self.ev_shot.get(harap) or {}).get('t_mulai_s')
+                    masuk_harap = self.panel_masuk.get(harap)
+                    if (masuk_harap is not None and t_mulai_harap is not None
+                            and masuk_harap - 1e-6 <= t < t_mulai_harap
+                            and ((ev_aktif is not None
+                                  and self.induk(ev_aktif) == self.induk(self.ev_sebelum(t)))
+                                 # Fase B 2026-12-11 (cek_rel 5, Opus review v7):
+                                 # selama shot PUTAR rel wajar menunjukkan pointer
+                                 # PROLOG (rewind) sementara panel berikutnya sudah
+                                 # lead-in — perlakuan PUTAR yang sama seperti butir
+                                 # (2); tanpa ini 2 frame lead-in ev_011 di ujung
+                                 # SH013 selalu GAGAL walau rel + panel sudah benar.
+                                 or (ev_aktif is None and bab == 'PUTAR'))):
+                        di_jendela_lead = True
+                if not di_jendela_lead:
+                    out.append(f'(1) strip aktif "{aktif[0]} · {aktif[1]}" ({ev_aktif or "pointer topik"}) != '
+                               f'event tampil {harap} lewat {tampil[1]}')
         pasca_prolog = bab not in BAB_PROLOG
         for row in rows:
             e = self.ev_baris(row)
@@ -177,27 +256,58 @@ TAHUN_KEPALA = {'BEFORE': '1198–1204', 'THE FALL': '1204', 'AFTER': '1205–12
 
 class AturanMode:
     """Mode rel + kini + riwayat dihitung ULANG dari plan, tidak mengimpor builder
-    (hanya rail2.tahun_cerita/fase_dari_tahun sebagai fungsi murni)."""
+    (hanya rail2.tahun_cerita/fase_dari_tahun sebagai fungsi murni).
+    Patch tirai 2026-12-12: shot ber-tipe persis 'buka_fase' diabaikan —
+    tidak memutus rangkaian zoom, durasinya tidak dihitung ke min_s
+    (durasi rangkaian = rentang shot zoom pertama..terakhir dikurangi
+    durasi tirai di antaranya; tanpa tirai identik dengan aturan lama),
+    dan bila mode berganti sesudah tirai, switch = awal tirai pertama
+    dalam blok tirai yang mendahului pergantian itu (crossfade harus
+    selesai sebelum tirai dibuka). Tirai di ujung plan tidak membuat
+    switch (tidak ada mode sesudahnya). hist()/kini() mengabaikan tirai."""
     def __init__(self, plan, rail2, zoom_maks=1.1, min_s=4.0):
         self.r2 = rail2
         sh = plan['shots']
         self.shots = sh
+        t_end = sh[-1]['t_selesai_s']
         self.runs, cur = [], []
+        cur_a = None              # awal run efektif (awal tirai pendahulu bila ada)
+        cur_tirai_s = 0.0         # durasi tirai di antara shot zoom cur
+        tirai_awal = None         # awal blok tirai yang sedang menunggu shot biasa berikutnya
+        tirai_s = 0.0             # durasi blok tirai itu
         for s in sh + [None]:
+            if s is not None and s.get('tipe') == 'buka_fase':
+                if tirai_awal is None:
+                    tirai_awal = s['t_mulai_s']
+                tirai_s += s['t_selesai_s'] - s['t_mulai_s']
+                continue
             z = None if s is None else ((s.get('mt') or {}).get('kamera') or {}).get('zoom')
             if z is not None and z <= zoom_maks:
+                if not cur:
+                    cur_a = tirai_awal if tirai_awal is not None else s['t_mulai_s']
+                    cur_tirai_s = 0.0
+                else:
+                    cur_tirai_s += tirai_s   # tirai di tengah rangkaian: tidak dihitung min_s
                 cur.append(s)
-                continue
-            if cur:
-                t0 = cur[0]['t_mulai_s']
-                if cur[-1]['t_selesai_s'] - t0 >= min_s:
-                    self.runs.append((t0, s['t_mulai_s'] if s is not None else cur[-1]['t_selesai_s']))
-                cur = []
-        t_end = sh[-1]['t_selesai_s']
+            else:
+                if cur:
+                    durasi = (cur[-1]['t_selesai_s'] - cur[0]['t_mulai_s']) - cur_tirai_s
+                    if durasi >= min_s:
+                        if s is None:
+                            b = t_end        # tirai ekor: tidak ada switch sesudahnya
+                        elif tirai_awal is not None:
+                            b = tirai_awal   # mode berganti sesudah tirai: switch = awal tirai
+                        else:
+                            b = s['t_mulai_s']
+                        self.runs.append((cur_a, b))
+                    cur, cur_a, cur_tirai_s = [], None, 0.0
+            tirai_awal, tirai_s = None, 0.0
         self.switch = sorted([(a, 'out') for a, _b in self.runs if a > 0] +
                              [(b, 'in') for _a, b in self.runs if b < t_end])
         self.ev = {}
         for s in sh:
+            if s.get('tipe') == 'buka_fase':
+                continue
             e = s.get('event')
             if e and e['id'] not in self.ev:
                 rel = e.get('rel') or {}
@@ -212,6 +322,8 @@ class AturanMode:
     def hist(self, t):
         seen = []
         for s in self.shots:
+            if s.get('tipe') == 'buka_fase':
+                continue
             if s['t_mulai_s'] > t:
                 break
             a = ((s.get('mt') or {}).get('rel') or {}).get('aktif')
@@ -225,6 +337,8 @@ class AturanMode:
         k = None
         # beat TERAKHIR (bukan maks): telusuri urutan shot, bukan urutan unik
         for s in self.shots:
+            if s.get('tipe') == 'buka_fase':
+                continue
             if s['t_mulai_s'] > t:
                 break
             a = ((s.get('mt') or {}).get('rel') or {}).get('aktif')
@@ -353,7 +467,7 @@ def main():
                 continue
             rows = rel[-1]['rows']
             st65 = getattr(mesin.B, 'RAIL_STATE', None)
-            v = R.nilai(rows, tampil, sh.get('bab'), stats=(st65 or {}).get('stats'))
+            v = R.nilai(rows, tampil, sh.get('bab'), stats=(st65 or {}).get('stats'), t=fi / mesin.FPS)
             v += nilai_v65(st65, fi / mesin.FPS, A, mesin.B.PROLOG_END)
             v += cek_piksel_penanda_kb(im_f, st65)
             if contoh65 is None and st65:

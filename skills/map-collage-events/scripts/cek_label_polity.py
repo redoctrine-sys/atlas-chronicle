@@ -41,7 +41,20 @@ REVISI 2026-12-09 (Opus review ulang shot plan, Berat 1) — gerbang PER (shot, 
   (3) GAGAL bila ada entri tampil yang PUSATNYA di luar poligon 1204 polity itu
       (point-in-polygon di ruang px base, dihitung ULANG di sini dari
       cliopatria.geojson + sidecar proyeksi — tidak percaya flag manifest);
-  (4) GAGAL bila `font_px_base` < 44 (Opus B2) atau geser > 0,5x tinggi huruf;
+  (4) GAGAL bila `font_px_base` < 44 (Opus B2) atau geser > 0,5x tinggi huruf.
+      REVISI 2026-12-12 (Opus review v10): geser >0,5x boleh LOLOS-PENGECUALIAN
+      bila TIGA syarat terpenuhi sekaligus — (a) kotak label di centroid
+      tertutup panel/kliping/kartu atau menyentuh tepi di semua frame kamera
+      TENANG (CAM_KEYS) jendela tampil label itu (diverifikasi dari geometri
+      builder per frame; frame bebas saat kamera bergerak dicatat, bukan
+      pembatal — bukti asal: label baked alpha 0,00 di seluruh jendela); (b) jangkar berada di wash
+      polity-nya sendiri (slug-nya wash aktif k>0 di semua shot tampil +
+      titik-di-poligon); (c) kotak label tidak menyentuh wash polity lain
+      (mask wash builder bila tersedia). Tanpa leader. Bila bukti tidak bisa
+      diverifikasi (MC_PLAN tidak cocok / builder tidak tersedia) pengecualian
+      TIDAK diberikan — tetap GAGAL. Kasus: Ayyubid S1 SH015-SH024 geser
+      123,6 px. Uji negatif: centroid bebas tapi digeser -> GAGAL; jangkar di
+      luar wash -> GAGAL.
   (5) entri M1 (Latin/Nicaea/Trebizond/Epirus) `tampil: false` = TERTUNDA
       (Opus B4: label M1 sembunyi sampai overlay M1 berpartisi dirender):
       dilaporkan terpisah, TIDAK menggagalkan kecuali env MC_M1_KETAT=1.
@@ -65,6 +78,35 @@ REVISI 2026-12-09 malam (gerbang animatic 3 menit; map-timeline §4 K4 + L16):
   dilaporkan TERTUNDA-RINTANGAN, BUKAN GAGAL (seperti M1 B4).
 - B1-META: keluaran mencetak shot_plan_sha256 + cakupan (seluruh plan);
   `--help` dan `--uji-negatif` (K4) tersedia; konfigurasi tetap lewat env.
+REVISI 2026-12-12 malam (snapshot-aware, izin Skipper; usulan laporan plan
+v3.6 S5/S7/S8):
+- PIP per entri memakai poligon snapshot tahun entri itu, bukan terkunci
+  1204. Field manifest: `snapshot` (tahun int), `polity_geo` (nama
+  Cliopatria poligonnya, bila beda dari `polity`), `jenis` (`tokoh` untuk
+  label tokoh). Tanpa `snapshot`: empat polity penerus M1 (Latin/Nicaea/
+  Trebizond/Epirus, poligon Cliopatria mulai 1206, mask paket A 1206)
+  baku 1206; polity lain baku 1204. `snapshot` eksplisit yang poligonnya
+  tidak ada di tahun itu = GAGAL (mis. Latin snapshot 1204). Slug
+  mongol-empire: PIP hanya bila `snapshot` eksplisit (1206/1241/1258/
+  1279 per jendela wash); tanpa snapshot dilewati seperti lama (manifest
+  lama belum berstempel tahun jendelanya) — builder/pasca-olah kini
+  menstempelnya supaya PIP-nya nyata.
+- Label tokoh (`jenis: tokoh`, mis. "Michael VIII, emperor of Nicaea"
+  S8 SH018): WAJIB `snapshot` + `polity_geo` eksplisit; jangkar PIP
+  terhadap poligon itu (Byzantine Empire 1279 = wash shot-nya). Tanpa
+  kedua field itu GAGAL — nama tokoh tidak ditebak poligonnya. Label
+  tokoh tidak memenuhi kewajiban L16 polity mana pun.
+- Pengecualian sebutan sambil lalu (wash dipersempit, vonis Opus
+  2026-12-12; kasus Kingdom of Jerusalem S7 SH022 "not Jerusalem"):
+  pasangan wajib (shot, polity) berentri tampil:false TIDAK menggagalkan
+  bila SEMUA terpenuhi — (a) plan `label_override[polity].
+  tampil_false_shot` memuat shot itu dan `alasan`-nya memuat frasa
+  "sebutan sambil lalu"; (b) polity itu bukan `polity_aktif` shot itu
+  dan slug-nya bukan wash k>0 di shot itu; (c) sebutan di shot itu
+  hanya dari teks VO/subtitle (bukan kartu panel/rel/marker/label
+  layar/teks-panel). Tanpa deklarasi plan, atau polity aktif/wash,
+  atau disebut kartu/marker = tetap GAGAL seperti lama. Dilaporkan
+  sebagai pengecualian tersendiri, bukan M1 TERTUNDA.
 Jalankan dari mana saja (default path absolut, bisa dioverride env):
   MC_PROD=~/workspace/produksi-1204 MC_WORK=~/workspace/map-collage \
   MC_LABEL_DINAMIS=~/workspace/map-collage/img/label_dinamis.json python3 <path>/cek_label_polity.py
@@ -126,8 +168,13 @@ BEBAS_7 = {
 }
 
 # Polity pecahan Bizantium yang tampil lewat overlay M1 (tanpa poligon sendiri
-# di snapshot 1204; L16: dilabel lewat overlay-nya).
+# di snapshot 1204; L16: dilabel lewat overlay-nya). Poligon Cliopatria-nya
+# mulai 1206 (mask paket A 1206) — PIP label tampilnya snapshot 1206.
 M1_POLITY = {"Latin Empire", "Nicaean Empire", "Empire of Trebizond", "Despotate of Epirus"}
+
+# Snapshot baku per polity bila entri manifest tidak menyatakan `snapshot`
+# (2026-12-12): penerus M1 = 1206; semua polity lain = YEAR (1204).
+SNAPSHOT_BAKU = {p: 1206 for p in M1_POLITY}
 
 # Kanonik -> alias (huruf kecil; dicocokkan batas kata, case-insensitive).
 # Kota/tempat dipetakan ke polity yang menaunginya di 1204 (bukan polity sendiri).
@@ -355,13 +402,13 @@ def _proj_base(lon, lat, sc):
     return x, y
 
 
-def _poligon_px(nama_geo, geo, sc):
+def _poligon_px(nama_geo, geo, sc, tahun=YEAR):
     out = []
     for f in geo["features"]:
         pr = f["properties"]
         if pr["Name"] != nama_geo or nama_geo.startswith("("):
             continue
-        if not (pr["FromYear"] <= YEAR <= pr["ToYear"]):
+        if not (pr["FromYear"] <= tahun <= pr["ToYear"]):
             continue
         g = f["geometry"]
         polys = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]
@@ -385,15 +432,332 @@ def _pip_px(x, y, pp):
     return inside
 
 
+def snapshot_entri(e):
+    """(tahun, eksplisit) snapshot PIP entri manifest. Tahun None = PIP
+    dilewati (slug mongol-empire tanpa snapshot eksplisit, manifest lama)."""
+    if e.get("snapshot") is not None:
+        return e["snapshot"], True
+    if e.get("slug") == "mongol-empire":
+        return None, False
+    return SNAPSHOT_BAKU.get(e.get("polity"), YEAR), False
+
+
+def polity_geo_entri(e):
+    """Nama Cliopatria poligon entri: `polity_geo` eksplisit menang;
+    Scotland -> Kingdom of Alba; selain itu nama polity itu sendiri."""
+    if e.get("polity_geo"):
+        return e["polity_geo"]
+    nama = e.get("polity", "")
+    return "Kingdom of Alba" if nama == "Kingdom of Scotland" else nama
+
+
+def cek_pip_entri(e, geo, sc, cache):
+    """PIP snapshot-aware satu entri tampil. Kembalikan string GAGAL atau
+    None bila lolos/dilewati sah. Cache kunci (nama_geo, tahun)."""
+    sid, nama = e.get("shot", "?"), e.get("polity", "?")
+    jenis = e.get("jenis")
+    if jenis not in (None, "polity", "tokoh"):
+        return f"{sid} {nama}: jenis label {jenis!r} tidak dikenal (polity/tokoh)"
+    if jenis == "tokoh" and (e.get("snapshot") is None or not e.get("polity_geo")):
+        return (f"{sid} {nama}: label tokoh wajib field snapshot + polity_geo "
+                "eksplisit (poligon tokoh tidak ditebak)")
+    tahun, _eksplisit = snapshot_entri(e)
+    if tahun is None:
+        return None  # mongol-empire manifest lama tanpa stempel snapshot
+    if not isinstance(tahun, int) or isinstance(tahun, bool):
+        return f"{sid} {nama}: snapshot {tahun!r} bukan tahun int"
+    nama_geo = polity_geo_entri(e)
+    kunci = (nama_geo, tahun)
+    if kunci not in cache:
+        cache[kunci] = _poligon_px(nama_geo, geo, sc, tahun)
+    pp = cache[kunci]
+    if not pp:
+        return f"{sid} {nama}: poligon {tahun} {nama_geo!r} tidak ditemukan di cliopatria"
+    if e.get("x") is None or e.get("y") is None:
+        return f"{sid} {nama}: entri tampil tanpa x/y jangkar"
+    if not _pip_px(e["x"], e["y"], pp):
+        return (f"{sid} {nama}: jangkar ({e['x']},{e['y']}) DI LUAR poligon "
+                f"{nama_geo} snapshot {tahun}")
+    return None
+
+
+def vonis_sambil_lalu(deklarasi_plan, polity_aktif, wash_k_slug, sumber_sebutan):
+    """Pengecualian sebutan sambil lalu (2026-12-12). deklarasi_plan =
+    label_override polity itu di plan (atau None); sumber_sebutan = daftar
+    sumber sebutan polity itu di shot itu. Kembalikan (lolos, [kurang])."""
+    kurang = []
+    ov = deklarasi_plan or {}
+    if ov.get("_shot_dideklarasikan") is not True:
+        kurang.append("plan label_override.tampil_false_shot tidak mendeklarasikan shot ini")
+    if "sebutan sambil lalu" not in str(ov.get("alasan", "")).lower():
+        kurang.append('alasan label_override tidak memuat frasa "sebutan sambil lalu"')
+    if polity_aktif:
+        kurang.append("polity itu polity_aktif shot ini (subjek, bukan sambil lalu)")
+    if wash_k_slug and wash_k_slug > 0:
+        kurang.append(f"slug polity itu wash aktif k={wash_k_slug} di shot ini")
+    non_vo = [s for s in sumber_sebutan
+              if not (s == "shot.teks" or s.startswith("shot.subtitle"))]
+    if non_vo:
+        kurang.append(f"disebut bukan hanya VO/subtitle: {', '.join(sorted(set(non_vo)))}")
+    if not sumber_sebutan:
+        kurang.append("tidak ada sebutan tercatat di shot ini")
+    return (not kurang), kurang
+
+
+def uji_negatif_snapshot():
+    """Uji negatif snapshot/tokoh/sambil-lalu (wajib tertangkap) + kontrol
+    positif, atas geo sintetis kecil (cepat, tanpa cliopatria penuh)."""
+    sc = {"RX": [1.0] * 19, "RY": [k * 5 / 90 for k in range(19)],
+          "cx": 0.0, "cy": 0.0, "SCALE_base": 100.0}
+    # Kotak lon 20..30, lat 35..45; hanya ada snapshot 1206-1209.
+    ring = [[20, 35], [30, 35], [30, 45], [20, 45], [20, 35]]
+    geo = {"features": [{"properties": {"Name": "Latin Empire",
+                                         "FromYear": 1206, "ToYear": 1209},
+                          "geometry": {"type": "Polygon",
+                                       "coordinates": [ring]}}]}
+    x_dalam, y_dalam = _proj_base(25, 40, sc)
+    x_luar, y_luar = _proj_base(0, 0, sc)
+    dasar = {"shot": "UJI", "polity": "Latin Empire", "slug": "latin-empire",
+             "label": "Latin Empire", "tampil": True,
+             "x": x_dalam, "y": y_dalam}
+    kasus_pip = [
+        ("penerus tanpa snapshot -> baku 1206, jangkar di dalam",
+         dict(dasar), True),
+        ("penerus snapshot eksplisit 1204 (poligon belum ada)",
+         dict(dasar, snapshot=1204), False),
+        ("penerus snapshot 1206, jangkar di luar poligon",
+         dict(dasar, snapshot=1206, x=x_luar, y=y_luar), False),
+        ("tokoh tanpa snapshot+polity_geo",
+         dict(dasar, polity="Michael VIII, emperor of Nicaea",
+              slug="byzantine-empire", jenis="tokoh"), False),
+        ("tokoh snapshot+polity_geo benar, jangkar di dalam",
+         dict(dasar, polity="Michael VIII, emperor of Nicaea",
+              slug="byzantine-empire", jenis="tokoh", snapshot=1206,
+              polity_geo="Latin Empire"), True),
+        ("jenis label tidak dikenal",
+         dict(dasar, jenis="bintang"), False),
+        ("mongol snapshot eksplisit tahun tanpa poligon",
+         dict(dasar, polity="Mongol Empire", slug="mongol-empire",
+              snapshot=1204), False),
+    ]
+    ok = True
+    for nama_kasus, entri, harap_lolos in kasus_pip:
+        gagal = cek_pip_entri(entri, geo, sc, {})
+        benar = (gagal is None) == harap_lolos
+        ok &= benar
+        print(f"Uji negatif snapshot: {nama_kasus} -> "
+              f"{'LOLOS' if gagal is None else 'GAGAL'} (harap "
+              f"{'LOLOS' if harap_lolos else 'GAGAL'})"
+              + (f" — {gagal}" if gagal else "")
+              + ("" if benar else "  <-- GERBANG RUSAK"))
+    ov_benar = {"_shot_dideklarasikan": True,
+                "alasan": "sebutan sambil lalu V197"}
+    kasus_sl = [
+        ("sambil lalu deklarasi plan + hanya VO", (ov_benar, False, 0,
+         ["shot.teks", "shot.subtitle.cues[0].teks[0]"]), True),
+        ("sambil lalu tanpa deklarasi plan", (None, False, 0,
+         ["shot.teks"]), False),
+        ("sambil lalu alasan tanpa frasa penanda",
+         ({"_shot_dideklarasikan": True, "alasan": "spec tertutup panel"},
+          False, 0, ["shot.teks"]), False),
+        ("sambil lalu tetapi polity_aktif", (ov_benar, True, 0,
+         ["shot.teks"]), False),
+        ("sambil lalu tetapi wash aktif", (ov_benar, False, 1,
+         ["shot.teks"]), False),
+        ("sambil lalu tetapi disebut kartu panel", (ov_benar, False, 0,
+         ["shot.teks", "shot.event.panel.teks"]), False),
+    ]
+    for nama_kasus, arg, harap_lolos in kasus_sl:
+        lolos, kurang = vonis_sambil_lalu(*arg)
+        benar = lolos == harap_lolos
+        ok &= benar
+        print(f"Uji negatif sambil lalu: {nama_kasus} -> "
+              f"{'LOLOS-PENGECUALIAN' if lolos else 'GAGAL'} (harap "
+              f"{'LOLOS-PENGECUALIAN' if harap_lolos else 'GAGAL'})"
+              + (f" — {'; '.join(kurang)}" if kurang else "")
+              + ("" if benar else "  <-- GERBANG RUSAK"))
+    return ok
+
+
+def vonis_pengecualian_geser(centroid_tertutup_semua, jangkar_di_wash, kotak_kena_wash_lain):
+    """Aturan LOLOS-PENGECUALIAN (Opus review v10, 2026-12-12): geser >0,5x
+    tinggi huruf lolos hanya bila ketiga syarat terpenuhi. Kembalikan
+    (lolos, [syarat yang tidak terpenuhi])."""
+    kurang = []
+    if not centroid_tertutup_semua:
+        kurang.append('(a) centroid tidak tertutup di seluruh jendela tampil')
+    if not jangkar_di_wash:
+        kurang.append('(b) jangkar tidak berada di wash polity sendiri')
+    if kotak_kena_wash_lain:
+        kurang.append('(c) kotak label menyentuh wash polity lain')
+    return (not kurang), kurang
+
+
+def uji_negatif_pengecualian():
+    """Dua uji negatif pengecualian geser (wajib GAGAL) + kontrol positif."""
+    kasus = [
+        ('centroid bebas tetapi label digeser >0,5x', (False, True, False), False),
+        ('jangkar di luar wash sendiri', (True, False, False), False),
+        ('kotak label menyentuh wash polity lain', (True, True, True), False),
+        ('kontrol positif Ayyubid (3 syarat terpenuhi)', (True, True, False), True),
+    ]
+    ok = True
+    for nama, arg, harap in kasus:
+        lolos, kurang = vonis_pengecualian_geser(*arg)
+        benar = lolos == harap
+        ok &= benar
+        print(f"Uji negatif pengecualian geser: {nama} -> "
+              f"{'LOLOS-PENGECUALIAN' if lolos else 'GAGAL'} (harap "
+              f"{'LOLOS-PENGECUALIAN' if harap else 'GAGAL'})"
+              + (f" — {'; '.join(kurang)}" if kurang else '')
+              + ('' if benar else '  <-- GERBANG RUSAK'))
+    return ok
+
+
+def _verifikasi_pengecualian(nama, entri_list, det, shotplan_path, geo, sc):
+    """Verifikasi 3 syarat pengecualian untuk satu polity (entri tampil
+    berurutan). Kembalikan (lolos, [bukti], [masalah]). Bukti (a) dari
+    geometri builder per frame; tanpa builder/env cocok -> masalah."""
+    bukti, masalah = [], []
+    plan = json.load(open(shotplan_path, encoding="utf-8"))
+    shots = {s["id"]: s for s in plan.get("shots", [])}
+    slug = entri_list[0].get("slug")
+    if not slug:
+        for s in shots.values():
+            for sl in (s.get("mt") or {}).get("k") or {}:
+                if slug2name(sl) == nama:
+                    slug = sl
+    # (b) wash sendiri aktif di semua shot tampil + jangkar titik-di-poligon
+    # (snapshot entri itu: penerus M1 1206, bukan terkunci 1204)
+    nama_geo = polity_geo_entri(entri_list[0])
+    tahun_snap, _ = snapshot_entri(entri_list[0])
+    pp = _poligon_px(nama_geo, geo, sc, tahun_snap or YEAR)
+    jangkar_di_wash = True
+    for e in entri_list:
+        k = ((shots.get(e["shot"], {}).get("mt") or {}).get("k") or {})
+        if not slug or k.get(slug, 0) <= 0:
+            jangkar_di_wash = False
+            masalah.append(f"(b) {e['shot']}: slug {slug!r} bukan wash aktif k>0 (k={k})")
+        if pp and not _pip_px(e["x"], e["y"], pp):
+            jangkar_di_wash = False
+            masalah.append(f"(b) {e['shot']}: jangkar ({e['x']:.0f},{e['y']:.0f}) di luar poligon {nama}")
+    if jangkar_di_wash:
+        bukti.append(f"(b) jangkar di wash sendiri: slug {slug} k>0 di "
+                     f"{len(entri_list)} shot tampil + titik-di-poligon {nama}")
+    # (c) kotak label vs wash polity lain
+    lain = set()
+    for e in entri_list:
+        k = ((shots.get(e["shot"], {}).get("mt") or {}).get("k") or {})
+        lain |= {sl for sl, v in k.items() if v > 0 and sl != slug}
+    kotak_kena = False
+    # (a) centroid tertutup seluruh jendela — butuh builder
+    centroid_tertutup = False
+    mc_plan = os.environ.get("MC_PLAN", "")
+    if not mc_plan or os.path.abspath(mc_plan) != os.path.abspath(shotplan_path):
+        masalah.append("(a) tidak bisa diverifikasi: MC_PLAN tidak menunjuk plan ini "
+                       f"(MC_PLAN={mc_plan!r}) — pengecualian tidak diberikan")
+        if lain:
+            masalah.append(f"(c) tidak bisa diverifikasi tanpa builder: wash lain aktif {sorted(lain)}")
+        else:
+            bukti.append("(c) tidak ada wash polity lain yang aktif di jendela tampil")
+        lolos, kurang = vonis_pengecualian_geser(False, jangkar_di_wash, kotak_kena)
+        return False, bukti, masalah + kurang
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import cek_leader as CL
+        mesin = CL.Mesin("anim_3menit", shotplan_path)
+        B, AK = mesin.B, mesin.AK
+    except Exception as ex:
+        masalah.append(f"(a) builder tidak bisa dimuat untuk verifikasi centroid: {ex}")
+        return False, bukti, masalah
+    # (c) lewat mask wash builder
+    font_px = det.get("font_px_base", 44)
+    char_w = det.get("char_w_px_base", 22.9)
+    for e in entri_list:
+        w = len(e["label"]) * char_w
+        box = [e["x"] - w / 2, e["y"] - font_px / 2, e["x"] + w / 2, e["y"] + font_px / 2]
+        if lain and B._box_kena_wash(box, sorted(lain)):
+            kotak_kena = True
+            masalah.append(f"(c) {e['shot']}: kotak label menyentuh wash {sorted(lain)}")
+    if not kotak_kena:
+        bukti.append(f"(c) kotak label tidak menyentuh wash polity lain "
+                     f"(wash lain aktif: {sorted(lain) if lain else 'tidak ada'}; mask builder)")
+    # (a) per frame: kotak label DI CENTROID tertutup panel/kliping/kartu
+    # atau menyentuh tepi di semua frame kamera TENANG (CAM_KEYS) jendela
+    # tampil. Titik centroid saja tidak cukup (kasus Ayyubid: titik 5 px di
+    # luar kotak kliping, kotak labelnya tertutup); frame bebas saat kamera
+    # bergerak dicatat sebagai bukti, bukan pembatal (label baked alpha 0,00
+    # di seluruh jendela adalah bukti asal Opus v10).
+    bebas_tenang, bebas_bergerak = [], 0
+    n_frame = n_tenang = 0
+    for e in entri_list:
+        sh = shots[e["shot"]]
+        cx, cy = e.get("x_centroid"), e.get("y_centroid")
+        if cx is None:
+            masalah.append(f"(a) {e['shot']}: manifest tanpa x_centroid/y_centroid")
+            continue
+        spec_c = {"x": cx, "y": cy, "label": e["label"]}
+        fi = int(round(sh["t_mulai_s"] * mesin.FPS))
+        fi_akhir = int(round(sh["t_selesai_s"] * mesin.FPS))
+        while fi < fi_akhir:
+            t = fi / mesin.FPS
+            cam, shot_b = B._cam_frame(t)
+            rect = AK.dyn_screen_rect(cam, spec_c, pad=0)
+            n_frame += 1
+            bergerak = any(t0 <= t < t1 and (z0, x0, y0) != (z1, x1, y1)
+                           for (t0, z0, x0, y0), (t1, z1, x1, y1)
+                           in zip(B.CAM_KEYS, B.CAM_KEYS[1:]))
+            tertutup = (rect[0] < 16 or rect[1] < 16 or rect[2] > 1120 or rect[3] > 623)
+            if not tertutup:
+                boxes = []
+                try:
+                    cur, t_in, t_out = B.card_at(t)
+                    im = B.CARDS.get(cur)
+                    if im is not None and im.width > 1 and t >= t_in:
+                        s_c, _a = AK.piece_env(t, t_in, t_out if t_out < B.T_END else None)
+                        boxes.append(B._vis_box_layar(14, 10, AK.vis_bbox(im),
+                                                      im.width, im.height, s_c))
+                except Exception:
+                    pass
+                mk = ((shot_b.get("mt") or {}).get("marker") or [{}])[0].get("lokasi")
+                for pp_ in getattr(B, "PANELS", []) or []:
+                    if B.panel_state(pp_, t) is not None:
+                        boxes += B._panel_vis_boxes(pp_, t, cam, mk)
+                tertutup = any(not (rect[2] <= bb[0] or bb[2] <= rect[0]
+                                    or rect[3] <= bb[1] or bb[3] <= rect[1])
+                               for bb in boxes)
+            if not bergerak:
+                n_tenang += 1
+                if not tertutup:
+                    bebas_tenang.append((e["shot"], fi, round(t, 2)))
+            elif not tertutup:
+                bebas_bergerak += 1
+            fi += 1
+    centroid_tertutup = not bebas_tenang and n_tenang > 0
+    if centroid_tertutup:
+        bukti.append(f"(a) kotak label di centroid tertutup panel/kliping/kartu atau tepi "
+                     f"di semua {n_tenang} frame kamera tenang jendela tampil "
+                     f"({n_frame} frame total; {bebas_bergerak} frame bebas hanya saat kamera bergerak)")
+    else:
+        masalah.append(f"(a) kotak label di centroid BEBAS di {len(bebas_tenang)} frame "
+                       f"kamera tenang, mis. {bebas_tenang[:5]}")
+    lolos, kurang = vonis_pengecualian_geser(centroid_tertutup, jangkar_di_wash, kotak_kena)
+    return lolos, bukti, masalah + [k for k in kurang if k not in masalah]
+
+
 def cek_manifest_per_shot(disebut, shotplan_path):
     """Gerbang per (shot, polity) atas label_dinamis_detail.json (lihat docstring).
-    Return (daftar_gagal, jumlah_tertunda_M1)."""
+    Return dict: gagal, tertunda_m1, sambil_lalu [(shot, polity)],
+    tersembunyi_lain, pengecualian (geser lolos)."""
     gagal = []
+    hasil = {"gagal": gagal, "tertunda_m1": 0, "sambil_lalu": [],
+             "tersembunyi_lain": 0, "pengecualian": []}
     detail_path = LABEL_DETAIL or os.path.join(os.path.dirname(LABEL_DINAMIS), "label_dinamis_detail.json")
     try:
         det = json.load(open(detail_path, encoding="utf-8"))
     except (OSError, ValueError) as e:
-        return [f"label_dinamis_detail.json tidak terbaca ({detail_path}: {e}) — gerbang per (shot, polity) tidak bisa jalan"], 0
+        gagal.append(f"label_dinamis_detail.json tidak terbaca ({detail_path}: {e}) — gerbang per (shot, polity) tidak bisa jalan")
+        return hasil
     # (1) hash plan
     sha_plan = hashlib.sha256(open(shotplan_path, "rb").read()).hexdigest()
     sha_man = det.get("shot_plan_sha256")
@@ -404,13 +768,29 @@ def cek_manifest_per_shot(disebut, shotplan_path):
     font_px = det.get("font_px_base", 0)
     if font_px < FONT_PX_MIN:
         gagal.append(f"font_px_base {font_px} < {FONT_PX_MIN} (Opus B2: em 13 px @720p)")
-    entri = {(e["shot"], e["polity"]): e for e in det.get("entri", [])}
+    entri = {}
+    for e in det.get("entri", []):
+        kunci = (e["shot"], e["polity"])
+        if kunci in entri:
+            gagal.append(f"entri manifest GANDA {kunci[0]}/{kunci[1]} — satu pasangan (shot, polity) satu entri")
+        entri[kunci] = e
+    # (4b) geser >0,5x: kandidat LOLOS-PENGECUALIAN per polity (2026-12-12),
+    # diverifikasi sesudah geo/sidecar terbaca di bawah.
+    kandidat_geser = {}
     for e in entri.values():
         g = e.get("digeser_px")
-        if g and math.hypot(g["dx_px"], g["dy_px"]) > 0.5 * font_px + 0.2:
-            gagal.append(f"{e['shot']} {e['polity']}: geser {math.hypot(g['dx_px'], g['dy_px']):.1f} px > 0,5x tinggi huruf")
-    # (2) tiap pasangan wajib (shot, polity)
-    tertunda = 0
+        if g and math.hypot(g["dx_px"], g["dy_px"]) > 0.5 * font_px + 0.2 and e.get("tampil", True):
+            kandidat_geser.setdefault(e["polity"], []).append(e)
+    # (2) tiap pasangan wajib (shot, polity). Entri tampil:false dibagi:
+    # M1 TERTUNDA (B4), pengecualian sebutan sambil lalu (deklarasi plan
+    # label_override + bukan polity_aktif/wash + sebutan hanya VO), dan
+    # tersembunyi lain (perilaku lama: dilaporkan, global yang menilai).
+    try:
+        plan = json.load(open(shotplan_path, encoding="utf-8"))
+    except (OSError, ValueError):
+        plan = {}
+    shots_plan = {s.get("id"): s for s in plan.get("shots", [])}
+    label_override = plan.get("label_override") or {}
     tanpa_entri = []
     for n in sorted(WAJIB_19, key=norm):
         for sid in sorted({sid for sid, _ in disebut.get(n, set())}):
@@ -418,7 +798,24 @@ def cek_manifest_per_shot(disebut, shotplan_path):
             if e is None:
                 tanpa_entri.append((sid, n))
             elif not e.get("tampil", True):
-                tertunda += 1
+                ov = dict(label_override.get(n) or {})
+                ov["_shot_dideklarasikan"] = sid in (ov.get("tampil_false_shot") or [])
+                mt = (shots_plan.get(sid) or {}).get("mt") or {}
+                slug = e.get("slug")
+                lolos_sl, _kurang = vonis_sambil_lalu(
+                    ov,
+                    slug in (mt.get("polity_aktif") or []),
+                    (mt.get("k") or {}).get(slug, 0),
+                    [sumber for s_, sumber in disebut.get(n, set()) if s_ == sid])
+                if lolos_sl:
+                    hasil["sambil_lalu"].append((sid, n))
+                elif ov["_shot_dideklarasikan"] and "sebutan sambil lalu" in str(ov.get("alasan", "")).lower():
+                    gagal.append(f"{sid} {n}: pengecualian sebutan sambil lalu GAGAL — "
+                                 + "; ".join(_kurang))
+                elif n in M1_POLITY:
+                    hasil["tertunda_m1"] += 1
+                else:
+                    hasil["tersembunyi_lain"] += 1
     if tanpa_entri:
         contoh = ", ".join(f"{a}/{b}" for a, b in tanpa_entri[:6])
         gagal.append(f"{len(tanpa_entri)} pasangan (shot, polity) wajib TANPA entri manifest: {contoh}"
@@ -429,24 +826,34 @@ def cek_manifest_per_shot(disebut, shotplan_path):
         sc = json.load(open(PROJ_SIDECAR, encoding="utf-8"))
     except (OSError, ValueError) as ex:
         gagal.append(f"cliopatria/sidecar proyeksi tidak terbaca ({ex}) — cek pusat-di-poligon tidak bisa jalan")
-        return gagal, tertunda
-    cache, luar = {}, []
+        for nama, lst in sorted(kandidat_geser.items()):
+            gagal.append(f"{nama}: geser >0,5x tinggi huruf di {len(lst)} shot — pengecualian tidak bisa diverifikasi (geo/sidecar)")
+        return hasil
+    # (3) PIP snapshot-aware: poligon tahun entri itu (penerus 1206,
+    # tokoh snapshot+polity_geo eksplisit, mongol snapshot eksplisit).
+    cache = {}
     for (sid, nama), e in sorted(entri.items()):
         if not e.get("tampil", True):
             continue
-        nama_geo = "Kingdom of Alba" if nama == "Kingdom of Scotland" else nama
-        if nama_geo not in cache:
-            cache[nama_geo] = _poligon_px(nama_geo, geo, sc)
-        pp = cache[nama_geo]
-        if not pp:
-            gagal.append(f"{sid} {nama}: poligon 1204 {nama_geo!r} tidak ditemukan di cliopatria")
-            continue
-        if not _pip_px(e["x"], e["y"], pp):
-            luar.append((sid, nama, e["x"], e["y"]))
-    if luar:
-        contoh = "; ".join(f"{a} {b} ({x},{y})" for a, b, x, y in luar[:5])
-        gagal.append(f"{len(luar)} entri berpusat DI LUAR poligon polity sendiri: {contoh}{'…' if len(luar) > 5 else ''}")
-    return gagal, tertunda
+        pesan = cek_pip_entri(e, geo, sc, cache)
+        if pesan:
+            gagal.append(pesan)
+    # (4c) vonis pengecualian geser per polity
+    pengecualian = []
+    for nama, lst in sorted(kandidat_geser.items()):
+        lst = sorted(lst, key=lambda e: e["shot"])
+        g0 = lst[0]["digeser_px"]
+        geser = math.hypot(g0["dx_px"], g0["dy_px"])
+        ids = ", ".join(e["shot"] for e in lst)
+        lolos, bukti, masalah = _verifikasi_pengecualian(nama, lst, det, shotplan_path, geo, sc)
+        if lolos:
+            pengecualian.append(f"{nama} ({ids}): geser {geser:.1f} px > 0,5x tinggi huruf — "
+                                f"LOLOS-PENGECUALIAN; " + "; ".join(bukti))
+        else:
+            gagal.append(f"{nama} ({ids}): geser {geser:.1f} px > 0,5x tinggi huruf dan "
+                         f"pengecualian GAGAL — " + "; ".join(masalah))
+    hasil["pengecualian"] = pengecualian
+    return hasil
 
 
 def uji_negatif_k4():
@@ -467,7 +874,7 @@ def uji_negatif_k4():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--uji-negatif", action="store_true", help="jalankan tes negatif K4 (label nama kota harus GAGAL)")
+    ap.add_argument("--uji-negatif", action="store_true", help="jalankan tes negatif K4 + pengecualian geser + snapshot/tokoh/sambil-lalu (harus GAGAL)")
     args = ap.parse_args()
     print("=== CEK_LABEL_POLITY (L16 + K4 + TERTUNDA-RINTANGAN) ===")
     try:
@@ -480,7 +887,8 @@ def main():
     print("rentang        : seluruh plan (semua shot); builder: - (gerbang data plan + manifest, tanpa render)")
     print(f"manifest       : {LABEL_DINAMIS or '(MC_LABEL_DINAMIS tidak diset)'}")
     print()
-    neg_ok = uji_negatif_k4() if args.uji_negatif else None
+    neg_ok = (uji_negatif_k4() and uji_negatif_pengecualian()
+              and uji_negatif_snapshot()) if args.uji_negatif else None
     berlabel = label_berlabel()
     dinamis = label_dinamis()
     berlabel_n = {norm(n) for n in berlabel} | {norm(n) for n in dinamis}
@@ -565,8 +973,21 @@ def main():
         except (OSError, ValueError):
             pass
     rintangan_names = {e["polity"] for e in rintangan}
+    # Gerbang per (shot, polity) dihitung dulu (dicetak di bawah) supaya
+    # pengecualian sebutan sambil lalu ikut menilai daftar global: polity
+    # yang SEMUA shot sebutannya lolos sambil-lalu bukan BELUM berlabel.
+    hasil_manifest = cek_manifest_per_shot(disebut, SHOTPLAN) if LABEL_DINAMIS else None
+    sambil_lalu_pairs = set(hasil_manifest["sambil_lalu"]) if hasil_manifest else set()
+    sambil_lalu_names = {n for _sid, n in sambil_lalu_pairs
+                         if all((sid, n) in sambil_lalu_pairs
+                                for sid in {s for s, _ in disebut.get(n, set())})}
     belum_wajib = laporkan(WAJIB_19, "Wajib L16 (19)", True)
-    belum_wajib = [n for n in belum_wajib if n not in m1_tertunda_names and n not in rintangan_names]
+    belum_wajib = [n for n in belum_wajib if n not in m1_tertunda_names
+                   and n not in rintangan_names and n not in sambil_lalu_names]
+    if sambil_lalu_names:
+        print(f"  Pengecualian sebutan sambil lalu (bukan BELUM berlabel): "
+              f"{', '.join(sorted(sambil_lalu_names))} — "
+              f"{', '.join(f'{a}/{b}' for a, b in sorted(sambil_lalu_pairs))}")
     print()
     laporkan(BEBAS_7, "Dibebaskan L16 (7) — disebut pun tidak menggagalkan", False)
     print()
@@ -586,13 +1007,21 @@ def main():
         print("  BELUM berlabel (0).")
     print()
     gagal_manifest, tertunda = [], 0
-    if LABEL_DINAMIS:
-        gagal_manifest, tertunda = cek_manifest_per_shot(disebut, SHOTPLAN)
+    if hasil_manifest is not None:
+        gagal_manifest = hasil_manifest["gagal"]
+        tertunda = hasil_manifest["tertunda_m1"]
         print(f"Gerbang per (shot, polity) atas label_dinamis_detail.json: "
               f"{'GAGAL ' + str(len(gagal_manifest)) + ' butir' if gagal_manifest else 'LULUS'}; "
-              f"label M1 TERTUNDA (Opus B4, tersembunyi sampai overlay M1 berpartisi): {tertunda} pasangan (shot, polity)")
+              f"label M1 TERTUNDA (Opus B4, tersembunyi sampai overlay M1 berpartisi): {tertunda} pasangan (shot, polity); "
+              f"pengecualian sebutan sambil lalu: {len(hasil_manifest['sambil_lalu'])} pasangan; "
+              f"tersembunyi lain: {hasil_manifest['tersembunyi_lain']} pasangan")
         for g in gagal_manifest:
             print("  - GAGAL:", g)
+        for sid, n in sorted(hasil_manifest["sambil_lalu"]):
+            print(f"  - LOLOS-PENGECUALIAN-SAMBIL-LALU: {sid} {n} "
+                  "(deklarasi plan label_override, bukan polity_aktif/wash, sebutan hanya VO)")
+        for px in hasil_manifest["pengecualian"]:
+            print("  - LOLOS-PENGECUALIAN:", px)
         if tertunda and M1_KETAT:
             gagal_manifest.append(f"{tertunda} pasangan M1 tertunda dan MC_M1_KETAT=1")
         print()
@@ -619,7 +1048,7 @@ def main():
     for c in catat_k4:
         print("  - catatan:", c)
     if neg_ok is False:
-        gagal_k4.append("uji negatif K4 tidak tertangkap — gerbang rusak")
+        gagal_k4.append("uji negatif K4/pengecualian geser/snapshot tidak tertangkap — gerbang rusak")
     print()
     gagal_semua = False
     if gagal_manifest:

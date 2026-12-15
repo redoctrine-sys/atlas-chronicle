@@ -68,12 +68,15 @@ def pin(c, p, col, big=True, true_p=None):
 
 
 def ftag(k, place, seed):
+    # Vonis Skipper 2026-12-11 08:42, varian (a) TIPIS: nama keluarga sans Medium
+    # 12 px, stroke 0 (dulu sans Bold 12 + stroke 1 — terlalu gemuk dan dempet).
+    # Baris PLACE (Elite 11) dan lebar tag tetap; strip kartu (mockup3) tidak berubah.
     name, full, col = rail2.FAM[k]
-    f1, f2 = font('sans_b', 12), font('elite', 11)
-    w = int(max(ImageDraw.Draw(Image.new('RGB', (1, 1))).textlength(full, font=f1), ImageDraw.Draw(Image.new('RGB', (1, 1))).textlength(place.upper(), font=f2))) + 24   # +4: stroke R1
+    f1, f2 = font('sans_m', 12), font('elite', 11)
+    w = int(max(ImageDraw.Draw(Image.new('RGB', (1, 1))).textlength(full, font=f1), ImageDraw.Draw(Image.new('RGB', (1, 1))).textlength(place.upper(), font=f2))) + 24
     im = Image.new('RGBA', (w, 38), PAPER + (255,)); d = ImageDraw.Draw(im)
     d.rectangle([0, 0, 5, 38], fill=col)
-    tag_text(d, (12, 3), full, f1, col); d.text((12, 20), place.upper(), font=f2, fill=INK)
+    tag_text(d, (12, 3), full, f1, col, stroke=0); d.text((12, 20), place.upper(), font=f2, fill=INK)
     return paper_piece(im, seed, edge=0, jag=1.2, angle=(seed % 5 - 2) * 0.7, edge_col=PAPER)
 
 

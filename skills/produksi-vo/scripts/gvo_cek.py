@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""gvo_cek.py v1.0 — pelaksana butir OTOMATIS gerbang G-VO (skill produksi-vo §9).
+"""gvo_cek.py v1.1 — pelaksana butir OTOMATIS gerbang G-VO (skill produksi-vo §9).
+v1.1 (2026-12-11): butir 3 menguji laju_naskah_agregat (basis teks_kanon),
+bukan pace_agregat (keputusan Skipper 2026-12-11 08:27, §9 butir 3 + §12).
 
 Membaca vo-manifest.json + folder VO dan mencetak daftar periksa per butir dengan
 status eksplisit: LOLOS / GAGAL / TERCATAT / MANUAL / MENUNGGU. Butir manusia
@@ -71,21 +73,28 @@ def main():
     elif fmt:
         baris("GAGAL", f"format tidak seragam: {sorted(fmt)}")
 
-    # 3. Pace terhadap target (agregat; per-unit hanya peringatan)
+    # 3. Pace terhadap target (agregat laju_naskah; per-unit hanya peringatan)
+    # Basis DIUBAH Skipper 2026-12-11 08:27 (produksi-vo §9 butir 3 + §12):
+    # yang diuji laju_naskah_agregat (kata_kanon ÷ durasi), BUKAN pace_agregat
+    # (teks_tts) — tahun yang dieja mengembang kata_tts ~6%.
+    laju_ag = ag.get("laju_naskah_agregat")
     pace_ag = ag.get("pace_agregat")
     target = (m.get("target_pace") or {}).get("nilai")
     pita = (m.get("target_pace") or {}).get("pita", 0.05)
-    if pace_ag is not None:
+    if laju_ag is not None:
         if target is None:
-            baris("TERCATAT", f"pace agregat {pace_ag} kata/dtk (basis teks_tts) — belum ada target; angka ini kunci awal suara. "
-                              f"laju_naskah agregat {ag.get('laju_naskah_agregat')} kata/dtk (basis teks_kanon)")
+            baris("TERCATAT", f"laju_naskah agregat {laju_ag} kata/dtk (basis teks_kanon) — belum ada target; "
+                              f"pace agregat {pace_ag} kata/dtk (basis teks_tts) hanya informatif")
         else:
-            dev = abs(pace_ag - target) / target
+            dev = abs(laju_ag - target) / target
             status = "LOLOS" if dev <= pita else "GAGAL"
-            baris(status, f"pace agregat {pace_ag} vs target {target} kata/dtk (deviasi {dev * 100:.1f}%, pita ±{pita * 100:.0f}%)")
+            baris(status, f"laju_naskah agregat {laju_ag} vs target {target} kata/dtk (deviasi {dev * 100:.1f}%, pita ±{pita * 100:.0f}%) "
+                          f"[pace agregat {pace_ag} basis teks_tts hanya informatif]")
         for u in units:
-            if u.get("pace") and pace_ag and abs(u["pace"] - pace_ag) / pace_ag > 0.15:
-                print(f"  [PERINGATAN] pace unit {u['id_baris']} {u['pace']} menyimpang >15% dari agregat (variasi alami mungkin; periksa batch campuran §6)")
+            if u.get("laju_naskah") and laju_ag and abs(u["laju_naskah"] - laju_ag) / laju_ag > 0.15:
+                print(f"  [PERINGATAN] laju_naskah unit {u['id_baris']} {u['laju_naskah']} menyimpang >15% dari agregat (variasi alami mungkin; periksa batch campuran §6)")
+    elif pace_ag is not None:
+        baris("GAGAL", "laju_naskah_agregat tidak ada di manifest — manifest lama; tulis ulang dengan vo_manifest.py")
 
     # 4. Gerbang durasi total
     tot_bicara = ag.get("total_durasi_dtk")

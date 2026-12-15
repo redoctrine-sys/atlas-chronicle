@@ -178,7 +178,8 @@ def _slot(canvas, row, alpha=1.0, kotak=True, catat=True):
     scratch160d rail2.py:410: gambar kedua menimpa cincin INK dengan warna keluarga).
     Kilas balik: label fase dari tanggal entri ('PRE FALL' / 'THE FALL' / 'POST FALL',
     penanda_kilas_balik) sans_b 10 emas di (1158, 566 + 46/2 + 4) = y593 (teks DIPUTUSKAN
-    Skipper 2026-12-10 19:10 N1=A; posisi 18:39; dulu '◀◀ EARLIER')."""
+    Skipper 2026-12-10 19:10 N1=A; posisi 18:39; dulu '◀◀ EARLIER'). Fase A 2026-12-11:
+    di SLOT ditulis 'FLASHBACK · <fase>' (daftar tetap label fase saja)."""
     date, label, fam, kind = row[:4]
     if kotak:
         ImageDraw.Draw(canvas).rectangle(list(SLOT_BOX), fill=PAPER)
@@ -199,10 +200,20 @@ def _slot(canvas, row, alpha=1.0, kotak=True, catat=True):
         y_eb = SLOT_Y + SLOT_HH / 2 + 4
         teks_kb = penanda_kilas_balik(row)
         if teks_kb is not None:
-            d.text((SLOT_TX, y_eb), teks_kb, font=font('sans_b', 10), fill=GOLD)
+            # Fase A 2026-12-11 (Tugas 3, jawaban 6 review Opus v1 segmen-02):
+            # penanda kilas balik di SLOT ditulis 'FLASHBACK · <fase>' supaya
+            # membedakan kilas balik dari header segmen yang sudah 'PRE FALL ·
+            # 1198–1204'. Daftar TETAP label fase saja (budget 116 px — prefiks
+            # 'FLASHBACK · ' 49,5 px akan melebihi budget di daftar). Lebar
+            # terukur (PIL sans_Bold 10): 'FLASHBACK · PRE FALL' 91,9 px,
+            # 'FLASHBACK · THE FALL' 92,4 px, 'FLASHBACK · POST FALL' 97,2 px —
+            # dari x=1158 berakhir ≤1255,2, muat dalam 116 px.
+            teks_slot = 'FLASHBACK · ' + teks_kb
+            d.text((SLOT_TX, y_eb), teks_slot, font=font('sans_b', 10), fill=GOLD)
         if catat:
-            LAST_STATS['penanda_slot'] = (SLOT_TX, y_eb, teks_kb)
-            _catat_penanda(row, teks_kb, 'slot', (SLOT_TX, y_eb))
+            _ukur(d, teks_slot, font('sans_b', 10), TEKS_MAKS_PX, 'slot.penanda_kb')
+            LAST_STATS['penanda_slot'] = (SLOT_TX, y_eb, teks_slot)
+            _catat_penanda(row, teks_slot, 'slot', (SLOT_TX, y_eb))
     if tgt is not canvas:
         tgt.putalpha(tgt.getchannel('A').point(lambda v: int(v * alpha)))
         canvas.alpha_composite(tgt)
@@ -308,7 +319,12 @@ def jalur(canvas, hist, kini, aktif, pins=None, t_waktu=None):
     f10 = font('sans_b', 10)
     for i, k in enumerate(ORDER):
         Yk = 64 + 60 * i
-        if pins is not None and t_waktu is not None and pins.get(k, 0) > t_waktu:
+        if pins is not None and t_waktu is not None and pins.get(k, 0) > t_waktu and not by_fam[k]:
+            # Ronde 2 segmen-01 butir 1: jalur disembunyikan pin HANYA bila keluarga itu
+            # belum punya event di riwayat — titik jalur mengikuti RIWAYAT AKTIF
+            # (titik muncul saat event-nya aktif), bukan pin/sapuan. Pilot tidak
+            # berubah: prolog roll-call mengembalikan hist=[] (by_fam kosong semua)
+            # dan sesudah prolog semua pin sudah masuk.
             st[k] = {'muncul': False, 'evs': []}
             continue
         if k == aktif_fam:
