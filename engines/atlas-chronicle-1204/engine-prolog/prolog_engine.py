@@ -38,11 +38,11 @@ for kv in args.set:
     for part in k_.split('.')[:-1]: d_ = d_[part]
     d_[k_.split('.')[-1]] = json.loads(v_)
 if args.legacy_compat:
-    CFG['fixes'] = {k: False for k in CFG['fixes']}; CFG['label_style']['seed_mode'] = 'python_hash'
+    CFG['fixes'] = {k: False for k in CFG['fixes']}; CFG.setdefault('legacy', {})['marker_shift'] = True; CFG['label_style']['pop_s'] = 0.35; CFG['panel']['fixed_y'] = 78
 if args.fix_set:
     on = set(args.fix_set.split(',')); CFG['fixes'] = {k: (k in on) for k in CFG['fixes']}
 if args.seed_mode: CFG['label_style']['seed_mode'] = args.seed_mode
-if args.legacy_compat and not args.panel_size: args.panel_size = '440x248'
+if args.legacy_compat and not args.panel_size: args.panel_size = '640x360'
 if args.panel_size: CFG['panel']['w'], CFG['panel']['h'] = (int(v) for v in args.panel_size.lower().split('x'))
 A = args.assets; OUT = args.out; os.makedirs(OUT, exist_ok=True)
 IN = CFG['inputs']; FR = CFG['frame']; FIX = CFG['fixes']; FP = CFG['fix_params']
@@ -129,13 +129,32 @@ sys.path.insert(0, P(IN['collage_dir'])); os.environ.setdefault('MC_WORK', A)
 from collage import paper_piece
 LS = CFG['label_style']
 def label_seed(text):
-    return abs(hash(text)) % 997 if LS['seed_mode'] == 'python_hash' else zlib.crc32(text.encode('utf8')) % 997
+    m = LS['seed_mode']
+    return LS.get('seed_const', 1204) if m == 'const' else abs(hash(text)) % 997 if m == 'python_hash' else zlib.crc32(text.encode('utf8')) % 997
+from PIL import features as _pf
+SMCP = {'features': ['smcp']} if _pf.check('raqm') else {}   # labels are upper-case, so smcp is a no-op; skipped where libraqm is missing
+def map_font(sz, bold=True):   # map type: Alegreya (small caps via 'smcp'), variable weight 700
+    f = ImageFont.truetype(os.path.join(FD, 'Alegreya.ttf'), int(round(sz)))
+    try: f.set_variation_by_axes([700 if bold else 400])
+    except Exception: pass
+    return f
 def make_label(text, col):
-    f = ImageFont.truetype(os.path.join(FD, 'AlegreyaSans-Bold.ttf'), LS['font_px'])
+    f = map_font(LS['font_px'], True)
     tmp = ImageDraw.Draw(Image.new('RGBA', (10, 10))); tw = int(tmp.textlength(text, font=f))
     isi = Image.new('RGBA', (tw + LS['pad'][0], LS['pad'][1]), (252, 250, 244, 255)); dd = ImageDraw.Draw(isi)
-    dd.rectangle([0, 0, LS['strip_w'], LS['pad'][1]], fill=col + (255,)); dd.text((9, 3), text, font=f, fill=col + (255,))
+    dd.rectangle([0, 0, LS['strip_w'], LS['pad'][1]], fill=col + (255,)); dd.text((9, 3), text, font=f, fill=col + (255,), **SMCP)
     pp = LS['paper']; return paper_piece(isi, seed=label_seed(text), edge=pp['edge'], jag=pp['jag'], angle=pp['angle'])
+def torn_rect(frame, x, y, w, h, fill=None):
+    """Torn-paper plate: soft shadow offset (3,4), no outline, one style for every element (Skipper 2026-12-15)."""
+    ov = Image.new('RGBA', frame.size, (0, 0, 0, 0)); d = ImageDraw.Draw(ov); pts = []; step = 14
+    import random as _r; rng = _r.Random(1204)
+    for xx in range(x, x + w, step): pts.append((xx, y + rng.uniform(-2, 2)))
+    for yy in range(y, y + h, step): pts.append((x + w + rng.uniform(-2, 2), yy))
+    for xx in range(x + w, x, -step): pts.append((xx, y + h + rng.uniform(-2, 2)))
+    for yy in range(y + h, y, -step): pts.append((x + rng.uniform(-2, 2), yy))
+    d.polygon([(px + 3, py + 4) for px, py in pts], fill=(60, 45, 30, 90))
+    if fill: d.polygon(pts, fill=fill + (245,))
+    frame.paste(Image.alpha_composite(frame.convert('RGBA'), ov).convert('RGB'), (0, 0)); return ImageDraw.Draw(frame, 'RGBA')
 label_cache = {}
 def get_label(text, col):
     if text not in label_cache: label_cache[text] = make_label(text, col)
@@ -230,7 +249,7 @@ def find_asset(kind_dir, code, ext_glob, fallback):
 for i, r in enumerate(rows):
     f = r['still'].get('file')
     if f: panels[i] = Image.open(find_asset(IN.get('still_dir'), r['kode'], '.*', f)).convert('RGB')
-PN = CFG['panel']; PW, PH = PN['w'], PN['h']; PX0, PY0 = PN['x'], MH - PH - PN['margin_bottom']
+PN = CFG['panel']; PW, PH = PN['w'], PN['h']; PX0, PY0 = PN['x'], PN.get('fixed_y', MH - PH - PN['margin_bottom'])
 PANEL_RECT = (PX0, PY0, PX0 + PW, PY0 + PH)
 def panel_img(i, u, PW=PW, PH=PH):
     im = panels[i]; scale = TP['kenburns'][0] + TP['kenburns'][1] * u
@@ -395,7 +414,7 @@ def render_frame(i):
     for e in EV:
         if e['row'] == li and e['type'] == 'variant_blend':
             if lt > e['start']: cur_key = ('v', e['variant'])
-    if li > 0 and lt < RB: blends.append((('s', li - 1), cur_key, lt / RB, ('in', li, round(lt / RB, 2))))
+    if li > 0 and lt < RB: blends.append((('s', li - 1), cur_key, smoother(lt / RB), ('in', li, round(lt / RB, 2))))
     for e in EV:
         if e['row'] == li and e['type'] == 'variant_blend' and e['start'] <= lt < e['start'] + e['dur']:
             u = (lt - e['start']) / e['dur']; blends = [(('s', li), ('v', e['variant']), u, ('lost', round(u, 2)))]
@@ -419,8 +438,8 @@ def render_frame(i):
     pin_t, pout_t = panel_times(li) if li in panels else (None, None)
     pu = 0
     if li in panels:
-        if pin_t <= lt < pout_t: pu = clamp01((lt - pin_t) / TP['fade'])
-        elif pout_t <= lt < pout_t + TP['fade']: pu = 1 - clamp01((lt - pout_t) / TP['fade'])
+        if pin_t <= lt < pout_t: pu = smoother(clamp01((lt - pin_t) / TP['fade']))
+        elif pout_t <= lt < pout_t + TP['fade']: pu = 1 - smoother(clamp01((lt - pout_t) / TP['fade']))
     mp = mp_o
     if OCEAN:
         mp = mp_c; fade = 24.0; margin = FP['edge_margin_px']
@@ -438,7 +457,7 @@ def render_frame(i):
         for (bx0, by0, bx1, by1) in OCEAN_ALL:
             sx0, sx1 = (bx0 - x0) / vw * MW, (bx1 - x0) / vw * MW; sy0, sy1 = (by0 - y0) / vh * MH, (by1 - y0) / vh * MH
             if not (sx1 < 0 or sx0 > MW or sy1 < 0 or sy0 > MH): FRAME_REP[i]['ocean'].append(dict(rect=[round(sx0, 1), round(sy0, 1), round(sx1, 1), round(sy1, 1)], alpha=1.0))
-    if li in panels and pu > 0: SR_ = SLOT[li]['rect']; FRAME_REP[i]['panel'] = [SR_[0], SR_[1] + (1 - pu) * 30, SR_[2], SR_[3] + (1 - pu) * 30]; FRAME_REP[i]['panel_alpha'] = round(pu, 3); FRAME_REP[i]['panel_slot'] = SLOT[li]['name']
+    if li in panels and pu > 0: SR_ = SLOT[li]['rect']; FRAME_REP[i]['panel'] = [SR_[0], SR_[1] + (1 - pu) * TP.get('slide_px', 0), SR_[2], SR_[3] + (1 - pu) * TP.get('slide_px', 0)]; FRAME_REP[i]['panel_alpha'] = round(pu, 3); FRAME_REP[i]['panel_slot'] = SLOT[li]['name']
     frame = Image.new('RGB', (W, H), BG); frame.paste(mp, (0, 0)); d = ImageDraw.Draw(frame, 'RGBA')
     def screen(lon_, lat_):
         px, py = proj(lon_, lat_); return (px - x0) / vw * MW, (py - y0) / vh * MH
@@ -455,8 +474,7 @@ def render_frame(i):
                 d.ellipse([sx - r, sy - r, sx + r, sy + r], outline=(255, 240, 200, 255), width=3)
                 d.ellipse([sx - 5, sy - 5, sx + 5, sy + 5], fill=col + (255,), outline=(255, 240, 200, 255), width=2)
             def label(k=k, l=l, sx=sx, sy=sy, r=r, col=col, age=age):
-                lab = get_label(l['text'], col); pop = clamp01(age / 0.18) if li else 1.0; sc = 0.7 + 0.3 * (1 - (1 - pop) ** 3)
-                if sc < 1: lab = lab.resize((int(lab.width * sc), int(lab.height * sc)), Image.LANCZOS)
+                lab = get_label(l['text'], col); pop = smoother(clamp01(age / LS.get('pop_s', 0.35))) if li else 1.0; sc = 0.85 + 0.15 * pop
                 side, dy = LAYOUT[li][k]
                 lx = int(sx + r + 14) if side == 'R' else int(sx - r - 14 - lab.width); lx = min(max(lx, 4), MW - lab.width - 4)
                 ly = int(min(max(sy - lab.height / 2 + dy, 4), MH - lab.height - 4))
@@ -472,7 +490,11 @@ def render_frame(i):
                         p1 = (nx + ux * LW['into_label_px'], ny + uy * LW['into_label_px'])                # ends under the label (label is pasted after): no gap
                         draw_leader(frame, p0, p1, LW, col)
                         FRAME_REP[i].setdefault('leaders', []).append(dict(text=l['text'], p0=[round(p0[0], 1), round(p0[1], 1)], p1=[round(p1[0], 1), round(p1[1], 1)]))
-                frame.paste(lab, (lx, ly), lab)
+                lab_d = lab.convert('RGBA'); px_, py_ = lx, ly
+                if abs(sc - 1) > 0.01:   # scale about the label centre while it pops in
+                    lab_d = lab_d.resize((max(1, int(lab.width * sc)), max(1, int(lab.height * sc))), Image.LANCZOS); px_ -= (lab_d.width - lab.width) // 2; py_ -= (lab_d.height - lab.height) // 2
+                if pop < 1: lab_d.putalpha(lab_d.getchannel('A').point(lambda v: int(v * pop)))
+                if pop > 0: frame.paste(lab_d, (int(px_), int(py_)), lab_d)
                 FRAME_REP[i]['labels'].append(dict(text=l['text'], rect=[lx, ly, lx + lab.width, ly + lab.height]))
             items.append((pin, label))
         if two_pass:
@@ -481,18 +503,28 @@ def render_frame(i):
         else:
             for pin, label in items: pin(); label()
         d = ImageDraw.Draw(frame, 'RGBA')
+    # legacy v5 behaviour: shift the whole map so the first pin lands right of the still (pads with paper colour). Off in production (panel_slots replaces it).
+    if CFG.get('legacy', {}).get('marker_shift') and li in panels and CFG['labels'][li]:
+        pin_t_, pout_t_ = panel_times(li); lt_ = lt
+        if lt_ > pin_t_ - 1.2:
+            _t, _lon, _lat = CFG['labels'][li][0]['text'], CFG['labels'][li][0]['lon'], CFG['labels'][li][0]['lat']; _x, _y = screen(_lon, _lat)
+            _u = smoother(clamp01((lt_ - (pin_t_ - 1.2)) / 1.2)); _dx = max(-420, min(420, int(round((979 - _x) * _u)))); _dy = max(-220, min(220, int(round((311 - _y) * _u))))
+            _map = np.asarray(frame.crop((0, 0, MW, MH))); _pad = np.pad(_map, ((1250, 1250), (1250, 1250), (0, 0)), mode='constant', constant_values=((238, 238), (229, 229), (208, 208)))
+            frame.paste(Image.fromarray(_pad[1250 - _dy:1250 - _dy + MH, 1250 - _dx:1250 - _dx + MW]), (0, 0)); d = ImageDraw.Draw(frame, 'RGBA')
     # panel still
     if li in panels and pu > 0:
-        PX0_, PY0_, PW_, PH_ = SLOT[li]['rect'][0], SLOT[li]['rect'][1], SLOT[li]['w'], SLOT[li]['h']; pxx, pyy = PX0_, int(PY0_ + (1 - pu) * 30)
+        PX0_, PY0_, PW_, PH_ = SLOT[li]['rect'][0], SLOT[li]['rect'][1], SLOT[li]['w'], SLOT[li]['h']; pxx, pyy = PX0_, int(PY0_ + (1 - pu) * TP.get('slide_px', 0))
         fr = panel_img(li, clamp01((lt - pin_t) / max(pout_t - pin_t, 1)), PW_, PH_).convert('RGBA'); fr.putalpha(int(255 * pu))
+        d = torn_rect(frame, pxx - 10, pyy - 10, PW_ + 20, PH_ + 20, fill=(246, 239, 222))
         frame.paste(fr, (pxx, pyy), fr); d = ImageDraw.Draw(frame, 'RGBA')
-        d.rounded_rectangle([pxx, pyy, pxx + PW_, pyy + PH_], radius=PN['radius'], outline=(120, 95, 60, 255), width=3)
         d.rectangle([pxx, pyy + PH_ - PN['caption_h'], pxx + PW_, pyy + PH_], fill=(43, 36, 29, 210))
-        d.text((pxx + 12, pyy + PH_ - 27), CAPT[li], font=font(16, True), fill=(252, 242, 222, 255))
-        tw = d.textlength('AI generated imagery', font=font(12)); d.text((pxx + PW_ - tw - 12, pyy + PH_ - 24), 'AI generated imagery', font=font(12), fill=(255, 246, 220, 230))
+        d.text((pxx + 14, pyy + PH_ - PN['caption_h'] + 8), CAPT[li], font=font(17, True), fill=(252, 242, 222, 255))
+        tw = d.textlength('AI generated', font=font(22, True))
+        d.text((pxx + PW_ - tw - 14, pyy + 10), 'AI generated', font=font(22, True), fill=(255, 246, 220, 255), stroke_width=2, stroke_fill=(40, 30, 20, 255))
     # year chip
-    year = rows[li]['tahun_layar']; tw = d.textlength(year, font=font(17, True)); bw_ = max(100, int(tw) + 28)
-    d.rounded_rectangle([18, 14, 18 + bw_, 46], radius=6, fill=(74, 63, 50, 235)); d.text((18 + (bw_ - tw) / 2, 20), year, font=font(17, True), fill=(252, 242, 222, 255))
+    year = rows[li]['tahun_layar']; bw_ = max(100, int(d.textlength(year, font=font(17, True))) + 28)
+    d = torn_rect(frame, 18, 14, bw_, 32, fill=(74, 63, 50)); tw = d.textlength(year, font=font(17, True))
+    d.text((18 + (bw_ - tw) / 2, 20), year, font=font(17, True), fill=(252, 242, 222, 255))
     # right rail (v6.5, 160 px)
     d.rectangle([MW, 0, W, MH], fill=(84, 74, 62, 255)); d.text((MW + 12, 10), RAIL['title'], font=font(13, True), fill=(252, 242, 222, 255))
     d.text((MW + 12, 28), RAIL['subtitle'], font=font(11), fill=(252, 242, 222, 220)); d.line([MW + 18, 58, MW + 18, 520], fill=(210, 195, 170, 180), width=1)

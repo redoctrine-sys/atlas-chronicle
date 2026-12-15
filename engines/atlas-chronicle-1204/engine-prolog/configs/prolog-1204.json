@@ -633,7 +633,7 @@
    [
     21,
     42.3,
-    3.4
+    2.35
    ],
    [
     20,
@@ -643,42 +643,42 @@
    [
     -1,
     50.3,
-    3.6
+    2.35
    ],
    [
     32,
     31,
-    3.2
+    2.2
    ],
    [
     71,
     33,
-    3.2
+    2.2
    ],
    [
     107,
     47,
-    2.8
+    2.0
    ],
    [
     110,
     35,
-    3.0
+    2.1
    ],
    [
     2,
     45.5,
-    4.0
+    2.35
    ],
    [
     69,
     42,
-    2.8
+    2.0
    ],
    [
     -4,
     40.5,
-    3.8
+    2.35
    ],
    [
     35,
@@ -999,7 +999,7 @@
  },
  "timing": {
   "label_delay": 2.6,
-  "row_blend": 0.8,
+  "row_blend": 0.4,
   "panel": {
    "default_in": 3.2,
    "in_overrides": {
@@ -1010,11 +1010,12 @@
    "out_overrides": {
     "3": 11.0
    },
-   "fade": 0.5,
+   "fade": 0.6,
    "kenburns": [
-    1.04,
-    0.06
-   ]
+    1.03,
+    0.03
+   ],
+   "slide_px": 0
   },
   "events": [
    {
@@ -1050,12 +1051,14 @@
    23
   ],
   "strip_w": 4,
-  "seed_mode": "crc32",
+  "seed_mode": "const",
   "paper": {
    "edge": 4,
    "jag": 2.6,
-   "angle": -0.8
-  }
+   "angle": 0
+  },
+  "seed_const": 1204,
+  "pop_s": 0.3
  },
  "fixes": {
   "ocean_labels_edge_guard": true,
@@ -1089,7 +1092,7 @@
   "h": 315,
   "x": 24,
   "margin_bottom": 18,
-  "caption_h": 34,
+  "caption_h": 38,
   "align": "left-bottom",
   "cover_crop": true,
   "radius": 10,
