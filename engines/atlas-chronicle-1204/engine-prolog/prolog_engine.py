@@ -1,0 +1,408 @@
+#!/usr/bin/env python3
+"""Config-driven frame engine for the Atlas Chronicle prolog (world map, wash arcs, pins, torn-paper labels,
+still panels, timeline rail, subtitles).  Refactor of perakitan-akhir/render_prolog_v3_20261215.py: every episode-specific
+value (arcs, masks, colours, opacities, pins, labels, panels, timing, rail) lives in ONE config json; this file only holds logic.
+
+One command renders an episode:
+    python prolog_engine.py configs/prolog-1204.json --out out/            # silent video (+ audio if VO files exist and --audio)
+    python prolog_engine.py configs/prolog-1204.json --frames 119,544 --out out/     # selected frames as PNG
+    python prolog_engine.py configs/prolog-1204.json --legacy-compat --frames ...    # reproduces the v3 script (no defect fixes)
+
+Paths: --assets <dir> (default: the engine root = parent of engine-prolog/).  No absolute/local paths inside the config.
+Defect fixes are switchable in config["fixes"] (all ON by default):
+  ocean_labels_edge_guard  baked ocean labels (ATLANTIC/PACIFIC/INDIAN/SOUTHERN) fade out before the frame edge / a panel can cut them (K19)
+  label_leader             a leader line joins pin and label when the label sits off its node
+  label_pin_collision      pins are drawn under ALL labels, and a label whose box would touch another pin/label is moved (side/dy) per row
+"""
+import argparse, json, math, os, subprocess, sys, zlib, re
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+from scipy import ndimage as ndi
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ap = argparse.ArgumentParser()
+ap.add_argument('config'); ap.add_argument('--assets', default=os.path.dirname(HERE)); ap.add_argument('--out', default='out')
+ap.add_argument('--frames', default=''); ap.add_argument('--times', default='', help='seconds, comma separated (frames at these times)')
+ap.add_argument('--sheet-frames', action='store_true', help='also render the 12 contact-sheet frames')
+ap.add_argument('--audio', action='store_true'); ap.add_argument('--legacy-compat', action='store_true')
+ap.add_argument('--fix-set', default='', help='comma list: only these fixes ON (QA per-fix isolation)')
+ap.add_argument('--seed-mode', default='', help='override label seed: crc32 | python_hash (QA equivalence only)')
+ap.add_argument('--no-video', action='store_true'); ap.add_argument('--report', default='')
+args = ap.parse_args()
+CFG = json.load(open(args.config, encoding='utf8'))
+if args.legacy_compat:
+    CFG['fixes'] = {k: False for k in CFG['fixes']}; CFG['label_style']['seed_mode'] = 'python_hash'
+if args.fix_set:
+    on = set(args.fix_set.split(',')); CFG['fixes'] = {k: (k in on) for k in CFG['fixes']}
+if args.seed_mode: CFG['label_style']['seed_mode'] = args.seed_mode
+A = args.assets; OUT = args.out; os.makedirs(OUT, exist_ok=True)
+IN = CFG['inputs']; FR = CFG['frame']; FIX = CFG['fixes']; FP = CFG['fix_params']
+def P(rel): return os.path.join(A, rel)
+
+FORMAT = json.load(open(P(IN['format']), encoding='utf8')); print('format', FORMAT.get('format'))
+plan = json.load(open(P(IN['shot_plan']), encoding='utf8')); rows = plan['blok'][IN['block_index']]['shots']
+assert len(rows) == IN['expect_rows'] and rows[0]['kode'] == IN['expect_first_code']
+NR = len(rows)
+DUR = rows[-1]['offset_lokal_dtk'] + rows[-1]['vo']['durasi_dtk'] + FR['tail_sec']
+W, H, FPS, MW, MH = FR['W'], FR['H'], FR['FPS'], FR['MW'], FR['MH']; N = int(FPS * DUR); BG = tuple(FR['bg'])
+BW, BH = FR['base_size']
+src = Image.open(P(IN['base_map'])).convert('RGB').resize((BW, BH), Image.LANCZOS)
+
+# ---- projection (custom Robinson, constants from config)
+PJ = CFG['projection']; RX = np.array(PJ['RX']); RY = np.array(PJ['RY'])
+SS = PJ['ss']; CW, CH = PJ['cw'] * SS, PJ['ch'] * SS; K = PJ['cw'] / float(BW); SCALE = (PJ['width_ref'] * K) / (2 * PJ['wx'] * math.pi) * SS
+def proj(lon, lat):
+    a = abs(lat); i = min(int(a // 5), 17); f = (a - i * 5) / 5.0
+    rx = RX[i] * (1 - f) + RX[i + 1] * f; ry = RY[i] * (1 - f) + RY[i + 1] * f
+    x = PJ['wx'] * math.radians(lon) * rx; y = PJ['wy'] * ry * (1 if lat >= 0 else -1)
+    return (CW / 2 + x * SCALE) / SS * 2 / 3, (CH / 2 - y * SCALE) / SS * 2 / 3
+
+COL = {k: tuple(v) for k, v in CFG['colors'].items()}
+def colour(c): return COL[c] if isinstance(c, str) else tuple(c)
+
+# ---- masks
+MASKDIR = {'@world/': P(IN['masks']['world']), '@prolog/': P(IN['masks']['prolog'])}
+def mask_path(ref):
+    for k, v in MASKDIR.items():
+        if ref.startswith(k): return os.path.join(v, ref[len(k):])
+    return P(ref)
+_mask_cache = {}
+def loadmask(ref, clip_lat_min=None, split_lat=None, part=None):
+    key = (ref, clip_lat_min, split_lat, part)
+    if key in _mask_cache: return _mask_cache[key]
+    im = Image.open(mask_path(ref)).convert('L')
+    if im.size != (BW, BH): im = im.resize((BW, BH), Image.LANCZOS)
+    m = np.asarray(im, dtype=np.float32) / 255.0
+    if clip_lat_min is not None: m[int(proj(0, clip_lat_min)[1]):, :] = 0
+    if split_lat is not None:
+        m = m.copy(); ys = int(proj(0, split_lat)[1])
+        if part == 'south': m[:ys, :] = 0
+        else: m[ys:, :] = 0
+    _mask_cache[key] = m; return m
+def point_mask(lon, lat, radius):
+    x, y = proj(lon, lat); im = Image.new('L', (BW, BH), 0)
+    ImageDraw.Draw(im).ellipse([x - radius, y - radius, x + radius, y + radius], fill=255)
+    return np.asarray(im, dtype=np.float32) / 255.0
+def build_arc(e):
+    if e.get('point'): m = point_mask(e['point'][0], e['point'][1], e['radius'])
+    else: m = loadmask(e['mask'], e.get('clip_lat_min'), e.get('split_lat'), e.get('part'))
+    return (m, colour(e['color']), e['alpha'], bool(e.get('hatch')))
+ARCS = {name: [build_arc(e) for e in lst] for name, lst in CFG['arcs'].items()}
+base = np.asarray(src, dtype=np.float32)
+WR = CFG['wash_render']
+_yy, _xx = np.mgrid[0:BH, 0:BW]; _hatch_band = (((_xx + _yy) % WR['hatch_period']) < WR['hatch_width']).astype(np.float32)
+def washed(specs):
+    img = base.copy()
+    for m, c, a, h in specs:
+        aa = (m * a)[..., None]; img = img * (1 - aa) + np.array(c, dtype=np.float32) * aa
+        if h:
+            ha = (m * _hatch_band * WR['hatch_alpha'])[..., None]; img = img * (1 - ha) + np.array(WR['hatch_color'], dtype=np.float32) * ha
+    return Image.fromarray(np.clip(img, 0, 255).astype(np.uint8))
+def state_specs(ws):
+    specs = [s for n in ws['arcs'] for s in ARCS[n]]
+    cap = ws.get('alpha_cap')
+    return [(m, c, min(a, cap), h) for m, c, a, h in specs] if cap is not None else specs
+states = [washed(state_specs(ws)) for ws in CFG['wash_states']]
+VARIANTS = {}
+for vn, lst in CFG['variants'].items():
+    sp = []
+    for e in lst:
+        g, i = e['ref'].split(':'); m, c, a, h = ARCS[g][int(i)]
+        sp.append((m, colour(e['color']) if 'color' in e else c, e.get('alpha', a), e.get('hatch', h)))
+    VARIANTS[vn] = washed(sp)
+
+# ---- fonts, labels, shields
+FD = P(IN['fonts_dir'])
+def font(sz, bold=False): return ImageFont.truetype(os.path.join(FD, 'AlegreyaSans-Bold.ttf' if bold else 'AlegreyaSans-Regular.ttf'), int(sz))
+sys.path.insert(0, P(IN['collage_dir'])); os.environ.setdefault('MC_WORK', A)
+from collage import paper_piece
+LS = CFG['label_style']
+def label_seed(text):
+    return abs(hash(text)) % 997 if LS['seed_mode'] == 'python_hash' else zlib.crc32(text.encode('utf8')) % 997
+def make_label(text, col):
+    f = ImageFont.truetype(os.path.join(FD, 'AlegreyaSans-Bold.ttf'), LS['font_px'])
+    tmp = ImageDraw.Draw(Image.new('RGBA', (10, 10))); tw = int(tmp.textlength(text, font=f))
+    isi = Image.new('RGBA', (tw + LS['pad'][0], LS['pad'][1]), (252, 250, 244, 255)); dd = ImageDraw.Draw(isi)
+    dd.rectangle([0, 0, LS['strip_w'], LS['pad'][1]], fill=col + (255,)); dd.text((9, 3), text, font=f, fill=col + (255,))
+    pp = LS['paper']; return paper_piece(isi, seed=label_seed(text), edge=pp['edge'], jag=pp['jag'], angle=pp['angle'])
+label_cache = {}
+def get_label(text, col):
+    if text not in label_cache: label_cache[text] = make_label(text, col)
+    return label_cache[text]
+
+def smoother(t): return t * t * t * (t * (t * 6 - 15) + 10)
+def clamp01(x): return min(max(x, 0), 1)
+starts = [r['offset_lokal_dtk'] for r in rows]
+def line_at(t):
+    i = 0
+    for j, s in enumerate(starts):
+        if t >= s: i = j
+    return i
+CAMC = CFG['camera']; CAM = CAMC['rows']
+def cam(t):
+    li = line_at(t); lt = t - starts[li]; it = CAMC['intro']
+    if li == it['row']:
+        f, to = it['from_'], it['to']; u = smoother(clamp01(lt / it['dur'])); return f[0] + (to[0] - f[0]) * u, f[1] + (to[1] - f[1]) * u, math.exp(math.log(f[2]) * (1 - u) + math.log(to[2]) * u)
+    prev, cur = CAM[li - 1], CAM[li]; p1, p2 = CAMC['phase1'], CAMC['phase2']; far = abs(cur[0] - prev[0]) > CAMC['far_lon']; cap = CAMC['far_zoom_cap']
+    if lt < p1:
+        u = smoother(lt / p1); ztarget = min(prev[2], cap) if far else prev[2]
+        return prev[0] + (cur[0] - prev[0]) * u, prev[1] + (cur[1] - prev[1]) * u, math.exp(math.log(prev[2]) * (1 - u) + math.log(ztarget) * u)
+    if lt < p2:
+        u = smoother((lt - p1) / (p2 - p1)); z0 = min(prev[2], cap) if far else prev[2]
+        return cur[0], cur[1], math.exp(math.log(z0) * (1 - u) + math.log(cur[2]) * u)
+    return cur
+
+# ---- subtitles
+SUB = CFG['subtitles']; cues = []
+for r in rows:
+    words = r['teks'].split(); chunks = []; cur = ''
+    for w in words:
+        if len(cur) + len(w) + 1 > SUB['max_chars'] and cur: chunks.append(cur); cur = w
+        else: cur = (cur + ' ' + w).strip()
+    if cur: chunks.append(cur)
+    pairs = [chunks[i:i + SUB['max_lines']] for i in range(0, len(chunks), SUB['max_lines'])]
+    total = sum(len(' '.join(p)) for p in pairs); t = r['offset_lokal_dtk']
+    for p in pairs:
+        d = r['vo']['durasi_dtk'] * len(' '.join(p)) / total; cues.append((t, min(t + d, DUR), p)); t += d
+
+# ---- panels
+TP = CFG['timing']['panel']; panels = {}
+for i, r in enumerate(rows):
+    f = r['still'].get('file')
+    if f: panels[i] = Image.open(P(f)).convert('RGB')
+PANEL_RECT = (24, MH - 248 - 18, 24 + 440, MH - 18)
+def panel_img(i, u):
+    im = panels[i]; scale = TP['kenburns'][0] + TP['kenburns'][1] * u
+    w, h = int(im.width / scale), int(im.height / scale); x = (im.width - w) // 2; y = (im.height - h) // 2
+    return im.crop((x, y, x + w, y + h)).resize((440, 248), Image.LANCZOS)
+def panel_times(li):
+    pin_t = TP['in_overrides'].get(str(li), TP['default_in']); pout_t = min(rows[li]['vo']['durasi_dtk'] - TP['out_pad'], TP['out_max'])
+    if str(li) in TP['out_overrides']: pout_t = TP['out_overrides'][str(li)]
+    return pin_t, pout_t
+
+# ---- baked ocean labels (detected from the base map by ink colour) + cleaned copies of every state
+OCEAN = []; OCEAN_ALL = []; states_clean = {}; variants_clean = {}
+if True:
+    oi = FP['ocean_ink']; a = base.astype(int); R, G, B = a[..., 0], a[..., 1], a[..., 2]
+    txt = (B - R > oi['b_minus_r']) & (B >= G) & (a.max(2) < oi['max_channel'])
+    seed = (ndi.uniform_filter(txt.astype(np.float32), 9) > oi['density']) & txt
+    lab, _n = ndi.label(ndi.binary_dilation(seed, np.ones(tuple(oi['dilate']))))
+    for sl in ndi.find_objects(lab):
+        y0, y1, x0, x1 = sl[0].start - 4, sl[0].stop + 4, sl[1].start - 4, sl[1].stop + 4
+        if 12 < (y1 - y0) < 90 and (x1 - x0) > 60: OCEAN_ALL.append((max(x0, 0), max(y0, 0), min(x1, BW), min(y1, BH)))
+    print('ocean labels detected:', len(OCEAN_ALL), OCEAN_ALL)
+    if FIX['ocean_labels_edge_guard']: OCEAN = list(OCEAN_ALL)
+    def clean_img(S):
+        arr = np.asarray(S).astype(np.float32).copy()
+        for x0, y0, x1, y1 in OCEAN:
+            gb = base[y0:y1, x0:x1].mean(2); bg = ndi.median_filter(gb, size=FP.get('ink_bg_size', 21))
+            t_ = ndi.binary_dilation((gb < bg - FP.get('ink_delta', 14)) | txt[y0:y1, x0:x1], iterations=FP.get('ink_dilate', 3)); nm = (~t_).astype(np.float32)[..., None]; reg = arr[y0:y1, x0:x1]
+            num = np.stack([ndi.uniform_filter(reg[..., c] * nm[..., 0], 17) for c in range(3)], -1); den = ndi.uniform_filter(nm[..., 0], 17)[..., None] + 1e-6
+            fill = num / den; arr[y0:y1, x0:x1] = np.where(t_[..., None], fill, reg)
+        return Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
+    if OCEAN: states_clean = {i: clean_img(s) for i, s in enumerate(states)}; variants_clean = {k: clean_img(v) for k, v in VARIANTS.items()}
+
+# ---- label layout (collision resolution per row, at the row's final camera)
+def screen_for(lon, lat, camv):
+    cx, cy = proj(camv[0], camv[1]); vw = BW / camv[2]; vh = vw * MH / MW
+    x0 = min(max(cx - vw / 2, 0), BW - vw); y0 = min(max(cy - vh / 2, 0), BH - vh)
+    px, py = proj(lon, lat); return (px - x0) / vw * MW, (py - y0) / vh * MH
+LAYOUT = {}; LAYOUT_NOTES = []
+def label_rect(sx, sy, lab, side, dy, r=10):
+    lx = int(sx + r + 14) if side == 'R' else int(sx - r - 14 - lab.width); lx = min(max(lx, 4), MW - lab.width - 4)
+    ly = int(min(max(sy - lab.height / 2 + dy, 4), MH - lab.height - 4)); return (lx, ly, lx + lab.width, ly + lab.height)
+def rect_circle(rc, cx, cy, rad):
+    nx = min(max(cx, rc[0]), rc[2]); ny = min(max(cy, rc[1]), rc[3]); return (nx - cx) ** 2 + (ny - cy) ** 2 < rad * rad
+def rect_rect(a, b, m=0): return not (a[2] + m <= b[0] or b[2] + m <= a[0] or a[3] + m <= b[1] or b[3] + m <= a[1])
+for li in range(NR):
+    LAYOUT[li] = [(l['side'], l['dy']) for l in CFG['labels'][li]]
+    if not (FIX['label_pin_collision'] and CFG['labels'][li]): continue
+    camv = CAM[li]; pins = []; labs = CFG['labels'][li]; vis = []
+    for l in labs:
+        sx, sy = screen_for(l['lon'], l['lat'], camv); vis.append((sx, sy) if (-40 < sx < MW + 40 and -20 < sy < MH + 20) else None)
+    chosen = []
+    for k, l in enumerate(labs):
+        if vis[k] is None: continue
+        sx, sy = vis[k]; lab = get_label(l['text'], colour(l['color'])); h = lab.height; flip = 'L' if l['side'] == 'R' else 'R'
+        step = FP.get('dy_step_px', 6); span = FP.get('dy_max_px', 60)
+        cands = [(l['side'], l['dy'])] + sorted(((s, l['dy'] + sg * m * step) for m in range(0, span // step + 1) for sg in (-1, 1) for s in (l['side'], flip) if not (m == 0 and s == l['side'])),
+                                                  key=lambda c: abs(c[1] - l['dy']) + (24 if c[0] != l['side'] else 0))
+        pick = None
+        for side, dy in cands:
+            rc = label_rect(sx, sy, lab, side, dy)
+            bad = any(rect_circle(rc, vis[j][0], vis[j][1], FP['pin_ring_max_r']) for j in range(len(labs)) if vis[j] is not None and j != k)
+            bad = bad or any(rect_rect(rc, o, FP['label_margin_px']) for o in chosen)
+            if not bad: pick = (side, dy, rc); break
+        if pick is None: pick = (l['side'], l['dy'], label_rect(sx, sy, lab, l['side'], l['dy']))
+        if (pick[0], pick[1]) != (l['side'], l['dy']): LAYOUT_NOTES.append(dict(row=li, label=l['text'], from_=[l['side'], l['dy']], to=[pick[0], pick[1]]))
+        LAYOUT[li][k] = (pick[0], pick[1]); chosen.append(pick[2])
+print('label layout changes:', LAYOUT_NOTES)
+
+# ---- frame loop
+sheet_times = [starts[i] + rows[i]['vo']['durasi_dtk'] * 0.65 for i in range(NR)]
+sel = set()
+if args.frames: sel |= {int(x) for x in args.frames.split(',') if x}
+if args.times: sel |= {int(round(float(x) * FPS)) for x in args.times.split(',') if x}
+if args.sheet_frames: sel |= {int(round(s * FPS)) for s in sheet_times}
+EV = CFG['timing']['events']; RB = CFG['timing']['row_blend']; LD = CFG['timing']['label_delay']
+RAIL = CFG['rail']; CAPT = CFG['captions']
+proc = None
+if not sel and not args.no_video:
+    silent = os.path.join(OUT, 'prolog-silent.mp4')
+    proc = subprocess.Popen(['ffmpeg', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-an', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '17', '-preset', 'veryfast', silent],
+                            stdin=subprocess.PIPE, stderr=subprocess.DEVNULL)
+frames = {}; crop_cache = {}; ocean_report = {}; FRAME_REP = {}
+def render_frame(i):
+    t = i / FPS; li = line_at(t); lt = t - starts[li]
+    lon, lat, zoom = cam(t); cx, cy = proj(lon, lat); vw = BW / zoom; vh = vw * MH / MW
+    x0 = min(max(cx - vw / 2, 0), BW - vw); y0 = min(max(cy - vh / 2, 0), BH - vh)
+    def crop(im): return im.transform((MW, MH), Image.AFFINE, (vw / MW, 0, x0, 0, vh / MH, y0), resample=Image.BICUBIC)
+    # state selection (events generalise the P04 'lost Normandy' variant)
+    cur_key = ('s', li); blends = []
+    for e in EV:
+        if e['row'] == li and e['type'] == 'variant_blend':
+            if lt > e['start']: cur_key = ('v', e['variant'])
+    if li > 0 and lt < RB: blends.append((('s', li - 1), cur_key, lt / RB, ('in', li, round(lt / RB, 2))))
+    for e in EV:
+        if e['row'] == li and e['type'] == 'variant_blend' and e['start'] <= lt < e['start'] + e['dur']:
+            u = (lt - e['start']) / e['dur']; blends = [(('s', li), ('v', e['variant']), u, ('lost', round(u, 2)))]
+    def img_of(key, clean):
+        if key[0] == 's': return (states_clean[key[1]] if clean else states[key[1]])
+        return (variants_clean[key[1]] if clean else VARIANTS[key[1]])
+    blend_key = blends[0][3] if blends else None
+    cache_key = (li, cur_key, round(x0, 1), round(y0, 1), round(vw, 1), blend_key)
+    if cache_key in crop_cache:
+        cc = [m.copy() for m in crop_cache[cache_key]]; mp_o = cc[0]; mp_c = cc[1] if OCEAN else None
+    else:
+        outs = []
+        for clean in ((False, True) if OCEAN else (False,)):
+            if blends:
+                ka, kb, u, _ = blends[0]; m_ = Image.blend(crop(img_of(ka, clean)), crop(img_of(kb, clean)), u)
+            else: m_ = crop(img_of(cur_key, clean))
+            outs.append(m_)
+        if len(crop_cache) > 400: crop_cache.clear()
+        crop_cache[cache_key] = tuple(x.copy() for x in outs); mp_o = outs[0]; mp_c = outs[1] if OCEAN else None
+    # ocean-label edge guard: per label alpha by distance to the frame edge (and to a visible still panel)
+    pin_t, pout_t = panel_times(li) if li in panels else (None, None)
+    pu = 0
+    if li in panels:
+        if pin_t <= lt < pout_t: pu = clamp01((lt - pin_t) / TP['fade'])
+        elif pout_t <= lt < pout_t + TP['fade']: pu = 1 - clamp01((lt - pout_t) / TP['fade'])
+    mp = mp_o
+    if OCEAN:
+        mp = mp_c; fade = 24.0; margin = FP['edge_margin_px']
+        for (bx0, by0, bx1, by1) in OCEAN:
+            sx0, sx1 = (bx0 - x0) / vw * MW, (bx1 - x0) / vw * MW; sy0, sy1 = (by0 - y0) / vh * MH, (by1 - y0) / vh * MH
+            if sx1 < 0 or sx0 > MW or sy1 < 0 or sy0 > MH: continue
+            dist = min(sx0, sy0, MW - sx1, MH - sy1); a_ = clamp01((dist - margin) / fade)
+            if li in panels and pu > 0 and rect_rect((sx0, sy0, sx1, sy1), PANEL_RECT): a_ = min(a_, 1 - pu)
+            rc = (max(int(math.floor(sx0)), 0), max(int(math.floor(sy0)), 0), min(int(math.ceil(sx1)), MW), min(int(math.ceil(sy1)), MH))
+            if rc[2] <= rc[0] or rc[3] <= rc[1]: continue
+            mp.paste(Image.blend(mp_c.crop(rc), mp_o.crop(rc), a_), rc[:2]); ocean_report[(i, bx0)] = round(a_, 3)
+            FRAME_REP.setdefault(i, dict(labels=[], pins=[], ocean=[], panel=None))['ocean'].append(dict(rect=[round(sx0, 1), round(sy0, 1), round(sx1, 1), round(sy1, 1)], alpha=round(a_, 3)))
+    FRAME_REP.setdefault(i, dict(labels=[], pins=[], ocean=[], panel=None))
+    if not OCEAN and OCEAN_ALL:
+        for (bx0, by0, bx1, by1) in OCEAN_ALL:
+            sx0, sx1 = (bx0 - x0) / vw * MW, (bx1 - x0) / vw * MW; sy0, sy1 = (by0 - y0) / vh * MH, (by1 - y0) / vh * MH
+            if not (sx1 < 0 or sx0 > MW or sy1 < 0 or sy0 > MH): FRAME_REP[i]['ocean'].append(dict(rect=[round(sx0, 1), round(sy0, 1), round(sx1, 1), round(sy1, 1)], alpha=1.0))
+    if li in panels and pu > 0: FRAME_REP[i]['panel'] = [PANEL_RECT[0], PANEL_RECT[1] + (1 - pu) * 30, PANEL_RECT[2], PANEL_RECT[3] + (1 - pu) * 30]; FRAME_REP[i]['panel_alpha'] = round(pu, 3)
+    frame = Image.new('RGB', (W, H), BG); frame.paste(mp, (0, 0)); d = ImageDraw.Draw(frame, 'RGBA')
+    def screen(lon_, lat_):
+        px, py = proj(lon_, lat_); return (px - x0) / vw * MW, (py - y0) / vh * MH
+    # pins + labels (appear after the camera arrives)
+    if lt > LD or li == 0:
+        d = ImageDraw.Draw(frame, 'RGBA'); labs = CFG['labels'][li]; two_pass = FIX['label_pin_collision']; items = []
+        for k, l in enumerate(labs):
+            sx, sy = screen(l['lon'], l['lat'])
+            if not (-40 < sx < MW + 40 and -20 < sy < MH + 20): continue
+            age = lt - LD; r = 10 + 6 * math.sin(min(max(age, 0) * 3, math.pi)); col = colour(l['color'])
+            FRAME_REP[i]['pins'].append(dict(text=l['text'], x=round(sx, 1), y=round(sy, 1), r=16))
+            def pin(sx=sx, sy=sy, r=r, col=col):
+                d.ellipse([sx - r, sy - r, sx + r, sy + r], outline=(255, 240, 200, 255), width=3)
+                d.ellipse([sx - 5, sy - 5, sx + 5, sy + 5], fill=col + (255,), outline=(255, 240, 200, 255), width=2)
+            def label(k=k, l=l, sx=sx, sy=sy, r=r, col=col, age=age):
+                lab = get_label(l['text'], col); pop = clamp01(age / 0.18) if li else 1.0; sc = 0.7 + 0.3 * (1 - (1 - pop) ** 3)
+                if sc < 1: lab = lab.resize((int(lab.width * sc), int(lab.height * sc)), Image.LANCZOS)
+                side, dy = LAYOUT[li][k]
+                lx = int(sx + r + 14) if side == 'R' else int(sx - r - 14 - lab.width); lx = min(max(lx, 4), MW - lab.width - 4)
+                ly = int(min(max(sy - lab.height / 2 + dy, 4), MH - lab.height - 4))
+                if FIX['label_leader']:
+                    nx = min(max(sx, lx), lx + lab.width); ny = min(max(sy, ly), ly + lab.height); dd_ = math.hypot(nx - sx, ny - sy)
+                    off = abs(dy) > FP.get('leader_dy_px', 20) or dd_ > r + FP['leader_min_gap_px']
+                    if off and dd_ > 4:
+                        ex, ey = sx + (nx - sx) / dd_ * (r + 1), sy + (ny - sy) / dd_ * (r + 1)
+                        d.line([ex, ey, nx, ny], fill=(252, 242, 222, 235), width=5); d.line([ex, ey, nx, ny], fill=col + (255,), width=2)  # one straight segment, label colour on cream casing
+                frame.paste(lab, (lx, ly), lab)
+                FRAME_REP[i]['labels'].append(dict(text=l['text'], rect=[lx, ly, lx + lab.width, ly + lab.height]))
+            items.append((pin, label))
+        if two_pass:
+            for pin, _ in items: pin()
+            for _, label in items: label()
+        else:
+            for pin, label in items: pin(); label()
+        d = ImageDraw.Draw(frame, 'RGBA')
+    # panel still
+    if li in panels and pu > 0:
+        pxx, pyy = 24, int(MH - 248 - 18 + (1 - pu) * 30)
+        fr = panel_img(li, clamp01((lt - pin_t) / max(pout_t - pin_t, 1))).convert('RGBA'); fr.putalpha(int(255 * pu))
+        frame.paste(fr, (pxx, pyy), fr); d = ImageDraw.Draw(frame, 'RGBA')
+        d.rounded_rectangle([pxx, pyy, pxx + 440, pyy + 248], radius=10, outline=(120, 95, 60, 255), width=3)
+        d.rectangle([pxx, pyy + 248 - 34, pxx + 440, pyy + 248], fill=(43, 36, 29, 210))
+        d.text((pxx + 12, pyy + 248 - 27), CAPT[li], font=font(16, True), fill=(252, 242, 222, 255))
+        tw = d.textlength('AI generated imagery', font=font(12)); d.text((pxx + 440 - tw - 12, pyy + 248 - 24), 'AI generated imagery', font=font(12), fill=(255, 246, 220, 230))
+    # year chip
+    year = rows[li]['tahun_layar']; tw = d.textlength(year, font=font(17, True)); bw_ = max(100, int(tw) + 28)
+    d.rounded_rectangle([18, 14, 18 + bw_, 46], radius=6, fill=(74, 63, 50, 235)); d.text((18 + (bw_ - tw) / 2, 20), year, font=font(17, True), fill=(252, 242, 222, 255))
+    # right rail (v6.5, 160 px)
+    d.rectangle([MW, 0, W, MH], fill=(84, 74, 62, 255)); d.text((MW + 12, 10), RAIL['title'], font=font(13, True), fill=(252, 242, 222, 255))
+    d.text((MW + 12, 28), RAIL['subtitle'], font=font(11), fill=(252, 242, 222, 220)); d.line([MW + 18, 58, MW + 18, 520], fill=(210, 195, 170, 180), width=1)
+    for j in range(li + 1):
+        yy = 500 - (li - j) * 45
+        if yy < 60: continue
+        if j == li: d.rectangle([MW, yy - 4, W, yy + 40], fill=(178, 74, 32, 255))
+        d.ellipse([MW + 13, yy + 4, MW + 23, yy + 14], outline=(252, 242, 222, 255), width=1)
+        d.text((MW + 30, yy), rows[j]['tahun_layar'], font=font(11, True), fill=(252, 242, 222, 255)); d.text((MW + 30, yy + 16), RAIL['names'][j], font=font(10), fill=(252, 242, 222, 220))
+    # subtitles
+    d.rectangle([0, MH, W, H], fill=(43, 36, 29, 255))
+    for a, b, ls in cues:
+        if a <= t < b:
+            f3 = font(SUB['font_px']); y = MH + 18 if len(ls) > 1 else MH + 34
+            for ln in ls:
+                tw = d.textlength(ln, font=f3); d.text(((MW - tw) / 2, y), ln, font=f3, fill=(255, 250, 235, 255)); y += 28
+    return frame
+
+todo = sorted(sel) if sel else range(N)
+for i in todo:
+    fr = render_frame(i)
+    if sel: fr.save(os.path.join(OUT, 'f%05d.png' % i))
+    elif proc: proc.stdin.write(fr.tobytes())
+    for si, st in enumerate(sheet_times):
+        if abs(i / FPS - st) < 0.5 / FPS: frames[si] = fr.copy()
+if proc:
+    proc.stdin.close(); proc.wait()
+if frames and len(frames) == NR:
+    sh = Image.new('RGB', (W // 2 * 4, H // 2 * 3), BG)
+    for j in range(NR): sh.paste(frames[j].resize((W // 2, H // 2)), ((j % 4) * W // 2, (j // 4) * H // 2))
+    sh.save(os.path.join(OUT, 'lembar.jpg'), quality=90)
+json.dump(dict(label_layout_changes=LAYOUT_NOTES, ocean_boxes=OCEAN_ALL, frames={str(k): v for k, v in FRAME_REP.items()}, map_size=[MW, MH]), open(os.path.join(OUT, 'engine_report.json'), 'w'), indent=1)
+
+# ---- audio (optional): VO verbatim per offset + BGM, two-pass loudnorm — needs the VO wavs (kept outside the repo)
+if args.audio and not sel:
+    AU = CFG['audio']; miss = [r['vo']['file'] for r in rows if not os.path.exists(P(r['vo']['file']))]
+    if miss: sys.exit('VO files missing (not in repo): ' + ', '.join(miss[:3]) + ' ...')
+    inputs, filters, labels = [], [], []
+    for idx, r in enumerate(rows):
+        inputs += ['-i', P(r['vo']['file'])]; ms = int(r['offset_lokal_dtk'] * 1000)
+        filters.append(f"[{idx + 1}:a]aresample=48000,pan=stereo|c0=c0|c1=c0,adelay={ms}:all=1[vo{idx}]"); labels.append(f"[vo{idx}]")
+    inputs += ['-ss', str(AU['bgm_ss']), '-i', P(AU['bgm'])]
+    filters.append(f"[{NR + 1}:a]aresample=48000,volume={AU['bgm_volume']},afade=t=in:st=0:d={AU['bgm_fade']},afade=t=out:st={DUR - AU['bgm_fade']:.2f}:d={AU['bgm_fade']}[bgm]"); labels.append('[bgm]')
+    mix = ''.join(labels) + f"amix=inputs={NR + 1}:duration=longest:normalize=0,apad,atrim=0:{DUR:.3f}"; ln0 = AU['loudnorm']
+    silent = os.path.join(OUT, 'prolog-silent.mp4'); p1 = os.path.join(OUT, 'pass1.mp4')
+    res = subprocess.run(['ffmpeg', '-y', '-i', silent] + inputs + ['-filter_complex', ';'.join(filters + [mix + f",loudnorm=I={ln0['I']}:TP={ln0['TP']}:LRA={ln0['LRA']}:print_format=json[a]"]), '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-t', f'{DUR:.3f}', p1], capture_output=True, text=True)
+    m = re.search(r'\{\s*"input_i".*?\}', res.stderr, re.S); meas = json.loads(m.group(0)) if m else {}
+    ln = (f"loudnorm=I={ln0['I']}:TP={ln0['TP']}:LRA={ln0['LRA']}:measured_I={meas.get('input_i', '-16')}:measured_TP={meas.get('input_tp', '-2')}:measured_LRA={meas.get('input_lra', '11')}"
+          f":measured_thresh={meas.get('input_thresh', '-26')}:offset={meas.get('target_offset', '0')}:linear=true,aresample=48000,alimiter=limit={AU['limiter']}:level=false")
+    final = os.path.join(OUT, 'prolog-final.mp4')
+    subprocess.run(['ffmpeg', '-y', '-i', silent] + inputs + ['-filter_complex', ';'.join(filters + [mix + ',' + ln + '[a]']), '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-t', f'{DUR:.3f}', final], check=True)
+    print(final, DUR)
+elif not sel: print('silent video:', os.path.join(OUT, 'prolog-silent.mp4'), round(DUR, 2), 's (no audio; pass --audio with VO files)')
