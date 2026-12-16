@@ -600,7 +600,7 @@
   "pan_max_shift_px": 200,
   "pan_min_T_s": 1.0,
   "still_in_pan_frac": 0.5,
-  "still_in_s": 1.2,
+  "still_in_s": 2.4,
   "note": "Ridho 2026-12-16: camera/map centre = transition position, then the still appears and the map pans away from it (<=10% screen width/s)"
  },
  "legend": {

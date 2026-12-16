@@ -476,7 +476,7 @@ _times=sorted(sel) if sel else range(N)
 # ---- still panel slots (fix panel_slots): deterministic, size 560x315 default, shrink stepwise, never over events
 PNL = dict(CFG.get('panel', {}))
 PNL = {**dict(w=560, h=315, x=24, margin_bottom=18, min_w=440, step_w=40, slot_margin_px=24, top_y=58, right_margin=24, mat=10,
-              slots=['left-bottom', 'right-bottom', 'left-top', 'right-top'], pan_start_s=2.4, pan_max_frac_mw=0.10, pan_max_shift_px=200, pan_min_T_s=1.0, still_in_pan_frac=0.5, still_in_s=1.2), **PNL}
+              slots=['left-bottom', 'right-bottom', 'left-top', 'right-top'], pan_start_s=2.4, pan_max_frac_mw=0.10, pan_max_shift_px=200, pan_min_T_s=1.0, still_in_pan_frac=0.5, still_in_s=2.4), **PNL}
 SLOT_REPORT = {}
 COMPASS = {**dict(box=[MW - 92, 8, MW - 10, 90], r=30, margin_top=0), **CFG.get('compass', {})}
 def draw_compass(d):
