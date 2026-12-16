@@ -612,5 +612,41 @@
   ],
   "r": 30,
   "decision": "Ridho 2026-12-16: compass is used on the map; top-right of the map area, reserved as obstacle for still slots"
+ },
+ "data_sheet": {
+  "source": "skills/map-timeline SKILL.md 23 (v0.3.59), commit 5ed521d",
+  "level": "war only",
+  "box": [
+   24,
+   72,
+   464,
+   332
+  ],
+  "max_per_battle": 1,
+  "max_per_block_guideline": 1,
+  "state_A_pre_contact": {
+   "min_s": 4,
+   "target_s": [
+    6,
+    9
+   ],
+   "enter": "on first number/commander word (VO onset - 0.20 s), 0.4 s slide+fade",
+   "exit": "fade 0.4 s, gone when contact X appears",
+   "casualty_row": "hidden"
+  },
+  "state_B_post_contact": {
+   "min_s": 4,
+   "only_if_script_names_casualties_or_result": true,
+   "enter": "on casualty/result word"
+  },
+  "rows_max": 3,
+  "numbers": "script/fact sheet only, '-' when not stated, each number needs sumber_baris",
+  "hide_shield_number_labels_while_shown": true,
+  "engine_rules": {
+   "still_pre_contact": "never (Ridho war rule A1 overrides 23.5.4 and the pre-contact examples)",
+   "still_post_contact": "allowed, slot avoids sheet box",
+   "compass_vs_war_date_card": "open"
+  },
+  "status": "schema + slot obstacle implemented; drawing implemented with the war level (not in Block 1)"
  }
 }

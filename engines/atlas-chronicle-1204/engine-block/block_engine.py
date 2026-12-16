@@ -497,6 +497,7 @@ def event_boxes(si):
         if s_.get('route_label'):
             x, y = screen_xy(s_['route_label']['lon'], s_['route_label']['lat'], cam_, shift_); boxes.append((x, y, x + 190, y + 28))
     if FIX.get('compass'): boxes.append(tuple(COMPASS['box']))
+    if s_.get('data_sheet'): boxes.append(tuple(CFG.get('data_sheet',{}).get('box',[24,72,464,332])))   # war data sheet (rules 23.4): fixed top-left, obstacle for still slots
     return [b for b in boxes if b[2] > 0 and b[0] < MW and b[3] > 0 and b[1] < MH]
 def slot_rect(name, w, h):
     mat = PNL['mat']
