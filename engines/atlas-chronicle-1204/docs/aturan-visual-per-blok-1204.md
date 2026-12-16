@@ -20,7 +20,7 @@
 | Region & taktis [K] | **basis-v4 terkunci:** semua wilayah berwarna, kota penting + kota event, perisai berlogo per pihak + pelat nama di wilayahnya, **tanpa blok/peleton/logo pasukan** (juga di taktis) [K, S L33(0) v0.3.27, R]. Nilai wash [S]: latar 0,16 / wilayah event 0,38 **[DIGANTIKAN Ridho 16 Des: region wash 0,20 tidak aktif / 0,55 aktif, v17/v18]**; border pihak solid; border provinsi/vasal putus-putus. **Ridho 16 Des:** region tanpa simbol medan; taktis gaya v17 (pohon lembut, bukit/gunung samar); perang v18-hybrid; dunia aset v4 terkunci tanpa DEM |
 | Arsir [K] | **Hanya tanah sengketa** (contoh Normandia). Khwarezm tidak diarsir |
 | Vasal [K] | Wash **warna sama** dengan tuannya, opacity rendah/redup |
-| Label wilayah [K] | Warna label = warna wash wilayahnya (contoh THE CATHARS kuning). Di region/taktis/perang label menempel objek **tanpa garis penunjuk** [S]; garis penunjuk hanya label polity di kanvas dunia [S]. **Satu label aktif** menarik mata per saat, tetangga diredupkan [R, V Ollie Bye]; maks 5 nama wilayah menonjol; satu nama peristiwa + satu tanggal menonjol per frame, tidak didobel rel/caption/subtitle [S L18, L23]. Dua pihak bertikai: label tidak bersentuhan [S L23] |
+| Label wilayah [K] | Warna label = warna wash wilayahnya (contoh THE CATHARS kuning). Di region/taktis/perang label menempel objek **tanpa garis penunjuk** [S]; garis penunjuk hanya label polity di kanvas dunia [S]. **Ridho 16 Des: di semua level garis penunjuk dipakai HANYA untuk label yang terpaksa bergeser dari pin/objeknya** (satu garis lurus tipis utuh dari pin ke kotak label, warna label); label yang menempel tidak bergaris. **Satu label aktif** menarik mata per saat, tetangga diredupkan [R, V Ollie Bye]; maks 5 nama wilayah menonjol; satu nama peristiwa + satu tanggal menonjol per frame, tidak didobel rel/caption/subtitle [S L18, L23]. Dua pihak bertikai: label tidak bersentuhan [S L23] |
 | Panah [K] | Jalur asli; boleh region/taktis/**perang (dikunci Skipper 2026-12-15)**; dilarang dunia. Kepala = satu siluet dengan badan, di ujung tujuan, tumbuh asal→tujuan; rute laut tidak menyentuh darat kecuali pelabuhan [S] |
 | Perang [K] | Tanpa wash · blok kecil datar, 1 blok = 1 kompi · legenda wajib · pemimpin = perisai + nama · kontak = X · blok bergerak langsung · **panah serangan boleh** (§3.4). Tambahan [S]: tiga ketuk mendekat → bertemu → satu pihak pecah, 4–6 dtk (L26); border putus-putus, DEM lokal, kanvas ±60–100 km, X merah tanpa halo hanya saat kontak; posisi tak bersumber berteks "schematic" |
 | Zoom [K] | Pan ke titik tengah event → zoom berjangkar · hemat 1–1,5 gerakan/menit · empat level sesuai kebutuhan detail. Pindah level hanya saat pindah arc/area jauh, bukan tiap baris [S] |
@@ -1103,7 +1103,7 @@ Ridho menerima rekomendasi yang dikirim 08:22 untuk banding v12 vs referensi 3ff
 - **B. Rel timeline dan band subtitle tetap wajib** di semua level. Referensi taktis/perang yang layar penuh tanpa rel tidak ditiru.
 - **C. Blok perang 3–8 per pihak, kedua pihak tampil** (L33). Susunan referensi 36 biru / 0 merah tidak ditiru.
 - **D. Arsir hanya tanah sengketa** (§0 [K], v0.3.45). Arsir vasal/HRE pada referensi Seine tidak ditiru.
-- **E. Legenda peta perang tidak wajib** (ikut referensi Gaillard). Bila tampil: maks 3 baris, hanya simbol tergambar.
+- ~~**E. Legenda peta perang tidak wajib** (ikut referensi Gaillard).~~ **Dibalik Ridho 16 Des: legenda peta perang WAJIB** (selaras §3.5; simbol pasukan dan panah perlu dijelaskan): maks 3 baris, hanya simbol tergambar, di rail kanan di bawah daftar timeline.
 - **F. Label bertumpuk pada referensi tidak ditiru** (JERUSALEM/ACRE, FRANCE/Paris). Gate 0 tumpang tindih label tetap.
 
 ### 24.14 Referensi gaya baru: kunci tetap, ambil elemen yang tidak bentrok (Ridho 08:30, pilih opsi 1)
@@ -1164,7 +1164,10 @@ Kompas dipakai di semua level (§24.5). Sumber untuk level dunia tidak berubah.
 4. Jeda fase hanya di batas blok/periode, tidak di tengah sekuens war.
 
 ### 25.5 Legenda dan rel
-Legenda di rail kanan di bawah daftar timeline; rel naik, bila penuh entri paling atas disembunyikan; legenda tidak pernah menutupi still.
+Legenda di rail kanan di bawah daftar timeline; rel naik, bila penuh entri paling atas disembunyikan; legenda tidak pernah menutupi still. **Legenda peta perang wajib** (§3.5; §24.13 E dibalik).
+
+### 25.5b Garis penunjuk label
+Hanya untuk label yang terpaksa bergeser, di semua level; satu garis lurus tipis utuh pin → kotak label; label yang menempel tanpa garis.
 
 ### 25.6 Data sheet perang
 Aturan: skill `map-timeline` §23 (v0.3.60, commit 38ce231 di `claude/map-collage-events`). Pra-kontak dilewati bila kekuatan kedua pihak "—"; tanpa still sebelum kontak; pasca-kontak tampil bila naskah menyebut hasil; kompas war kanan bawah di atas skala.

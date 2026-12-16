@@ -1156,7 +1156,8 @@
   "alpha": 255,
   "casing_px": 0,
   "into_label_px": 6,
-  "into_ring_px": 1
+  "into_ring_px": 1,
+  "rule": "only for labels moved away from their pin (matches Ridho 2026-12-16 rule)"
  },
  "cinematography": {
   "drift_max_pct_per_s": 1.0,

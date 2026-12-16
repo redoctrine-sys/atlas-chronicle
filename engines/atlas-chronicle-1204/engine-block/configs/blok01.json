@@ -610,7 +610,8 @@
   "font_px": 11,
   "row_px": 17,
   "gap_px": 4,
-  "rail_behaviour": "rail list moves up; when full the topmost entry hides/disappears (Ridho 2026-12-16)"
+  "rail_behaviour": "rail list moves up; when full the topmost entry hides/disappears (Ridho 2026-12-16)",
+  "war_legend": "mandatory (rules 3.5; 24.13 E reversed, Ridho 2026-12-16): max 3 rows, drawn symbols only, in the rail under the timeline list"
  },
  "compass": {
   "box": [
@@ -664,5 +665,8 @@
   },
   "status": "schema + slot obstacle implemented; drawing implemented with the war level (not in Block 1)",
   "skip_state_A_when_both_strength_missing": true
+ },
+ "label_style": {
+  "leader_rule": "only for labels that had to move away from their pin/object, all levels; one straight thin whole line pin -> label box (Ridho 2026-12-16)"
  }
 }
