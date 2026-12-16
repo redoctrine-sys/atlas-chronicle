@@ -15,12 +15,12 @@ Engine = `engines/atlas-chronicle-1204/engine-block/block_engine.py`, dikendalik
 - Repo `redoctrine-sys/redoctrine-video-skills`, branch `engine-prolog-config` (pin: commit `b68ce8e` atau lebih baru yang diumumkan Code). Render acuan Blok 1: branch `claude/map-collage-events`, folder `review-image/engine-compare-1204/ref-block01/` (19 PNG + `MANIFEST.json`, commit `3ea1558`).
 - Lingkungan: Python 3.11, `pip install -r engines/atlas-chronicle-1204/engine-block/requirements.txt`. Setiap perintah dengan `PYTHONUTF8=1 PYTHONHASHSEED=0` (label acak ditentukan seed ini; tanpa itu hasil beda).
 - Jaringan: render pertama mengunduh tile Terrarium (AWS terrain tiles, publik, tanpa kunci) ke `<cache>/terrarium` (±300 MB untuk Blok 1). Render kedua memakai cache.
-- Input yang BUKAN di git: paket produksi `paket-1204/` (`still/<kode>.*`, `vo/<kode>.wav`, `bgm-sfx/`) dan Cliopatria (berkas `cliopatria.geojson` atau `.zip` dengan sha256 `b099e8dd5efb1e7572b3ad59f5b69e2229fcd1688a46aaaefcb45cd99eb6d8d9`; rilis lain menggambar border berbeda dan ditolak perakit). Minta lokasinya ke Ridho/Code bila tidak ada.
+- Input besar ada di git, di akar repo, branch `engine-prolog-config` (dan `claude/map-collage-events`): paket produksi `paket-produksi-1204/paket-1204.part01..18.rar` (commit `380ed20`; ekstrak dari part01 dengan UnRAR/WinRAR/7-Zip sampai muncul `paket-produksi-1204/{still,vo,bgm-sfx,shotplan,naskah,peta}`; 520 MB) dan `peta/cliopatria.geojson.zip` (commit `b85ae90`, sha256 isi `b099e8dd5efb1e7572b3ad59f5b69e2229fcd1688a46aaaefcb45cd99eb6d8d9`; rilis lain menggambar border berbeda dan ditolak perakit). Keduanya diperiksa Code 16 Des: hash cocok, 133 still, 347 VO, 26 berkas BGM/SFX ada, 19 frame Blok 1 identik dengan acuan.
 
 ## Tahap 1 — rakit pohon aset
 ```
 cd engines/atlas-chronicle-1204/engine-block
-python tools/build_asset_tree.py --pack <paket-1204> --clio <cliopatria.geojson|.zip> --dest <ASSETS>
+python tools/build_asset_tree.py --pack <hasil ekstrak>/paket-produksi-1204 --clio <repo>/peta/cliopatria.geojson.zip --dest <ASSETS>
 ```
 `<ASSETS>` harus kosong. Sukses = `OK: asset tree complete` (exit 0). Exit 2 = daftar berkas hilang; hentikan dan laporkan daftarnya.
 
@@ -43,7 +43,7 @@ Engine tidak berubah. Per blok: tulis `data-shot/blokNN.json` dan `engine-block/
 - Tahap video/audio (encode, loudness −16 LUFS, BGM/SFX, prolog + Blok 1 jadi satu video): kode ffmpeg ada di engine tapi belum divalidasi.
 - Level war (`build_war18`): belum dibungkus.
 - Border duchy Prancis masih proksi dari departemen modern (galat 20–30 km), belum dicek ke Droysen. B1-19 memakai peta dunia lama.
-- Skrip perakit diuji dengan paket tiruan dari pohon kerja Code; paket-1204 asli belum diuji.
+- Skrip perakit sudah diuji dengan paket-1204 asli (dari RAR di repo) dan zip Cliopatria dari repo; render dingin dari cache kosong baru diuji untuk satu shot (B1-15).
 
 ## Laporan akhir (satu pesan)
 Commit repo yang dipakai, hasil tiga tahap (PASS/FAIL + baris yang gagal), waktu render dingin, daftar berkas yang hilang, dan semua penyimpangan dari perintah di atas.
