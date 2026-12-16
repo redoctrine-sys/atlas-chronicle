@@ -1,0 +1,57 @@
+"""Assemble the asset tree that block_engine.py reads (`--assets <dest>`), from this repo + the production pack + Cliopatria.
+One command, no manual copying:
+    python build_asset_tree.py --pack <paket-1204 dir> --clio <cliopatria.geojson or .zip> --dest <empty dir>
+Natural Earth coast files (public domain, 3.3 MB) are tracked in git: peta/ne_110m_land.geojson, peta/regional/ne_10m_land.zip.
+Repo part (copied from the episode folder, tracked in git): format/, shot_plan.json, data-shot/, peta/fonts, peta/regional, peta/<world map>, segmen-01/final-v36/builder-beku.
+Pack part (NOT in git, binary): <pack>/still/<kode>.*  (stills), <pack>/vo/<kode>.wav (voice-over), <pack>/bgm-sfx/ (music + sfx).
+Cliopatria (NOT in git, CC BY 4.0, Zenodo 13363121 / GitHub Seshat-Global-History-Databank/cliopatria): the engine was locked against the file with sha256 CLIO_SHA256.
+Terrarium DEM tiles are NOT assembled here: the engine downloads them into <cache>/terrarium on first render (needs internet; AWS open data, no key).
+Exit code 0 = every required file present and Cliopatria hash matches; 2 = something missing (list printed)."""
+import argparse, hashlib, io, json, os, shutil, sys, zipfile, glob
+CLIO_SHA256 = 'b099e8dd5efb1e7572b3ad59f5b69e2229fcd1688a46aaaefcb45cd99eb6d8d9'
+ap = argparse.ArgumentParser(); ap.add_argument('--pack', required=True); ap.add_argument('--clio', required=True); ap.add_argument('--dest', required=True)
+ap.add_argument('--block', type=int, default=1); ap.add_argument('--allow-clio-mismatch', action='store_true')
+a = ap.parse_args()
+ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))   # episode folder (engines/atlas-chronicle-1204)
+dest = a.dest
+if os.path.exists(dest) and os.listdir(dest): sys.exit('dest must be empty: ' + dest)
+os.makedirs(dest, exist_ok=True); missing = []
+def cp(rel):
+    s = os.path.join(ROOT, rel); d = os.path.join(dest, rel)
+    if not os.path.exists(s): missing.append('repo: ' + rel); return
+    os.makedirs(os.path.dirname(d), exist_ok=True)
+    shutil.copytree(s, d, dirs_exist_ok=True) if os.path.isdir(s) else shutil.copy2(s, d)
+for rel in ('format', 'shot_plan.json', 'data-shot', 'peta/fonts', 'peta/regional', 'peta/peta-dunia-1204-plain-v4-borderless.png', 'peta/ne_110m_land.geojson', 'segmen-01/final-v36/builder-beku'): cp(rel)
+# Cliopatria
+data = open(a.clio, 'rb').read()
+if a.clio.lower().endswith('.zip'):
+    z = zipfile.ZipFile(io.BytesIO(data)); n = [i for i in z.infolist() if i.filename.endswith('cliopatria.geojson')]
+    if not n: sys.exit('no cliopatria.geojson inside ' + a.clio)
+    data = z.read(n[0])
+h = hashlib.sha256(data).hexdigest()
+if h != CLIO_SHA256 and not a.allow_clio_mismatch: sys.exit('Cliopatria hash %s != locked %s (a different release draws different borders). --allow-clio-mismatch to override.' % (h, CLIO_SHA256))
+os.makedirs(os.path.join(dest, 'peta'), exist_ok=True); open(os.path.join(dest, 'peta', 'cliopatria.geojson'), 'wb').write(data)
+# pack: stills + VO + audio, placed at the paths the shot plan and the config expect
+plan = json.load(open(os.path.join(dest, 'shot_plan.json'), encoding='utf8'))
+blk = [b for b in plan['blok'] if b.get('blok_nomor') == a.block] or [plan['blok'][a.block - 1]]
+shots = blk[0]['shots']
+for s in shots:
+    k = s['kode']; f = (s.get('still') or {}).get('file')
+    if f:
+        hit = sorted(glob.glob(os.path.join(a.pack, 'still', k + '.*')))
+        if hit:
+            for d_ in (os.path.join(dest, 'still', os.path.basename(hit[0])), os.path.join(dest, f)):
+                os.makedirs(os.path.dirname(d_), exist_ok=True); shutil.copy2(hit[0], d_)
+        else: missing.append('pack: still/%s.* (shot_plan still %s)' % (k, f))
+    v = (s.get('vo') or {}).get('file')
+    if v:
+        hit = os.path.join(a.pack, 'vo', k + '.wav')
+        if os.path.exists(hit):
+            for d_ in (os.path.join(dest, 'vo', k + '.wav'), os.path.join(dest, v)):
+                os.makedirs(os.path.dirname(d_), exist_ok=True); shutil.copy2(hit, d_)
+        else: missing.append('pack: vo/%s.wav' % k)
+if os.path.isdir(os.path.join(a.pack, 'bgm-sfx')): shutil.copytree(os.path.join(a.pack, 'bgm-sfx'), os.path.join(dest, 'bgm-sfx'), dirs_exist_ok=True)
+else: missing.append('pack: bgm-sfx/')
+print('assets: dest=%s shots=%d cliopatria sha256=%s' % (dest, len(shots), h[:16]))
+if missing: print('MISSING (%d):' % len(missing)); [print('  ' + m) for m in missing]; sys.exit(2)
+print('OK: asset tree complete')
