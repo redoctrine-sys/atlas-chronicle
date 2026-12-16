@@ -456,6 +456,14 @@ PNL = dict(CFG.get('panel', {}))
 PNL = {**dict(w=560, h=315, x=24, margin_bottom=18, min_w=440, step_w=40, slot_margin_px=24, top_y=58, right_margin=24, mat=10,
               slots=['left-bottom', 'right-bottom', 'left-top', 'right-top']), **PNL}
 SLOT_REPORT = {}
+COMPASS = {**dict(box=[MW - 92, 8, MW - 10, 90], r=30, margin_top=0), **CFG.get('compass', {})}
+def draw_compass(d):
+    cx, cy = (COMPASS['box'][0] + COMPASS['box'][2]) // 2, (COMPASS['box'][1] + COMPASS['box'][3]) // 2 + 6; r = COMPASS['r']
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=INK + (200,), width=2, fill=(246, 239, 222, 150))
+    d.polygon([(cx, cy - r + 3), (cx - 7, cy), (cx + 7, cy)], fill=INK + (235,))          # north arrow
+    d.polygon([(cx, cy + r - 3), (cx - 7, cy), (cx + 7, cy)], fill=(246, 239, 222, 235), outline=INK + (235,))
+    d.line([cx - r + 4, cy, cx + r - 4, cy], fill=INK + (160,), width=1)
+    f = font(14, True); tw = d.textlength('N', font=f); d.text((cx - tw / 2, cy - r - 20), 'N', font=f, fill=INK + (255,))
 def _seg_pts(pts, step=8):
     out = []
     for (x0, y0), (x1, y1) in zip(pts[:-1], pts[1:]):
@@ -488,6 +496,7 @@ def event_boxes(si):
             x, y = screen_xy(*s_.get('forbid_at', (12.49, 41.89)), cam_, shift_); boxes.append((x - 24, y - 24, x + 24, y + 24))
         if s_.get('route_label'):
             x, y = screen_xy(s_['route_label']['lon'], s_['route_label']['lat'], cam_, shift_); boxes.append((x, y, x + 190, y + 28))
+    if FIX.get('compass'): boxes.append(tuple(COMPASS['box']))
     return [b for b in boxes if b[2] > 0 and b[0] < MW and b[3] > 0 and b[1] < MH]
 def slot_rect(name, w, h):
     mat = PNL['mat']
@@ -650,6 +659,7 @@ for i in _times:
         d=torn_rect(frame,lx-6,ly-6,306,MH-14-(ly-6))
         for k,txt in enumerate(s['legend']):
             d.text((lx+6,ly+k*26),txt,font=font(15),fill=INK+(255,))
+    if FIX.get('compass') and not s.get('card'): draw_compass(d)
     # tahun layar kiri atas
     yr=rows[si]['tahun_layar']; f=font(20,True); tw=d.textlength(yr,font=f)
     d=torn_rect(frame,16,14,int(tw+28),38,fill=(74,63,50))

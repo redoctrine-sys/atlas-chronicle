@@ -328,7 +328,8 @@
  },
  "fixes": {
   "panel_slots": true,
-  "legend_in_rail": true
+  "legend_in_rail": true,
+  "compass": true
  },
  "cinematography": {
   "drift_max_pct_per_s": 1.0,
@@ -411,7 +412,8 @@
       10
      ],
      "separate_from": "act curtain (max 4, 4 s each, own quota)",
-     "quota": "separate, number not yet fixed (open)"
+     "quota": "unlimited (Ridho 2026-12-16)",
+     "position": "set by the shot plan at the boundary between year ranges"
     }
    },
    "war_rules": {
@@ -598,6 +600,17 @@
   "rail_history_max": 6,
   "font_px": 11,
   "row_px": 17,
-  "gap_px": 4
+  "gap_px": 4,
+  "rail_behaviour": "rail list moves up; when full the topmost entry hides/disappears (Ridho 2026-12-16)"
+ },
+ "compass": {
+  "box": [
+   1028,
+   8,
+   1110,
+   90
+  ],
+  "r": 30,
+  "decision": "Ridho 2026-12-16: compass is used on the map; top-right of the map area, reserved as obstacle for still slots"
  }
 }
