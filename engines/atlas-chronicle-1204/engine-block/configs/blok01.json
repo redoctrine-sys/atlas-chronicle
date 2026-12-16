@@ -488,6 +488,33 @@
    "only_movement": true,
    "note": "Ridho 2026-12-16: region arrows only for travel/movement (route, envoy, fleet, army moving). Not for a call, plan, offer. Data flag movement:true per shot; QA gate fails otherwise.",
    "doc": "25.23"
+  },
+  "city_priority": {
+   "rank": [
+    "Constantinople",
+    "Rome",
+    "Paris",
+    "Jerusalem",
+    "Cairo",
+    "Venice",
+    "Damascus",
+    "Antioch",
+    "Genoa",
+    "Aleppo",
+    "Alexandria",
+    "Budapest",
+    "Athens",
+    "Marseille",
+    "Zara",
+    "Acre"
+   ],
+   "story_lite": [
+    "Cairo",
+    "Damascus",
+    "Antioch"
+   ],
+   "note": "Ridho 2026-12-16: city collision on region maps: importance first (capitals/big cities win, not data order); story cities that still lose draw dot + name without shield; event tag/shield/compass zones stay forbidden for cities.",
+   "doc": "25.26"
   }
  },
  "rail": {

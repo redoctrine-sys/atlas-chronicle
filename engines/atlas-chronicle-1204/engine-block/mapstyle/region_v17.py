@@ -11,6 +11,8 @@ ACTIVE_1204 = {'Byzantine Empire', 'Republic of Venice', 'Kingdom of Hungary', '
 STRAIT_1204 = [([(25.95, 39.95), (26.2, 40.06), (26.45, 40.2), (26.7, 40.35), (27.0, 40.43), (27.3, 40.5)], 4)]
 SMOOTH_DEG = 0.15   # cosmetic corner rounding of Cliopatria polygons (not a historical correction)
 BG_DENS = 0.26
+CITY_RANK = []   # city importance order (engine sets from config style.city_priority.rank)
+CITY_LITE = []   # story cities that may fall back to dot + name without shield
 VIS = [1.0, 1.0]   # visible share of the map canvas (engine: rail on the right, subtitle band below cover the rest)
 VASSAL_DENS = 0.35   # vassal of an event party: same colour family, below the event realm's 0.55   # background (non-event) realms: coloured, clearly below the event realms' 0.55 (Ridho 2026-12-16)
 GAIN = 0.34
@@ -72,15 +74,22 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
     if tidy:   # rule 25.13 priority: tag/shield zone > city > region label. Cities in conflict with a zone or an earlier city are not drawn; labels crossing a kept city are not drawn.
         ovb = lambda a, b: not (a[2] + 2 * S <= b[0] or b[2] + 2 * S <= a[0] or a[3] + 2 * S <= b[1] or b[3] + 2 * S <= a[1])
         kept = []; kb_ = []
-        for g_ in city_geo:
-            if any(ovb(g_[4], z) or ovb(g_[5], z) for z in avoid) or any(ovb(g_[4], z) or ovb(g_[5], z) for z in kb_): dropped.append((g_[0], 'city: conflict')); continue
+        rk = {n_.lower(): i for i, n_ in enumerate(CITY_RANK)}; lite = {n_.lower() for n_ in CITY_LITE}
+        for g_ in sorted(city_geo, key=lambda g: (rk.get(g[0].lower(), 999), city_geo.index(g))):   # importance first, then data order
+            if any(ovb(g_[4], z) or ovb(g_[5], z) for z in avoid): dropped.append((g_[0], 'city: event zone')); continue
+            if any(ovb(g_[4], z) or ovb(g_[5], z) for z in kb_):
+                if g_[0].lower() in lite and not any(ovb(g_[5], z) for z in kb_):   # story city that lost: dot + name only, no shield
+                    g_ = (g_[0], g_[1], g_[2], None, None, g_[5]); kept.append(g_); kb_.append(g_[5]); continue
+                dropped.append((g_[0], 'city: conflict')); continue
             kept.append(g_); kb_ += [g_[4], g_[5]]
         city_geo = kept
-        keep_l = [i for i, (b, gid) in enumerate(zip(lab_boxes, lab_gid)) if not any(ovb(grp_pre[gid], z) for z in kb_) and grp_pre[gid][0] >= 4 * S and grp_pre[gid][1] >= 4 * S and grp_pre[gid][2] <= W * VIS[0] - 4 * S and grp_pre[gid][3] <= H * VIS[1] - 4 * S]   # also: label cut by the frame edge = not drawn (no cut text)
+        keep_l = [i for i, (b, gid) in enumerate(zip(lab_boxes, lab_gid)) if not any(ovb(grp_pre[gid], z) for z in kb_) and not any(ovb(grp_pre[gid], z) for z in avoid) and grp_pre[gid][0] >= 4 * S and grp_pre[gid][1] >= 4 * S and grp_pre[gid][2] <= W * VIS[0] - 4 * S and grp_pre[gid][3] <= H * VIS[1] - 4 * S]   # also: label cut by the frame edge = not drawn (no cut text)
         for i in range(len(lab_gid)):
             if i not in keep_l and lab_gid[i] not in [lab_gid[j] for j in keep_l]: dropped.append((lab_gid[i].replace('|', ' '), 'label: crosses city or frame edge'))
         lab_paths = [lab_paths[i] for i in keep_l]; lab_boxes = [lab_boxes[i] for i in keep_l]; lab_gid = [lab_gid[i] for i in keep_l]
-    for g_ in city_geo: kbox(g_[4], 3 * S); kbox(g_[5], 3 * S)
+    for g_ in city_geo:
+        if g_[4] is not None: kbox(g_[4], 3 * S)
+        kbox(g_[5], 3 * S)
     pts = None
     if route:
         rx, ry = v.proj(np.array([p[0] for p in route]), np.array([p[1] for p in route]))
@@ -133,7 +142,7 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
     for pth, ln, f, tr in lab_paths: text_on_path(lay, pth, ln, f, (48, 36, 28, 255), track=tr)
     for n, x, y, ch, b_sh, b_tx in city_geo:
         d.ellipse([x - 3 * S, y - 3 * S, x + 3 * S, y + 3 * S], fill=GOLD, outline=(90, 60, 20, 255), width=S)
-        sx, sy = (b_sh[0] + b_sh[2]) / 2, (b_sh[1] + b_sh[3]) / 2; shield(d, sx, sy, 13 * S, 17 * S, tuple(int(c * 0.7) for c in city_col[n]), ch)
+        if b_sh is not None: sx, sy = (b_sh[0] + b_sh[2]) / 2, (b_sh[1] + b_sh[3]) / 2; shield(d, sx, sy, 13 * S, 17 * S, tuple(int(c * 0.7) for c in city_col[n]), ch)
         d.text((x + 9 * S, y), n, font=fc, fill=INK, anchor='lm', stroke_width=3 * S // 2, stroke_fill=PAPERC + (235,))
     if pts is not None:
         dashed(d, pts[:-6], 11 * S, 8 * S, BLUE + (255,), 3 * S)

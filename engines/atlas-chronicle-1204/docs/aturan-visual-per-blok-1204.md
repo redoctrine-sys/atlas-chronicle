@@ -1291,3 +1291,10 @@ Urutan prioritas bila berebut tempat (yang kalah tidak digambar, tidak ditumpuk)
 - Setiap baris legenda = simbol kecil + label pendek: kotak warna dengan warna dan opasitas asli (realm event 0,55; vasal 0,35), dua kotak pucat untuk realm lain (hanya taktis; region tanpa wash, baris ini dibuang), kotak bergaris untuk wilayah disengketakan, perisai kecil, garis putus-putus berkepala panah untuk rute, cincin+titik untuk tempat event.
 - Label disingkat agar muat di rail 160 px: Event realm, Its vassals, Other realms, Realm colour, Party shield, Disputed land, Route, Event place. Teks legenda dari data shot dipetakan ke jenis simbol lewat kata kunci.
 - Waktu tampil tetap 1,0–6,4 dtk, maks 4 baris. Config `legend.symbols`; gerbang QA gagal bila simbol dimatikan.
+
+### 25.26 Tabrakan kota di region (Ridho 16 Des: prioritas kepentingan + mode ringkas)
+- **Dicek:** kotak perisai (±16×20 px) dan kotak nama tiap kota, jarak minimum 2 px, terhadap zona tag event, perisai event, kompas, dan kota lain yang sudah lolos. Label wilayah yang menyentuh zona itu atau kota yang lolos dibuang, begitu juga label yang terpotong tepi yang terlihat (rail dan pita subtitle tidak dihitung).
+- **Prioritas:** zona event dan kompas selalu menang; antar kota menang yang lebih penting (`style.city_priority.rank`: ibu kota dan kota besar dulu), baru urutan data; label wilayah paling lemah.
+- **Mode ringkas:** kota tujuan cerita (`style.city_priority.story_lite`: Cairo, Damascus, Antioch) yang kalah dari kota lain tetap digambar sebagai titik + nama tanpa perisai. Kota di dalam zona event tetap dibuang (tidak boleh dimasuki).
+- **Catatan B1-01:** Antioch kini tampil; Cairo dan Damascus tetap terbuang karena masuk zona tag JERUSALEM. Pemecahannya geser kamera/tag, bukan melonggarkan zona.
+- Gerbang QA: aturan ini dijamin lewat konstruksi (kota di zona event tidak pernah digambar); tidak ada gerbang terpisah.
