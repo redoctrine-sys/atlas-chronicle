@@ -160,7 +160,17 @@
       31.3
      ]
     ]
-   ]
+   ],
+   "route_label": {
+    "text": "PLAN: STRIKE EGYPT",
+    "lon": 24,
+    "lat": 33.6,
+    "color": [
+     150,
+     60,
+     50
+    ]
+   }
   },
   {
    "kode": "B1-03",
@@ -773,6 +783,10 @@
    "legend": [
     "Arrow = sea route (Adriatic)",
     "Hatching = disputed / rebel city"
+   ],
+   "route_timing": [
+    0.6,
+    3.2
    ]
   },
   {
@@ -977,6 +991,10 @@
      ],
      "lion"
     ]
+   ],
+   "route_timing": [
+    0.2,
+    2.2
    ]
   },
   {

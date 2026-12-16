@@ -379,5 +379,139 @@
    ]
   },
   "source": "Kowalski/Muse advice relayed 2026-12-16; reference videos used for cinematography only"
+ },
+ "route_style": {
+  "sea": {
+   "color": [
+    190,
+    84,
+    44
+   ],
+   "width": 7,
+   "timing": [
+    0.6,
+    3.2
+   ]
+  },
+  "call": {
+   "color": [
+    160,
+    50,
+    40
+   ],
+   "width": 6,
+   "timing": [
+    0.4,
+    2.6
+   ]
+  },
+  "plan": {
+   "color": [
+    150,
+    60,
+    50
+   ],
+   "width": 6,
+   "timing": [
+    0.4,
+    2.6
+   ]
+  },
+  "land": {
+   "color": [
+    150,
+    60,
+    50
+   ],
+   "width": 6,
+   "timing": [
+    0.4,
+    2.6
+   ]
+  },
+  "raid": {
+   "color": [
+    150,
+    30,
+    30
+   ],
+   "width": 6,
+   "timing": [
+    0.4,
+    2.6
+   ]
+  },
+  "flight": {
+   "color": [
+    110,
+    110,
+    110
+   ],
+   "width": 6,
+   "timing": [
+    0.4,
+    2.6
+   ]
+  },
+  "envoy": {
+   "color": [
+    90,
+    90,
+    140
+   ],
+   "width": 6,
+   "timing": [
+    0.4,
+    2.6
+   ]
+  },
+  "tribute": {
+   "color": [
+    170,
+    130,
+    40
+   ],
+   "width": 6,
+   "timing": [
+    0.4,
+    2.6
+   ]
+  },
+  "return": {
+   "color": [
+    110,
+    90,
+    70
+   ],
+   "width": 6,
+   "timing": [
+    0.4,
+    2.6
+   ]
+  },
+  "march": {
+   "color": [
+    150,
+    60,
+    50
+   ],
+   "width": 6,
+   "timing": [
+    0.4,
+    2.6
+   ]
+  },
+  "_default": {
+   "color": [
+    150,
+    60,
+    50
+   ],
+   "width": 6,
+   "timing": [
+    0.4,
+    2.6
+   ]
+  }
  }
 }

@@ -492,37 +492,36 @@ for i in _times:
                 (a,0,cx0-a*(cx0+dx),0,a,cy0-a*(cy0+dy)),resample=Image.BILINEAR,fillcolor=(238,229,208))
             mp=Image.blend(warped,mp,smoother(min(max((lt-1.2)/0.4,0),1)))
         frame.paste(mp,(0,0)); d=ImageDraw.Draw(frame,'RGBA')
-        # rute
-        if s.get('route'):
-            kind,pts=s['route']
-            prog=smoother(min(max((lt-0.6)/3.2,0),1)) if kind=='sea' and si in (13,16) else smoother(min(max((lt-0.4)/2.6,0),1))
-            if si==16: prog=smoother(min(max((lt-0.2)/2.2,0),1))
-            col=VE if kind=='sea' else (160,50,40) if kind=='call' else (150,60,50)
-            draw_route(d,pts,cam,shift,prog,col,dashed=False,width=7 if kind=='sea' else 6)
-            if kind=='plan':
-                ex,ey=screen_xy(24,33.6,cam,shift)
-                lab=label('PLAN: STRIKE EGYPT',(150,60,50)); frame.paste(lab,(int(ex),int(ey)),lab); d=ImageDraw.Draw(frame,'RGBA')
+        # rute (one or several arrows; style/timing per kind from config route_style, per-shot override route_timing)
+        for _ri,(kind,pts) in enumerate(([s['route']] if s.get('route') else [])+list(s.get('routes',[]))):
+            RS=CFG['route_style'].get(kind,CFG['route_style']['_default']); rt=(s.get('route_timing') or RS['timing']) if _ri==0 else RS['timing']
+            prog=smoother(min(max((lt-rt[0])/rt[1],0),1))
+            col=tuple(RS['color'])
+            draw_route(d,pts,cam,shift,prog,col,dashed=False,width=RS['width'])
+        if s.get('route_label'):
+            RL=s['route_label']; ex,ey=screen_xy(RL['lon'],RL['lat'],cam,shift)
+            lab=label(RL['text'],tuple(RL['color'])); frame.paste(lab,(int(ex),int(ey)),lab); d=ImageDraw.Draw(frame,'RGBA')
         if s.get('gather'):
-            cx,cy=screen_xy(4.3,48.7,cam,shift)
+            cx,cy=screen_xy(*s.get('gather_to',(4.3,48.7)),cam,shift)
             for k,(lon,lat) in enumerate(s['gather']):
                 gx,gy=screen_xy(lon,lat,cam,shift); u=smoother(min(max((lt-0.4-k*0.35)/1.4,0),1))
                 x=gx+(cx-gx)*u*0.75; y=gy+(cy-gy)*u*0.75
                 d.ellipse([x-6,y-6,x+6,y+6],fill=(150,20,40,255),outline=CREAM+(255,),width=2)
         if s.get('cogs'):
-            for k,(lon,lat) in enumerate([(12.05,45.28),(12.55,45.30),(12.30,45.18)]):
+            for k,(lon,lat) in enumerate(s.get('cogs_at',[(12.05,45.28),(12.55,45.30),(12.30,45.18)])):
                 x,y=screen_xy(lon,lat,cam,shift)
                 d.polygon([(x-16,y+8),(x+16,y+8),(x+10,y+16),(x-10,y+16)],fill=(110,80,50,255),outline=INK+(255,))
                 d.line([x,y+8,x,y-20],fill=INK+(255,),width=3)
                 d.polygon([(x,y-20),(x+15,y-8),(x,y-2)],fill=CREAM+(255,),outline=INK+(255,))
         if s.get('siege'):
-            zx,zy=screen_xy(*ZARA,cam,shift)
+            zx,zy=screen_xy(*s.get('siege_at',ZARA),cam,shift)
             if lt>1.8:  # kepungan setengah lingkar dari laut (barat)
                 d.arc([zx-58,zy-58,zx+58,zy+58],start=95,end=265,fill=(150,20,40,255),width=7)
             if lt>3.4:  # X kontak saat fell
                 r=17; d.line([zx-r,zy-r,zx+r,zy+r],fill=(200,25,35,255),width=8)
                 d.line([zx-r,zy+r,zx+r,zy-r],fill=(200,25,35,255),width=8)
         if s.get('forbid'):
-            rx,ry=screen_xy(12.49,41.89,cam,shift)
+            rx,ry=screen_xy(*s.get('forbid_at',(12.49,41.89)),cam,shift)
             if lt>5.5:
                 d.ellipse([rx-20,ry-20,rx+20,ry+20],outline=(200,25,35,255),width=6)
                 d.line([rx-14,ry+14,rx+14,ry-14],fill=(200,25,35,255),width=6)
