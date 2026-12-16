@@ -1235,6 +1235,7 @@ Urutan prioritas bila berebut tempat (yang kalah tidak digambar, tidak ditumpuk)
 - Label wilayah dan kota yang kotaknya memotong perisai/tag tidak digambar.
 
 ### 25.17 Wilayah latar (bukan pihak event) dan legenda (Ridho 16 Des)
+> **Diganti untuk level region oleh §25.24 (Ridho 16 Des, "vassal tetap tipis"): wilayah tanpa event tidak diberi wash sama sekali; border, label kota, dan label wilayah tetap. Vasal pihak event tetap tipis. Wash latar 0,26 di bawah hanya berlaku di level taktis.**
 - Semua polity di tampilan diwarnai, termasuk yang tidak terlibat event (mis. HRE). Wilayah event: warna pihaknya, wash 0,55. Wilayah latar: **opasitas lebih rendah (0,28)** dan **warna beda dari semua pihak event di shot itu**: satu warna per penguasa dari palet latar (zaitun, mauve, emas, hijau, tanah liat, cokelat…), hanya yang jaraknya ≥120 (RGB) dari warna pihak aktif (`partition.recolor_background`). HRE tetap oker (176,138,72).
 - Polity yang mulai/berakhir dalam ±5 tahun dari snapshot ikut digambar bila tidak ada di tahun snapshot (HRE mulai 1202 di Cliopatria, snapshot Blok 1 = 1200): `style.near_year_tol`.
 - Legenda rail (1,0–6,4 dtk per shot, maks 3 baris) untuk level region/taktis: `Strong colour: realm in the event`, `Pale colour: other realms`, lalu satu dari perisai / arsiran / rute / cincin+tag.
@@ -1281,6 +1282,7 @@ Urutan prioritas bila berebut tempat (yang kalah tidak digambar, tidak ditumpuk)
 - Data: `movement: true` per shot yang punya `route/routes`; panah non-perjalanan dipindah ke `route_off` (tidak digambar). Config: `style.arrow_rule.only_movement`. Gerbang QA gagal bila ada panah tanpa `movement`.
 - Penerapan Blok 1: B1-01 (seruan Innocent III), B1-02 (rencana Mesir), B1-14 (tawaran Venesia) tanpa panah; B1-17 (armada ke Zara) tetap. B1-02 diputuskan Code, menunggu koreksi Ridho bila rencana dihitung gerak.
 
-### 25.24 Region: tanpa wash di luar event; perisai kota tidak boleh kosong (Ridho 16 Des)
+### 25.24 Region: tanpa wash di luar event; perisai kota tidak boleh kosong (Ridho 16 Des; vasal tetap tipis, dikonfirmasi)
 - Peta region: wilayah tanpa event **tidak diberi wash**; batas tetap digambar (putus-putus, lebih tegas karena tidak ada warna), label kota dan wilayah tetap. Vasal pihak event tetap pucat. Taktis tidak berubah. Config `style.background_realms.region_wash_dens: 0.0`.
 - Perisai kota selalu berisi emblem. Kit v18 hanya punya 4 charge (lis, singa, salib, garis): Hungaria `bars` (garis Arpad) dan Genoa `cross` (salib St George) sesuai sejarah; realm tanpa padanan (Ayyubiyah, Bizantium, HRE, Arles) memakai `bars` netral sebagai penanda sementara sampai Ridho menambah charge (elang, bulan sabit). Sebelumnya kosong karena `charge_by_polity` tidak memuat realm itu. Gerbang QA gagal bila ada perisai tanpa emblem (`style.shield.fallback_charge`).
+- Gerbang QA: gagal bila shot region memuat wash pada realm bukan-event/bukan-vasal, atau bila kepadatan wash latar region > 0 padahal aturan aktif.

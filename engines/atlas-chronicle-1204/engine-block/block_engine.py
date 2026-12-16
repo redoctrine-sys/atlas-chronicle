@@ -362,7 +362,7 @@ if TERR:
     TW,TH=int(R.W*(1+2*CFG.get('panel',{}).get('pan_margin',0.2))),int(R.H*(1+2*CFG.get('panel',{}).get('pan_margin',0.2)))
     V17=CFG.get('style',{}).get('terrarium_style','v17')=='v17'; KS=(MW*2)/R.W if V17 else 1.0   # v17 drawer renders at the mockup's 2x supersample; engine works at R.W (1.5x)
     TM.setup(int(TW*KS),int(TH*KS),os.path.join(args.cache or BASE,'terrarium'),os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','fonts') if V17 else f'{BASE}/peta/fonts',2 if V17 else 1)
-SHIELD_BLANK={}; EDGE_AA=[None]; LABEL_LOG={}; PIN_LOG={}
+SHIELD_BLANK={}; REGION_WASH_BAD={}; EDGE_AA=[None]; LABEL_LOG={}; PIN_LOG={}
 if not TERR: V17=False
 CHARGES={**dict(france='lis',angevin='lions',england='lions',papal='cross',venice='cross',byzantine='bars',jerusalem='cross'),**CFG.get('style',{}).get('shield',{}).get('charge_by_polity',{})}
 TERR_STYLE=CFG.get('style',{}).get('terrarium_style','v17')   # v17 = locked mockup (Ridho 2026-12-16); v3 = Blok 1 v3 compositing on Terrarium land/relief
@@ -452,6 +452,7 @@ for si,s in enumerate(SHOTS):
             RR=TV.render_tactical(_v,clio_dicts_for(shot_year(si)),_act,auto_labels=_auto,cities=_cits,grey=_grey,seeds=TERR_SEEDS,avoid=_avoid,inside=_inside)
         else:
             RR=RV.render_region(_v,clio_dicts_for(shot_year(si)),_act,TERR_SEEDS+[(28.0,40.75)],[],[],{},strait=(RV.STRAIT_1204 if shot_level(s)=='region' else None),grey=_grey,auto_labels=_auto,city_fn=_cityfn,avoid=_avoid,inside=_inside)
+        REGION_WASH_BAD[si]=[w_['name'] for w_ in RR['wash'] if w_['name'] not in _act and not w_.get('vassal_event') and w_.get('dens',0)>0.001]
         _img=RR['img']; _land=RR['land']; _wash=RR['wash']
         _dg=lambda geom:_info.hatch(_v,geom,_land,spacing=5,width=1.6)
         if s.get('hatch')=='syria':
@@ -1035,6 +1036,10 @@ def run_gates():
             if (_s.get('route') or _s.get('routes')) and not _s.get('movement'): fails.append(f"{_s['kode']}: arrow drawn but shot is not a movement (set movement:true or remove the route)")
     for _k,_lst in sorted(SHIELD_BLANK.items()):   # Ridho 2026-12-16: no blank shield on the map
         if _lst and _k is not None: fails.append(f"{rows[_k]['kode']}: blank shield (no emblem) on {sorted(set(_lst))}")
+    if CFG.get('style',{}).get('background_realms',{}).get('region_wash_dens')==0:   # Ridho 2026-12-16: region = no wash outside the event
+        if RV.BG_DENS>0: fails.append('region: background wash density > 0 but rule says none')
+        for _k,_l in sorted(REGION_WASH_BAD.items()):
+            if _l: fails.append(f"{rows[_k]['kode']}: wash on non-event realms {sorted(_l)[:5]}")
     for k,lg in sorted(LABEL_LOG.items()):
         kode=rows[k]['kode']; t=table.setdefault(kode,{})
         for nm,d_ in lg.items():
