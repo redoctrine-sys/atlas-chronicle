@@ -1203,3 +1203,28 @@ Level dipilih dari **lebar tampilan** shot (km di lintang tengah = `cam[2] × 11
 - Label dasar yang jatuh ke zona tag/leader sebuah pin tidak digambar (`avoid`); sungai taktis hanya yang melintasi ≥ 2,6° tampilan (mockup 450 km hanya Seine/Marne).
 - Data border/warna polity tetap lapisan yang bisa diganti (koreksi tingkat duchy Shepherd 1911 / Droysen 1886 nanti): penggambar menerima daftar `clio` per tahun, tidak membaca file border sendiri.
 - Ambang di `configs/blokNN.json` → `style.level_rule` (`region_min_km`, `war_max_km`); satu sumber kebenaran dengan tabel ini.
+
+### 25.13 Aturan pelabelan (Ridho 16 Des)
+Tiga jenis teks di peta, masing-masing satu perlakuan:
+| Jenis | Tampilan | Tepi sobek |
+|---|---|---|
+| Label wilayah dan kota (baked di peta) | teks Alegreya SC + halo kertas, melengkung (region) / lurus (taktis); nama polity ditaruh di titik terdalam poligon, mengecil sampai muat (min 10 px); kota: titik + nama, ibu kota bintang | **tidak** |
+| Nama perisai (kota/pihak event) | teks biasa + halo kertas di bawah perisai | **tidak** |
+| Tag event (nama pin) | pelat kertas + bar warna pihak | **ya** |
+Urutan prioritas bila berebut tempat (yang kalah tidak digambar, tidak ditumpuk): tag event > perisai + namanya > kota > label wilayah.
+- Label wilayah tidak digambar bila kotaknya memotong zona tag pin (lebar tag dari panjang nama di sisinya + 36 px sisi lain), zona perisai + nama, kota, atau label lain yang sudah ditempatkan.
+- Satu nama satu kali: nama polity yang sedang jadi tag event tidak dibuat label wilayah.
+- Label yang tertutup still pada slotnya ikut pemilihan slot (`baked_boxes`) dan memudar bersama lapisan nama; tidak boleh tersisa potongan huruf.
+- Gate: 0 pasang label bertumpuk (`overlaps`), 0 label terpotong tepi peta/kartu, 0 label di bawah tag/perisai. **Status implementasi:** zona tag/perisai, tabrakan antar label, plat perisai tanpa sobek, dan satu-nama-sekali sudah jalan; pemudaran label per slot still dan gate otomatis label-di-bawah-tag belum (dikerjakan bersama gerbang QA penuh).
+
+### 25.14 Aturan tepi kertas sobek (Ridho 16 Des; memperjelas §24.6)
+**Sobek** = objek yang melayang di atas peta dan digambar utuh di lapisan UI: still beserta matnya, chip tahun, tag event, kartu fakta/data sheet di peta, legenda bila melayang di peta (war: kanan bawah).
+**Lurus** = apa pun yang menempel/berdok atau bagian peta: bingkai peta, rail kanan beserta entri dan legendanya, bilah takarir/subtitle, kompas, bar skala, judul/kartu tanggal level taktis-war, label baked, nama perisai, kota, garis rute dan border.
+- Gaya sobek satu macam (simpangan 3–6 px, sudut ≈6, garis tepi 2 px); tidak ada elemen kedua dengan gaya tepi lain.
+- Dilarang kertas sobek menutup isi peta sebagai tambalan; sobek hanya pada objek yang punya isi sendiri.
+
+### 25.15 Border dan warna wilayah (Ridho 16 Des: belum rapi, bertumpuk)
+- Polity Cliopatria saling menumpuk (county di dalam poligon rajanya). Sebelum digambar daftar polity dibuat **terpisah-pisah**: yang lebih kecil menang atas wilayahnya, yang besar hanya sisanya (`mapstyle/partition.py::tidy_washes`). Tidak ada warna ganda/gelap karena penjumlahan wash.
+- Setiap ruas border digambar **sekali**: ruas yang berbatasan dengan polity aktif = garis penuh gelap (warna polity ×0,45), selain itu putus-putus sepia (`edge_lines`). Tidak ada dua garis berimpit dengan fase putus berbeda.
+- Berlaku di region dan taktis; sumber border tetap daftar `clio` per tahun yang bisa diganti (koreksi duchy nanti).
+- Acceptance mockup region memakai `tidy=False` supaya tetap sama dengan `region_1204.jpg`; mesin memakai `tidy=True`.

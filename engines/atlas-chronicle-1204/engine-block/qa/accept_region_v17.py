@@ -13,7 +13,7 @@ cities = [('Paris',2.3522,48.8566,'lis'),('London',-0.12,51.5,'lions'),('Rome',1
 city_col = {'Paris':pal('Kingdom of France'),'London':pal('Angevin'),'Rome':pal('Papal'),'Venice':pal('Venice'),'Constantinople':pal('Byzantine'),'Cairo':pal('Ayyubid'),
             'Jerusalem':pal('Jerusalem'),'Damascus':pal('Zengid'),'Marrakesh':pal('Almohad')}
 route = [(12.33,45.40),(12.9,45.1),(13.5,44.75),(14.3,44.4),(14.75,44.1),(15.6,43.5),(17.8,42.2),(19.2,40.4),(19.5,39.2),(20.0,37.7),(21.2,36.2),(22.6,35.6),(24.3,36.6),(25.6,38.9),(25.95,39.95),(26.2,40.06),(26.7,40.35),(27.3,40.5),(27.9,40.7),(28.6,40.85)]
-R_ = RV.render_region(v, clio, RV.ACTIVE_1204, views.SEEDS_REG + [(28.0, 40.75)], labels, cities, city_col, route=route, strait=RV.STRAIT_1204)
+R_ = RV.render_region(v, clio, RV.ACTIVE_1204, views.SEEDS_REG + [(28.0, 40.75)], labels, cities, city_col, route=route, strait=RV.STRAIT_1204, tidy=False)
 img = R_['img']; land = R_['land']
 nm = normandy_geom(); hm, _m = hatch(v, nm, land, spacing=5, width=1.6); img = apply_alpha(img, hm, (128, 38, 48))
 L = R_['finish'](img); L.alpha_composite(R_['names']); dl = ImageDraw.Draw(L)

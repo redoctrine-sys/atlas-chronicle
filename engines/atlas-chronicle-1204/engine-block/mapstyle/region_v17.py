@@ -11,10 +11,11 @@ ACTIVE_1204 = {'Byzantine Empire', 'Republic of Venice', 'Kingdom of Hungary', '
 STRAIT_1204 = [([(25.95, 39.95), (26.2, 40.06), (26.45, 40.2), (26.7, 40.35), (27.0, 40.43), (27.3, 40.5)], 4)]
 GAIN = 0.34
 
-def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, strait=None, grey=(), hide_names=(), auto_labels=(), city_fn=None, avoid=()):
+def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, strait=None, grey=(), hide_names=(), auto_labels=(), city_fn=None, avoid=(), tidy=True):
     """v: mapstyle View. clio: list of dict(name, member, geom). labels: [(text 'A|B', lon, lat, size, track)].
     cities: [(name, lon, lat, charge)]. city_col: {name: rgb}. Returns dict(base=RGBA, names=RGBA, boxes=..., land=bool, wash=..., metrics)."""
     wash = build_washes(v, clio)
+    if tidy: from partition import tidy_washes; wash = tidy_washes(wash)
     for w in wash:
         w['dens'] = 0.55 if w['name'] in active else 0.20     # user: inactive was too faint, active a bit stronger
         if w['name'] in grey: w['color'] = (120, 118, 112)
@@ -81,7 +82,14 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
             edge = (p[:, 0] < 4 * S) | (p[:, 0] > W - 4 * S) | (p[:, 1] < 4 * S) | (p[:, 1] > H - 4 * S)
             dashed(rd, p[~edge][::2] if (~edge).sum() > 20 else p, 26 * S, 8 * S, (104, 124, 132, al), max(1, S))
     bl_in = Image.new('RGBA', (W, H), (0, 0, 0, 0)); bi = ImageDraw.Draw(bl_in); bl_ac = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ba = ImageDraw.Draw(bl_ac)
-    for w in wash:
+    if tidy:   # each border segment once (partition.edge_lines)
+        from partition import edge_lines
+        act_l, ina_l = edge_lines(v, wash, active)
+        for w, ring in act_l:
+            dark = tuple(int(c * 0.45) for c in w['color']); ba.line([tuple(p) for p in ring], fill=dark + (255,), width=int(1.0 * S), joint='curve')
+        for w, ring in ina_l: dashed(bi, ring, 2 * S, 6 * S, (112, 72, 58, 255), max(1, int(0.9 * S)))
+    else:
+      for w in wash:
         for ring in rings_px(v, w['geom']):
             if w['name'] in active:
                 dark = tuple(int(c * 0.45) for c in w['color']); ba.line([tuple(p) for p in ring], fill=dark + (255,), width=int(1.0 * S), joint='curve')

@@ -328,7 +328,11 @@
    ],
    "note": "Ridho 2026-12-16"
   },
-  "level_rule": {"region_min_km": 1500, "war_max_km": 150, "note": "view width km at centre latitude; region = wide Mediterranean-class only, France/Normandia zoom = tactical, battle = war (docs 25.12)"},
+  "level_rule": {
+   "region_min_km": 1500,
+   "war_max_km": 150,
+   "note": "view width km at centre latitude; region = wide Mediterranean-class only, France/Normandia zoom = tactical, battle = war (docs 25.12)"
+  },
   "map_drawer": {
    "region": "mapstyle/region_v17.py (wraps build_region16.py)",
    "tactical": "mapstyle/tactical_v17.py (wraps build_tactical16.py)",
@@ -339,6 +343,65 @@
     "map_mean_abs_diff": 0.39,
     "pct_px_diff_gt12": 0.0125
    }
+  },
+  "labeling": {
+   "baked": {
+    "font": "Alegreya SC",
+    "halo": "paper",
+    "torn": false,
+    "min_px": 10,
+    "avoid": [
+     "event_tag_zone",
+     "shield+caption",
+     "cities",
+     "placed_labels"
+    ],
+    "one_name_once": true
+   },
+   "shield_caption": {
+    "plain_text_halo": true,
+    "torn": false
+   },
+   "event_tag": {
+    "torn": true
+   },
+   "priority": [
+    "event_tag",
+    "shield",
+    "city",
+    "region_label"
+   ],
+   "doc": "25.13"
+  },
+  "torn_edge": {
+   "torn": [
+    "still+mat",
+    "year_chip",
+    "event_tag",
+    "fact_card/data_sheet",
+    "floating_legend"
+   ],
+   "straight": [
+    "map_frame",
+    "rail+entries+rail_legend",
+    "caption_bar",
+    "compass",
+    "scale_bar",
+    "title/date_card(tactical,war)",
+    "baked_labels",
+    "shield_caption",
+    "routes",
+    "borders"
+   ],
+   "doc": "25.14"
+  },
+  "polity_tidy": {
+   "partition": "smaller_polity_wins",
+   "edges_once": true,
+   "active_edge": "solid dark, polity colour x0.45",
+   "other_edge": "dashed sepia",
+   "module": "mapstyle/partition.py",
+   "doc": "25.15"
   }
  },
  "rail": {

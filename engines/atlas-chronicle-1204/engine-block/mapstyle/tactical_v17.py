@@ -16,16 +16,31 @@ def _calib():
         CALIB = json.load(open(os.path.join(HERE, 'calib.json')))['tactical']
     return CALIB
 
-def render_tactical(v, clio, active, labels=(), cities=(), grey=(), auto_labels=(), city_col=None, hatch_geom=None, rivers_on=True, trees_on=True, seeds=None, avoid=()):
+def render_tactical(v, clio, active, labels=(), cities=(), grey=(), auto_labels=(), city_col=None, hatch_geom=None, rivers_on=True, trees_on=True, seeds=None, avoid=(), tidy=True):
     """labels: [(text, lon, lat, size, track)] fixed; auto_labels: [(text, geom, two_line)] placed by pole of inaccessibility (info.label_fit);
     cities: [(name, lon, lat, kind)] kind 'star' (capital) / 'dot'; hatch_geom: disputed land (shapely) drawn with the mockup hatch."""
     CAL = _calib()
     wash = build_washes(v, clio)
+    if tidy: from partition import tidy_washes; wash = tidy_washes(wash)
     for w in wash:
         w['dens'] = 0.55 if w['name'] in active else 0.20      # same wash rule as region (Ridho 2026-12-15)
         if w['name'] in grey: w['color'] = (120, 118, 112)
     img, land, rel, fac = render_base(v, seeds or SEEDS_DEFAULT, wash, gain=CAL['gain'], palette='beige', dL=CAL['dL'], cs=CAL['cs'], tint=0.4, sea=(241, 236, 225))
-    img = border_lines(v, wash, land, img, col=(112, 72, 58), width=1.2, alpha=0.4)
+    if tidy:   # each border segment once: active solid (dark tone of the polity), others dashed sepia
+        from partition import edge_lines
+        act_l, ina_l = edge_lines(v, wash, active)
+        bl = Image.new('RGBA', (W, H), (0, 0, 0, 0)); bd = ImageDraw.Draw(bl)
+        for w, ring in ina_l: dashed(bd, ring, 9 * S, 6 * S, (112, 72, 58, 255), max(1, int(1.2 * S)))
+        a_in = np.asarray(bl.getchannel('A'), np.float32) / 255 * 0.4
+        bl2 = Image.new('RGBA', (W, H), (0, 0, 0, 0)); bd2 = ImageDraw.Draw(bl2)
+        for w, ring in act_l: bd2.line([tuple(p) for p in ring], fill=tuple(int(c * 0.45) for c in w['color']) + (255,), width=int(1.4 * S), joint='curve')
+        lm = cv2.dilate(land.astype(np.uint8), np.ones((5, 5), np.uint8)).astype(np.float32)
+        a2 = np.asarray(bl2.getchannel('A'), np.float32) / 255 * 0.7 * lm; c2 = np.asarray(bl2.convert('RGB'), np.float32)
+        a_in = a_in * lm
+        for a_ in (a_in, a2): a_[:3 * S, :] = 0; a_[-3 * S:, :] = 0; a_[:, :3 * S] = 0; a_[:, -3 * S:] = 0
+        img = apply_alpha(img, a_in, (112, 72, 58)); img = img * (1 - a2[..., None]) + c2 * a2[..., None]
+    else:
+        img = border_lines(v, wash, land, img, col=(112, 72, 58), width=1.2, alpha=0.4)
     if hatch_geom is not None and not hatch_geom.is_empty:
         hm, mm = hatch(v, hatch_geom, land, spacing=6, width=1.8); img = apply_alpha(img, hm, (128, 38, 48))
     P = lambda lo, la: tuple(float(a) for a in v.proj(lo, la)); F = lambda t: t * S

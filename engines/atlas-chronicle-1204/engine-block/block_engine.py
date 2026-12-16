@@ -350,7 +350,7 @@ import hashlib as _hl
 PAN_P = CFG.get('panel', {}).get('pan_margin', 0.2)
 def _cache_key(si):
     src = open(os.path.join(BASE, IN['regional_module'] if IN.get('regional_module') else 'peta/regional/render_peta_regional_uji90.py'), 'rb').read() if True else b''
-    return _hl.md5(json.dumps([SHOTS[si], shot_year(si), R.W, R.H, 'v3', PAN_P if (FIX.get('still_pan') and si in stills) else 0, bool(FIX.get('terrarium')) and not args.legacy_compat, 'terr5', 'v17draw2', LVL_RULE], sort_keys=True, default=str).encode() + src + open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','region_v17.py'),'rb').read()+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','tactical_v17.py'),'rb').read()).hexdigest()[:16]
+    return _hl.md5(json.dumps([SHOTS[si], shot_year(si), R.W, R.H, 'v3', PAN_P if (FIX.get('still_pan') and si in stills) else 0, bool(FIX.get('terrarium')) and not args.legacy_compat, 'terr5', 'v17draw3', LVL_RULE], sort_keys=True, default=str).encode() + src + open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','region_v17.py'),'rb').read()+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','tactical_v17.py'),'rb').read()).hexdigest()[:16]
 _ONLY=set(filter(None,os.environ.get('ONLY_SHOTS','').split(',')))   # debug: build variants only for these shot codes (others = blank placeholders)
 for si,s in enumerate(SHOTS):
     if _ONLY and rows[si]['kode'] not in _ONLY:
@@ -386,7 +386,14 @@ for si,s in enumerate(SHOTS):
         from shapely.geometry import Point as _Pt, box as _bx
         _v=fr.v; _pins={p[0] for p in s.get('pins',[])}; _act=set(s.get('act',[])); _grey=set(s.get('grey',()))
         _kz=1.0/fr.k; _fx=R.W/1280.0   # render px per working px; engine px per 1280-frame px
-        _avoid=[((_px-190*_fx)*_kz,(_py-45*_fx)*_kz,(_px+190*_fx)*_kz,(_py+30*_fx)*_kz) for _px,_py in (fr.p1(p_[1],p_[2]) for p_ in s.get('pins',[]))]   # event tag / leader zone around each pin: baked labels keep out
+        _avoid=[]
+        for _n_,_lo_,_la_,_c_,_sd_ in s.get('pins',[]):   # event tag zone: tag width from name, on its side + 36 px the other side; baked labels keep out
+            _px,_py=fr.p1(_lo_,_la_); _tw=(len(_n_)*9+34)*_fx
+            _x0,_x1=(_px-36*_fx,_px+_tw) if _sd_=='r' else (_px-_tw,_px+36*_fx)
+            _avoid.append((_x0*_kz,(_py-34*_fx)*_kz,_x1*_kz,(_py+30*_fx)*_kz))
+        for _n_,_lo_,_la_,_c_,_e_ in s.get('shields',[]):   # shield + its caption
+            _px,_py=fr.p1(_lo_,_la_); _tw=max(len(_n_)*8+12,40)*_fx/2
+            _avoid.append(((_px-_tw)*_kz,(_py-26*_fx)*_kz,(_px+_tw)*_kz,(_py+44*_fx)*_kz))
         _w0=_info.build_washes(_v,clio_dicts_for(shot_year(si)))
         _auto=[]
         for _w in sorted(_w0,key=lambda w:-w['geom'].area):
@@ -833,8 +840,7 @@ for i in _times:
                 paste_fade(frame,sh,x-17,y-21,u,0.7+0.3*u)
                 d=ImageDraw.Draw(frame,'RGBA'); f=(map_font(14,True) if FIX.get('font_unify') else font(12,True)); tw=d.textlength(nama,font=f)
                 if u>0:
-                    d=torn_rect(frame,int(x-tw/2-5),int(y+22),int(tw+10),18)
-                    d.text((x-tw/2,y+24),nama,font=f,fill=INK+(int(255*u),))
+                    d.text((x-tw/2,y+24),nama,font=f,fill=INK+(int(255*u),),stroke_width=3,stroke_fill=PAPER+(int(235*u),))   # rule 25.13: shield caption = plain text + paper halo, no torn plate (plates only for event tags)
         # pin + label sobek di samping pin (tidak menutupi lokasi)
         _obst=[]; _placed=[]
         if FIX.get('label_collision'):
