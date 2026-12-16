@@ -41,6 +41,8 @@ Proposed design once unblocked: `engine-block/block_engine.py` + `configs/blok01
 * Data review of data-shot (Muse, 0d48d2d): `qa/report/data_review.json` (0 errors, 180 warnings: 33 undefined cards, 23 hatch regions, 24 new route kinds, 64+11 act/grey without Cliopatria polygon, 13 panel=still without still file, 6 pins / 3 routes outside view). `qa/report/uncertain_shots_vo_caption.json`: 108 uncertain shots, none with exact-location wording (Skipper accepted approximate pins/routes).
 * engine-block (WIP, not yet verified): `engine-block/block_engine.py` + `configs/blok01.json` (+ cinematography block) + `data-shot/blok01.json`; equivalence vs render_blok01_v5 pending (reference needs ne_10m_land.zip; SR_50M relief missing => compared without relief).
 
+* Skipper verdict on r4 (relayed by Kowalski): only SFX and BGM lacking, raise slightly. r5 = r4 picture + remix: BGM volume 0.10 -> 0.14, 33 SFX cues from engine events (`audio.sfx.rules`: zoom-peta on camera moves, pin-konstantinopel row 1, marker-titik on labels, slap-panel on stills, rel-tick on row change). Two-pass loudnorm keeps -16.2 LUFS, TP -1.9 dBTP, LRA 4.6. New flag `--remix` (audio only, reuses prolog-silent.mp4). Video: `qa/video/prolog-final-r5.mp4` (r4 removed).
+
 ## Next steps
 1. Rebase on origin/claude/map-collage-events (fe70ea0), use real `peta/mask-prolog-20261214/` (16 masks now in repo); re-run equivalence + final render.
 2. Camera redesign for prolog to meet the rate gates (pan <=10 %/s, zoom <=0.15 log/s, one big move per beat, still 1.5 s after labels) — compare old vs new on one block, rate with numbers.

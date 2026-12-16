@@ -1035,14 +1035,51 @@
  "audio": {
   "bgm": "bgm-sfx/1204_bgm02_the-pyre.mp3",
   "bgm_ss": 4,
-  "bgm_volume": 0.1,
+  "bgm_volume": 0.14,
   "bgm_fade": 1.2,
   "loudnorm": {
    "I": -16,
    "TP": -2,
    "LRA": 11
   },
-  "limiter": 0.79
+  "limiter": 0.79,
+  "sfx": {
+   "dir": "bgm-sfx",
+   "prefix": "1204_sfx_",
+   "rules": [
+    {
+     "event": "camera_move",
+     "asset": "zoom-peta",
+     "gain_db": -17,
+     "intro_t": 0.3
+    },
+    {
+     "event": "label_in_row",
+     "row": 1,
+     "asset": "pin-konstantinopel",
+     "gain_db": -15
+    },
+    {
+     "event": "labels_in",
+     "asset": "marker-titik",
+     "gain_db": -19,
+     "skip_rows": [
+      1
+     ]
+    },
+    {
+     "event": "panel_in",
+     "asset": "slap-panel",
+     "gain_db": -14
+    },
+    {
+     "event": "row_change",
+     "asset": "rel-tick",
+     "gain_db": -24
+    }
+   ],
+   "note": "Skipper verdict on prolog r4: SFX and BGM too quiet -> sfx added, bgm 0.10 -> 0.14; total stays -16 LUFS via two-pass loudnorm"
+  }
  },
  "label_style": {
   "font_px": 15,

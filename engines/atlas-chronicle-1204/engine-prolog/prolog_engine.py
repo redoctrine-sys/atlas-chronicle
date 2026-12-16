@@ -30,7 +30,7 @@ ap.add_argument('--fix-set', default='', help='comma list: only these fixes ON (
 ap.add_argument('--seed-mode', default='', help='override label seed: crc32 | python_hash (QA equivalence only)')
 ap.add_argument('--panel-size', default='', help='WxH override of config panel size (QA: 440x248 reproduces v3)')
 ap.add_argument('--set', action='append', default=[], help='config override a.b.c=<json> (QA, e.g. before/after styles)')
-ap.add_argument('--no-video', action='store_true'); ap.add_argument('--report', default='')
+ap.add_argument('--no-video', action='store_true'); ap.add_argument('--remix', action='store_true', help='audio only: reuse <out>/prolog-silent.mp4, do not render frames'); ap.add_argument('--report', default='')
 args = ap.parse_args()
 CFG = json.load(open(args.config, encoding='utf8'))
 for kv in args.set:
@@ -399,7 +399,7 @@ if args.sheet_frames: sel |= {int(round(s * FPS)) for s in sheet_times}
 EV = CFG['timing']['events']; RB = CFG['timing']['row_blend']
 RAIL = CFG['rail']; CAPT = CFG['captions']
 proc = None
-if not sel and not args.no_video:
+if not sel and not args.no_video and not args.remix:
     silent = os.path.join(OUT, 'prolog-silent.mp4')
     proc = subprocess.Popen(['ffmpeg', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-an', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '17', '-preset', 'veryfast', silent],
                             stdin=subprocess.PIPE, stderr=subprocess.DEVNULL)
@@ -544,7 +544,7 @@ def render_frame(i):
                 tw = d.textlength(ln, font=f3); d.text(((MW - tw) / 2, y), ln, font=f3, fill=(255, 250, 235, 255)); y += 28
     return frame
 
-todo = sorted(sel) if sel else range(N)
+todo = [] if args.remix else sorted(sel) if sel else range(N)
 for i in todo:
     fr = render_frame(i)
     if sel: fr.save(os.path.join(OUT, 'f%05d.png' % i))
@@ -568,8 +568,24 @@ if args.audio and not sel:
         inputs += ['-i', VOF[idx]]; ms = int(r['offset_lokal_dtk'] * 1000)
         filters.append(f"[{idx + 1}:a]aresample=48000,pan=stereo|c0=c0|c1=c0,adelay={ms}:all=1[vo{idx}]"); labels.append(f"[vo{idx}]")
     inputs += ['-ss', str(AU['bgm_ss']), '-i', P(AU['bgm'])]
+    # SFX cues derived from engine events (config audio.sfx.rules); gains in dB relative to the file
+    SF = AU.get('sfx', {}); sfx_ev = []
+    if SF:
+        for rule in SF['rules']:
+            ev = rule['event']; ts = []
+            if ev == 'camera_move': ts = ([rule.get('intro_t', 0.3)] if INTRO_T else []) + [starts[k] + m['delay'] for k, m in MV.items()]
+            elif ev == 'panel_in': ts = [starts[k] + panel_times(k)[0] for k in panels]
+            elif ev == 'labels_in': ts = [starts[k] + label_delay_row(k) for k in range(NR) if CFG['labels'][k] and k not in rule.get('skip_rows', [])]
+            elif ev == 'label_in_row': ts = [starts[rule['row']] + label_delay_row(rule['row'])]
+            elif ev == 'row_change': ts = [starts[k] for k in range(1, NR)]
+            for t_ in ts: sfx_ev.append((t_ + rule.get('offset_s', 0), rule['asset'], rule['gain_db']))
+        sfx_ev = [e for e in sfx_ev if e[0] < DUR - 0.2]
+        for k_, (t_, a_, g_) in enumerate(sfx_ev):
+            inputs += ['-i', P(os.path.join(SF['dir'], SF['prefix'] + a_ + '.wav'))]
+            filters.append(f"[{NR + 2 + k_}:a]aresample=48000,pan=stereo|c0=c0|c1=c0,volume={g_}dB,adelay={int(t_ * 1000)}:all=1[sx{k_}]"); labels.append(f"[sx{k_}]")
+        print('sfx cues:', len(sfx_ev), [(round(t_, 1), a_) for t_, a_, _ in sfx_ev][:12])
     filters.append(f"[{NR + 1}:a]aresample=48000,volume={AU['bgm_volume']},afade=t=in:st=0:d={AU['bgm_fade']},afade=t=out:st={DUR - AU['bgm_fade']:.2f}:d={AU['bgm_fade']}[bgm]"); labels.append('[bgm]')
-    mix = ''.join(labels) + f"amix=inputs={NR + 1}:duration=longest:normalize=0,apad,atrim=0:{DUR:.3f}"; ln0 = AU['loudnorm']
+    mix = ''.join(labels) + f"amix=inputs={len(labels)}:duration=longest:normalize=0,apad,atrim=0:{DUR:.3f}"; ln0 = AU['loudnorm']
     silent = os.path.join(OUT, 'prolog-silent.mp4'); p1 = os.path.join(OUT, 'pass1.mp4')
     res = subprocess.run(['ffmpeg', '-y', '-i', silent] + inputs + ['-filter_complex', ';'.join(filters + [mix + f",loudnorm=I={ln0['I']}:TP={ln0['TP']}:LRA={ln0['LRA']}:print_format=json[a]"]), '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-t', f'{DUR:.3f}', p1], capture_output=True, text=True)
     m = re.search(r'\{\s*"input_i".*?\}', res.stderr, re.S); meas = json.loads(m.group(0)) if m else {}
