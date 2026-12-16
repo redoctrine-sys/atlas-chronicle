@@ -476,7 +476,8 @@ def render_frame(i):
             def label(k=k, l=l, sx=sx, sy=sy, r=r, col=col, age=age):
                 lab = get_label(l['text'], col); pop = smoother(clamp01(age / LS.get('pop_s', 0.35))) if li else 1.0; sc = 0.85 + 0.15 * pop
                 side, dy = LAYOUT[li][k]
-                lx = int(sx + r + 14) if side == 'R' else int(sx - r - 14 - lab.width); lx = min(max(lx, 4), MW - lab.width - 4)
+                r_l = 10 if FIX.get('label_fixed_gap') else r   # fix: label stays at its laid-out position while the pin ring pulses (v5 shifted it by up to 6 px)
+                lx = int(sx + r_l + 14) if side == 'R' else int(sx - r_l - 14 - lab.width); lx = min(max(lx, 4), MW - lab.width - 4)
                 ly = int(min(max(sy - lab.height / 2 + dy, 4), MH - lab.height - 4))
                 if FIX['label_leader']:
                     ab = lab.split()[-1].point(lambda v: 255 if v > 100 else 0).getbbox() or (0, 0, lab.width, lab.height)   # visible (torn-edge) box of the label

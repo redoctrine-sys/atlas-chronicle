@@ -1068,7 +1068,8 @@
   "panel_aware_camera": false,
   "label_after_camera_still": true,
   "stations_camera": true,
-  "panel_slots": true
+  "panel_slots": true,
+  "label_fixed_gap": true
  },
  "fix_params": {
   "ocean_ink": {

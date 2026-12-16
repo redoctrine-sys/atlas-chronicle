@@ -1,0 +1,1222 @@
+{
+ "uncertain": [
+  {
+   "kode": "B2-01",
+   "geo": true,
+   "catatan": "belum pasti: suku stepa (Mongol/Tatar/Kereit/Naiman/Merkit) tidak ada padanan polity Cliopatria; nama jelas dipakai, batas wilayah suku perkiraan",
+   "caption": "Far to the east, an old debt is paid, 1202",
+   "vo": "No one at Zara was watching the steppe. That same year, far to the east, an old debt was being paid. Blood.",
+   "pins": [
+    "STEPPE",
+    "ZARA"
+   ]
+  },
+  {
+   "kode": "B2-02",
+   "geo": true,
+   "catatan": "belum pasti: suku stepa (Mongol/Tatar/Kereit/Naiman/Merkit) tidak ada padanan polity Cliopatria; nama jelas dipakai, batas wilayah suku perkiraan; panah razia skematik antar-suku, bukan rute pasti",
+   "caption": "Tribes, each with its own khan",
+   "vo": "The steppe was not one country. It was tribes, each with its own khan, raiding each other for horses, women, and revenge.",
+   "pins": [
+    "MONGOL",
+    "TATAR",
+    "KEREIT",
+    "NAIMAN",
+    "MERKIT",
+    "JIN"
+   ]
+  },
+  {
+   "kode": "B2-03",
+   "geo": true,
+   "catatan": "belum pasti: suku stepa (Mongol/Tatar/Kereit/Naiman/Merkit) tidak ada padanan polity Cliopatria; nama jelas dipakai, batas wilayah suku perkiraan",
+   "caption": "Fatherless, abandoned, in a wooden collar",
+   "vo": "Decades earlier, the Tatars had poisoned a chief at a feast, and left his young son fatherless. The boy named Temujin was abandoned by his tribe, and once held prisoner in a wooden collar.",
+   "pins": [
+    "TEMUJIN"
+   ]
+  },
+  {
+   "kode": "B2-04",
+   "geo": true,
+   "catatan": "belum pasti: suku stepa (Mongol/Tatar/Kereit/Naiman/Merkit) tidak ada padanan polity Cliopatria; nama jelas dipakai, batas wilayah suku perkiraan; lokasi pertempuran/rute kampanye 1202 tidak pasti, panah skematik",
+   "caption": "Temujin crushes the Tatars, 1202",
+   "vo": "He survived by gathering men who owed him loyalty, not birth. In 1202, he crushed the Tatars who had killed his father. This is the rise of Temujin.",
+   "pins": [
+    "TATAR",
+    "MONGOL"
+   ]
+  },
+  {
+   "kode": "B2-05",
+   "geo": true,
+   "catatan": "belum pasti: suku stepa (Mongol/Tatar/Kereit/Naiman/Merkit) tidak ada padanan polity Cliopatria; nama jelas dipakai, batas wilayah suku perkiraan",
+   "caption": "Kereit: a Christian tribe of the steppe",
+   "vo": "But the steppe still had many khans. The greatest near him were the Kereit, a Christian tribe of the steppe. Their khan, Toghrul, had once protected him, and Temujin had called him father.",
+   "pins": [
+    "KEREIT",
+    "MONGOL"
+   ]
+  },
+  {
+   "kode": "B2-06",
+   "geo": true,
+   "catatan": "belum pasti: suku stepa (Mongol/Tatar/Kereit/Naiman/Merkit) tidak ada padanan polity Cliopatria; nama jelas dipakai, batas wilayah suku perkiraan",
+   "caption": "A bride refused: rivals, 1203",
+   "vo": "The break came over a marriage. Temujin asked for a Kereit bride for his eldest son, Jochi, but the khan's son, Senggum, refused. A bride would have made them family. Refusal made them rivals.",
+   "pins": [
+    "KEREIT",
+    "MONGOL"
+   ]
+  },
+  {
+   "kode": "B2-07",
+   "geo": true,
+   "catatan": "belum pasti: suku stepa (Mongol/Tatar/Kereit/Naiman/Merkit) tidak ada padanan polity Cliopatria; nama jelas dipakai, batas wilayah suku perkiraan",
+   "caption": "The betrothal feast was a trap",
+   "vo": "Then, a Mongol chronicle says, the Kereit invited Temujin to the betrothal feast after all. It was a trap, but he was warned, and escaped.",
+   "pins": [
+    "KEREIT"
+   ]
+  },
+  {
+   "kode": "B2-08",
+   "geo": true,
+   "catatan": "belum pasti: suku stepa (Mongol/Tatar/Kereit/Naiman/Merkit) tidak ada padanan polity Cliopatria; nama jelas dipakai, batas wilayah suku perkiraan; rute kampanye dan pelarian skematik, jalur persis tidak bersumber",
+   "caption": "The Kereit destroyed, autumn 1203",
+   "vo": "War followed. In the autumn of 1203, Temujin destroyed the Kereit. Toghrul fled and was killed, and Senggum fled west.",
+   "pins": [
+    "KEREIT",
+    "NAIMAN"
+   ]
+  },
+  {
+   "kode": "B2-09",
+   "geo": true,
+   "catatan": "belum pasti: suku stepa (Mongol/Tatar/Kereit/Naiman/Merkit) tidak ada padanan polity Cliopatria; nama jelas dipakai, batas wilayah suku perkiraan",
+   "caption": "The steppe had fewer khans",
+   "vo": "The man he had called father was gone, and one great tribe was his now. The steppe had fewer khans.",
+   "pins": [
+    "MONGOL",
+    "NAIMAN",
+    "MERKIT"
+   ]
+  },
+  {
+   "kode": "B3-01",
+   "geo": true,
+   "catatan": "belum pasti: shot gabungan dunia (stepa) ke region Zara; cam = keadaan akhir Zara, Temujin hanya act awal di luar frame; rute utusan digambar dari Konstantinopel menyusuri laut, jalur historis utusan Alexios/Philip tidak pasti",
+   "caption": "January 1203: an offer reaches Zara",
+   "vo": "While Temujin was rising in the east, at Zara the crusaders still owed Venice. In January 1203, an offer reached them there.",
+   "pins": [
+    "ZARA",
+    "VENICE",
+    "CONSTANTINOPLE"
+   ]
+  },
+  {
+   "kode": "B4-04",
+   "geo": true,
+   "catatan": "belum pasti: kota asal Yuri di Rus' dan rute kedatangannya tidak pasti; pin RUS' di Kyiv dan rute darat skematik",
+   "caption": "A husband forced on her: Yuri of Rus'",
+   "vo": "The nobles tried to rule through her. They forced a husband on her, Yuri, a prince from Rus', expecting the crown to pass to him in all but name.",
+   "pins": [
+    "TBILISI",
+    "RUS'"
+   ]
+  },
+  {
+   "kode": "B4-06",
+   "geo": true,
+   "catatan": "belum pasti: rute masuk Yuri ke Georgia barat tidak pasti; panah dari pesisir Laut Hitam skematik",
+   "caption": "Yuri returns with rebel nobles, 1191",
+   "vo": "Yuri did not accept it. He returned with rebel nobles to seize the throne by force.",
+   "pins": [
+    "GEGUTI",
+    "TBILISI"
+   ]
+  },
+  {
+   "kode": "B4-08",
+   "geo": true,
+   "catatan": "belum pasti: posisi persis Tmogvi/Erusheti dan rute kampanye loyalis perlu verifikasi; titik Erusheti perkiraan",
+   "caption": "Rebels crushed; Yuri surrenders, 1191",
+   "vo": "The rebels crowned Yuri at Geguti, in western Georgia. Tamar's loyalist army crushed them, and Yuri surrendered.",
+   "pins": [
+    "GEGUTI",
+    "TMOGVI",
+    "ERUSHETI"
+   ]
+  },
+  {
+   "kode": "B4-09",
+   "geo": false,
+   "catatan": "belum pasti: emir perbatasan (Eldiguzid/Shaddadid) tidak ada padanan Cliopatria; Shirvan dipakai sebagai proksi wilayah emir",
+   "caption": "Ani and Shamkor: emirs pay tribute",
+   "vo": "With the throne settled and the army strong under David, Georgia turned toward weakened neighbours. It brought security, tribute, and proof that a woman could rule as king. Her armies captured Ani, an old Armenian city, and won at Shamkor, forcing Muslim emirs on her borders to pay her tribute.",
+   "pins": [
+    "ANI",
+    "SHAMKOR",
+    "TBILISI"
+   ]
+  },
+  {
+   "kode": "B4-12",
+   "geo": true,
+   "catatan": "belum pasti: lokasi persis medan Basiani diperdebatkan; pin perkiraan di dataran Basiani dekat Erzurum-Sarikamis",
+   "caption": "Basiani: the sultan's banner falls",
+   "vo": "That insult was a declaration of war. At Basiani, everything was at stake. Georgia's army, gathered in a few days, struck the Seljuk camp before it was ready, though the Seljuks outnumbered them. The sultan's banner fell, he was wounded, and his army fled.",
+   "pins": [
+    "BASIANI",
+    "TBILISI"
+   ]
+  },
+  {
+   "kode": "B4-13",
+   "geo": false,
+   "catatan": "belum pasti: tahun jatuhnya Kars diperselisihkan (c.1203-1207)",
+   "caption": "Kars follows; Georgia dominates the Caucasus",
+   "vo": "After Basiani, Kars followed. The victory secured Georgia's southern border, and Tamar held the greatest influence in the Caucasus, taking Byzantium's place there.",
+   "pins": [
+    "KARS",
+    "TBILISI",
+    "GEORGIA"
+   ]
+  },
+  {
+   "kode": "B5-01",
+   "geo": true,
+   "catatan": "belum pasti: titik GHOR perkiraan wilayah Ghor/Firozkoh, ibu kota persis tidak pasti",
+   "caption": "Ghiyath the elder, Muhammad the younger",
+   "vo": "Far to the east, in what is now Afghanistan and northern India, two brothers from the Ghurid dynasty ruled together: Ghiyath the elder, Muhammad the younger.",
+   "pins": [
+    "GHOR",
+    "HERAT",
+    "DELHI"
+   ]
+  },
+  {
+   "kode": "B5-02",
+   "geo": true,
+   "catatan": "belum pasti: titik GHOR perkiraan; panah ekspansi mengikuti koridor Herat-Khorasan dan Ghazni-Khyber-Lahore-Delhi",
+   "caption": "Mountain men from Ghor",
+   "vo": "The Ghurids were mountain men from Ghor, who had built an empire in one lifetime. For thirty years, the two brothers expanded west into Persia and east into India.",
+   "pins": [
+    "GHOR",
+    "HERAT",
+    "DELHI"
+   ]
+  },
+  {
+   "kode": "B5-06",
+   "geo": true,
+   "catatan": "belum pasti: titik GHOR perkiraan wilayah Ghor/Firozkoh",
+   "caption": "1203: Ghiyath dies at Herat",
+   "vo": "Everything changed in 1203, when Ghiyath, the elder brother, died at Herat, leaving Muhammad as sole ruler.",
+   "pins": [
+    "HERAT",
+    "GHOR"
+   ]
+  },
+  {
+   "kode": "B5-08",
+   "geo": true,
+   "catatan": "belum pasti: titik berhenti rute perkiraan Damyak di Indus; lokasi pembunuhan tidak disebut VO, jangan dicaption",
+   "caption": "1206: Muhammad assassinated",
+   "vo": "Soon, in 1206, Muhammad was assassinated on his way home from India. The two brothers who built the empire, and held it together, were now both gone.",
+   "pins": [
+    "LAHORE",
+    "GHAZNI",
+    "DELHI"
+   ]
+  },
+  {
+   "kode": "B5-09",
+   "geo": false,
+   "catatan": "belum pasti: negara penerus Ghurid di India tidak ada padanan polity Cliopatria; nama jelas dipakai",
+   "caption": "Mahmud in the west; the generals held India",
+   "vo": "Mahmud, Ghiyath's son, succeeded in the west. But in India, Muhammad's slave generals held the cities and armies, and their loyalty had been to Muhammad alone. Mahmud was far away and too weak to force them.",
+   "pins": [
+    "GHAZNI",
+    "DELHI",
+    "HERAT"
+   ]
+  },
+  {
+   "kode": "B5-10",
+   "geo": true,
+   "catatan": "belum pasti: negara penerus Ghurid di India tidak ada padanan polity Cliopatria; nama jelas dipakai; titik BENGAL di Gaur/Lakhnauti perkiraan ibu kota Khalji",
+   "caption": "Each general kept what he held",
+   "vo": "Each general kept what he held: Qutb al-Din Aibak held Delhi and Lahore, Taj al-Din Yildiz took Ghazni, Nasir al-Din Qabacha took Multan, and Bakhtiyar Khalji, a free commander, held Bengal.",
+   "pins": [
+    "DELHI",
+    "LAHORE",
+    "GHAZNI",
+    "MULTAN",
+    "BENGAL"
+   ]
+  },
+  {
+   "kode": "B5-11",
+   "geo": false,
+   "catatan": "belum pasti: negara penerus Ghurid di India tidak ada padanan polity Cliopatria; nama jelas dipakai",
+   "caption": "1206: Slave Dynasty, Delhi",
+   "vo": "Of them all, Aibak would found the Slave Dynasty in Delhi, the beginning of the Delhi Sultanate, the first great Muslim kingdom ruled from Delhi.",
+   "pins": [
+    "DELHI",
+    "LAHORE"
+   ]
+  },
+  {
+   "kode": "B5-12",
+   "geo": true,
+   "catatan": "belum pasti: negara penerus Ghurid di India tidak ada padanan polity Cliopatria; nama jelas dipakai; fast-forward 1206-1526: batas Sultanate Delhi tahun tertentu jangan diklaim tanpa snapshot tahun itu, panah Mongol generik berhenti di perbatasan Indus",
+   "caption": "India's shield against the Mongols · Qutb Minar",
+   "vo": "Over the next three centuries, it would unite northern India, become India's shield against repeated Mongol invasions, and bring Turkish and Persian culture into India, raising monuments like the Qutb Minar.",
+   "pins": [
+    "DELHI",
+    "MONGOLS"
+   ]
+  },
+  {
+   "kode": "B6-06",
+   "geo": true,
+   "catatan": "belum pasti: rute pelarian Alexios III ke arah Thrace/Adrianople adalah perkiraan koridor darat ke barat",
+   "caption": null,
+   "vo": "The city held. But that night, the uncle took gold and jewels, and fled.",
+   "pins": [
+    "CONSTANTINOPLE"
+   ]
+  },
+  {
+   "kode": "B6-12",
+   "geo": true,
+   "catatan": "belum pasti: lokasi persis masjid di Galata tidak diketahui; pin di Galata perkiraan",
+   "caption": "August 1203 — a mosque plundered across the harbour",
+   "vo": "That same August, men from the crusader camp crossed the harbour to plunder a mosque. Greeks ran to defend it.",
+   "pins": [
+    "GALATA",
+    "CRUSADER CAMP"
+   ]
+  },
+  {
+   "kode": "B7-04",
+   "geo": false,
+   "catatan": "belum pasti: still opsional Arthur (S7-02) belum dibuat; panel tidak dipasang",
+   "caption": null,
+   "vo": "Philip had a weapon: Arthur, son of John's dead brother. He backed the boy's claim, and went to war.",
+   "pins": [
+    "BRITTANY",
+    "NORMANDY"
+   ]
+  },
+  {
+   "kode": "B7-07",
+   "geo": true,
+   "catatan": "belum pasti: pin Le Goulet perkiraan dekat Vernon; rute darat Blanche dari Castile adalah koridor perkiraan",
+   "caption": null,
+   "vo": "That May, the two kings made peace. Philip dropped Arthur. John paid twenty thousand marks, and gave his niece Blanche to Philip's son.",
+   "pins": [
+    "LE GOULET",
+    "CASTILE",
+    "NORMANDY"
+   ]
+  },
+  {
+   "kode": "B7-08",
+   "geo": true,
+   "catatan": "belum pasti: lokasi nikah Louis-Blanche (Port-Mort/Les Andelys) perlu cek sumber sebelum render",
+   "caption": "1200 — the wedding held on John's land",
+   "vo": "But with France's churches closed, the wedding was held on John's land.",
+   "pins": [
+    "PORT-MORT"
+   ]
+  },
+  {
+   "kode": "B7-11",
+   "geo": true,
+   "catatan": "belum pasti: posisi John saat dipanggil (pin Rouen) perkiraan",
+   "caption": null,
+   "vo": "The lord's family appealed to Philip. Philip summoned John. John did not come.",
+   "pins": [
+    "LUSIGNAN",
+    "PARIS",
+    "ROUEN"
+   ]
+  },
+  {
+   "kode": "B7-14",
+   "geo": true,
+   "catatan": "belum pasti: Arthur hilang April 1203; pin Rouen hanya penanda, lokasi pembunuhan tidak diklaim",
+   "caption": null,
+   "vo": "In April, Arthur vanished. One chronicle says John killed him with his own hand. Arthur's people, the Bretons, rose, and more lords went over to Philip.",
+   "pins": [
+    "ROUEN",
+    "BRITTANY"
+   ]
+  },
+  {
+   "kode": "B7-19",
+   "geo": false,
+   "catatan": "belum pasti: still opsional warga kelaparan (S7-08) belum dibuat; panel tidak dipasang",
+   "caption": null,
+   "vo": "That winter they starved between the two. Accounts say they ate dogs, then grass. Only much later did Philip let the survivors pass.",
+   "pins": [
+    "CHÂTEAU GAILLARD"
+   ]
+  },
+  {
+   "kode": "B8-08",
+   "geo": true,
+   "catatan": "belum pasti: gerbang persis yang dibuka Aleaumes perkiraan di tembok laut dekat Blachernae",
+   "caption": "Aleaumes goes in first, on hands and knees",
+   "vo": "Below, crusaders hacked open a bricked-up gate. A clerk named Aleaumes went in first, on his hands and knees.",
+   "pins": [
+    "BLACHERNAE GATE"
+   ]
+  },
+  {
+   "kode": "B8-14",
+   "geo": true,
+   "catatan": "belum pasti: lokasi petani di jalan Thrace perkiraan",
+   "caption": null,
+   "vo": "On the road, Greek farmers laughed at the ruined nobles. Now you are as poor as we are.",
+   "pins": [
+    "THRACE"
+   ]
+  },
+  {
+   "kode": "B8-15",
+   "geo": true,
+   "catatan": "belum pasti: posisi keluarga Choniates di jalan Thrace perkiraan",
+   "caption": "Niketas Choniates wrote it all down",
+   "vo": "The father of that family was Niketas Choniates, a Greek official. He wrote it all down.",
+   "pins": [
+    "NIKETAS CHONIATES"
+   ]
+  },
+  {
+   "kode": "B8-19",
+   "geo": true,
+   "catatan": "belum pasti: lokasi kamp Alexios III di Thrace perkiraan",
+   "caption": null,
+   "vo": "Meanwhile, Mourtzouphlos reached the camp of young Alexios's uncle, the first emperor who had fled, and married his daughter.",
+   "pins": [
+    "CONSTANTINOPLE",
+    "ALEXIOS III'S CAMP"
+   ]
+  },
+  {
+   "kode": "B8-20",
+   "geo": true,
+   "catatan": "belum pasti: lokasi kamp Alexios III di Thrace perkiraan",
+   "caption": null,
+   "vo": "Then the uncle had Mourtzouphlos blinded, as he had once blinded his own brother, Isaac.",
+   "pins": [
+    "ALEXIOS III'S CAMP"
+   ]
+  },
+  {
+   "kode": "B8-21",
+   "geo": true,
+   "catatan": "belum pasti: kolom persis tempat Mourtzouphlos dilempar perkiraan di pusat kota",
+   "caption": null,
+   "vo": "Before the year was out, the crusaders caught the blind Mourtzouphlos, and threw him from a column in Constantinople.",
+   "pins": [
+    "COLUMN",
+    "CONSTANTINOPLE"
+   ]
+  },
+  {
+   "kode": "B9-02",
+   "geo": true,
+   "catatan": "belum pasti: rute persis pasukan Georgia ke Trebizond perkiraan koridor pesisir Laut Hitam",
+   "caption": null,
+   "vo": "In April 1204, shortly before Constantinople fell, her troops helped two brothers take Trebizond, a port on the Black Sea.",
+   "pins": [
+    "TREBIZOND",
+    "TBILISI"
+   ]
+  },
+  {
+   "kode": "B9-05",
+   "geo": true,
+   "catatan": "belum pasti: rute uang biarawan Tbilisi-Konstantinopel perkiraan koridor Anatolia utara",
+   "caption": "Tamar's monks' money seized by the emperor",
+   "vo": "The Georgian chronicle says Tamar also had a grudge. She had sent monks off with money, and the emperor who blinded Isaac had seized it.",
+   "pins": [
+    "TBILISI",
+    "CONSTANTINOPLE"
+   ]
+  },
+  {
+   "kode": "B9-08",
+   "geo": true,
+   "catatan": "belum pasti: panah masa depan Khwarezm (1225) belum terwakili karena format route tunggal; hanya panah Mongol digambar, berhenti di perbatasan Georgia",
+   "caption": null,
+   "vo": "Her son, George the Fourth, called Lasha, succeeded her. Within a generation, Mongol and Khwarezmian armies would break Georgia's power.",
+   "pins": [
+    "TBILISI",
+    "MONGOLS",
+    "KHWAREZMIANS"
+   ]
+  },
+  {
+   "kode": "B10-02",
+   "geo": true,
+   "catatan": "belum pasti: posisi blok pasukan/kapal di inset Gaillard skematis, bukan posisi historis persis",
+   "caption": null,
+   "vo": "In August 1203, John had tried to save Château Gaillard, his brother's great castle. By night, he sent soldiers by road, and boats loaded with food up the river Seine.",
+   "pins": [
+    "CHÂTEAU GAILLARD",
+    "SEINE"
+   ]
+  },
+  {
+   "kode": "B10-09",
+   "geo": true,
+   "catatan": "belum pasti: urutan menyalanya kota/kastel Normandia skematis, bukan urutan tanggal jatuh yang bersumber",
+   "caption": null,
+   "vo": "Philip had not won Normandy in one great battle. He had used the law first, and then taken the land town by town, castle by castle.",
+   "pins": [
+    "ROUEN",
+    "CAEN",
+    "DIEPPE",
+    "FALAISE",
+    "ÉVREUX",
+    "PARIS"
+   ]
+  },
+  {
+   "kode": "B11-05",
+   "geo": true,
+   "catatan": "belum pasti: urutan bangkitnya kota-kota Thrace skematis, bukan urutan tanggal yang bersumber",
+   "caption": null,
+   "vo": "In the spring of 1205, the Greeks of Thrace, northwest of Constantinople, rose against their new masters and asked Kaloyan for help.",
+   "pins": [
+    "ADRIANOPLE",
+    "THRACE",
+    "ARCADIOPOLIS",
+    "TARNOVO"
+   ]
+  },
+  {
+   "kode": "B11-07",
+   "geo": true,
+   "catatan": "belum pasti: nama polity Cumans tidak ada padanan persis di daftar Cliopatria; posisi blok pertempuran skematis",
+   "caption": "Adrianople, 1205 — the Cumans flee",
+   "vo": "Kaloyan came to help the city, with Cumans, horsemen from the steppe. The Cumans fled, and the knights chased them recklessly into a trap.",
+   "pins": [
+    "ADRIANOPLE"
+   ]
+  },
+  {
+   "kode": "B11-09",
+   "geo": true,
+   "catatan": "belum pasti: nama polity Cumans tidak ada padanan persis di daftar Cliopatria; posisi blok pertempuran skematis",
+   "caption": null,
+   "vo": "But when the Cumans came back, Louis of Blois rode after them. Baldwin followed him, and the Cumans turned.",
+   "pins": [
+    "ADRIANOPLE"
+   ]
+  },
+  {
+   "kode": "B11-11",
+   "geo": true,
+   "catatan": "belum pasti: nama polity Cumans tidak ada padanan persis di daftar Cliopatria; posisi blok pertempuran skematis",
+   "caption": null,
+   "vo": "On the fourteenth of April, 1205, one year and a day after the crusaders entered Constantinople, Kaloyan broke the new emperor's army.",
+   "pins": [
+    "ADRIANOPLE"
+   ]
+  },
+  {
+   "kode": "B11-14",
+   "geo": true,
+   "catatan": "belum pasti: trase persis perjalanan tawanan Baldwin ke Tarnovo tidak diketahui; rute lewat koridor Shipka",
+   "caption": null,
+   "vo": "He never came home. He died in captivity, and no one knows for certain how.",
+   "pins": [
+    "ADRIANOPLE",
+    "TARNOVO"
+   ]
+  },
+  {
+   "kode": "B11-17",
+   "geo": true,
+   "catatan": "belum pasti: lokasi persis penyergapan Boniface tidak ditandai; pin hanya Thessalonica",
+   "caption": "September 1207 — Boniface ambushed",
+   "vo": "Boniface, who had lost the crown to Baldwin, now ruled Thessalonica as king. In September 1207, Bulgarians ambushed and killed him.",
+   "pins": [
+    "THESSALONICA",
+    "BULGARIA"
+   ]
+  },
+  {
+   "kode": "B11-18",
+   "geo": true,
+   "catatan": "belum pasti: trase persis pengiriman kepala Boniface ke Kaloyan tidak diketahui",
+   "caption": null,
+   "vo": "They sent his head to Kaloyan. Baldwin, Dandolo, Boniface. Three great victors of 1204 were gone.",
+   "pins": [
+    "TARNOVO",
+    "THESSALONICA",
+    "CONSTANTINOPLE"
+   ]
+  },
+  {
+   "kode": "B12-05",
+   "geo": false,
+   "catatan": "belum pasti: batas persis bagian Sidon dan Ramla yang diserahkan tidak diketahui; arsir parsial saja",
+   "caption": "September 1204 — the price of the truce",
+   "vo": "The truce had a price. Al-Adil gave up Jaffa, and parts of Sidon and Ramla.",
+   "pins": [
+    "JAFFA",
+    "SIDON",
+    "RAMLA"
+   ]
+  },
+  {
+   "kode": "B12-06",
+   "geo": true,
+   "catatan": "belum pasti: trase persis jalan peziarah Jaffa–Jerusalem skematis lewat Ramla",
+   "caption": "The road to Jerusalem, opened to pilgrims",
+   "vo": "He also opened the road for Christian pilgrims to Jerusalem.",
+   "pins": [
+    "JAFFA",
+    "JERUSALEM"
+   ]
+  },
+  {
+   "kode": "B13-01",
+   "geo": true,
+   "catatan": "belum pasti: pin GHOR di Firozkoh perkiraan; lokasi persis ibu kota Ghor diperdebatkan",
+   "caption": null,
+   "vo": "Now we go back to the Ghurid brothers, who conquered northern India. Since Ghiyath died in 1203, the younger brother, Sultan Muhammad, had ruled alone.",
+   "pins": [
+    "GHOR",
+    "GHAZNI",
+    "DELHI",
+    "KHWAREZM"
+   ]
+  },
+  {
+   "kode": "B13-03",
+   "geo": true,
+   "catatan": "belum pasti: trase persis upeti Khwarezm ke Qara Khitai dan pin pusat Qara Khitai di Balasagun perkiraan",
+   "caption": null,
+   "vo": "The shah was also named Muhammad, Ala al-Din Muhammad, and he was no less hungry. But he still paid tribute to the Qara Khitai, an empire to the east.",
+   "pins": [
+    "GURGANJ",
+    "SAMARKAND",
+    "QARA KHITAI"
+   ]
+  },
+  {
+   "kode": "B13-04",
+   "geo": true,
+   "catatan": "belum pasti: trase persis gerak Ghurid dari Merv ke Gurganj skematis; panah bantuan Qara Khitai dan mundur tidak digambar (satu rute per shot)",
+   "caption": "Gurganj, 1204 — the sultan besieges",
+   "vo": "In 1204, Sultan Muhammad besieged Gurganj, the shah's capital. The Qara Khitai came to help the man who paid them tribute, and the sultan was forced to retreat.",
+   "pins": [
+    "GURGANJ",
+    "MERV",
+    "SAMARKAND"
+   ]
+  },
+  {
+   "kode": "B13-05",
+   "geo": true,
+   "catatan": "belum pasti: posisi persis medan Andkhud dan benteng tempat sultan berlindung perkiraan di sekitar Andkhud modern",
+   "caption": "Andkhud, 1204 — the army destroyed",
+   "vo": "At Andkhud, near the Oxus river, the two allies struck the sultan's army and destroyed it.",
+   "pins": [
+    "ANDKHUD",
+    "OXUS",
+    "SAMARKAND"
+   ]
+  },
+  {
+   "kode": "B13-06",
+   "geo": true,
+   "catatan": "belum pasti: posisi persis benteng tempat sultan berlindung perkiraan di sekitar Andkhud modern",
+   "caption": null,
+   "vo": "The sultan fled into a fortress. His enemies broke through its walls, and he was about to be taken.",
+   "pins": [
+    "ANDKHUD",
+    "OXUS"
+   ]
+  },
+  {
+   "kode": "B13-07",
+   "geo": false,
+   "catatan": "belum pasti: nama polity Samarkand tidak ada padanan persis di daftar Cliopatria",
+   "caption": null,
+   "vo": "Then Uthman, prince of Samarkand, who was fighting for the winners, saved the sultan's life. The price was a heavy ransom. Remember Uthman.",
+   "pins": [
+    "ANDKHUD",
+    "SAMARKAND"
+   ]
+  },
+  {
+   "kode": "B13-08",
+   "geo": false,
+   "catatan": "belum pasti: batas persis Khurasan yang lepas dari Ghurid sesudah 1204 tidak digambar persis; arsir kawasan saja",
+   "caption": null,
+   "vo": "The sultan went free, but the Ghurids lost most of Khurasan, their lands in eastern Persia.",
+   "pins": [
+    "ANDKHUD",
+    "HERAT",
+    "KHURASAN",
+    "GHAZNI"
+   ]
+  },
+  {
+   "kode": "B13-09",
+   "geo": true,
+   "catatan": "belum pasti: koordinat Damyak perkiraan di kawasan Jhelum; lokasi persisnya diperdebatkan",
+   "caption": null,
+   "vo": "Two years later, the sultan was returning home from India. On the fifteenth of March, 1206, he was murdered at Damyak.",
+   "pins": [
+    "LAHORE",
+    "DAMYAK",
+    "GHAZNI"
+   ]
+  },
+  {
+   "kode": "B14-01",
+   "geo": false,
+   "catatan": "belum pasti: nama 'Naiman' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; nama 'Ongud' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; mask 'Mongol Empire' untuk 1204 (sebelum kurultai 1206) perlu dicek rentang tahunnya",
+   "caption": null,
+   "vo": "In 1204, the year the Ghurid sultan lost his army, Temujin was still fighting for the steppe, far to the northeast.",
+   "pins": [
+    "STEPPE",
+    "GHURID"
+   ]
+  },
+  {
+   "kode": "B14-02",
+   "geo": true,
+   "catatan": "belum pasti: nama 'Naiman' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; nama 'Ongud' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; nama 'Merkit' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; batas wilayah suku stepa 1204 perkiraan",
+   "caption": null,
+   "vo": "He had destroyed the Kereit. Now he faced the Naiman, a powerful people in the western steppe.",
+   "pins": [
+    "NAIMAN",
+    "MONGOLS",
+    "ONGUD",
+    "MERKIT"
+   ]
+  },
+  {
+   "kode": "B14-03",
+   "geo": true,
+   "catatan": "belum pasti: nama 'Naiman' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; nama 'Ongud' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; lokasi kamp Tayang perkiraan di wilayah Naiman timur",
+   "caption": null,
+   "vo": "The Naiman khan had gathered Temujin's enemies around him. With them rode a man Temujin had once called his brother.",
+   "pins": [
+    "NAIMAN",
+    "MONGOLS"
+   ]
+  },
+  {
+   "kode": "B14-04",
+   "geo": true,
+   "catatan": "belum pasti: nama 'Naiman' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; nama 'Ongud' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; jalur utusan Ongud ke kamp Temujin perkiraan koridor stepa",
+   "caption": "Alaqush of the Ongud warns Temujin",
+   "vo": "Their khan, Tayang, planned to strike Temujin first. But Alaqush, chief of the Ongud, warned Temujin, and Temujin marched to meet him.",
+   "pins": [
+    "ONGUD",
+    "MONGOLS"
+   ]
+  },
+  {
+   "kode": "B14-05",
+   "geo": true,
+   "catatan": "belum pasti: nama 'Naiman' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; koordinat Chakirmaut perkiraan (lokasi pertempuran tidak pasti, lereng selatan Khangai)",
+   "caption": "Chakirmaut, 1204 — the Naiman army destroyed",
+   "vo": "At Chakirmaut, Temujin destroyed their army, and the Naiman khan was killed.",
+   "pins": [
+    "CHAKIRMAUT"
+   ]
+  },
+  {
+   "kode": "B14-06",
+   "geo": true,
+   "catatan": "belum pasti: nama 'Naiman' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; jalur pelarian Kuchlug ke barat perkiraan menuju Kara-Khitans",
+   "caption": null,
+   "vo": "The khan's son, Kuchlug, escaped to the west. Remember Kuchlug.",
+   "pins": [
+    "KUCHLUG",
+    "MONGOLS"
+   ]
+  },
+  {
+   "kode": "B14-07",
+   "geo": true,
+   "catatan": "belum pasti: nama 'Naiman' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; arah lolosnya Jamukha tidak diberi pin bernama (nama ditahan sampai B14-08); lokasi tidak pasti",
+   "caption": null,
+   "vo": "The man Temujin had called brother got away too.",
+   "pins": [
+    "MONGOLS"
+   ]
+  },
+  {
+   "kode": "B14-09",
+   "geo": true,
+   "catatan": "belum pasti: still_file kosong di input; panel dari visual rencana (crop still-19-jamukha); lokasi penyerahan Jamukha perkiraan di kamp Mongol",
+   "caption": "Jamukha's own followers hand him to Temujin",
+   "vo": "Soon after, Jamukha's own followers seized him and handed him to Temujin.",
+   "pins": [
+    "MONGOLS"
+   ]
+  },
+  {
+   "kode": "B14-12",
+   "geo": true,
+   "catatan": "belum pasti: nama 'Naiman' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; pin Tatar/Kereit/Naiman menandai bekas wilayah suku, koordinat perkiraan",
+   "caption": null,
+   "vo": "The Tatars, the Kereit and the Naiman had been beaten. The brother who became his rival was dead.",
+   "pins": [
+    "TATARS",
+    "KEREIT",
+    "NAIMAN",
+    "MONGOL"
+   ]
+  },
+  {
+   "kode": "B14-13",
+   "geo": true,
+   "catatan": "belum pasti: titik sumber Sungai Onon perkiraan (Khentii)",
+   "caption": "Spring 1206 — the kurultai at the source of the Onon",
+   "vo": "In the spring of 1206, the Mongol clans met at the source of the Onon river, in a great assembly called a kurultai.",
+   "pins": [
+    "ONON RIVER"
+   ]
+  },
+  {
+   "kode": "B14-14",
+   "geo": true,
+   "catatan": "belum pasti: titik sumber Sungai Onon perkiraan (Khentii)",
+   "caption": "Temujin proclaimed ruler — Genghis Khan",
+   "vo": "There they proclaimed Temujin their ruler, under the title Genghis Khan.",
+   "pins": [
+    "ONON RIVER"
+   ]
+  },
+  {
+   "kode": "B15-07",
+   "geo": true,
+   "catatan": "belum pasti: titik jebol Sungai Kuning 1194 dan luas genangan perkiraan di aliran bawah",
+   "caption": null,
+   "vo": "Han also saw a weakness. A decade earlier, the Yellow River had burst its banks, and ruined farmland across the Jin north.",
+   "pins": [
+    "YELLOW RIVER",
+    "KAIFENG"
+   ]
+  },
+  {
+   "kode": "B16-01",
+   "geo": false,
+   "catatan": "belum pasti: shot transisi dunia China ke Prancis selatan; cam dunia tidak memuat kedua ujung sekaligus, pan mengikuti rencana visual",
+   "caption": null,
+   "vo": "In 1208, as the two empires of China made peace, a new war was coming in the west. Behind it was Innocent, the pope who had called the crusade for Jerusalem ten years before.",
+   "pins": [
+    "LANGUEDOC",
+    "ROME",
+    "SOUTHERN SONG",
+    "JIN"
+   ]
+  },
+  {
+   "kode": "B16-05",
+   "geo": true,
+   "catatan": "belum pasti: nama 'Trencavel lordship (pin Beziers)' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; jalur seruan Roma ke Languedoc perkiraan koridor Alpen-Rhone",
+   "caption": null,
+   "vo": "Now the pope had a heresy to destroy, and a murder to punish. In March, he called a crusade against the south of France.",
+   "pins": [
+    "ROME",
+    "TOULOUSE",
+    "BEZIERS"
+   ]
+  },
+  {
+   "kode": "B16-08",
+   "geo": false,
+   "catatan": "belum pasti: nama 'Trencavel lordship' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; nama 'Albigensian crusade host' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya",
+   "caption": null,
+   "vo": "With Raymond on its side, the crusade turned on his nephew, Raymond Roger Trencavel, lord of Béziers and Carcassonne. Many Cathars lived in his lands too.",
+   "pins": [
+    "BEZIERS",
+    "CARCASSONNE",
+    "TOULOUSE"
+   ]
+  },
+  {
+   "kode": "B16-09",
+   "geo": false,
+   "catatan": "belum pasti: nama 'Trencavel lordship' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; nama 'Albigensian crusade host' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya",
+   "caption": "222 names, in a town of thousands — hand them over, or leave without them",
+   "vo": "At Béziers, the town's bishop brought a list of two hundred and twenty-two names, in a town of thousands. Hand these people over, or leave the town without them.",
+   "pins": [
+    "BEZIERS"
+   ]
+  },
+  {
+   "kode": "B16-10",
+   "geo": false,
+   "catatan": "belum pasti: nama 'Trencavel lordship' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; nama 'Albigensian crusade host' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya",
+   "caption": null,
+   "vo": "The townspeople refused to give up their neighbours. On the twenty-second of July, the crusaders broke in.",
+   "pins": [
+    "BEZIERS"
+   ]
+  },
+  {
+   "kode": "B16-11",
+   "geo": false,
+   "catatan": "belum pasti: nama 'Albigensian crusade host' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya",
+   "caption": "Not only those on the list — many ran to the churches",
+   "vo": "They massacred the people of Béziers, and not only those on the list. Many ran to the churches. They were killed there too.",
+   "pins": [
+    "BEZIERS"
+   ]
+  },
+  {
+   "kode": "B16-12",
+   "geo": false,
+   "catatan": "belum pasti: nama 'Albigensian crusade host' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya",
+   "caption": null,
+   "vo": "A story written down years later says the pope's legate, Arnaud Amaury, gave the order. Kill them all. God will know his own. No one can prove he said it.",
+   "pins": [
+    "BEZIERS"
+   ]
+  },
+  {
+   "kode": "B16-13",
+   "geo": false,
+   "catatan": "belum pasti: nama 'Trencavel lordship' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; nama 'Albigensian crusade host' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya",
+   "caption": "Carcassonne held out — then, in August, it surrendered too",
+   "vo": "After Béziers, many towns surrendered without a fight. Carcassonne, Trencavel's other city, held out, but in August it surrendered too.",
+   "pins": [
+    "CARCASSONNE",
+    "BEZIERS"
+   ]
+  },
+  {
+   "kode": "B16-14",
+   "geo": false,
+   "catatan": "belum pasti: nama 'Trencavel lordship' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya",
+   "caption": null,
+   "vo": "Trencavel was taken prisoner, and died in prison that same year. The pope had blamed the uncle. The nephew paid for it.",
+   "pins": [
+    "CARCASSONNE",
+    "TOULOUSE"
+   ]
+  },
+  {
+   "kode": "B16-15",
+   "geo": false,
+   "catatan": "belum pasti: nama 'Simon de Montfort' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya",
+   "caption": "Trencavel's lands given to Simon de Montfort — heresy war becomes conquest",
+   "vo": "Trencavel's lands were given to Simon de Montfort, a baron from northern France. The war against heresy had become a war of conquest.",
+   "pins": [
+    "CARCASSONNE",
+    "BEZIERS"
+   ]
+  },
+  {
+   "kode": "B16-16",
+   "geo": false,
+   "catatan": "belum pasti: nama 'Simon de Montfort' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya",
+   "caption": null,
+   "vo": "Seven years earlier, Montfort had refused to attack Zara, a Christian city, because the pope forbade it. Now he held a Christian lord's lands, in a war the pope had called.",
+   "pins": [
+    "ZARA",
+    "LANGUEDOC"
+   ]
+  },
+  {
+   "kode": "B16-17",
+   "geo": false,
+   "catatan": "belum pasti: nama 'Simon de Montfort' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya",
+   "caption": null,
+   "vo": "Innocent had called for a crusade to win back Jerusalem. Eleven years later, crusaders had taken Zara, Constantinople, and Béziers, all Christian cities. Jerusalem was still in Muslim hands.",
+   "pins": [
+    "ZARA",
+    "CONSTANTINOPLE",
+    "BEZIERS",
+    "JERUSALEM"
+   ]
+  },
+  {
+   "kode": "B17-01",
+   "geo": false,
+   "catatan": "belum pasti: shot transisi dunia Prancis ke China; cam dunia tidak memuat kedua ujung sekaligus, pan mengikuti rencana visual",
+   "caption": null,
+   "vo": "Montfort had conquered in the pope's name. That same year, far to the east, another conqueror set out who needed no pope.",
+   "pins": [
+    "WESTERN XIA",
+    "JIN",
+    "LANGUEDOC"
+   ]
+  },
+  {
+   "kode": "B17-09",
+   "geo": true,
+   "catatan": "belum pasti: lokasi kamp pertemuan utusan Jin perkiraan di stepa Mongol; jalur utusan perkiraan koridor Datong-stepa",
+   "caption": "He turned to the south, spat, and rode away",
+   "vo": "In 1210, an envoy from the Jin told Genghis Khan to bow to Yongji. A Chinese history says Genghis Khan turned to the south, spat, and rode away.",
+   "pins": [
+    "MONGOLS",
+    "JIN ENVOY"
+   ]
+  },
+  {
+   "kode": "B17-10",
+   "geo": true,
+   "catatan": "belum pasti: titik celah pegunungan 1211 perkiraan koridor Yehuling-Zhangjiakou-Juyongguan",
+   "caption": null,
+   "vo": "In 1211, Genghis Khan led his armies through the mountain passes into the Jin north.",
+   "pins": [
+    "JIN",
+    "ZHONGDU"
+   ]
+  },
+  {
+   "kode": "B17-17",
+   "geo": false,
+   "catatan": "belum pasti: ekor 1233-1279 di luar rentang mask 1204; wash Mongol menelan Jin lalu Song bertahap, mask tahun ekor perlu dicek",
+   "caption": null,
+   "vo": "Years later, the Song would join the Mongols to finish off the Jin. Then the Mongols turned on the Song, and within half a century the Song had fallen to the ally they had helped.",
+   "pins": [
+    "ZHONGDU",
+    "HANGZHOU"
+   ]
+  },
+  {
+   "kode": "B17-18",
+   "geo": true,
+   "catatan": "belum pasti: jalur utusan Khwarezm ke Zhongdu perkiraan koridor Jalur Sutra-Datong; cam taktis hanya memuat ujung timur rute",
+   "caption": null,
+   "vo": "Back in 1215, another visitor came to Zhongdu, an envoy from Muhammad, the shah of Khwarezm, far to the west.",
+   "pins": [
+    "ZHONGDU"
+   ]
+  },
+  {
+   "kode": "B17-20",
+   "geo": false,
+   "catatan": "belum pasti: still_file kosong di input; panel dari visual rencana (tahan still bukit tulang B17-19)",
+   "caption": "The shah had been warned",
+   "vo": "The shah had been warned.",
+   "pins": [
+    "ZHONGDU"
+   ]
+  },
+  {
+   "kode": "B18-12",
+   "geo": true,
+   "catatan": "belum pasti: titik kematian Kuchlug (Badakhshan/Pamir) perkiraan; trase pengejaran Mongol skematis mengikuti koridor barat",
+   "caption": null,
+   "vo": "Kuchlug, the Naiman prince who had escaped Temujin, had seized the Qara Khitai throne. Seven years later, the Mongols came west after him, and killed him.",
+   "pins": [
+    "QARA KHITAI",
+    "KUCHLUG"
+   ]
+  },
+  {
+   "kode": "B18-18",
+   "geo": true,
+   "catatan": "belum pasti: pulau Abaskun di Teluk Gorgan perkiraan koordinat; trase pelarian via Merv–Nishapur–Ray–Qazvin skematis",
+   "caption": "December 1220 — a fugitive on a Caspian island",
+   "vo": "The shah fled west, with Mongol horsemen on his trail. That December, the man hailed as a second Alexander died a fugitive, on an island in the Caspian Sea.",
+   "pins": [
+    "CASPIAN SEA",
+    "SAMARKAND"
+   ]
+  },
+  {
+   "kode": "B19-01",
+   "geo": false,
+   "catatan": "belum pasti: cam dunia lebar 80 tidak memuat Jin/Genghis di timur jauh; keduanya hanya disebut VO, visual berjangkar Iberia",
+   "caption": null,
+   "vo": "Now we move back to 1212. While Genghis Khan was breaking the Jin in the east, Pope Innocent called one more crusade in the far west, this time in Spain.",
+   "pins": [
+    "SPAIN",
+    "ROME"
+   ]
+  },
+  {
+   "kode": "B19-04",
+   "geo": true,
+   "catatan": "belum pasti: struktur route satu polyline, hanya rute Alfonso Toledo–Las Navas digambar; rute Peter (Zaragoza–Cuenca) dan Sancho (Pamplona–Soria–Toledo) belum terwakili",
+   "caption": null,
+   "vo": "Three Christian kings marched together: Alfonso of Castile, Peter of Aragon, and Sancho of Navarre.",
+   "pins": [
+    "CASTILE",
+    "ARAGON",
+    "NAVARRE",
+    "LAS NAVAS"
+   ]
+  },
+  {
+   "kode": "B19-05",
+   "geo": true,
+   "catatan": "belum pasti: celah penggembala (Puerto del Rey) perkiraan koordinat; trase jalan lain skematis",
+   "caption": "Sierra Morena, 1212 — a shepherd shows another way",
+   "vo": "The Almohads held the mountain pass on the road south. Alfonso later wrote to the pope that a local shepherd showed them another way through.",
+   "pins": [
+    "SIERRA MORENA PASS",
+    "LAS NAVAS"
+   ]
+  },
+  {
+   "kode": "B19-11",
+   "geo": true,
+   "catatan": "belum pasti: lintasan Pirenia Peter menuju Muret skematis (Zaragoza–Huesca–celah Pirenia–Muret)",
+   "caption": null,
+   "vo": "So Peter went to war against the crusade, with his brother-in-law, Raymond of Toulouse. In 1209, Raymond had been whipped in church and joined that same crusade.",
+   "pins": [
+    "TOULOUSE",
+    "MURET"
+   ]
+  },
+  {
+   "kode": "B20-01",
+   "geo": false,
+   "catatan": "belum pasti: act Inggris memakai Angevin Empire (wash wine) untuk kontinuitas; padanan Kingdom of England juga ada di daftar",
+   "caption": null,
+   "vo": "The king of France had another enemy across the sea. John of England had lost Normandy to him in 1204, and by 1207, John had quarrelled with Innocent as well.",
+   "pins": [
+    "ENGLAND",
+    "NORMANDY",
+    "FRANCE"
+   ]
+  },
+  {
+   "kode": "B20-13",
+   "geo": true,
+   "catatan": "belum pasti: struktur route satu polyline, hanya jepitan selatan John Poitou–Angers digambar; panah sekutu utara Flanders–Bouvines belum terwakili",
+   "caption": null,
+   "vo": "In 1214, John tried to win Normandy back from two sides. He would attack Philip from Poitou in the south, while allies he paid attacked from the north: his nephew Otto, the German emperor, and the counts of Flanders and Boulogne.",
+   "pins": [
+    "POITOU",
+    "FLANDERS",
+    "BOULOGNE",
+    "HOLY ROMAN EMPIRE"
+   ]
+  },
+  {
+   "kode": "B20-22",
+   "geo": true,
+   "catatan": "belum pasti: pin kastel penegak skematis (London/Windsor/Runnymede), bukan daftar kastel persis piagam",
+   "caption": null,
+   "vo": "That law bound John as well. If he broke his word, twenty-five barons named in the charter could seize his castles and lands until he set things right.",
+   "pins": [
+    "LONDON",
+    "WINDSOR",
+    "RUNNYMEDE"
+   ]
+  },
+  {
+   "kode": "B21-03",
+   "geo": true,
+   "catatan": "belum pasti: trase pulang Louis Lincoln–London–Dover–Boulogne–Paris skematis",
+   "caption": null,
+   "vo": "The year after, Marshal beat Louis's army at Lincoln, and Louis went home. When Philip died six years later, Louis inherited a France that had taken Normandy and Anjou from the kings of England.",
+   "pins": [
+    "LINCOLN",
+    "NORMANDY",
+    "ANJOU",
+    "PARIS"
+   ]
+  },
+  {
+   "kode": "B21-12",
+   "geo": true,
+   "catatan": "belum pasti: Delhi Sultanate tidak ada di daftar nama polity Cliopatria, nama jelas dipakai; titik seberang Indus (dekat Kalabagh) perkiraan",
+   "caption": "1221 — Jalal al-Din rides into the Indus",
+   "vo": "The year Gurganj fell, Jalal al-Din, son of the shah of Khwarezm, escaped Genghis Khan, a Persian historian says, by riding his horse into the Indus. Across the river, Delhi's sultan, Iltutmish, the slave of a former slave, refused to shelter him.",
+   "pins": [
+    "INDUS RIVER",
+    "DELHI"
+   ]
+  },
+  {
+   "kode": "B21-14",
+   "geo": false,
+   "catatan": "belum pasti: act tentara salib di Damietta diwakili Kingdom of Jerusalem (polity terdekat di daftar)",
+   "caption": "1219 — al-Kamil offers Jerusalem for leaving Egypt",
+   "vo": "Two years after his death, Innocent's last crusade reached Egypt, the land his first crusade never reached. The next year, while it besieged Damietta, a port on the Nile, the sultan, al-Kamil, offered Jerusalem if the crusaders would leave Egypt.",
+   "pins": [
+    "DAMIETTA",
+    "JERUSALEM",
+    "CAIRO"
+   ]
+  },
+  {
+   "kode": "P03",
+   "geo": true,
+   "catatan": "belum pasti: suku stepa (Mongol/Tatar/Kereit/Naiman/Merkit) tidak ada padanan polity Cliopatria; nama jelas dipakai, batas wilayah suku perkiraan",
+   "caption": "One fire among many",
+   "vo": "And that was only one fire among many.",
+   "pins": []
+  },
+  {
+   "kode": "P06",
+   "geo": true,
+   "catatan": "belum pasti: titik GHOR perkiraan wilayah Ghor/Firozkoh, ibu kota persis tidak pasti",
+   "caption": "A slave inherits Delhi, 1206",
+   "vo": "Further east, a slave will inherit Delhi. The Ghurid who conquered it has no son to leave it to.",
+   "pins": [
+    "DELHI",
+    "GHOR"
+   ]
+  },
+  {
+   "kode": "P07",
+   "geo": true,
+   "catatan": "belum pasti: suku stepa (Mongol/Tatar/Kereit/Naiman/Merkit) tidak ada padanan polity Cliopatria; nama jelas dipakai, batas wilayah suku perkiraan",
+   "caption": "Temujin unites the steppe tribes",
+   "vo": "On the steppe, a fatherless boy — once a prisoner in a wooden collar — was uniting the warring tribes into one army of horsemen, tens of thousands strong. He was still unknown to the world beyond the grass. His name was Temujin.",
+   "pins": [
+    "STEPPE",
+    "TEMUJIN"
+   ]
+  },
+  {
+   "kode": "P09",
+   "geo": false,
+   "catatan": "belum pasti: Béziers/Trencavel tidak ada padanan Cliopatria; County of Toulouse dipakai sebagai proksi wilayah selatan",
+   "caption": "Another crusade: the Cathars, 1209",
+   "vo": "After the Constantinople crusade, there is another. Its target is other Christians, in the south of France. The Cathars.",
+   "pins": [
+    "BEZIERS",
+    "TOULOUSE",
+    "SOUTHERN FRANCE"
+   ]
+  },
+  {
+   "kode": "P10",
+   "geo": true,
+   "catatan": "belum pasti: titik QARA KHITAI di Balasagun perkiraan",
+   "caption": "Khwarezm under Qara Khitai overlords",
+   "vo": "The new shah of Khwarezm will call himself a second Alexander. For now, he still has overlords. The Qara Khitai.",
+   "pins": [
+    "KHWAREZM",
+    "QARA KHITAI"
+   ]
+  },
+  {
+   "kode": "P12",
+   "geo": true,
+   "catatan": "belum pasti: suku stepa (Mongol/Tatar/Kereit/Naiman/Merkit) tidak ada padanan polity Cliopatria; nama jelas dipakai, batas wilayah suku perkiraan",
+   "caption": "1198–1215: from England to China",
+   "vo": "This is the chaos of the world around 1198 to 1215, from England to China. The most famous of it is Constantinople. To see how, go back to 1198.",
+   "pins": [
+    "CONSTANTINOPLE"
+   ]
+  }
+ ],
+ "exact_claim_flags": []
+}

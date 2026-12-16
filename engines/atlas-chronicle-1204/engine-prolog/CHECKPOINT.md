@@ -34,6 +34,13 @@ Analysis done, no engine code written for blocks yet. Reasons:
 
 Proposed design once unblocked: `engine-block/block_engine.py` + `configs/blok01.json` holding v5 SHOTS/SPEC/CITIES/REL_NAMES/route/cards; shared modules with prolog engine (camera stations, slots, leader, gates); config schema `shots[]` with `level`, `cam`, `pins`, `shields`, `route`, `act`, `grey`, `hatch`, `cards`, `legend`, `still`.
 
+## Round 4 (2026-12-16) — prolog baseline = v5, video, data review
+* Prolog engine baseline switched to `render_prolog_v5` (Ridho: "pakai prolog yang terakhir"). `--legacy-compat` vs original v5: 28 sample frames, 0 px diff (needs `LEGACY_VER=v5` in qa/run_legacy.py; libraqm-less Pillow: `smcp` is a no-op because labels are upper-case).
+* Production fixes added: label_fixed_gap (label no longer shifts 6 px while the pin ring pulses), v5 style (Alegreya SC labels, torn_rect year chip + still mat, 'AI generated' stamp), row_blend 0.4 smoother, panel fade 0.6 smoother, no slide.
+* Video: `qa/video/prolog-final-r4.mp4` (133.6 s, 25 MB): gates G1-G5 0 failures / 4008 frames; -16.2 LUFS, TP -1.8 dBTP, LRA 4.7; camera pan 2.4 %/s, zoom 0.150 log/s, 1.35 big moves/min.
+* Data review of data-shot (Muse, 0d48d2d): `qa/report/data_review.json` (0 errors, 180 warnings: 33 undefined cards, 23 hatch regions, 24 new route kinds, 64+11 act/grey without Cliopatria polygon, 13 panel=still without still file, 6 pins / 3 routes outside view). `qa/report/uncertain_shots_vo_caption.json`: 108 uncertain shots, none with exact-location wording (Skipper accepted approximate pins/routes).
+* engine-block (WIP, not yet verified): `engine-block/block_engine.py` + `configs/blok01.json` (+ cinematography block) + `data-shot/blok01.json`; equivalence vs render_blok01_v5 pending (reference needs ne_10m_land.zip; SR_50M relief missing => compared without relief).
+
 ## Next steps
 1. Rebase on origin/claude/map-collage-events (fe70ea0), use real `peta/mask-prolog-20261214/` (16 masks now in repo); re-run equivalence + final render.
 2. Camera redesign for prolog to meet the rate gates (pan <=10 %/s, zoom <=0.15 log/s, one big move per beat, still 1.5 s after labels) — compare old vs new on one block, rate with numbers.
