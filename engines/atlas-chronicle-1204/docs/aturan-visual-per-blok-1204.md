@@ -1239,3 +1239,16 @@ Urutan prioritas bila berebut tempat (yang kalah tidak digambar, tidak ditumpuk)
 - Polity yang mulai/berakhir dalam ±5 tahun dari snapshot ikut digambar bila tidak ada di tahun snapshot (HRE mulai 1202 di Cliopatria, snapshot Blok 1 = 1200): `style.near_year_tol`.
 - Legenda rail (1,0–6,4 dtk per shot, maks 3 baris) untuk level region/taktis: `Strong colour: realm in the event`, `Pale colour: other realms`, lalu satu dari perisai / arsiran / rute / cincin+tag.
 - Koreksi geometri yang bisa diganti di atas Cliopatria: `style.polity_override` = daftar `{name, op: replace|union|subtract, geometry|file, from, to}` (dipakai untuk trace duchy Shepherd 1911 / Droysen 1886 dan perbaikan poligon bersudut persegi); kosong sampai trace tersedia.
+
+### 25.18 Leader line (Ridho 16 Des; sama dengan prolog)
+- Hanya untuk tag yang harus menjauh dari pinnya. Satu segmen lurus anti-alias, lebar 1,6 px (nilai prolog `leader.width_px`), warna pihak, alpha penuh.
+- Ditarik dari **titik tengah ring pin** ke **pusat tag**, di bawah ring dan di bawah kertas tag: menyambung, tanpa celah apa pun yang dilakukan tepi sobek. Ring dan titik digambar ulang di atas garis.
+
+### 25.19 Vasal pihak event (Ridho 16 Des) — menyempurnakan §25.17
+| Kelas | Warna | Opasitas |
+|---|---|---|
+| Pihak event | warna pihak | 0,55 |
+| Vasal pihak event (penguasa sama) | **keluarga warna yang sama** | **0,35** |
+| Wilayah latar lain (mis. HRE) | warna lain, tidak dekat warna event (≥120 RGB) | 0,26 |
+- Pengecualian vasal (`partition.NOT_VASSAL`): Kingdom of Arles (Cliopatria mencatatnya di bawah Prancis, secara historis imperial) diperlakukan sebagai wilayah latar.
+- Legenda rail (maks 3 baris): `Strong colour: realm in the event` / `Same colour, pale: its vassals` / `Other colours, pale: other realms`; baris simbol (perisai dll.) tergeser bila tiga baris wash terpakai.

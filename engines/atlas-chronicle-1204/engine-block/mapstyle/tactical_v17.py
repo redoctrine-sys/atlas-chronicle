@@ -6,7 +6,8 @@ import math
 from info import *
 from sym16 import *
 
-BG_DENS = 0.28
+BG_DENS = 0.26
+VASSAL_DENS = 0.35   # vassal of an event party: same colour family, below the event realm's 0.55
 CALIB = None
 RIVER_MIN_DEG = 2.6   # engine shots are 8-20x wider than the mockup (450 km): only rivers that cross a good part of the view, else the map is a net of blue lines
 RIVER_BIG_DEG = 4.5
@@ -25,7 +26,7 @@ def render_tactical(v, clio, active, labels=(), cities=(), grey=(), auto_labels=
     if tidy: from partition import tidy_washes; wash = tidy_washes(wash)
     if tidy: from partition import recolor_background; recolor_background(wash, active)   # background realms: own hues, never an event party's
     for w in wash:
-        w['dens'] = 0.55 if w['name'] in active else (BG_DENS if tidy else 0.20)      # same wash rule as region (Ridho 2026-12-15)
+        w['dens'] = 0.55 if w['name'] in active else ((VASSAL_DENS if w.get('vassal_event') else BG_DENS) if tidy else 0.20)      # same wash rule as region (Ridho 2026-12-15)
         if w['name'] in grey: w['color'] = (120, 118, 112)
     img, land, rel, fac = render_base(v, seeds or SEEDS_DEFAULT, wash, gain=CAL['gain'], palette='beige', dL=CAL['dL'], cs=CAL['cs'], tint=0.4, sea=(241, 236, 225))
     if tidy:   # each border segment once: active solid (dark tone of the polity), others dashed sepia

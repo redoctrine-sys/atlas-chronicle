@@ -412,7 +412,7 @@
    "doc": "25.16"
   },
   "background_realms": {
-   "dens": 0.28,
+   "dens": 0.26,
    "event_dens": 0.55,
    "colour": "per lord from BG_PALETTE, >=120 RGB from every event colour",
    "fixed": {
@@ -424,9 +424,17 @@
    },
    "legend": [
     "Strong colour: realm in the event",
-    "Pale colour: other realms"
+    "Same colour, pale: its vassals",
+    "Other colours, pale: other realms"
    ],
-   "doc": "25.17"
+   "doc": "25.17, 25.19",
+   "vassal_of_event": {
+    "colour": "same family as lord",
+    "dens": 0.35
+   },
+   "not_vassal": [
+    "Kingdom of Arles"
+   ]
   }
  },
  "rail": {
@@ -807,5 +815,14 @@
   "pin_still_min_px": 60,
   "edge_aa_min": 0.8,
   "density_ratio_min": 1.5
+ },
+ "leader": {
+  "width_px": 1.6,
+  "color": "label",
+  "alpha": 255,
+  "into_label_px": 6,
+  "from": "ring_centre",
+  "under_ring": true,
+  "rule": "only for labels moved away from their pin; one continuous segment ring centre -> label (same width as prolog, docs 25.18)"
  }
 }

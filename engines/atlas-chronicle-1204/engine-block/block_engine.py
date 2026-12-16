@@ -62,6 +62,10 @@ DUR = rows[-1]['offset_lokal_dtk'] + rows[-1]['vo']['durasi_dtk'] + CFG['block']
 print('durasi blok', DUR)
 LVL_RULE = {**dict(region_min_km=1500, war_max_km=150), **CFG.get('style', {}).get('level_rule', {})}   # Ridho 2026-12-16: region = wide Mediterranean-class shots only; France/Normandy zoom = tactical; battle = war
 SHIELD_DY=-36   # px (1280 frame) shield centre above its pin
+def draw_leader(frame,p0,p1,width,col,alpha=255):
+    S4=4; pad=int(width)+4; x0=int(min(p0[0],p1[0]))-pad; y0=int(min(p0[1],p1[1]))-pad; x1=int(max(p0[0],p1[0]))+pad; y1=int(max(p0[1],p1[1]))+pad
+    lay=Image.new('RGBA',((x1-x0)*S4,(y1-y0)*S4),(0,0,0,0)); ImageDraw.Draw(lay).line([((p0[0]-x0)*S4,(p0[1]-y0)*S4),((p1[0]-x0)*S4,(p1[1]-y0)*S4)],fill=tuple(col)+(alpha,),width=max(1,int(round(width*S4))))
+    lay=lay.resize((x1-x0,y1-y0),Image.LANCZOS); frame.paste(lay.convert('RGB'),(x0,y0),lay.split()[-1])
 def shot_level(s):
     if s.get('level'): return s['level']
     c = s['cam']; wkm = c[2] * 111.32 * math.cos(math.radians(c[1]))
@@ -369,7 +373,7 @@ import hashlib as _hl
 PAN_P = CFG.get('panel', {}).get('pan_margin', 0.2)
 def _cache_key(si):
     src = open(os.path.join(BASE, IN['regional_module'] if IN.get('regional_module') else 'peta/regional/render_peta_regional_uji90.py'), 'rb').read() if True else b''
-    return _hl.md5(json.dumps([SHOTS[si], shot_year(si), R.W, R.H, 'v3', PAN_P if (FIX.get('still_pan') and si in stills) else 0, bool(FIX.get('terrarium')) and not args.legacy_compat, 'terr5', 'v17draw7', LVL_RULE], sort_keys=True, default=str).encode() + src + open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','region_v17.py'),'rb').read()+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','tactical_v17.py'),'rb').read()).hexdigest()[:16]
+    return _hl.md5(json.dumps([SHOTS[si], shot_year(si), R.W, R.H, 'v3', PAN_P if (FIX.get('still_pan') and si in stills) else 0, bool(FIX.get('terrarium')) and not args.legacy_compat, 'terr5', 'v17draw9', LVL_RULE], sort_keys=True, default=str).encode() + src + open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','region_v17.py'),'rb').read()+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','tactical_v17.py'),'rb').read()).hexdigest()[:16]
 _ONLY=set(filter(None,os.environ.get('ONLY_SHOTS','').split(',')))   # debug: build variants only for these shot codes (others = blank placeholders)
 for si,s in enumerate(SHOTS):
     if _ONLY and rows[si]['kode'] not in _ONLY:
@@ -904,9 +908,11 @@ for i in _times:
                 if si in SLOT_REPORT and si in stills and FIX.get('panel_slots') and lt>=still_in(si)+0.6:
                     S_=SLOT_REPORT[si]; _dx_=max(S_['x']-x,0,x-(S_['x']+S_['w'])); _dy_=max(S_['y']-y,0,y-(S_['y']+S_['h']))
                     PIN_LOG.setdefault(si,{})[nama]=round(math.hypot(_dx_,_dy_),1)
-            if _moved and u>0:   # leader line only for a label that had to move away (Ridho 16 Des)
-                _ex=lx if lx>x else lx+lab.width; _ey=ly+lab.height/2
-                d.line([x+(1 if _ex>x else -1)*r,y,_ex,_ey],fill=col+(int(235*u),),width=2)
+            if _moved and u>0:   # leader line only for a label that had to move away (Ridho 16 Des); rule 25.18: ring CENTRE -> label (ends inside the paper), one anti-aliased segment, drawn under the ring
+                _LD=CFG.get('leader',{}); _ex=lx+lab.width/2; _ey=ly+lab.height/2   # ends at the label centre, under the paper: no gap whatever the torn edge does
+                draw_leader(frame,(x,y),(_ex,_ey),_LD.get('width_px',1.6),col,int(255*u))
+                d.ellipse([x-r,y-r,x+r,y+r],outline=(255,240,200,int(255*u)),width=3)
+                d.ellipse([x-5,y-5,x+5,y+5],fill=col+(int(255*u),),outline=CREAM+(int(255*u),),width=2)
             paste_fade(frame,lab,lx,ly,u,0.85+0.15*u); d=ImageDraw.Draw(frame,'RGBA')
     # panel still / kartu fakta
     if si in stills and s.get('pins') and not FIX.get('panel_slots'):
@@ -959,7 +965,7 @@ for i in _times:
     d.text((MW+12,28),RAIL['subtitle'],font=font(13,True),fill=CREAM+(255,))
     _leg=s.get('legend') or []
     if not _leg and FIX.get('auto_legend') and not s.get('world') and 1.0<=lt<=6.4:   # rules 3.5: max 3 rows, only symbols that are drawn, shown 4-6 s
-        if TERR and not s.get('world'): _leg+=['Strong colour: realm in the event','Pale colour: other realms']   # rule 25.17
+        if TERR and not s.get('world'): _leg+=['Strong colour: realm in the event','Same colour, pale: its vassals','Other colours, pale: other realms']   # rule 25.17
         if s.get('shields'): _leg.append('Shield: party in the event')
         elif s.get('hatch') or s.get('zara'): _leg.append('Hatching: disputed land')
         elif s.get('routes') or s.get('route'): _leg.append('Dashed line: route')
