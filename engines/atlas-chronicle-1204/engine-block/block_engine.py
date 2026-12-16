@@ -373,7 +373,7 @@ import hashlib as _hl
 PAN_P = CFG.get('panel', {}).get('pan_margin', 0.2)
 def _cache_key(si):
     src = open(os.path.join(BASE, IN['regional_module'] if IN.get('regional_module') else 'peta/regional/render_peta_regional_uji90.py'), 'rb').read() if True else b''
-    return _hl.md5(json.dumps([SHOTS[si], shot_year(si), R.W, R.H, 'v3', PAN_P if (FIX.get('still_pan') and si in stills) else 0, bool(FIX.get('terrarium')) and not args.legacy_compat, 'terr5', 'v17draw9', LVL_RULE], sort_keys=True, default=str).encode() + src + open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','region_v17.py'),'rb').read()+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','tactical_v17.py'),'rb').read()).hexdigest()[:16]
+    return _hl.md5(json.dumps([SHOTS[si], shot_year(si), R.W, R.H, 'v3', PAN_P if (FIX.get('still_pan') and si in stills) else 0, bool(FIX.get('terrarium')) and not args.legacy_compat, 'terr5', 'v17draw12', LVL_RULE], sort_keys=True, default=str).encode() + src + open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','region_v17.py'),'rb').read()+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','tactical_v17.py'),'rb').read()).hexdigest()[:16]
 _ONLY=set(filter(None,os.environ.get('ONLY_SHOTS','').split(',')))   # debug: build variants only for these shot codes (others = blank placeholders)
 for si,s in enumerate(SHOTS):
     if _ONLY and rows[si]['kode'] not in _ONLY:
@@ -409,6 +409,7 @@ for si,s in enumerate(SHOTS):
         from shapely.geometry import Point as _Pt, box as _bx
         _v=fr.v; _pins={p[0] for p in s.get('pins',[])}; _act=set(s.get('act',[])); _grey=set(s.get('grey',()))
         _kz=1.0/fr.k; _fx=_W0/1280.0   # render px per working px; engine px per 1280-frame px
+        _cxw,_cyw=TW*KS/2,TH*KS/2; _hw,_hh=_W0*KS/2*0.9,_H0*KS/2*0.88; _inside=(_cxw-_hw,_cyw-_hh,_cxw+_hw,_cyw+_hh)   # centre window: baked labels fully in view at the centre camera
         _avoid=[]
         for _n_,_lo_,_la_,_c_,_sd_ in s.get('pins',[]):   # event tag zone: tag width from name, on its side + 36 px the other side; baked labels keep out
             _px,_py=fr.p1(_lo_,_la_); _tw=(len(_n_)*10+48)*_fx
@@ -440,9 +441,9 @@ for si,s in enumerate(SHOTS):
         if shot_level(s)=='tactical':   # locked v17 tactical mockup (build_tactical16.py as a function): beige DEM base, trees, rivers, straight halo labels, dot/star cities
             import mapstyle.tactical_v17 as TV
             _cits=[(n_,lo_,la_,'star' if n_=='Paris' else 'dot') for n_,lo_,la_ in CITIES if n_ not in _pins and not any(not (_v.proj(lo_,la_)[0]+90*_fx*_kz<_a[0] or _a[2]<_v.proj(lo_,la_)[0]-8*_kz or _v.proj(lo_,la_)[1]+14*_kz<_a[1] or _a[3]<_v.proj(lo_,la_)[1]-14*_kz) for _a in _avoid)]
-            RR=TV.render_tactical(_v,clio_dicts_for(shot_year(si)),_act,auto_labels=_auto,cities=_cits,grey=_grey,seeds=TERR_SEEDS,avoid=_avoid)
+            RR=TV.render_tactical(_v,clio_dicts_for(shot_year(si)),_act,auto_labels=_auto,cities=_cits,grey=_grey,seeds=TERR_SEEDS,avoid=_avoid,inside=_inside)
         else:
-            RR=RV.render_region(_v,clio_dicts_for(shot_year(si)),_act,TERR_SEEDS+[(28.0,40.75)],[],[],{},strait=(RV.STRAIT_1204 if shot_level(s)=='region' else None),grey=_grey,auto_labels=_auto,city_fn=_cityfn,avoid=_avoid)
+            RR=RV.render_region(_v,clio_dicts_for(shot_year(si)),_act,TERR_SEEDS+[(28.0,40.75)],[],[],{},strait=(RV.STRAIT_1204 if shot_level(s)=='region' else None),grey=_grey,auto_labels=_auto,city_fn=_cityfn,avoid=_avoid,inside=_inside)
         _img=RR['img']; _land=RR['land']; _wash=RR['wash']
         _dg=lambda geom:_info.hatch(_v,geom,_land,spacing=5,width=1.6)
         if s.get('hatch')=='syria':
@@ -468,6 +469,8 @@ for si,s in enumerate(SHOTS):
                             'cakupan_darat_pct':round(cov,1),'sisa_netral_pct':round(100-cov,1),'label_wilayah':len(_auto),'arsir':[],'baked':BAKED_NOW,'wide':list(fr.wide) if fr.wide else None,'overlaps':RR['overlaps']})
         if args.cache:
             os.makedirs(args.cache, exist_ok=True); variants[-1].save(_cp + '.png'); NOLAB.save(_cp + '.nl.png'); json.dump(gate_region[-1], open(_cp + '.json', 'w'))
+        print('auto labels',[a[0] for a in _auto],flush=True)
+        print('labels dropped',rows[si]['kode'],RR.get('dropped'),flush=True)
         print('region v17',rows[si]['kode'],'lebar_km',round(width_km),'polity',len(_wash),'labels',len(_auto),'overlap',len(RR['overlaps']),'cakupan',round(cov,1),flush=True)
         continue
     if TERR:   # locked v3 region styling, but land mask + relief from the Terrarium DEM (SR_50M not used)
@@ -971,7 +974,7 @@ for i in _times:
         elif s.get('routes') or s.get('route'): _leg.append('Dashed line: route')
         elif s.get('pins'): _leg.append('Ring + tag: event place')
         else: _leg.append('Colour wash: realm')
-        _leg=_leg[:3]
+        _leg=_leg[:CFG.get('legend',{}).get('max_rows',3)]
     _hist=(CFG.get('legend',{}).get('rail_history_max',6) if (FIX.get('legend_in_rail') and _leg) else 8)
     for j in range(max(0,si-_hist),si+1):
         yy=78+(j-max(0,si-_hist))*52

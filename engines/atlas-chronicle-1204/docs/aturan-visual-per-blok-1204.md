@@ -1252,3 +1252,10 @@ Urutan prioritas bila berebut tempat (yang kalah tidak digambar, tidak ditumpuk)
 | Wilayah latar lain (mis. HRE) | warna lain, tidak dekat warna event (≥120 RGB) | 0,26 |
 - Pengecualian vasal (`partition.NOT_VASSAL`): Kingdom of Arles (Cliopatria mencatatnya di bawah Prancis, secara historis imperial) diperlakukan sebagai wilayah latar.
 - Legenda rail (maks 3 baris): `Strong colour: realm in the event` / `Same colour, pale: its vassals` / `Other colours, pale: other realms`; baris simbol (perisai dll.) tergeser bila tiga baris wash terpakai.
+
+### 25.20 Penempatan label wilayah, legenda 4 baris, sungai, sudut (Ridho 16 Des)
+- Label wilayah dicari di **bagian poligon yang bebas**: poligon dipotong dengan jendela tengah kanvas (kamera pusat: label selalu utuh di layar, tidak terpotong tepi) dan dikurangi zona tag/perisai; titik terdalam sisa poligon itulah tempat label (`partition.geom_inside_box`, `geom_minus_boxes`). Label yang tetap tak muat dicatat di `dropped` dengan alasan (dicetak di log render).
+- Legenda rail region/taktis boleh 4 baris (3 baris wash + baris simbol); `legend.max_rows` = 4. Level lain tetap 3 (§3.5).
+- Sungai taktis: hanya yang melintasi ≥3,6° tampilan (tebal bila ≥6°).
+- Sudut persegi poligon Cliopatria dihaluskan (`style.polity_smooth_deg` = 0,15°): kosmetik, bukan koreksi sejarah; koreksi sejarah lewat `style.polity_override` (menunggu trace Shepherd/Droysen).
+- **Menunggu konfirmasi Ridho:** (a) Kingdom of Arles bukan vasal Prancis, (b) tebal leader line 1,6 px (nilai prolog) atau 1 px.

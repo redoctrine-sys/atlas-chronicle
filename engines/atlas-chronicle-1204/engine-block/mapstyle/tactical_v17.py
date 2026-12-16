@@ -6,11 +6,12 @@ import math
 from info import *
 from sym16 import *
 
+SMOOTH_DEG = 0.15
 BG_DENS = 0.26
 VASSAL_DENS = 0.35   # vassal of an event party: same colour family, below the event realm's 0.55
 CALIB = None
-RIVER_MIN_DEG = 2.6   # engine shots are 8-20x wider than the mockup (450 km): only rivers that cross a good part of the view, else the map is a net of blue lines
-RIVER_BIG_DEG = 4.5
+RIVER_MIN_DEG = 3.6   # engine shots are 8-20x wider than the mockup (450 km): only rivers that cross a good part of the view, else the map is a net of blue lines
+RIVER_BIG_DEG = 6.0
 def _calib():
     global CALIB
     if CALIB is None:
@@ -18,12 +19,12 @@ def _calib():
         CALIB = json.load(open(os.path.join(HERE, 'calib.json')))['tactical']
     return CALIB
 
-def render_tactical(v, clio, active, labels=(), cities=(), grey=(), auto_labels=(), city_col=None, hatch_geom=None, rivers_on=True, trees_on=True, seeds=None, avoid=(), tidy=True):
+def render_tactical(v, clio, active, labels=(), cities=(), grey=(), auto_labels=(), city_col=None, hatch_geom=None, rivers_on=True, trees_on=True, seeds=None, avoid=(), inside=None, tidy=True):
     """labels: [(text, lon, lat, size, track)] fixed; auto_labels: [(text, geom, two_line)] placed by pole of inaccessibility (info.label_fit);
     cities: [(name, lon, lat, kind)] kind 'star' (capital) / 'dot'; hatch_geom: disputed land (shapely) drawn with the mockup hatch."""
     CAL = _calib()
     wash = build_washes(v, clio)
-    if tidy: from partition import tidy_washes; wash = tidy_washes(wash)
+    if tidy: from partition import tidy_washes; wash = tidy_washes(wash, smooth=SMOOTH_DEG)
     if tidy: from partition import recolor_background; recolor_background(wash, active)   # background realms: own hues, never an event party's
     for w in wash:
         w['dens'] = 0.55 if w['name'] in active else ((VASSAL_DENS if w.get('vassal_event') else BG_DENS) if tidy else 0.20)      # same wash rule as region (Ridho 2026-12-15)
@@ -51,18 +52,21 @@ def render_tactical(v, clio, active, labels=(), cities=(), grey=(), auto_labels=
         f = font(sz * S, bold=True); w_ = text_w(f, t, tr * S); h_ = sz * S * 1.2; return (x - w_ / 2, y - h_ / 2, x + w_ / 2, y + h_ / 2)
     items = [(t, *P(lo, la), sz, tr) for t, lo, la, sz, tr in labels]
     for txt, geom, two in auto_labels:
+        if inside: from partition import geom_inside_box; geom = geom_inside_box(v, geom, inside)
+        if avoid: from partition import geom_minus_boxes; geom = geom_minus_boxes(v, geom, avoid)   # free spot of the polygon, away from tag/shield zones
         r_ = label_fit(v, geom, txt, 20, 5, min_size=10, two_line=two)
         if r_: x_, y_, sz_, ln_ = r_; items.append((ln_, x_, y_, sz_, max(2, round(sz_ * 0.27))))
     fc = font(15 * S, bold=True)
     keep = np.zeros((H, W), np.uint8); boxes = {}
     def kb(name, b, m=4 * S):
         cv2.rectangle(keep, (int(b[0] - m), int(b[1] - m)), (int(b[2] + m), int(b[3] + m)), 1, -1); boxes[name] = b
-    placed = []
+    placed = []; dropped = []
     for t, x, y, sz, tr in items:
-        if not (40 < x < W - 40 and 30 < y < H - 30): continue
+        if not (40 < x < W - 40 and 30 < y < H - 30): dropped.append((t.replace(chr(10), ' '), 'outside frame')); continue
         f = font(sz * S, bold=True); ls_ = t.split('\n'); wd_ = max(text_w(f, ln, tr * S) for ln in ls_); ht_ = sz * S * 1.12 * len(ls_)
         b = (x - wd_ / 2, y - ht_ / 2, x + wd_ / 2, y + ht_ / 2)
-        if any(not (b[2] + 6 * S <= q[0] or q[2] + 6 * S <= b[0] or b[3] + 4 * S <= q[1] or q[3] + 4 * S <= b[1]) for q in [p[1] for p in placed] + list(avoid)): continue
+        if any(not (b[2] + 6 * S <= q[0] or q[2] + 6 * S <= b[0] or b[3] + 4 * S <= q[1] or q[3] + 4 * S <= b[1]) for q in [p[1] for p in placed] + list(avoid)):
+            dropped.append((t.replace(chr(10), ' '), 'avoid zone' if any(not (b[2] + 6 * S <= q[0] or q[2] + 6 * S <= b[0] or b[3] + 4 * S <= q[1] or q[3] + 4 * S <= b[1]) for q in avoid) else 'overlaps label')); continue
         placed.append(((t, x, y, sz, tr), b)); kb(t.replace('\n', ' '), b)
     city_geo = []
     for n, lo, la, kind in cities:
@@ -102,7 +106,7 @@ def render_tactical(v, clio, active, labels=(), cities=(), grey=(), auto_labels=
     names = shadow_pass(lay, blur=4, off=(3, 4), alpha=55)   # already contains the layer itself
     allb = list(boxes.values()); ov = lambda a, b: not (a[2] <= b[0] or b[2] <= a[0] or a[3] <= b[1] or b[3] <= a[1])
     pairs = [(i, j) for i in range(len(allb)) for j in range(i + 1, len(allb)) if ov(allb[i], allb[j])]
-    return dict(img=img, land=land, rel=rel, wash=wash, finish=finish, names=names, boxes=allb, overlaps=pairs, trees=nt)
+    return dict(img=img, land=land, rel=rel, wash=wash, finish=finish, names=names, boxes=allb, overlaps=pairs, trees=nt, dropped=dropped)
 
 SEEDS_DEFAULT = [(-1.5, 50.2), (0.0, 50.2), (-3.0, 49.0), (-2, 48.6), (18, 34), (34, 43), (-9, 40), (5, 38), (25, 35), (12, 45.5), (2.5, 48.5)]
 _RIV = None

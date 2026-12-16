@@ -9,15 +9,16 @@ from sym16 import *
 
 ACTIVE_1204 = {'Byzantine Empire', 'Republic of Venice', 'Kingdom of Hungary', 'County of Champagne', 'County of Blois', 'County of Flanders'}
 STRAIT_1204 = [([(25.95, 39.95), (26.2, 40.06), (26.45, 40.2), (26.7, 40.35), (27.0, 40.43), (27.3, 40.5)], 4)]
+SMOOTH_DEG = 0.15   # cosmetic corner rounding of Cliopatria polygons (not a historical correction)
 BG_DENS = 0.26
 VASSAL_DENS = 0.35   # vassal of an event party: same colour family, below the event realm's 0.55   # background (non-event) realms: coloured, clearly below the event realms' 0.55 (Ridho 2026-12-16)
 GAIN = 0.34
 
-def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, strait=None, grey=(), hide_names=(), auto_labels=(), city_fn=None, avoid=(), tidy=True):
+def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, strait=None, grey=(), hide_names=(), auto_labels=(), city_fn=None, avoid=(), inside=None, tidy=True):
     """v: mapstyle View. clio: list of dict(name, member, geom). labels: [(text 'A|B', lon, lat, size, track)].
     cities: [(name, lon, lat, charge)]. city_col: {name: rgb}. Returns dict(base=RGBA, names=RGBA, boxes=..., land=bool, wash=..., metrics)."""
     wash = build_washes(v, clio)
-    if tidy: from partition import tidy_washes; wash = tidy_washes(wash)
+    if tidy: from partition import tidy_washes; wash = tidy_washes(wash, smooth=SMOOTH_DEG)
     if tidy: from partition import recolor_background; recolor_background(wash, active)   # background realms: own hues, never an event party's
     for w in wash:
         w['dens'] = 0.55 if w['name'] in active else ((VASSAL_DENS if w.get('vassal_event') else BG_DENS) if tidy else 0.20)     # user: inactive was too faint, active a bit stronger
@@ -28,17 +29,23 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
     lab_paths = []; lab_gid = []
     px_labels = []
     for txt, geom, two in auto_labels:   # shot-specific: placed by pole of inaccessibility, shrunk to fit (info.label_fit), same arc/halo drawing as the mockup labels
+        if inside: from partition import geom_inside_box; geom = geom_inside_box(v, geom, inside)
+        if avoid: from partition import geom_minus_boxes; geom = geom_minus_boxes(v, geom, avoid)   # free spot of the polygon, away from tag/shield zones
         r_ = label_fit(v, geom, txt, 20, 5, min_size=10, two_line=two)
         if r_: x_, y_, sz_, ln_ = r_; px_labels.append((ln_.replace(chr(10), '|'), x_, y_, sz_, max(2, round(sz_ * 0.27))))
     if city_fn: cities, city_col = city_fn(wash)
+    dropped = []
     items = [(t, *P(lo, la), sz, tr, False) for t, lo, la, sz, tr in labels] + [(*p_, True) for p_ in px_labels]
     taken = []
     for t, x, y, sz, tr, auto in items:
-        if not (40 < x < W - 40 and 30 < y < H - 30): continue
+        if not (40 < x < W - 40 and 30 < y < H - 30):
+            if auto: dropped.append((t.replace('|', ' '), 'outside frame'))
+            continue
         if auto:   # shot-specific labels: no overlap with an already placed label
             ls_ = t.split('|'); wd_ = max(text_w(fl(sz), ln, tr * S) for ln in ls_); ht_ = sz * S * 1.3 * len(ls_)
             bx_ = (x - wd_ / 2 - 6 * S, y - ht_ / 2 - 4 * S, x + wd_ / 2 + 6 * S, y + ht_ / 2 + 4 * S)
-            if any(not (bx_[2] <= q[0] or q[2] <= bx_[0] or bx_[3] <= q[1] or q[3] <= bx_[1]) for q in list(taken) + list(avoid)): continue
+            if any(not (bx_[2] <= q[0] or q[2] <= bx_[0] or bx_[3] <= q[1] or q[3] <= bx_[1]) for q in list(taken) + list(avoid)):
+                dropped.append((t.replace('|', ' '), 'avoid zone' if any(not (bx_[2] <= q[0] or q[2] <= bx_[0] or bx_[3] <= q[1] or q[3] <= bx_[1]) for q in avoid) else 'overlaps label')); continue
             taken.append(bx_)
         f = fl(sz); lines = t.split('|')
         for i, ln in enumerate(lines):
@@ -125,4 +132,4 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
     allb = list(grp.values()) + [g[4] for g in city_geo] + [g[5] for g in city_geo]
     ov = lambda a, b: not (a[2] <= b[0] or b[2] <= a[0] or a[3] <= b[1] or b[3] <= a[1])
     pairs = [(i, j) for i in range(len(allb)) for j in range(i + 1, len(allb)) if ov(allb[i], allb[j])]
-    return dict(img=img, land=land, rel=rel, wash=wash, finish=finish, names=names, boxes=allb, overlaps=pairs, route_pts=pts)
+    return dict(img=img, land=land, rel=rel, wash=wash, finish=finish, names=names, boxes=allb, overlaps=pairs, route_pts=pts, dropped=dropped)

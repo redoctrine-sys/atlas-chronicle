@@ -7,8 +7,10 @@ import numpy as np
 from shapely.ops import unary_union
 from shapely.geometry import LineString, MultiLineString
 
-def tidy_washes(wash, min_area=1e-4):
+def tidy_washes(wash, min_area=1e-4, smooth=0.0):
     occ = None; out = []
+    if smooth:   # round square corners: closing then opening with a disc of `smooth` degrees (cosmetic)
+        wash = [{**w, 'geom': (w['geom'].buffer(smooth, 8).buffer(-2 * smooth, 8).buffer(smooth, 8) if w['geom'].buffer(smooth, 8).buffer(-2 * smooth, 8).area > 0.5 * w['geom'].area else w['geom'])} for w in wash]
     for w in sorted(wash, key=lambda w: w['geom'].area):
         g = w['geom'] if occ is None else w['geom'].difference(occ)
         occ = w['geom'] if occ is None else occ.union(w['geom'])
@@ -56,3 +58,22 @@ def recolor_background(wash, active, min_dist=120, fixed=None, palette=None, not
         if w['lord'] not in by_lord: by_lord[w['lord']] = ok[len(by_lord) % len(ok)]
         w['color'] = by_lord[w['lord']]
     return wash
+
+def geom_minus_boxes(v, geom, boxes, pad=0):
+    """polity geometry minus pixel boxes (event tag / shield zones): label_fit on the result puts the label at the roomiest free spot."""
+    from shapely.geometry import Polygon
+    g = geom
+    for b in boxes:
+        pts = [(b[0] - pad, b[1] - pad), (b[2] + pad, b[1] - pad), (b[2] + pad, b[3] + pad), (b[0] - pad, b[3] + pad)]
+        ll = [tuple(float(np.ravel(a)[0]) for a in v.unproj(np.array([x], float), np.array([y], float))) for x, y in pts]
+        g = g.difference(Polygon(ll))
+        if g.is_empty: return geom
+    return g
+
+def geom_inside_box(v, geom, box_px):
+    """polity geometry restricted to the centre window of the (panned) canvas: a baked label must lie fully in view at the shot's centre camera, so it is never cut by the frame edge."""
+    from shapely.geometry import Polygon
+    b = box_px; pts = [(b[0], b[1]), (b[2], b[1]), (b[2], b[3]), (b[0], b[3])]
+    ll = [tuple(float(np.ravel(a)[0]) for a in v.unproj(np.array([x], float), np.array([y], float))) for x, y in pts]
+    g = geom.intersection(Polygon(ll))
+    return geom if g.is_empty else g
