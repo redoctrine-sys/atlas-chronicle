@@ -426,7 +426,6 @@
    "doc": "25.15"
   },
   "near_year_tol": 5,
-  "polity_override": [],
   "shield_placement": {
    "attach_to_pin": true,
    "dy_px": -36,
@@ -465,25 +464,15 @@
   "arles_vassal_status": "confirmed by Ridho 2026-12-16: not a vassal of France (HRE since 1032)",
   "border_source": {
    "base": "Cliopatria (Seshat), snapshot_year 1200 +-near_year_tol",
-   "correction": "duchy level only, Block 1 only: Shepherd 1911 + Droysen 1886 via style.polity_override (traces pending)",
+   "correction": "none (Ridho 2026-12-16): all episodes use Cliopatria as is, no hand-corrected polity or duchy data",
    "license": {
     "cliopatria": "CC BY 4.0 (Zenodo 13363121; Sci Data 10.1038/s41597-025-04516-9); GitHub repo has no LICENSE file",
     "checked": "2026-12-16",
     "attribution_required": true
    },
    "credit_line": "Borders: Cliopatria (Seshat), CC BY 4.0 | Terrain: Terrarium / AWS Open Data | Coast, rivers: Natural Earth (public domain) | Font: Alegreya (OFL)",
-   "doc": "25.21",
-   "duchy_trace": {
-    "status": "proxy from modern departments (Natural Earth), checked by eye against Shepherd 1911 p.69; Droysen not yet cross-checked",
-    "source_scan": "https://maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-069.jpg",
-    "error_estimate_km": "20-30",
-    "file": "data/polity_override_duchy_fr.json",
-    "tool": "tools/make_duchy_override.py",
-    "attribution": "Shepherd (1911) via UT Austin PCL Map Collection; Natural Earth",
-    "doc": "25.22"
-   }
+   "doc": "25.21"
   },
-  "polity_override_file": "data/polity_override_duchy_fr.json",
   "arrow_rule": {
    "only_movement": true,
    "note": "Ridho 2026-12-16: region arrows only for travel/movement (route, envoy, fleet, army moving). Not for a call, plan, offer. Data flag movement:true per shot; QA gate fails otherwise.",
@@ -515,7 +504,205 @@
    ],
    "note": "Ridho 2026-12-16: city collision on region maps: importance first (capitals/big cities win, not data order); story cities that still lose draw dot + name without shield; event tag/shield/compass zones stay forbidden for cities.",
    "doc": "25.26"
-  }
+  },
+  "realm_rules": {
+   "lord_merge_prefix": {
+    "Angevin": "Angevin"
+   },
+   "not_vassal_prefix": [
+    "Angevin",
+    "Kingdom of France"
+   ],
+   "note": "Ridho 2026-12-16: realm names are config, not code. Every episode takes Cliopatria as is; no hand-corrected polity data (duchy/Droysen override switched off, see docs 25.22)."
+  },
+  "label_visibility_rule": {
+   "enabled": true,
+   "order": [
+    "move_camera",
+    "leader_line_to_free_spot"
+   ],
+   "story_labels": [
+    "Cairo",
+    "Damascus",
+    "Antioch",
+    "Jerusalem"
+   ],
+   "gate": "warn",
+   "note": "Ridho 2026-12-16: a city/region label that is cut or covered (by the still, an event tag, the frame) is fixed first by moving the camera, second by a leader line to a label placed in free space. Gate is warn-only while B1-01 (Cairo, Damascus lost under the JERUSALEM tag) is frozen for the Muse test; switch to fail when B1-01 is fixed. Leader-line drawing for city labels is not implemented yet: until then only the camera option can clear the warning."
+  },
+  "realm_palette": {
+   "kingdom of france": [
+    92,
+    126,
+    184
+   ],
+   "angevin": [
+    176,
+    84,
+    94
+   ],
+   "holy roman": [
+    150,
+    150,
+    138
+   ],
+   "byzantine": [
+    150,
+    104,
+    166
+   ],
+   "ayyubid": [
+    216,
+    170,
+    82
+   ],
+   "almohad": [
+    226,
+    148,
+    82
+   ],
+   "castile": [
+    192,
+    118,
+    90
+   ],
+   "leon": [
+    176,
+    132,
+    96
+   ],
+   "aragon": [
+    204,
+    126,
+    150
+   ],
+   "portugal": [
+    110,
+    166,
+    120
+   ],
+   "navarre": [
+    118,
+    160,
+    162
+   ],
+   "sicily": [
+    206,
+    164,
+    94
+   ],
+   "hungary": [
+    208,
+    116,
+    130
+   ],
+   "rum": [
+    104,
+    164,
+    164
+   ],
+   "bulgarian": [
+    108,
+    152,
+    98
+   ],
+   "serbia": [
+    162,
+    136,
+    174
+   ],
+   "bosnia": [
+    170,
+    146,
+    160
+   ],
+   "venice": [
+    84,
+    138,
+    176
+   ],
+   "genoa": [
+    120,
+    150,
+    192
+   ],
+   "pisa": [
+    150,
+    172,
+    120
+   ],
+   "papal": [
+    232,
+    208,
+    116
+   ],
+   "abbasid": [
+    146,
+    136,
+    92
+   ],
+   "zengid": [
+    176,
+    144,
+    100
+   ],
+   "georgia": [
+    160,
+    104,
+    104
+   ],
+   "cilicia": [
+    176,
+    120,
+    170
+   ],
+   "jerusalem": [
+    230,
+    226,
+    200
+   ],
+   "cyprus": [
+    190,
+    150,
+    190
+   ],
+   "antioch": [
+    170,
+    120,
+    100
+   ],
+   "khwarezm": [
+    160,
+    150,
+    110
+   ],
+   "kipchak": [
+    196,
+    180,
+    142
+   ],
+   "halych": [
+    176,
+    160,
+    130
+   ],
+   "galicia": [
+    176,
+    160,
+    130
+   ],
+   "rus": [
+    176,
+    160,
+    130
+   ],
+   "shirvan": [
+    170,
+    150,
+    120
+   ]
+  },
+  "realm_palette_note": "one palette for all levels (same polity = same colour everywhere); first substring match wins; realms not listed get a stable hash colour. Optional per episode."
  },
  "rail": {
   "title": "1198–1203",

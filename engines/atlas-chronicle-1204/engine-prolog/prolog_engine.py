@@ -583,6 +583,7 @@ if args.audio and not sel:
         for k_, (t_, a_, g_) in enumerate(sfx_ev):
             inputs += ['-i', P(os.path.join(SF['dir'], SF['prefix'] + a_ + '.wav'))]
             filters.append(f"[{NR + 2 + k_}:a]aresample=48000,pan=stereo|c0=c0|c1=c0,volume={g_}dB,adelay={int(t_ * 1000)}:all=1[sx{k_}]"); labels.append(f"[sx{k_}]")
+        json.dump([{'t': round(t_, 3), 'asset': a_, 'gain_db': g_} for t_, a_, g_ in sfx_ev], open(os.path.join(OUT, 'sfx_events.json'), 'w'))   # for tools/assemble_episode.py
         print('sfx cues:', len(sfx_ev), [(round(t_, 1), a_) for t_, a_, _ in sfx_ev][:12])
     filters.append(f"[{NR + 1}:a]aresample=48000,volume={AU['bgm_volume']},afade=t=in:st=0:d={AU['bgm_fade']},afade=t=out:st={DUR - AU['bgm_fade']:.2f}:d={AU['bgm_fade']}[bgm]"); labels.append('[bgm]')
     mix = ''.join(labels) + f"amix=inputs={len(labels)}:duration=longest:normalize=0,apad,atrim=0:{DUR:.3f}"; ln0 = AU['loudnorm']

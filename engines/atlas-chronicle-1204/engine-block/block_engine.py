@@ -414,6 +414,7 @@ for si,s in enumerate(SHOTS):
     if V17:   # locked v17 mockup drawer (mapstyle/region_v17.render_region = build_region16.py as a function); rendered 2x supersampled, then reduced to engine working size
         import info as _info, mapstyle.region_v17 as RV
         RV.BG_DENS=CFG.get('style',{}).get('background_realms',{}).get('region_wash_dens',RV.BG_DENS)   # Ridho 2026-12-16: region map, realms without event = no wash, borders+labels stay
+        _rr=CFG.get('style',{}).get('realm_rules',{}); _info.LORD_MERGE_PREFIX.clear(); _info.LORD_MERGE_PREFIX.update(_rr.get('lord_merge_prefix',{})); _info.NOT_VASSAL_PREFIX[:]=[x.lower() for x in _rr.get('not_vassal_prefix',[])]; _info.PAL.clear(); _info.PAL.update(CFG.get('style',{}).get('realm_palette',{}))   # realm names live in the episode config, not in the code
         RV.VIS[:]=[MW/float(W),MH/float(H)]
         RV.CITY_RANK[:]=CFG.get('style',{}).get('city_priority',{}).get('rank',[]); RV.CITY_LITE[:]=CFG.get('style',{}).get('city_priority',{}).get('story_lite',[])
         from shapely.geometry import Point as _Pt, box as _bx
@@ -482,7 +483,7 @@ for si,s in enumerate(SHOTS):
         gate_region.append({'terrarium':{'zoom':_v.tile_zoom,'density_ratio':round(_v.density_ratio,2),'edge_aa':EDGE_AA[0]},'shot':rows[si]['kode'],'lebar_km':round(width_km),'polity':len(_wash),
                             'cakupan_darat_pct':round(cov,1),'sisa_netral_pct':round(100-cov,1),'label_wilayah':len(_auto),'arsir':[],'baked':BAKED_NOW,'wide':list(fr.wide) if fr.wide else None,'overlaps':RR['overlaps']})
         if args.cache:
-            gate_region[-1]['shield_blank']=SHIELD_BLANK.get(si,[]); gate_region[-1]['wash_bad']=REGION_WASH_BAD.get(si,[])
+            gate_region[-1]['dropped']=[list(x) for x in RR.get('dropped',[])]; gate_region[-1]['shield_blank']=SHIELD_BLANK.get(si,[]); gate_region[-1]['wash_bad']=REGION_WASH_BAD.get(si,[])
             os.makedirs(args.cache, exist_ok=True); variants[-1].save(_cp + '.png'); NOLAB.save(_cp + '.nl.png'); json.dump(gate_region[-1], open(_cp + '.json', 'w'))
         print('auto labels',[a[0] for a in _auto],flush=True)
         print('labels dropped',rows[si]['kode'],RR.get('dropped'),flush=True)
@@ -1048,7 +1049,15 @@ for i in _times:
     elif proc: proc.stdin.write(frame.tobytes())
     if i in sheet_idx: sheet.append((sheet_idx[i],frame.copy()))
 if proc: proc.stdin.close(); proc.wait()
-json.dump({'panel_slots': {rows[k]['kode']: v for k, v in sorted(SLOT_REPORT.items())}}, open(os.path.join(OUT, 'engine_report.json'), 'w'), indent=1)
+def audio_events():
+    """moments the episode assembler hangs SFX on (tools/assemble_episode.py): still panel appearing, camera move into a new view; times local to the block (s)"""
+    ev=[]
+    for si,r in enumerate(rows):
+        st=r['offset_lokal_dtk']; s_=SHOTS[si]
+        if si in stills and s_.get('pins'): ev.append({'t':round(st+still_in(si),3),'event':'panel_in','shot':r['kode']})
+        if si>0 and not s_.get('world') and s_['cam']!=SHOTS[si-1]['cam']: ev.append({'t':round(st+0.3,3),'event':'camera_move','shot':r['kode']})
+    return ev
+json.dump({'audio_events': audio_events(), 'panel_slots': {rows[k]['kode']: v for k, v in sorted(SLOT_REPORT.items())}}, open(os.path.join(OUT, 'engine_report.json'), 'w'), indent=1)
 # contact sheet of the sample frames
 if sheet:
     cols=5; rows_n=(len(sheet)+cols-1)//cols; tw,th=512,288
@@ -1070,8 +1079,17 @@ def run_gates():
         for _s in SHOTS:
             if (_s.get('route') or _s.get('routes')) and not _s.get('movement'): fails.append(f"{_s['kode']}: arrow drawn but shot is not a movement (set movement:true or remove the route)")
     if CFG.get('style',{}).get('background_realms',{}).get('region_wash_dens')==0:   # Ridho 2026-12-16: region = no wash outside the event
+        _lvl={_s['kode']:shot_level(_s) for _s in SHOTS}   # tactical keeps its own background wash (0.26): this rule is for region maps only
         for g in gate_region:   # recorded at render time (cache json); older cache entries without the key are covered by the config invariant above
-            if g.get('wash_bad'): fails.append(f"{g['shot']}: wash on non-event realms {sorted(g['wash_bad'])[:5]}")
+            if _lvl.get(g['shot'])=='region' and g.get('wash_bad'): fails.append(f"{g['shot']}: wash on non-event realms {sorted(g['wash_bad'])[:5]}")
+    LVR=CFG.get('style',{}).get('label_visibility_rule',{})   # Ridho 2026-12-16: label cut/covered -> 1) move the camera, 2) leader line to a free spot
+    if LVR.get('enabled'):
+        for g in gate_region:
+            lost=sorted({d[0] for d in g.get('dropped',[]) if len(d)>1 and str(d[1]).startswith(('city','label')) and d[0] in LVR.get('story_labels',[])})
+            if lost:
+                msg=f"{g['shot']}: story label(s) lost {lost}: {' -> '.join(LVR.get('order',[]))}"
+                if LVR.get('gate')=='fail': fails.append(msg)
+                else: print('LABEL-RULE WARNING',msg,flush=True)
     if not CFG.get('style',{}).get('shield',{}).get('fallback_charge'): fails.append('shield: no fallback_charge, blank city shields possible')
     for g in gate_region:
         if g.get('shield_blank'): fails.append(f"{g['shot']}: blank shield (no emblem) on {sorted(set(g['shield_blank']))}")
@@ -1093,7 +1111,7 @@ def run_gates():
             if te['edge_aa'] is not None and te['edge_aa']<GT['edge_aa_min']: fails.append(f"{g['shot']}: edge anti-alias {te['edge_aa']} < {GT['edge_aa_min']} (stair-steps)")
     return fails,table
 if args.gate or FIX.get('qa_gates'):
-    _f,_t=run_gates(); json.dump({'panel_slots':{rows[k]['kode']:v for k,v in sorted(SLOT_REPORT.items())},'gates':{'thresholds':GT,'per_shot':_t,'failures':_f}},open(os.path.join(OUT,'engine_report.json'),'w'),indent=1)
+    _f,_t=run_gates(); json.dump({'audio_events':audio_events(),'panel_slots':{rows[k]['kode']:v for k,v in sorted(SLOT_REPORT.items())},'gates':{'thresholds':GT,'per_shot':_t,'failures':_f}},open(os.path.join(OUT,'engine_report.json'),'w'),indent=1)
     print('GATES', 'PASS' if not _f else 'FAIL (%d)'%len(_f)); [print('  FAIL',x) for x in _f]
     if _f and args.gate: sys.exit(2)
 print('done', 'frames' if sel else silent)

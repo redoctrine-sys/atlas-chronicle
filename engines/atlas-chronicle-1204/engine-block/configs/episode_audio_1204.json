@@ -1,0 +1,24 @@
+{
+ "fps": 30,
+ "blocks": [0, 1],
+ "bgm": [
+  {"id": "p01-prolog", "file": "bgm-sfx/1204_bgm01_crusade.mp3", "ss": 0, "from_s": 0.0, "to": "block_start", "volume": 0.14, "fade_in": 2.0, "fade_out": 3.0,
+   "note": "bgm-penempatan-episode.json p01: BGM01 Crusade under the prolog (starts at the curtain, clipped to 0 here)"},
+  {"id": "p02-pre-fall", "file": "bgm-sfx/1204_bgm02_the-pyre.mp3", "ss": 0, "from": "block_start-4.0", "to": "end", "volume": 0.14, "fade_in": 3.0, "fade_out": 3.0,
+   "note": "p02: BGM02 The Pyre from 4.0 s before V013 (= Block 1 row 1), cross-fades with p01"}
+ ],
+ "sfx": {
+  "dir": "bgm-sfx", "prefix": "1204_sfx_",
+  "prolog_events": "<prolog out>/sfx_events.json (written by prolog_engine.py --audio; the same cues as the prolog r5 mix)",
+  "block_rules": [
+   {"event": "panel_in", "asset": "slap-panel", "gain_db": -14},
+   {"event": "camera_move", "asset": "zoom-peta", "gain_db": -17}
+  ]
+ },
+ "loudnorm": {"I": -16, "TP": -2, "LRA": 11}, "limiter": 0.79,
+ "targets": {"lufs": -16.0, "lufs_tol": 0.5, "tp_max": -1.0, "av_tol_s": 0.05},
+ "notes": [
+  "OPEN: prolog_engine config uses The Pyre (bgm02, ss 4) under the prolog; the episode placement file says Crusade (bgm01). This config follows the placement file; the old prolog-only mix is not reproduced.",
+  "Block SFX are v1: only slap-panel (still panel appears) and zoom-peta (camera moves to a new view). Frame cues in sfx_cues.json are estimates and must be re-locked after the listening test (G-HUMAN)."
+ ]
+}

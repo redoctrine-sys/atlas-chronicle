@@ -3,30 +3,23 @@ from kit import *
 from shapely.ops import polylabel
 from shapely.geometry import box
 
-PAL = {  # one palette for all levels (same polity = same colour everywhere)
-    'kingdom of france': (92, 126, 184), 'angevin': (176, 84, 94), 'holy roman': (150, 150, 138),
-    'byzantine': (150, 104, 166), 'ayyubid': (216, 170, 82), 'almohad': (226, 148, 82),
-    'castile': (192, 118, 90), 'leon': (176, 132, 96), 'aragon': (204, 126, 150), 'portugal': (110, 166, 120),
-    'navarre': (118, 160, 162), 'sicily': (206, 164, 94), 'hungary': (208, 116, 130), 'rum': (104, 164, 164),
-    'bulgarian': (108, 152, 98), 'serbia': (162, 136, 174), 'bosnia': (170, 146, 160), 'venice': (84, 138, 176),
-    'genoa': (120, 150, 192), 'pisa': (150, 172, 120), 'papal': (232, 208, 116), 'abbasid': (146, 136, 92),
-    'zengid': (176, 144, 100), 'georgia': (160, 104, 104), 'cilicia': (176, 120, 170), 'jerusalem': (230, 226, 200),
-    'cyprus': (190, 150, 190), 'antioch': (170, 120, 100), 'khwarezm': (160, 150, 110), 'kipchak': (196, 180, 142),
-    'halych': (176, 160, 130), 'galicia': (176, 160, 130), 'rus': (176, 160, 130), 'shirvan': (170, 150, 120),
-}
+PAL = {}   # realm-name substring -> RGB; filled by the engine from the episode config style.realm_palette (first match wins). Empty = every realm gets a stable hash colour (below).
 
 def pal(name):
     n = name.lower()
     for k, v in PAL.items():
-        if k in n: return v
+        if k in n: return tuple(v)
     import zlib
     h = zlib.crc32(n.encode('utf8')) % 360
     import colorsys
     r, g, b = colorsys.hsv_to_rgb(h / 360, 0.28, 0.80)
     return (int(r * 255), int(g * 255), int(b * 255))
 
+LORD_MERGE_PREFIX = {}   # {name prefix: lord}; set by the engine from the episode config style.realm_rules.lord_merge_prefix
+NOT_VASSAL_PREFIX = []   # lower-case name prefixes that are never shown as vassals; style.realm_rules.not_vassal_prefix
 def lord_of(p):
-    if p['name'].startswith('Angevin'): return 'Angevin'
+    for pre, lord in LORD_MERGE_PREFIX.items():
+        if p['name'].startswith(pre): return lord
     m = p['member'].split(';')[0].strip('() ')
     return m or p['name']
 
@@ -41,7 +34,7 @@ def build_washes(view, clio, hide=(), dens_scale=1.0):
         g = p['geom'].intersection(bb)
         if g.is_empty or g.area < 1e-4: continue
         lord = lord_of(p)
-        vassal = lord != p['name'] and not p['name'].startswith('Angevin') and not p['name'].startswith('Kingdom of France')
+        vassal = lord != p['name'] and not any(p['name'].lower().startswith(x) for x in NOT_VASSAL_PREFIX)
         out.append(dict(name=p['name'], lord=lord, geom=g, color=pal(lord),
                         dens=(DENS['vassal'] if vassal else DENS['lord']) * dens_scale))
     return out

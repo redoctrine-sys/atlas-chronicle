@@ -1298,3 +1298,16 @@ Urutan prioritas bila berebut tempat (yang kalah tidak digambar, tidak ditumpuk)
 - **Mode ringkas:** kota tujuan cerita (`style.city_priority.story_lite`: Cairo, Damascus, Antioch) yang kalah dari kota lain tetap digambar sebagai titik + nama tanpa perisai. Kota di dalam zona event tetap dibuang (tidak boleh dimasuki).
 - **Catatan B1-01:** Antioch kini tampil; Cairo dan Damascus tetap terbuang karena masuk zona tag JERUSALEM. Pemecahannya geser kamera/tag, bukan melonggarkan zona.
 - Gerbang QA: aturan ini dijamin lewat konstruksi (kota di zona event tidak pernah digambar); tidak ada gerbang terpisah.
+
+### 25.28 Sumber batas tunggal (Ridho 16 Des) — menggantikan §25.22
+- **Keputusan:** semua episode memakai batas Cliopatria apa adanya. Tidak ada lapisan koreksi manual per wilayah (duchy, jiplakan Droysen/Shepherd, override realm). Alasan: episode yang datanya tidak ada akan terkunci, dan peta yang sebagian dikoreksi tangan terasa beda dari yang tidak.
+- **Perubahan:** `style.polity_override_file` dimatikan di config Blok 1; `data/polity_override_duchy_fr.json` dan `tools/make_duchy_override.py` dihapus dari repo (riwayat git tetap menyimpannya). Angevin di Prancis kembali ke bentuk Cliopatria (kira-kira 274 ribu km2 di kotak Prancis, lebih besar sekitar 57 ribu km2 dari batas Droysen). Mekanisme `style.polity_override` tetap ada di engine sebagai fitur opsional, tidak dipakai produksi.
+- **Nama realm bukan kode:** aturan penggabungan penguasa (`Angevin*` dilebur ke Angevin) dan realm yang tidak pernah tampil sebagai vasal (Angevin, Kingdom of France) pindah dari `mapstyle/info.py` ke `style.realm_rules` di config episode (`lord_merge_prefix`, `not_vassal_prefix`). Tanpa config, tidak ada nama realm yang diasumsikan.
+- **Belum bebas dari Eropa-sentris:** palet nama realm di `info.py` (`PAL`) dan teks mockup di `build_region16.py`/`build_tactical16.py` masih memuat nama Blok 1; palet berlaku global (nama sama = warna sama), skrip mockup bukan bagian engine.
+
+### 25.29 Dasar wajib dan detail opsional (Ridho 16 Des: "Kalau kebetulan lengkap bagus. Kalau tidak ya gapapa")
+- **Dasar wajib:** hanya sumber global: Cliopatria (batas), Natural Earth (pantai, sungai), Terrarium (relief). Berjalan untuk wilayah mana pun; engine tidak boleh bergantung pada data yang hanya lengkap di Eropa.
+- **Detail opsional:** data lebih lengkap (override polity, palet realm, daftar prioritas kota, tabel lambang perisai, aturan penggabungan penguasa) masuk lewat config episode dengan gaya gambar yang sama. Tidak ada = peta tetap jalan tanpa error.
+- **Fallback bila kosong:** warna realm = warna hash stabil dari nama (`info.pal`); lambang perisai = `style.shield.fallback_charge`; kota = daftar shot; realm tidak dianggap vasal kecuali config menyebut; tidak ada nama realm tertanam di kode.
+- **Pindah ke config episode:** `style.realm_rules`, `style.realm_palette` (dulu tertanam di `mapstyle/info.py`).
+- **Uji:** `qa/fallback_baghdad_1258.py` membuat satu shot Baghdad 1258 dengan config tanpa data detail Blok 1: GATES PASS, semua realm berwarna, tanpa error. Gerbang wash non-event hanya berlaku untuk level region (taktis memakai wash latar 0,26).
