@@ -300,10 +300,11 @@
   {
    "kode": "B8-05",
    "cam": [
-    28.9,
-    41.03,
-    6
+    28.96,
+    41.025,
+    0.45
    ],
+   "level": "war",
    "act": [
     "Republic of Venice",
     "Byzantine Empire"
@@ -359,10 +360,11 @@
   {
    "kode": "B8-06",
    "cam": [
-    28.85,
-    41.05,
-    8
+    28.95,
+    41.035,
+    0.4
    ],
+   "level": "war",
    "panel": "still",
    "caption": "Innocent had forbidden attacks on Christians",
    "act": [
@@ -398,8 +400,8 @@
    "shields": [
     [
      "Innocent III",
-     28.45,
-     41.35,
+     28.88,
+     41.06,
      [
       [
        214,
@@ -420,10 +422,11 @@
   {
    "kode": "B8-07",
    "cam": [
-    28.9,
+    28.96,
     41.03,
-    6
+    0.4
    ],
+   "level": "war",
    "panel": "still",
    "caption": "12 April 1204 — a north wind drives the ships in",
    "act": [
@@ -466,10 +469,11 @@
   {
    "kode": "B8-08",
    "cam": [
-    28.88,
+    28.95,
     41.03,
-    4
+    0.28
    ],
+   "level": "war",
    "panel": "still",
    "caption": "Aleaumes goes in first, on hands and knees",
    "act": [
@@ -493,8 +497,8 @@
    "shields": [
     [
      "Crusaders",
-     28.7,
-     41.18,
+     28.9,
+     41.045,
      [
       [
        146,
@@ -516,10 +520,11 @@
   {
    "kode": "B8-09",
    "cam": [
-    28.88,
+    28.945,
     41.03,
-    4
+    0.22
    ],
+   "level": "war",
    "act": [
     "Republic of Venice",
     "Byzantine Empire"
@@ -556,10 +561,11 @@
   {
    "kode": "B8-10",
    "cam": [
-    28.88,
-    41.03,
-    6
+    28.96,
+    41.025,
+    0.45
    ],
+   "level": "war",
    "act": [
     "Latin Empire",
     "Byzantine Empire"

@@ -19,3 +19,12 @@ ditambah `kode` per shot dan `catatan` hanya bila data belum pasti
   >1 panah memakai kunci tambahan `routes` (daftar [jenis, waypoint]).
 - `panel='still'` mengikuti still yang terpasang/shotplan per blok;
   beberapa still stok/opsional belum terpasang di shot plan — lihat catatan.
+
+- Shot war sebenarnya (Skipper, 2026-12-16): 22 shot `battle-penuh` di
+  rencana shot kini `level: "war"` dengan lebar pandang 18–51 km (<150 km),
+  berpusat di medan tempurnya — Konstantinopel 1204 B8-05–B8-10,
+  Gaillard B10-02–B10-05, Adrianople B11-07–B11-13, Muret B19-12–B19-14,
+  Bouvines B20-16–B20-17. Pin/shield digeser masuk bingkai war; pin di luar
+  medan (NORMANDY di B10-05, CONSTANTINOPLE di B11-12, PARIS di B20-17)
+  dicopot, rute tawanan B20-17 dipotong ke tepi bingkai arah Paris.
+  Posisi shield/blok tetap skematis, bukan formasi historis persis.

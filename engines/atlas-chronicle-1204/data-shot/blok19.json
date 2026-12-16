@@ -887,10 +887,11 @@
   {
    "kode": "B19-12",
    "cam": [
-    1.33,
-    43.46,
-    4
+    1.37,
+    43.52,
+    0.5
    ],
+   "level": "war",
    "act": [
     "Crown of Aragon",
     "County of Toulouse"
@@ -925,8 +926,8 @@
    "shields": [
     [
      "Peter II",
-     0.75,
-     43.15,
+     1.24,
+     43.42,
      [
       [
        216,
@@ -943,8 +944,8 @@
     ],
     [
      "Simon de Montfort",
-     1.95,
-     43.75,
+     1.46,
+     43.55,
      [
       [
        110,
@@ -966,8 +967,9 @@
    "cam": [
     1.33,
     43.46,
-    4
+    0.35
    ],
+   "level": "war",
    "act": [
     "Crown of Aragon",
     "County of Toulouse"
@@ -993,8 +995,8 @@
    "shields": [
     [
      "Simon de Montfort",
-     1.95,
-     43.75,
+     1.4,
+     43.5,
      [
       [
        110,
@@ -1015,9 +1017,10 @@
    "kode": "B19-14",
    "cam": [
     1.33,
-    43.46,
-    5
+    43.47,
+    0.45
    ],
+   "level": "war",
    "act": [
     "County of Toulouse"
    ],
