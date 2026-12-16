@@ -465,7 +465,12 @@
     "doc": "25.22"
    }
   },
-  "polity_override_file": "data/polity_override_duchy_fr.json"
+  "polity_override_file": "data/polity_override_duchy_fr.json",
+  "arrow_rule": {
+   "only_movement": true,
+   "note": "Ridho 2026-12-16: region arrows only for travel/movement (route, envoy, fleet, army moving). Not for a call, plan, offer. Data flag movement:true per shot; QA gate fails otherwise.",
+   "doc": "25.23"
+  }
  },
  "rail": {
   "title": "1198–1203",

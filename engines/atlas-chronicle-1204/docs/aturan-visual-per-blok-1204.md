@@ -1275,3 +1275,8 @@ Urutan prioritas bila berebut tempat (yang kalah tidak digambar, tidak ditumpuk)
 - **Droysen 1886: belum dicek silang** (belum ada scan yang diambil); tetap tercantum di §25.21 sebagai sumber yang direncanakan.
 - **Berkas:** `engine-block/tools/make_duchy_override.py` (pembuat), `engine-block/data/polity_override_duchy_fr.json` (hasil, dimuat lewat `style.polity_override_file`), operasi override `replace|union|subtract|intersect`. Mengganti trace nanti = mengganti berkas itu, tanpa ubah kode.
 - **Atribusi:** Shepherd (1911) via University of Texas Libraries, Perry-Castañeda Library Map Collection; Natural Earth (domain publik).
+
+### 25.23 Panah hanya untuk perjalanan (Ridho 16 Des)
+- Di level region, panah dipakai hanya bila shot itu tentang perjalanan/pergerakan (rute, utusan, armada, pasukan bergerak). Seruan, rencana, tawaran = tanpa panah.
+- Data: `movement: true` per shot yang punya `route/routes`; panah non-perjalanan dipindah ke `route_off` (tidak digambar). Config: `style.arrow_rule.only_movement`. Gerbang QA gagal bila ada panah tanpa `movement`.
+- Penerapan Blok 1: B1-01 (seruan Innocent III), B1-02 (rencana Mesir), B1-14 (tawaran Venesia) tanpa panah; B1-17 (armada ke Zara) tetap. B1-02 diputuskan Code, menunggu koreksi Ridho bila rencana dihitung gerak.

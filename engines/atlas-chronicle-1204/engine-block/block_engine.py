@@ -1029,6 +1029,9 @@ def run_gates():
         for nm,d_ in PIN_LOG.get(k,{}).items():
             t.setdefault('pin_to_still_px',{})[nm]=d_
             if d_<GT['pin_still_min_px']: fails.append(f"{kode}: pin {nm} only {d_} px from the still (min {GT['pin_still_min_px']})")
+    if CFG.get('style',{}).get('arrow_rule',{}).get('only_movement'):   # Ridho 2026-12-16: arrow only when the shot is a journey/movement
+        for _s in SHOTS:
+            if (_s.get('route') or _s.get('routes')) and not _s.get('movement'): fails.append(f"{_s['kode']}: arrow drawn but shot is not a movement (set movement:true or remove the route)")
     for k,lg in sorted(LABEL_LOG.items()):
         kode=rows[k]['kode']; t=table.setdefault(kode,{})
         for nm,d_ in lg.items():

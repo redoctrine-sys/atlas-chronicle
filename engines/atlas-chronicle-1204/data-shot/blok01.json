@@ -52,7 +52,12 @@
      "l"
     ]
    ],
-   "route": [
+   "legend": [
+    "Territory wash = ruler",
+    "Shield = ruler / leader",
+    "City pin = named place"
+   ],
+   "route_off": [
     "call",
     [
      [
@@ -72,11 +77,6 @@
       48.2
      ]
     ]
-   ],
-   "legend": [
-    "Territory wash = ruler",
-    "Shield = ruler / leader",
-    "City pin = named place"
    ]
   },
   {
@@ -128,7 +128,7 @@
      "l"
     ]
    ],
-   "route": [
+   "route_off": [
     "plan",
     [
      [
@@ -160,17 +160,7 @@
       31.3
      ]
     ]
-   ],
-   "route_label": {
-    "text": "PLAN: STRIKE EGYPT",
-    "lon": 24,
-    "lat": 33.6,
-    "color": [
-     150,
-     60,
-     50
-    ]
-   }
+   ]
   },
   {
    "kode": "B1-03",
@@ -743,7 +733,14 @@
      "r"
     ]
    ],
-   "route": [
+   "legend": [
+    "Hatching = disputed / rebel city"
+   ],
+   "route_timing": [
+    0.6,
+    3.2
+   ],
+   "route_off": [
     "sea",
     [
      [
@@ -779,14 +776,6 @@
       44.12
      ]
     ]
-   ],
-   "legend": [
-    "Arrow = sea route (Adriatic)",
-    "Hatching = disputed / rebel city"
-   ],
-   "route_timing": [
-    0.6,
-    3.2
    ]
   },
   {
@@ -995,7 +984,8 @@
    "route_timing": [
     0.2,
     2.2
-   ]
+   ],
+   "movement": true
   },
   {
    "kode": "B1-18",
