@@ -18,3 +18,11 @@ Reference: `review-image/map-regen-1204-v18-hybrid/` (+ `map-regen-1204-v17/`, `
 * DEM = Terrarium; min tile zoom region z8, tactical z9, war z12 (visual rules 24.10). `SR_50M` only for the legacy `--legacy-compat` equivalence path (old v5 Block 1 renderer).
 * Attribution: Terrarium (Mapzen / AWS Terrain Tiles), Cliopatria, Natural Earth (public domain).
 Status: not implemented in engine-block yet (legacy path = v5 wash/relief). Block 1 frames stay 0 px vs v5 in `--legacy-compat`.
+
+## Still panel slots (fix `panel_slots`; Ridho 2026-12-16: position may be dynamic, size 560x315, deterministic from config)
+* Default 560x315 (config `panel.w/h`), min 440x248 (`min_w`), shrink step `step_w` 40 px (16:9).
+* Slot order from `panel.slots`: left-bottom -> right-bottom -> left-top -> right-top. At each size the first slot whose box (still + mat 10 px + `slot_margin_px` 24) touches no event box wins; else shrink and retry; if nothing fits at min size the least-overlap slot is used and `overlap_px` > 0 is reported (QA gate).
+* Event boxes = pin ring + label, shield + name, route polyline (sampled), gather dots, siege arc, forbid sign, route label; for the settled camera and the camera when the still appears. One slot per shot, no moving while a still shows. The old map-shift trick (marker to 979,311) is off.
+* Subtitle band, rail and year chip are outside the map area / `top_y` 58, so never covered. Result per shot in `engine_report.json` -> `panel_slots`.
+* Legend (`fixes.legend_in_rail`): drawn in the right rail below the timeline entries (history cut to `legend.rail_history_max` 6 while a legend shows), above the active slot; never over a still.
+* Known gap: baked place/polity names of the region map (from the regional renderer) are not in the event boxes, so a still can cover or cut one (e.g. GENOA/ARLES in B1-03/B1-09 sample). Fix planned: export label boxes from the regional renderer and add them as obstacles.

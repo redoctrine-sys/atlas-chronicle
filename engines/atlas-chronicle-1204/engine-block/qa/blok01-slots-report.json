@@ -1,0 +1,44 @@
+{
+ "panel_slots": {
+  "B1-01": {
+   "slot": "left-bottom",
+   "w": 440,
+   "h": 248,
+   "x": 24,
+   "y": 357,
+   "overlap_px": 0
+  },
+  "B1-03": {
+   "slot": "left-top",
+   "w": 480,
+   "h": 270,
+   "x": 24,
+   "y": 58,
+   "overlap_px": 0
+  },
+  "B1-09": {
+   "slot": "left-bottom",
+   "w": 560,
+   "h": 315,
+   "x": 24,
+   "y": 290,
+   "overlap_px": 0
+  },
+  "B1-16": {
+   "slot": "left-bottom",
+   "w": 440,
+   "h": 248,
+   "x": 24,
+   "y": 357,
+   "overlap_px": 0
+  },
+  "B1-18": {
+   "slot": "left-bottom",
+   "w": 560,
+   "h": 315,
+   "x": 24,
+   "y": 290,
+   "overlap_px": 0
+  }
+ }
+}

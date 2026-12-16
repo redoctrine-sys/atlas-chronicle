@@ -319,7 +319,10 @@
    "Not Egypt"
   ]
  },
- "fixes": {},
+ "fixes": {
+  "panel_slots": true,
+  "legend_in_rail": true
+ },
  "cinematography": {
   "drift_max_pct_per_s": 1.0,
   "pan_max_pct_per_s": 10.0,
@@ -513,5 +516,31 @@
     2.6
    ]
   }
+ },
+ "panel": {
+  "w": 560,
+  "h": 315,
+  "x": 24,
+  "margin_bottom": 18,
+  "min_w": 440,
+  "step_w": 40,
+  "slot_margin_px": 24,
+  "top_y": 58,
+  "right_margin": 24,
+  "mat": 10,
+  "slots": [
+   "left-bottom",
+   "right-bottom",
+   "left-top",
+   "right-top"
+  ]
+ },
+ "legend": {
+  "expected": "bawah-timeline-bar",
+  "mode": "rail below timeline entries (rail_history_max entries kept when a legend shows)",
+  "rail_history_max": 6,
+  "font_px": 11,
+  "row_px": 17,
+  "gap_px": 4
  }
 }

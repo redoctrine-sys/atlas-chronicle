@@ -45,6 +45,11 @@ Proposed design once unblocked: `engine-block/block_engine.py` + `configs/blok01
 
 * Style rule (Ridho correction 2026-12-16): engine-block follows final v18 map style (sym16/symbols/kit modules reused; symbols in tactical+war; region = v18 as-is, region symbols pending Ridho; world = locked v4, no DEM). Terrarium z8/z9/z12. Not implemented yet. v17 `6371119` + v18-hybrid `42c79e1` pushed to claude/map-collage-events (after rebase onto 3faddd2).
 
+## Block 1 (engine-block) status
+* Legacy equivalence: 0 px vs render_blok01_v5 on 29 frames incl. camera transitions.
+* Production fixes done: still panel slots (dynamic position, 560x315 -> 440x248, 5/5 still shots 0 px overlap with event boxes), legend in rail. Sheet: engine-block/qa/blok01-still-slots-sheet.jpg.
+* TODO: baked region labels as slot obstacles + K19 cut-label gate, leader/label layout, stations camera + cinematography gates, v18 symbols (tactical/war), two-pass loudnorm + BGM/SFX, full render + old/new numbers.
+
 ## Next steps
 1. Rebase on origin/claude/map-collage-events (fe70ea0), use real `peta/mask-prolog-20261214/` (16 masks now in repo); re-run equivalence + final render.
 2. Camera redesign for prolog to meet the rate gates (pan <=10 %/s, zoom <=0.15 log/s, one big move per beat, still 1.5 s after labels) — compare old vs new on one block, rate with numbers.

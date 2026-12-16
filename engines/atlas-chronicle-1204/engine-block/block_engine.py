@@ -451,6 +451,71 @@ if not sel and not args.no_video:
     proc=subprocess.Popen(['ffmpeg','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-',
      '-an','-c:v','libx264','-pix_fmt','yuv420p','-crf','17','-preset','veryfast',silent],stdin=subprocess.PIPE,stderr=subprocess.DEVNULL)
 _times=sorted(sel) if sel else range(N)
+# ---- still panel slots (fix panel_slots): deterministic, size 560x315 default, shrink stepwise, never over events
+PNL = dict(CFG.get('panel', {}))
+PNL = {**dict(w=560, h=315, x=24, margin_bottom=18, min_w=440, step_w=40, slot_margin_px=24, top_y=58, right_margin=24, mat=10,
+              slots=['left-bottom', 'right-bottom', 'left-top', 'right-top']), **PNL}
+SLOT_REPORT = {}
+def _seg_pts(pts, step=8):
+    out = []
+    for (x0, y0), (x1, y1) in zip(pts[:-1], pts[1:]):
+        n = max(1, int(math.hypot(x1 - x0, y1 - y0) // step))
+        out += [(x0 + (x1 - x0) * k / n, y0 + (y1 - y0) * k / n) for k in range(n + 1)]
+    return out
+def event_boxes(si):
+    """screen-space rects (x0,y0,x1,y1) of everything the shot draws on the map, for the settled camera and the camera when the panel appears."""
+    s_ = SHOTS[si]; boxes = []
+    if s_.get('world'): return boxes
+    _, shift_ = map_crop(si)
+    cams = [s_['cam']] + ([cam_at(si, rows[si]['offset_lokal_dtk'] + 1.2)] if si > 0 else [])
+    for cam_ in cams:
+        for nama, lon, lat, col, side in s_.get('pins', []):
+            x, y = screen_xy(lon, lat, cam_, shift_); lab = label(nama, col); r = 16
+            boxes.append((x - r, y - r, x + r, y + r))
+            lx = int(x + r + 12) if side == 'r' else int(x - r - 12 - lab.width); ly = int(y - lab.height / 2)
+            boxes.append((lx, ly, lx + lab.width, ly + lab.height))
+        for nama, lon, lat, (c1, c2), emb in s_.get('shields', []):
+            x, y = screen_xy(lon, lat, cam_, shift_); tw = len(nama) * 7 + 10
+            boxes.append((x - max(17, tw / 2), y - 21, x + max(17, tw / 2), y + 40))
+        for kind, pts in ([s_['route']] if s_.get('route') else []) + list(s_.get('routes', [])):
+            sp = [screen_xy(lo, la, cam_, shift_) for lo, la in pts]
+            for x, y in _seg_pts(sp): boxes.append((x - 8, y - 8, x + 8, y + 8))
+        for lo, la in s_.get('gather', []):
+            x, y = screen_xy(lo, la, cam_, shift_); boxes.append((x - 10, y - 10, x + 10, y + 10))
+        if s_.get('siege'):
+            x, y = screen_xy(*s_.get('siege_at', ZARA), cam_, shift_); boxes.append((x - 62, y - 62, x + 62, y + 62))
+        if s_.get('forbid'):
+            x, y = screen_xy(*s_.get('forbid_at', (12.49, 41.89)), cam_, shift_); boxes.append((x - 24, y - 24, x + 24, y + 24))
+        if s_.get('route_label'):
+            x, y = screen_xy(s_['route_label']['lon'], s_['route_label']['lat'], cam_, shift_); boxes.append((x, y, x + 190, y + 28))
+    return [b for b in boxes if b[2] > 0 and b[0] < MW and b[3] > 0 and b[1] < MH]
+def slot_rect(name, w, h):
+    mat = PNL['mat']
+    if name.startswith('left'): x = PNL['x']
+    else: x = MW - PNL['right_margin'] - w
+    y = (MH - PNL['margin_bottom'] - h) if name.endswith('bottom') else PNL['top_y']
+    return int(x), int(y)
+def choose_slot(si):
+    if si in SLOT_REPORT: return SLOT_REPORT[si]
+    boxes = event_boxes(si); m = PNL['slot_margin_px']; mat = PNL['mat']; best = None
+    w = PNL['w']
+    while w >= PNL['min_w']:
+        h = int(round(w * 9 / 16))
+        for nm in PNL['slots']:
+            x, y = slot_rect(nm, w, h); R = (x - mat - m, y - mat - m, x + w + mat + m, y + h + mat + m)
+            ov = sum(max(0, min(R[2], b[2]) - max(R[0], b[0])) * max(0, min(R[3], b[3]) - max(R[1], b[1])) for b in boxes)
+            if ov == 0:
+                best = dict(slot=nm, w=w, h=h, x=x, y=y, overlap_px=0); break
+        if best: break
+        w -= PNL['step_w']
+    if not best:   # nothing clean: least overlap at min size, reported (QA gate fails)
+        w = PNL['min_w']; h = int(round(w * 9 / 16)); cand = []
+        for nm in PNL['slots']:
+            x, y = slot_rect(nm, w, h); R = (x - mat, y - mat, x + w + mat, y + h + mat)
+            ov = sum(max(0, min(R[2], b[2]) - max(R[0], b[0])) * max(0, min(R[3], b[3]) - max(R[1], b[1])) for b in boxes)
+            cand.append((ov, nm, x, y))
+        ov, nm, x, y = min(cand); best = dict(slot=nm, w=w, h=h, x=x, y=y, overlap_px=int(ov))
+    SLOT_REPORT[si] = best; return best
 for i in _times:
     t=i/FPS; si=shot_at(t); s=SHOTS[si]; lt=t-rows[si]['offset_lokal_dtk']; CUR['si']=si; CUR['lt']=lt
     cam=cam_at(si,t)
@@ -547,7 +612,7 @@ for i in _times:
             lx=min(max(lx,4),MW-lab.width-4); ly=int(min(max(y-lab.height/2,4),MH-lab.height-4))
             paste_fade(frame,lab,lx,ly,u,0.85+0.15*u); d=ImageDraw.Draw(frame,'RGBA')
     # panel still / kartu fakta
-    if si in stills and s.get('pins'):
+    if si in stills and s.get('pins') and not FIX.get('panel_slots'):
         # marker aktif ke (979,311): geser area peta (pin ikut), panel kiri 830x467
         _n,_lon,_lat,_c,_side=s['pins'][0]
         _x,_y=screen_xy(_lon,_lat,cam,shift) if not s.get('world') else (979,311)
@@ -560,7 +625,7 @@ for i in _times:
         _bg=Image.fromarray(_pad[1250-_dy:1250-_dy+MH,1250-_dx:1250-_dx+MW])
         frame.paste(_bg,(0,0)); d=ImageDraw.Draw(frame,'RGBA')
     if si in stills:
-        im=stills[si]; pw,ph=640,360; px,py=24,78
+        im=stills[si]; pw,ph,px,py=((lambda S:(S['w'],S['h'],S['x'],S['y']))(choose_slot(si)) if FIX.get('panel_slots') else (640,360,24,78))
         u=min(lt/rows[si]['vo']['durasi_dtk'],1); sc=1.03+0.03*u
         key=(si,int(u*20))
         if key not in PANEL_CACHE:
@@ -580,7 +645,7 @@ for i in _times:
         _cf=frame.copy(); draw_card(_cf,s['card'],smoother(min(max((lt-0.5)/2.2,0),1)))
         frame.paste(Image.blend(frame,_cf,ease_in(lt,0,0.6)),(0,0)); d=ImageDraw.Draw(frame,'RGBA')
     # legenda maks 3, hanya shot kemunculan simbol
-    if s.get('legend'):
+    if s.get('legend') and not FIX.get('legend_in_rail'):
         lx,ly=(700 if si in stills else 18),MH-24-26*len(s['legend'])  # legenda tidak tertutup still 640x360
         d=torn_rect(frame,lx-6,ly-6,306,MH-14-(ly-6))
         for k,txt in enumerate(s['legend']):
@@ -594,13 +659,19 @@ for i in _times:
     d.rectangle([MW,0,W,54],fill=(178,74,32,255))
     d.text((MW+12,7),RAIL['title'],font=font(14,True),fill=CREAM+(255,))
     d.text((MW+12,28),RAIL['subtitle'],font=font(13,True),fill=CREAM+(255,))
-    for j in range(max(0,si-8),si+1):
-        yy=78+(j-max(0,si-8))*52
+    _hist=(CFG.get('legend',{}).get('rail_history_max',6) if (FIX.get('legend_in_rail') and s.get('legend')) else 8)
+    for j in range(max(0,si-_hist),si+1):
+        yy=78+(j-max(0,si-_hist))*52
         if j==si: d.rectangle([MW+4,yy-4,W-4,yy+42],fill=(246,239,222,255))
         col=INK if j==si else CREAM
         d.ellipse([MW+12,yy+4,MW+22,yy+14],outline=col+(255,),width=2)
         d.text((MW+28,yy),rows[j]['tahun_layar'],font=font(12,True),fill=col+(255,))
         d.text((MW+28,yy+17),REL_NAMES[j][:17],font=font(11),fill=col+(235,))
+    if FIX.get('legend_in_rail') and s.get('legend'):   # legend under the rail timeline entries, above the active slot, never over the still
+        LG=CFG.get('legend',{}); ly0=78+(_hist+1)*52+LG.get('gap_px',4); n_=len(s['legend'])
+        d.rectangle([MW+4,ly0,W-4,ly0+10+n_*LG.get('row_px',17)],fill=(246,239,222,255))
+        for k,txt in enumerate(s['legend']):
+            d.text((MW+10,ly0+6+k*LG.get('row_px',17)),txt,font=font(LG.get('font_px',11)),fill=INK+(255,))
     d.rectangle([MW+4,543,W-4,589],fill=(246,239,222,255))
     d.text((MW+14,550),rows[si]['tahun_layar'],font=font(14,True),fill=INK+(255,))
     d.text((MW+14,569),REL_NAMES[si][:18],font=font(12,med=True),fill=INK+(255,))
@@ -617,6 +688,7 @@ for i in _times:
     elif proc: proc.stdin.write(frame.tobytes())
     if i in sheet_idx: sheet.append((sheet_idx[i],frame.copy()))
 if proc: proc.stdin.close(); proc.wait()
+json.dump({'panel_slots': {rows[k]['kode']: v for k, v in sorted(SLOT_REPORT.items())}}, open(os.path.join(OUT, 'engine_report.json'), 'w'), indent=1)
 # contact sheet of the sample frames
 if sheet:
     cols=5; rows_n=(len(sheet)+cols-1)//cols; tw,th=512,288
