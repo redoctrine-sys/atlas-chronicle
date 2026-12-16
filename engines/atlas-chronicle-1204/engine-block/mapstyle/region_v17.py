@@ -11,6 +11,7 @@ ACTIVE_1204 = {'Byzantine Empire', 'Republic of Venice', 'Kingdom of Hungary', '
 STRAIT_1204 = [([(25.95, 39.95), (26.2, 40.06), (26.45, 40.2), (26.7, 40.35), (27.0, 40.43), (27.3, 40.5)], 4)]
 SMOOTH_DEG = 0.15   # cosmetic corner rounding of Cliopatria polygons (not a historical correction)
 BG_DENS = 0.26
+VIS = [1.0, 1.0]   # visible share of the map canvas (engine: rail on the right, subtitle band below cover the rest)
 VASSAL_DENS = 0.35   # vassal of an event party: same colour family, below the event realm's 0.55   # background (non-event) realms: coloured, clearly below the event realms' 0.55 (Ridho 2026-12-16)
 GAIN = 0.34
 
@@ -75,9 +76,9 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
             if any(ovb(g_[4], z) or ovb(g_[5], z) for z in avoid) or any(ovb(g_[4], z) or ovb(g_[5], z) for z in kb_): dropped.append((g_[0], 'city: conflict')); continue
             kept.append(g_); kb_ += [g_[4], g_[5]]
         city_geo = kept
-        keep_l = [i for i, (b, gid) in enumerate(zip(lab_boxes, lab_gid)) if not any(ovb(grp_pre[gid], z) for z in kb_)]
+        keep_l = [i for i, (b, gid) in enumerate(zip(lab_boxes, lab_gid)) if not any(ovb(grp_pre[gid], z) for z in kb_) and grp_pre[gid][0] >= 4 * S and grp_pre[gid][1] >= 4 * S and grp_pre[gid][2] <= W * VIS[0] - 4 * S and grp_pre[gid][3] <= H * VIS[1] - 4 * S]   # also: label cut by the frame edge = not drawn (no cut text)
         for i in range(len(lab_gid)):
-            if i not in keep_l and lab_gid[i] not in [lab_gid[j] for j in keep_l]: dropped.append((lab_gid[i].replace('|', ' '), 'label: crosses city'))
+            if i not in keep_l and lab_gid[i] not in [lab_gid[j] for j in keep_l]: dropped.append((lab_gid[i].replace('|', ' '), 'label: crosses city or frame edge'))
         lab_paths = [lab_paths[i] for i in keep_l]; lab_boxes = [lab_boxes[i] for i in keep_l]; lab_gid = [lab_gid[i] for i in keep_l]
     for g_ in city_geo: kbox(g_[4], 3 * S); kbox(g_[5], 3 * S)
     pts = None

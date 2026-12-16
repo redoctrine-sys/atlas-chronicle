@@ -380,7 +380,7 @@ import hashlib as _hl
 PAN_P = CFG.get('panel', {}).get('pan_margin', 0.2)
 def _cache_key(si):
     src = open(os.path.join(BASE, IN['regional_module'] if IN.get('regional_module') else 'peta/regional/render_peta_regional_uji90.py'), 'rb').read() if True else b''
-    return _hl.md5(json.dumps([SHOTS[si], shot_year(si), R.W, R.H, 'v3', PAN_P if (FIX.get('still_pan') and si in stills) else 0, bool(FIX.get('terrarium')) and not args.legacy_compat, 'terr5', 'v17draw18', LVL_RULE, _hl.md5(json.dumps(POLITY_OVERRIDE,sort_keys=True).encode()).hexdigest()], sort_keys=True, default=str).encode() + src + open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','region_v17.py'),'rb').read()+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','tactical_v17.py'),'rb').read()).hexdigest()[:16]
+    return _hl.md5(json.dumps([SHOTS[si], shot_year(si), R.W, R.H, 'v3', PAN_P if (FIX.get('still_pan') and si in stills) else 0, bool(FIX.get('terrarium')) and not args.legacy_compat, 'terr5', 'v17draw20', LVL_RULE, _hl.md5(json.dumps(POLITY_OVERRIDE,sort_keys=True).encode()).hexdigest()], sort_keys=True, default=str).encode() + src + open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','region_v17.py'),'rb').read()+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','tactical_v17.py'),'rb').read()).hexdigest()[:16]
 _ONLY=set(filter(None,os.environ.get('ONLY_SHOTS','').split(',')))   # debug: build variants only for these shot codes (others = blank placeholders)
 for si,s in enumerate(SHOTS):
     if _ONLY and rows[si]['kode'] not in _ONLY:
@@ -414,6 +414,7 @@ for si,s in enumerate(SHOTS):
     if V17:   # locked v17 mockup drawer (mapstyle/region_v17.render_region = build_region16.py as a function); rendered 2x supersampled, then reduced to engine working size
         import info as _info, mapstyle.region_v17 as RV
         RV.BG_DENS=CFG.get('style',{}).get('background_realms',{}).get('region_wash_dens',RV.BG_DENS)   # Ridho 2026-12-16: region map, realms without event = no wash, borders+labels stay
+        RV.VIS[:]=[MW/float(W),MH/float(H)]
         from shapely.geometry import Point as _Pt, box as _bx
         _v=fr.v; _pins={p[0] for p in s.get('pins',[])}; _act=set(s.get('act',[])); _grey=set(s.get('grey',()))
         _kz=1.0/fr.k; _fx=_W0/1280.0   # render px per working px; engine px per 1280-frame px
