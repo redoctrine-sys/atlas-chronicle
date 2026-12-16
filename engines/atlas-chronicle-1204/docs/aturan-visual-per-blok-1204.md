@@ -1258,7 +1258,8 @@ Urutan prioritas bila berebut tempat (yang kalah tidak digambar, tidak ditumpuk)
 - Legenda rail region/taktis boleh 4 baris (3 baris wash + baris simbol); `legend.max_rows` = 4. Level lain tetap 3 (§3.5).
 - Sungai taktis: hanya yang melintasi ≥3,6° tampilan (tebal bila ≥6°).
 - Sudut persegi poligon Cliopatria dihaluskan (`style.polity_smooth_deg` = 0,15°): kosmetik, bukan koreksi sejarah; koreksi sejarah lewat `style.polity_override` (menunggu trace Shepherd/Droysen).
-- **Menunggu konfirmasi Ridho:** (a) Kingdom of Arles bukan vasal Prancis, (b) tebal leader line 1,6 px (nilai prolog) atau 1 px.
+- Kingdom of Arles bukan vasal Prancis (**dikonfirmasi Ridho 16 Des**: masuk Kekaisaran sejak 1032; Cliopatria keliru memasukkannya ke Prancis).
+- **Menunggu konfirmasi Ridho:** tebal leader line 1,6 px (nilai prolog) atau 1 px.
 
 ### 25.21 Sumber border dan lisensi (keputusan Ridho 16 Des; dicek 16 Des)
 - **Dasar:** Cliopatria (Seshat Global History Databank), snapshot per tahun (Blok 1 = 1200, +±5 tahun untuk polity yang mulai/berakhir dekat snapshot). **Koreksi tingkat duchy** dari Shepherd, *Historical Atlas* (1911) dan Droysen, *Allgemeiner historischer Handatlas* (1886): hanya tingkat duchy, terlihat di Blok 1 saja (tidak sampai county), masuk lewat `style.polity_override` di atas Cliopatria (data bisa diganti; trace belum ada, menunggu bahan).
@@ -1266,3 +1267,11 @@ Urutan prioritas bila berebut tempat (yang kalah tidak digambar, tidak ditumpuk)
 - **Atribusi di video:** baris kredit peta (kaki video akhir / deskripsi): `Borders: Cliopatria (Seshat), CC BY 4.0 · Terrain: Terrarium/AWS Open Data · Coast, rivers: Natural Earth (public domain) · Font: Alegreya (OFL)`.
 - Shepherd 1911 dan Droysen 1886 berstatus domain publik (terbit sebelum 1930); trace buatan sendiri dari keduanya boleh dipakai tanpa atribusi wajib, tetap dicantumkan di credit sebagai sumber.
 - Cabang `claude/map-collage-events` / berkas `cliopatria.geojson` tidak diubah; engine membaca, tidak menyalin ulang.
+
+### 25.22 Duchy Prancis ±1200 (pengerjaan trace Shepherd/Droysen, 16 Des)
+- **Scan diambil:** Shepherd, *Historical Atlas* (1911), hlm. 69 "France, 1154–1184" (+ inset Champagne), UT Austin PCL: `maps.lib.utexas.edu/maps/historical/shepherd_1911/shepherd-c-069.jpg` (968×1541 px, domain publik). Tidak ada peta "France 1180–1223" di Shepherd 1911; halaman 69 yang terdekat (sebelum 1204: Normandia, Anjou, Aquitaine masih Angevin).
+- **Trace piksel otomatis TIDAK mungkin:** peta itu hanya punya 3 kelas warna (domain kerajaan, milik Inggris, fief lain); batas fief adalah garis titik halus. Tidak ada blok warna per duchy untuk divektorkan; menelusur manual + georeferensi 10 titik akan menghasilkan galat ±8–15 km dari resolusi scan sendiri.
+- **Yang dipakai (perkiraan, dapat diganti):** outline duchy = gabungan departemen modern yang menutup fief itu (Natural Earth admin_1, domain publik), diperiksa dengan mata terhadap hlm. 69: Normandy, Brittany, Anjou–Maine–Touraine, Poitou, Aquitaine (Angevin), Burgundy (vasal Prancis). Perkiraan galat ≤20–30 km pada batas fief yang tidak mengikuti batas departemen. Polygon Angevin Cliopatria dipangkas ke bagian kepulauan; bagian Prancis diganti duchy di atas.
+- **Droysen 1886: belum dicek silang** (belum ada scan yang diambil); tetap tercantum di §25.21 sebagai sumber yang direncanakan.
+- **Berkas:** `engine-block/tools/make_duchy_override.py` (pembuat), `engine-block/data/polity_override_duchy_fr.json` (hasil, dimuat lewat `style.polity_override_file`), operasi override `replace|union|subtract|intersect`. Mengganti trace nanti = mengganti berkas itu, tanpa ubah kode.
+- **Atribusi:** Shepherd (1911) via University of Texas Libraries, Perry-Castañeda Library Map Collection; Natural Earth (domain publik).

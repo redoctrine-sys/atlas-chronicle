@@ -312,15 +312,22 @@ def clio_dicts_for(year):
         _ex=_p['FromYear']<=year<=_p['ToYear']
         if not _ex and not (_p['Name'] not in _have and not _p['Name'].startswith('(') and _p['FromYear']-_tol<=year<=_p['ToYear']+_tol): continue   # rule 25.17: a realm that starts/ends within +-tol years of the snapshot is still drawn (HRE starts 1202 in Cliopatria)
         out.append(dict(name=_p['Name'],member=(_p.get('MemberOf') or ''),geom=_shape(_g)))
-    for _o in CFG.get('style',{}).get('polity_override',[]):   # swappable corrections on top of Cliopatria (duchy traces etc.): {name, op: replace|union|subtract, geometry: GeoJSON geometry | file: path rel. to assets, from, to}
+    for _o in POLITY_OVERRIDE:   # swappable corrections on top of Cliopatria (duchy outlines etc.): {name, op: replace|union|subtract|intersect, geometry: GeoJSON geometry | file, member, from, to}
         if not (_o.get('from',-9999)<=year<=_o.get('to',9999)): continue
         _og=_shape(_o['geometry'] if 'geometry' in _o else json.load(open(os.path.join(BASE,_o['file']),encoding='utf8')))
         _hit=[d_ for d_ in out if d_['name']==_o['name']]
-        if _o['op']=='replace' or not _hit: (_hit[0].update(geom=_og) if _hit else out.append(dict(name=_o['name'],member=_o.get('member',''),geom=_og)))
+        if _o['op']=='replace' or (not _hit and _o['op']!='intersect'):
+            if _hit: _hit[0].update(geom=_og)
+            else: out.append(dict(name=_o['name'],member=_o.get('member',''),geom=_og))
+        elif not _hit: continue
         elif _o['op']=='union': _hit[0]['geom']=_hit[0]['geom'].union(_og)
         elif _o['op']=='subtract': _hit[0]['geom']=_hit[0]['geom'].difference(_og)
+        elif _o['op']=='intersect': _hit[0]['geom']=_hit[0]['geom'].intersection(_og)
     _CLIO_DICTS[year]=out; return out
 _CLIO_DICTS={}
+POLITY_OVERRIDE=list(CFG.get('style',{}).get('polity_override',[]))
+_pof=CFG.get('style',{}).get('polity_override_file')
+if _pof: POLITY_OVERRIDE+=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),_pof),encoding='utf8'))
 def shot_year(si):
     import re as _re
     return CFG['block'].get('snapshot_year') or int(_re.search(r'\d{4}', rows[si]['tahun_layar']).group(0))
@@ -373,7 +380,7 @@ import hashlib as _hl
 PAN_P = CFG.get('panel', {}).get('pan_margin', 0.2)
 def _cache_key(si):
     src = open(os.path.join(BASE, IN['regional_module'] if IN.get('regional_module') else 'peta/regional/render_peta_regional_uji90.py'), 'rb').read() if True else b''
-    return _hl.md5(json.dumps([SHOTS[si], shot_year(si), R.W, R.H, 'v3', PAN_P if (FIX.get('still_pan') and si in stills) else 0, bool(FIX.get('terrarium')) and not args.legacy_compat, 'terr5', 'v17draw12', LVL_RULE], sort_keys=True, default=str).encode() + src + open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','region_v17.py'),'rb').read()+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','tactical_v17.py'),'rb').read()).hexdigest()[:16]
+    return _hl.md5(json.dumps([SHOTS[si], shot_year(si), R.W, R.H, 'v3', PAN_P if (FIX.get('still_pan') and si in stills) else 0, bool(FIX.get('terrarium')) and not args.legacy_compat, 'terr5', 'v17draw15', LVL_RULE, _hl.md5(json.dumps(POLITY_OVERRIDE,sort_keys=True).encode()).hexdigest()], sort_keys=True, default=str).encode() + src + open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','region_v17.py'),'rb').read()+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','tactical_v17.py'),'rb').read()).hexdigest()[:16]
 _ONLY=set(filter(None,os.environ.get('ONLY_SHOTS','').split(',')))   # debug: build variants only for these shot codes (others = blank placeholders)
 for si,s in enumerate(SHOTS):
     if _ONLY and rows[si]['kode'] not in _ONLY:

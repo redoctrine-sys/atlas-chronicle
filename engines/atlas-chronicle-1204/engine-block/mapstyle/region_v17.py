@@ -67,7 +67,19 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
         if not (10 < x < W - 10 and 10 < y < H - 10): continue
         tw = text_w(fc, n); sx, sy = x - 9 * S, y - 12 * S           # shield up-left of the dot
         b_sh = (sx - 8 * S, sy - 10 * S, sx + 8 * S, sy + 10 * S); b_tx = (x + 8 * S, y - 10 * S, x + 10 * S + tw, y + 10 * S)
-        city_geo.append((n, x, y, ch, b_sh, b_tx)); kbox(b_sh, 3 * S); kbox(b_tx, 3 * S)
+        city_geo.append((n, x, y, ch, b_sh, b_tx))
+    if tidy:   # rule 25.13 priority: tag/shield zone > city > region label. Cities in conflict with a zone or an earlier city are not drawn; labels crossing a kept city are not drawn.
+        ovb = lambda a, b: not (a[2] + 2 * S <= b[0] or b[2] + 2 * S <= a[0] or a[3] + 2 * S <= b[1] or b[3] + 2 * S <= a[1])
+        kept = []; kb_ = []
+        for g_ in city_geo:
+            if any(ovb(g_[4], z) or ovb(g_[5], z) for z in avoid) or any(ovb(g_[4], z) or ovb(g_[5], z) for z in kb_): dropped.append((g_[0], 'city: conflict')); continue
+            kept.append(g_); kb_ += [g_[4], g_[5]]
+        city_geo = kept
+        keep_l = [i for i, (b, gid) in enumerate(zip(lab_boxes, lab_gid)) if not any(ovb(grp_pre[gid], z) for z in kb_)]
+        for i in range(len(lab_gid)):
+            if i not in keep_l and lab_gid[i] not in [lab_gid[j] for j in keep_l]: dropped.append((lab_gid[i].replace('|', ' '), 'label: crosses city'))
+        lab_paths = [lab_paths[i] for i in keep_l]; lab_boxes = [lab_boxes[i] for i in keep_l]; lab_gid = [lab_gid[i] for i in keep_l]
+    for g_ in city_geo: kbox(g_[4], 3 * S); kbox(g_[5], 3 * S)
     pts = None
     if route:
         rx, ry = v.proj(np.array([p[0] for p in route]), np.array([p[1] for p in route]))
@@ -112,7 +124,7 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
     base_rgb = img   # caller may add its own hatches before base is built: see finish()
     def finish(img_rgb):
         L = to_rgba(img_rgb)
-        L.alpha_composite(rip); L.alpha_composite(with_opacity(bl_in, 0.35)); L.alpha_composite(with_opacity(bl_ac, 0.7))
+        L.alpha_composite(rip); L.alpha_composite(with_opacity(bl_in, 0.55 if tidy else 0.35)); L.alpha_composite(with_opacity(bl_ac, 0.7))
         return L
     # ---- names layer (labels, cities, route) with the mockup's soft shadow
     lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)

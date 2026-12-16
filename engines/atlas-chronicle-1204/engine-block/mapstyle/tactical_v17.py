@@ -35,7 +35,7 @@ def render_tactical(v, clio, active, labels=(), cities=(), grey=(), auto_labels=
         act_l, ina_l = edge_lines(v, wash, active)
         bl = Image.new('RGBA', (W, H), (0, 0, 0, 0)); bd = ImageDraw.Draw(bl)
         for w, ring in ina_l: dashed(bd, ring, 9 * S, 6 * S, (112, 72, 58, 255), max(1, int(1.2 * S)))
-        a_in = np.asarray(bl.getchannel('A'), np.float32) / 255 * 0.4
+        a_in = np.asarray(bl.getchannel('A'), np.float32) / 255 * 0.55
         bl2 = Image.new('RGBA', (W, H), (0, 0, 0, 0)); bd2 = ImageDraw.Draw(bl2)
         for w, ring in act_l: bd2.line([tuple(p) for p in ring], fill=tuple(int(c * 0.45) for c in w['color']) + (255,), width=int(1.4 * S), joint='curve')
         lm = cv2.dilate(land.astype(np.uint8), np.ones((5, 5), np.uint8)).astype(np.float32)
