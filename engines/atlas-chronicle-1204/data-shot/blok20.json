@@ -1117,7 +1117,111 @@
      ],
      "fleur"
     ]
-   ]
+   ],
+   "war": {
+    "site": {
+     "name": "Bouvines",
+     "lon": 3.17,
+     "lat": 50.58
+    },
+    "blocks": [
+     {
+      "side": "french",
+      "label": "Philip's army (west of the Marque)",
+      "kind": "army",
+      "lon": 3.13,
+      "lat": 50.58,
+      "len_km": 5,
+      "thick_km": 1.2,
+      "ring_km": 0,
+      "angle_deg": 90,
+      "color": [
+       34,
+       74,
+       168
+      ],
+      "schematic": true,
+      "source": "French west of Marque bridge facing east, allies east; Ferrand north, Otto centre, Renaud south; exact positions schematic"
+     },
+     {
+      "side": "flanders",
+      "label": "Ferrand of Flanders (north wing)",
+      "kind": "army",
+      "lon": 3.22,
+      "lat": 50.62,
+      "len_km": 4,
+      "thick_km": 1.0,
+      "ring_km": 0,
+      "angle_deg": 90,
+      "color": [
+       70,
+       110,
+       180
+      ],
+      "schematic": true,
+      "source": "French west of Marque bridge facing east, allies east; Ferrand north, Otto centre, Renaud south; exact positions schematic"
+     },
+     {
+      "side": "empire",
+      "label": "Otto IV (centre)",
+      "kind": "army",
+      "lon": 3.23,
+      "lat": 50.58,
+      "len_km": 4.5,
+      "thick_km": 1.1,
+      "ring_km": 0,
+      "angle_deg": 90,
+      "color": [
+       176,
+       150,
+       92
+      ],
+      "schematic": true,
+      "source": "French west of Marque bridge facing east, allies east; Ferrand north, Otto centre, Renaud south; exact positions schematic"
+     },
+     {
+      "side": "boulogne",
+      "label": "Renaud of Boulogne (south wing)",
+      "kind": "army",
+      "lon": 3.22,
+      "lat": 50.54,
+      "len_km": 4,
+      "thick_km": 1.0,
+      "ring_km": 0,
+      "angle_deg": 90,
+      "color": [
+       150,
+       110,
+       60
+      ],
+      "schematic": true,
+      "source": "French west of Marque bridge facing east, allies east; Ferrand north, Otto centre, Renaud south; exact positions schematic"
+     }
+    ],
+    "arcs": [],
+    "labels": [
+     {
+      "text": "Marque bridge",
+      "lon": 3.17,
+      "lat": 50.58,
+      "dx_km": 0,
+      "dy_km": 1.4
+     },
+     {
+      "text": "Bouvines",
+      "lon": 3.17,
+      "lat": 50.58,
+      "dx_km": 1.6,
+      "dy_km": -1.0
+     }
+    ],
+    "contact": {
+     "lon": 3.18,
+     "lat": 50.58
+    },
+    "schematic": true,
+    "source_note": "French west of Marque bridge facing east, allies east; Ferrand north, Otto centre, Renaud south; exact positions schematic"
+   }
   },
   {
    "kode": "B20-17",
@@ -1236,7 +1340,105 @@
    ],
    "legend": [
     "Arrow = captives taken toward Paris"
-   ]
+   ],
+   "war": {
+    "site": {
+     "name": "Bouvines",
+     "lon": 3.17,
+     "lat": 50.58
+    },
+    "blocks": [
+     {
+      "side": "french",
+      "label": "Philip's army",
+      "kind": "army",
+      "lon": 3.15,
+      "lat": 50.58,
+      "len_km": 5,
+      "thick_km": 1.2,
+      "ring_km": 0,
+      "angle_deg": 90,
+      "color": [
+       34,
+       74,
+       168
+      ],
+      "schematic": true,
+      "source": "French west of Marque bridge facing east, allies east; Ferrand north, Otto centre, Renaud south; exact positions schematic"
+     },
+     {
+      "side": "flanders",
+      "label": "Ferrand captured",
+      "kind": "army",
+      "lon": 3.23,
+      "lat": 50.62,
+      "len_km": 3,
+      "thick_km": 0.8,
+      "ring_km": 0,
+      "angle_deg": 90,
+      "color": [
+       70,
+       110,
+       180
+      ],
+      "schematic": true,
+      "source": "French west of Marque bridge facing east, allies east; Ferrand north, Otto centre, Renaud south; exact positions schematic"
+     },
+     {
+      "side": "boulogne",
+      "label": "Renaud captured",
+      "kind": "army",
+      "lon": 3.23,
+      "lat": 50.54,
+      "len_km": 3,
+      "thick_km": 0.8,
+      "ring_km": 0,
+      "angle_deg": 90,
+      "color": [
+       150,
+       110,
+       60
+      ],
+      "schematic": true,
+      "source": "French west of Marque bridge facing east, allies east; Ferrand north, Otto centre, Renaud south; exact positions schematic"
+     },
+     {
+      "side": "empire",
+      "label": "Otto flees east",
+      "kind": "army",
+      "lon": 3.3,
+      "lat": 50.59,
+      "len_km": 3.5,
+      "thick_km": 0.9,
+      "ring_km": 0,
+      "angle_deg": 70,
+      "color": [
+       176,
+       150,
+       92
+      ],
+      "schematic": true,
+      "source": "French west of Marque bridge facing east, allies east; Ferrand north, Otto centre, Renaud south; exact positions schematic"
+     }
+    ],
+    "arcs": [],
+    "labels": [
+     {
+      "text": "Captives to Paris",
+      "lon": 3.05,
+      "lat": 50.53,
+      "dx_km": -2,
+      "dy_km": -1.0
+     }
+    ],
+    "contact": {
+     "lon": 3.2,
+     "lat": 50.58
+    },
+    "schematic": true,
+    "source_note": "French west of Marque bridge facing east, allies east; Ferrand north, Otto centre, Renaud south; exact positions schematic"
+   },
+   "movement": true
   },
   {
    "kode": "B20-18",
