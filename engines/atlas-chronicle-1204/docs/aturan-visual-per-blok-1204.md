@@ -1184,3 +1184,6 @@ Dokumen diubah mengikuti engine untuk lima butir: (1) kecepatan kamera pan ≤10
 
 ### 25.9 Acuan terkunci = v17 untuk region dan taktis, war v18-hybrid (Ridho 16 Des, final)
 Region dan taktis mengikuti `review-image/map-regen-1204-v17/region_1204.jpg` dan `tactical_1204.jpg`; war mengikuti `review-image/map-regen-1204-v18-hybrid/war_hybrid_still.png` (semua di branch claude/map-collage-events). Region memakai v17, bukan gaya render Blok 1 v3. Keputusan sesaat "taktis = v16" dibatalkan (a634f09 / cc238d3 dikoreksi lewat commit baru). Legenda tetap di rail kanan di bawah timeline.
+
+### 25.10 Perisai / emblem kota = modul v18 (Ridho 16 Des)
+Perisai kota di peta memakai emblem modul v18 (`kit.shield` dengan charge per pihak: lis, singa, salib, garis). Berlaku untuk region, taktis, dan war. Tidak ada spesifikasi emblem lain.

@@ -317,6 +317,16 @@
   },
   "war_reference": {
    "file": "review-image/map-regen-1204-v18-hybrid/war_hybrid_still.png"
+  },
+  "shield": {
+   "source": "v18 kit.shield",
+   "charges": [
+    "lis",
+    "lions",
+    "cross",
+    "bars"
+   ],
+   "note": "Ridho 2026-12-16"
   }
  },
  "rail": {
