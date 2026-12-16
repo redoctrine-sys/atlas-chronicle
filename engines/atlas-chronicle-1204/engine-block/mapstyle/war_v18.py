@@ -1,0 +1,187 @@
+"""War-level map drawer = the agreed v18-hybrid war reference (build_war18.py, bf57070) turned into a callable function, driven by per-shot data.
+Same pipeline and constants as the reference: beige DEM base with weakened relief (calib_war.json), no wash, dashed sepia borders,
+valley-snapped river, ink hills/mountains first, hachure, stipple, meadow tufts, tree groups, houses/church, platoon blocks (grid of small squares),
+siege lines, halo labels. Nothing about Chateau Gaillard is hardcoded: site, rivers, towns, bridge, blocks, arcs and labels come from shot['war'].
+NOT drawn here (engine adds them per shot): date card, legend, scale, frame, compass, pins/tags, shields, movement arrows.
+NOT in this version: the reference's Node/resvg vector layer (trees/hills as SVG) and the 6 s platoon animation; symbols are rastered at the 2x render size.
+Returns the same dict shape as tactical_v17.render_tactical: img, land, rel, wash, finish, names, boxes, overlaps, dropped, trees.
+
+shot['war'] schema (lengths in km, angles in degrees, 0 = east, clockwise on screen):
+  site:   {lon, lat}                                   centre; castle icon
+  rivers: [Natural Earth river names]
+  towns:  [{lon, lat, houses, church}]
+  bridge: {lon, lat, fort}
+  sides:  {id: {fill:[r,g,b], edge:[r,g,b]}}
+  blocks: [{side, ring_km, deg, len_km, thick_km, cols, rows}]   placed on a ring around the site, front tangent to the ring
+  arcs:   [{r_km, from, to, side, dash, gap, w, label}]          siege lines
+  labels: [{text, dx_km, dy_km, size, italic, bold, track, side}] relative to the site
+"""
+import math, json, os
+from info import *
+from sym16 import *
+from symbols import house, church, hachure, tuft, rot_rect, draw_block
+from kit import castle_icon, tower_icon, render_base, to_rgba, shadow_pass, mean_lab
+
+_CAL = None
+def _calib():
+    global _CAL
+    if _CAL is None: _CAL = json.load(open(os.path.join(HERE, 'calib_war.json')))
+    return _CAL
+
+def render_war(v, clio, war, seeds=None, avoid=(), grey=()):
+    CAL = _calib(); F = lambda t: t * S
+    P = lambda lo, la: tuple(float(a) for a in v.proj(lo, la))
+    kmpx = 1000.0 / v.mpp                                   # working px per km
+    gx, gy = P(war['site']['lon'], war['site']['lat'])
+    RB = dict(gain=CAL['gain'], palette='beige', dL=CAL['dL'], cs=CAL['cs'], tint=0.4, sea=(241, 236, 225))
+    seeds = seeds or [(-1.5, 50.2), (0.0, 50.2), (-3.0, 49.0), (-2, 48.6)]
+    img, land, rel, fac = render_base(v, seeds, None, **RB)   # pass 1: land mask for symbol placement
+    # ---- rivers (named, valley-snapped)
+    river = []
+    bb = box(*v.bbox)
+    for n_, g in load_rivers(tuple(war.get('rivers', ()))):
+        gi = g.intersection(bb)
+        for ls in (gi.geoms if hasattr(gi, 'geoms') else [gi]):
+            if ls.is_empty or ls.geom_type != 'LineString' or ls.length < 0.01: continue
+            c = np.array(ls.coords); x, y = v.proj(c[:, 0], c[:, 1]); river.append(valley_path(v, np.stack([x, y], 1)))
+    rmask = Image.new('L', (W, H), 0); rd = ImageDraw.Draw(rmask)
+    for vp in river: rd.line([tuple(p) for p in vp], fill=255, width=int(F(10)))
+    rmask = np.asarray(rmask) > 0
+    es = cv2.GaussianBlur(v.elev.astype(np.float32), (0, 0), 2 * S)
+    gy_, gx_ = np.gradient(es, v.mpp); tan = np.hypot(gx_, gy_)
+    hab = es - ndi.minimum_filter(es, size=int(70 * S))
+    rdist = cv2.distanceTransform((~rmask).astype(np.uint8), cv2.DIST_L2, 5)
+    mead = ((hab < 5) & (tan < 0.05) & (rdist < F(55)) & land).astype(np.float32); mead = cv2.GaussianBlur(mead, (0, 0), F(5))
+    def apply_mead(im): return im * (1 - 0.42 * mead[..., None]) + np.array([176, 192, 130], np.float32) * 0.42 * mead[..., None]
+    # ---- layout from data
+    sides = {k: (tuple(s['fill']), tuple(s['edge'])) for k, s in war.get('sides', {}).items()}
+    blocks = []
+    for b in war.get('blocks', []):
+        a = math.radians(b['deg']); r = b['ring_km'] * kmpx
+        fill, edge = sides[b['side']]
+        blocks.append((gx + r * math.cos(a), gy + r * math.sin(a), b['len_km'] * kmpx, b['thick_km'] * kmpx, a + math.pi / 2, fill, edge, b.get('cols', 6), b.get('rows', 2), b['side']))
+    keep = np.zeros((H, W), np.uint8)
+    def keep_poly(pts): cv2.fillPoly(keep, [np.array(pts, np.int32)], 1)
+    def keep_rect(b, m=0): keep_poly([(b[0] - m, b[1] - m), (b[2] + m, b[1] - m), (b[2] + m, b[3] + m), (b[0] - m, b[3] + m)])
+    for b in blocks: keep_poly(rot_rect(b[0], b[1], b[2] + F(10), b[3] + F(10), b[4]))
+    keep_poly([(gx + F(74) * math.cos(t), gy + F(74) * math.sin(t) - F(8)) for t in np.linspace(0, 6.283, 24)])
+    for z in avoid: keep_rect(z, F(4))
+    labels = []
+    def lbl_box(x, y, t, sz, tr, bold=True):
+        f = font(sz * S, bold=bold); lines = t.split('\n'); w_ = max(text_w(f, l, tr * S) for l in lines); h_ = sz * S * 1.12 * len(lines)
+        return (x - w_ / 2, y - h_ / 2, x + w_ / 2, y + h_ / 2)
+    dropped = []; placed_b = []
+    for lb in war.get('labels', []):
+        x, y = gx + lb.get('dx_km', 0) * kmpx, gy + lb.get('dy_km', 0) * kmpx
+        sz, tr, bold = lb.get('size', 17), lb.get('track', 0), lb.get('bold', not lb.get('italic', False))
+        bx_ = lbl_box(x, y, lb['text'], sz, tr, bold)
+        if not (20 < x < W - 20 and 20 < y < H - 20): dropped.append((lb['text'], 'outside frame')); continue
+        if any(not (bx_[2] + 4 * S <= q[0] or q[2] + 4 * S <= bx_[0] or bx_[3] + 3 * S <= q[1] or q[3] + 3 * S <= bx_[1]) for q in list(avoid) + placed_b):
+            dropped.append((lb['text'], 'avoid zone / overlaps label')); continue
+        placed_b.append(bx_); labels.append((lb, x, y, sz, tr, bold)); keep_rect(bx_, F(10))
+    for t in war.get('towns', []):
+        x, y = P(t['lon'], t['lat']); keep_rect((x - F(40), y - F(30), x + F(40), y + F(30)), 0)
+    if war.get('bridge'):
+        x, y = P(war['bridge']['lon'], war['bridge']['lat']); keep_rect((x - F(40), y - F(18), x + F(40), y + F(18)), 0)
+    keep = cv2.dilate(keep, np.ones((int(F(4)), int(F(4))), np.uint8)) > 0
+    keep_h = cv2.dilate(keep.astype(np.uint8), np.ones((int(F(32)), int(F(32))), np.uint8)) > 0
+    keep_t = cv2.dilate(keep.astype(np.uint8), np.ones((int(F(30)), int(F(30))), np.uint8)) > 0
+    keep |= rmask; keep_h |= rmask; keep_t |= rmask
+    # ---- terrain symbols (same order/constants as the reference)
+    ter = Image.new('RGBA', (W, H), (0, 0, 0, 0)); td = ImageDraw.Draw(ter)
+    sym = Image.new('RGBA', (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(sym); rng = np.random.default_rng(11)
+    for vp in river:
+        river_ribbon(td, vp, F(8))
+        t_ = np.gradient(vp, axis=0); t_ /= np.hypot(t_[:, 0], t_[:, 1])[:, None] + 1e-9; nr = np.stack([-t_[:, 1], t_[:, 0]], 1)
+        seg = np.hypot(*np.diff(vp, axis=0).T); cum = np.r_[0, np.cumsum(seg)]
+        for off in (F(10), F(15), -F(10), -F(15)):
+            wv = off + np.sign(off) * F(1.6) * np.sin(cum / F(7) * 1.0)
+            td.line([tuple(p) for p in vp + nr * wv[:, None]], fill=(96, 120, 132, 150 if abs(off) < F(12) else 90), width=max(1, S), joint='curve')
+        for i in range(0, len(vp), int(F(11)) // 3 + 1):
+            for sgn in (1, -1):
+                p = vp[i] + nr[i] * sgn * F(12); q = vp[i] + nr[i] * sgn * F(17); td.line([tuple(p), tuple(q)], fill=(104, 84, 60, 120), width=max(1, S))
+        for i in range(0, len(vp), int(F(16)) // 3 + 1):
+            p = vp[i]; td.line([(p[0] - F(4), p[1]), (p[0] + F(4), p[1])], fill=(226, 238, 242, 200), width=max(1, S))
+    keep_m = cv2.dilate(keep.astype(np.uint8), np.ones((int(F(34)), int(F(34))), np.uint8)) > 0
+    PLH = Placer((keep_m | rmask).astype(np.uint8), seed=17); hmL = Image.new('RGBA', (W, H), (0, 0, 0, 0)); hd = ImageDraw.Draw(hmL); rng_h = np.random.default_rng(17)
+    n_mtn = PLH.scatter('mountain', land & (tan > 0.18) & (hab > 10), lambda x, y: F(95), F(14), lambda x, y, r: mountain_cluster(hd, x, y, float(rng_h.uniform(4.5, 6.5)) * S, rng_h), n_try=60000)
+    n_hill = PLH.scatter('hill', land & (hab > 6) & (tan > 0.05) & (tan <= 0.18), lambda x, y: F(62), F(9), lambda x, y, r: hill_ink(hd, x, y, float(r.uniform(5, 7)) * S, r), n_try=80000)
+    hm_occ = cv2.dilate((np.asarray(hmL.getchannel('A')) > 0).astype(np.uint8), np.ones((int(F(16)), int(F(16))), np.uint8)) > 0
+    keep_h |= hm_occ; keep_t |= hm_occ
+    step = int(F(9))
+    for y in range(step, H - step, step):
+        for x in range(step, W - step, step):
+            xx = int(x + rng.uniform(-step / 2, step / 2)); yy = int(y + rng.uniform(-step / 2, step / 2))
+            if not (0 <= xx < W and 0 <= yy < H) or not land[yy, xx] or keep_h[yy, xx]: continue
+            t = tan[yy, xx]
+            if t > 0.10 and hab[yy, xx] > 10 and rng.random() < 0.75:
+                gxx, gyy = -gx_[yy, xx], -gy_[yy, xx]; n = math.hypot(gxx, gyy) + 1e-9
+                hachure(sd, xx, yy, gxx / n, gyy / n, F(4 + 11 * min(t / 0.45, 1)), S)
+    for _ in range(int(9000 * W * H / (2240 * 1244))):
+        xx, yy = int(rng.integers(0, W)), int(rng.integers(0, H))
+        if land[yy, xx] and not keep_h[yy, xx] and tan[yy, xx] < 0.05 and mead[yy, xx] < 0.2: sd.ellipse([xx, yy, xx + S, yy + S], fill=(120, 104, 80, 90))
+    for _ in range(int(700 * W * H / (2240 * 1244))):
+        xx, yy = int(rng.integers(0, W)), int(rng.integers(0, H))
+        if mead[yy, xx] > 0.5 and not keep_h[yy, xx]: tuft(sd, xx, yy, S)
+    wood = noise(F(60) / 2 * 2, 23); wood = cv2.GaussianBlur(wood, (0, 0), F(20)); wood = (wood - wood.mean()) / (wood.std() + 1e-6)
+    symT = Image.new('RGBA', (W, H), (0, 0, 0, 0)); sdT = ImageDraw.Draw(symT)
+    tstep = int(F(24)); trees = []
+    for y in range(tstep, H - tstep, tstep):
+        for x in range(tstep, W - tstep, tstep):
+            xx = int(x + rng.uniform(-tstep / 2, tstep / 2)); yy = int(y + rng.uniform(-tstep / 2, tstep / 2))
+            if not land[yy, xx] or keep_t[yy, xx] or rdist[yy, xx] < F(14): continue
+            t = tan[yy, xx]; ok = (0.08 < t < 0.6 and hab[yy, xx] > 6 and rng.random() < 0.55) or (wood[yy, xx] > 1.15 and t < 0.25 and rng.random() < 0.7)
+            if ok: trees.append((yy, xx))
+    for yy, xx in sorted(trees): tree_group(sdT, xx, yy, rng, S, r=float(rng.uniform(4.0, 6.0)))
+    # ---- borders: every Cliopatria edge once, dashed sepia (war = no wash)
+    from partition import tidy_washes, edge_lines
+    wash = build_washes(v, clio); wash = tidy_washes(wash, smooth=0.15)
+    for w in wash: w['dens'] = 0.0
+    _, ina = edge_lines(v, wash, set())
+    bl = Image.new('RGBA', (W, H), (0, 0, 0, 0)); bd = ImageDraw.Draw(bl)
+    for w, ring in ina: dashed(bd, ring, 9 * S, 6 * S, (112, 72, 58, 255), max(1, int(1.4 * S)))
+    lm = cv2.dilate(land.astype(np.uint8), np.ones((5, 5), np.uint8)).astype(np.float32)
+    a_in = np.asarray(bl.getchannel('A'), np.float32) / 255 * 0.65 * lm
+    for a_ in (a_in,): a_[:3 * S, :] = 0; a_[-3 * S:, :] = 0; a_[:, :3 * S] = 0; a_[:, -3 * S:] = 0
+    # ---- pass 2: hillshade off under icon footprints, base re-rendered
+    sa = ((np.asarray(sym.getchannel('A')) > 0) | (np.asarray(symT.getchannel('A')) > 0)).astype(np.uint8)
+    flat = cv2.GaussianBlur(cv2.dilate(sa, np.ones((int(F(5)), int(F(5))), np.uint8)).astype(np.float32), (0, 0), F(3)); flat = np.clip(flat * 1.25, 0, 1)
+    img, land, rel, fac = render_base(v, seeds, None, flat=flat, **RB); img = apply_mead(img)
+    img = apply_alpha(img, a_in, (112, 72, 58))
+    ter.alpha_composite(sym)
+    ter = shadow_pass(ter, blur=2, off=(2, 2), alpha=40)
+    # ---- foreground baked into the map (no names): towns, bridge, site, siege lines, platoon blocks
+    lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay); rngh = np.random.default_rng(5)
+    for t in war.get('towns', []):
+        tx, ty = P(t['lon'], t['lat'])
+        for k in range(t.get('houses', 12)):
+            px = tx + rngh.uniform(-F(26), F(26)); py = ty + rngh.uniform(-F(14), F(18))
+            if rmask[min(max(int(py), 0), H - 1), min(max(int(px), 0), W - 1)] or math.hypot(px - gx, py - gy) < F(62): continue
+            house(d, px, py, F(12), S)
+        if t.get('church', True) and math.hypot(tx - F(20) - gx, ty + F(8) - gy) >= F(62): church(d, tx - F(20), ty + F(8), F(12), S)
+    BL, BE = (40, 76, 156), (20, 40, 96)
+    if war.get('bridge'):
+        bx, by = P(war['bridge']['lon'], war['bridge']['lat'])
+        d.rectangle([bx - F(30), by - F(3), bx + F(30), by + F(3)], fill=(150, 112, 70, 255), outline=INK + (255,))
+        if war['bridge'].get('fort', True): tower_icon(d, bx, by, F(10), tuple(next(iter(sides.values()))[0]) if sides else MAROON)
+    for a in war.get('arcs', []):
+        fill, edge = sides[a['side']]; ang = np.radians(np.linspace(a['from'], a['to'], 60)); r = a['r_km'] * kmpx
+        dashed(d, np.stack([gx + r * np.cos(ang), gy + r * np.sin(ang)], 1), a.get('dash', 12) * S, a.get('gap', 7) * S, edge + (255,), int(a.get('w', 3) * S))
+    for b in blocks: draw_block(d, b[0], b[1], b[2], b[3], b[4], b[5] + (255,), b[6] + (255,), b[7], b[8], S)
+    castle_icon(d, gx, gy, F(30), MAROON, big=True)
+    lay = shadow_pass(lay, blur=3, off=(3, 4), alpha=70)
+    ter.alpha_composite(lay)
+    # ---- names (halo text; italic = descriptive, bold tracked caps = regions)
+    nm = Image.new('RGBA', (W, H), (0, 0, 0, 0)); nd = ImageDraw.Draw(nm)
+    for lb, x, y, sz, tr, bold in labels:
+        col = sides[lb['side']][1] if lb.get('side') in sides else (70, 60, 50) if lb.get('italic') else INK
+        f = font(sz * S, bold=bold, italic=bool(lb.get('italic')))
+        for i, ln in enumerate(lb['text'].split('\n')):
+            yy = y + (i - (len(lb['text'].split('\n')) - 1) / 2) * sz * S * 1.12
+            text_tracked(nd, (x, yy), ln, f, col, tr * S, 'mm', stroke=int((1 if lb.get('italic') else 2.5) * S), stroke_fill=PAPERC + (235,))
+    names = shadow_pass(nm, blur=4, off=(3, 4), alpha=55)
+    def finish(img_rgb):
+        L = to_rgba(img_rgb); L.alpha_composite(ter); return L
+    allb = placed_b; ov = lambda a, b: not (a[2] <= b[0] or b[2] <= a[0] or a[3] <= b[1] or b[3] <= a[1])
+    pairs = [(i, j) for i in range(len(allb)) for j in range(i + 1, len(allb)) if ov(allb[i], allb[j])]
+    return dict(img=img, land=land, rel=rel, wash=wash, finish=finish, names=names, boxes=allb, overlaps=pairs, trees=len(trees), dropped=dropped, hills=(n_mtn, n_hill))
