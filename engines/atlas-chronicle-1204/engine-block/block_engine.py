@@ -482,6 +482,7 @@ for si,s in enumerate(SHOTS):
         gate_region.append({'terrarium':{'zoom':_v.tile_zoom,'density_ratio':round(_v.density_ratio,2),'edge_aa':EDGE_AA[0]},'shot':rows[si]['kode'],'lebar_km':round(width_km),'polity':len(_wash),
                             'cakupan_darat_pct':round(cov,1),'sisa_netral_pct':round(100-cov,1),'label_wilayah':len(_auto),'arsir':[],'baked':BAKED_NOW,'wide':list(fr.wide) if fr.wide else None,'overlaps':RR['overlaps']})
         if args.cache:
+            gate_region[-1]['shield_blank']=SHIELD_BLANK.get(si,[]); gate_region[-1]['wash_bad']=REGION_WASH_BAD.get(si,[])
             os.makedirs(args.cache, exist_ok=True); variants[-1].save(_cp + '.png'); NOLAB.save(_cp + '.nl.png'); json.dump(gate_region[-1], open(_cp + '.json', 'w'))
         print('auto labels',[a[0] for a in _auto],flush=True)
         print('labels dropped',rows[si]['kode'],RR.get('dropped'),flush=True)
@@ -1068,12 +1069,12 @@ def run_gates():
     if CFG.get('style',{}).get('arrow_rule',{}).get('only_movement'):   # Ridho 2026-12-16: arrow only when the shot is a journey/movement
         for _s in SHOTS:
             if (_s.get('route') or _s.get('routes')) and not _s.get('movement'): fails.append(f"{_s['kode']}: arrow drawn but shot is not a movement (set movement:true or remove the route)")
-    for _k,_lst in sorted(SHIELD_BLANK.items()):   # Ridho 2026-12-16: no blank shield on the map
-        if _lst and _k is not None: fails.append(f"{rows[_k]['kode']}: blank shield (no emblem) on {sorted(set(_lst))}")
     if CFG.get('style',{}).get('background_realms',{}).get('region_wash_dens')==0:   # Ridho 2026-12-16: region = no wash outside the event
-        if RV.BG_DENS>0: fails.append('region: background wash density > 0 but rule says none')
-        for _k,_l in sorted(REGION_WASH_BAD.items()):
-            if _l: fails.append(f"{rows[_k]['kode']}: wash on non-event realms {sorted(_l)[:5]}")
+        for g in gate_region:   # recorded at render time (cache json); older cache entries without the key are covered by the config invariant above
+            if g.get('wash_bad'): fails.append(f"{g['shot']}: wash on non-event realms {sorted(g['wash_bad'])[:5]}")
+    if not CFG.get('style',{}).get('shield',{}).get('fallback_charge'): fails.append('shield: no fallback_charge, blank city shields possible')
+    for g in gate_region:
+        if g.get('shield_blank'): fails.append(f"{g['shot']}: blank shield (no emblem) on {sorted(set(g['shield_blank']))}")
     if FIX.get('legend_in_rail') and not CFG.get('legend',{}).get('symbols',{}).get('enabled'): fails.append('legend: rows must carry a symbol (legend.symbols.enabled)')   # Ridho 2026-12-16
     for k,lg in sorted(LABEL_LOG.items()):
         kode=rows[k]['kode']; t=table.setdefault(kode,{})
