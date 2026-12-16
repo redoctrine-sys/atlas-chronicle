@@ -312,19 +312,26 @@ def fast_mask(fr,polys):
     return np.asarray(im)>0
 FRAMES=[]; variants=[]; gate_region=[]
 import hashlib as _hl
+PAN_P = CFG.get('panel', {}).get('pan_margin', 0.2)
 def _cache_key(si):
     src = open(os.path.join(BASE, IN['regional_module'] if IN.get('regional_module') else 'peta/regional/render_peta_regional_uji90.py'), 'rb').read() if True else b''
-    return _hl.md5(json.dumps([SHOTS[si], shot_year(si), R.W, R.H, 'v1'], sort_keys=True, default=str).encode() + src).hexdigest()[:16]
+    return _hl.md5(json.dumps([SHOTS[si], shot_year(si), R.W, R.H, 'v2', PAN_P if (FIX.get('still_pan') and si in stills) else 0], sort_keys=True, default=str).encode() + src).hexdigest()[:16]
 for si,s in enumerate(SHOTS):
     if args.cache and not s.get('world'):
         _cp = os.path.join(args.cache, 'blok%02d_%02d_%s' % (BLK, si, _cache_key(si)))
         if os.path.exists(_cp + '.png'):
             variants.append(Image.open(_cp + '.png').convert('RGB')); gate_region.append(json.load(open(_cp + '.json'))); FRAMES.append(None); print('cache hit', rows[si]['kode'], flush=True)
-            clon, clat, vwdeg = s['cam']; FRAMES[-1] = R.Frame(clon, clat, vwdeg * 111.32 * math.cos(math.radians(clat))); continue
+            clon, clat, vwdeg = s['cam']; _g = gate_region[-1]; _wd = _g.get('wide'); _W0, _H0 = R.W, R.H
+            if _wd: R.W, R.H = _wd[0], _wd[1]
+            FRAMES[-1] = R.Frame(clon, clat, vwdeg * 111.32 * math.cos(math.radians(clat)) * (1 + 2 * (_wd[2] if _wd else 0))); FRAMES[-1].wide = tuple(_wd) if _wd else None
+            R.W, R.H = _W0, _H0; continue
     CLIO_S=clio_for(shot_year(si))
     clon,clat,vwdeg=s['cam']
     width_km=vwdeg*111.32*math.cos(math.radians(clat))
-    fr=R.Frame(clon,clat,width_km); FRAMES.append(fr)
+    _p=PAN_P if (FIX.get('still_pan') and si in stills and not s.get('world')) else 0.0
+    _W0,_H0=R.W,R.H
+    if _p: R.W,R.H=int(_W0*(1+2*_p)),int(_H0*(1+2*_p))
+    fr=R.Frame(clon,clat,width_km*(1+2*_p)); fr.wide=(R.W,R.H,_p) if _p else None; FRAMES.append(fr)
     if s.get('world'):
         variants.append(world.resize((MW,MH),Image.LANCZOS)); continue
     bbox=R.frame_bbox(fr,pad_deg=1.0); land=fast_land(fr,bbox)
@@ -396,7 +403,7 @@ for si,s in enumerate(SHOTS):
         pts=fr.proj(ring[:,0],ring[:,1])
         if len(pts)>=3: d.line([tuple(p) for p in pts]+[tuple(pts[0])],fill=R.COAST+(215,),width=2,joint='curve')
     # label wilayah (terbesar dulu, maks 10) serif renggang halo
-    placed=[]
+    placed=[]; BAKED_NOW=[]
     for name,m in sorted(masks.items(),key=lambda kv:-kv[1].sum())[:14]:
         if len(placed)>=10: break
         ys,xs=np.nonzero(m)
@@ -409,7 +416,7 @@ for si,s in enumerate(SHOTS):
         px=30  # =20px layar, seragam
         f=R.font(px,'serif-bold')
         R.spaced_text(d,cx,cy,txt,f,(52,40,28,205),2)
-        placed.append((cx,cy))
+        placed.append((cx,cy)); _tw=f.getlength(txt)+2*len(txt); BAKED_NOW.append((cx-_tw/2-4,cy-px*0.6,cx+_tw/2+4,cy+px*0.6))
     # kota penting dalam frame
     for nama,lon,lat in CITIES:
         if nama in {p[0] for p in s.get('pins',[])}: continue  # label dasar sembunyi saat tag muncul
@@ -417,25 +424,40 @@ for si,s in enumerate(SHOTS):
         if 30<x<R.W-120 and 30<y<R.H-30:
             d.ellipse([x-6,y-6,x+6,y+6],fill=(246,238,218,255),outline=(52,40,28,255),width=2)
             f=R.font(22,'serif-bold')  # 14,625px layar
-            d.text((x+11,y-13),nama,font=f,fill=(52,40,28,225),stroke_width=3,stroke_fill=(244,236,216,220))
+            d.text((x+11,y-13),nama,font=f,fill=(52,40,28,225),stroke_width=3,stroke_fill=(244,236,216,220)); BAKED_NOW.append((x-8,y-14,x+11+f.getlength(nama)+4,y+14))
     variants.append(img.convert('RGB'))
-    _store=True
+    R.W,R.H=_W0,_H0
     gate_region.append({'shot':rows[si]['kode'],'lebar_km':round(width_km),'polity':len(masks),
                         'cakupan_darat_pct':round(cov,1),'sisa_netral_pct':round(100-cov,1),
-                        'label_wilayah':len(placed),'arsir':hatch_names})
+                        'label_wilayah':len(placed),'arsir':hatch_names,'baked':[[round(v,1) for v in b] for b in BAKED_NOW],'wide':list(fr.wide) if fr.wide else None})
     if args.cache:
         os.makedirs(args.cache, exist_ok=True); variants[-1].save(_cp + '.png'); json.dump(gate_region[-1], open(_cp + '.json', 'w'))
     print('region terkunci',rows[si]['kode'],'lebar_km',round(width_km),'polity',len(masks),'cakupan',round(cov,1),flush=True)
 json.dump(gate_region,open(f'{ASET}/gate-region-terkunci-blok%02d.json'%BLK,'w'),indent=1)
 CUR={'si':0,'lt':99}
+PAN_LT = {}   # si -> (dx_final, dy_final) set by choose_slot; PAN_ON toggles the pan while deciding
+PAN_ON = [True]
+def pan_off(si, lt):
+    """map pan in screen px: starts when the camera has settled, sine ease, peak speed <= pan_max_frac_mw*MW per second."""
+    d = PAN_LT.get(si)
+    if not d or not PAN_ON[0]: return 0.0, 0.0
+    t0 = PNL['pan_start_s']; T = d['T']; u = min(max((lt - t0) / T, 0.0), 1.0); e = 0.5 - 0.5 * math.cos(math.pi * u)
+    return d['dx'] * e, 0.0
 def map_crop(si):
-    return variants[si].resize((MW,MH),Image.LANCZOS),si
+    v = variants[si]; fr = FRAMES[si]
+    if not getattr(fr, 'wide', None): return v.resize((MW, MH), Image.LANCZOS), si
+    WW, HH, p = fr.wide; sc = v.width / (MW * (1 + 2 * p))
+    lt_ = 1e9 if si != CUR['si'] else CUR['lt']; dx, dy = pan_off(si, lt_)
+    box = ((p * MW - dx) * sc, (p * MH - dy) * sc, (p * MW - dx + MW) * sc, (p * MH - dy + MH) * sc)
+    return v.crop([int(round(b)) for b in box]).resize((MW, MH), Image.LANCZOS), si
 def _xy(fr,lon,lat):
-    x,y=fr.p1(lon,lat); return x/R.W*MW,y/R.H*MH
+    x,y=fr.p1(lon,lat); w=getattr(fr,'wide',None)
+    if w: WW,HH,p=w; return x/WW*MW*(1+2*p)-p*MW, y/HH*MH*(1+2*p)-p*MH
+    return x/R.W*MW,y/R.H*MH
 def screen_xy(lon,lat,cam,shift):
-    si=shift; x,y=_xy(FRAMES[si],lon,lat)
+    si=shift; x,y=_xy(FRAMES[si],lon,lat); dx,dy=pan_off(si,CUR['lt'] if si==CUR['si'] else 1e9); x+=dx; y+=dy
     if si>0 and CUR['lt']<1.6 and not SHOTS[si].get('world'):
-        px,py=_xy(FRAMES[si-1],lon,lat); u=smoother(CUR['lt']/1.6)
+        px,py=_xy(FRAMES[si-1],lon,lat); pdx,pdy=pan_off(si-1,1e9); px+=pdx; py+=pdy; u=smoother(CUR['lt']/1.6)
         return px+(x-px)*u,py+(y-py)*u
     return x,y
 
@@ -454,7 +476,7 @@ _times=sorted(sel) if sel else range(N)
 # ---- still panel slots (fix panel_slots): deterministic, size 560x315 default, shrink stepwise, never over events
 PNL = dict(CFG.get('panel', {}))
 PNL = {**dict(w=560, h=315, x=24, margin_bottom=18, min_w=440, step_w=40, slot_margin_px=24, top_y=58, right_margin=24, mat=10,
-              slots=['left-bottom', 'right-bottom', 'left-top', 'right-top']), **PNL}
+              slots=['left-bottom', 'right-bottom', 'left-top', 'right-top'], pan_start_s=2.4, pan_max_frac_mw=0.10, pan_max_shift_px=200, pan_min_T_s=1.0, still_in_pan_frac=0.5, still_in_s=1.2), **PNL}
 SLOT_REPORT = {}
 COMPASS = {**dict(box=[MW - 92, 8, MW - 10, 90], r=30, margin_top=0), **CFG.get('compass', {})}
 def draw_compass(d):
@@ -474,7 +496,7 @@ def event_boxes(si):
     """screen-space rects (x0,y0,x1,y1) of everything the shot draws on the map, for the settled camera and the camera when the panel appears."""
     s_ = SHOTS[si]; boxes = []
     if s_.get('world'): return boxes
-    _, shift_ = map_crop(si)
+    shift_ = si
     cams = [s_['cam']] + ([cam_at(si, rows[si]['offset_lokal_dtk'] + 1.2)] if si > 0 else [])
     for cam_ in cams:
         for nama, lon, lat, col, side in s_.get('pins', []):
@@ -505,29 +527,63 @@ def slot_rect(name, w, h):
     else: x = MW - PNL['right_margin'] - w
     y = (MH - PNL['margin_bottom'] - h) if name.endswith('bottom') else PNL['top_y']
     return int(x), int(y)
+def baked_boxes(si):
+    g = next((g_ for g_ in gate_region if g_.get('shot') == rows[si]['kode']), None); out = []
+    if not g or not g.get('baked'): return out
+    w = g.get('wide'); WW, HH, p = (w if w else (R.W, R.H, 0.0))
+    for x0, y0, x1, y1 in g['baked']:
+        f = lambda x, y: (x / WW * MW * (1 + 2 * p) - p * MW, y / HH * MH * (1 + 2 * p) - p * MH)
+        a_, b_ = f(x0, y0); c_, d_ = f(x1, y1); out.append((a_, b_, c_, d_))
+    return out
+def _ov(R_, boxes):
+    return sum(max(0, min(R_[2], b[2]) - max(R_[0], b[0])) * max(0, min(R_[3], b[3]) - max(R_[1], b[1])) for b in boxes)
 def choose_slot(si):
     if si in SLOT_REPORT: return SLOT_REPORT[si]
-    boxes = event_boxes(si); m = PNL['slot_margin_px']; mat = PNL['mat']; best = None
-    w = PNL['w']
+    PAN_ON[0] = False
+    try: ev = event_boxes(si)
+    finally: PAN_ON[0] = True
+    fixed = [tuple(COMPASS['box'])] if FIX.get('compass') else []
+    if SHOTS[si].get('data_sheet'): fixed.append(tuple(CFG.get('data_sheet', {}).get('box', [24, 72, 464, 332])))
+    ev = [b for b in ev if b not in fixed]
+    baked = baked_boxes(si) if FIX.get('still_pan') else []
+    moving = ev + [b for b in baked if b[2] > 0 and b[0] < MW]
+    m = PNL['slot_margin_px']; mat = PNL['mat']; best = None; w = PNL['w']
+    can_pan = FIX.get('still_pan') and getattr(FRAMES[si], 'wide', None)
+    maxdx = min(PNL['pan_max_shift_px'], (FRAMES[si].wide[2] * MW) if can_pan else 0)
     while w >= PNL['min_w']:
-        h = int(round(w * 9 / 16))
-        for nm in PNL['slots']:
-            x, y = slot_rect(nm, w, h); R = (x - mat - m, y - mat - m, x + w + mat + m, y + h + mat + m)
-            ov = sum(max(0, min(R[2], b[2]) - max(R[0], b[0])) * max(0, min(R[3], b[3]) - max(R[1], b[1])) for b in boxes)
-            if ov == 0:
-                best = dict(slot=nm, w=w, h=h, x=x, y=y, overlap_px=0); break
-        if best: break
+        h = int(round(w * 9 / 16)); cands = []
+        for k, nm in enumerate(PNL['slots']):
+            x, y = slot_rect(nm, w, h); Rr = (x - mat - m, y - mat - m, x + w + mat + m, y + h + mat + m)
+            if _ov(Rr, fixed): continue
+            if _ov(Rr, moving) == 0: cands.append((0, k, nm, x, y, 0.0)); continue
+            if not can_pan: continue
+            band = [b for b in moving if b[3] > Rr[1] and b[1] < Rr[3] and b[2] > 0 and b[0] < MW]
+            if nm.startswith('left'): dx = max(0.0, Rr[2] - min(b[0] for b in band)) if band else 0.0
+            else: dx = min(0.0, Rr[0] - max(b[2] for b in band)) if band else 0.0
+            if abs(dx) > maxdx: continue
+            sh = [(b[0] + dx, b[1], b[2] + dx, b[3]) for b in ev]
+            if any(b[0] < 4 or b[2] > MW - 4 for b in sh): continue
+            if _ov(Rr, [(b[0] + dx, b[1], b[2] + dx, b[3]) for b in moving]) > 0 or _ov(tuple(fixed[0]) if fixed else (0, 0, 0, 0), sh) > 0: continue
+            cands.append((abs(dx), k, nm, x, y, dx))
+        if cands:
+            _, _, nm, x, y, dx = min(cands, key=lambda c: (c[0] > 0, c[0] if c[0] > 0 else 0, c[1]))
+            best = dict(slot=nm, w=w, h=h, x=x, y=y, overlap_px=0, pan_dx=round(dx, 1)); break
         w -= PNL['step_w']
-    if not best:   # nothing clean: least overlap at min size, reported (QA gate fails)
+    if not best:
         w = PNL['min_w']; h = int(round(w * 9 / 16)); cand = []
         for nm in PNL['slots']:
-            x, y = slot_rect(nm, w, h); R = (x - mat, y - mat, x + w + mat, y + h + mat)
-            ov = sum(max(0, min(R[2], b[2]) - max(R[0], b[0])) * max(0, min(R[3], b[3]) - max(R[1], b[1])) for b in boxes)
-            cand.append((ov, nm, x, y))
-        ov, nm, x, y = min(cand); best = dict(slot=nm, w=w, h=h, x=x, y=y, overlap_px=int(ov))
+            x, y = slot_rect(nm, w, h); ov = _ov((x - mat, y - mat, x + w + mat, y + h + mat), moving + fixed); cand.append((ov, nm, x, y))
+        ov, nm, x, y = min(cand); best = dict(slot=nm, w=w, h=h, x=x, y=y, overlap_px=int(ov), pan_dx=0.0)
+    if best['pan_dx']:
+        T = max(PNL['pan_min_T_s'], (math.pi / 2) * abs(best['pan_dx']) / (PNL['pan_max_frac_mw'] * MW))
+        PAN_LT[si] = dict(dx=best['pan_dx'], T=T); best['pan_T_s'] = round(T, 2); best['pan_peak_px_s'] = round((math.pi / 2) * abs(best['pan_dx']) / T, 1)
     SLOT_REPORT[si] = best; return best
+def still_in(si):
+    d = PAN_LT.get(si)
+    return (PNL['pan_start_s'] + PNL['still_in_pan_frac'] * d['T']) if d else PNL['still_in_s']
 for i in _times:
     t=i/FPS; si=shot_at(t); s=SHOTS[si]; lt=t-rows[si]['offset_lokal_dtk']; CUR['si']=si; CUR['lt']=lt
+    if FIX.get('panel_slots') and si in stills and s.get('pins'): choose_slot(si)
     cam=cam_at(si,t)
     frame=Image.new('RGB',(W,H),(43,36,29))
     if s.get('world'):
@@ -642,7 +698,7 @@ for i in _times:
             cw,ch=int(im.width/sc),int(im.height/sc)
             PANEL_CACHE[key]=im.crop(((im.width-cw)//2,(im.height-ch)//2,(im.width+cw)//2,(im.height+ch)//2)).resize((pw,ph),Image.BILINEAR)
         crop=PANEL_CACHE[key].copy()
-        fade=ease_in(lt,1.2,0.6)
+        fade=ease_in(lt,still_in(si) if FIX.get('panel_slots') else 1.2,0.6)
         if fade<1: crop=Image.blend(frame.crop((px,py,px+pw,py+ph)),crop,fade)
         d=torn_rect(frame,px-10,py-10,pw+20,ph+20,fill=(246,239,222))  # mat kertas sobek di belakang still
         frame.paste(crop,(px,py)); d=ImageDraw.Draw(frame,'RGBA')

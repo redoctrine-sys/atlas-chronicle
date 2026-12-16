@@ -329,7 +329,8 @@
  "fixes": {
   "panel_slots": true,
   "legend_in_rail": true,
-  "compass": true
+  "compass": true,
+  "still_pan": true
  },
  "cinematography": {
   "drift_max_pct_per_s": 1.0,
@@ -592,7 +593,15 @@
    "right-bottom",
    "left-top",
    "right-top"
-  ]
+  ],
+  "pan_margin": 0.2,
+  "pan_start_s": 2.4,
+  "pan_max_frac_mw": 0.1,
+  "pan_max_shift_px": 200,
+  "pan_min_T_s": 1.0,
+  "still_in_pan_frac": 0.5,
+  "still_in_s": 1.2,
+  "note": "Ridho 2026-12-16: camera/map centre = transition position, then the still appears and the map pans away from it (<=10% screen width/s)"
  },
  "legend": {
   "expected": "bawah-timeline-bar",
@@ -611,7 +620,14 @@
    90
   ],
   "r": 30,
-  "decision": "Ridho 2026-12-16: compass is used on the map; top-right of the map area, reserved as obstacle for still slots"
+  "decision": "Ridho 2026-12-16: compass is used on the map; top-right of the map area, reserved as obstacle for still slots",
+  "war_box": [
+   1030,
+   470,
+   1100,
+   560
+  ],
+  "war_note": "war level: bottom-right above the scale bar (top-right is the war date card) - Ridho 2026-12-16, rules 23.4 v0.3.60"
  },
  "data_sheet": {
   "source": "skills/map-timeline SKILL.md 23 (v0.3.59), commit 5ed521d",
@@ -643,10 +659,10 @@
   "numbers": "script/fact sheet only, '-' when not stated, each number needs sumber_baris",
   "hide_shield_number_labels_while_shown": true,
   "engine_rules": {
-   "still_pre_contact": "never (Ridho war rule A1 overrides 23.5.4 and the pre-contact examples)",
-   "still_post_contact": "allowed, slot avoids sheet box",
-   "compass_vs_war_date_card": "open"
+   "still_pre_contact": "never (rules 23.5.4 revised in v0.3.60, commit 38ce231)",
+   "still_post_contact": "allowed, slot avoids sheet box"
   },
-  "status": "schema + slot obstacle implemented; drawing implemented with the war level (not in Block 1)"
+  "status": "schema + slot obstacle implemented; drawing implemented with the war level (not in Block 1)",
+  "skip_state_A_when_both_strength_missing": true
  }
 }
