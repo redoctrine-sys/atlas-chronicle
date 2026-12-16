@@ -13,7 +13,7 @@ Pillow without libraqm: `smcp` is skipped (labels are upper-case, so no visible 
 ## Map style (correction, Ridho 2026-12-16): follow the final v18 map style, not the old Block 1 style
 Reference: `review-image/map-regen-1204-v18-hybrid/` (+ `map-regen-1204-v17/`, `map-regen-1204-v16/` for method/attribution) on branch `claude/map-collage-events`; commits v17 `6371119`, v18-hybrid `42c79e1`.
 * **tactical + war**: terrain symbols (trees, hills, mountains, ...) drawn by reusing the SAME symbol modules as v18 (`scripts/sym16.py`, `symbols.py`, `kit.py`, placement from DEM elevation/slope; v18-hybrid = raster base + SVG vector layer for war). No separate/new placement code in the engine.
-* **region**: follow v18 as-is (v17 removed all terrain symbols in region; softer border, wash 0.20/0.55). Whether region gets symbols is waiting for Ridho's answer.
+* **region**: follow v18 as-is (v17 removed all terrain symbols in region; softer border, wash 0.20/0.55). Decided (Ridho 2026-12-16): region has NO terrain symbols (as v17/v18).
 * **world**: locked v4 asset, no DEM, no symbols.
 * DEM = Terrarium; min tile zoom region z8, tactical z9, war z12 (visual rules 24.10). `SR_50M` only for the legacy `--legacy-compat` equivalence path (old v5 Block 1 renderer).
 * Attribution: Terrarium (Mapzen / AWS Terrain Tiles), Cliopatria, Natural Earth (public domain).
@@ -26,3 +26,7 @@ Status: not implemented in engine-block yet (legacy path = v5 wash/relief). Bloc
 * Subtitle band, rail and year chip are outside the map area / `top_y` 58, so never covered. Result per shot in `engine_report.json` -> `panel_slots`.
 * Legend (`fixes.legend_in_rail`): drawn in the right rail below the timeline entries (history cut to `legend.rail_history_max` 6 while a legend shows), above the active slot; never over a still.
 * Known gap: baked place/polity names of the region map (from the regional renderer) are not in the event boxes, so a still can cover or cut one (e.g. GENOA/ARLES in B1-03/B1-09 sample). Fix planned: export label boxes from the regional renderer and add them as obstacles.
+
+## Decisions (Ridho 2026-12-16)
+* Region: no terrain symbols. Tactical + war: symbols (v18 modules). World: locked v4.
+* Fullscreen: 6-10 s per scene (overrides 8-16 s in visual rules 3.3); max 12/episode, 0 in prolog, max 1/block, none in two consecutive blocks, ~3/act, grows from the pin in 0.8 s and returns to the pin/map, rail + subtitle stay visible; quota spent -> still panel. Still panel duration stays 8-16 s. Config `cinematography.fullscreen` (+ gate in QA).

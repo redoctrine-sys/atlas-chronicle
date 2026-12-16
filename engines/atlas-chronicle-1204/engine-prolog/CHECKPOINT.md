@@ -43,7 +43,7 @@ Proposed design once unblocked: `engine-block/block_engine.py` + `configs/blok01
 
 * Skipper verdict on r4 (relayed by Kowalski): only SFX and BGM lacking, raise slightly. r5 = r4 picture + remix: BGM volume 0.10 -> 0.14, 33 SFX cues from engine events (`audio.sfx.rules`: zoom-peta on camera moves, pin-konstantinopel row 1, marker-titik on labels, slap-panel on stills, rel-tick on row change). Two-pass loudnorm keeps -16.2 LUFS, TP -1.9 dBTP, LRA 4.6. New flag `--remix` (audio only, reuses prolog-silent.mp4). Video: `qa/video/prolog-final-r5.mp4` (r4 removed).
 
-* Style rule (Ridho correction 2026-12-16): engine-block follows final v18 map style (sym16/symbols/kit modules reused; symbols in tactical+war; region = v18 as-is, region symbols pending Ridho; world = locked v4, no DEM). Terrarium z8/z9/z12. Not implemented yet. v17 `6371119` + v18-hybrid `42c79e1` pushed to claude/map-collage-events (after rebase onto 3faddd2).
+* Style rule (Ridho correction 2026-12-16): engine-block follows final v18 map style (sym16/symbols/kit modules reused; symbols in tactical+war; region = NO symbols (Ridho decided), fullscreen 6-10 s (Ridho, overrides 8-16 s of rules 3.3; quotas unchanged); world = locked v4, no DEM). Terrarium z8/z9/z12. Not implemented yet. v17 `6371119` + v18-hybrid `42c79e1` pushed to claude/map-collage-events (after rebase onto 3faddd2).
 
 ## Block 1 (engine-block) status
 * Legacy equivalence: 0 px vs render_blok01_v5 on 29 frames incl. camera transitions.

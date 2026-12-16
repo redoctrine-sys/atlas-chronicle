@@ -379,9 +379,19 @@
    "hard_cut_allowed": [
     "act curtain",
     "climax fullscreen"
-   ]
+   ],
+   "max_per_prolog": 0,
+   "not_consecutive_blocks": true,
+   "per_act_approx": 3,
+   "rail_and_subtitle_visible": true,
+   "fallback_when_quota_spent": "still panel",
+   "decision": "Ridho 2026-12-16: 6-10 s (overrides 8-16 s in visual rules 3.3). Still panel duration stays 8-16 s."
   },
-  "source": "Kowalski/Muse advice relayed 2026-12-16; reference videos used for cinematography only"
+  "source": "Kowalski/Muse advice relayed 2026-12-16; reference videos used for cinematography only",
+  "still_panel_s": [
+   8,
+   16
+  ]
  },
  "route_style": {
   "sea": {
