@@ -1259,3 +1259,10 @@ Urutan prioritas bila berebut tempat (yang kalah tidak digambar, tidak ditumpuk)
 - Sungai taktis: hanya yang melintasi ≥3,6° tampilan (tebal bila ≥6°).
 - Sudut persegi poligon Cliopatria dihaluskan (`style.polity_smooth_deg` = 0,15°): kosmetik, bukan koreksi sejarah; koreksi sejarah lewat `style.polity_override` (menunggu trace Shepherd/Droysen).
 - **Menunggu konfirmasi Ridho:** (a) Kingdom of Arles bukan vasal Prancis, (b) tebal leader line 1,6 px (nilai prolog) atau 1 px.
+
+### 25.21 Sumber border dan lisensi (keputusan Ridho 16 Des; dicek 16 Des)
+- **Dasar:** Cliopatria (Seshat Global History Databank), snapshot per tahun (Blok 1 = 1200, +±5 tahun untuk polity yang mulai/berakhir dekat snapshot). **Koreksi tingkat duchy** dari Shepherd, *Historical Atlas* (1911) dan Droysen, *Allgemeiner historischer Handatlas* (1886): hanya tingkat duchy, terlihat di Blok 1 saja (tidak sampai county), masuk lewat `style.polity_override` di atas Cliopatria (data bisa diganti; trace belum ada, menunggu bahan).
+- **Lisensi Cliopatria:** CC BY 4.0 menurut rekaman Zenodo 13363121 (`license: cc-by-4.0`) dan artikel Scientific Data (doi 10.1038/s41597-025-04516-9). Repo GitHub tidak punya berkas LICENSE (API: `NOASSERTION`), jadi dasar hukumnya rekaman Zenodo + artikel; wajib atribusi. Peringatan penyedia: batas digambar manual dari citra peta dan pengguna menilai sendiri kecocokannya.
+- **Atribusi di video:** baris kredit peta (kaki video akhir / deskripsi): `Borders: Cliopatria (Seshat), CC BY 4.0 · Terrain: Terrarium/AWS Open Data · Coast, rivers: Natural Earth (public domain) · Font: Alegreya (OFL)`.
+- Shepherd 1911 dan Droysen 1886 berstatus domain publik (terbit sebelum 1930); trace buatan sendiri dari keduanya boleh dipakai tanpa atribusi wajib, tetap dicantumkan di credit sebagai sumber.
+- Cabang `claude/map-collage-events` / berkas `cliopatria.geojson` tidak diubah; engine membaca, tidak menyalin ulang.

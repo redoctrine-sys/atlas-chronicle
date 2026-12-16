@@ -438,7 +438,18 @@
   },
   "polity_smooth_deg": 0.15,
   "leader_width_status": "1.6 px (prolog value) - waiting Ridho confirmation of 1 px",
-  "arles_vassal_status": "Arles treated as background realm - waiting Ridho confirmation"
+  "arles_vassal_status": "Arles treated as background realm - waiting Ridho confirmation",
+  "border_source": {
+   "base": "Cliopatria (Seshat), snapshot_year 1200 +-near_year_tol",
+   "correction": "duchy level only, Block 1 only: Shepherd 1911 + Droysen 1886 via style.polity_override (traces pending)",
+   "license": {
+    "cliopatria": "CC BY 4.0 (Zenodo 13363121; Sci Data 10.1038/s41597-025-04516-9); GitHub repo has no LICENSE file",
+    "checked": "2026-12-16",
+    "attribution_required": true
+   },
+   "credit_line": "Borders: Cliopatria (Seshat), CC BY 4.0 | Terrain: Terrarium / AWS Open Data | Coast, rivers: Natural Earth (public domain) | Font: Alegreya (OFL)",
+   "doc": "25.21"
+  }
  },
  "rail": {
   "title": "1198–1203",
