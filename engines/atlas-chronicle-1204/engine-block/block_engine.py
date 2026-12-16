@@ -1070,8 +1070,9 @@ def run_gates():
         for _s in SHOTS:
             if (_s.get('route') or _s.get('routes')) and not _s.get('movement'): fails.append(f"{_s['kode']}: arrow drawn but shot is not a movement (set movement:true or remove the route)")
     if CFG.get('style',{}).get('background_realms',{}).get('region_wash_dens')==0:   # Ridho 2026-12-16: region = no wash outside the event
+        _lvl={_s['kode']:shot_level(_s) for _s in SHOTS}   # tactical keeps its own background wash (0.26): this rule is for region maps only
         for g in gate_region:   # recorded at render time (cache json); older cache entries without the key are covered by the config invariant above
-            if g.get('wash_bad'): fails.append(f"{g['shot']}: wash on non-event realms {sorted(g['wash_bad'])[:5]}")
+            if _lvl.get(g['shot'])=='region' and g.get('wash_bad'): fails.append(f"{g['shot']}: wash on non-event realms {sorted(g['wash_bad'])[:5]}")
     if not CFG.get('style',{}).get('shield',{}).get('fallback_charge'): fails.append('shield: no fallback_charge, blank city shields possible')
     for g in gate_region:
         if g.get('shield_blank'): fails.append(f"{g['shot']}: blank shield (no emblem) on {sorted(set(g['shield_blank']))}")
