@@ -1,0 +1,629 @@
+#!/usr/bin/env python3
+"""block_engine — config-driven block renderer (Atlas Chronicle 1204), refactored from perakitan-akhir/render_blok01_v5_20261215.py.
+One config per block (configs/blokNN.json) + per-shot data (data-shot/blokNN.json). Logic only here; episode data in config/data.
+
+    python block_engine.py configs/blok01.json --assets <asset_root> --out <dir> [--frames N,..] [--times s,..] [--stride N] [--sheet-frames]
+                           [--legacy-compat] [--no-video]
+--legacy-compat = every fix off (reproduces render_blok01_v5 frames)."""
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+import json, math, os, subprocess, sys, hashlib, textwrap, argparse
+import numpy as np
+ap = argparse.ArgumentParser()
+ap.add_argument('config'); ap.add_argument('--assets', default=''); ap.add_argument('--out', default='out')
+ap.add_argument('--frames', default=''); ap.add_argument('--times', default=''); ap.add_argument('--stride', type=int, default=0)
+ap.add_argument('--sheet-frames', action='store_true'); ap.add_argument('--legacy-compat', action='store_true'); ap.add_argument('--no-video', action='store_true'); ap.add_argument('--cache', default='', help='dir for per-shot region map cache (speeds up re-renders)')
+ap.add_argument('--set', action='append', default=[], help='config override a.b.c=<json>')
+args = ap.parse_args()
+CFG = json.load(open(args.config, encoding='utf8'))
+for kv in args.set:
+    k_, v_ = kv.split('=', 1); d_ = CFG
+    for part in k_.split('.')[:-1]: d_ = d_[part]
+    d_[k_.split('.')[-1]] = json.loads(v_)
+if args.legacy_compat: CFG['fixes'] = {k: False for k in CFG.get('fixes', {})}
+FIX = CFG.get('fixes', {})
+BASE = args.assets or os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+OUT = args.out; os.makedirs(OUT, exist_ok=True); ASET = OUT
+IN = CFG['inputs']
+FORMAT = json.load(open(f"{BASE}/{IN['format']}"))
+print('format:', FORMAT['format'][:60], '| rel lebar', FORMAT['rel']['geometri']['lebar_rel_px'])
+FD = f"{BASE}/{IN['fonts_dir']}"
+for fn in ('AlegreyaSans-Regular.ttf', 'AlegreyaSans-Bold.ttf', 'AlegreyaSans-Medium.ttf', 'Alegreya.ttf'): assert os.path.exists(f'{FD}/{fn}'), fn
+plan = json.load(open(f"{BASE}/{IN['shot_plan']}", encoding='utf8'))
+BLK = CFG['block']['number']
+blok = [b for b in plan['blok'] if b['blok_nomor'] == BLK][0]
+rows = blok['shots']
+def _tup(x):
+    if isinstance(x, list) and x and all(isinstance(i, (int, float)) for i in x) and len(x) in (2, 3) and False: return tuple(x)
+    return x
+def _fix_shot(s):
+    """JSON lists -> tuples where the renderer needs hashable/concatenable colours."""
+    s = dict(s)
+    s['cam'] = tuple(s['cam'])
+    s['pins'] = [(n, lo, la, tuple(c), sd) for n, lo, la, c, sd in s.get('pins', [])]
+    if 'shields' in s: s['shields'] = [(n, lo, la, (tuple(c[0]), tuple(c[1])), e) for n, lo, la, c, e in s['shields']]
+    for key in ('route',):
+        if key in s: s[key] = (s[key][0], [tuple(p) for p in s[key][1]])
+    if 'routes' in s: s['routes'] = [(k, [tuple(p) for p in w]) for k, w in s['routes']]
+    if 'gather' in s: s['gather'] = [tuple(p) for p in s['gather']]
+    return s
+_dp = f"{BASE}/{IN['data_shot']}"
+SHOTS = [_fix_shot(s) for s in json.load(open(_dp, encoding='utf8'))['shots']]
+assert len(SHOTS) == len(rows) == CFG['block']['expected_shots'], (len(SHOTS), len(rows))
+for _s, _r in zip(SHOTS, rows): assert _s['kode'] == _r['kode'], (_s['kode'], _r['kode'])
+DUR = rows[-1]['offset_lokal_dtk'] + rows[-1]['vo']['durasi_dtk'] + CFG['block'].get('tail_s', 1.2)
+print('durasi blok', DUR)
+PAPER = (238, 229, 208); LAND = (168, 184, 128); INK = (52, 40, 28); CREAM = (252, 242, 222)
+ST = CFG['style']
+SPEC = {k: tuple(v) for k, v in ST['spec'].items()}
+VE = tuple(ST['venice']); ZARA = tuple(ST['zara']); VENICE = tuple(ST['venice_xy'])
+world = Image.open(f"{BASE}/{IN['world_map']}").convert('RGB')
+
+# ---------- font & label sobek ----------
+def font(sz,bold=False,med=False):  # UI: Alegreya Sans
+    fn='AlegreyaSans-Bold.ttf' if bold else 'AlegreyaSans-Medium.ttf' if med else 'AlegreyaSans-Regular.ttf'
+    return ImageFont.truetype(f'{FD}/{fn}',int(round(sz)))
+from PIL import features as _pf
+SMCP={'features':['smcp']} if _pf.check('raqm') else {}   # labels are upper-case: smcp is a no-op; skipped when libraqm is missing
+def map_font(sz,bold=True):  # peta: Alegreya SC (smcp)
+    f=ImageFont.truetype(f'{FD}/Alegreya.ttf',int(round(sz)))
+    try: f.set_variation_by_axes([700 if bold else 400])
+    except Exception: pass
+    return f
+sys.path.insert(0,f'{BASE}/segmen-01/final-v36/builder-beku')
+from collage import paper_piece
+LABEL_PX=14.625
+def buat_label(nama,col):
+    f=map_font(LABEL_PX,True); tmp=ImageDraw.Draw(Image.new('RGBA',(10,10)))
+    tw=int(tmp.textlength(nama,font=f))
+    isi=Image.new('RGBA',(tw+20,23),(252,250,244,255)); dd=ImageDraw.Draw(isi)
+    dd.rectangle([0,0,4,23],fill=col+(255,)); dd.text((9,3),nama,font=f,fill=col+(255,),**SMCP)
+    return paper_piece(isi,seed=1204,edge=4,jag=2.6,angle=0)  # border sobek seragam
+LABELS={}
+def label(nama,col):
+    if (nama,col) not in LABELS: LABELS[(nama,col)]=buat_label(nama,col)
+    return LABELS[(nama,col)]
+SHIELD_CACHE={}
+def shield_img(c1,c2,emblem):
+    if (c1,c2,emblem) in SHIELD_CACHE: return SHIELD_CACHE[(c1,c2,emblem)]
+    S=3; w,h=34*S,42*S; im=Image.new('RGBA',(w,h),(0,0,0,0)); d=ImageDraw.Draw(im)
+    pts=[(2*S,2*S),(32*S,2*S),(32*S,20*S),(17*S,40*S),(2*S,20*S)]
+    d.polygon(pts,fill=c1+(255,),outline=INK+(255,))
+    d.polygon([(17*S,2*S),(32*S,2*S),(32*S,20*S),(17*S,40*S)],fill=c2+(255,))
+    d.line(pts+[pts[0]],fill=INK+(255,),width=2*S)
+    if emblem=='cross':
+        d.rectangle([15*S,8*S,19*S,28*S],fill=(150,20,40,255)); d.rectangle([9*S,14*S,25*S,18*S],fill=(150,20,40,255))
+    elif emblem=='crescent':
+        d.ellipse([8*S,9*S,26*S,27*S],fill=(60,110,60,255)); d.ellipse([13*S,7*S,29*S,25*S],fill=c2+(255,))
+    else: # lion disederhanakan: bintang emas (emblem generik, bukan klaim heraldik rinci)
+        cx,cy=17*S,17*S
+        star=[(cx+ (10*S if i%2==0 else 4*S)*math.cos(-math.pi/2+i*math.pi/5),
+               cy+ (10*S if i%2==0 else 4*S)*math.sin(-math.pi/2+i*math.pi/5)) for i in range(10)]
+        d.polygon(star,fill=(212,160,60,255),outline=INK+(255,))
+    r=im.resize((34,42),Image.LANCZOS); SHIELD_CACHE[(c1,c2,emblem)]=r; return r
+
+# subtitle cues <=42 kar, maks 2 baris
+CUES_CACHE={}
+def cues_for(text,dur):
+    if text in CUES_CACHE: return CUES_CACHE[text]
+    parts=[]; cur=''
+    for w in text.split():
+        if len(cur)+len(w)+1>78 and cur: parts.append(cur); cur=w
+        else: cur=(cur+' '+w).strip()
+    if cur: parts.append(cur)
+    out=[]; total=sum(len(p) for p in parts); t=0
+    for p in parts:
+        d=dur*len(p)/total; lines=textwrap.wrap(p,42)[:2]
+        out.append((t,t+d,lines)); t+=d
+    CUES_CACHE[text]=out; return out
+
+W,H,FPS=1280,720,30; MW,MH=1120,623
+def smoother(u): u=min(max(u,0),1); return u*u*u*(u*(u*6-15)+10)
+def cam_at(i,t):
+    """dua fase: pan dulu (0-40% transisi), lalu zoom berjangkar (40-100%)."""
+    cur=SHOTS[i]['cam']
+    if i==0:
+        u=smoother(t/2.4); return (cur[0],cur[1],cur[2]*(1.25-0.25*u))
+    prev=SHOTS[i-1]['cam']; lt=t-rows[i]['offset_lokal_dtk']
+    if lt>=2.4: return cur
+    pan=smoother(lt/0.96) if lt<0.96 else 1.0
+    zoom=smoother((lt-0.96)/1.44) if lt>0.96 else 0.0
+    lon=prev[0]+(cur[0]-prev[0])*pan; lat=prev[1]+(cur[1]-prev[1])*pan
+    vw=math.exp(math.log(prev[2])+(math.log(cur[2])-math.log(prev[2]))*zoom)
+    return (lon,lat,vw)
+def shot_at(t):
+    i=0
+    for j,r in enumerate(rows):
+        if t>=r['offset_lokal_dtk']: i=j
+    return i
+def to_screen(lon,lat,cam):
+    clon,clat,vw=cam; vh=vw*MH/MW/math.cos(math.radians(40))*1.0
+    # vw = lebar derajat lon; tinggi derajat lat = vw*(MH/MW)/cos40? px/deg lon=PPD*cos, lat=PPD
+    vh=vw*math.cos(math.radians(40))*MH/MW
+    x=(lon-(clon-vw/2))/vw*MW; y=((clat+vh/2)-lat)/vh*MH
+    return x,y
+def map_crop(variant_img,cam):
+    clon,clat,vw=cam; vh=vw*math.cos(math.radians(40))*MH/MW
+    x0,y0=XY(clon-vw/2,clat+vh/2); x1,y1=XY(clon+vw/2,clat-vh/2)
+    # jepit ke kanvas dengan geser
+    dx=min(max(0,-x0),max(0,CW-x1)) if x0<0 else -min(0,CW-x1)
+    dy=min(max(0,-y0),max(0,CH-y1)) if y0<0 else -min(0,CH-y1)
+    box=(x0+dx,y0+dy,x1+dx,y1+dy)
+    return variant_img.crop([int(v) for v in box]).resize((MW,MH),Image.BILINEAR),(dx,dy,vw,vh)
+def screen_xy(lon,lat,cam,shift):
+    dx,dy,vw,vh=shift; clon,clat,_=cam
+    x,y=XY(lon,lat); x0,y0=XY(clon-vw/2,clat+vh/2)
+    return ((x-(x0+dx))/(vw*PPD*math.cos(math.radians(40)))*MW,
+            (y-(y0+dy))/(vh*PPD)*MH)
+
+def draw_route(d,pts,cam,shift,prog,color,dashed=False,width=7):
+    sp=[screen_xy(lon,lat,cam,shift) for lon,lat in pts]
+    # Catmull-Rom halus
+    ext=[sp[0]]+sp+[sp[-1]]; fine=[]
+    for i in range(len(ext)-3):
+        p0,p1,p2,p3=ext[i:i+4]
+        for j in range(32):
+            u=j/32; u2,u3=u*u,u*u*u
+            fine.append(tuple(0.5*((2*p1[k])+(-p0[k]+p2[k])*u+(2*p0[k]-5*p1[k]+4*p2[k]-p3[k])*u2+(-p0[k]+3*p1[k]-3*p2[k]+p3[k])*u3) for k in (0,1)))
+    fine.append(sp[-1])
+    n=max(2,int(len(fine)*prog)); seg=fine[:n]
+    # pita solid meruncing: lingkaran rapat sepanjang jalur (tanpa titik/putus)
+    # garis titik: tebal 4px, dash 14, gap 10, jalan 350px/dtk
+    off=(CUR.get('lt',0)*350)%24; acc=0.0
+    for (x1,y1),(x2,y2) in zip(seg,seg[1:]):
+        ln=math.hypot(x2-x1,y2-y1); pos=(acc+off)%24
+        if pos<14:
+            d.line([x1,y1,x2,y2],fill=(244,236,216,235),width=7)
+            d.line([x1,y1,x2,y2],fill=color+(255,),width=4)
+        acc+=ln
+    if prog>0.03 and len(seg)>4:
+        ex,ey=seg[-1]; px,py=seg[-min(8,len(seg))]; ang=math.atan2(ey-py,ex-px)
+        for wd,col,sc in [(width+5,(244,236,216,235),1.18),(width+2,INK+(235,),1.08),(width,color+(255,),1.0)]:
+            L=28*sc; Wd=14*sc
+            tip=(ex+math.cos(ang)*L*0.55,ey+math.sin(ang)*L*0.55)
+            lft=(ex+math.cos(ang+2.55)*Wd,ey+math.sin(ang+2.55)*Wd)
+            rgt=(ex+math.cos(ang-2.55)*Wd,ey+math.sin(ang-2.55)*Wd)
+            back=(ex-math.cos(ang)*L*0.30,ey-math.sin(ang)*L*0.30)
+            d.polygon([tip,lft,back,rgt],fill=col)
+    return seg[-1] if seg else None
+
+RAIL=CFG['rail']
+REL_NAMES=RAIL['names'] if RAIL.get('names') else [ (sh.get('caption') or (sh['pins'][0][0].title() if sh.get('pins') else rows[i]['tahun_layar'])) for i,sh in enumerate(SHOTS)]
+stills={}; PANEL_CACHE={}
+for i,r in enumerate(rows):
+    if SHOTS[i].get('panel')=='still' and r['still'].get('file'):
+        import glob as _g
+        _hit=sorted(_g.glob(f"{BASE}/{IN.get('still_dir','still')}/{r['kode']}.*")) or [f"{BASE}/{r['still']['file']}"]
+        stills[i]=Image.open(_hit[0]).convert('RGB')
+
+BORDER_PAPER=(110,92,72); PAPER_FILL=(246,239,222)
+def torn_rect(frame,x,y,w,h,fill=PAPER_FILL,width=2):  # border kertas satu gaya 2px sudut~6
+    """Border kertas sobek satu gaya: warna/ketebalan/amplitudo sama di semua elemen."""
+    ov=Image.new('RGBA',frame.size,(0,0,0,0)); d=ImageDraw.Draw(ov)
+    pts=[]; step=14
+    import random as _r; rng=_r.Random(1204)
+    for xx in range(x,x+w,step): pts.append((xx,y+rng.uniform(-2,2)))
+    for yy in range(y,y+h,step): pts.append((x+w+rng.uniform(-2,2),yy))
+    for xx in range(x+w,x,-step): pts.append((xx,y+h+rng.uniform(-2,2)))
+    for yy in range(y+h,y,-step): pts.append((x+rng.uniform(-2,2),yy))
+    d.polygon([(px+3,py+4) for px,py in pts],fill=(60,45,30,90))  # bayangan kertas sobek, TANPA garis border (Skipper 2026-12-15)
+    if fill: d.polygon(pts,fill=fill+(245,))
+    frame.paste(Image.alpha_composite(frame.convert('RGBA'),ov).convert('RGB'),(0,0))
+    return ImageDraw.Draw(frame,'RGBA')
+def paste_fade(frame,img,x,y,alpha,scale=1.0):
+    if alpha<=0: return
+    im=img.convert('RGBA')
+    if abs(scale-1)>0.01:
+        im=im.resize((max(1,int(im.width*scale)),max(1,int(im.height*scale))),Image.LANCZOS)
+        x-= (im.width-img.width)//2; y-=(im.height-img.height)//2
+    if alpha<1:
+        a=im.getchannel('A').point(lambda v:int(v*alpha)); im.putalpha(a)
+    frame.paste(im,(int(x),int(y)),im)
+def ease_in(lt,delay=0.0,dur=0.6):
+    return smoother(min(max((lt-delay)/dur,0),1))
+def draw_card(frame,kind,prog):
+    d=ImageDraw.Draw(frame,'RGBA')
+    x,y,w,h=28,118,470,300
+    d=torn_rect(frame,x,y,w,h)
+    tx=x+26; ty=y+22
+    def T(s,sz,bold=False,col=INK,dy=34):
+        nonlocal ty; d.text((tx,ty),s,font=font(sz,bold),fill=col+(255,)); ty+=dy
+    if kind=='noships':
+        T('The crusade, 1200–1201',20,True); T('Ships:  none',30,True,(150,20,40),44); T('Money to hire them:  none',24,False,INK,40)
+        T('An army with a target —',19); T('and no way to reach it.',19)
+    elif kind=='contract':
+        T('The Venice contract, 1201',20,True)
+        T('33,500 men',32,True,VE,46); T('4,500 horses',32,True,VE,46)
+        T('Price: 85,000 silver marks',25,True,INK,40); T('Fixed — however many came.',19)
+    elif kind=='arrived':
+        T('Venice, summer 1202',20,True)
+        T('Promised: 33,500',21,False,INK,34)
+        d.rectangle([tx,ty,tx+400,ty+26],fill=(200,190,170,255))
+        d.rectangle([tx,ty,tx+400*prog,ty+26],fill=(150,145,135,255)); ty+=40
+        T('Arrived: 12,000',26,True,(150,20,40),40)
+        d.rectangle([tx,ty,tx+400*12000/33500*prog,ty+26],fill=VE+(255,)); ty+=44
+        T('The ships were ready. The men were not there.',17)
+    elif kind=='debt':
+        T('85,000 silver marks',24,True)
+        d.rectangle([tx,ty+6,tx+400,ty+40],outline=INK+(255,),width=2)
+        d.rectangle([tx,ty+6,tx+400*0.52*prog,ty+40],fill=(90,140,90,255))
+        d.rectangle([tx+400*0.52*prog,ty+6,tx+400*prog,ty+40],fill=(150,20,40,255)); ty+=58
+        T('Paid: little more than half',20,False,(60,110,60),34)
+        T('The rest: DEBT',26,True,(150,20,40),40)
+
+
+# ===== v3: REGION MAP TERKUNCI basis-v5 per shot (vonis Skipper) =====
+# Bukan basis dunia dizoom: pipeline render_region_basis_v5_20261214 /
+# render_peta_regional_uji90 (wash cat-air persis v5, relief RUG, paper_grade),
+# densitas region event .38 / latar .16 / vasal .08, semua area berwarna,
+# arsir vasal/sengketa, label wilayah, kota penting. Dunia hanya shot penutup.
+sys.path.insert(0,f'{BASE}/peta/regional')
+import render_peta_regional_uji90 as R
+from scipy import ndimage as _ndi
+R.W,R.H=1680,945
+SHORT=dict(ST['short'])   # None = no label (polity not labelled on the map)
+def short_name(n):
+    if n in SHORT: return SHORT[n]
+    for pre in ("Giudicato of ","Kingdom of ","County of ","Duchy of ","Empire of ","Sultanate of ","Republic of ","Principality of "):
+        if n.startswith(pre): n=n[len(pre):]
+    return n.upper()
+# Cliopatria snapshot per shot year (config block.snapshot_year pins one year for every shot, e.g. 1200 for Block 1)
+_CLIO_RAW = [(_ft['properties'], _ft['geometry']) for _ft in json.load(open(f"{BASE}/{IN['cliopatria']}"))['features']
+             if _ft['properties'].get('Type') == 'POLITY' and not _ft['properties']['Name'].startswith('(')]
+_CLIO_CACHE = {}; _CLIO_GEO = {}
+def clio_for(year):
+    if year in _CLIO_CACHE: return _CLIO_CACHE[year]
+    out = []
+    for _p, _g in _CLIO_RAW:
+        if not (_p['FromYear'] <= year <= _p['ToYear']): continue
+        if SHORT.get(_p['Name'], 'x') is None: continue
+        key = id(_g)
+        if key not in _CLIO_GEO:
+            _polys = _g['coordinates'] if _g['type'] == 'MultiPolygon' else [_g['coordinates']]
+            _polys = [[np.asarray(r, float) for r in poly] for poly in _polys]; _pts = np.vstack([poly[0] for poly in _polys])
+            _CLIO_GEO[key] = (_polys, (_pts[:, 0].min(), _pts[:, 1].min(), _pts[:, 0].max(), _pts[:, 1].max()))
+        out.append((_p['Name'],) + _CLIO_GEO[key])
+    _CLIO_CACHE[year] = out; print('cliopatria', year, 'polity', len(out), flush=True); return out
+def shot_year(si):
+    import re as _re
+    return CFG['block'].get('snapshot_year') or int(_re.search(r'\d{4}', rows[si]['tahun_layar']).group(0))
+PALETTE=[tuple(c) for c in ST['hash_palette']]
+def polity_col(name):
+    if name in SPEC: return SPEC[name]
+    if name=='Holy Roman Empire': return (176,138,72)
+    h=int(hashlib.md5(name.encode()).hexdigest()[:6],16); return PALETTE[h%len(PALETTE)]
+VASAL=set(ST['vasal'])
+VASAL_TUAN={k:tuple(v) for k,v in ST['vasal_tuan'].items()}  # same colour as the lord, low opacity, not hatched
+CITIES=[tuple(c) for c in ST['cities']]
+def fast_land(fr,bbox):
+    im=Image.new('L',(R.W,R.H),0); d=ImageDraw.Draw(im)
+    for ring in R.LAND_RINGS:
+        if ring[:,0].max()<bbox[0] or ring[:,0].min()>bbox[2] or ring[:,1].max()<bbox[1] or ring[:,1].min()>bbox[3]: continue
+        pts=fr.proj(ring[:,0],ring[:,1])
+        if len(pts)>=3: d.polygon(pts.ravel().tolist(),fill=255)
+    return np.asarray(im)>0
+def fast_mask(fr,polys):
+    im=Image.new('L',(R.W,R.H),0); d=ImageDraw.Draw(im)
+    for poly in polys:
+        pts=fr.proj(poly[0][:,0],poly[0][:,1])
+        if len(pts)>=3: d.polygon(pts.ravel().tolist(),fill=255)
+        for hole in poly[1:]:
+            hp=fr.proj(hole[:,0],hole[:,1])
+            if len(hp)>=3: d.polygon(hp.ravel().tolist(),fill=0)
+    return np.asarray(im)>0
+FRAMES=[]; variants=[]; gate_region=[]
+import hashlib as _hl
+def _cache_key(si):
+    src = open(os.path.join(BASE, IN['regional_module'] if IN.get('regional_module') else 'peta/regional/render_peta_regional_uji90.py'), 'rb').read() if True else b''
+    return _hl.md5(json.dumps([SHOTS[si], shot_year(si), R.W, R.H, 'v1'], sort_keys=True, default=str).encode() + src).hexdigest()[:16]
+for si,s in enumerate(SHOTS):
+    if args.cache and not s.get('world'):
+        _cp = os.path.join(args.cache, 'blok%02d_%02d_%s' % (BLK, si, _cache_key(si)))
+        if os.path.exists(_cp + '.png'):
+            variants.append(Image.open(_cp + '.png').convert('RGB')); gate_region.append(json.load(open(_cp + '.json'))); FRAMES.append(None); print('cache hit', rows[si]['kode'], flush=True)
+            clon, clat, vwdeg = s['cam']; FRAMES[-1] = R.Frame(clon, clat, vwdeg * 111.32 * math.cos(math.radians(clat))); continue
+    CLIO_S=clio_for(shot_year(si))
+    clon,clat,vwdeg=s['cam']
+    width_km=vwdeg*111.32*math.cos(math.radians(clat))
+    fr=R.Frame(clon,clat,width_km); FRAMES.append(fr)
+    if s.get('world'):
+        variants.append(world.resize((MW,MH),Image.LANCZOS)); continue
+    bbox=R.frame_bbox(fr,pad_deg=1.0); land=fast_land(fr,bbox)
+    masks={}
+    for name,polys,bb in CLIO_S:
+        if bb[2]<bbox[0] or bb[0]>bbox[2] or bb[3]<bbox[1] or bb[1]>bbox[3]: continue
+        m=fast_mask(fr,polys)&land
+        if m.sum()>=30: masks[name]=m
+    a_land,e_land=R.wash(land.astype(np.float32),1204+si,R.LAND_DENS)
+    Srel,RUG=R.relief(fr,a_land)
+    k=(0.55*RUG)[...,None]
+    land_col=np.asarray(R.LAND_WASH,np.float32)*(1-k)+np.asarray(R.MOUNT_COL,np.float32)*k
+    arr=np.empty((R.H,R.W,3),np.float32); arr[:]=R.PAPER
+    arr=R.lay(arr,a_land,e_land,land_col,R.EDGE_DARK_LAND)
+    ev_any=np.zeros((R.H,R.W),np.float32); covered=np.zeros((R.H,R.W),bool)
+    act=set(s.get('act',[])); grey=set(s.get('grey',()))
+    for name,m in sorted(masks.items(),key=lambda kv:-kv[1].sum()):
+        if name=='Holy Roman Empire': dens,col=0.34,(176,138,72)
+        elif name in grey: dens,col=0.30,(120,118,112)
+        elif name in VASAL: dens,col=(0.20 if name in act else 0.10),VASAL_TUAN[name]
+        elif name in act: dens,col=0.38,polity_col(name)
+        else: dens,col=0.16,polity_col(name)
+        a,e=R.wash(m.astype(np.float32),2000+si*37+(sum(name.encode())%500),dens)
+        a=np.where(m,a,0).astype(np.float32); e=np.where(m,e,0).astype(np.float32)
+        arr=R.lay(arr,a,e,col,R.EDGE_DARK_EVENT)
+        ev_any=np.clip(ev_any+a,0,1); covered|=m
+    sisa=land&~covered
+    cov=float((land&covered).sum()/max(land.sum(),1)*100)
+    if sisa.sum()>0:
+        a,e=R.wash(sisa.astype(np.float32),2900+si,0.20)
+        a=np.where(sisa,a,0).astype(np.float32); e=np.where(sisa,e,0).astype(np.float32)
+        arr=R.lay(arr,a,e,(150,140,110),R.EDGE_DARK_EVENT)
+    # arsir vasal + sengketa
+    yy,xx=np.mgrid[0:R.H,0:R.W]; diag=((xx+yy)%21)<4
+    hatch_names=[]  # vasal bukan otomatis arsir; arsir hanya tanah sengketa (Syria/Zara di bawah)
+    for name in hatch_names:
+        col=np.asarray(polity_col(name),np.float32); m=masks[name]&diag
+        arr[m]=arr[m]*0.55+col*0.45
+    if s.get('hatch')=='syria' and 'Ayyubid Sultanate' in masks:
+        m=masks['Ayyubid Sultanate'].copy()
+        m[:int(fr.p1(0,38)[1]),:]=False; m[int(fr.p1(0,31.8)[1]):,:]=False
+        mm=m&diag; col=np.asarray((120,70,20),np.float32)
+        arr[mm]=arr[mm]*0.45+col*0.55
+    if s.get('zara'):
+        zx,zy=fr.p1(*ZARA); zm=Image.new('L',(R.W,R.H),0)
+        ImageDraw.Draw(zm).ellipse([zx-16,zy-16,zx+16,zy+16],fill=255)
+        m=(np.asarray(zm)>0)&land
+        col=np.asarray((158,44,52) if s['zara']=='hungary' else (190,84,44),np.float32)
+        arr[m]=arr[m]*0.45+col*0.55
+        if s['zara']=='hungary':
+            mm=m&diag; arr[mm]=arr[mm]*0.5+np.asarray(CREAM,np.float32)*0.5
+    RELIEF_REGION=12  # bertingkat Skipper: region 10-14, taktis 14-18, war 18-22 (satu relief ala war)
+    arr=arr*(1+(RELIEF_REGION/150)*Srel*(a_land*(1-0.5*ev_any)))[...,None]
+    dist=_ndi.distance_transform_edt(~land)
+    for d0,alpha in ((8,0.30),(17,0.16)):
+        line=np.clip(1-np.abs(dist-d0)/2.5,0,1)*alpha
+        arr=R.lay(arr,line.astype(np.float32),np.zeros_like(line,np.float32),R.WATER_COL,0.0)
+    arr=R.paper_grade(arr,1204+si)
+    img=Image.fromarray(np.clip(arr,0,255).astype(np.uint8)).convert('RGBA')
+    d=ImageDraw.Draw(img,'RGBA')
+    # border polity tipis + pantai
+    for name,polys,bb in CLIO_S:
+        if name not in masks: continue
+        for poly in polys:
+            pts=fr.proj(poly[0][:,0],poly[0][:,1])
+            if len(pts)>=3: d.line([tuple(p) for p in pts]+[tuple(pts[0])],fill=R.BORDER+(105,),width=1,joint='curve')
+    for ring in R.LAND_RINGS:
+        if ring[:,0].max()<bbox[0] or ring[:,0].min()>bbox[2] or ring[:,1].max()<bbox[1] or ring[:,1].min()>bbox[3]: continue
+        pts=fr.proj(ring[:,0],ring[:,1])
+        if len(pts)>=3: d.line([tuple(p) for p in pts]+[tuple(pts[0])],fill=R.COAST+(215,),width=2,joint='curve')
+    # label wilayah (terbesar dulu, maks 10) serif renggang halo
+    placed=[]
+    for name,m in sorted(masks.items(),key=lambda kv:-kv[1].sum())[:14]:
+        if len(placed)>=10: break
+        ys,xs=np.nonzero(m)
+        if len(xs)<2500: continue
+        cx,cy=float(np.median(xs)),float(np.median(ys))
+        if not (60<cx<R.W-60 and 40<cy<R.H-40): continue
+        if any(abs(cx-px)<170 and abs(cy-py)<52 for px,py in placed): continue
+        txt=short_name(name)
+        if txt in {p[0] for p in s.get('pins',[])}: continue  # label dasar sembunyi saat tag muncul
+        px=30  # =20px layar, seragam
+        f=R.font(px,'serif-bold')
+        R.spaced_text(d,cx,cy,txt,f,(52,40,28,205),2)
+        placed.append((cx,cy))
+    # kota penting dalam frame
+    for nama,lon,lat in CITIES:
+        if nama in {p[0] for p in s.get('pins',[])}: continue  # label dasar sembunyi saat tag muncul
+        x,y=fr.p1(lon,lat)
+        if 30<x<R.W-120 and 30<y<R.H-30:
+            d.ellipse([x-6,y-6,x+6,y+6],fill=(246,238,218,255),outline=(52,40,28,255),width=2)
+            f=R.font(22,'serif-bold')  # 14,625px layar
+            d.text((x+11,y-13),nama,font=f,fill=(52,40,28,225),stroke_width=3,stroke_fill=(244,236,216,220))
+    variants.append(img.convert('RGB'))
+    _store=True
+    gate_region.append({'shot':rows[si]['kode'],'lebar_km':round(width_km),'polity':len(masks),
+                        'cakupan_darat_pct':round(cov,1),'sisa_netral_pct':round(100-cov,1),
+                        'label_wilayah':len(placed),'arsir':hatch_names})
+    if args.cache:
+        os.makedirs(args.cache, exist_ok=True); variants[-1].save(_cp + '.png'); json.dump(gate_region[-1], open(_cp + '.json', 'w'))
+    print('region terkunci',rows[si]['kode'],'lebar_km',round(width_km),'polity',len(masks),'cakupan',round(cov,1),flush=True)
+json.dump(gate_region,open(f'{ASET}/gate-region-terkunci-blok%02d.json'%BLK,'w'),indent=1)
+CUR={'si':0,'lt':99}
+def map_crop(si):
+    return variants[si].resize((MW,MH),Image.LANCZOS),si
+def _xy(fr,lon,lat):
+    x,y=fr.p1(lon,lat); return x/R.W*MW,y/R.H*MH
+def screen_xy(lon,lat,cam,shift):
+    si=shift; x,y=_xy(FRAMES[si],lon,lat)
+    if si>0 and CUR['lt']<1.6 and not SHOTS[si].get('world'):
+        px,py=_xy(FRAMES[si-1],lon,lat); u=smoother(CUR['lt']/1.6)
+        return px+(x-px)*u,py+(y-py)*u
+    return x,y
+
+N=int(round(DUR*FPS)); sheet_idx={int((r['offset_lokal_dtk']+r['vo']['durasi_dtk']*0.62)*FPS):r['kode'] for r in rows}
+sheet=[]
+sel=set()
+if args.frames: sel|={int(x) for x in args.frames.split(',') if x}
+if args.times: sel|={int(round(float(x)*FPS)) for x in args.times.split(',') if x}
+if args.stride: sel|=set(range(0,N,args.stride))
+if args.sheet_frames: sel|=set(sheet_idx)
+proc=None; silent=os.path.join(OUT,'blok%02d-silent.mp4'%BLK)
+if not sel and not args.no_video:
+    proc=subprocess.Popen(['ffmpeg','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-',
+     '-an','-c:v','libx264','-pix_fmt','yuv420p','-crf','17','-preset','veryfast',silent],stdin=subprocess.PIPE,stderr=subprocess.DEVNULL)
+_times=sorted(sel) if sel else range(N)
+for i in _times:
+    t=i/FPS; si=shot_at(t); s=SHOTS[si]; lt=t-rows[si]['offset_lokal_dtk']; CUR['si']=si; CUR['lt']=lt
+    cam=cam_at(si,t)
+    frame=Image.new('RGB',(W,H),(43,36,29))
+    if s.get('world'):
+        mp=world.resize((MW,MH),Image.LANCZOS); shift=(0,0,1,1)
+        # blend dari taktis Zara ke dunia 2,4 dtk
+        if lt<1.6:
+            prev,_=map_crop(si-1)
+            mp=Image.blend(prev,mp,smoother(lt/1.6))
+        frame.paste(mp,(0,0)); d=ImageDraw.Draw(frame,'RGBA')
+        # Zara berwarna, Mesir gelap: titik + label di posisi Robinson kasar
+        for nama,lon,lat,col,side in s['pins']:
+            # aproksimasi Robinson dari prolog proj diskala MW/MH
+            RX=[1,.9986,.9954,.99,.9822,.973,.96,.9427,.9216,.8962,.8679,.835,.7986,.7597,.7186,.6732,.6213,.5722,.5322]
+            RY=[0,.062,.124,.186,.248,.31,.372,.434,.4958,.5571,.6176,.6769,.7346,.7903,.8435,.8936,.9394,.9761,1]
+            a=abs(lat); ii=min(int(a//5),17); f=(a-ii*5)/5
+            rx=RX[ii]*(1-f)+RX[ii+1]*f; ry=RY[ii]*(1-f)+RY[ii+1]*f
+            px=MW/2+0.8487*math.radians(lon)*rx*(MW/(2*0.8487*math.pi))*1.02
+            py=MH/2-1.3523*ry*(MH/(2*1.3523))*0.92
+            d.ellipse([px-7,py-7,px+7,py+7],fill=col+(255,),outline=CREAM+(255,),width=2)
+            lab=label(nama,col); frame.paste(lab,(int(px+14),int(py-11)),lab)
+        d=ImageDraw.Draw(frame,'RGBA')
+    else:
+        mp,shift=map_crop(si)
+        # drift sangat pelan dalam shot (<=1,5%, tidak dihitung gerakan)
+        _du=min(lt/max(rows[si]['vo']['durasi_dtk'],1),1); _sc=1.015-0.015*_du
+        _cw,_ch=int(MW/_sc),int(MH/_sc)
+        mp=mp.crop(((MW-_cw)//2,(MH-_ch)//2,(MW+_cw)//2,(MH+_ch)//2)).resize((MW,MH),Image.BILINEAR)
+        if si>0 and lt<1.6 and not SHOTS[si-1].get('world'):
+            prev,_=map_crop(si-1); u=smoother(lt/1.6)
+            pc,cc=SHOTS[si-1]['cam'],s['cam']
+            # skala prev relatif cur + geser pusat (derajat -> px layar cur)
+            k=(pc[2]/cc[2])**u  # >1 bila zoom masuk: prev membesar menuju cur
+            dx=(pc[0]-cc[0])/cc[2]*MW*u; dy=-(pc[1]-cc[1])/(cc[2]*math.cos(math.radians(40))*MH/MW)*MH*u
+            # affine inverse: layar -> prev
+            a=1/k; cx0,cy0=MW/2,MH/2
+            warped=prev.transform((MW,MH),Image.AFFINE,
+                (a,0,cx0-a*(cx0+dx),0,a,cy0-a*(cy0+dy)),resample=Image.BILINEAR,fillcolor=(238,229,208))
+            mp=Image.blend(warped,mp,smoother(min(max((lt-1.2)/0.4,0),1)))
+        frame.paste(mp,(0,0)); d=ImageDraw.Draw(frame,'RGBA')
+        # rute
+        if s.get('route'):
+            kind,pts=s['route']
+            prog=smoother(min(max((lt-0.6)/3.2,0),1)) if kind=='sea' and si in (13,16) else smoother(min(max((lt-0.4)/2.6,0),1))
+            if si==16: prog=smoother(min(max((lt-0.2)/2.2,0),1))
+            col=VE if kind=='sea' else (160,50,40) if kind=='call' else (150,60,50)
+            draw_route(d,pts,cam,shift,prog,col,dashed=False,width=7 if kind=='sea' else 6)
+            if kind=='plan':
+                ex,ey=screen_xy(24,33.6,cam,shift)
+                lab=label('PLAN: STRIKE EGYPT',(150,60,50)); frame.paste(lab,(int(ex),int(ey)),lab); d=ImageDraw.Draw(frame,'RGBA')
+        if s.get('gather'):
+            cx,cy=screen_xy(4.3,48.7,cam,shift)
+            for k,(lon,lat) in enumerate(s['gather']):
+                gx,gy=screen_xy(lon,lat,cam,shift); u=smoother(min(max((lt-0.4-k*0.35)/1.4,0),1))
+                x=gx+(cx-gx)*u*0.75; y=gy+(cy-gy)*u*0.75
+                d.ellipse([x-6,y-6,x+6,y+6],fill=(150,20,40,255),outline=CREAM+(255,),width=2)
+        if s.get('cogs'):
+            for k,(lon,lat) in enumerate([(12.05,45.28),(12.55,45.30),(12.30,45.18)]):
+                x,y=screen_xy(lon,lat,cam,shift)
+                d.polygon([(x-16,y+8),(x+16,y+8),(x+10,y+16),(x-10,y+16)],fill=(110,80,50,255),outline=INK+(255,))
+                d.line([x,y+8,x,y-20],fill=INK+(255,),width=3)
+                d.polygon([(x,y-20),(x+15,y-8),(x,y-2)],fill=CREAM+(255,),outline=INK+(255,))
+        if s.get('siege'):
+            zx,zy=screen_xy(*ZARA,cam,shift)
+            if lt>1.8:  # kepungan setengah lingkar dari laut (barat)
+                d.arc([zx-58,zy-58,zx+58,zy+58],start=95,end=265,fill=(150,20,40,255),width=7)
+            if lt>3.4:  # X kontak saat fell
+                r=17; d.line([zx-r,zy-r,zx+r,zy+r],fill=(200,25,35,255),width=8)
+                d.line([zx-r,zy+r,zx+r,zy-r],fill=(200,25,35,255),width=8)
+        if s.get('forbid'):
+            rx,ry=screen_xy(12.49,41.89,cam,shift)
+            if lt>5.5:
+                d.ellipse([rx-20,ry-20,rx+20,ry+20],outline=(200,25,35,255),width=6)
+                d.line([rx-14,ry+14,rx+14,ry-14],fill=(200,25,35,255),width=6)
+        # perisai + nama menempel
+        for _k,(nama,lon,lat,(c1,c2),emb) in enumerate(s.get('shields',[])):
+            x,y=screen_xy(lon,lat,cam,shift)
+            if -40<x<MW+40 and -40<y<MH:
+                u=ease_in(lt,0.1*_k,0.35)*(1-ease_in(lt,rows[si]['vo']['durasi_dtk']-0.25,0.25)); sh=shield_img(c1,c2,emb)
+                paste_fade(frame,sh,x-17,y-21,u,0.7+0.3*u)
+                d=ImageDraw.Draw(frame,'RGBA'); f=font(12,True); tw=d.textlength(nama,font=f)
+                if u>0:
+                    d=torn_rect(frame,int(x-tw/2-5),int(y+22),int(tw+10),18)
+                    d.text((x-tw/2,y+24),nama,font=f,fill=INK+(int(255*u),))
+        # pin + label sobek di samping pin (tidak menutupi lokasi)
+        for nama,lon,lat,col,side in s.get('pins',[]):
+            x,y=screen_xy(lon,lat,cam,shift)
+            if not (-60<x<MW+20 and -20<y<MH): continue
+            u=ease_in(lt,0,0.35)*(1-ease_in(lt,rows[si]['vo']['durasi_dtk']-0.25,0.25)); r=(11+5*math.sin(min(lt*2.6,math.pi)) if lt<1.4 else 11)*(0.7+0.3*u)
+            d.ellipse([x-r,y-r,x+r,y+r],outline=(255,240,200,int(255*u)),width=3)
+            d.ellipse([x-5,y-5,x+5,y+5],fill=col+(int(255*u),),outline=CREAM+(int(255*u),),width=2)
+            lab=label(nama,col)
+            lx=int(x+r+12) if side=='r' else int(x-r-12-lab.width)
+            lx=min(max(lx,4),MW-lab.width-4); ly=int(min(max(y-lab.height/2,4),MH-lab.height-4))
+            paste_fade(frame,lab,lx,ly,u,0.85+0.15*u); d=ImageDraw.Draw(frame,'RGBA')
+    # panel still / kartu fakta
+    if si in stills and s.get('pins'):
+        # marker aktif ke (979,311): geser area peta (pin ikut), panel kiri 830x467
+        _n,_lon,_lat,_c,_side=s['pins'][0]
+        _x,_y=screen_xy(_lon,_lat,cam,shift) if not s.get('world') else (979,311)
+        _dx,_dy=int(round(979-_x)),int(round(311-_y))
+        _dx=max(-420,min(420,_dx)); _dy=max(-220,min(220,_dy))
+        _u=ease_in(lt,0,1.2)
+        _dx=int(round(_dx*_u)); _dy=int(round(_dy*_u))
+        _map=np.asarray(frame.crop((0,0,MW,MH)))
+        _pad=np.pad(_map,((1250,1250),(1250,1250),(0,0)),mode='constant',constant_values=((238,238),(229,229),(208,208)))
+        _bg=Image.fromarray(_pad[1250-_dy:1250-_dy+MH,1250-_dx:1250-_dx+MW])
+        frame.paste(_bg,(0,0)); d=ImageDraw.Draw(frame,'RGBA')
+    if si in stills:
+        im=stills[si]; pw,ph=640,360; px,py=24,78
+        u=min(lt/rows[si]['vo']['durasi_dtk'],1); sc=1.03+0.03*u
+        key=(si,int(u*20))
+        if key not in PANEL_CACHE:
+            cw,ch=int(im.width/sc),int(im.height/sc)
+            PANEL_CACHE[key]=im.crop(((im.width-cw)//2,(im.height-ch)//2,(im.width+cw)//2,(im.height+ch)//2)).resize((pw,ph),Image.BILINEAR)
+        crop=PANEL_CACHE[key].copy()
+        fade=ease_in(lt,1.2,0.6)
+        if fade<1: crop=Image.blend(frame.crop((px,py,px+pw,py+ph)),crop,fade)
+        d=torn_rect(frame,px-10,py-10,pw+20,ph+20,fill=(246,239,222))  # mat kertas sobek di belakang still
+        frame.paste(crop,(px,py)); d=ImageDraw.Draw(frame,'RGBA')
+        cap=s.get('caption','')
+        d.rectangle([px,py+ph-38,px+pw,py+ph],fill=(38,30,22,215))
+        d.text((px+14,py+ph-30),cap,font=font(17,True),fill=CREAM+(255,))
+        d.text((px+12,py+10),'AI generated',font=font(22,True),fill=(255,246,220,255),
+               stroke_width=2,stroke_fill=(40,30,20,255))
+    if s.get('card'):
+        _cf=frame.copy(); draw_card(_cf,s['card'],smoother(min(max((lt-0.5)/2.2,0),1)))
+        frame.paste(Image.blend(frame,_cf,ease_in(lt,0,0.6)),(0,0)); d=ImageDraw.Draw(frame,'RGBA')
+    # legenda maks 3, hanya shot kemunculan simbol
+    if s.get('legend'):
+        lx,ly=(700 if si in stills else 18),MH-24-26*len(s['legend'])  # legenda tidak tertutup still 640x360
+        d=torn_rect(frame,lx-6,ly-6,306,MH-14-(ly-6))
+        for k,txt in enumerate(s['legend']):
+            d.text((lx+6,ly+k*26),txt,font=font(15),fill=INK+(255,))
+    # tahun layar kiri atas
+    yr=rows[si]['tahun_layar']; f=font(20,True); tw=d.textlength(yr,font=f)
+    d=torn_rect(frame,16,14,int(tw+28),38,fill=(74,63,50))
+    d.text((30,21),yr,font=f,fill=CREAM+(255,))
+    # rel kanan 160 (v6.5)
+    d.rectangle([MW,0,W,MH],fill=(84,74,62,255))
+    d.rectangle([MW,0,W,54],fill=(178,74,32,255))
+    d.text((MW+12,7),RAIL['title'],font=font(14,True),fill=CREAM+(255,))
+    d.text((MW+12,28),RAIL['subtitle'],font=font(13,True),fill=CREAM+(255,))
+    for j in range(max(0,si-8),si+1):
+        yy=78+(j-max(0,si-8))*52
+        if j==si: d.rectangle([MW+4,yy-4,W-4,yy+42],fill=(246,239,222,255))
+        col=INK if j==si else CREAM
+        d.ellipse([MW+12,yy+4,MW+22,yy+14],outline=col+(255,),width=2)
+        d.text((MW+28,yy),rows[j]['tahun_layar'],font=font(12,True),fill=col+(255,))
+        d.text((MW+28,yy+17),REL_NAMES[j][:17],font=font(11),fill=col+(235,))
+    d.rectangle([MW+4,543,W-4,589],fill=(246,239,222,255))
+    d.text((MW+14,550),rows[si]['tahun_layar'],font=font(14,True),fill=INK+(255,))
+    d.text((MW+14,569),REL_NAMES[si][:18],font=font(12,med=True),fill=INK+(255,))
+    # subtitle band 97px
+    d.rectangle([0,MH,W,H],fill=(38,30,22,255))
+    vo_dur=rows[si]['vo']['durasi_dtk']
+    if lt<=vo_dur:
+        for a,b,lines in cues_for(rows[si]['teks'],vo_dur):
+            if a<=lt<b:
+                f3=font(23); y=MH+16 if len(lines)>1 else MH+34
+                for ln in lines:
+                    tw=d.textlength(ln,font=f3); d.text(((MW-tw)/2,y),ln,font=f3,fill=(255,250,235,255)); y+=30
+    if sel: frame.save(os.path.join(OUT,'f%05d.png'%i))
+    elif proc: proc.stdin.write(frame.tobytes())
+    if i in sheet_idx: sheet.append((sheet_idx[i],frame.copy()))
+if proc: proc.stdin.close(); proc.wait()
+# contact sheet of the sample frames
+if sheet:
+    cols=5; rows_n=(len(sheet)+cols-1)//cols; tw,th=512,288
+    sh=Image.new('RGB',(cols*tw,rows_n*(th+24)),(30,25,20)); dd=ImageDraw.Draw(sh)
+    for k,(kode,fr) in enumerate(sheet):
+        x,y=(k%cols)*tw,(k//cols)*(th+24)
+        sh.paste(fr.resize((tw,th)),(x,y+24)); dd.text((x+8,y+4),kode,font=font(16,True),fill=CREAM)
+    sh.save(os.path.join(OUT,'lembar.jpg'),quality=90)
+print('done', 'frames' if sel else silent)

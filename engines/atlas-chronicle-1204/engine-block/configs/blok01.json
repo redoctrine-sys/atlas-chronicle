@@ -1,0 +1,383 @@
+{
+ "block": {
+  "number": 1,
+  "expected_shots": 19,
+  "snapshot_year": 1200,
+  "tail_s": 1.2
+ },
+ "inputs": {
+  "format": "format/v6.5.json",
+  "shot_plan": "shot_plan.json",
+  "data_shot": "data-shot/blok01.json",
+  "fonts_dir": "peta/fonts",
+  "world_map": "peta/peta-dunia-1204-plain-v4-borderless.png",
+  "cliopatria": "peta/cliopatria.geojson",
+  "still_dir": "still",
+  "vo_dir": "vo"
+ },
+ "style": {
+  "spec": {
+   "Kingdom of France": [
+    34,
+    74,
+    168
+   ],
+   "County of Champagne": [
+    90,
+    140,
+    210
+   ],
+   "Papal States": [
+    214,
+    178,
+    84
+   ],
+   "Republic of Venice": [
+    190,
+    84,
+    44
+   ],
+   "Kingdom of Hungary": [
+    158,
+    44,
+    52
+   ],
+   "Ayyubid Sultanate": [
+    200,
+    150,
+    36
+   ],
+   "Byzantine Empire": [
+    122,
+    52,
+    132
+   ],
+   "Sultanate of Rum": [
+    70,
+    130,
+    120
+   ],
+   "Kingdom of Sicily": [
+    210,
+    120,
+    50
+   ],
+   "Second Bulgarian Empire": [
+    60,
+    140,
+    70
+   ],
+   "Holy Roman Empire": [
+    176,
+    150,
+    92
+   ]
+  },
+  "short": {
+   "Holy Roman Empire": "HRE",
+   "Byzantine Empire": "BYZANTINE EMPIRE",
+   "Kingdom of France": "FRANCE",
+   "Angevin Empire": "ANGEVIN",
+   "Republic of Venice": "VENICE",
+   "Ayyubid Sultanate": "AYYUBID",
+   "Second Bulgarian Empire": "BULGARIA",
+   "Kingdom of Hungary": "HUNGARY",
+   "Kingdom of Jerusalem": "JERUSALEM",
+   "Papal States": "PAPAL STATES",
+   "Sultanate of Rum": "RUM",
+   "Kingdom of Sicily": "SICILY",
+   "County of Champagne": "CHAMPAGNE",
+   "County of Flanders": "FLANDERS",
+   "Great Seljuk Empire": null,
+   "Principality of Galicia-Volhynia": null,
+   "Halych-Volhynia occupation": "GALICIA-VOLHYNIA",
+   "Kimek-Kipchak confederation": "KIPCHAK STEPPE",
+   "Tibetans": "TIBET (FRAGMENTED)"
+  },
+  "hash_palette": [
+   [
+    150,
+    90,
+    60
+   ],
+   [
+    90,
+    130,
+    90
+   ],
+   [
+    70,
+    100,
+    150
+   ],
+   [
+    160,
+    120,
+    50
+   ],
+   [
+    130,
+    70,
+    110
+   ],
+   [
+    60,
+    130,
+    130
+   ],
+   [
+    170,
+    80,
+    70
+   ],
+   [
+    110,
+    110,
+    60
+   ],
+   [
+    80,
+    80,
+    140
+   ],
+   [
+    190,
+    140,
+    80
+   ],
+   [
+    100,
+    150,
+    110
+   ],
+   [
+    150,
+    60,
+    90
+   ]
+  ],
+  "vasal": [
+   "County of Champagne",
+   "County of Flanders",
+   "Duchy of Brittany"
+  ],
+  "vasal_tuan": {
+   "County of Champagne": [
+    34,
+    74,
+    168
+   ],
+   "County of Flanders": [
+    34,
+    74,
+    168
+   ],
+   "Duchy of Brittany": [
+    200,
+    120,
+    40
+   ]
+  },
+  "cities": [
+   [
+    "PARIS",
+    2.35,
+    48.85
+   ],
+   [
+    "ROUEN",
+    1.1,
+    49.44
+   ],
+   [
+    "REIMS",
+    4.03,
+    49.26
+   ],
+   [
+    "TROYES",
+    4.07,
+    48.3
+   ],
+   [
+    "ROME",
+    12.49,
+    41.89
+   ],
+   [
+    "VENICE",
+    12.34,
+    45.44
+   ],
+   [
+    "ZARA",
+    15.23,
+    44.12
+   ],
+   [
+    "CONSTANTINOPLE",
+    28.97,
+    41.01
+   ],
+   [
+    "JERUSALEM",
+    35.21,
+    31.77
+   ],
+   [
+    "CAIRO",
+    31.24,
+    30.04
+   ],
+   [
+    "DAMASCUS",
+    36.29,
+    33.51
+   ],
+   [
+    "ALEPPO",
+    37.16,
+    36.2
+   ],
+   [
+    "ANTIOCH",
+    36.16,
+    36.2
+   ],
+   [
+    "ACRE",
+    35.08,
+    32.79
+   ],
+   [
+    "MARSEILLE",
+    5.37,
+    43.3
+   ],
+   [
+    "GENOA",
+    8.93,
+    44.41
+   ],
+   [
+    "BUDAPEST",
+    19.05,
+    47.5
+   ],
+   [
+    "THESSALONICA",
+    22.94,
+    40.64
+   ],
+   [
+    "ATHENS",
+    23.73,
+    37.98
+   ],
+   [
+    "ALEXANDRIA",
+    29.92,
+    31.2
+   ]
+  ],
+  "venice": [
+   190,
+   84,
+   44
+  ],
+  "zara": [
+   15.23,
+   44.12
+  ],
+  "venice_xy": [
+   12.34,
+   45.44
+  ]
+ },
+ "rail": {
+  "title": "1198–1203",
+  "subtitle": "THE CRUSADE",
+  "names": [
+   "Innocent calls",
+   "Egypt, the target",
+   "Écry 1199",
+   "Army gathers",
+   "Target divided",
+   "Saladin’s heirs",
+   "al-Adil in Egypt",
+   "No ships, no money",
+   "Venice contract",
+   "85,000 marks",
+   "Boniface leads",
+   "12,000 arrive",
+   "Half paid — debt",
+   "Deal: take Zara",
+   "Zara, Christian city",
+   "Dandolo joins",
+   "Zara falls",
+   "Crosses on walls",
+   "Not Egypt"
+  ]
+ },
+ "fixes": {},
+ "cinematography": {
+  "drift_max_pct_per_s": 1.0,
+  "pan_max_pct_per_s": 10.0,
+  "zoom_log_max_per_s": 0.15,
+  "label_still_s": 1.5,
+  "label_still_min_s": 1.2,
+  "label_still_max_s": 2.0,
+  "label_fade_s": 0.3,
+  "big_moves_per_min_max": 1.5,
+  "big_moves_note": "upper bound, not a quota; deliberate stillness beats drift that competes with subtitles",
+  "max_seconds_same_level_without_move_or_region_change": 30,
+  "scale_rhythm": "wide-close-wide",
+  "transition": {
+   "pan_s": [
+    1.0,
+    1.6
+   ],
+   "anchored_zoom_s": [
+    1.6,
+    2.0
+   ],
+   "start": "in the gap between rows",
+   "still_panel_enters": "after transition ends"
+  },
+  "level_rules": {
+   "world": "block opener or arc jump > 2500 km only",
+   "region": "default: who-rules-what, diplomacy, long routes",
+   "tactical": ">= 2 named places within +-800 km and run >= 2 rows / 30 s, else region",
+   "war": "sourced contact only, 3 beats (approach-contact-aftermath); siege without assault stays tactical",
+   "world_jump_km": 2500,
+   "tactical_radius_km": 800,
+   "tactical_min_rows": 2,
+   "tactical_min_s": 30,
+   "war_beats": 3
+  },
+  "anchors": {
+   "leader_pin": "name + flag, no portrait photo",
+   "persist_across_levels": true,
+   "same_screen_position_on_level_change": true
+  },
+  "overlay_edge_rule": {
+   "still_panel": "never over the active event bbox",
+   "legend": "under the timeline bar",
+   "labels": "never over the central event",
+   "edge_margin_px": 24
+  },
+  "fullscreen": {
+   "min_s": 6,
+   "max_s": 10,
+   "max_per_episode": 12,
+   "max_per_block": 1,
+   "grow_from_pin_s": 0.8,
+   "exit": "back to previous map level",
+   "hard_cut_allowed": [
+    "act curtain",
+    "climax fullscreen"
+   ]
+  },
+  "source": "Kowalski/Muse advice relayed 2026-12-16; reference videos used for cinematography only"
+ }
+}
