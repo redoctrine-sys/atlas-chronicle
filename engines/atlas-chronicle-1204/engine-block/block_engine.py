@@ -380,7 +380,7 @@ import hashlib as _hl
 PAN_P = CFG.get('panel', {}).get('pan_margin', 0.2)
 def _cache_key(si):
     src = open(os.path.join(BASE, IN['regional_module'] if IN.get('regional_module') else 'peta/regional/render_peta_regional_uji90.py'), 'rb').read() if True else b''
-    return _hl.md5(json.dumps([SHOTS[si], shot_year(si), R.W, R.H, 'v3', PAN_P if (FIX.get('still_pan') and si in stills) else 0, bool(FIX.get('terrarium')) and not args.legacy_compat, 'terr5', 'v17draw24', LVL_RULE, _hl.md5(json.dumps(POLITY_OVERRIDE,sort_keys=True).encode()).hexdigest()], sort_keys=True, default=str).encode() + src + open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','region_v17.py'),'rb').read()+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','tactical_v17.py'),'rb').read()+(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','war_v18.py'),'rb').read() if SHOTS[si].get('war') else b'')).hexdigest()[:16]
+    return _hl.md5(json.dumps([SHOTS[si], shot_year(si), R.W, R.H, 'v3', PAN_P if (FIX.get('still_pan') and si in stills) else 0, bool(FIX.get('terrarium')) and not args.legacy_compat, 'terr5', 'v17draw24', LVL_RULE, _hl.md5(json.dumps(POLITY_OVERRIDE,sort_keys=True).encode()).hexdigest()], sort_keys=True, default=str).encode() + src + open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','region_v17.py'),'rb').read()+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','tactical_v17.py'),'rb').read()+(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','war_v18.py'),'rb').read() if (SHOTS[si].get('war') or shot_level(SHOTS[si])=='war') else b'')).hexdigest()[:16]
 _ONLY=set(filter(None,os.environ.get('ONLY_SHOTS','').split(',')))   # debug: build variants only for these shot codes (others = blank placeholders)
 for si,s in enumerate(SHOTS):
     if _ONLY and rows[si]['kode'] not in _ONLY:
@@ -452,9 +452,9 @@ for si,s in enumerate(SHOTS):
                 key=(own['lord'] if own else '').lower()
                 _ch=next((c for k,c in CHARGES.items() if k in key),None) or CFG.get('style',{}).get('shield',{}).get('fallback_charge'); SHIELD_BLANK.setdefault(globals().get('CUR',{}).get('si'),[]).extend([nama] if _ch is None else []); out.append((nama,lon,lat,_ch)); col[nama]=own['color'] if own else (150,130,100)
             return out,col
-        if shot_level(s)=='war' and s.get('war'):   # v18-hybrid war reference as a function (mapstyle/war_v18.py), driven by shot['war']
+        if shot_level(s)=='war':   # v18-hybrid war reference as a function (mapstyle/war_v18.py), driven by shot['war']
             import mapstyle.war_v18 as WV
-            RR=WV.render_war(_v,clio_dicts_for(shot_year(si)),s['war'],seeds=TERR_SEEDS,avoid=_avoid,grey=_grey)
+            RR=WV.render_war(_v,clio_dicts_for(shot_year(si)),s.get('war') or {},seeds=TERR_SEEDS,avoid=_avoid,grey=_grey)
         elif shot_level(s)=='tactical':   # locked v17 tactical mockup (build_tactical16.py as a function): beige DEM base, trees, rivers, straight halo labels, dot/star cities
             import mapstyle.tactical_v17 as TV
             _cits=[(n_,lo_,la_,'star' if n_=='Paris' else 'dot') for n_,lo_,la_ in CITIES if n_ not in _pins and not any(not (_v.proj(lo_,la_)[0]+90*_fx*_kz<_a[0] or _a[2]<_v.proj(lo_,la_)[0]-8*_kz or _v.proj(lo_,la_)[1]+14*_kz<_a[1] or _a[3]<_v.proj(lo_,la_)[1]-14*_kz) for _a in _avoid)]

@@ -32,7 +32,7 @@ def render_war(v, clio, war, seeds=None, avoid=(), grey=()):
     CAL = _calib(); F = lambda t: t * S
     P = lambda lo, la: tuple(float(a) for a in v.proj(lo, la))
     kmpx = 1000.0 / v.mpp                                   # working px per km
-    gx, gy = P(war['site']['lon'], war['site']['lat'])
+    site = war.get('site'); gx, gy = P(site['lon'], site['lat']) if site else (W / 2.0, H / 2.0)   # no site = terrain-only war shot (pins/shields come from the engine)
     RB = dict(gain=CAL['gain'], palette='beige', dL=CAL['dL'], cs=CAL['cs'], tint=0.4, sea=(241, 236, 225))
     seeds = seeds or [(-1.5, 50.2), (0.0, 50.2), (-3.0, 49.0), (-2, 48.6)]
     img, land, rel, fac = render_base(v, seeds, None, **RB)   # pass 1: land mask for symbol placement
@@ -64,7 +64,7 @@ def render_war(v, clio, war, seeds=None, avoid=(), grey=()):
     def keep_poly(pts): cv2.fillPoly(keep, [np.array(pts, np.int32)], 1)
     def keep_rect(b, m=0): keep_poly([(b[0] - m, b[1] - m), (b[2] + m, b[1] - m), (b[2] + m, b[3] + m), (b[0] - m, b[3] + m)])
     for b in blocks: keep_poly(rot_rect(b[0], b[1], b[2] + F(10), b[3] + F(10), b[4]))
-    keep_poly([(gx + F(74) * math.cos(t), gy + F(74) * math.sin(t) - F(8)) for t in np.linspace(0, 6.283, 24)])
+    if site: keep_poly([(gx + F(74) * math.cos(t), gy + F(74) * math.sin(t) - F(8)) for t in np.linspace(0, 6.283, 24)])
     for z in avoid: keep_rect(z, F(4))
     labels = []
     def lbl_box(x, y, t, sz, tr, bold=True):
@@ -168,7 +168,7 @@ def render_war(v, clio, war, seeds=None, avoid=(), grey=()):
         fill, edge = sides[a['side']]; ang = np.radians(np.linspace(a['from'], a['to'], 60)); r = a['r_km'] * kmpx
         dashed(d, np.stack([gx + r * np.cos(ang), gy + r * np.sin(ang)], 1), a.get('dash', 12) * S, a.get('gap', 7) * S, edge + (255,), int(a.get('w', 3) * S))
     for b in blocks: draw_block(d, b[0], b[1], b[2], b[3], b[4], b[5] + (255,), b[6] + (255,), b[7], b[8], S)
-    castle_icon(d, gx, gy, F(30), MAROON, big=True)
+    if site: castle_icon(d, gx, gy, F(30), MAROON, big=True)
     lay = shadow_pass(lay, blur=3, off=(3, 4), alpha=70)
     ter.alpha_composite(lay)
     # ---- names (halo text; italic = descriptive, bold tracked caps = regions)
