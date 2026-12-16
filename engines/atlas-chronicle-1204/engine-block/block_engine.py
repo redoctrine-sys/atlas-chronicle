@@ -332,7 +332,7 @@ import hashlib as _hl
 PAN_P = CFG.get('panel', {}).get('pan_margin', 0.2)
 def _cache_key(si):
     src = open(os.path.join(BASE, IN['regional_module'] if IN.get('regional_module') else 'peta/regional/render_peta_regional_uji90.py'), 'rb').read() if True else b''
-    return _hl.md5(json.dumps([SHOTS[si], shot_year(si), R.W, R.H, 'v3', PAN_P if (FIX.get('still_pan') and si in stills) else 0, bool(FIX.get('terrarium')) and not args.legacy_compat, 'terr4'], sort_keys=True, default=str).encode() + src).hexdigest()[:16]
+    return _hl.md5(json.dumps([SHOTS[si], shot_year(si), R.W, R.H, 'v3', PAN_P if (FIX.get('still_pan') and si in stills) else 0, bool(FIX.get('terrarium')) and not args.legacy_compat, 'terr5'], sort_keys=True, default=str).encode() + src).hexdigest()[:16]
 for si,s in enumerate(SHOTS):
     if args.cache and not s.get('world'):
         _cp = os.path.join(args.cache, 'blok%02d_%02d_%s' % (BLK, si, _cache_key(si)))
@@ -387,7 +387,7 @@ for si,s in enumerate(SHOTS):
         arr=arr.astype(np.float32); print('terrarium v17 relief',round(_rel,2),flush=True)
         _big=max(_wash,key=lambda w:w['geom'].area) if _wash else None
         if _big is not None:
-            _mm=TM.E.poly_mask(fr.v,_big['geom']); _bb=_mm>0.5; _eg=_bb^_ndi.binary_erosion(_bb)
+            _mm=TM.E.poly_mask(fr.v,_big['geom']); _bb=_mm>0.5; _eg=_bb^_ndi.binary_erosion(_bb,border_value=1); _eg[:3,:]=_eg[-3:,:]=False; _eg[:,:3]=_eg[:,-3:]=False
             EDGE_AA[0]=round(float(((_mm>0.02)&(_mm<0.98)&_ndi.binary_dilation(_eg)).sum()/max(_eg.sum(),1)),2)
         cov=float(np.mean([land[m].mean() for m in masks.values()])*100) if masks else 0.0
         hatch_names=[]; ev_any=None
