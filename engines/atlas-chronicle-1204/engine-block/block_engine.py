@@ -310,17 +310,17 @@ def fast_mask(fr,polys):
             hp=fr.proj(hole[:,0],hole[:,1])
             if len(hp)>=3: d.polygon(hp.ravel().tolist(),fill=0)
     return np.asarray(im)>0
-FRAMES=[]; variants=[]; gate_region=[]
+FRAMES=[]; variants=[]; gate_region=[]; variants_nl=[]   # variants_nl: same map WITHOUT baked names (names fade under the still)
 import hashlib as _hl
 PAN_P = CFG.get('panel', {}).get('pan_margin', 0.2)
 def _cache_key(si):
     src = open(os.path.join(BASE, IN['regional_module'] if IN.get('regional_module') else 'peta/regional/render_peta_regional_uji90.py'), 'rb').read() if True else b''
-    return _hl.md5(json.dumps([SHOTS[si], shot_year(si), R.W, R.H, 'v2', PAN_P if (FIX.get('still_pan') and si in stills) else 0], sort_keys=True, default=str).encode() + src).hexdigest()[:16]
+    return _hl.md5(json.dumps([SHOTS[si], shot_year(si), R.W, R.H, 'v3', PAN_P if (FIX.get('still_pan') and si in stills) else 0], sort_keys=True, default=str).encode() + src).hexdigest()[:16]
 for si,s in enumerate(SHOTS):
     if args.cache and not s.get('world'):
         _cp = os.path.join(args.cache, 'blok%02d_%02d_%s' % (BLK, si, _cache_key(si)))
         if os.path.exists(_cp + '.png'):
-            variants.append(Image.open(_cp + '.png').convert('RGB')); gate_region.append(json.load(open(_cp + '.json'))); FRAMES.append(None); print('cache hit', rows[si]['kode'], flush=True)
+            variants.append(Image.open(_cp + '.png').convert('RGB')); variants_nl.append(Image.open(_cp + '.nl.png').convert('RGB') if os.path.exists(_cp + '.nl.png') else None); gate_region.append(json.load(open(_cp + '.json'))); FRAMES.append(None); print('cache hit', rows[si]['kode'], flush=True)
             clon, clat, vwdeg = s['cam']; _g = gate_region[-1]; _wd = _g.get('wide'); _W0, _H0 = R.W, R.H
             if _wd: R.W, R.H = _wd[0], _wd[1]
             FRAMES[-1] = R.Frame(clon, clat, vwdeg * 111.32 * math.cos(math.radians(clat)) * (1 + 2 * (_wd[2] if _wd else 0))); FRAMES[-1].wide = tuple(_wd) if _wd else None
@@ -333,7 +333,7 @@ for si,s in enumerate(SHOTS):
     if _p: R.W,R.H=int(_W0*(1+2*_p)),int(_H0*(1+2*_p))
     fr=R.Frame(clon,clat,width_km*(1+2*_p)); fr.wide=(R.W,R.H,_p) if _p else None; FRAMES.append(fr)
     if s.get('world'):
-        variants.append(world.resize((MW,MH),Image.LANCZOS)); continue
+        variants.append(world.resize((MW,MH),Image.LANCZOS)); variants_nl.append(None); continue
     bbox=R.frame_bbox(fr,pad_deg=1.0); land=fast_land(fr,bbox)
     masks={}
     for name,polys,bb in CLIO_S:
@@ -403,6 +403,7 @@ for si,s in enumerate(SHOTS):
         pts=fr.proj(ring[:,0],ring[:,1])
         if len(pts)>=3: d.line([tuple(p) for p in pts]+[tuple(pts[0])],fill=R.COAST+(215,),width=2,joint='curve')
     # label wilayah (terbesar dulu, maks 10) serif renggang halo
+    NOLAB=img.convert('RGB')
     placed=[]; BAKED_NOW=[]
     for name,m in sorted(masks.items(),key=lambda kv:-kv[1].sum())[:14]:
         if len(placed)>=10: break
@@ -425,13 +426,13 @@ for si,s in enumerate(SHOTS):
             d.ellipse([x-6,y-6,x+6,y+6],fill=(246,238,218,255),outline=(52,40,28,255),width=2)
             f=R.font(22,'serif-bold')  # 14,625px layar
             d.text((x+11,y-13),nama,font=f,fill=(52,40,28,225),stroke_width=3,stroke_fill=(244,236,216,220)); BAKED_NOW.append((x-8,y-14,x+11+f.getlength(nama)+4,y+14))
-    variants.append(img.convert('RGB'))
+    variants.append(img.convert('RGB')); variants_nl.append(NOLAB)
     R.W,R.H=_W0,_H0
     gate_region.append({'shot':rows[si]['kode'],'lebar_km':round(width_km),'polity':len(masks),
                         'cakupan_darat_pct':round(cov,1),'sisa_netral_pct':round(100-cov,1),
                         'label_wilayah':len(placed),'arsir':hatch_names,'baked':[[round(v,1) for v in b] for b in BAKED_NOW],'wide':list(fr.wide) if fr.wide else None})
     if args.cache:
-        os.makedirs(args.cache, exist_ok=True); variants[-1].save(_cp + '.png'); json.dump(gate_region[-1], open(_cp + '.json', 'w'))
+        os.makedirs(args.cache, exist_ok=True); variants[-1].save(_cp + '.png'); NOLAB.save(_cp + '.nl.png'); json.dump(gate_region[-1], open(_cp + '.json', 'w'))
     print('region terkunci',rows[si]['kode'],'lebar_km',round(width_km),'polity',len(masks),'cakupan',round(cov,1),flush=True)
 json.dump(gate_region,open(f'{ASET}/gate-region-terkunci-blok%02d.json'%BLK,'w'),indent=1)
 CUR={'si':0,'lt':99}
@@ -449,7 +450,19 @@ def map_crop(si):
     WW, HH, p = fr.wide; sc = v.width / (MW * (1 + 2 * p))
     lt_ = 1e9 if si != CUR['si'] else CUR['lt']; dx, dy = pan_off(si, lt_)
     box = ((p * MW - dx) * sc, (p * MH - dy) * sc, (p * MW - dx + MW) * sc, (p * MH - dy + MH) * sc)
-    return v.crop([int(round(b)) for b in box]).resize((MW, MH), Image.LANCZOS), si
+    out = v.crop([int(round(b)) for b in box]).resize((MW, MH), Image.LANCZOS)
+    nl = variants_nl[si] if si < len(variants_nl) else None
+    if nl is not None and si == CUR['si'] and si in SLOT_REPORT and si in stills and FIX.get('panel_slots'):
+        S = SLOT_REPORT[si]; a = ease_in(CUR['lt'], still_in(si), 0.6)
+        if a > 0:
+            m_ = PNL['mat'] + 8; R_ = (S['x'] - m_, S['y'] - m_, S['x'] + S['w'] + m_, S['y'] + S['h'] + m_)
+            hit = [b for b in baked_boxes(si) if b[2] + dx > R_[0] and b[0] + dx < R_[2] and b[3] + dy > R_[1] and b[1] + dy < R_[3]]
+            if hit:
+                nlc = nl.crop([int(round(b)) for b in box]).resize((MW, MH), Image.LANCZOS)
+                msk = Image.new('L', (MW, MH), 0); dm = ImageDraw.Draw(msk)
+                for b in hit: dm.rectangle([b[0] + dx - 3, b[1] + dy - 3, b[2] + dx + 3, b[3] + dy + 3], fill=int(255 * a))
+                out = Image.composite(nlc, out, msk)
+    return out, si
 def _xy(fr,lon,lat):
     x,y=fr.p1(lon,lat); w=getattr(fr,'wide',None)
     if w: WW,HH,p=w; return x/WW*MW*(1+2*p)-p*MW, y/HH*MH*(1+2*p)-p*MH
@@ -476,7 +489,7 @@ _times=sorted(sel) if sel else range(N)
 # ---- still panel slots (fix panel_slots): deterministic, size 560x315 default, shrink stepwise, never over events
 PNL = dict(CFG.get('panel', {}))
 PNL = {**dict(w=560, h=315, x=24, margin_bottom=18, min_w=440, step_w=40, slot_margin_px=24, top_y=58, right_margin=24, mat=10,
-              slots=['left-bottom', 'right-bottom', 'left-top', 'right-top'], pan_start_s=2.4, pan_max_frac_mw=0.10, pan_max_shift_px=200, pan_min_T_s=1.0, still_in_pan_frac=0.5, still_in_s=2.4), **PNL}
+              slots=['left-bottom', 'right-bottom', 'left-top', 'right-top'], pan_start_s=2.4, pan_max_frac_mw=0.10, pan_max_shift_px=220, pan_min_T_s=1.0, still_in_pan_frac=0.5, still_in_s=2.4), **PNL}
 SLOT_REPORT = {}
 COMPASS = {**dict(box=[MW - 92, 8, MW - 10, 90], r=30, margin_top=0), **CFG.get('compass', {})}
 def draw_compass(d):
@@ -550,7 +563,9 @@ def choose_slot(si):
     m = PNL['slot_margin_px']; mat = PNL['mat']; best = None; w = PNL['w']
     can_pan = FIX.get('still_pan') and getattr(FRAMES[si], 'wide', None)
     maxdx = min(PNL['pan_max_shift_px'], (FRAMES[si].wide[2] * MW) if can_pan else 0)
+    _passes = [(moving, False), (ev, True)]   # 1) clear baked names by pan; 2) names left under the still fade out (rules: names fade, never cut)
     while w >= PNL['min_w']:
+      for moving, relaxed in _passes:
         h = int(round(w * 9 / 16)); cands = []
         for k, nm in enumerate(PNL['slots']):
             x, y = slot_rect(nm, w, h); Rr = (x - mat - m, y - mat - m, x + w + mat + m, y + h + mat + m)
@@ -567,8 +582,11 @@ def choose_slot(si):
             cands.append((abs(dx), k, nm, x, y, dx))
         if cands:
             _, _, nm, x, y, dx = min(cands, key=lambda c: (c[0] > 0, c[0] if c[0] > 0 else 0, c[1]))
-            best = dict(slot=nm, w=w, h=h, x=x, y=y, overlap_px=0, pan_dx=round(dx, 1)); break
-        w -= PNL['step_w']
+            _Rr = (x - mat - m, y - mat - m, x + w + mat + m, y + h + mat + m)
+            _fade = [b for b in baked if b[2] + dx > _Rr[0] and b[0] + dx < _Rr[2] and b[3] > _Rr[1] and b[1] < _Rr[3] and b[2] > 0 and b[0] < MW]
+            best = dict(slot=nm, w=w, h=h, x=x, y=y, overlap_px=0, pan_dx=round(dx, 1), names_faded=len(_fade)); break
+      if best: break
+      w -= PNL['step_w']
     if not best:
         w = PNL['min_w']; h = int(round(w * 9 / 16)); cand = []
         for nm in PNL['slots']:
@@ -667,6 +685,12 @@ for i in _times:
                     d=torn_rect(frame,int(x-tw/2-5),int(y+22),int(tw+10),18)
                     d.text((x-tw/2,y+24),nama,font=f,fill=INK+(int(255*u),))
         # pin + label sobek di samping pin (tidak menutupi lokasi)
+        _obst=[]; _placed=[]
+        if FIX.get('label_collision'):
+            for _nm,_lo,_la,_cc,_em in s.get('shields',[]):
+                _sx,_sy=screen_xy(_lo,_la,cam,shift); _tw=len(_nm)*7+10; _obst.append((_sx-max(17,_tw/2)-4,_sy-21-4,_sx+max(17,_tw/2)+4,_sy+40+4))
+            for _nm,_lo,_la,_cc,_sd in s.get('pins',[]):
+                _px,_py=screen_xy(_lo,_la,cam,shift); _obst.append((_px-17,_py-17,_px+17,_py+17))
         for nama,lon,lat,col,side in s.get('pins',[]):
             x,y=screen_xy(lon,lat,cam,shift)
             if not (-60<x<MW+20 and -20<y<MH): continue
@@ -676,6 +700,23 @@ for i in _times:
             lab=label(nama,col)
             lx=int(x+r+12) if side=='r' else int(x-r-12-lab.width)
             lx=min(max(lx,4),MW-lab.width-4); ly=int(min(max(y-lab.height/2,4),MH-lab.height-4))
+            _moved=False
+            if FIX.get('label_collision'):
+                def _hit(lx_,ly_):
+                    bx=(lx_-4,ly_-3,lx_+lab.width+4,ly_+lab.height+3)
+                    return _ov(bx,_obst)>0 or _ov(bx,_placed)>0
+                if _hit(lx,ly):
+                    _best=None
+                    for _sd in (side,'l' if side=='r' else 'r'):
+                        for _dy in (0,-26,26,-52,52,-78,78):
+                            _lx=int(x+r+12) if _sd=='r' else int(x-r-12-lab.width); _lx=min(max(_lx,4),MW-lab.width-4); _ly=int(min(max(y-lab.height/2+_dy,4),MH-lab.height-4))
+                            if not _hit(_lx,_ly): _best=(_lx,_ly); break
+                        if _best: break
+                    if _best: lx,ly=_best; _moved=True
+                _placed.append((lx-4,ly-3,lx+lab.width+4,ly+lab.height+3))
+            if _moved and u>0:   # leader line only for a label that had to move away (Ridho 16 Des)
+                _ex=lx if lx>x else lx+lab.width; _ey=ly+lab.height/2
+                d.line([x+(1 if _ex>x else -1)*r,y,_ex,_ey],fill=col+(int(235*u),),width=2)
             paste_fade(frame,lab,lx,ly,u,0.85+0.15*u); d=ImageDraw.Draw(frame,'RGBA')
     # panel still / kartu fakta
     if si in stills and s.get('pins') and not FIX.get('panel_slots'):

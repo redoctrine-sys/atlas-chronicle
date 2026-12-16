@@ -330,7 +330,8 @@
   "panel_slots": true,
   "legend_in_rail": true,
   "compass": true,
-  "still_pan": true
+  "still_pan": true,
+  "label_collision": true
  },
  "cinematography": {
   "drift_max_pct_per_s": 1.0,
@@ -597,7 +598,7 @@
   "pan_margin": 0.2,
   "pan_start_s": 2.4,
   "pan_max_frac_mw": 0.1,
-  "pan_max_shift_px": 200,
+  "pan_max_shift_px": 220,
   "pan_min_T_s": 1.0,
   "still_in_pan_frac": 0.5,
   "still_in_s": 2.4,
