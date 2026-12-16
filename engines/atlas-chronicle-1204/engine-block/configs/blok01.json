@@ -292,7 +292,14 @@
   "venice_xy": [
    12.34,
    45.44
-  ]
+  ],
+  "region": {
+   "wash_alpha": {
+    "inactive": 0.2,
+    "active": 0.55,
+    "note": "Ridho 2026-12-16: keep v17/v18 values; replaces 0.10/0.45 of the brief"
+   }
+  }
  },
  "rail": {
   "title": "1198–1203",
@@ -406,13 +413,32 @@
      "separate_from": "act curtain (max 4, 4 s each, own quota)",
      "quota": "separate, number not yet fixed (open)"
     }
+   },
+   "war_rules": {
+    "during_war_map": "no fullscreen and no still from first stage to contact (arrow growth, platoon move, contact)",
+    "battle_shown_on_war_map": "fullscreen only for the consequence (city falls, sack, casualties) after contact ends; the battle itself is never fullscreen",
+    "major_event_without_war_map": "fullscreen on its peak row (existing rule)",
+    "phase_break_position": "only at block boundaries or period boundaries, never inside a war sequence",
+    "decision": "Ridho 2026-12-16"
    }
   },
   "source": "Kowalski/Muse advice relayed 2026-12-16; reference videos used for cinematography only",
   "still_panel_s": [
    8,
    16
-  ]
+  ],
+  "gates": {
+   "fullscreen_duration_s": [
+    6,
+    10
+   ],
+   "fullscreen_major_per_episode_max": 12,
+   "fullscreen_major_per_block_max": 1,
+   "fullscreen_phase_break_counted_separately": true,
+   "no_fullscreen_or_still_during_war_until_contact_end": true,
+   "no_phase_break_inside_war_sequence": true,
+   "status": "specified; implemented when war level and fullscreen exist in the engine"
+  }
  },
  "route_style": {
   "sea": {
