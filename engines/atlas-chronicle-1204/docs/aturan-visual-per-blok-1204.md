@@ -1187,3 +1187,6 @@ Region dan taktis mengikuti `review-image/map-regen-1204-v17/region_1204.jpg` da
 
 ### 25.10 Perisai / emblem kota = modul v18 (Ridho 16 Des)
 Perisai kota di peta memakai emblem modul v18 (`kit.shield` dengan charge per pihak: lis, singa, salib, garis). Berlaku untuk region, taktis, dan war. Tidak ada spesifikasi emblem lain.
+
+### 25.11 Penggambar peta = skrip mockup terkunci (Ridho 16 Des)
+Engine tidak menulis ulang gaya peta. Penggambar region adalah skrip mockup v17 (`build_region16.py`) yang dibungkus menjadi fungsi `mapstyle/region_v17.py::render_region` tanpa mengubah logika gambarnya; `kit/engine/info/sym16` adalah salinan v17 apa adanya. Engine hanya memberi kamera/view per shot, lalu menambah still, legenda, timeline, pin event dan gerbang QA. Resolusi render = resolusi mockup (supersample 2x), bukan 1,5x, supaya tepi tidak bergerigi. Uji penerimaan: `qa/accept_region_v17.py` merender mockup dengan input aslinya dan membandingkan dengan `region_1204.jpg` (peta tanpa chip: selisih rata-rata 0,39/255, 0,0125 persen piksel selisih >12). Taktis (`build_tactical16`) dan war (v18-hybrid) dibungkus dengan cara yang sama.

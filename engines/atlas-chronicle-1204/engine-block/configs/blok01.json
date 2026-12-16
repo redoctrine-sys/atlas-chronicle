@@ -327,6 +327,17 @@
     "bars"
    ],
    "note": "Ridho 2026-12-16"
+  },
+  "map_drawer": {
+   "region": "mapstyle/region_v17.py (wraps build_region16.py)",
+   "tactical": "mapstyle/build_tactical16.py (to wrap)",
+   "war": "v18-hybrid scripts (to wrap)",
+   "supersample": 2,
+   "acceptance": "qa/accept_region_v17.py",
+   "acceptance_result": {
+    "map_mean_abs_diff": 0.39,
+    "pct_px_diff_gt12": 0.0125
+   }
   }
  },
  "rail": {

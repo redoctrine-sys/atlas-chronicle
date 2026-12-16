@@ -1,0 +1,106 @@
+"""Region map drawer = the locked v17 mockup script (build_region16.py) turned into a callable function.
+The drawing logic is NOT re-implemented: every call below is the one in build_region16.py (same order, same constants).
+Only the shot-specific inputs are parameters: view, clio polities, active set, labels, cities, optional route.
+Returns the map WITHOUT names (base) and the names layer (arc labels + cities/shields) separately, so the engine can fade names under the still.
+Acceptance: render_region() at the mockup view with the mockup inputs == region_1204.jpg (qa/accept_region_v17.py)."""
+import math, json, os
+from info import *
+from sym16 import *
+
+ACTIVE_1204 = {'Byzantine Empire', 'Republic of Venice', 'Kingdom of Hungary', 'County of Champagne', 'County of Blois', 'County of Flanders'}
+STRAIT_1204 = [([(25.95, 39.95), (26.2, 40.06), (26.45, 40.2), (26.7, 40.35), (27.0, 40.43), (27.3, 40.5)], 4)]
+GAIN = 0.34
+
+def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, strait=None, grey=(), hide_names=()):
+    """v: mapstyle View. clio: list of dict(name, member, geom). labels: [(text 'A|B', lon, lat, size, track)].
+    cities: [(name, lon, lat, charge)]. city_col: {name: rgb}. Returns dict(base=RGBA, names=RGBA, boxes=..., land=bool, wash=..., metrics)."""
+    wash = build_washes(v, clio)
+    for w in wash:
+        w['dens'] = 0.55 if w['name'] in active else 0.20     # user: inactive was too faint, active a bit stronger
+        if w['name'] in grey: w['color'] = (120, 118, 112)
+    img, land, rel, fac = render_base(v, seeds, wash, gain=GAIN, palette='sage', carve=strait, tint=0.4, sea=(241, 236, 225), contour=500, contour_alpha=0.3, coast_alpha=0.6)
+    P = lambda lo, la: tuple(float(a) for a in v.proj(lo, la))
+    fl = lambda sz: font(sz * S, bold=True)
+    lab_paths = []; lab_gid = []
+    for t, lo, la, sz, tr in labels:
+        x, y = P(lo, la)
+        if not (40 < x < W - 40 and 30 < y < H - 30): continue
+        f = fl(sz); lines = t.split('|')
+        for i, ln in enumerate(lines):
+            L_ = text_w(f, ln, tr * S); yy = y + (i - (len(lines) - 1) / 2) * sz * S * 1.15
+            lab_paths.append((arc_through(x, yy, L_, 0.10 * L_), ln, f, tr * S)); lab_gid.append(t)
+    fc = font(14.625 * S)
+    keep = np.zeros((H, W), np.uint8); boxes = []
+    def kbox(b, m=0):
+        cv2.rectangle(keep, (int(b[0] - m), int(b[1] - m)), (int(b[2] + m), int(b[3] + m)), 1, -1); boxes.append(b)
+    lab_boxes = []
+    for pth, ln, f, tr in lab_paths:
+        pad = f.size * 0.62; b = (pth[:, 0].min() - pad * 0.3, pth[:, 1].min() - pad, pth[:, 0].max() + pad * 0.3, pth[:, 1].max() + pad); lab_boxes.append(b); kbox(b, 4 * S)
+    grp_pre = {}
+    for b, gid in zip(lab_boxes, lab_gid):
+        o = grp_pre.get(gid); grp_pre[gid] = b if o is None else (min(o[0], b[0]), min(o[1], b[1]), max(o[2], b[2]), max(o[3], b[3]))
+    city_geo = []
+    for n, lo, la, ch in cities:
+        x, y = P(lo, la)
+        if not (10 < x < W - 10 and 10 < y < H - 10): continue
+        tw = text_w(fc, n); sx, sy = x - 9 * S, y - 12 * S           # shield up-left of the dot
+        b_sh = (sx - 8 * S, sy - 10 * S, sx + 8 * S, sy + 10 * S); b_tx = (x + 8 * S, y - 10 * S, x + 10 * S + tw, y + 10 * S)
+        city_geo.append((n, x, y, ch, b_sh, b_tx)); kbox(b_sh, 3 * S); kbox(b_tx, 3 * S)
+    pts = None
+    if route:
+        rx, ry = v.proj(np.array([p[0] for p in route]), np.array([p[1] for p in route]))
+        core = cv2.erode((~land).astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
+        _, (iy, ix) = ndi.distance_transform_edt(~core, return_indices=True)
+        def to_sea(q):
+            out = q.copy()
+            for i, (x, y) in enumerate(q):
+                xi, yi = int(min(max(x, 0), W - 1)), int(min(max(y, 0), H - 1))
+                if not core[yi, xi]: out[i] = (ix[yi, xi], iy[yi, xi])
+            return out
+        wp = to_sea(np.stack([rx, ry], 1)); wp[0] = (rx[0], ry[0]); pts = chaikin(wp, 2)
+    # ---- coast ripples + borders (inactive dashed, active solid)
+    sea = (~land).astype(np.uint8); dist = cv2.distanceTransform(sea, cv2.DIST_L2, 5)
+    rip = Image.new('RGBA', (W, H), (0, 0, 0, 0)); rd = ImageDraw.Draw(rip)
+    for dpx, al in ((7, 120), (14, 80), (22, 45)):
+        M = ((dist <= dpx * S) | land).astype(np.uint8)
+        cn, _ = cv2.findContours(M, cv2.RETR_LIST, cv2.CHAIN_APPROX_NONE)
+        for c in cn:
+            if len(c) < 160: continue
+            p = c[:, 0, :].astype(float)
+            edge = (p[:, 0] < 4 * S) | (p[:, 0] > W - 4 * S) | (p[:, 1] < 4 * S) | (p[:, 1] > H - 4 * S)
+            dashed(rd, p[~edge][::2] if (~edge).sum() > 20 else p, 26 * S, 8 * S, (104, 124, 132, al), max(1, S))
+    bl_in = Image.new('RGBA', (W, H), (0, 0, 0, 0)); bi = ImageDraw.Draw(bl_in); bl_ac = Image.new('RGBA', (W, H), (0, 0, 0, 0)); ba = ImageDraw.Draw(bl_ac)
+    for w in wash:
+        for ring in rings_px(v, w['geom']):
+            if w['name'] in active:
+                dark = tuple(int(c * 0.45) for c in w['color']); ba.line([tuple(p) for p in ring], fill=dark + (255,), width=int(1.0 * S), joint='curve')
+            else: dashed(bi, ring, 2 * S, 6 * S, (112, 72, 58, 255), max(1, int(0.9 * S)))
+    lm = cv2.dilate(land.astype(np.uint8), np.ones((5, 5), np.uint8))
+    def clip_edges(layer):
+        a = np.asarray(layer.getchannel('A'), np.float32) * lm; a[:3 * S] = 0; a[-3 * S:] = 0; a[:, :3 * S] = 0; a[:, -3 * S:] = 0
+        layer.putalpha(Image.fromarray(a.astype(np.uint8)))
+    clip_edges(bl_in); clip_edges(bl_ac)
+    base_rgb = img   # caller may add its own hatches before base is built: see finish()
+    def finish(img_rgb):
+        L = to_rgba(img_rgb)
+        L.alpha_composite(rip); L.alpha_composite(with_opacity(bl_in, 0.35)); L.alpha_composite(with_opacity(bl_ac, 0.7))
+        return L
+    # ---- names layer (labels, cities, route) with the mockup's soft shadow
+    lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    for pth, ln, f, tr in lab_paths: text_on_path(lay, pth, ln, f, (48, 36, 28, 255), track=tr)
+    for n, x, y, ch, b_sh, b_tx in city_geo:
+        d.ellipse([x - 3 * S, y - 3 * S, x + 3 * S, y + 3 * S], fill=GOLD, outline=(90, 60, 20, 255), width=S)
+        sx, sy = (b_sh[0] + b_sh[2]) / 2, (b_sh[1] + b_sh[3]) / 2; shield(d, sx, sy, 13 * S, 17 * S, tuple(int(c * 0.7) for c in city_col[n]), ch)
+        d.text((x + 9 * S, y), n, font=fc, fill=INK, anchor='lm', stroke_width=3 * S // 2, stroke_fill=PAPERC + (235,))
+    if pts is not None:
+        dashed(d, pts[:-6], 11 * S, 8 * S, BLUE + (255,), 3 * S)
+        a = pts[-1]; b = pts[-9]; ang = math.atan2(a[1] - b[1], a[0] - b[0]); hl = 17 * S
+        d.polygon([tuple(a), (a[0] - hl * math.cos(ang - .45), a[1] - hl * math.sin(ang - .45)), (a[0] - hl * math.cos(ang + .45), a[1] - hl * math.sin(ang + .45))], fill=BLUE + (255,))
+    names = shadow_pass(lay, blur=4, off=(3, 4), alpha=55)   # already contains the layer itself
+    grp = {}
+    for b, gid in zip(lab_boxes, lab_gid):
+        o = grp.get(gid); grp[gid] = b if o is None else (min(o[0], b[0]), min(o[1], b[1]), max(o[2], b[2]), max(o[3], b[3]))
+    allb = list(grp.values()) + [g[4] for g in city_geo] + [g[5] for g in city_geo]
+    ov = lambda a, b: not (a[2] <= b[0] or b[2] <= a[0] or a[3] <= b[1] or b[3] <= a[1])
+    pairs = [(i, j) for i in range(len(allb)) for j in range(i + 1, len(allb)) if ov(allb[i], allb[j])]
+    return dict(img=img, land=land, rel=rel, wash=wash, finish=finish, names=names, boxes=allb, overlaps=pairs, route_pts=pts)

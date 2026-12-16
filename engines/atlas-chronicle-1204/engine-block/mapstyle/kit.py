@@ -41,8 +41,6 @@ def render_base(view, seeds, washes=None, gain=0.30, sigma=1.4, palette='sage', 
     washes = information layer. Returns (img, land, relief_metric, fac)."""
     land = view.land_mask(seeds, carve)
     e = view.elev
-    _fld = cv2.GaussianBlur(land.astype(np.float32), (0, 0), 1.5 * S)   # soft coast: kills the stair-steps of the tile-resolution threshold
-    ls = np.clip((_fld - 0.5) * 1.6 + 0.5, 0, 1).astype(np.float32)
     ramp = RAMP if palette == 'sage' else lab_ramp(BEIGE, dL, cs)
     base = hypso(np.clip(e, 0, 4500), ramp)
     if tint != 1.0:   # v16: land tint pulled toward the paper colour (tint=0.4 -> 40% of the v15 tint)
@@ -60,7 +58,7 @@ def render_base(view, seeds, washes=None, gain=0.30, sigma=1.4, palette='sage', 
     mott = 1 + 0.10 * noise(35 * S / 2, 11)
     col = base.copy()
     for w in sorted(washes or [], key=lambda w: w['dens']):
-        m = poly_mask(view, w['geom']) * ls
+        m = poly_mask(view, w['geom']) * land
         if m.max() <= 0: continue
         bl = cv2.GaussianBlur(m, (0, 0), 7 * S)
         edge = np.clip(m - bl, 0, 1)                       # pigment pooling on the inner edge
@@ -84,13 +82,10 @@ def render_base(view, seeds, washes=None, gain=0.30, sigma=1.4, palette='sage', 
     halo = cv2.GaussianBlur(landf, (0, 0), 7 * S) * (1 - landf)
     sea_img = np.ones_like(col) * (np.array(sea, np.float32) if sea is not None else SEA)
     sea_img = sea_img * (1 - 0.55 * halo[..., None]) + np.array([246, 239, 222]) * 0.55 * halo[..., None]
-    img = col * ls[..., None] + sea_img * (1 - ls[..., None])
-    K = 3   # coast line at 3x supersample, sub-pixel contour of the blurred field
-    up = cv2.resize(_fld, (W * K, H * K), interpolation=cv2.INTER_CUBIC)
-    cnts, _ = cv2.findContours((up > 0.5).astype(np.uint8), cv2.RETR_LIST, cv2.CHAIN_APPROX_NONE)
-    layer = np.zeros((H * K, W * K), np.uint8)
-    cv2.polylines(layer, [c for c in cnts if len(c) > 36], True, 255, K * (2 * S // 2 + 1), cv2.LINE_AA)
-    layer = cv2.resize(layer, (W, H), interpolation=cv2.INTER_AREA)
+    img = np.where(land[..., None], col, sea_img)
+    cnts, _ = cv2.findContours(land.astype(np.uint8), cv2.RETR_LIST, cv2.CHAIN_APPROX_NONE)
+    layer = np.zeros((H, W), np.uint8)
+    cv2.polylines(layer, [c for c in cnts if len(c) > 12], True, 255, 2 * S // 2 + 1, cv2.LINE_AA)
     la = (layer / 255.0 * coast_alpha)[..., None]
     img = img * (1 - la) + np.array(SEPIA) * la
     img = img * paper_texture()
