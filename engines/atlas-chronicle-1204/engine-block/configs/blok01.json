@@ -328,9 +328,10 @@
    ],
    "note": "Ridho 2026-12-16"
   },
+  "level_rule": {"region_min_km": 1500, "war_max_km": 150, "note": "view width km at centre latitude; region = wide Mediterranean-class only, France/Normandia zoom = tactical, battle = war (docs 25.12)"},
   "map_drawer": {
    "region": "mapstyle/region_v17.py (wraps build_region16.py)",
-   "tactical": "mapstyle/build_tactical16.py (to wrap)",
+   "tactical": "mapstyle/tactical_v17.py (wraps build_tactical16.py)",
    "war": "v18-hybrid scripts (to wrap)",
    "supersample": 2,
    "acceptance": "qa/accept_region_v17.py",

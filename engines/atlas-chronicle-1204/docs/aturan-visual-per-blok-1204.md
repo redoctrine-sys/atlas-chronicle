@@ -1190,3 +1190,16 @@ Perisai kota di peta memakai emblem modul v18 (`kit.shield` dengan charge per pi
 
 ### 25.11 Penggambar peta = skrip mockup terkunci (Ridho 16 Des)
 Engine tidak menulis ulang gaya peta. Penggambar region adalah skrip mockup v17 (`build_region16.py`) yang dibungkus menjadi fungsi `mapstyle/region_v17.py::render_region` tanpa mengubah logika gambarnya; `kit/engine/info/sym16` adalah salinan v17 apa adanya. Engine hanya memberi kamera/view per shot, lalu menambah still, legenda, timeline, pin event dan gerbang QA. Resolusi render = resolusi mockup (supersample 2x), bukan 1,5x, supaya tepi tidak bergerigi. Uji penerimaan: `qa/accept_region_v17.py` merender mockup dengan input aslinya dan membandingkan dengan `region_1204.jpg` (peta tanpa chip: selisih rata-rata 0,39/255, 0,0125 persen piksel selisih >12). Taktis (`build_tactical16`) dan war (v18-hybrid) dibungkus dengan cara yang sama.
+
+### 25.12 Aturan pemilihan level per shot (Ridho 16 Des, "Benar begitu")
+Level dipilih dari **lebar tampilan** shot (km di lintang tengah = `cam[2] × 111,32 × cos(lintang)`), kecuali shot menulis `level` sendiri:
+| Lebar tampilan | Level | Penggambar | Acuan |
+|---|---|---|---|
+| ≥ 1.500 km | Region | `mapstyle/region_v17.py` (build_region16.py) | `review-image/map-regen-1204-v17/region_1204.jpg` |
+| 150 – 1.499 km | Taktis | `mapstyle/tactical_v17.py` (build_tactical16.py) | `review-image/map-regen-1204-v17/tactical_1204.jpg` |
+| < 150 km | Perang | skrip v18-hybrid (build_war18 + vec18 + comp) | `review-image/map-regen-1204-v18-hybrid/war_hybrid_still.png` |
+- Region hanya untuk shot selebar gambar Mediterania itu; zoom ke Prancis/Normandia (mis. B1-03, 1.100 km) memakai gaya taktis. Blok 1: region = B1-01, 02, 05, 06, 07, 08, 11, 19; taktis = B1-03, 04, 09, 10, 12–18.
+- Tiga gambar peta di atas hanya bagian peta. Judul, kartu tanggal, legenda, skala, bingkai ganda dan panah gerak mockup ditambahkan engine per shot (timeline, legend rail, still, pin/tag), bukan oleh penggambar.
+- Label dasar yang jatuh ke zona tag/leader sebuah pin tidak digambar (`avoid`); sungai taktis hanya yang melintasi ≥ 2,6° tampilan (mockup 450 km hanya Seine/Marne).
+- Data border/warna polity tetap lapisan yang bisa diganti (koreksi tingkat duchy Shepherd 1911 / Droysen 1886 nanti): penggambar menerima daftar `clio` per tahun, tidak membaca file border sendiri.
+- Ambang di `configs/blokNN.json` → `style.level_rule` (`region_min_km`, `war_max_km`); satu sumber kebenaran dengan tabel ini.

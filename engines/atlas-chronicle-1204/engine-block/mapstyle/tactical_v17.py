@@ -1,0 +1,96 @@
+"""Tactical map drawer = the locked v17 mockup script (build_tactical16.py) turned into a callable function.
+Same calls, same order, same constants as the script. NOT part of the drawer (engine adds them per shot): title, date card, legend, scale, double frame, movement arrow.
+Per-shot inputs: view, clio polities, active set, auto labels, cities. Rivers = every named Natural Earth river crossing the view (mockup: Seine, Marne).
+Returns the map WITHOUT names (trees/rivers/borders baked in `finish`) and the names layer separately, like region_v17."""
+import math
+from info import *
+from sym16 import *
+
+CALIB = None
+RIVER_MIN_DEG = 2.6   # engine shots are 8-20x wider than the mockup (450 km): only rivers that cross a good part of the view, else the map is a net of blue lines
+RIVER_BIG_DEG = 4.5
+def _calib():
+    global CALIB
+    if CALIB is None:
+        import json
+        CALIB = json.load(open(os.path.join(HERE, 'calib.json')))['tactical']
+    return CALIB
+
+def render_tactical(v, clio, active, labels=(), cities=(), grey=(), auto_labels=(), city_col=None, hatch_geom=None, rivers_on=True, trees_on=True, seeds=None, avoid=()):
+    """labels: [(text, lon, lat, size, track)] fixed; auto_labels: [(text, geom, two_line)] placed by pole of inaccessibility (info.label_fit);
+    cities: [(name, lon, lat, kind)] kind 'star' (capital) / 'dot'; hatch_geom: disputed land (shapely) drawn with the mockup hatch."""
+    CAL = _calib()
+    wash = build_washes(v, clio)
+    for w in wash:
+        w['dens'] = 0.55 if w['name'] in active else 0.20      # same wash rule as region (Ridho 2026-12-15)
+        if w['name'] in grey: w['color'] = (120, 118, 112)
+    img, land, rel, fac = render_base(v, seeds or SEEDS_DEFAULT, wash, gain=CAL['gain'], palette='beige', dL=CAL['dL'], cs=CAL['cs'], tint=0.4, sea=(241, 236, 225))
+    img = border_lines(v, wash, land, img, col=(112, 72, 58), width=1.2, alpha=0.4)
+    if hatch_geom is not None and not hatch_geom.is_empty:
+        hm, mm = hatch(v, hatch_geom, land, spacing=6, width=1.8); img = apply_alpha(img, hm, (128, 38, 48))
+    P = lambda lo, la: tuple(float(a) for a in v.proj(lo, la)); F = lambda t: t * S
+    def lbl_box(x, y, t, sz, tr):
+        f = font(sz * S, bold=True); w_ = text_w(f, t, tr * S); h_ = sz * S * 1.2; return (x - w_ / 2, y - h_ / 2, x + w_ / 2, y + h_ / 2)
+    items = [(t, *P(lo, la), sz, tr) for t, lo, la, sz, tr in labels]
+    for txt, geom, two in auto_labels:
+        r_ = label_fit(v, geom, txt, 20, 5, min_size=10, two_line=two)
+        if r_: x_, y_, sz_, ln_ = r_; items.append((ln_, x_, y_, sz_, max(2, round(sz_ * 0.27))))
+    fc = font(15 * S, bold=True)
+    keep = np.zeros((H, W), np.uint8); boxes = {}
+    def kb(name, b, m=4 * S):
+        cv2.rectangle(keep, (int(b[0] - m), int(b[1] - m)), (int(b[2] + m), int(b[3] + m)), 1, -1); boxes[name] = b
+    placed = []
+    for t, x, y, sz, tr in items:
+        if not (40 < x < W - 40 and 30 < y < H - 30): continue
+        f = font(sz * S, bold=True); ls_ = t.split('\n'); wd_ = max(text_w(f, ln, tr * S) for ln in ls_); ht_ = sz * S * 1.12 * len(ls_)
+        b = (x - wd_ / 2, y - ht_ / 2, x + wd_ / 2, y + ht_ / 2)
+        if any(not (b[2] + 6 * S <= q[0] or q[2] + 6 * S <= b[0] or b[3] + 4 * S <= q[1] or q[3] + 4 * S <= b[1]) for q in [p[1] for p in placed] + list(avoid)): continue
+        placed.append(((t, x, y, sz, tr), b)); kb(t.replace('\n', ' '), b)
+    city_geo = []
+    for n, lo, la, kind in cities:
+        x, y = P(lo, la)
+        if not (10 < x < W - 10 and 10 < y < H - 10): continue
+        tw = text_w(fc, n); b = (x + F(10), y - F(11), x + F(12) + tw, y + F(11))
+        kb('city:' + n, b, 3 * S); cv2.circle(keep, (int(x), int(y)), int(F(12)), 1, -1); city_geo.append((n, x, y, kind, b))
+    rivers = []
+    if rivers_on:
+        bb = box(*v.bbox)
+        for n_, g in load_rivers_all():
+            gi = g.intersection(bb)
+            for ls in (gi.geoms if hasattr(gi, 'geoms') else [gi]):
+                if ls.is_empty or ls.geom_type != 'LineString' or ls.length < RIVER_MIN_DEG: continue
+                c = np.array(ls.coords); x, y = v.proj(c[:, 0], c[:, 1]); pts = np.stack([x, y], 1)
+                big = ls.length > RIVER_BIG_DEG
+                rivers.append((big, snap_to_valley(v, pts, search=18 * S) if big else chaikin(pts, 2)))
+    rm = np.zeros((H, W), np.uint8)
+    for big, pp in rivers: cv2.polylines(rm, [pp.astype(np.int32)], False, 1, int(F(9)))
+    keep |= rm
+    # ---- tree icons (ink): wooded patches + steeper slopes (mockup experiment, kept)
+    nt = 0; lay_t = Image.new('RGBA', (W, H), (0, 0, 0, 0)); td = ImageDraw.Draw(lay_t)
+    if trees_on:
+        wood = cv2.GaussianBlur(noise(F(40), 23), (0, 0), F(16)); wood = (wood - wood.mean()) / (wood.std() + 1e-6)
+        PL = Placer(keep, seed=16); ok = land & (wood > 0.85)
+        nt = PL.scatter('tree', ok, lambda x, y: F(6.5), F(5.5), lambda x, y, r: tree_var(td, x, y, float(r.uniform(4.0, 6.0)) * S, r), n_try=160000)
+    def finish(img_rgb):
+        L = to_rgba(img_rgb); L.alpha_composite(lay_t); return L
+    lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    for big, pp in rivers: river_ribbon(d, pp, (3.4 if big else 2.2) * S, under=(210, 196, 166), fill=(150, 176, 188), edge=(70, 84, 92))
+    for (t, x, y, sz, tr), b in placed: draw_label(d, x, y, t, sz, tr)
+    for n, x, y, kind, b in city_geo:
+        if kind == 'star': star(d, x, y, F(9), GOLD); d.ellipse([x - F(3.5), y - F(3.5), x + F(3.5), y + F(3.5)], outline=(90, 60, 20, 255), width=S)
+        elif kind == 'site': d.ellipse([x - F(9), y - F(9), x + F(9), y + F(9)], fill=MAROON, outline=(255, 255, 255, 255), width=2 * S); d.ellipse([x - F(3), y - F(3), x + F(3), y + F(3)], fill=(255, 255, 255, 255))
+        else: d.ellipse([x - F(5), y - F(5), x + F(5), y + F(5)], fill=INK + (255,), outline=PAPERC + (255,), width=S)
+        d.text((b[0], (b[1] + b[3]) / 2), n, font=fc, fill=INK, anchor='lm', stroke_width=2 * S, stroke_fill=PAPERC + (235,))
+    names = shadow_pass(lay, blur=4, off=(3, 4), alpha=55)   # already contains the layer itself
+    allb = list(boxes.values()); ov = lambda a, b: not (a[2] <= b[0] or b[2] <= a[0] or a[3] <= b[1] or b[3] <= a[1])
+    pairs = [(i, j) for i in range(len(allb)) for j in range(i + 1, len(allb)) if ov(allb[i], allb[j])]
+    return dict(img=img, land=land, rel=rel, wash=wash, finish=finish, names=names, boxes=allb, overlaps=pairs, trees=nt)
+
+SEEDS_DEFAULT = [(-1.5, 50.2), (0.0, 50.2), (-3.0, 49.0), (-2, 48.6), (18, 34), (34, 43), (-9, 40), (5, 38), (25, 35), (12, 45.5), (2.5, 48.5)]
+_RIV = None
+def load_rivers_all():
+    global _RIV
+    if _RIV is None:
+        d = json.load(open(os.path.join(DATA, 'ne_10m_rivers_lake_centerlines.geojson'), encoding='utf8'))
+        _RIV = [(f['properties']['name'], shape(f['geometry'])) for f in d['features']]
+    return _RIV

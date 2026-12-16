@@ -11,7 +11,7 @@ ACTIVE_1204 = {'Byzantine Empire', 'Republic of Venice', 'Kingdom of Hungary', '
 STRAIT_1204 = [([(25.95, 39.95), (26.2, 40.06), (26.45, 40.2), (26.7, 40.35), (27.0, 40.43), (27.3, 40.5)], 4)]
 GAIN = 0.34
 
-def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, strait=None, grey=(), hide_names=(), auto_labels=(), city_fn=None):
+def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, strait=None, grey=(), hide_names=(), auto_labels=(), city_fn=None, avoid=()):
     """v: mapstyle View. clio: list of dict(name, member, geom). labels: [(text 'A|B', lon, lat, size, track)].
     cities: [(name, lon, lat, charge)]. city_col: {name: rgb}. Returns dict(base=RGBA, names=RGBA, boxes=..., land=bool, wash=..., metrics)."""
     wash = build_washes(v, clio)
@@ -34,7 +34,7 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
         if auto:   # shot-specific labels: no overlap with an already placed label
             ls_ = t.split('|'); wd_ = max(text_w(fl(sz), ln, tr * S) for ln in ls_); ht_ = sz * S * 1.3 * len(ls_)
             bx_ = (x - wd_ / 2 - 6 * S, y - ht_ / 2 - 4 * S, x + wd_ / 2 + 6 * S, y + ht_ / 2 + 4 * S)
-            if any(not (bx_[2] <= q[0] or q[2] <= bx_[0] or bx_[3] <= q[1] or q[3] <= bx_[1]) for q in taken): continue
+            if any(not (bx_[2] <= q[0] or q[2] <= bx_[0] or bx_[3] <= q[1] or q[3] <= bx_[1]) for q in list(taken) + list(avoid)): continue
             taken.append(bx_)
         f = fl(sz); lines = t.split('|')
         for i, ln in enumerate(lines):

@@ -52,6 +52,12 @@ assert len(SHOTS) == len(rows) == CFG['block']['expected_shots'], (len(SHOTS), l
 for _s, _r in zip(SHOTS, rows): assert _s['kode'] == _r['kode'], (_s['kode'], _r['kode'])
 DUR = rows[-1]['offset_lokal_dtk'] + rows[-1]['vo']['durasi_dtk'] + CFG['block'].get('tail_s', 1.2)
 print('durasi blok', DUR)
+LVL_RULE = {**dict(region_min_km=1500, war_max_km=150), **CFG.get('style', {}).get('level_rule', {})}   # Ridho 2026-12-16: region = wide Mediterranean-class shots only; France/Normandy zoom = tactical; battle = war
+def shot_level(s):
+    if s.get('level'): return s['level']
+    c = s['cam']; wkm = c[2] * 111.32 * math.cos(math.radians(c[1]))
+    return 'region' if wkm >= LVL_RULE['region_min_km'] else ('war' if wkm < LVL_RULE['war_max_km'] else 'tactical')
+
 PAPER = (238, 229, 208); LAND = (168, 184, 128); INK = (52, 40, 28); CREAM = (252, 242, 222)
 ST = CFG['style']
 SPEC = {k: tuple(v) for k, v in ST['spec'].items()}
@@ -344,7 +350,7 @@ import hashlib as _hl
 PAN_P = CFG.get('panel', {}).get('pan_margin', 0.2)
 def _cache_key(si):
     src = open(os.path.join(BASE, IN['regional_module'] if IN.get('regional_module') else 'peta/regional/render_peta_regional_uji90.py'), 'rb').read() if True else b''
-    return _hl.md5(json.dumps([SHOTS[si], shot_year(si), R.W, R.H, 'v3', PAN_P if (FIX.get('still_pan') and si in stills) else 0, bool(FIX.get('terrarium')) and not args.legacy_compat, 'terr5', 'v17draw1'], sort_keys=True, default=str).encode() + src + open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','region_v17.py'),'rb').read()).hexdigest()[:16]
+    return _hl.md5(json.dumps([SHOTS[si], shot_year(si), R.W, R.H, 'v3', PAN_P if (FIX.get('still_pan') and si in stills) else 0, bool(FIX.get('terrarium')) and not args.legacy_compat, 'terr5', 'v17draw2', LVL_RULE], sort_keys=True, default=str).encode() + src + open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','region_v17.py'),'rb').read()+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','tactical_v17.py'),'rb').read()).hexdigest()[:16]
 _ONLY=set(filter(None,os.environ.get('ONLY_SHOTS','').split(',')))   # debug: build variants only for these shot codes (others = blank placeholders)
 for si,s in enumerate(SHOTS):
     if _ONLY and rows[si]['kode'] not in _ONLY:
@@ -355,7 +361,7 @@ for si,s in enumerate(SHOTS):
             variants.append(Image.open(_cp + '.png').convert('RGB')); variants_nl.append(Image.open(_cp + '.nl.png').convert('RGB') if os.path.exists(_cp + '.nl.png') else None); gate_region.append(json.load(open(_cp + '.json'))); FRAMES.append(None); print('cache hit', rows[si]['kode'], flush=True)
             clon, clat, vwdeg = s['cam']; _g = gate_region[-1]; _wd = _g.get('wide'); _W0, _H0 = R.W, R.H
             if TERR:
-                R.W, R.H = TW, TH; FRAMES[-1] = TM.TFrame(TM.make_view(s['cam'], PAN_P, s.get('level', 'region')), (TW, TH, PAN_P), 1.0 / KS)
+                R.W, R.H = TW, TH; FRAMES[-1] = TM.TFrame(TM.make_view(s['cam'], PAN_P, shot_level(s)), (TW, TH, PAN_P), 1.0 / KS)
             else:
                 if _wd: R.W, R.H = _wd[0], _wd[1]
                 FRAMES[-1] = R.Frame(clon, clat, vwdeg * 111.32 * math.cos(math.radians(clat)) * (1 + 2 * (_wd[2] if _wd else 0))); FRAMES[-1].wide = tuple(_wd) if _wd else None
@@ -367,7 +373,7 @@ for si,s in enumerate(SHOTS):
     _W0,_H0=R.W,R.H
     if _p: R.W,R.H=int(_W0*(1+2*_p)),int(_H0*(1+2*_p))
     if TERR and not s.get('world'):   # Terrarium base map (v17/v18 pipeline): all non-world shots render wide so the map can pan; mercator view, DEM tiles fetched/cached
-        _p=PAN_P; _lvl=s.get('level','region'); R.W,R.H=TW,TH
+        _p=PAN_P; _lvl=shot_level(s); R.W,R.H=TW,TH
         _v=TM.make_view(s['cam'],_p,_lvl); fr=TM.TFrame(_v,(TW,TH,_p),1.0/KS); FRAMES.append(fr)
         print('terrarium',rows[si]['kode'],_lvl,'tile zoom z%d'%_v.tile_zoom,'DEM/frame density x%.2f'%_v.density_ratio,flush=True)
     else:
@@ -379,6 +385,8 @@ for si,s in enumerate(SHOTS):
         import info as _info, mapstyle.region_v17 as RV
         from shapely.geometry import Point as _Pt, box as _bx
         _v=fr.v; _pins={p[0] for p in s.get('pins',[])}; _act=set(s.get('act',[])); _grey=set(s.get('grey',()))
+        _kz=1.0/fr.k; _fx=R.W/1280.0   # render px per working px; engine px per 1280-frame px
+        _avoid=[((_px-190*_fx)*_kz,(_py-45*_fx)*_kz,(_px+190*_fx)*_kz,(_py+30*_fx)*_kz) for _px,_py in (fr.p1(p_[1],p_[2]) for p_ in s.get('pins',[]))]   # event tag / leader zone around each pin: baked labels keep out
         _w0=_info.build_washes(_v,clio_dicts_for(shot_year(si)))
         _auto=[]
         for _w in sorted(_w0,key=lambda w:-w['geom'].area):
@@ -395,7 +403,12 @@ for si,s in enumerate(SHOTS):
                 key=(own['lord'] if own else '').lower()
                 out.append((nama,lon,lat,next((c for k,c in CHARGES.items() if k in key),None))); col[nama]=own['color'] if own else (150,130,100)
             return out,col
-        RR=RV.render_region(_v,clio_dicts_for(shot_year(si)),_act,TERR_SEEDS+[(28.0,40.75)],[],[],{},strait=(RV.STRAIT_1204 if s.get('level','region')=='region' else None),grey=_grey,auto_labels=_auto,city_fn=_cityfn)
+        if shot_level(s)=='tactical':   # locked v17 tactical mockup (build_tactical16.py as a function): beige DEM base, trees, rivers, straight halo labels, dot/star cities
+            import mapstyle.tactical_v17 as TV
+            _cits=[(n_,lo_,la_,'star' if n_=='Paris' else 'dot') for n_,lo_,la_ in CITIES if n_ not in _pins]
+            RR=TV.render_tactical(_v,clio_dicts_for(shot_year(si)),_act,auto_labels=_auto,cities=_cits,grey=_grey,seeds=TERR_SEEDS,avoid=_avoid)
+        else:
+            RR=RV.render_region(_v,clio_dicts_for(shot_year(si)),_act,TERR_SEEDS+[(28.0,40.75)],[],[],{},strait=(RV.STRAIT_1204 if shot_level(s)=='region' else None),grey=_grey,auto_labels=_auto,city_fn=_cityfn,avoid=_avoid)
         _img=RR['img']; _land=RR['land']; _wash=RR['wash']
         _dg=lambda geom:_info.hatch(_v,geom,_land,spacing=5,width=1.6)
         if s.get('hatch')=='syria':
@@ -446,7 +459,7 @@ for si,s in enumerate(SHOTS):
             elif name in VASAL: col=VASAL_TUAN[name]
             else: col=polity_col(name)
             _wash.append(dict(name=name,geom=_g,color=col,dens=(TERR_WASH['active'] if name in act else TERR_WASH['inactive'])))
-        arr,land,_rel,_fac=TM.K.render_base(fr.v,TERR_SEEDS,_wash,gain=TERR_GAIN.get(s.get('level','region'),0.34),palette='sage',tint=0.4,sea=(241,236,225),contour=500,contour_alpha=0.3,coast_alpha=0.6)
+        arr,land,_rel,_fac=TM.K.render_base(fr.v,TERR_SEEDS,_wash,gain=TERR_GAIN.get(shot_level(s),0.34),palette='sage',tint=0.4,sea=(241,236,225),contour=500,contour_alpha=0.3,coast_alpha=0.6)
         arr=arr.astype(np.float32); print('terrarium v17 relief',round(_rel,2),flush=True)
         _big=max(_wash,key=lambda w:w['geom'].area) if _wash else None
         if _big is not None:
