@@ -43,7 +43,7 @@ Proposed design once unblocked: `engine-block/block_engine.py` + `configs/blok01
 
 * Skipper verdict on r4 (relayed by Kowalski): only SFX and BGM lacking, raise slightly. r5 = r4 picture + remix: BGM volume 0.10 -> 0.14, 33 SFX cues from engine events (`audio.sfx.rules`: zoom-peta on camera moves, pin-konstantinopel row 1, marker-titik on labels, slap-panel on stills, rel-tick on row change). Two-pass loudnorm keeps -16.2 LUFS, TP -1.9 dBTP, LRA 4.6. New flag `--remix` (audio only, reuses prolog-silent.mp4). Video: `qa/video/prolog-final-r5.mp4` (r4 removed).
 
-* Style rule relayed (Ridho): no SR_50M in production. v16 style in Block 1 = DEM Terrarium + terrain symbol layer, min tile zoom region z8 / tactical z9 / war z12 (visual rules 24.10). World-level source undefined -> ask Muse. Not implemented yet in engine-block (legacy mode still uses the v5 wash/relief path).
+* Style rule (Ridho correction 2026-12-16): engine-block follows final v18 map style (sym16/symbols/kit modules reused; symbols in tactical+war; region = v18 as-is, region symbols pending Ridho; world = locked v4, no DEM). Terrarium z8/z9/z12. Not implemented yet. v17 `6371119` + v18-hybrid `42c79e1` pushed to claude/map-collage-events (after rebase onto 3faddd2).
 
 ## Next steps
 1. Rebase on origin/claude/map-collage-events (fe70ea0), use real `peta/mask-prolog-20261214/` (16 masks now in repo); re-run equivalence + final render.

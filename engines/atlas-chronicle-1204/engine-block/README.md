@@ -10,8 +10,11 @@ Refactor of `../perakitan-akhir/render_blok01_v5_20261215.py`. Logic in `block_e
 `peta/ne_110m_land.geojson`, `peta/regional/ne_10m_land.zip` (Natural Earth, public domain) and optionally `peta/SR_50M/SR_50M.tif` (relief; without it hills are flat).
 Pillow without libraqm: `smcp` is skipped (labels are upper-case, so no visible change).
 
-## Map style note (visual rules §24.10, relayed 2026-12-16)
-`SR_50M` is read only by the legacy Block 1 renderer (`--legacy-compat` equivalence). Production style v16: region, tactical and war base maps use **DEM Terrarium only**; terrain is shown by a symbol layer
-(symbol positions from DEM elevation/slope, Poisson-disk), not by hillshade. Minimum tile zoom: region >= z8, tactical >= z9, war >= z12. World level: source not yet fixed in the rules (open question for Muse).
-
-Attribution: Terrarium DEM tiles (Mapzen / AWS Terrain Tiles), Cliopatria (polity polygons), Natural Earth (public domain).
+## Map style (correction, Ridho 2026-12-16): follow the final v18 map style, not the old Block 1 style
+Reference: `review-image/map-regen-1204-v18-hybrid/` (+ `map-regen-1204-v17/`, `map-regen-1204-v16/` for method/attribution) on branch `claude/map-collage-events`; commits v17 `6371119`, v18-hybrid `42c79e1`.
+* **tactical + war**: terrain symbols (trees, hills, mountains, ...) drawn by reusing the SAME symbol modules as v18 (`scripts/sym16.py`, `symbols.py`, `kit.py`, placement from DEM elevation/slope; v18-hybrid = raster base + SVG vector layer for war). No separate/new placement code in the engine.
+* **region**: follow v18 as-is (v17 removed all terrain symbols in region; softer border, wash 0.20/0.55). Whether region gets symbols is waiting for Ridho's answer.
+* **world**: locked v4 asset, no DEM, no symbols.
+* DEM = Terrarium; min tile zoom region z8, tactical z9, war z12 (visual rules 24.10). `SR_50M` only for the legacy `--legacy-compat` equivalence path (old v5 Block 1 renderer).
+* Attribution: Terrarium (Mapzen / AWS Terrain Tiles), Cliopatria, Natural Earth (public domain).
+Status: not implemented in engine-block yet (legacy path = v5 wash/relief). Block 1 frames stay 0 px vs v5 in `--legacy-compat`.
