@@ -12,15 +12,15 @@ description: >-
 Engine = `engines/atlas-chronicle-1204/engine-block/block_engine.py`, dikendalikan config + data. Skill ini hanya cara MENJALANKANNYA. Aturan visual ada di `engines/atlas-chronicle-1204/docs/aturan-visual-per-blok-1204.md` (bagian 25). Jangan mengubah aturan, config gaya, atau kode engine untuk "membuat lolos"; kalau gagal, laporkan.
 
 ## Kunci (jangan diubah)
-- Repo `redoctrine-sys/redoctrine-video-skills`, branch `engine-prolog-config` (pin: commit `b68ce8e` atau lebih baru yang diumumkan Code). Render acuan Blok 1: branch `claude/map-collage-events`, folder `review-image/engine-compare-1204/ref-block01/` (19 PNG + `MANIFEST.json`, commit `3ea1558`).
+- Repo `redoctrine-sys/redoctrine-video-skills`, branch `engine-prolog-config` (pin: commit `6dd8575` atau lebih baru yang diumumkan Code). Render acuan Blok 1: branch `claude/map-collage-events`, folder `review-image/engine-compare-1204/ref-block01/` (19 PNG + `MANIFEST.json`, commit `3ea1558`).
 - Lingkungan: Python 3.11, `pip install -r engines/atlas-chronicle-1204/engine-block/requirements.txt`. Setiap perintah dengan `PYTHONUTF8=1 PYTHONHASHSEED=0` (label acak ditentukan seed ini; tanpa itu hasil beda).
 - Jaringan: render pertama mengunduh tile Terrarium (AWS terrain tiles, publik, tanpa kunci) ke `<cache>/terrarium` (±300 MB untuk Blok 1). Render kedua memakai cache.
-- Input besar ada di git, di akar repo, branch `engine-prolog-config` (dan `claude/map-collage-events`): paket produksi `paket-produksi-1204/paket-1204.part01..18.rar` (commit `380ed20`; ekstrak dari part01 dengan UnRAR/WinRAR/7-Zip sampai muncul `paket-produksi-1204/{still,vo,bgm-sfx,shotplan,naskah,peta}`; 520 MB) dan `peta/cliopatria.geojson.zip` (commit `b85ae90`, sha256 isi `b099e8dd5efb1e7572b3ad59f5b69e2229fcd1688a46aaaefcb45cd99eb6d8d9`; rilis lain menggambar border berbeda dan ditolak perakit). Keduanya diperiksa Code 16 Des: hash cocok, 133 still, 347 VO, 26 berkas BGM/SFX ada, 19 frame Blok 1 identik dengan acuan.
+- Input (bukan engine, tidak perlu di-commit lagi): paket-1204 yang sudah diekstrak dan Cliopatria di disk lokal Muse, dipakai lewat path lokal. Perakit memverifikasi keduanya dan MENOLAK yang beda: Cliopatria harus sha256 `b099e8dd5efb1e7572b3ad59f5b69e2229fcd1688a46aaaefcb45cd99eb6d8d9` (exit bukan 0), berkas Blok 1 paket (5 still, 19 VO, 26 BGM/SFX) dicek sha256 terhadap `engine-block/data/pack_manifest_blok01.json` (exit 3). Jangan pakai `--allow-*`. Salinan identik ada di repo bila perlu: `paket-produksi-1204/*.rar` (380ed20) dan `peta/cliopatria.geojson.zip` (b85ae90), keduanya di branch `engine-prolog-config`.
 
 ## Tahap 1 — rakit pohon aset
 ```
 cd engines/atlas-chronicle-1204/engine-block
-python tools/build_asset_tree.py --pack <hasil ekstrak>/paket-produksi-1204 --clio <repo>/peta/cliopatria.geojson.zip --dest <ASSETS>
+python tools/build_asset_tree.py --pack <path lokal>/paket-produksi-1204 --clio <path cliopatria.geojson atau .zip> --dest <ASSETS>
 ```
 `<ASSETS>` harus kosong. Sukses = `OK: asset tree complete` (exit 0). Exit 2 = daftar berkas hilang; hentikan dan laporkan daftarnya.
 
