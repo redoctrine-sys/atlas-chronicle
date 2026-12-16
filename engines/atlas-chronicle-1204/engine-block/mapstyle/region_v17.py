@@ -9,6 +9,7 @@ from sym16 import *
 
 ACTIVE_1204 = {'Byzantine Empire', 'Republic of Venice', 'Kingdom of Hungary', 'County of Champagne', 'County of Blois', 'County of Flanders'}
 STRAIT_1204 = [([(25.95, 39.95), (26.2, 40.06), (26.45, 40.2), (26.7, 40.35), (27.0, 40.43), (27.3, 40.5)], 4)]
+BG_DENS = 0.28   # background (non-event) realms: coloured, clearly below the event realms' 0.55 (Ridho 2026-12-16)
 GAIN = 0.34
 
 def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, strait=None, grey=(), hide_names=(), auto_labels=(), city_fn=None, avoid=(), tidy=True):
@@ -16,8 +17,9 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
     cities: [(name, lon, lat, charge)]. city_col: {name: rgb}. Returns dict(base=RGBA, names=RGBA, boxes=..., land=bool, wash=..., metrics)."""
     wash = build_washes(v, clio)
     if tidy: from partition import tidy_washes; wash = tidy_washes(wash)
+    if tidy: from partition import recolor_background; recolor_background(wash, active)   # background realms: own hues, never an event party's
     for w in wash:
-        w['dens'] = 0.55 if w['name'] in active else 0.20     # user: inactive was too faint, active a bit stronger
+        w['dens'] = 0.55 if w['name'] in active else (BG_DENS if tidy else 0.20)     # user: inactive was too faint, active a bit stronger
         if w['name'] in grey: w['color'] = (120, 118, 112)
     img, land, rel, fac = render_base(v, seeds, wash, gain=GAIN, palette='sage', carve=strait, tint=0.4, sea=(241, 236, 225), contour=500, contour_alpha=0.3, coast_alpha=0.6)
     P = lambda lo, la: tuple(float(a) for a in v.proj(lo, la))

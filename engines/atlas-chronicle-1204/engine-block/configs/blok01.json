@@ -402,6 +402,31 @@
    "other_edge": "dashed sepia",
    "module": "mapstyle/partition.py",
    "doc": "25.15"
+  },
+  "near_year_tol": 5,
+  "polity_override": [],
+  "shield_placement": {
+   "attach_to_pin": true,
+   "dy_px": -36,
+   "caption_when_attached": false,
+   "doc": "25.16"
+  },
+  "background_realms": {
+   "dens": 0.28,
+   "event_dens": 0.55,
+   "colour": "per lord from BG_PALETTE, >=120 RGB from every event colour",
+   "fixed": {
+    "Holy Roman Empire": [
+     176,
+     138,
+     72
+    ]
+   },
+   "legend": [
+    "Strong colour: realm in the event",
+    "Pale colour: other realms"
+   ],
+   "doc": "25.17"
   }
  },
  "rail": {

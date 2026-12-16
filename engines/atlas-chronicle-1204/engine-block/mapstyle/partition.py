@@ -35,3 +35,20 @@ def edge_lines(v, wash, active, tol=2e-3, smooth=True):
             if smooth and len(pts) > 3 and np.hypot(*np.diff(pts, axis=0).T).mean() > 4: pts = chaikin(pts, 2)
             res[w['name'] in active].append((w, pts))
     return res[True], res[False]
+
+# ---- background realms: coloured, but never in an event party's hue (Ridho 2026-12-16: "wilayah lain juga diwarnai ... opacity lebih rendah, warna berbeda dari event")
+BG_FIXED = {'Holy Roman Empire': (176, 138, 72)}
+BG_PALETTE = [(110, 140, 70), (160, 100, 140), (190, 150, 70), (80, 150, 90), (180, 110, 80), (140, 120, 90), (130, 130, 60), (150, 90, 110)]
+def recolor_background(wash, active, min_dist=120, fixed=None, palette=None):
+    """Non-active polities: one colour per lord, taken from BG_PALETTE entries at least `min_dist` (RGB) away from every active colour in the shot."""
+    fixed = fixed or BG_FIXED; palette = palette or BG_PALETTE
+    act_cols = [tuple(w['color']) for w in wash if w['name'] in active]
+    dist = lambda a, b: sum((x - y) ** 2 for x, y in zip(a, b)) ** 0.5
+    ok = [c for c in palette if all(dist(c, a) >= min_dist for a in act_cols)] or list(palette)
+    by_lord = {}
+    for w in sorted(wash, key=lambda w: w['lord']):
+        if w['name'] in active: continue
+        if w['name'] in fixed: w['color'] = fixed[w['name']]; continue
+        if w['lord'] not in by_lord: by_lord[w['lord']] = ok[len(by_lord) % len(ok)]
+        w['color'] = by_lord[w['lord']]
+    return wash

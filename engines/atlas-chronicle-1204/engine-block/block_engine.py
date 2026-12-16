@@ -41,6 +41,14 @@ def _fix_shot(s):
     s['cam'] = tuple(s['cam'])
     s['pins'] = [(n, lo, la, tuple(c), sd) for n, lo, la, c, sd in s.get('pins', [])]
     if 'shields' in s: s['shields'] = [(n, lo, la, (tuple(c[0]), tuple(c[1])), e) for n, lo, la, c, e in s['shields']]
+    if s.get('shields'):   # rule 25.16: a shield belongs to the pin of the same name -> sits on the pin's coordinates, shifted up SHIELD_DY px, no caption
+        import unicodedata as _ud
+        _nz=lambda t:''.join(c for c in _ud.normalize('NFD',t) if _ud.category(c)!='Mn').casefold()
+        _pm={_nz(p_[0]):p_ for p_ in s['pins']}; _at=set(); _sh=[]
+        for n,lo,la,c,e in s['shields']:
+            if _nz(n) in _pm: lo,la=_pm[_nz(n)][1],_pm[_nz(n)][2]; _at.add(n)
+            _sh.append((n,lo,la,c,e))
+        s['shields']=_sh; s['shield_attach']=_at
     for key in ('route',):
         if key in s: s[key] = (s[key][0], [tuple(p) for p in s[key][1]])
     if 'routes' in s: s['routes'] = [(k, [tuple(p) for p in w]) for k, w in s['routes']]
@@ -53,6 +61,7 @@ for _s, _r in zip(SHOTS, rows): assert _s['kode'] == _r['kode'], (_s['kode'], _r
 DUR = rows[-1]['offset_lokal_dtk'] + rows[-1]['vo']['durasi_dtk'] + CFG['block'].get('tail_s', 1.2)
 print('durasi blok', DUR)
 LVL_RULE = {**dict(region_min_km=1500, war_max_km=150), **CFG.get('style', {}).get('level_rule', {})}   # Ridho 2026-12-16: region = wide Mediterranean-class shots only; France/Normandy zoom = tactical; battle = war
+SHIELD_DY=-36   # px (1280 frame) shield centre above its pin
 def shot_level(s):
     if s.get('level'): return s['level']
     c = s['cam']; wkm = c[2] * 111.32 * math.cos(math.radians(c[1]))
@@ -293,9 +302,19 @@ def clio_dicts_for(year):
     if year in _CLIO_DICTS: return _CLIO_DICTS[year]
     from shapely.geometry import shape as _shape
     out=[]
+    _tol=CFG.get('style',{}).get('near_year_tol',5); _have={_p['Name'] for _p,_g in _CLIO_RAW if _p['FromYear']<=year<=_p['ToYear']}
     for _p,_g in _CLIO_RAW:
-        if not (_p['FromYear']<=year<=_p['ToYear']) or SHORT.get(_p['Name'],'x') is None: continue
+        if SHORT.get(_p['Name'],'x') is None: continue
+        _ex=_p['FromYear']<=year<=_p['ToYear']
+        if not _ex and not (_p['Name'] not in _have and not _p['Name'].startswith('(') and _p['FromYear']-_tol<=year<=_p['ToYear']+_tol): continue   # rule 25.17: a realm that starts/ends within +-tol years of the snapshot is still drawn (HRE starts 1202 in Cliopatria)
         out.append(dict(name=_p['Name'],member=(_p.get('MemberOf') or ''),geom=_shape(_g)))
+    for _o in CFG.get('style',{}).get('polity_override',[]):   # swappable corrections on top of Cliopatria (duchy traces etc.): {name, op: replace|union|subtract, geometry: GeoJSON geometry | file: path rel. to assets, from, to}
+        if not (_o.get('from',-9999)<=year<=_o.get('to',9999)): continue
+        _og=_shape(_o['geometry'] if 'geometry' in _o else json.load(open(os.path.join(BASE,_o['file']),encoding='utf8')))
+        _hit=[d_ for d_ in out if d_['name']==_o['name']]
+        if _o['op']=='replace' or not _hit: (_hit[0].update(geom=_og) if _hit else out.append(dict(name=_o['name'],member=_o.get('member',''),geom=_og)))
+        elif _o['op']=='union': _hit[0]['geom']=_hit[0]['geom'].union(_og)
+        elif _o['op']=='subtract': _hit[0]['geom']=_hit[0]['geom'].difference(_og)
     _CLIO_DICTS[year]=out; return out
 _CLIO_DICTS={}
 def shot_year(si):
@@ -350,7 +369,7 @@ import hashlib as _hl
 PAN_P = CFG.get('panel', {}).get('pan_margin', 0.2)
 def _cache_key(si):
     src = open(os.path.join(BASE, IN['regional_module'] if IN.get('regional_module') else 'peta/regional/render_peta_regional_uji90.py'), 'rb').read() if True else b''
-    return _hl.md5(json.dumps([SHOTS[si], shot_year(si), R.W, R.H, 'v3', PAN_P if (FIX.get('still_pan') and si in stills) else 0, bool(FIX.get('terrarium')) and not args.legacy_compat, 'terr5', 'v17draw3', LVL_RULE], sort_keys=True, default=str).encode() + src + open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','region_v17.py'),'rb').read()+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','tactical_v17.py'),'rb').read()).hexdigest()[:16]
+    return _hl.md5(json.dumps([SHOTS[si], shot_year(si), R.W, R.H, 'v3', PAN_P if (FIX.get('still_pan') and si in stills) else 0, bool(FIX.get('terrarium')) and not args.legacy_compat, 'terr5', 'v17draw7', LVL_RULE], sort_keys=True, default=str).encode() + src + open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','region_v17.py'),'rb').read()+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','tactical_v17.py'),'rb').read()).hexdigest()[:16]
 _ONLY=set(filter(None,os.environ.get('ONLY_SHOTS','').split(',')))   # debug: build variants only for these shot codes (others = blank placeholders)
 for si,s in enumerate(SHOTS):
     if _ONLY and rows[si]['kode'] not in _ONLY:
@@ -385,15 +404,17 @@ for si,s in enumerate(SHOTS):
         import info as _info, mapstyle.region_v17 as RV
         from shapely.geometry import Point as _Pt, box as _bx
         _v=fr.v; _pins={p[0] for p in s.get('pins',[])}; _act=set(s.get('act',[])); _grey=set(s.get('grey',()))
-        _kz=1.0/fr.k; _fx=R.W/1280.0   # render px per working px; engine px per 1280-frame px
+        _kz=1.0/fr.k; _fx=_W0/1280.0   # render px per working px; engine px per 1280-frame px
         _avoid=[]
         for _n_,_lo_,_la_,_c_,_sd_ in s.get('pins',[]):   # event tag zone: tag width from name, on its side + 36 px the other side; baked labels keep out
-            _px,_py=fr.p1(_lo_,_la_); _tw=(len(_n_)*9+34)*_fx
+            _px,_py=fr.p1(_lo_,_la_); _tw=(len(_n_)*10+48)*_fx
             _x0,_x1=(_px-36*_fx,_px+_tw) if _sd_=='r' else (_px-_tw,_px+36*_fx)
             _avoid.append((_x0*_kz,(_py-34*_fx)*_kz,_x1*_kz,(_py+30*_fx)*_kz))
         for _n_,_lo_,_la_,_c_,_e_ in s.get('shields',[]):   # shield + its caption
             _px,_py=fr.p1(_lo_,_la_); _tw=max(len(_n_)*8+12,40)*_fx/2
-            _avoid.append(((_px-_tw)*_kz,(_py-26*_fx)*_kz,(_px+_tw)*_kz,(_py+44*_fx)*_kz))
+            if _n_ in s.get('shield_attach',()): _py+=SHIELD_DY*_fx; _tw=22*_fx; _bt=24*_fx
+            else: _bt=44*_fx
+            _avoid.append(((_px-_tw)*_kz,(_py-26*_fx)*_kz,(_px+_tw)*_kz,(_py+_bt)*_kz))
         _w0=_info.build_washes(_v,clio_dicts_for(shot_year(si)))
         _auto=[]
         for _w in sorted(_w0,key=lambda w:-w['geom'].area):
@@ -406,13 +427,15 @@ for si,s in enumerate(SHOTS):
             out=[]; col={}
             for nama,lon,lat in CITIES:
                 if nama in _pins: continue
+                _cx,_cy=_v.proj(lon,lat)   # city under a tag/shield zone: not drawn (rule 25.13 priority)
+                if any(not (_cx+90*_fx*_kz<_a[0] or _a[2]<_cx-8*_kz or _cy+14*_kz<_a[1] or _a[3]<_cy-14*_kz) for _a in _avoid): continue
                 pt=_Pt(lon,lat); own=[w for w in wash if w['geom'].contains(pt)]; own=min(own,key=lambda w:w['geom'].area) if own else None
                 key=(own['lord'] if own else '').lower()
                 out.append((nama,lon,lat,next((c for k,c in CHARGES.items() if k in key),None))); col[nama]=own['color'] if own else (150,130,100)
             return out,col
         if shot_level(s)=='tactical':   # locked v17 tactical mockup (build_tactical16.py as a function): beige DEM base, trees, rivers, straight halo labels, dot/star cities
             import mapstyle.tactical_v17 as TV
-            _cits=[(n_,lo_,la_,'star' if n_=='Paris' else 'dot') for n_,lo_,la_ in CITIES if n_ not in _pins]
+            _cits=[(n_,lo_,la_,'star' if n_=='Paris' else 'dot') for n_,lo_,la_ in CITIES if n_ not in _pins and not any(not (_v.proj(lo_,la_)[0]+90*_fx*_kz<_a[0] or _a[2]<_v.proj(lo_,la_)[0]-8*_kz or _v.proj(lo_,la_)[1]+14*_kz<_a[1] or _a[3]<_v.proj(lo_,la_)[1]-14*_kz) for _a in _avoid)]
             RR=TV.render_tactical(_v,clio_dicts_for(shot_year(si)),_act,auto_labels=_auto,cities=_cits,grey=_grey,seeds=TERR_SEEDS,avoid=_avoid)
         else:
             RR=RV.render_region(_v,clio_dicts_for(shot_year(si)),_act,TERR_SEEDS+[(28.0,40.75)],[],[],{},strait=(RV.STRAIT_1204 if shot_level(s)=='region' else None),grey=_grey,auto_labels=_auto,city_fn=_cityfn,avoid=_avoid)
@@ -675,6 +698,7 @@ def event_boxes(si):
             boxes.append((lx, ly, lx + lab.width, ly + lab.height))
         for nama, lon, lat, (c1, c2), emb in s_.get('shields', []):
             x, y = screen_xy(lon, lat, cam_, shift_); tw = len(nama) * 7 + 10
+            if nama in s_.get('shield_attach', ()): y += SHIELD_DY; boxes.append((x - 17, y - 21, x + 17, y + 21)); continue
             boxes.append((x - max(17, tw / 2), y - 21, x + max(17, tw / 2), y + 40))
         for kind, pts in ([s_['route']] if s_.get('route') else []) + list(s_.get('routes', [])):
             sp = [screen_xy(lo, la, cam_, shift_) for lo, la in pts]
@@ -834,18 +858,21 @@ for i in _times:
                 d.line([rx-14,ry+14,rx+14,ry-14],fill=(200,25,35,255),width=6)
         # perisai + nama menempel
         for _k,(nama,lon,lat,(c1,c2),emb) in enumerate(s.get('shields',[])):
-            x,y=screen_xy(lon,lat,cam,shift)
+            x,y=screen_xy(lon,lat,cam,shift); _att=nama in s.get('shield_attach',())
+            if _att: y+=SHIELD_DY
             if -40<x<MW+40 and -40<y<MH:
                 u=ease_in(lt,0.1*_k,0.35)*(1-ease_in(lt,rows[si]['vo']['durasi_dtk']-0.25,0.25)); sh=shield_img(c1,c2,emb)
                 paste_fade(frame,sh,x-17,y-21,u,0.7+0.3*u)
                 d=ImageDraw.Draw(frame,'RGBA'); f=(map_font(14,True) if FIX.get('font_unify') else font(12,True)); tw=d.textlength(nama,font=f)
-                if u>0:
+                if u>0 and not _att:
                     d.text((x-tw/2,y+24),nama,font=f,fill=INK+(int(255*u),),stroke_width=3,stroke_fill=PAPER+(int(235*u),))   # rule 25.13: shield caption = plain text + paper halo, no torn plate (plates only for event tags)
         # pin + label sobek di samping pin (tidak menutupi lokasi)
         _obst=[]; _placed=[]
         if FIX.get('label_collision'):
             for _nm,_lo,_la,_cc,_em in s.get('shields',[]):
-                _sx,_sy=screen_xy(_lo,_la,cam,shift); _tw=len(_nm)*7+10; _obst.append((_sx-max(17,_tw/2)-4,_sy-21-4,_sx+max(17,_tw/2)+4,_sy+40+4))
+                _sx,_sy=screen_xy(_lo,_la,cam,shift)
+                if _nm in s.get('shield_attach',()): _sy+=SHIELD_DY; _obst.append((_sx-21,_sy-25,_sx+21,_sy+21)); continue
+                _tw=len(_nm)*7+10; _obst.append((_sx-max(17,_tw/2)-4,_sy-21-4,_sx+max(17,_tw/2)+4,_sy+40+4))
             for _nm,_lo,_la,_cc,_sd in s.get('pins',[]):
                 _px,_py=screen_xy(_lo,_la,cam,shift); _obst.append((_px-17,_py-17,_px+17,_py+17))
         for nama,lon,lat,col,side in s.get('pins',[]):
@@ -932,10 +959,11 @@ for i in _times:
     d.text((MW+12,28),RAIL['subtitle'],font=font(13,True),fill=CREAM+(255,))
     _leg=s.get('legend') or []
     if not _leg and FIX.get('auto_legend') and not s.get('world') and 1.0<=lt<=6.4:   # rules 3.5: max 3 rows, only symbols that are drawn, shown 4-6 s
+        if TERR and not s.get('world'): _leg+=['Strong colour: realm in the event','Pale colour: other realms']   # rule 25.17
         if s.get('shields'): _leg.append('Shield: party in the event')
-        if s.get('pins'): _leg.append('Ring + tag: event place')
-        if s.get('hatch') or s.get('zara'): _leg.append('Hatching: disputed land')
+        elif s.get('hatch') or s.get('zara'): _leg.append('Hatching: disputed land')
         elif s.get('routes') or s.get('route'): _leg.append('Dashed line: route')
+        elif s.get('pins'): _leg.append('Ring + tag: event place')
         else: _leg.append('Colour wash: realm')
         _leg=_leg[:3]
     _hist=(CFG.get('legend',{}).get('rail_history_max',6) if (FIX.get('legend_in_rail') and _leg) else 8)

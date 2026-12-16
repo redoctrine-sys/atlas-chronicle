@@ -1228,3 +1228,14 @@ Urutan prioritas bila berebut tempat (yang kalah tidak digambar, tidak ditumpuk)
 - Setiap ruas border digambar **sekali**: ruas yang berbatasan dengan polity aktif = garis penuh gelap (warna polity ×0,45), selain itu putus-putus sepia (`edge_lines`). Tidak ada dua garis berimpit dengan fase putus berbeda.
 - Berlaku di region dan taktis; sumber border tetap daftar `clio` per tahun yang bisa diganti (koreksi duchy nanti).
 - Acceptance mockup region memakai `tidy=False` supaya tetap sama dengan `region_1204.jpg`; mesin memakai `tidy=True`.
+
+### 25.16 Penempatan perisai (Ridho 16 Des, setuju)
+- Perisai milik pin yang namanya sama (tanpa aksen/huruf besar): koordinatnya = koordinat pin, digeser 36 px (bingkai 1280) ke atas; **tanpa nama perisai** (nama sudah di tag).
+- Perisai tanpa pin sepadan: koordinat dari data shot (ibu kota pihak itu; pihak tanpa kota = pusat poligonnya) + nama perisai bertepi lurus (§25.13).
+- Label wilayah dan kota yang kotaknya memotong perisai/tag tidak digambar.
+
+### 25.17 Wilayah latar (bukan pihak event) dan legenda (Ridho 16 Des)
+- Semua polity di tampilan diwarnai, termasuk yang tidak terlibat event (mis. HRE). Wilayah event: warna pihaknya, wash 0,55. Wilayah latar: **opasitas lebih rendah (0,28)** dan **warna beda dari semua pihak event di shot itu**: satu warna per penguasa dari palet latar (zaitun, mauve, emas, hijau, tanah liat, cokelat…), hanya yang jaraknya ≥120 (RGB) dari warna pihak aktif (`partition.recolor_background`). HRE tetap oker (176,138,72).
+- Polity yang mulai/berakhir dalam ±5 tahun dari snapshot ikut digambar bila tidak ada di tahun snapshot (HRE mulai 1202 di Cliopatria, snapshot Blok 1 = 1200): `style.near_year_tol`.
+- Legenda rail (1,0–6,4 dtk per shot, maks 3 baris) untuk level region/taktis: `Strong colour: realm in the event`, `Pale colour: other realms`, lalu satu dari perisai / arsiran / rute / cincin+tag.
+- Koreksi geometri yang bisa diganti di atas Cliopatria: `style.polity_override` = daftar `{name, op: replace|union|subtract, geometry|file, from, to}` (dipakai untuk trace duchy Shepherd 1911 / Droysen 1886 dan perbaikan poligon bersudut persegi); kosong sampai trace tersedia.
