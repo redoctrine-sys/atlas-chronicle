@@ -36,7 +36,7 @@ Status: not implemented in engine-block yet (legacy path = v5 wash/relief). Bloc
 * Level use (Ridho): world = block opener or jump > 2500 km; region = base, first row of each block always region; tactical = >= 2 named places within ~800 km; war = sourced battle with 3 stages (start, contact, end). Camera: pan <= 10 % screen width/s, 1-1.5 big moves/min, camera still 1.5 s before labels.
 * Compass (Ridho: used): drawn top-right of the map area (config `compass`, fix `compass`), reserved as obstacle for still slots (right-top slot therefore unused unless shrunk clear of it).
 * Rail/legend (Ridho approved): legend in the right rail under the timeline list; rail moves up; when full the topmost entry hides.
-* Tactical style = v17 (soft trees, faint hills/mountains). Prolog engine is locked: version tag `engine-prolog-v1`, later changes only through config.
+* Tactical style = v16 (Ridho 2026-12-16, replaces v17): reference review-image/map-regen-1204-v16/tactical_1204.jpg, commit 03be169; legend stays in the rail. Prolog engine is locked: version tag `engine-prolog-v1`, later changes only through config.
 
 ## War data sheet (Kowalski 5ed521d, skills/map-timeline 23) - engine review 2026-12-16
 Adopted: war level only, <=1 per battle, 2 states (A pre-contact, gone at contact X; B post-contact only if the script names casualties/result), numbers only from script (`-` otherwise, `sumber_baris` required), fixed box x24-464 y72-~332, min 4 s, config `data_sheet`; the box is an obstacle for still slots.
