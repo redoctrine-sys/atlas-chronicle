@@ -299,6 +299,10 @@
     "active": 0.55,
     "note": "Ridho 2026-12-16: keep v17/v18 values; replaces 0.10/0.45 of the brief"
    }
+  },
+  "terrarium_wash": {
+   "active": 0.55,
+   "inactive": 0.2
   }
  },
  "rail": {
@@ -331,7 +335,8 @@
   "legend_in_rail": true,
   "compass": true,
   "still_pan": true,
-  "label_collision": true
+  "label_collision": true,
+  "terrarium": true
  },
  "cinematography": {
   "drift_max_pct_per_s": 1.0,

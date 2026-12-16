@@ -310,20 +310,29 @@ def fast_mask(fr,polys):
             hp=fr.proj(hole[:,0],hole[:,1])
             if len(hp)>=3: d.polygon(hp.ravel().tolist(),fill=0)
     return np.asarray(im)>0
+TERR=bool(FIX.get('terrarium')) and not args.legacy_compat
+TERR_WASH={**dict(active=0.55,inactive=0.20),**CFG.get('style',{}).get('terrarium_wash',{})}; TERR_GAIN={**dict(region=0.34,tactical=0.30,war=0.30),**CFG.get('style',{}).get('terrarium_gain',{})}
+if TERR:
+    sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import mapstyle.terrarium as TM
+    TW,TH=int(R.W*(1+2*CFG.get('panel',{}).get('pan_margin',0.2))),int(R.H*(1+2*CFG.get('panel',{}).get('pan_margin',0.2)))
+    TM.setup(TW,TH,os.path.join(args.cache or BASE,'terrarium'),f'{BASE}/peta/fonts',1)
 FRAMES=[]; variants=[]; gate_region=[]; variants_nl=[]   # variants_nl: same map WITHOUT baked names (names fade under the still)
 import hashlib as _hl
 PAN_P = CFG.get('panel', {}).get('pan_margin', 0.2)
 def _cache_key(si):
     src = open(os.path.join(BASE, IN['regional_module'] if IN.get('regional_module') else 'peta/regional/render_peta_regional_uji90.py'), 'rb').read() if True else b''
-    return _hl.md5(json.dumps([SHOTS[si], shot_year(si), R.W, R.H, 'v3', PAN_P if (FIX.get('still_pan') and si in stills) else 0], sort_keys=True, default=str).encode() + src).hexdigest()[:16]
+    return _hl.md5(json.dumps([SHOTS[si], shot_year(si), R.W, R.H, 'v3', PAN_P if (FIX.get('still_pan') and si in stills) else 0, bool(FIX.get('terrarium')) and not args.legacy_compat, 'terr2'], sort_keys=True, default=str).encode() + src).hexdigest()[:16]
 for si,s in enumerate(SHOTS):
     if args.cache and not s.get('world'):
         _cp = os.path.join(args.cache, 'blok%02d_%02d_%s' % (BLK, si, _cache_key(si)))
         if os.path.exists(_cp + '.png'):
             variants.append(Image.open(_cp + '.png').convert('RGB')); variants_nl.append(Image.open(_cp + '.nl.png').convert('RGB') if os.path.exists(_cp + '.nl.png') else None); gate_region.append(json.load(open(_cp + '.json'))); FRAMES.append(None); print('cache hit', rows[si]['kode'], flush=True)
             clon, clat, vwdeg = s['cam']; _g = gate_region[-1]; _wd = _g.get('wide'); _W0, _H0 = R.W, R.H
-            if _wd: R.W, R.H = _wd[0], _wd[1]
-            FRAMES[-1] = R.Frame(clon, clat, vwdeg * 111.32 * math.cos(math.radians(clat)) * (1 + 2 * (_wd[2] if _wd else 0))); FRAMES[-1].wide = tuple(_wd) if _wd else None
+            if TERR:
+                R.W, R.H = TW, TH; FRAMES[-1] = TM.TFrame(TM.make_view(s['cam'], PAN_P, s.get('level', 'region')), (TW, TH, PAN_P))
+            else:
+                if _wd: R.W, R.H = _wd[0], _wd[1]
+                FRAMES[-1] = R.Frame(clon, clat, vwdeg * 111.32 * math.cos(math.radians(clat)) * (1 + 2 * (_wd[2] if _wd else 0))); FRAMES[-1].wide = tuple(_wd) if _wd else None
             R.W, R.H = _W0, _H0; continue
     CLIO_S=clio_for(shot_year(si))
     clon,clat,vwdeg=s['cam']
@@ -331,74 +340,124 @@ for si,s in enumerate(SHOTS):
     _p=PAN_P if (FIX.get('still_pan') and si in stills and not s.get('world')) else 0.0
     _W0,_H0=R.W,R.H
     if _p: R.W,R.H=int(_W0*(1+2*_p)),int(_H0*(1+2*_p))
-    fr=R.Frame(clon,clat,width_km*(1+2*_p)); fr.wide=(R.W,R.H,_p) if _p else None; FRAMES.append(fr)
+    if TERR and not s.get('world'):   # Terrarium base map (v17/v18 pipeline): all non-world shots render wide so the map can pan; mercator view, DEM tiles fetched/cached
+        _p=PAN_P; _lvl=s.get('level','region'); R.W,R.H=TW,TH
+        _v=TM.make_view(s['cam'],_p,_lvl); fr=TM.TFrame(_v,(TW,TH,_p)); FRAMES.append(fr)
+        print('terrarium',rows[si]['kode'],_lvl,'tile zoom z%d'%_v.tile_zoom,'DEM/frame density x%.2f'%_v.density_ratio,flush=True)
+    else:
+        fr=R.Frame(clon,clat,width_km*(1+2*_p)); fr.wide=(R.W,R.H,_p) if _p else None; FRAMES.append(fr)
     if s.get('world'):
         variants.append(world.resize((MW,MH),Image.LANCZOS)); variants_nl.append(None); continue
-    bbox=R.frame_bbox(fr,pad_deg=1.0); land=fast_land(fr,bbox)
-    masks={}
-    for name,polys,bb in CLIO_S:
-        if bb[2]<bbox[0] or bb[0]>bbox[2] or bb[3]<bbox[1] or bb[1]>bbox[3]: continue
-        m=fast_mask(fr,polys)&land
-        if m.sum()>=30: masks[name]=m
-    a_land,e_land=R.wash(land.astype(np.float32),1204+si,R.LAND_DENS)
-    Srel,RUG=R.relief(fr,a_land)
-    k=(0.55*RUG)[...,None]
-    land_col=np.asarray(R.LAND_WASH,np.float32)*(1-k)+np.asarray(R.MOUNT_COL,np.float32)*k
-    arr=np.empty((R.H,R.W,3),np.float32); arr[:]=R.PAPER
-    arr=R.lay(arr,a_land,e_land,land_col,R.EDGE_DARK_LAND)
-    ev_any=np.zeros((R.H,R.W),np.float32); covered=np.zeros((R.H,R.W),bool)
-    act=set(s.get('act',[])); grey=set(s.get('grey',()))
-    for name,m in sorted(masks.items(),key=lambda kv:-kv[1].sum()):
-        if name=='Holy Roman Empire': dens,col=0.34,(176,138,72)
-        elif name in grey: dens,col=0.30,(120,118,112)
-        elif name in VASAL: dens,col=(0.20 if name in act else 0.10),VASAL_TUAN[name]
-        elif name in act: dens,col=0.38,polity_col(name)
-        else: dens,col=0.16,polity_col(name)
-        a,e=R.wash(m.astype(np.float32),2000+si*37+(sum(name.encode())%500),dens)
-        a=np.where(m,a,0).astype(np.float32); e=np.where(m,e,0).astype(np.float32)
-        arr=R.lay(arr,a,e,col,R.EDGE_DARK_EVENT)
-        ev_any=np.clip(ev_any+a,0,1); covered|=m
-    sisa=land&~covered
-    cov=float((land&covered).sum()/max(land.sum(),1)*100)
-    if sisa.sum()>0:
-        a,e=R.wash(sisa.astype(np.float32),2900+si,0.20)
-        a=np.where(sisa,a,0).astype(np.float32); e=np.where(sisa,e,0).astype(np.float32)
-        arr=R.lay(arr,a,e,(150,140,110),R.EDGE_DARK_EVENT)
-    # arsir vasal + sengketa
-    yy,xx=np.mgrid[0:R.H,0:R.W]; diag=((xx+yy)%21)<4
-    hatch_names=[]  # vasal bukan otomatis arsir; arsir hanya tanah sengketa (Syria/Zara di bawah)
-    for name in hatch_names:
-        col=np.asarray(polity_col(name),np.float32); m=masks[name]&diag
-        arr[m]=arr[m]*0.55+col*0.45
-    if s.get('hatch')=='syria' and 'Ayyubid Sultanate' in masks:
-        m=masks['Ayyubid Sultanate'].copy()
-        m[:int(fr.p1(0,38)[1]),:]=False; m[int(fr.p1(0,31.8)[1]):,:]=False
-        mm=m&diag; col=np.asarray((120,70,20),np.float32)
-        arr[mm]=arr[mm]*0.45+col*0.55
-    if s.get('zara'):
-        zx,zy=fr.p1(*ZARA); zm=Image.new('L',(R.W,R.H),0)
-        ImageDraw.Draw(zm).ellipse([zx-16,zy-16,zx+16,zy+16],fill=255)
-        m=(np.asarray(zm)>0)&land
-        col=np.asarray((158,44,52) if s['zara']=='hungary' else (190,84,44),np.float32)
-        arr[m]=arr[m]*0.45+col*0.55
-        if s['zara']=='hungary':
-            mm=m&diag; arr[mm]=arr[mm]*0.5+np.asarray(CREAM,np.float32)*0.5
-    RELIEF_REGION=12  # bertingkat Skipper: region 10-14, taktis 14-18, war 18-22 (satu relief ala war)
-    arr=arr*(1+(RELIEF_REGION/150)*Srel*(a_land*(1-0.5*ev_any)))[...,None]
-    dist=_ndi.distance_transform_edt(~land)
-    for d0,alpha in ((8,0.30),(17,0.16)):
-        line=np.clip(1-np.abs(dist-d0)/2.5,0,1)*alpha
-        arr=R.lay(arr,line.astype(np.float32),np.zeros_like(line,np.float32),R.WATER_COL,0.0)
-    arr=R.paper_grade(arr,1204+si)
+    if TERR:
+        masks={}
+        for name,polys,bb in CLIO_S:
+            if bb[2]<fr.v.bbox[0]-1 or bb[0]>fr.v.bbox[2]+1 or bb[3]<fr.v.bbox[1]-1 or bb[1]>fr.v.bbox[3]+1: continue
+            m=fast_mask(fr,polys)
+            if m.sum()>=30: masks[name]=m
+        act=set(s.get('act',[])); grey=set(s.get('grey',()))
+        from shapely.geometry import Polygon as _Pg
+        from shapely.ops import unary_union as _uu
+        _wash=[]
+        for name,polys,bb in CLIO_S:
+            if name not in masks: continue
+            _g=_uu([_Pg(p[0],p[1:]).buffer(0) for p in polys])
+            if name=='Holy Roman Empire': col=(176,138,72)
+            elif name in grey: col=(120,118,112)
+            elif name in VASAL: col=VASAL_TUAN[name]
+            else: col=polity_col(name)
+            _wash.append(dict(name=name,geom=_g,color=col,dens=(TERR_WASH['active'] if name in act else TERR_WASH['inactive'])))
+        _gain=TERR_GAIN.get(_lvl,0.34)
+        arr,land,_rel,_fac=TM.K.render_base(fr.v,TM.E_SEEDS if hasattr(TM,'E_SEEDS') else [(18,34),(34,43),(-9,40),(34,27),(37,46),(5,38),(25,35)],_wash,gain=_gain,palette='sage',tint=0.4,sea=(241,236,225),contour=500,contour_alpha=0.3,coast_alpha=0.6)
+        arr=arr.astype(np.float32); print('terrarium relief',round(_rel,2),flush=True)
+        cov=float(np.mean([land[m].mean() for m in masks.values()])*100) if masks else 0.0
+        hatch_names=[]; ev_any=None
+        yy,xx=np.mgrid[0:R.H,0:R.W]; diag=((xx+yy)%21)<4
+        if s.get('hatch')=='syria' and 'Ayyubid Sultanate' in masks:
+            m=masks['Ayyubid Sultanate'].copy()
+            m[:max(0,int(fr.p1(0,38)[1])),:]=False; m[max(0,int(fr.p1(0,31.8)[1])):,:]=False
+            mm=m&diag; col=np.asarray((120,70,20),np.float32); arr[mm]=arr[mm]*0.45+col*0.55
+        if s.get('zara'):
+            zx,zy=fr.p1(*ZARA); zm=Image.new('L',(R.W,R.H),0)
+            ImageDraw.Draw(zm).ellipse([zx-16,zy-16,zx+16,zy+16],fill=255)
+            m=(np.asarray(zm)>0)&land
+            col=np.asarray((158,44,52) if s['zara']=='hungary' else (190,84,44),np.float32)
+            arr[m]=arr[m]*0.45+col*0.55
+    else:
+        bbox=R.frame_bbox(fr,pad_deg=1.0); land=fast_land(fr,bbox)
+        masks={}
+        for name,polys,bb in CLIO_S:
+            if bb[2]<bbox[0] or bb[0]>bbox[2] or bb[3]<bbox[1] or bb[1]>bbox[3]: continue
+            m=fast_mask(fr,polys)&land
+            if m.sum()>=30: masks[name]=m
+        a_land,e_land=R.wash(land.astype(np.float32),1204+si,R.LAND_DENS)
+        Srel,RUG=R.relief(fr,a_land)
+        k=(0.55*RUG)[...,None]
+        land_col=np.asarray(R.LAND_WASH,np.float32)*(1-k)+np.asarray(R.MOUNT_COL,np.float32)*k
+        arr=np.empty((R.H,R.W,3),np.float32); arr[:]=R.PAPER
+        arr=R.lay(arr,a_land,e_land,land_col,R.EDGE_DARK_LAND)
+        ev_any=np.zeros((R.H,R.W),np.float32); covered=np.zeros((R.H,R.W),bool)
+        act=set(s.get('act',[])); grey=set(s.get('grey',()))
+        for name,m in sorted(masks.items(),key=lambda kv:-kv[1].sum()):
+            if name=='Holy Roman Empire': dens,col=0.34,(176,138,72)
+            elif name in grey: dens,col=0.30,(120,118,112)
+            elif name in VASAL: dens,col=(0.20 if name in act else 0.10),VASAL_TUAN[name]
+            elif name in act: dens,col=0.38,polity_col(name)
+            else: dens,col=0.16,polity_col(name)
+            a,e=R.wash(m.astype(np.float32),2000+si*37+(sum(name.encode())%500),dens)
+            a=np.where(m,a,0).astype(np.float32); e=np.where(m,e,0).astype(np.float32)
+            arr=R.lay(arr,a,e,col,R.EDGE_DARK_EVENT)
+            ev_any=np.clip(ev_any+a,0,1); covered|=m
+        sisa=land&~covered
+        cov=float((land&covered).sum()/max(land.sum(),1)*100)
+        if sisa.sum()>0:
+            a,e=R.wash(sisa.astype(np.float32),2900+si,0.20)
+            a=np.where(sisa,a,0).astype(np.float32); e=np.where(sisa,e,0).astype(np.float32)
+            arr=R.lay(arr,a,e,(150,140,110),R.EDGE_DARK_EVENT)
+        # arsir vasal + sengketa
+        yy,xx=np.mgrid[0:R.H,0:R.W]; diag=((xx+yy)%21)<4
+        hatch_names=[]  # vasal bukan otomatis arsir; arsir hanya tanah sengketa (Syria/Zara di bawah)
+        for name in hatch_names:
+            col=np.asarray(polity_col(name),np.float32); m=masks[name]&diag
+            arr[m]=arr[m]*0.55+col*0.45
+        if s.get('hatch')=='syria' and 'Ayyubid Sultanate' in masks:
+            m=masks['Ayyubid Sultanate'].copy()
+            m[:int(fr.p1(0,38)[1]),:]=False; m[int(fr.p1(0,31.8)[1]):,:]=False
+            mm=m&diag; col=np.asarray((120,70,20),np.float32)
+            arr[mm]=arr[mm]*0.45+col*0.55
+        if s.get('zara'):
+            zx,zy=fr.p1(*ZARA); zm=Image.new('L',(R.W,R.H),0)
+            ImageDraw.Draw(zm).ellipse([zx-16,zy-16,zx+16,zy+16],fill=255)
+            m=(np.asarray(zm)>0)&land
+            col=np.asarray((158,44,52) if s['zara']=='hungary' else (190,84,44),np.float32)
+            arr[m]=arr[m]*0.45+col*0.55
+            if s['zara']=='hungary':
+                mm=m&diag; arr[mm]=arr[mm]*0.5+np.asarray(CREAM,np.float32)*0.5
+        RELIEF_REGION=12  # bertingkat Skipper: region 10-14, taktis 14-18, war 18-22 (satu relief ala war)
+        arr=arr*(1+(RELIEF_REGION/150)*Srel*(a_land*(1-0.5*ev_any)))[...,None]
+        dist=_ndi.distance_transform_edt(~land)
+        for d0,alpha in ((8,0.30),(17,0.16)):
+            line=np.clip(1-np.abs(dist-d0)/2.5,0,1)*alpha
+            arr=R.lay(arr,line.astype(np.float32),np.zeros_like(line,np.float32),R.WATER_COL,0.0)
+        arr=R.paper_grade(arr,1204+si)
     img=Image.fromarray(np.clip(arr,0,255).astype(np.uint8)).convert('RGBA')
     d=ImageDraw.Draw(img,'RGBA')
     # border polity tipis + pantai
-    for name,polys,bb in CLIO_S:
+    if TERR:   # vector borders, anti-aliased: drawn 3x then area-downsampled; Chaikin-smoothed polylines (no raster stair-steps)
+        _SS=3; _bl=Image.new('RGBA',(img.width*_SS,img.height*_SS),(0,0,0,0)); _bd=ImageDraw.Draw(_bl)
+        for name,polys,bb in CLIO_S:
+            if name not in masks: continue
+            for poly in polys:
+                pts=fr.proj(poly[0][:,0],poly[0][:,1])
+                if len(pts)>=4:
+                    pts=TM.E.chaikin(pts,2); _bd.line([(x*_SS,y*_SS) for x,y in pts]+[(pts[0][0]*_SS,pts[0][1]*_SS)],fill=R.BORDER+(150,),width=int(1.4*_SS),joint='curve')
+        _bl=_bl.resize(img.size,Image.LANCZOS); img=Image.alpha_composite(img,_bl); d=ImageDraw.Draw(img,'RGBA')
+    else:
+      for name,polys,bb in CLIO_S:
         if name not in masks: continue
         for poly in polys:
             pts=fr.proj(poly[0][:,0],poly[0][:,1])
             if len(pts)>=3: d.line([tuple(p) for p in pts]+[tuple(pts[0])],fill=R.BORDER+(105,),width=1,joint='curve')
-    for ring in R.LAND_RINGS:
+    for ring in ([] if TERR else R.LAND_RINGS):
         if ring[:,0].max()<bbox[0] or ring[:,0].min()>bbox[2] or ring[:,1].max()<bbox[1] or ring[:,1].min()>bbox[3]: continue
         pts=fr.proj(ring[:,0],ring[:,1])
         if len(pts)>=3: d.line([tuple(p) for p in pts]+[tuple(pts[0])],fill=R.COAST+(215,),width=2,joint='curve')
