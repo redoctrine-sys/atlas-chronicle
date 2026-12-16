@@ -87,7 +87,7 @@ def font(sz,bold=False,med=False):  # UI: Alegreya Sans
     fn='AlegreyaSans-Bold.ttf' if bold else 'AlegreyaSans-Medium.ttf' if med else 'AlegreyaSans-Regular.ttf'
     return ImageFont.truetype(f'{FD}/{fn}',int(round(sz)))
 from PIL import features as _pf
-SMCP={'features':['smcp']} if _pf.check('raqm') else {}   # labels are upper-case: smcp is a no-op; skipped when libraqm is missing
+SMCP = {}   # text layout is locked to BASIC (cross-OS parity); BASIC rejects font features even when libraqm exists (Linux). Labels are upper-case, so smcp is a no-op anyway
 def map_font(sz,bold=True):  # peta: Alegreya SC (smcp)
     f=ImageFont.truetype(f'{FD}/Alegreya.ttf',int(round(sz)))
     try: f.set_variation_by_axes([700 if bold else 400])
