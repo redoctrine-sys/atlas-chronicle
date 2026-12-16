@@ -30,3 +30,4 @@ Status: not implemented in engine-block yet (legacy path = v5 wash/relief). Bloc
 ## Decisions (Ridho 2026-12-16)
 * Region: no terrain symbols. Tactical + war: symbols (v18 modules). World: locked v4.
 * Fullscreen: 6-10 s per scene (overrides 8-16 s in visual rules 3.3); max 12/episode, 0 in prolog, max 1/block, none in two consecutive blocks, ~3/act, grows from the pin in 0.8 s and returns to the pin/map, rail + subtitle stay visible; quota spent -> still panel. Still panel duration stays 8-16 s. Config `cinematography.fullscreen` (+ gate in QA).
+* Fullscreen has two kinds (Ridho 2026-12-16): (1) **major event**, quota 12/episode (max 1/block, 0 prolog, not in consecutive blocks); (2) **phase break** (pause between phases / year-period change), counted SEPARATELY, not in the 12, also 6-10 s. Act curtains (max 4, 4 s) remain a third, separate item. QA gate must count the kinds separately. Open: quota/max for phase breaks not fixed yet.

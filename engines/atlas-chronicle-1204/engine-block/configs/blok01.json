@@ -385,7 +385,28 @@
    "per_act_approx": 3,
    "rail_and_subtitle_visible": true,
    "fallback_when_quota_spent": "still panel",
-   "decision": "Ridho 2026-12-16: 6-10 s (overrides 8-16 s in visual rules 3.3). Still panel duration stays 8-16 s."
+   "decision": "Ridho 2026-12-16: 6-10 s (overrides 8-16 s in visual rules 3.3). Still panel duration stays 8-16 s. | Ridho 2026-12-16: two kinds - major event (quota 12) and phase break (year/period pause, counted separately, not in the 12). QA gate counts the two kinds separately.",
+   "kinds": {
+    "major_event": {
+     "quota_per_episode": 12,
+     "max_per_block": 1,
+     "count_in_quota": true,
+     "duration_s": [
+      6,
+      10
+     ]
+    },
+    "phase_break": {
+     "purpose": "pause between phases / year-period change",
+     "count_in_quota": false,
+     "duration_s": [
+      6,
+      10
+     ],
+     "separate_from": "act curtain (max 4, 4 s each, own quota)",
+     "quota": "separate, number not yet fixed (open)"
+    }
+   }
   },
   "source": "Kowalski/Muse advice relayed 2026-12-16; reference videos used for cinematography only",
   "still_panel_s": [
