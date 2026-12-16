@@ -39,10 +39,12 @@ def render_war(v, clio, war, seeds=None, avoid=(), grey=()):
     # ---- rivers (named, valley-snapped)
     river = []
     bb = box(*v.bbox)
-    for n_, g in load_rivers(tuple(war.get('rivers', ()))):
+    from tactical_v17 import load_rivers_all
+    _riv = load_rivers(tuple(war['rivers'])) if war.get('rivers') else load_rivers_all()   # no list in the data = every Natural Earth river crossing the view
+    for n_, g in _riv:
         gi = g.intersection(bb)
         for ls in (gi.geoms if hasattr(gi, 'geoms') else [gi]):
-            if ls.is_empty or ls.geom_type != 'LineString' or ls.length < 0.01: continue
+            if ls.is_empty or ls.geom_type != 'LineString' or ls.length < (0.01 if war.get('rivers') else 0.06): continue
             c = np.array(ls.coords); x, y = v.proj(c[:, 0], c[:, 1]); river.append(valley_path(v, np.stack([x, y], 1)))
     rmask = Image.new('L', (W, H), 0); rd = ImageDraw.Draw(rmask)
     for vp in river: rd.line([tuple(p) for p in vp], fill=255, width=int(F(10)))
@@ -54,12 +56,22 @@ def render_war(v, clio, war, seeds=None, avoid=(), grey=()):
     mead = ((hab < 5) & (tan < 0.05) & (rdist < F(55)) & land).astype(np.float32); mead = cv2.GaussianBlur(mead, (0, 0), F(5))
     def apply_mead(im): return im * (1 - 0.42 * mead[..., None]) + np.array([176, 192, 130], np.float32) * 0.42 * mead[..., None]
     # ---- layout from data
+    dark = lambda c: tuple(int(x * 0.5) for x in c)
     sides = {k: (tuple(s['fill']), tuple(s['edge'])) for k, s in war.get('sides', {}).items()}
     blocks = []
     for b in war.get('blocks', []):
-        a = math.radians(b['deg']); r = b['ring_km'] * kmpx
-        fill, edge = sides[b['side']]
-        blocks.append((gx + r * math.cos(a), gy + r * math.sin(a), b['len_km'] * kmpx, b['thick_km'] * kmpx, a + math.pi / 2, fill, edge, b.get('cols', 6), b.get('rows', 2), b['side']))
+        if 'lon' in b:   # absolute schema (Muse): lon/lat centre, angle_deg = block axis, ring_km > 0 = garrison ring around the site, colour per block
+            fill = tuple(b['color']); edge = dark(fill); sides.setdefault(b['side'], (fill, edge))
+            cols = max(3, int(round(b['len_km'] / 0.35))); rows = max(1, int(round(b['thick_km'] / 0.35)))
+            if b.get('ring_km', 0) > 0:
+                a = math.radians(b.get('angle_deg', 0)); r = b['ring_km'] * kmpx; bx_, by_ = gx + r * math.cos(a), gy + r * math.sin(a); rot = a + math.pi / 2
+            else:
+                bx_, by_ = P(b['lon'], b['lat']); rot = math.radians(b.get('angle_deg', 0))
+            blocks.append((bx_, by_, b['len_km'] * kmpx, b['thick_km'] * kmpx, rot, fill, edge, cols, rows, b['side']))
+        else:
+            a = math.radians(b['deg']); r = b['ring_km'] * kmpx
+            fill, edge = sides[b['side']]
+            blocks.append((gx + r * math.cos(a), gy + r * math.sin(a), b['len_km'] * kmpx, b['thick_km'] * kmpx, a + math.pi / 2, fill, edge, b.get('cols', 6), b.get('rows', 2), b['side']))
     keep = np.zeros((H, W), np.uint8)
     def keep_poly(pts): cv2.fillPoly(keep, [np.array(pts, np.int32)], 1)
     def keep_rect(b, m=0): keep_poly([(b[0] - m, b[1] - m), (b[2] + m, b[1] - m), (b[2] + m, b[3] + m), (b[0] - m, b[3] + m)])
@@ -72,7 +84,8 @@ def render_war(v, clio, war, seeds=None, avoid=(), grey=()):
         return (x - w_ / 2, y - h_ / 2, x + w_ / 2, y + h_ / 2)
     dropped = []; placed_b = []
     for lb in war.get('labels', []):
-        x, y = gx + lb.get('dx_km', 0) * kmpx, gy + lb.get('dy_km', 0) * kmpx
+        x, y = (P(lb['lon'], lb['lat']) if 'lon' in lb else (gx, gy)); x += lb.get('dx_km', 0) * kmpx; y += lb.get('dy_km', 0) * kmpx
+        if 'italic' not in lb: lb = dict(lb, italic=not lb['text'].isupper())
         sz, tr, bold = lb.get('size', 17), lb.get('track', 0), lb.get('bold', not lb.get('italic', False))
         bx_ = lbl_box(x, y, lb['text'], sz, tr, bold)
         if not (20 < x < W - 20 and 20 < y < H - 20): dropped.append((lb['text'], 'outside frame')); continue
@@ -165,8 +178,10 @@ def render_war(v, clio, war, seeds=None, avoid=(), grey=()):
         d.rectangle([bx - F(30), by - F(3), bx + F(30), by + F(3)], fill=(150, 112, 70, 255), outline=INK + (255,))
         if war['bridge'].get('fort', True): tower_icon(d, bx, by, F(10), tuple(next(iter(sides.values()))[0]) if sides else MAROON)
     for a in war.get('arcs', []):
-        fill, edge = sides[a['side']]; ang = np.radians(np.linspace(a['from'], a['to'], 60)); r = a['r_km'] * kmpx
-        dashed(d, np.stack([gx + r * np.cos(ang), gy + r * np.sin(ang)], 1), a.get('dash', 12) * S, a.get('gap', 7) * S, edge + (255,), int(a.get('w', 3) * S))
+        fill, edge = sides[a['side']]; ang = np.radians(np.linspace(a.get('from', a.get('from_deg')), a.get('to', a.get('to_deg')), 60)); r = a['r_km'] * kmpx
+        ax_, ay_ = P(a['lon'], a['lat']) if 'lon' in a else (gx, gy)
+        if 'color' in a: edge = dark(tuple(a['color']))
+        dashed(d, np.stack([ax_ + r * np.cos(ang), ay_ + r * np.sin(ang)], 1), a.get('dash', 12) * S, a.get('gap', 7) * S, edge + (255,), int(a.get('w', 3) * S))
     for b in blocks: draw_block(d, b[0], b[1], b[2], b[3], b[4], b[5] + (255,), b[6] + (255,), b[7], b[8], S)
     if site: castle_icon(d, gx, gy, F(30), MAROON, big=True)
     lay = shadow_pass(lay, blur=3, off=(3, 4), alpha=70)
