@@ -16,6 +16,11 @@ Defect fixes are switchable in config["fixes"] (all ON by default):
 """
 import argparse, json, math, os, subprocess, sys, zlib, re
 import numpy as np
+# deterministic text layout across machines: Pillow wheels with libraqm default to RAQM (other kerning/shaping), wheels without it to BASIC. Lock BASIC everywhere.
+from PIL import ImageFont as _IF
+_truetype = _IF.truetype
+def _truetype_basic(*a, **k): k.setdefault('layout_engine', _IF.Layout.BASIC); return _truetype(*a, **k)
+_IF.truetype = _truetype_basic
 from PIL import Image, ImageDraw, ImageFont
 from scipy import ndimage as ndi
 
