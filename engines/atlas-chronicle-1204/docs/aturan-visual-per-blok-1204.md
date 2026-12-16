@@ -17,7 +17,7 @@
 | Zona aman [S] | Elemen informasi di y 24–607; y 623–720 milik subtitle; panel tidak menutupi lokasi aktif, X, atau medan kontak |
 | Prolog [K] | **Bagus, dipertahankan:** world map tanpa bendera, perisai, panah serangan. Wash arc terkait menyala + **satu label aktif besar**, label tetangga redup/disembunyikan [R] |
 | Dunia [K] | Cat-air v4 borderless; hanya area event/arc terkait menyala; **panah dilarang** |
-| Region & taktis [K] | **basis-v4 terkunci:** semua wilayah berwarna, kota penting + kota event, perisai berlogo per pihak + pelat nama di wilayahnya, **tanpa blok/peleton/logo pasukan** (juga di taktis) [K, S L33(0) v0.3.27, R]. Nilai wash [S]: latar 0,16 / wilayah event 0,38 **[DIGANTIKAN Ridho 16 Des: region wash 0,20 tidak aktif / 0,55 aktif, v17/v18]**; border pihak solid; border provinsi/vasal putus-putus. **Ridho 16 Des:** region tanpa simbol medan; taktis gaya v17 (pohon lembut, bukit/gunung samar); perang v18-hybrid; dunia aset v4 terkunci tanpa DEM |
+| Region & taktis [K] | **basis-v4 terkunci:** semua wilayah berwarna, kota penting + kota event, perisai berlogo per pihak + pelat nama di wilayahnya, **tanpa blok/peleton/logo pasukan** (juga di taktis) [K, S L33(0) v0.3.27, R]. Nilai wash [S]: latar 0,16 / wilayah event 0,38 **[DIGANTIKAN Ridho 16 Des: region wash 0,20 tidak aktif / 0,55 aktif, v17/v18]**; border pihak solid; border provinsi/vasal putus-putus. **Ridho 16 Des:** region tanpa simbol medan; taktis gaya v16 (Ridho 16 Des, menggantikan v17; tactical_1204.jpg commit 03be169); perang v18-hybrid; dunia aset v4 terkunci tanpa DEM |
 | Arsir [K] | **Hanya tanah sengketa** (contoh Normandia). Khwarezm tidak diarsir |
 | Vasal [K] | Wash **warna sama** dengan tuannya, opacity rendah/redup |
 | Label wilayah [K] | Warna label = warna wash wilayahnya (contoh THE CATHARS kuning). Di region/taktis/perang label menempel objek **tanpa garis penunjuk** [S]; garis penunjuk hanya label polity di kanvas dunia [S]. **Ridho 16 Des: di semua level garis penunjuk dipakai HANYA untuk label yang terpaksa bergeser dari pin/objeknya** (satu garis lurus tipis utuh dari pin ke kotak label, warna label); label yang menempel tidak bergaris. **Satu label aktif** menarik mata per saat, tetangga diredupkan [R, V Ollie Bye]; maks 5 nama wilayah menonjol; satu nama peristiwa + satu tanggal menonjol per frame, tidak didobel rel/caption/subtitle [S L18, L23]. Dua pihak bertikai: label tidak bersentuhan [S L23] |
@@ -1146,7 +1146,7 @@ Sumber: pesan Ridho 16 Des 2026 (diteruskan sesi Muse) dan commit engine `engine
 |---|---|---|---|---|
 | Dunia | aset v4 terkunci, apa adanya | tanpa DEM | tanpa | tetap |
 | Region | v17/v18 | Terrarium ≥z8 | **tanpa simbol** | 0,20 tidak aktif / 0,55 aktif |
-| Taktis | v17 (pohon lembut, bukit dan gunung samar) | Terrarium ≥z9 | ya (modul simbol v18) | sesuai v17 |
+| Taktis | **v16 (Ridho 16 Des, menggantikan v17; acuan `review-image/map-regen-1204-v16/tactical_1204.jpg`, commit 03be169)**: pohon tinta bulat/cemara, sungai berpita, bingkai ganda, judul, kartu tanggal, skala, panah gerak melengkung | Terrarium ≥z9 | ya (modul simbol v18) | sesuai v17 |
 | Perang | v18-hybrid (dasar raster + vektor SVG tajam, formasi, panah) | Terrarium ≥z12 | ya | tanpa wash |
 
 Kompas dipakai di semua level (§24.5). Sumber untuk level dunia tidak berubah.
@@ -1181,3 +1181,6 @@ Engine prolog dikunci dengan tag `engine-prolog-v1` (perubahan hanya lewat confi
 
 ### 25.8 Penyelarasan dokumen ke engine (Ridho 16 Des)
 Dokumen diubah mengikuti engine untuk lima butir: (1) kecepatan kamera pan ≤10% lebar layar/dtk dan zoom ≤0,15 log/dtk (§21.3); (2) posisi marker = slot dinamis + peta digeser, bukan titik tetap (979,311) (§21.2, §22.4, §24.8); (3) waktu still masuk seperti engine (§3.2); (4) ukuran still prolog 560×315 (§17, §22.4); (5) ukuran label tempat 15 px (§0, §5, §17, §21.5). Angka lama dicoret atau diberi tanda, bukan dihapus, supaya riwayat terbaca.
+
+### 25.9 Acuan taktis = v16 (Ridho 16 Des, final)
+Taktis mengikuti `review-image/map-regen-1204-v16/tactical_1204.jpg` (commit 03be169, 15 Des 17.59), bukan v17. Posisi legenda tetap aturan baru (rel kanan di bawah timeline). Region tetap mengikuti mockup terkunci (v17 region, wash 0,20/0,55) dan war v18-hybrid.

@@ -303,7 +303,14 @@
   "terrarium_wash": {
    "active": 0.55,
    "inactive": 0.2
-  }
+  },
+  "tactical_reference": {
+   "file": "review-image/map-regen-1204-v16/tactical_1204.jpg",
+   "commit": "03be169",
+   "supersedes": "v17 (Ridho 2026-12-16)",
+   "legend": "rail right under timeline (new rule)"
+  },
+  "terrarium_style": "v17"
  },
  "rail": {
   "title": "1198–1203",
@@ -336,7 +343,9 @@
   "compass": true,
   "still_pan": true,
   "label_collision": true,
-  "terrarium": true
+  "terrarium": true,
+  "font_unify": true,
+  "auto_legend": true
  },
  "cinematography": {
   "drift_max_pct_per_s": 1.0,
@@ -590,7 +599,7 @@
   "margin_bottom": 18,
   "min_w": 440,
   "step_w": 40,
-  "slot_margin_px": 24,
+  "slot_margin_px": 36,
   "top_y": 58,
   "right_margin": 24,
   "mat": 10,
@@ -674,5 +683,12 @@
  },
  "label_style": {
   "leader_rule": "only for labels that had to move away from their pin/object, all levels; one straight thin whole line pin -> label box (Ridho 2026-12-16)"
+ },
+ "gates_qa": {
+  "label_pin_max_px": 60,
+  "label_moved_max_px": 130,
+  "pin_still_min_px": 60,
+  "edge_aa_min": 0.8,
+  "density_ratio_min": 1.5
  }
 }

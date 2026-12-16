@@ -11,7 +11,7 @@ import numpy as np
 ap = argparse.ArgumentParser()
 ap.add_argument('config'); ap.add_argument('--assets', default=''); ap.add_argument('--out', default='out')
 ap.add_argument('--frames', default=''); ap.add_argument('--times', default=''); ap.add_argument('--stride', type=int, default=0)
-ap.add_argument('--sheet-frames', action='store_true'); ap.add_argument('--legacy-compat', action='store_true'); ap.add_argument('--no-video', action='store_true'); ap.add_argument('--cache', default='', help='dir for per-shot region map cache (speeds up re-renders)')
+ap.add_argument('--sheet-frames', action='store_true'); ap.add_argument('--gate', action='store_true', help='probe one settled frame per shot, run the QA gates, exit 2 on failure (full render refuses to start if this fails)'); ap.add_argument('--legacy-compat', action='store_true'); ap.add_argument('--no-video', action='store_true'); ap.add_argument('--cache', default='', help='dir for per-shot region map cache (speeds up re-renders)')
 ap.add_argument('--set', action='append', default=[], help='config override a.b.c=<json>')
 args = ap.parse_args()
 CFG = json.load(open(args.config, encoding='utf8'))
@@ -316,12 +316,23 @@ if TERR:
     sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import mapstyle.terrarium as TM
     TW,TH=int(R.W*(1+2*CFG.get('panel',{}).get('pan_margin',0.2))),int(R.H*(1+2*CFG.get('panel',{}).get('pan_margin',0.2)))
     TM.setup(TW,TH,os.path.join(args.cache or BASE,'terrarium'),f'{BASE}/peta/fonts',1)
+EDGE_AA=[None]; LABEL_LOG={}; PIN_LOG={}
+TERR_STYLE=CFG.get('style',{}).get('terrarium_style','v17')   # v17 = locked mockup (Ridho 2026-12-16); v3 = Blok 1 v3 compositing on Terrarium land/relief
+TERR_SEEDS=[(18,34),(34,43),(-9,40),(34,27),(37,46),(5,38),(25,35),(-12,45),(0,60)]
+def terr_relief(v,land):
+    """signed shading S (-2.5..2.5) and ruggedness RUG (0..1) from the Terrarium DEM, same ranges as R.relief (SR_50M)"""
+    import cv2 as _cv
+    es=_cv.GaussianBlur(v.elev.astype(np.float32),(0,0),1.4); g0=np.hypot(*np.gradient(es)); sc=1.0/max(np.percentile(g0[land],90),1e-6)
+    hs=TM.E.hillshade(es*sc,1.0,1.0,0.01); dv=hs-hs[land].mean()
+    S_=np.clip(dv/(dv[land].std()+1e-6),-2.5,2.5).astype(np.float32)
+    RUG=np.clip((R.fblur(np.abs(S_),4*R.K)-0.4)/1.0,0,1).astype(np.float32)
+    return S_,RUG
 FRAMES=[]; variants=[]; gate_region=[]; variants_nl=[]   # variants_nl: same map WITHOUT baked names (names fade under the still)
 import hashlib as _hl
 PAN_P = CFG.get('panel', {}).get('pan_margin', 0.2)
 def _cache_key(si):
     src = open(os.path.join(BASE, IN['regional_module'] if IN.get('regional_module') else 'peta/regional/render_peta_regional_uji90.py'), 'rb').read() if True else b''
-    return _hl.md5(json.dumps([SHOTS[si], shot_year(si), R.W, R.H, 'v3', PAN_P if (FIX.get('still_pan') and si in stills) else 0, bool(FIX.get('terrarium')) and not args.legacy_compat, 'terr2'], sort_keys=True, default=str).encode() + src).hexdigest()[:16]
+    return _hl.md5(json.dumps([SHOTS[si], shot_year(si), R.W, R.H, 'v3', PAN_P if (FIX.get('still_pan') and si in stills) else 0, bool(FIX.get('terrarium')) and not args.legacy_compat, 'terr4'], sort_keys=True, default=str).encode() + src).hexdigest()[:16]
 for si,s in enumerate(SHOTS):
     if args.cache and not s.get('world'):
         _cp = os.path.join(args.cache, 'blok%02d_%02d_%s' % (BLK, si, _cache_key(si)))
@@ -348,12 +359,18 @@ for si,s in enumerate(SHOTS):
         fr=R.Frame(clon,clat,width_km*(1+2*_p)); fr.wide=(R.W,R.H,_p) if _p else None; FRAMES.append(fr)
     if s.get('world'):
         variants.append(world.resize((MW,MH),Image.LANCZOS)); variants_nl.append(None); continue
-    if TERR:
-        masks={}
-        for name,polys,bb in CLIO_S:
-            if bb[2]<fr.v.bbox[0]-1 or bb[0]>fr.v.bbox[2]+1 or bb[3]<fr.v.bbox[1]-1 or bb[1]>fr.v.bbox[3]+1: continue
-            m=fast_mask(fr,polys)
-            if m.sum()>=30: masks[name]=m
+    EDGE_AA[0]=None
+    if TERR:   # locked v3 region styling, but land mask + relief from the Terrarium DEM (SR_50M not used)
+        land=fr.v.land_mask(TERR_SEEDS); Srel,RUG=terr_relief(fr.v,land); _vb=fr.v.bbox; bbox=(_vb[0]-1,_vb[1]-1,_vb[2]+1,_vb[3]+1)
+    else:
+        bbox=R.frame_bbox(fr,pad_deg=1.0); land=fast_land(fr,bbox)
+    masks={}
+    for name,polys,bb in CLIO_S:
+        if bb[2]<bbox[0] or bb[0]>bbox[2] or bb[3]<bbox[1] or bb[1]>bbox[3]: continue
+        m=fast_mask(fr,polys)&land
+        if m.sum()>=30: masks[name]=m
+    V17=bool(TERR and TERR_STYLE=='v17')
+    if V17:   # locked v17/v18 mockup pipeline (build_region16): Terrarium DEM + soft relief, wash .20 inactive / .55 active, no terrain symbols
         act=set(s.get('act',[])); grey=set(s.get('grey',()))
         from shapely.geometry import Polygon as _Pg
         from shapely.ops import unary_union as _uu
@@ -366,31 +383,24 @@ for si,s in enumerate(SHOTS):
             elif name in VASAL: col=VASAL_TUAN[name]
             else: col=polity_col(name)
             _wash.append(dict(name=name,geom=_g,color=col,dens=(TERR_WASH['active'] if name in act else TERR_WASH['inactive'])))
-        _gain=TERR_GAIN.get(_lvl,0.34)
-        arr,land,_rel,_fac=TM.K.render_base(fr.v,TM.E_SEEDS if hasattr(TM,'E_SEEDS') else [(18,34),(34,43),(-9,40),(34,27),(37,46),(5,38),(25,35)],_wash,gain=_gain,palette='sage',tint=0.4,sea=(241,236,225),contour=500,contour_alpha=0.3,coast_alpha=0.6)
-        arr=arr.astype(np.float32); print('terrarium relief',round(_rel,2),flush=True)
+        arr,land,_rel,_fac=TM.K.render_base(fr.v,TERR_SEEDS,_wash,gain=TERR_GAIN.get(s.get('level','region'),0.34),palette='sage',tint=0.4,sea=(241,236,225),contour=500,contour_alpha=0.3,coast_alpha=0.6)
+        arr=arr.astype(np.float32); print('terrarium v17 relief',round(_rel,2),flush=True)
+        _big=max(_wash,key=lambda w:w['geom'].area) if _wash else None
+        if _big is not None:
+            _mm=TM.E.poly_mask(fr.v,_big['geom']); _bb=_mm>0.5; _eg=_bb^_ndi.binary_erosion(_bb)
+            EDGE_AA[0]=round(float(((_mm>0.02)&(_mm<0.98)&_ndi.binary_dilation(_eg)).sum()/max(_eg.sum(),1)),2)
         cov=float(np.mean([land[m].mean() for m in masks.values()])*100) if masks else 0.0
         hatch_names=[]; ev_any=None
         yy,xx=np.mgrid[0:R.H,0:R.W]; diag=((xx+yy)%21)<4
         if s.get('hatch')=='syria' and 'Ayyubid Sultanate' in masks:
-            m=masks['Ayyubid Sultanate'].copy()
-            m[:max(0,int(fr.p1(0,38)[1])),:]=False; m[max(0,int(fr.p1(0,31.8)[1])):,:]=False
+            m=masks['Ayyubid Sultanate'].copy(); m[:max(0,int(fr.p1(0,38)[1])),:]=False; m[max(0,int(fr.p1(0,31.8)[1])):,:]=False
             mm=m&diag; col=np.asarray((120,70,20),np.float32); arr[mm]=arr[mm]*0.45+col*0.55
         if s.get('zara'):
-            zx,zy=fr.p1(*ZARA); zm=Image.new('L',(R.W,R.H),0)
-            ImageDraw.Draw(zm).ellipse([zx-16,zy-16,zx+16,zy+16],fill=255)
-            m=(np.asarray(zm)>0)&land
-            col=np.asarray((158,44,52) if s['zara']=='hungary' else (190,84,44),np.float32)
-            arr[m]=arr[m]*0.45+col*0.55
+            zx,zy=fr.p1(*ZARA); zm=Image.new('L',(R.W,R.H),0); ImageDraw.Draw(zm).ellipse([zx-16,zy-16,zx+16,zy+16],fill=255)
+            m=(np.asarray(zm)>0)&land; col=np.asarray((158,44,52) if s['zara']=='hungary' else (190,84,44),np.float32); arr[m]=arr[m]*0.45+col*0.55
     else:
-        bbox=R.frame_bbox(fr,pad_deg=1.0); land=fast_land(fr,bbox)
-        masks={}
-        for name,polys,bb in CLIO_S:
-            if bb[2]<bbox[0] or bb[0]>bbox[2] or bb[3]<bbox[1] or bb[1]>bbox[3]: continue
-            m=fast_mask(fr,polys)&land
-            if m.sum()>=30: masks[name]=m
         a_land,e_land=R.wash(land.astype(np.float32),1204+si,R.LAND_DENS)
-        Srel,RUG=R.relief(fr,a_land)
+        if not TERR: Srel,RUG=R.relief(fr,a_land)
         k=(0.55*RUG)[...,None]
         land_col=np.asarray(R.LAND_WASH,np.float32)*(1-k)+np.asarray(R.MOUNT_COL,np.float32)*k
         arr=np.empty((R.H,R.W,3),np.float32); arr[:]=R.PAPER
@@ -401,10 +411,12 @@ for si,s in enumerate(SHOTS):
             if name=='Holy Roman Empire': dens,col=0.34,(176,138,72)
             elif name in grey: dens,col=0.30,(120,118,112)
             elif name in VASAL: dens,col=(0.20 if name in act else 0.10),VASAL_TUAN[name]
-            elif name in act: dens,col=0.38,polity_col(name)
-            else: dens,col=0.16,polity_col(name)
+            elif name in act: dens,col=(TERR_WASH['active'] if TERR else 0.38),polity_col(name)
+            else: dens,col=(TERR_WASH['inactive'] if TERR else 0.16),polity_col(name)
             a,e=R.wash(m.astype(np.float32),2000+si*37+(sum(name.encode())%500),dens)
             a=np.where(m,a,0).astype(np.float32); e=np.where(m,e,0).astype(np.float32)
+            if TERR and EDGE_AA[0] is None and m.sum()>20000:   # edge roughness of the wash alpha: share of boundary pixels with an intermediate value
+                _bb=m; _eg=_bb^_ndi.binary_erosion(_bb); EDGE_AA[0]=round(float(((a>0.02)&(a<0.98)&_ndi.binary_dilation(_eg,iterations=2)).sum()/max(_eg.sum(),1)),2)
             arr=R.lay(arr,a,e,col,R.EDGE_DARK_EVENT)
             ev_any=np.clip(ev_any+a,0,1); covered|=m
         sisa=land&~covered
@@ -487,7 +499,7 @@ for si,s in enumerate(SHOTS):
             d.text((x+11,y-13),nama,font=f,fill=(52,40,28,225),stroke_width=3,stroke_fill=(244,236,216,220)); BAKED_NOW.append((x-8,y-14,x+11+f.getlength(nama)+4,y+14))
     variants.append(img.convert('RGB')); variants_nl.append(NOLAB)
     R.W,R.H=_W0,_H0
-    gate_region.append({'shot':rows[si]['kode'],'lebar_km':round(width_km),'polity':len(masks),
+    gate_region.append({'terrarium':({'zoom':fr.v.tile_zoom,'density_ratio':round(fr.v.density_ratio,2),'edge_aa':EDGE_AA[0]} if TERR else None),'shot':rows[si]['kode'],'lebar_km':round(width_km),'polity':len(masks),
                         'cakupan_darat_pct':round(cov,1),'sisa_netral_pct':round(100-cov,1),
                         'label_wilayah':len(placed),'arsir':hatch_names,'baked':[[round(v,1) for v in b] for b in BAKED_NOW],'wide':list(fr.wide) if fr.wide else None})
     if args.cache:
@@ -544,6 +556,8 @@ proc=None; silent=os.path.join(OUT,'blok%02d-silent.mp4'%BLK)
 if not sel and not args.no_video:
     proc=subprocess.Popen(['ffmpeg','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-',
      '-an','-c:v','libx264','-pix_fmt','yuv420p','-crf','17','-preset','veryfast',silent],stdin=subprocess.PIPE,stderr=subprocess.DEVNULL)
+if args.gate:
+    sel|={int(round((rows[k]['offset_lokal_dtk']+rows[k]['vo']['durasi_dtk']*0.85)*FPS)) for k in range(len(rows)) if not SHOTS[k].get('world')}
 _times=sorted(sel) if sel else range(N)
 # ---- still panel slots (fix panel_slots): deterministic, size 560x315 default, shrink stepwise, never over events
 PNL = dict(CFG.get('panel', {}))
@@ -623,8 +637,9 @@ def choose_slot(si):
     can_pan = FIX.get('still_pan') and getattr(FRAMES[si], 'wide', None)
     maxdx = min(PNL['pan_max_shift_px'], (FRAMES[si].wide[2] * MW) if can_pan else 0)
     _passes = [(moving, False), (ev, True)]   # 1) clear baked names by pan; 2) names left under the still fade out (rules: names fade, never cut)
-    while w >= PNL['min_w']:
-      for moving, relaxed in _passes:
+    for moving, relaxed in _passes:   # strict over every size first (names must stay readable), only then relaxed at full size
+     w = PNL['w']
+     while w >= PNL['min_w']:
         h = int(round(w * 9 / 16)); cands = []
         for k, nm in enumerate(PNL['slots']):
             x, y = slot_rect(nm, w, h); Rr = (x - mat - m, y - mat - m, x + w + mat + m, y + h + mat + m)
@@ -644,8 +659,9 @@ def choose_slot(si):
             _Rr = (x - mat - m, y - mat - m, x + w + mat + m, y + h + mat + m)
             _fade = [b for b in baked if b[2] + dx > _Rr[0] and b[0] + dx < _Rr[2] and b[3] > _Rr[1] and b[1] < _Rr[3] and b[2] > 0 and b[0] < MW]
             best = dict(slot=nm, w=w, h=h, x=x, y=y, overlap_px=0, pan_dx=round(dx, 1), names_faded=len(_fade)); break
-      if best: break
-      w -= PNL['step_w']
+        if best: break
+        w -= PNL['step_w']
+     if best: break
     if not best:
         w = PNL['min_w']; h = int(round(w * 9 / 16)); cand = []
         for nm in PNL['slots']:
@@ -739,7 +755,7 @@ for i in _times:
             if -40<x<MW+40 and -40<y<MH:
                 u=ease_in(lt,0.1*_k,0.35)*(1-ease_in(lt,rows[si]['vo']['durasi_dtk']-0.25,0.25)); sh=shield_img(c1,c2,emb)
                 paste_fade(frame,sh,x-17,y-21,u,0.7+0.3*u)
-                d=ImageDraw.Draw(frame,'RGBA'); f=font(12,True); tw=d.textlength(nama,font=f)
+                d=ImageDraw.Draw(frame,'RGBA'); f=(map_font(14,True) if FIX.get('font_unify') else font(12,True)); tw=d.textlength(nama,font=f)
                 if u>0:
                     d=torn_rect(frame,int(x-tw/2-5),int(y+22),int(tw+10),18)
                     d.text((x-tw/2,y+24),nama,font=f,fill=INK+(int(255*u),))
@@ -773,6 +789,12 @@ for i in _times:
                         if _best: break
                     if _best: lx,ly=_best; _moved=True
                 _placed.append((lx-4,ly-3,lx+lab.width+4,ly+lab.height+3))
+            if u>0.9:
+                _cx_=min(max(x,lx),lx+lab.width); _cy_=min(max(y,ly),ly+lab.height)
+                LABEL_LOG.setdefault(si,{})[nama]=dict(dist_px=round(math.hypot(x-_cx_,y-_cy_),1),moved=bool(_moved),leader=bool(_moved))
+                if si in SLOT_REPORT and si in stills and FIX.get('panel_slots') and lt>=still_in(si)+0.6:
+                    S_=SLOT_REPORT[si]; _dx_=max(S_['x']-x,0,x-(S_['x']+S_['w'])); _dy_=max(S_['y']-y,0,y-(S_['y']+S_['h']))
+                    PIN_LOG.setdefault(si,{})[nama]=round(math.hypot(_dx_,_dy_),1)
             if _moved and u>0:   # leader line only for a label that had to move away (Ridho 16 Des)
                 _ex=lx if lx>x else lx+lab.width; _ey=ly+lab.height/2
                 d.line([x+(1 if _ex>x else -1)*r,y,_ex,_ey],fill=col+(int(235*u),),width=2)
@@ -826,7 +848,15 @@ for i in _times:
     d.rectangle([MW,0,W,54],fill=(178,74,32,255))
     d.text((MW+12,7),RAIL['title'],font=font(14,True),fill=CREAM+(255,))
     d.text((MW+12,28),RAIL['subtitle'],font=font(13,True),fill=CREAM+(255,))
-    _hist=(CFG.get('legend',{}).get('rail_history_max',6) if (FIX.get('legend_in_rail') and s.get('legend')) else 8)
+    _leg=s.get('legend') or []
+    if not _leg and FIX.get('auto_legend') and not s.get('world') and 1.0<=lt<=6.4:   # rules 3.5: max 3 rows, only symbols that are drawn, shown 4-6 s
+        if s.get('shields'): _leg.append('Shield: party in the event')
+        if s.get('pins'): _leg.append('Ring + tag: event place')
+        if s.get('hatch') or s.get('zara'): _leg.append('Hatching: disputed land')
+        elif s.get('routes') or s.get('route'): _leg.append('Dashed line: route')
+        else: _leg.append('Colour wash: realm')
+        _leg=_leg[:3]
+    _hist=(CFG.get('legend',{}).get('rail_history_max',6) if (FIX.get('legend_in_rail') and _leg) else 8)
     for j in range(max(0,si-_hist),si+1):
         yy=78+(j-max(0,si-_hist))*52
         if j==si: d.rectangle([MW+4,yy-4,W-4,yy+42],fill=(246,239,222,255))
@@ -834,10 +864,10 @@ for i in _times:
         d.ellipse([MW+12,yy+4,MW+22,yy+14],outline=col+(255,),width=2)
         d.text((MW+28,yy),rows[j]['tahun_layar'],font=font(12,True),fill=col+(255,))
         d.text((MW+28,yy+17),REL_NAMES[j][:17],font=font(11),fill=col+(235,))
-    if FIX.get('legend_in_rail') and s.get('legend'):   # legend under the rail timeline entries, above the active slot, never over the still
-        LG=CFG.get('legend',{}); ly0=78+(_hist+1)*52+LG.get('gap_px',4); n_=len(s['legend'])
+    if FIX.get('legend_in_rail') and _leg:   # legend under the rail timeline entries, above the active slot, never over the still
+        LG=CFG.get('legend',{}); ly0=78+(_hist+1)*52+LG.get('gap_px',4); n_=len(_leg)
         d.rectangle([MW+4,ly0,W-4,ly0+10+n_*LG.get('row_px',17)],fill=(246,239,222,255))
-        for k,txt in enumerate(s['legend']):
+        for k,txt in enumerate(_leg):
             d.text((MW+10,ly0+6+k*LG.get('row_px',17)),txt,font=font(LG.get('font_px',11)),fill=INK+(255,))
     d.rectangle([MW+4,543,W-4,589],fill=(246,239,222,255))
     d.text((MW+14,550),rows[si]['tahun_layar'],font=font(14,True),fill=INK+(255,))
@@ -864,4 +894,33 @@ if sheet:
         x,y=(k%cols)*tw,(k//cols)*(th+24)
         sh.paste(fr.resize((tw,th)),(x,y+24)); dd.text((x+8,y+4),kode,font=font(16,True),fill=CREAM)
     sh.save(os.path.join(OUT,'lembar.jpg'),quality=90)
+GT={**dict(label_pin_max_px=60,label_moved_max_px=130,pin_still_min_px=60,edge_aa_min=0.8,density_ratio_min=1.5),**CFG.get('gates_qa',{})}
+def run_gates():
+    fails=[]; table={}
+    for k,v in sorted(SLOT_REPORT.items()):
+        kode=rows[k]['kode']; t=table.setdefault(kode,{})
+        if v['overlap_px']>0: fails.append(f"{kode}: still overlaps event/pin by {v['overlap_px']} px")
+        for nm,d_ in PIN_LOG.get(k,{}).items():
+            t.setdefault('pin_to_still_px',{})[nm]=d_
+            if d_<GT['pin_still_min_px']: fails.append(f"{kode}: pin {nm} only {d_} px from the still (min {GT['pin_still_min_px']})")
+    for k,lg in sorted(LABEL_LOG.items()):
+        kode=rows[k]['kode']; t=table.setdefault(kode,{})
+        for nm,d_ in lg.items():
+            t.setdefault('label_to_pin_px',{})[nm]=d_['dist_px']
+            lim=GT['label_moved_max_px'] if d_['moved'] else GT['label_pin_max_px']
+            if d_['dist_px']>lim: fails.append(f"{kode}: label {nm} {d_['dist_px']} px from its pin (max {lim})")
+            if d_['moved'] and not d_['leader']: fails.append(f"{kode}: label {nm} moved without leader line")
+    for g in gate_region:
+        if g.get('shot') is None: continue
+        te=g.get('terrarium')
+        if TERR and not te: fails.append(f"{g['shot']}: base map is not Terrarium")
+        if te:
+            table.setdefault(g['shot'],{})['terrarium']=te
+            if te['density_ratio']<GT['density_ratio_min']: fails.append(f"{g['shot']}: DEM density x{te['density_ratio']} < {GT['density_ratio_min']}")
+            if te['edge_aa'] is not None and te['edge_aa']<GT['edge_aa_min']: fails.append(f"{g['shot']}: edge anti-alias {te['edge_aa']} < {GT['edge_aa_min']} (stair-steps)")
+    return fails,table
+if args.gate or FIX.get('qa_gates'):
+    _f,_t=run_gates(); json.dump({'panel_slots':{rows[k]['kode']:v for k,v in sorted(SLOT_REPORT.items())},'gates':{'thresholds':GT,'per_shot':_t,'failures':_f}},open(os.path.join(OUT,'engine_report.json'),'w'),indent=1)
+    print('GATES', 'PASS' if not _f else 'FAIL (%d)'%len(_f)); [print('  FAIL',x) for x in _f]
+    if _f and args.gate: sys.exit(2)
 print('done', 'frames' if sel else silent)
