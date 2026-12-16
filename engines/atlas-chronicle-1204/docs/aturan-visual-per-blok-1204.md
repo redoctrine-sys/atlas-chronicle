@@ -13,7 +13,7 @@
 
 | Elemen | Aturan |
 |---|---|
-| Layout v6.5 [K] | Rel timeline kanan 160 px · area peta 1120×623 · subtitle bawah · Alegreya · label tempat 14,625 px di samping pin, tidak menutupi lokasi |
+| Layout v6.5 [K] | Rel timeline kanan 160 px · area peta 1120×623 · subtitle bawah · Alegreya · label tempat 15 px (Ridho 16 Des) di samping pin, tidak menutupi lokasi |
 | Zona aman [S] | Elemen informasi di y 24–607; y 623–720 milik subtitle; panel tidak menutupi lokasi aktif, X, atau medan kontak |
 | Prolog [K] | **Bagus, dipertahankan:** world map tanpa bendera, perisai, panah serangan. Wash arc terkait menyala + **satu label aktif besar**, label tetangga redup/disembunyikan [R] |
 | Dunia [K] | Cat-air v4 borderless; hanya area event/arc terkait menyala; **panah dilarang** |
@@ -86,7 +86,7 @@ Isi `alasan_detail` dengan tag + alasan level (contoh: "TEMPUR 4 baris, manuver 
 
 **Posisi dan ukuran (Ridho 16 Des):** 560×315 bawaan, turun bertahap ke 440×248 bila perlu; slot dicoba berurutan kiri-bawah → kanan-bawah → kiri-atas → kanan-atas, slot pertama yang tidak menyentuh pin/label/rute/nama peta dasar (+margin 24 px) dipakai; bila semua slot bentrok, peta digeser menjauh dari still (§25.2). Satu slot per shot, tidak berpindah selama still tampil. **Tidak ada still sebelum kontak di war map** (§9, §25.4).
 
-Urutan masuk panel yang terikat kota [V HistoryMarche]: kamera mendarat di kota dulu (cincin aktif menyala), panel masuk sesudah kamera diam ±0,5 dtk [U], tidak bersamaan. Bila anggaran zoom habis, panel masuk di level sekarang dengan cincin kota sebagai penunjuk. Panel lukisan melayang + caption nama dan callback simbol yang sama sudah tertulis di atas; ini juga pola Epic History [V].
+Urutan masuk panel yang terikat kota [V HistoryMarche]: kamera mendarat di kota dulu (cincin aktif menyala), panel masuk sesudah kamera diam ±0,5 dtk [U], tidak bersamaan. **Ridho 16 Des (mengikuti engine blok):** tanpa geser peta, still mulai memudar masuk 1,2 dtk sesudah awal shot (0,6 dtk); bila peta digeser menjauh dari still, geser mulai saat kamera mendarat (2,4 dtk), dan still mulai memudar masuk saat geser sudah separuh jalan (2,4 dtk + 0,5 × durasi geser). Bila anggaran zoom habis, panel masuk di level sekarang dengan cincin kota sebagai penunjuk. Panel lukisan melayang + caption nama dan callback simbol yang sama sudah tertulis di atas; ini juga pola Epic History [V].
 
 Mode tampilan mengikuti L14 [S]: `event.mode = panel` untuk jendela utama, `kolase` untuk sub-event; target ±9 panel penuh per episode, sisanya kolase [R, MEMORY]. Panel biasa 7–9 dtk [S L18]; satu beat panel ditahan ±10–30 dtk termasuk reframe [R]. Kartu fakta angka (bar perbandingan, mis. B1-10/B1-12/B1-13) dihitung panel, bukan still. Panel ≥6 dtk antar-masuk, kecuali shot <6 dtk (pengecualian 6b) [S]. Lukisan Delacroix asli dulu, AI ala Delacroix hanya bila tak ada, berlabel "AI generated" [S].
 
@@ -189,7 +189,7 @@ Tempat: perang = di bawah perisai + nama pemimpin pihaknya; region/taktis = kart
 | Perang | Tanpa wash [K]; border putus-putus + DEM lokal [S]; blok kompi warna pihak; perisai datar opsi C + nama pemimpin menempel [S]; panah perang pendek warna pihak [K]; X merah tanpa halo; legenda wajib 3 baris [K, R] |
 | Still | Panel Delacroix melayang (**560×315 → min 440×248, posisi dinamis, Ridho 16 Des**), peta tetap hidup dan bergeser menjauh dari still, Ken Burns pelan; posisi panel menghindari lokasi/label/nama peta dasar; caption bar nama · tahun di posisi tetap [S L18]; label "AI generated" bila AI |
 | Fullscreen | Mengisi area peta 1120×623, tumbuh dari pin, kembali ke pin, rel + subtitle tetap [S] |
-| Label tempat | 14,625 px di samping pin, tidak menutupi lokasi [K]; menempel logo kota, tanpa garis penunjuk [S] |
+| Label tempat | **15 px (Ridho 16 Des; dulu 14,625 px)** di samping pin, tidak menutupi lokasi [K]; menempel logo kota, tanpa garis penunjuk [S] |
 | Panah | Warna pihak; satu siluet kepala-badan [S]; rute putus-putus, serangan tebal, panah perang pendek [U] |
 | Keterangan angka | Alegreya, dekat perisai/nama komandan, "±" untuk estimasi [U] |
 
@@ -491,7 +491,7 @@ Sumber audio yang sudah ada: L1 (−16 LUFS), §3.9/§8 gate loudness (satu gain
 
 | Elemen | Skill / v6.5 | Terukur render v3 | Status | Angka untuk 1280×720 | Ponsel (arcmin) | Tanda |
 |---|---|---|---|---|---|---|
-| Label nama tempat di samping pin | 14,625 px (v0.3.38) | kota ±10–11 px kapital | ✓ sesuai vonis | **14,625 px, terkunci.** Gate hanya untuk label pin, bukan label wilayah atau polity | ±10 → **risiko baca** | [K] |
+| Label nama tempat di samping pin | ~~14,625~~ 15 px (Ridho 16 Des; v0.3.38 14,625) | kota ±10–11 px kapital | ✓ sesuai vonis | **14,625 px, terkunci.** Gate hanya untuk label pin, bukan label wilayah atau polity | ±10 → **risiko baca** | [K] |
 | Label wilayah (caps) | Polity dinamis: kapital ≥13 px @1080 (= 8,7 @720) | ±13 px kapital | ✓ | Kapital ≥13 px @720; satu label aktif lebih besar, tetangga redup | ±12 → batas | [S, R] |
 | Subtitle | 2 baris, 22 px krem, band 97 px; 42 kar/baris; ≤20 kar/dtk | font ±22, kapital ±15; uji Ridho 13,5 kar/dtk | ✓ isi, ? tinggi | Tetap 22 px (Netflix 42 kar & 20 kar/dtk **terverifikasi**). Bila uji ponsel gagal: 26 px (2×26×1,2 = 62 px, masih muat di band 97) | ±14 → batas | [S, standar] |
 | Rel: tanggal, nama, kepala, slot aktif | 11–14 px | tanggal ±7–8, nama ±7 kapital, kepala ±8, slot aktif ±9 | ✓ v6.5, ✗ ponsel | Tetap (rel 160 px tidak muat lebih besar). Tanggal yang penting juga muncul di ticker | ±7–9 → **tak terbaca** di ponsel, jadi rel hanya hiasan | [K rel penuh] |
@@ -502,12 +502,12 @@ Sumber audio yang sudah ada: L1 (−16 LUFS), §3.9/§8 gate loudness (satu gain
 | Perisai | ±46×58 px | ±32×38 px | ✗ | Ikut render v3 (32×38) sampai uji ponsel; naikkan ke 46×58 bila logo tak dikenali | 32 px ≈ 2,9 mm | [R > S] |
 | Cincin kota aktif | 48–64 px (acuan ±58, diam 3–4 dtk) | — | ✓ | 58 px, maksimal 1 aktif per frame | — | [S] |
 | Ikon kota / pin | ikon ≥40 px, pin ≥24 px | — | ✓ | Sama; jarak antartempat <40 px memicu taktis | — | [S] |
-| Panel still | **Diputuskan 15 Des: 830×467 kanonik** [DIGANTIKAN 07:03: 640×360, §22.4] (map-timeline v0.3.47). Masih tertulis lain: v6.5.json kolase 360×302; map-collage-events K1 "830×467 tidak dipakai lagi" | prolog 440×249 @(24,357) + bar caption | ✓ keputusan, ✗ sisa teks lain | **830×467** (3/4 tinggi area peta). Panel menutupi 74% lebar peta, jadi lokasi aktif harus di sisa jalur 250 px: panel kiri x 24–854 → penanda kamera ±(979,311), bukan (800,311) | Gambar 553 px lebar, jauh di atas batas | [K] |
+| Panel still | **Diputuskan 15 Des: 830×467 kanonik** [DIGANTIKAN 07:03: 640×360, §22.4] (map-timeline v0.3.47). Masih tertulis lain: v6.5.json kolase 360×302; map-collage-events K1 "830×467 tidak dipakai lagi" | prolog ~~440×249 @(24,357)~~ **560×315 (Ridho 16 Des)** + bar caption | ✓ keputusan, ✗ sisa teks lain | **830×467** (3/4 tinggi area peta). Panel menutupi 74% lebar peta, jadi lokasi aktif harus di sisa jalur 250 px: panel kiri x 24–854 → penanda kamera ±(979,311), bukan (800,311) | Gambar 553 px lebar, jauh di atas batas | [K] |
 | Legenda | 97 px bawah rel (x1120–1280, y623–720) | kiri bawah peta | ✗ (N1) | **Ridho 16 Des: rail kanan, di bawah daftar timeline**, ≤3 baris, kapital ≥11 px, tampil 4–6 dtk | — | [K Ridho 16 Des] |
 | Judul tirai | 108 px, tahun 38 px | — | ✓ | Sama | Jauh di atas batas | [S v6.5] |
 
 **Ringkasan §17:**
-- Yang paling berisiko di ponsel adalah label pin 14,625 px (±10 px kapital), rel (±7–9), dan subtitle (±15).
+- Yang paling berisiko di ponsel adalah label pin 15 px (Ridho 16 Des; dulu 14,625, ±10 px kapital), rel (±7–9), dan subtitle (±15).
 - Label pin adalah vonis Skipper, jadi dicatat sebagai **risiko keterbacaan, bukan pelanggaran**. Penanganannya: satu label aktif lebih besar, tetangga redup, dan nama penting diulang di subtitle/VO.
 - Yang benar-benar gagal aturan sendiri hanya label AI (8 px vs gate 14 px).
 
@@ -683,6 +683,8 @@ Keyakinan diagnosis: motion dan pop 90%, sisanya 80%.
 
 ### 21.2 Arah keputusan Skipper: still di kiri, titik kejadian digeser ke kanan (pengganti opsi A)
 
+> **Ridho 16 Des: seluruh §21.2 (target marker tetap (979,311), bantalan kertas, rumus offset, ambang x 724–1104) DIGANTIKAN §25.2: slot still dinamis + peta digeser menjauh dari still (render lebih lebar, bukan bantalan kertas). Teks di bawah dipertahankan sebagai riwayat.**
+
 **Hitungan untuk shot dunia ber-panel di Konstantinopel** (area peta 1120 px, base 3840 px, Konstantinopel base x 2190):
 
 | Zoom | Skala (px layar per px base) | x Konstantinopel saat kamera dijepit ke tepi barat | Tepi kiri kamera yang dibutuhkan agar marker di x 979 |
@@ -724,8 +726,8 @@ Uji:
 | Butir | Angka usulan | Gate / cara uji |
 |---|---|---|
 | Gerak kamera | Satu kanvas, transformasi affine float per frame (L114). Crossfade antar-dua-render untuk geseran **dilarang**. | Pop counter + uji label ganda di bawah |
-| Pan | Durasi = clamp(0,8; jarak layar/450; 2,0) dtk, sine in-out, puncak ≤700 px/dtk | Builder mencatat kunci kamera. GAGAL bila puncak >700 px/dtk |
-| Zoom | Laju log ≤0,8 ln/dtk (×2 zoom paling cepat ±0,87 dtk), smootherstep (L114) | Sama, dari kunci kamera |
+| Pan | ~~Durasi = clamp(0,8; jarak layar/450; 2,0) dtk, sine in-out, puncak ≤700 px/dtk~~ **Ridho 16 Des: pan ≤10% lebar layar per detik (±112 px/dtk @1120), sine in-out; durasi = max(1,0; π/2 × jarak / 112) dtk** | Builder mencatat kunci kamera. GAGAL bila puncak >10% lebar layar/dtk |
+| Zoom | ~~Laju log ≤0,8 ln/dtk~~ **Ridho 16 Des: laju log ≤0,15/dtk** (puncak, sine in-out; ×2 zoom paling cepat ±4,6 dtk), smootherstep (L114) | Sama, dari kunci kamera |
 | Crossfade antar-level (L114) | Hanya saat kedua level sudah sejajar pada transformasi yang sama (meleset ≤2 px), 0,4 dtk, di tengah zoom. Label level lama pudar 0,2 dtk dulu, label level baru masuk 0,2 dtk sesudahnya, tanpa tumpang | Log label builder: setiap nama tempat punya ≤1 label tampak (alpha >0,1) per frame. v3: banyak yang ganda |
 | Muncul/hilang elemen | Setiap elemen masuk atau keluar ≥0,25 dtk (≥8 frame) | **Pop counter:** selisih rata-rata absolut frame berurutan di area peta (gray 0–255) >12 = GAGAL. v3: 12 kali, target 0 |
 
@@ -749,12 +751,12 @@ Dua keluarga saja: **Alegreya SC** untuk semua teks di atas peta, **Alegreya San
 | Peran | Font | Ukuran @1280 | Catatan |
 |---|---|---|---|
 | Nama region | Alegreya SC Bold, tracking +8% | 26 px | Sesuai L211 (≥26 px) |
-| Label kota dan tag lokasi | Alegreya SC Bold, warna pihak | 14,625 px | Satu label per kota. Bila kota punya tag, label dasarnya disembunyikan atau ditutup tag persis. Label dasar 17 px di v3 diturunkan ke 14,625 px. |
+| Label kota dan tag lokasi | Alegreya SC Bold, warna pihak | 15 px (Ridho 16 Des) | Satu label per kota. Bila kota punya tag, label dasarnya disembunyikan atau ditutup tag persis. Label dasar 17 px di v3 diturunkan ke 14,625 px. |
 | Nama perisai/tokoh | Alegreya SC Regular | 14,625 px | Tidak boleh tertutup tag (v3: "Boniface" 12 px tertutup) |
 | Judul kartu / caption still | Alegreya Sans Bold | 18 px | |
 | Angka besar kartu | Alegreya Sans Bold, merah pihak | 26 px | |
 | Isi kartu | Alegreya Sans Regular | 18 px | |
-| Catatan kecil, legenda | Alegreya Sans Regular | 14,625 px | Lantai semua teks 14 px |
+| Catatan kecil, legenda | Alegreya Sans Regular | 15 px (Ridho 16 Des) | Lantai semua teks 14 px |
 | Label "AI generated" | Alegreya Sans Regular | 22 px (tinggi tampak ≥14 px) | Koreksi 2026-12-15: ikut map-timeline L10/L143, bukan 14,625 px |
 | Kartu judul fase dan rel | Ikut aturan masing-masing (map-timeline L150, v6.5) | — | Dikecualikan dari gate font tunggal |
 | Badge tahun | Alegreya Sans Bold | 18 px | |
@@ -876,13 +878,15 @@ Keyakinan 65%. Uji: render B1-10 dan B1-12 dalam dua versi, lalu Skipper memilih
 
 ### 22.4 Still terlalu menutupi peta
 
+> **Ridho 16 Des: posisi dan marker tetap (979,311) di bagian ini digantikan §25.2 (slot dinamis); ukuran 560×315 tetap. Prolog: 560×315 (lihat butir terakhir).**
+
 ~~**Still: DIKUNCI A, panel 640×360 (keputusan Skipper, dilaporkan Ridho 2026-12-15 07:03).** Menggantikan 830×467.~~ **DIGANTIKAN 2026-12-15 07:28:** still kiri bawah 560×315 (opsi C §23.8), dipakai Ridho di set v7; README v7 menyebutnya keputusan Skipper. Lihat §24.8.
 - Posisi: kiri, x 24–664, y 132–492 (tengah vertikal area peta, pusat y 312).
 - Area tertutup: gambar 33,0% area peta (gate gambar ≤33,5%, kotak luar ≤38%).
 - Marker tetap (979,311); rentang marker dan tag sah x 724–1104 (≥60 px dari tepi kanan panel 664).
 - Mat kertas sobek 10 px dan caption strip kertas di bawah ikut ukuran ini (total tampak ±660×400 dengan mat + strip). Gate area: gambar 640×360 ≤33,5% area peta; kotak luar termasuk mat dan strip ≤38% (koreksi 07:20: angka ≤33,5% untuk kotak luar keliru, karena 660×400 sendiri sudah 37,8%).
 - Rumus bantalan §21.2 tidak berubah karena target marker tetap 979.
-- Prolog 440×249 @(24,357) tetap seperti keputusan lama, kecuali Skipper menyatakan lain.
+- ~~Prolog 440×249 @(24,357) tetap seperti keputusan lama.~~ **Ridho 16 Des: still prolog 560×315 (engine prolog `engine-prolog-v1`).**
 
 Pilihan yang dulu diajukan (B dan C ditolak):
 
@@ -1056,7 +1060,7 @@ Lapisan 1–5 diekspor terpisah sebagai `base_only` per shot, untuk gate. Dilara
 ### 24.8 Still kiri bawah 560×315 (opsi C, dipakai v7) — **posisi jadi dinamis (Ridho 16 Des, §25.2); ukuran 560×315 tetap**
 - Foto x 24–584, y 292–607 (toleransi ±4 px); mat kertas sobek ≤14 px di tiap sisi; bayangan boleh sampai y 615.
 - Luas foto 25,3% area peta 1120×623.
-- Marker/titik kejadian di x ≥644 (≥60 px dari tepi kanan foto), atau di atas still (y ≤232). Target kamera tetap (979,311).
+- ~~Marker/titik kejadian di x ≥644~~ **(Ridho 16 Des: digantikan §25.2)** Marker/titik kejadian di x ≥644 (≥60 px dari tepi kanan foto), atau di atas still (y ≤232). Target kamera tetap (979,311).
 - Label "AI generated" wajib tampil pada gambar generate (tinggi tampak ≥14 px, font 22 px).
 - v7 terukur: foto 05 dan 08 x 24–584, y 290–605. Ukuran dan letak lolos. Marker ROME 05 di x ±623 (39 px dari foto) GAGAL. Marker CONSTANTINOPLE 08 x ±764, lolos. Label AI di 05 tidak ada, GAGAL.
 
@@ -1174,3 +1178,6 @@ Aturan: skill `map-timeline` §23 (v0.3.60, commit 38ce231 di `claude/map-collag
 
 ### 25.7 Engine
 Engine prolog dikunci dengan tag `engine-prolog-v1` (perubahan hanya lewat config). Engine blok: `engines/atlas-chronicle-1204/engine-block/`.
+
+### 25.8 Penyelarasan dokumen ke engine (Ridho 16 Des)
+Dokumen diubah mengikuti engine untuk lima butir: (1) kecepatan kamera pan ≤10% lebar layar/dtk dan zoom ≤0,15 log/dtk (§21.3); (2) posisi marker = slot dinamis + peta digeser, bukan titik tetap (979,311) (§21.2, §22.4, §24.8); (3) waktu still masuk seperti engine (§3.2); (4) ukuran still prolog 560×315 (§17, §22.4); (5) ukuran label tempat 15 px (§0, §5, §17, §21.5). Angka lama dicoret atau diberi tanda, bukan dihapus, supaya riwayat terbaca.
