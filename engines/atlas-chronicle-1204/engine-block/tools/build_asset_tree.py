@@ -6,11 +6,11 @@ Repo part (copied from the episode folder, tracked in git): format/, shot_plan.j
 Pack part (NOT in git, binary): <pack>/still/<kode>.*  (stills), <pack>/vo/<kode>.wav (voice-over), <pack>/bgm-sfx/ (music + sfx).
 Cliopatria (NOT in git, CC BY 4.0, Zenodo 13363121 / GitHub Seshat-Global-History-Databank/cliopatria): the engine was locked against the file with sha256 CLIO_SHA256.
 Terrarium DEM tiles are NOT assembled here: the engine downloads them into <cache>/terrarium on first render (needs internet; AWS open data, no key).
-Exit code 0 = every required file present and Cliopatria hash matches; 2 = something missing (list printed)."""
+Exit code 0 = every required file present, Cliopatria hash and (Block 1) pack file hashes match; 2 = something missing; 3 = pack differs from the manifest (use --allow-pack-mismatch only on Code's say)."""
 import argparse, hashlib, io, json, os, shutil, sys, zipfile, glob
 CLIO_SHA256 = 'b099e8dd5efb1e7572b3ad59f5b69e2229fcd1688a46aaaefcb45cd99eb6d8d9'
 ap = argparse.ArgumentParser(); ap.add_argument('--pack', required=True); ap.add_argument('--clio', required=True); ap.add_argument('--dest', required=True)
-ap.add_argument('--block', type=int, default=1); ap.add_argument('--allow-clio-mismatch', action='store_true')
+ap.add_argument('--block', type=int, default=1); ap.add_argument('--allow-clio-mismatch', action='store_true'); ap.add_argument('--allow-pack-mismatch', action='store_true')
 a = ap.parse_args()
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))   # episode folder (engines/atlas-chronicle-1204)
 dest = a.dest
@@ -52,6 +52,16 @@ for s in shots:
         else: missing.append('pack: vo/%s.wav' % k)
 if os.path.isdir(os.path.join(a.pack, 'bgm-sfx')): shutil.copytree(os.path.join(a.pack, 'bgm-sfx'), os.path.join(dest, 'bgm-sfx'), dirs_exist_ok=True)
 else: missing.append('pack: bgm-sfx/')
+# pack integrity: sha256 of every Block 1 still / VO / BGM-SFX file against data/pack_manifest_blok01.json (Block 1 only; other blocks have no manifest yet)
+mf = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'pack_manifest_blok01.json'); diff = []
+if a.block == 1 and os.path.exists(mf):
+    M = json.load(open(mf)); sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
+    for sub in ('still', 'vo', 'bgm-sfx'):
+        for fn, hh in M[sub].items():
+            pth = os.path.join(a.pack, sub, fn)
+            if not os.path.exists(pth): missing.append('pack (manifest): %s/%s' % (sub, fn))
+            elif sha(pth) != hh: diff.append('%s/%s' % (sub, fn))
+    if diff and not a.allow_pack_mismatch: print('PACK HASH MISMATCH (%d), refusing:' % len(diff)); [print('  ' + d) for d in diff[:20]]; sys.exit(3)
 print('assets: dest=%s shots=%d cliopatria sha256=%s' % (dest, len(shots), h[:16]))
 if missing: print('MISSING (%d):' % len(missing)); [print('  ' + m) for m in missing]; sys.exit(2)
 print('OK: asset tree complete')
