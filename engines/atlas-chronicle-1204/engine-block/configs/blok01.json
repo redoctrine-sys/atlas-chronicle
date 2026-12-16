@@ -806,7 +806,23 @@
   "rail_behaviour": "rail list moves up; when full the topmost entry hides/disappears (Ridho 2026-12-16)",
   "war_legend": "mandatory (rules 3.5; 24.13 E reversed, Ridho 2026-12-16): max 3 rows, drawn symbols only, in the rail under the timeline list",
   "max_rows": 4,
-  "max_rows_note": "4 rows on region/tactical (3 wash rows + symbol row); Ridho 2026-12-16 shield row must not be pushed out"
+  "max_rows_note": "4 rows on region/tactical (3 wash rows + symbol row); Ridho 2026-12-16 shield row must not be pushed out",
+  "symbols": {
+   "enabled": true,
+   "note": "Ridho 2026-12-16: every legend row = small symbol + short label (swatch in real colour/opacity, striped box, shield, dashed line, ring dot). Timing 1.0-6.4 s unchanged.",
+   "sym_w_px": 22,
+   "labels": {
+    "event_wash": "Event realm",
+    "vassal": "Its vassals",
+    "other_wash": "Other realms",
+    "wash": "Realm colour",
+    "shield": "Party shield",
+    "hatch": "Disputed land",
+    "route": "Route",
+    "pin": "Event place"
+   },
+   "region_drops_other_wash": true
+  }
  },
  "compass": {
   "box": [

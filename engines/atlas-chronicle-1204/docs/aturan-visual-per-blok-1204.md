@@ -1286,3 +1286,8 @@ Urutan prioritas bila berebut tempat (yang kalah tidak digambar, tidak ditumpuk)
 - Peta region: wilayah tanpa event **tidak diberi wash**; batas tetap digambar (putus-putus, lebih tegas karena tidak ada warna), label kota dan wilayah tetap. Vasal pihak event tetap pucat. Taktis tidak berubah. Config `style.background_realms.region_wash_dens: 0.0`.
 - Perisai kota selalu berisi emblem. Kit v18 hanya punya 4 charge (lis, singa, salib, garis): Hungaria `bars` (garis Arpad) dan Genoa `cross` (salib St George) sesuai sejarah; realm tanpa padanan (Ayyubiyah, Bizantium, HRE, Arles) memakai `bars` netral sebagai penanda sementara sampai Ridho menambah charge (elang, bulan sabit). Sebelumnya kosong karena `charge_by_polity` tidak memuat realm itu. Gerbang QA gagal bila ada perisai tanpa emblem (`style.shield.fallback_charge`).
 - Gerbang QA: gagal bila shot region memuat wash pada realm bukan-event/bukan-vasal, atau bila kepadatan wash latar region > 0 padahal aturan aktif.
+
+### 25.25 Legenda bersimbol (Ridho 16 Des: "Legenda berikan simbol")
+- Setiap baris legenda = simbol kecil + label pendek: kotak warna dengan warna dan opasitas asli (realm event 0,55; vasal 0,35), dua kotak pucat untuk realm lain (hanya taktis; region tanpa wash, baris ini dibuang), kotak bergaris untuk wilayah disengketakan, perisai kecil, garis putus-putus berkepala panah untuk rute, cincin+titik untuk tempat event.
+- Label disingkat agar muat di rail 160 px: Event realm, Its vassals, Other realms, Realm colour, Party shield, Disputed land, Route, Event place. Teks legenda dari data shot dipetakan ke jenis simbol lewat kata kunci.
+- Waktu tampil tetap 1,0–6,4 dtk, maks 4 baris. Config `legend.symbols`; gerbang QA gagal bila simbol dimatikan.

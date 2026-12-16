@@ -688,6 +688,31 @@ PNL = {**dict(w=560, h=315, x=24, margin_bottom=18, min_w=440, step_w=40, slot_m
               slots=['left-bottom', 'right-bottom', 'left-top', 'right-top'], pan_start_s=2.4, pan_max_frac_mw=0.10, pan_max_shift_px=220, pan_min_T_s=1.0, still_in_pan_frac=0.5, still_in_s=2.4), **PNL}
 SLOT_REPORT = {}
 COMPASS = {**dict(box=[MW - 92, 8, MW - 10, 90], r=30, margin_top=0), **CFG.get('compass', {})}
+LEG_KIND=[('other','other_wash'),('vassal','vassal'),('pale','vassal'),('strong','event_wash'),('shield','shield'),('hatch','hatch'),('route','route'),('dashed','route'),('arrow','route'),('ring','pin'),('pin','pin'),('wash','wash'),('colour','wash')]
+def leg_kind(txt):
+    t=txt.lower()
+    for k,v in LEG_KIND:
+        if k in t: return v
+    return 'wash'
+def leg_symbol(d,frame_,x,y,kind,col):
+    """small legend symbol at (x,y)=left/centre of the row; real colour and opacity of what the map draws"""
+    cream=(246,239,222); mix=lambda c,a:tuple(int(cream[i]*(1-a)+c[i]*a) for i in range(3))
+    if kind in('event_wash','wash'): d.rectangle([x,y-5,x+16,y+5],fill=mix(col,0.55)+(255,),outline=tuple(int(v*0.45) for v in col)+(255,))
+    elif kind=='vassal': d.rectangle([x,y-5,x+16,y+5],fill=mix(col,0.35)+(255,),outline=tuple(int(v*0.45) for v in col)+(255,))
+    elif kind=='other_wash':
+        d.rectangle([x,y-5,x+7,y+5],fill=mix((110,140,70),0.26)+(255,),outline=(150,130,100,255)); d.rectangle([x+9,y-5,x+16,y+5],fill=mix((160,100,140),0.26)+(255,),outline=(150,130,100,255))
+    elif kind=='shield':
+        sh=shield_img(tuple(col),(252,242,222),'cross').resize((12,15),Image.LANCZOS); frame_.paste(sh,(x+2,y-8),sh)
+    elif kind=='hatch':
+        hc=tuple(int(v*0.7) for v in col); _t=Image.new('RGBA',(17,11),cream+(255,)); _td=ImageDraw.Draw(_t)
+        for k in range(-10,24,4): _td.line([(k,10),(k+10,0)],fill=hc+(255,),width=1)
+        _td.rectangle([0,0,16,10],outline=hc+(255,)); frame_.paste(_t,(x,y-5))
+    elif kind=='route':
+        rc=tuple(CFG['route_style']['_default']['color'])
+        for k in(0,7): d.line([(x+k,y),(x+k+4,y)],fill=rc+(255,),width=2)
+        d.polygon([(x+17,y),(x+12,y-4),(x+12,y+4)],fill=rc+(255,))
+    else:   # pin: ring + dot
+        d.ellipse([x+3,y-6,x+15,y+6],outline=col+(255,),width=2); d.ellipse([x+7,y-2,x+11,y+2],fill=col+(255,))
 def draw_compass(d):
     cx, cy = (COMPASS['box'][0] + COMPASS['box'][2]) // 2, (COMPASS['box'][1] + COMPASS['box'][3]) // 2 + 6; r = COMPASS['r']
     d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=INK + (200,), width=2, fill=(246, 239, 222, 150))
@@ -978,7 +1003,7 @@ for i in _times:
     d.text((MW+12,28),RAIL['subtitle'],font=font(13,True),fill=CREAM+(255,))
     _leg=s.get('legend') or []
     if not _leg and FIX.get('auto_legend') and not s.get('world') and 1.0<=lt<=6.4:   # rules 3.5: max 3 rows, only symbols that are drawn, shown 4-6 s
-        if TERR and not s.get('world'): _leg+=['Strong colour: realm in the event','Same colour, pale: its vassals','Other colours, pale: other realms']   # rule 25.17
+        if TERR and not s.get('world'): _leg+=['Strong colour: realm in the event','Same colour, pale: its vassals']+([] if (shot_level(s)=='region' and CFG.get('legend',{}).get('symbols',{}).get('region_drops_other_wash')) else ['Other colours, pale: other realms'])   # rule 25.17
         if s.get('shields'): _leg.append('Shield: party in the event')
         elif s.get('hatch') or s.get('zara'): _leg.append('Hatching: disputed land')
         elif s.get('routes') or s.get('route'): _leg.append('Dashed line: route')
@@ -996,8 +1021,12 @@ for i in _times:
     if FIX.get('legend_in_rail') and _leg:   # legend under the rail timeline entries, above the active slot, never over the still
         LG=CFG.get('legend',{}); ly0=78+(_hist+1)*52+LG.get('gap_px',4); n_=len(_leg)
         d.rectangle([MW+4,ly0,W-4,ly0+10+n_*LG.get('row_px',17)],fill=(246,239,222,255))
+        _sy=LG.get('symbols',{}); _ecol=tuple(s['pins'][0][3]) if s.get('pins') else (150,110,50)
         for k,txt in enumerate(_leg):
-            d.text((MW+10,ly0+6+k*LG.get('row_px',17)),txt,font=font(LG.get('font_px',11)),fill=INK+(255,))
+            if _sy.get('enabled'):
+                _kd=leg_kind(txt); leg_symbol(d,frame,MW+10,ly0+6+k*LG.get('row_px',17)+7,_kd,_ecol); txt=_sy['labels'].get(_kd,txt); _tx=MW+10+_sy.get('sym_w_px',22)
+            else: _tx=MW+10
+            d.text((_tx,ly0+6+k*LG.get('row_px',17)),txt,font=font(LG.get('font_px',11)),fill=INK+(255,))
     d.rectangle([MW+4,543,W-4,589],fill=(246,239,222,255))
     d.text((MW+14,550),rows[si]['tahun_layar'],font=font(14,True),fill=INK+(255,))
     d.text((MW+14,569),REL_NAMES[si][:18],font=font(12,med=True),fill=INK+(255,))
@@ -1041,6 +1070,7 @@ def run_gates():
         if RV.BG_DENS>0: fails.append('region: background wash density > 0 but rule says none')
         for _k,_l in sorted(REGION_WASH_BAD.items()):
             if _l: fails.append(f"{rows[_k]['kode']}: wash on non-event realms {sorted(_l)[:5]}")
+    if FIX.get('legend_in_rail') and not CFG.get('legend',{}).get('symbols',{}).get('enabled'): fails.append('legend: rows must carry a symbol (legend.symbols.enabled)')   # Ridho 2026-12-16
     for k,lg in sorted(LABEL_LOG.items()):
         kode=rows[k]['kode']; t=table.setdefault(kode,{})
         for nm,d_ in lg.items():
