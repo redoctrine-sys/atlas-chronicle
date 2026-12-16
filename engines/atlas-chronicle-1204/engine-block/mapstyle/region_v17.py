@@ -109,7 +109,8 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
         act_l, ina_l = edge_lines(v, wash, active)
         for w, ring in act_l:
             dark = tuple(int(c * 0.45) for c in w['color']); ba.line([tuple(p) for p in ring], fill=dark + (255,), width=int(1.0 * S), joint='curve')
-        for w, ring in ina_l: dashed(bi, ring, 2 * S, 6 * S, (112, 72, 58, 255), max(1, int(0.9 * S)))
+        nowash = BG_DENS <= 0   # no background wash: the dashed border alone must carry the realm limits
+        for w, ring in ina_l: dashed(bi, ring, (7 if nowash else 2) * S, 5 * S, (96, 58, 44, 255), max(1, int((1.7 if nowash else 0.9) * S)))
     else:
       for w in wash:
         for ring in rings_px(v, w['geom']):
@@ -124,7 +125,7 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
     base_rgb = img   # caller may add its own hatches before base is built: see finish()
     def finish(img_rgb):
         L = to_rgba(img_rgb)
-        L.alpha_composite(rip); L.alpha_composite(with_opacity(bl_in, 0.55 if tidy else 0.35)); L.alpha_composite(with_opacity(bl_ac, 0.7))
+        L.alpha_composite(rip); L.alpha_composite(with_opacity(bl_in, (0.85 if BG_DENS <= 0 else 0.55) if tidy else 0.35)); L.alpha_composite(with_opacity(bl_ac, 0.7))
         return L
     # ---- names layer (labels, cities, route) with the mockup's soft shadow
     lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)

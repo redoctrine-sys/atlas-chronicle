@@ -1280,3 +1280,7 @@ Urutan prioritas bila berebut tempat (yang kalah tidak digambar, tidak ditumpuk)
 - Di level region, panah dipakai hanya bila shot itu tentang perjalanan/pergerakan (rute, utusan, armada, pasukan bergerak). Seruan, rencana, tawaran = tanpa panah.
 - Data: `movement: true` per shot yang punya `route/routes`; panah non-perjalanan dipindah ke `route_off` (tidak digambar). Config: `style.arrow_rule.only_movement`. Gerbang QA gagal bila ada panah tanpa `movement`.
 - Penerapan Blok 1: B1-01 (seruan Innocent III), B1-02 (rencana Mesir), B1-14 (tawaran Venesia) tanpa panah; B1-17 (armada ke Zara) tetap. B1-02 diputuskan Code, menunggu koreksi Ridho bila rencana dihitung gerak.
+
+### 25.24 Region: tanpa wash di luar event; perisai kota tidak boleh kosong (Ridho 16 Des)
+- Peta region: wilayah tanpa event **tidak diberi wash**; batas tetap digambar (putus-putus, lebih tegas karena tidak ada warna), label kota dan wilayah tetap. Vasal pihak event tetap pucat. Taktis tidak berubah. Config `style.background_realms.region_wash_dens: 0.0`.
+- Perisai kota selalu berisi emblem. Kit v18 hanya punya 4 charge (lis, singa, salib, garis): Hungaria `bars` (garis Arpad) dan Genoa `cross` (salib St George) sesuai sejarah; realm tanpa padanan (Ayyubiyah, Bizantium, HRE, Arles) memakai `bars` netral sebagai penanda sementara sampai Ridho menambah charge (elang, bulan sabit). Sebelumnya kosong karena `charge_by_polity` tidak memuat realm itu. Gerbang QA gagal bila ada perisai tanpa emblem (`style.shield.fallback_charge`).

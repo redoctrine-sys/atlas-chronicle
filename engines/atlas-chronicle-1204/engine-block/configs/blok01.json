@@ -332,7 +332,23 @@
     "cross",
     "bars"
    ],
-   "note": "Ridho 2026-12-16"
+   "note": "v18 kit has 4 charges only (lis, lions, cross, bars; doc 25.10). Realms with no real match use bars as a neutral emblem: placeholder until Ridho adds charges (eagle, crescent). Hungary bars (Arpad stripes) and Genoa cross (St George) are real.",
+   "charge_by_polity": {
+    "hungary": "bars",
+    "genoa": "cross",
+    "holy roman": "bars",
+    "ayyubid": "bars",
+    "egypt": "bars",
+    "damascus": "bars",
+    "aleppo": "bars",
+    "seljuk": "bars",
+    "byzantine": "bars",
+    "rum": "bars",
+    "eastern roman": "bars",
+    "kingdom of arles": "bars",
+    "provence": "bars"
+   },
+   "fallback_charge": "bars"
   },
   "level_rule": {
    "region_min_km": 1500,
@@ -440,7 +456,9 @@
    },
    "not_vassal": [
     "Kingdom of Arles"
-   ]
+   ],
+   "region_wash_dens": 0.0,
+   "region_wash_note": "Ridho 2026-12-16: on region maps realms without an event get no wash; dashed borders, city and region labels stay. Vassals of an event party keep their pale wash. Tactical unchanged (0.26)."
   },
   "polity_smooth_deg": 0.15,
   "leader_width_status": "1.6 px (prolog value) - waiting Ridho confirmation of 1 px",
