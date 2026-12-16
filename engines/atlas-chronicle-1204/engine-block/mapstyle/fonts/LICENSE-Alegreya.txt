@@ -1,0 +1,1 @@
+Alegreya (Juan Pablo del Peral, Huerta Tipografica), SIL Open Font License 1.1. Used by the v17 map drawer (mapstyle/engine.py font()).

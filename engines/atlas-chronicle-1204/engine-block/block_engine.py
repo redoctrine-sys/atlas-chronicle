@@ -283,6 +283,15 @@ def clio_for(year):
             _CLIO_GEO[key] = (_polys, (_pts[:, 0].min(), _pts[:, 1].min(), _pts[:, 0].max(), _pts[:, 1].max()))
         out.append((_p['Name'],) + _CLIO_GEO[key])
     _CLIO_CACHE[year] = out; print('cliopatria', year, 'polity', len(out), flush=True); return out
+def clio_dicts_for(year):
+    if year in _CLIO_DICTS: return _CLIO_DICTS[year]
+    from shapely.geometry import shape as _shape
+    out=[]
+    for _p,_g in _CLIO_RAW:
+        if not (_p['FromYear']<=year<=_p['ToYear']) or SHORT.get(_p['Name'],'x') is None: continue
+        out.append(dict(name=_p['Name'],member=(_p.get('MemberOf') or ''),geom=_shape(_g)))
+    _CLIO_DICTS[year]=out; return out
+_CLIO_DICTS={}
 def shot_year(si):
     import re as _re
     return CFG['block'].get('snapshot_year') or int(_re.search(r'\d{4}', rows[si]['tahun_layar']).group(0))
@@ -315,8 +324,11 @@ TERR_WASH={**dict(active=0.55,inactive=0.20),**CFG.get('style',{}).get('terrariu
 if TERR:
     sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import mapstyle.terrarium as TM
     TW,TH=int(R.W*(1+2*CFG.get('panel',{}).get('pan_margin',0.2))),int(R.H*(1+2*CFG.get('panel',{}).get('pan_margin',0.2)))
-    TM.setup(TW,TH,os.path.join(args.cache or BASE,'terrarium'),f'{BASE}/peta/fonts',1)
+    V17=CFG.get('style',{}).get('terrarium_style','v17')=='v17'; KS=(MW*2)/R.W if V17 else 1.0   # v17 drawer renders at the mockup's 2x supersample; engine works at R.W (1.5x)
+    TM.setup(int(TW*KS),int(TH*KS),os.path.join(args.cache or BASE,'terrarium'),os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','fonts') if V17 else f'{BASE}/peta/fonts',2 if V17 else 1)
 EDGE_AA=[None]; LABEL_LOG={}; PIN_LOG={}
+if not TERR: V17=False
+CHARGES={**dict(france='lis',angevin='lions',england='lions',papal='cross',venice='cross',byzantine='bars',jerusalem='cross'),**CFG.get('style',{}).get('shield',{}).get('charge_by_polity',{})}
 TERR_STYLE=CFG.get('style',{}).get('terrarium_style','v17')   # v17 = locked mockup (Ridho 2026-12-16); v3 = Blok 1 v3 compositing on Terrarium land/relief
 TERR_SEEDS=[(18,34),(34,43),(-9,40),(34,27),(37,46),(5,38),(25,35),(-12,45),(0,60)]
 def terr_relief(v,land):
@@ -332,15 +344,18 @@ import hashlib as _hl
 PAN_P = CFG.get('panel', {}).get('pan_margin', 0.2)
 def _cache_key(si):
     src = open(os.path.join(BASE, IN['regional_module'] if IN.get('regional_module') else 'peta/regional/render_peta_regional_uji90.py'), 'rb').read() if True else b''
-    return _hl.md5(json.dumps([SHOTS[si], shot_year(si), R.W, R.H, 'v3', PAN_P if (FIX.get('still_pan') and si in stills) else 0, bool(FIX.get('terrarium')) and not args.legacy_compat, 'terr5'], sort_keys=True, default=str).encode() + src).hexdigest()[:16]
+    return _hl.md5(json.dumps([SHOTS[si], shot_year(si), R.W, R.H, 'v3', PAN_P if (FIX.get('still_pan') and si in stills) else 0, bool(FIX.get('terrarium')) and not args.legacy_compat, 'terr5', 'v17draw1'], sort_keys=True, default=str).encode() + src + open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','region_v17.py'),'rb').read()).hexdigest()[:16]
+_ONLY=set(filter(None,os.environ.get('ONLY_SHOTS','').split(',')))   # debug: build variants only for these shot codes (others = blank placeholders)
 for si,s in enumerate(SHOTS):
+    if _ONLY and rows[si]['kode'] not in _ONLY:
+        FRAMES.append(None); variants.append(Image.new('RGB',(MW,MH))); variants_nl.append(None); gate_region.append({}); continue
     if args.cache and not s.get('world'):
         _cp = os.path.join(args.cache, 'blok%02d_%02d_%s' % (BLK, si, _cache_key(si)))
         if os.path.exists(_cp + '.png'):
             variants.append(Image.open(_cp + '.png').convert('RGB')); variants_nl.append(Image.open(_cp + '.nl.png').convert('RGB') if os.path.exists(_cp + '.nl.png') else None); gate_region.append(json.load(open(_cp + '.json'))); FRAMES.append(None); print('cache hit', rows[si]['kode'], flush=True)
             clon, clat, vwdeg = s['cam']; _g = gate_region[-1]; _wd = _g.get('wide'); _W0, _H0 = R.W, R.H
             if TERR:
-                R.W, R.H = TW, TH; FRAMES[-1] = TM.TFrame(TM.make_view(s['cam'], PAN_P, s.get('level', 'region')), (TW, TH, PAN_P))
+                R.W, R.H = TW, TH; FRAMES[-1] = TM.TFrame(TM.make_view(s['cam'], PAN_P, s.get('level', 'region')), (TW, TH, PAN_P), 1.0 / KS)
             else:
                 if _wd: R.W, R.H = _wd[0], _wd[1]
                 FRAMES[-1] = R.Frame(clon, clat, vwdeg * 111.32 * math.cos(math.radians(clat)) * (1 + 2 * (_wd[2] if _wd else 0))); FRAMES[-1].wide = tuple(_wd) if _wd else None
@@ -353,13 +368,61 @@ for si,s in enumerate(SHOTS):
     if _p: R.W,R.H=int(_W0*(1+2*_p)),int(_H0*(1+2*_p))
     if TERR and not s.get('world'):   # Terrarium base map (v17/v18 pipeline): all non-world shots render wide so the map can pan; mercator view, DEM tiles fetched/cached
         _p=PAN_P; _lvl=s.get('level','region'); R.W,R.H=TW,TH
-        _v=TM.make_view(s['cam'],_p,_lvl); fr=TM.TFrame(_v,(TW,TH,_p)); FRAMES.append(fr)
+        _v=TM.make_view(s['cam'],_p,_lvl); fr=TM.TFrame(_v,(TW,TH,_p),1.0/KS); FRAMES.append(fr)
         print('terrarium',rows[si]['kode'],_lvl,'tile zoom z%d'%_v.tile_zoom,'DEM/frame density x%.2f'%_v.density_ratio,flush=True)
     else:
         fr=R.Frame(clon,clat,width_km*(1+2*_p)); fr.wide=(R.W,R.H,_p) if _p else None; FRAMES.append(fr)
     if s.get('world'):
         variants.append(world.resize((MW,MH),Image.LANCZOS)); variants_nl.append(None); continue
     EDGE_AA[0]=None
+    if V17:   # locked v17 mockup drawer (mapstyle/region_v17.render_region = build_region16.py as a function); rendered 2x supersampled, then reduced to engine working size
+        import info as _info, mapstyle.region_v17 as RV
+        from shapely.geometry import Point as _Pt, box as _bx
+        _v=fr.v; _pins={p[0] for p in s.get('pins',[])}; _act=set(s.get('act',[])); _grey=set(s.get('grey',()))
+        _w0=_info.build_washes(_v,clio_dicts_for(shot_year(si)))
+        _auto=[]
+        for _w in sorted(_w0,key=lambda w:-w['geom'].area):
+            if len(_auto)>=10: break
+            _t=short_name(_w['name'])
+            if _t in _pins or SHORT.get(_w['name'],'x') is None: continue
+            _two=(_t.rsplit(' ',1)[0]+chr(10)+_t.rsplit(' ',1)[1]) if ' ' in _t else None
+            _auto.append((_t,_w['geom'],_two))
+        def _cityfn(wash):
+            out=[]; col={}
+            for nama,lon,lat in CITIES:
+                if nama in _pins: continue
+                pt=_Pt(lon,lat); own=[w for w in wash if w['geom'].contains(pt)]; own=min(own,key=lambda w:w['geom'].area) if own else None
+                key=(own['lord'] if own else '').lower()
+                out.append((nama,lon,lat,next((c for k,c in CHARGES.items() if k in key),None))); col[nama]=own['color'] if own else (150,130,100)
+            return out,col
+        RR=RV.render_region(_v,clio_dicts_for(shot_year(si)),_act,TERR_SEEDS+[(28.0,40.75)],[],[],{},strait=(RV.STRAIT_1204 if s.get('level','region')=='region' else None),grey=_grey,auto_labels=_auto,city_fn=_cityfn)
+        _img=RR['img']; _land=RR['land']; _wash=RR['wash']
+        _dg=lambda geom:_info.hatch(_v,geom,_land,spacing=5,width=1.6)
+        if s.get('hatch')=='syria':
+            _ay=[w for w in _wash if w['name']=='Ayyubid Sultanate']
+            if _ay:
+                _g=_ay[0]['geom'].intersection(_bx(-180,31.8,180,38.0))
+                if not _g.is_empty: _hm,_=_dg(_g); _img=_info.apply_alpha(_img,_hm,(120,70,20))
+        if s.get('zara'):
+            _zg=_Pt(*ZARA).buffer(0.30)
+            _hm,_=_dg(_zg); _img=_info.apply_alpha(_img,_hm*1.3,(158,44,52) if s['zara']=='hungary' else (190,84,44))
+        _L=RR['finish'](_img); _base=_L.convert('RGB'); _L.alpha_composite(RR['names']); _full=_L.convert('RGB')
+        NOLAB=_base.resize((TW,TH),Image.LANCZOS); _fullr=_full.resize((TW,TH),Image.LANCZOS)
+        _big=max(_wash,key=lambda w:w['geom'].area) if _wash else None
+        if _big is not None:
+            _mm=TM.E.poly_mask(_v,_big['geom']); _bb=_mm>0.5; _eg=_bb^_ndi.binary_erosion(_bb,border_value=1); _eg[:3,:]=_eg[-3:,:]=False; _eg[:,:3]=_eg[:,-3:]=False
+            EDGE_AA[0]=round(float(((_mm>0.02)&(_mm<0.98)&_ndi.binary_dilation(_eg)).sum()/max(_eg.sum(),1)),2)
+        _cov=np.zeros(_land.shape,bool)
+        for _w in _wash: _cov|=TM.E.poly_mask(_v,_w['geom'])>0.5
+        cov=float((_land&_cov).sum()/max(_land.sum(),1)*100)
+        _kk=fr.k; BAKED_NOW=[[round(x*_kk,1) for x in b] for b in RR['boxes']]
+        variants.append(_fullr); variants_nl.append(NOLAB); R.W,R.H=_W0,_H0
+        gate_region.append({'terrarium':{'zoom':_v.tile_zoom,'density_ratio':round(_v.density_ratio,2),'edge_aa':EDGE_AA[0]},'shot':rows[si]['kode'],'lebar_km':round(width_km),'polity':len(_wash),
+                            'cakupan_darat_pct':round(cov,1),'sisa_netral_pct':round(100-cov,1),'label_wilayah':len(_auto),'arsir':[],'baked':BAKED_NOW,'wide':list(fr.wide) if fr.wide else None,'overlaps':RR['overlaps']})
+        if args.cache:
+            os.makedirs(args.cache, exist_ok=True); variants[-1].save(_cp + '.png'); NOLAB.save(_cp + '.nl.png'); json.dump(gate_region[-1], open(_cp + '.json', 'w'))
+        print('region v17',rows[si]['kode'],'lebar_km',round(width_km),'polity',len(_wash),'labels',len(_auto),'overlap',len(RR['overlaps']),'cakupan',round(cov,1),flush=True)
+        continue
     if TERR:   # locked v3 region styling, but land mask + relief from the Terrarium DEM (SR_50M not used)
         land=fr.v.land_mask(TERR_SEEDS); Srel,RUG=terr_relief(fr.v,land); _vb=fr.v.bbox; bbox=(_vb[0]-1,_vb[1]-1,_vb[2]+1,_vb[3]+1)
     else:

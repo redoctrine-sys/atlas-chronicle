@@ -29,9 +29,9 @@ def make_view(cam, p, level='region'):
     return v
 class TFrame:
     """adapter: same interface the block engine uses on R.Frame (proj -> (N,2) array, p1 -> (x,y)) over a mercator Terrarium View"""
-    def __init__(self, view, wide): self.v = view; self.wide = wide
+    def __init__(self, view, wide, k=1.0): self.v = view; self.wide = wide; self.k = k   # k: engine working px per render px (render is 2x supersampled, engine works at 1.5x)
     def proj(self, lon, lat):
         import numpy as np
-        x, y = self.v.proj(np.asarray(lon, float), np.asarray(lat, float)); return np.stack([x, y], -1)
+        x, y = self.v.proj(np.asarray(lon, float), np.asarray(lat, float)); return np.stack([x * self.k, y * self.k], -1)
     def p1(self, lon, lat):
-        x, y = self.v.proj(lon, lat); return float(x), float(y)
+        x, y = self.v.proj(lon, lat); return float(x) * self.k, float(y) * self.k
