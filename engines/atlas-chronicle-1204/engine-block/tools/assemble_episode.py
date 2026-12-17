@@ -10,6 +10,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--assets', required=True); ap.add_argument('--prolog-video', required=True); ap.add_argument('--block-video', required=True)
 ap.add_argument('--prolog-sfx', required=True); ap.add_argument('--block-report', required=True); ap.add_argument('--out', required=True)
 ap.add_argument('--config', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'configs', 'episode_audio_1204.json'))
+ap.add_argument('--credits-video', help='silent credits card video (credits.py card --video) appended after the block video; the closing BGM keeps playing under it and fades out; final video is then re-encoded once (crf 17) instead of stream-copied')
 ap.add_argument('--credits-description', help='description_credits.txt from credits.py description (required with --credits-manifest)')
 ap.add_argument('--credits-manifest', help='credits-manifest.json: run the source gate (tools/credits.py gate --final) before mixing; exit 2 if any used asset lacks a clear source/attribution')
 a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
@@ -20,7 +21,7 @@ C = json.load(open(a.config, encoding='utf8')); FPS = C['fps']; T = C['targets']
 def run(cmd, **kw): return subprocess.run(cmd, capture_output=True, text=True, **kw)
 def frames(v):
     r = run(['ffprobe', '-v', 'error', '-count_packets', '-select_streams', 'v:0', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', v]); return int(r.stdout.strip())
-nf0, nf1 = frames(a.prolog_video), frames(a.block_video); d0 = nf0 / FPS; d1 = nf1 / FPS; DUR = d0 + d1
+nf0, nf1 = frames(a.prolog_video), frames(a.block_video); d0 = nf0 / FPS; d1 = nf1 / FPS; nf2 = frames(a.credits_video) if a.credits_video else 0; d2 = nf2 / FPS; DUR = d0 + d1 + d2
 plan = json.load(open(os.path.join(a.assets, 'shot_plan.json'), encoding='utf8'))
 rows = []   # (kode, start_global_s, wav)
 for b in plan['blok']:
@@ -57,7 +58,7 @@ for k, b in enumerate(C['bgm']):
     ch = 'aresample=48000,' + ('aloop=loop=-1:size=2147483647,' if C.get('loop_short_tracks') else '') + 'volume=%s,atrim=0:%.3f,afade=t=in:st=0:d=%s,afade=t=out:st=%.3f:d=%s,adelay=%d:all=1' % (b['volume'], L, b['fade_in'], L - b['fade_out'], b['fade_out'], int(t0 * 1000))
     add(os.path.join(a.assets, b['file']), ch, 'bg%d' % k, pre=['-ss', str(b['ss'])])
 print('rows %d  sfx cues %d  bgm %d  video %d+%d frames  %.3f s' % (len(rows), len(sfx), len(C['bgm']), nf0, nf1, DUR))
-lst = os.path.join(a.out, 'concat.txt'); open(lst, 'w').write("file '%s'\nfile '%s'\n" % (os.path.abspath(a.prolog_video).replace('\\', '/'), os.path.abspath(a.block_video).replace('\\', '/')))
+lst = os.path.join(a.out, 'concat.txt'); open(lst, 'w').write("file '%s'\nfile '%s'\n" % (os.path.abspath(a.prolog_video).replace('\\', '/'), os.path.abspath(a.block_video).replace('\\', '/')) + ("file '%s'\n" % os.path.abspath(a.credits_video).replace('\\', '/') if a.credits_video else ''))
 ln0 = C['loudnorm']; mix = ''.join(labels) + 'amix=inputs=%d:duration=longest:normalize=0,apad,atrim=0:%.3f' % (len(labels), DUR)
 vin = ['-f', 'concat', '-safe', '0', '-i', lst]
 p1 = run(['ffmpeg', '-y'] + vin + inputs + ['-filter_complex', ';'.join(filt + [mix + ',loudnorm=I=%s:TP=%s:LRA=%s:print_format=json[a]' % (ln0['I'], ln0['TP'], ln0['LRA'])]), '-map', '[a]', '-f', 'null', '-'])
@@ -67,7 +68,7 @@ meas = json.loads(m.group(0))
 ln = ('loudnorm=I=%s:TP=%s:LRA=%s:measured_I=%s:measured_TP=%s:measured_LRA=%s:measured_thresh=%s:offset=%s:linear=true,aresample=48000,alimiter=limit=%s:level=false'
       % (ln0['I'], ln0['TP'], ln0['LRA'], meas['input_i'], meas['input_tp'], meas['input_lra'], meas['input_thresh'], meas['target_offset'], C['limiter']))
 final = os.path.join(a.out, 'prolog-blok01-final.mp4')
-p2 = run(['ffmpeg', '-y'] + vin + inputs + ['-filter_complex', ';'.join(filt + [mix + ',' + ln + '[a]']), '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-t', '%.3f' % DUR, final])
+p2 = run(['ffmpeg', '-y'] + vin + inputs + ['-filter_complex', ';'.join(filt + [mix + ',' + ln + '[a]']), '-map', '0:v', '-map', '[a]'] + (['-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-r', str(FPS)] if a.credits_video else ['-c:v', 'copy']) + [ '-c:a', 'aac', '-b:a', '192k', '-t', '%.3f' % DUR, final])
 if p2.returncode: sys.exit('mux failed:\n' + p2.stderr[-1500:])
 # ---- QA
 q = run(['ffmpeg', '-i', final, '-af', 'ebur128=peak=true', '-f', 'null', '-']).stderr
