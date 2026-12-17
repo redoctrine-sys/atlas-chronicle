@@ -6,7 +6,7 @@ description: >
   jalankan --gate, bandingkan frame dengan acuan. Pakai saat diminta memproduksi atau mengulang
   prolog/blok episode map-timeline 1204. Bukan untuk mengubah gaya peta atau aturan visual:
   aturan ada di dokumen aturan dan config, bukan di skill ini.
-status: draf 2026-12-17, dasar engine-gatefix 0cbd9a1; bagian war diisi dari drawer ea58d8b, BELUM DITES
+status: draf 2026-12-17, dasar engine-war 8743a72; war Blok 10 teruji Linux+paritas, sisanya BELUM DITES
 ---
 
 # atlas-chronicle-engine-muse (draf)
@@ -180,23 +180,18 @@ python tools/compare_frames.py <ref-block01 dir> <OUT>
 - Fullscreen 6–10 detik; kuota event besar 12/episode terpisah dari jeda fase;
   selama war map sampai kontak tidak ada fullscreen/still (lihat bagian war di bawah).
 
-## 6. War map — DIISI DARI KODE ea58d8b, BELUM DITES
+## 6. War map — dasar engine-war 8743a72; Blok 10 TERUJI, sisanya BELUM DITES
 
-> **BELUM DITES.** Bagian ini ditulis 2026-12-17 dari membaca kode drawer war Claude Code
-> di branch `engine-duchy-border` commit `ea58d8b`
-> (`engines/atlas-chronicle-1204/engine-block/mapstyle/war_v18.py` + `block_engine.py`),
-> atas keputusan Skipper. Tanda "belum dites" dicabut hanya sesudah Claude Code menyatakan
-> Blok 8, 11, 19, dan 20 lolos gate, DAN satu blok war dirender di Linux dari commit itu
-> lalu dibandingkan dengan acuan Windows. Sampai itu terjadi tidak ada kalimat di bagian
-> ini yang boleh dikutip sebagai "sudah jalan" di Linux.
-> Status gate: Blok 10 PASS; Blok 8, 11, 19 PASS sesudah data `b450595`
-> (dinyatakan Claude Code 2026-12-17), Blok 20 masih dirender saat itu.
-> Branch gabungan resmi: `engine-war` `4c3a535` (drawer + gatefix SMCP={} +
-> data b450595 + config blok08/10/11/19/20); data resmi = `data-shot/`.
-> Tes Linux pertama (2026-12-17, dari 4c3a535): Blok 10 render `--gate` dingin
-> ±21 menit, **GATES PASS** seluruh 17 shot, 18 frame sampel. Banding frame
-> BELUM bisa: acuan Windows Blok 10 belum ada di repo (hanya ref-block01) —
-> paritas piksel war belum terbukti sampai Claude Code menetapkan acuan.
+> Status 2026-12-17: kelima blok perang (8, 10, 11, 19, 20) **PASS gate dengan
+> still asli** di Windows (dinyatakan Claude Code, `engine-war` `0904eee`;
+> B8/B20 memakai data resmi `7a4a40b`). Blok 10 juga **teruji di Linux**:
+> render `--gate --times 3` dari `28ba60f` GATES PASS dan 18/18 frame identik
+> piksel dengan acuan Windows (lihat cek paritas di bawah). Yang masih
+> **BELUM DITES**: render Linux Blok 8/11/19/20, animasi pasukan dengan data
+> resmi `071fed4`, cadangan `shot_year` untuk "TODAY"/"12th c." di B13/B17,
+> dan dua perbaikan Code yang belum di-push (blok animasi ikut drift peta;
+> panah pudar 3,2–3,7 dtk) — bagian yang bergantung pada itu ditandai
+> **menunggu push Code**. Data resmi = `data-shot/` di branch data Kowalski.
 
 ### Cara kerja drawer (dari kode)
 
@@ -274,14 +269,73 @@ keluar frame, label war yang di-drop drawer (`dropped` dicatat di gate-region js
 tapi hanya label cerita di butir 5 yang bisa menggagalkan), still/fullscreen sebelum
 kontak, dan kebenaran posisi pasukan. Itu tetap vonis mata Skipper.
 
+### Config blok perang + snapshot_year (dari engine-war 28ba60f/0904eee)
+
+- Config resmi: `engine-block/configs/blok08.json`, `blok10.json`, `blok11.json`,
+  `blok19.json`, `blok20.json`. Render seperti blok lain:
+  `block_engine.py configs/blokNN.json --assets <ASSETS> --gate --no-video --times 3 --out <OUT> --cache <CACHE>`.
+- `snapshot_year` dipin **per blok** di config: Blok 8 = 1204, Blok 10 = 1204,
+  Blok 11 = 1205, Blok 19 = 1213, Blok 20 = 1214. Jangan mencabut pin tanpa
+  fallback: `shot_year()` mencari angka 4 digit di tahun layar; B13-15 "TODAY"
+  dan B17-08 "12th c." akan crash. Cadangan untuk dua shot itu sudah ditambah
+  Code di `0904eee` tapi **belum dites** di B13/B17.
+- Still asli wajib: gate dengan still placeholder tidak memvonis slot still.
+  Still Blok 8/11/19/20 di `engine-block/still-blokNN/` + manifest sha256
+  (`25e7494`); Blok 10 di `still-blok10/` (`c53fb21`).
+
+### Rute flow + still_from/still_crop (dari 28ba60f; data 7a4a40b, BELUM DITES render ulang di Linux)
+
+- Rute uang/barang/upeti: `route: ["flow", [[lon,lat],...]]`, digambar putus-putus,
+  **wajib** `route_label {text, lon, lat, color}` (gate gagal tanpa label),
+  **tanpa** `movement: true` (gate mengecualikan kind flow dari syarat movement).
+  Contoh resmi: B8-16, 50.000 mark ke Venesia. Flow hanya untuk aliran yang
+  disebut narasi; gerakan pasukan tetap rute biasa + `movement: true`.
+- Shot tanpa still sendiri memakai crop still lain: `still_from: "B20-19"` +
+  `still_crop: [x0,y0,x1,y1]` pecahan 0–1 dari still sumber (rasio 16:9 untuk
+  panel 560x315). Contoh resmi: B20-20 = detail piagam/segel/Langton dari B20-19,
+  crop `[0.30,0.55,0.94,0.91]`. Tanpa berkas still sumber di still_dir, engine
+  berhenti dengan pesan jelas — jangan mengarang berkas.
+
+### Animasi pasukan Pillow (dari 8743a72; data resmi 071fed4, BELUM DITES)
+
+- `mapstyle/war_anim.py` menggambar peleton bergerak per frame di atas peta war
+  yang sudah dibakar; Pillow saja, tanpa Node/resvg (paritas piksel antar-OS).
+- Field opsional di `shot.war.blocks[]`: `path` (`[[lon,lat],...]` titik awal →
+  posisi akhir blok), `breaks` (pecah sesudah kontak), `arrow` (panah perang
+  tumbuh mengikuti path, maks 2 per pihak). `war.contact` = posisi X kontak.
+- Beat sesudah 1,0 dtk: panah 0–1, pendekatan 1–3, X 3,0–3,4, panah pudar
+  3,4–3,9, pecah 3,8–5,4, tahan. **Menunggu push Code:** blok ikut drift peta
+  1,5% dan panah pudar dimajukan 3,2–3,7 dtk; sampai push itu masuk, blok
+  animasi tidak ikut drift dan panah tebal bisa menutupi blok sebelum memudar.
+- **Aturan §3.4:** gerak tanpa sumber = tanpa `path` dan tanpa panah; blok diam
+  dibakar statis. Data resmi terisi 11 blok bersumber (B8-07, B10-02 x2,
+  B11-07, B11-09 x2, B11-11 breaks, B19-13 + breaks, B20-16, B20-17 breaks);
+  shot pengepungan/garnisun/sesudah-pertempuran sengaja kosong.
+- Contoh uji Code: `engine-block/qa/war-anim-B10-03-sample.png` (data uji,
+  bukan resmi — jangan dikutip sebagai hasil data resmi).
+
+### Cek paritas piksel dengan acuan Windows (TERUJI Blok 10, 2026-12-17)
+
+1. Render di Linux dari commit yang sama dengan acuan:
+   `block_engine.py configs/blok10.json --assets <ASSETS> --gate --no-video --times 3 --out <OUT> --cache <CACHE>`
+   wajib `GATES PASS`.
+2. Banding mode ketat:
+   `tools/compare_frames.py engine-block/qa/ref-windows-blok10 <OUT>`
+   lolos = `RESULT PASS`, tiap frame mean 0,000 dan px>24 0,000%.
+   `--shift-tol 2` hanya diagnosis, bukan vonis lolos.
+3. Hasil Blok 10 dari `28ba60f`: 18/18 frame identik piksel. Hash berkas PNG
+   boleh beda antar-OS (encoding); yang dibandingkan pikselnya.
+4. Blok perang lain belum punya acuan Windows di repo — paritasnya **belum
+   terbukti** sampai Code menetapkan acuan dan cek ini diulang.
+
 ### Syarat lolos war
 
-- [ ] Claude Code menyatakan Blok 8, 11, 19, 20 `GATES PASS` (Blok 10 sudah PASS).
-- [ ] Satu blok war dirender di Linux dari commit drawer yang dinyatakan final,
-      `--gate` PASS seluruh shot, log disimpan.
-- [ ] Frame war dibandingkan acuan Windows yang ditetapkan Claude Code dengan
-      `tools/compare_frames.py`; target sama seperti Blok 1: 0,000 / 0,000%.
-- [ ] Baru sesudah itu tanda "belum dites" di bagian ini dicabut.
+- [x] Kelima blok perang PASS gate still asli di Windows (`0904eee`).
+- [x] Blok 10 render Linux `--gate` PASS + 18/18 frame identik acuan Windows.
+- [ ] Blok 8/11/19/20 render Linux `--gate` PASS; acuan Windows + compare ketat.
+- [ ] Animasi pasukan data resmi `071fed4` lolos gate + vonis mata Skipper;
+      perbaikan drift/panah Code ter-push lalu dites ulang.
+- [ ] Cadangan shot_year "TODAY"/"12th c." dites di B13/B17.
 
 ### Pertanyaan terbuka (jangan ditebak)
 
