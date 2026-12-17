@@ -666,7 +666,22 @@
        44
       ],
       "schematic": true,
-      "source": "Villehardouin/Clari: fleet against Golden Horn sea walls, land force at Blachernae; exact block positions schematic"
+      "source": "Villehardouin/Clari: fleet against Golden Horn sea walls, land force at Blachernae; exact block positions schematic",
+      "path": [
+       [
+        28.958,
+        41.018
+       ],
+       [
+        28.965,
+        41.021
+       ],
+       [
+        28.97,
+        41.024
+       ]
+      ],
+      "arrow": true
      },
      {
       "side": "byzantine",
