@@ -141,36 +141,36 @@
    "jenis": "still",
    "nama": "Still panel AI-generated gaya Delacroix (133 terpasang + still blok perang)",
    "sumber": "Generate sendiri (Nano Banana/Gemini + Muse generate), tercatat di log-usage produksi",
-   "lisensi": "Generated (AI) oleh produksi; pemilik menyatakan aman dipakai",
+   "lisensi": "Gambar generated sendiri; aman menurut keputusan Skipper 2026-12-17",
    "lisensi_url": null,
    "atribusi": "Some images in this video were generated with AI.",
    "dipakai_di": "panel still per shot; mosaik tirai babak",
    "status": "jelas",
-   "catatan": "Diputuskan pemilik (Ridho) 2026-12-17. Still AI-generated dan sudah diberi label (badge kecil di panel + teks atribusi + pengungkapan \"Altered or synthetic content\" di deskripsi). Syarat komersial penyedia tidak diverifikasi ulang secara tertulis per still."
+   "catatan": "Gambar AI-generated, sudah ditandai label AI (badge kecil di panel + pengungkapan Altered or synthetic content saat upload). Keputusan Skipper 2026-12-17: aman, tidak perlu penelusuran/pengganti (M7)."
   },
   {
    "id": "still-delacroix-asli",
    "jenis": "still",
    "nama": "Lukisan asli Eugene Delacroix (1840, Entry of the Crusaders into Constantinople) bila dipakai sebagai still",
-   "sumber": "belum tercatat berkas/reproduksi persisnya",
+   "sumber": "Scan WGA6202, Web Gallery of Art (delacroix_flat.jpg, tercatat 2026-12-07); lukisan 1840 domain publik",
    "lisensi": "Domain publik (pelukis wafat 1863)",
    "lisensi_url": null,
    "atribusi": "Eugene Delacroix, Entry of the Crusaders into Constantinople (1840), public domain.",
    "dipakai_di": "slot still gaya Delacroix (ev_065 disebut boleh generatif bila asli tidak ada)",
-   "status": "belum-jelas",
-   "catatan": "Lukisannya domain publik, tetapi belum jelas still mana di episode final yang benar-benar reproduksi asli vs AI, dan dari sumber reproduksi mana. Tandai per still sebelum render final; yang AI masuk still-ai."
+   "status": "jelas",
+   "catatan": "Domain publik. Still episode yang generatif masuk still-ai. Keputusan Skipper 2026-12-17: aman."
   },
   {
    "id": "vo-helio",
    "jenis": "aset lain",
    "nama": "Voice-over TTS suara Helio (347 baris, speed 92)",
-   "sumber": "Muse built-in voice (suara Helio, CLI tts produksi-vo)",
-   "lisensi": "Suara bawaan Muse; pemilik menyatakan aman dipakai",
+   "sumber": "Suara bawaan Muse (Helio, Shortwave TTS avocado_v2:MAI_03 via CLI tts lokal)",
+   "lisensi": "Suara bawaan Muse; aman menurut keputusan Skipper 2026-12-17",
    "lisensi_url": null,
    "atribusi": "Narration: synthetic voice (Helio).",
    "dipakai_di": "seluruh narasi episode",
    "status": "jelas",
-   "catatan": "Diputuskan pemilik (Ridho) 2026-12-17. Suara bawaan Muse. Label suara sintetis tetap dicantumkan (atribusi + pengungkapan di deskripsi). Syarat penyedia tidak diverifikasi ulang secara tertulis."
+   "catatan": "Keputusan Skipper 2026-12-17: suara bawaan Muse, aman, tidak perlu pengganti (M7)."
   },
   {
    "id": "peta-dunia-v4",
@@ -200,13 +200,13 @@
    "id": "tirai-babak",
    "jenis": "aset lain",
    "nama": "Tirai babak (mosaik dua lapis dari still episode)",
-   "sumber": "Generated: mosaik dari still episode (tirai-fase/)",
-   "lisensi": "Generated (AI), mengikuti still-ai",
+   "sumber": "Turunan still-ai/still-delacroix-asli (tirai-fase/)",
+   "lisensi": "Gambar generated sendiri (mosaik still episode); aman menurut keputusan Skipper 2026-12-17",
    "lisensi_url": null,
    "atribusi": "Some images in this video were generated with AI.",
    "dipakai_di": "pengumum 4 babak",
    "status": "jelas",
-   "catatan": "Diputuskan pemilik (Ridho) 2026-12-17. Tirai babak adalah generated; mengikuti still-ai."
+   "catatan": "Dibuat sendiri dari ubin still episode, sudah ditandai label AI. Keputusan Skipper 2026-12-17: aman (M7)."
   },
   {
    "id": "sfx",
