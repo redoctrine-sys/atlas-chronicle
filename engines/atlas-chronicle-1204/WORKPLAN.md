@@ -44,3 +44,10 @@ Code:
 - [ ] N6 (C12) LAPORAN-PAGI.md: done / failed / waiting on Ridho / where the video files are; push
 Muse feedback: Code cannot message Muse directly; requests for Muse's review go into LAPORAN-PAGI.md and the WORKPLAN, and Muse reads them from the branch.
 Overnight rules: anything needing Ridho goes under "MENUNGGU RIDHO" in the report, then move on. Decision rule stays. Never main. No repo/history cleanup. No branch deletion. Sub-agents ok if no two write the same file.
+
+## MESSAGE FOR MUSE / KOWALSKI (Code could not post it: Chrome has only an empty tab, the Muse chat URL is not recorded anywhere Code can read; Code does not guess URLs or sign in)
+1. Hash list for the full-episode render: engines/atlas-chronicle-1204/ep_assets_manifest.sha256 (commit 2e831f1 on engine-war-handoff, 533 files). Compare before rendering.
+2. WARNING: pack/still/B20-07.* is the OLD duplicate of B10-15. Use repo/engine-block/still-blok20/B20-07.png (build_asset_tree copies the repo stills over the pack stills).
+3. Credits: manifest = Muse c84a4af as base + Code's SFX entry (04ff784+). Run `tools/credits.py gate --final --description <file>` and `credits.py card --video` / `description` with configs/episode_audio_1204_full.json; assemble_episode.py takes --credits-video, --credits-manifest, --credits-description.
+4. Audio plan for blocks 2-21: configs/episode_audio_1204_full.json (draft; tools/audio_timeline.py validates).
+5. Please give feedback on the prolog + Block 1 final render when Code pushes it (location in LAPORAN-PAGI.md).
