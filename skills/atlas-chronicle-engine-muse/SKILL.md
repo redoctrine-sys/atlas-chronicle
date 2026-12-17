@@ -101,6 +101,48 @@ PYTHONUTF8=1 PYTHONHASHSEED=0 python block_engine.py configs/blokNN.json \
 - Render dingin satu blok (cache kosong) makan puluhan menit sampai ±1 jam; dengan cache peta
   tersimpan, Blok 1 selesai ±2 menit. Laporkan waktu render apa adanya.
 
+**`--gate` BUKAN render video (teruji 2026-12-17, pratinjau prolog+Blok 1).**
+`--gate` hanya memprobe satu frame settled per shot: keluaran mp4-nya berkas kecil
+bukan video blok. Sesudah `GATES PASS`, render ULANG blok yang sama tanpa `--gate`
+(dan tanpa `--no-video`/`--times`) untuk menulis `<blok>-silent.mp4` penuh:
+
+```
+PYTHONUTF8=1 PYTHONHASHSEED=0 python block_engine.py configs/blokNN.json \
+  --assets <ASSETS> --out <OUT> --cache <CACHE>
+```
+
+Cache peta per shot dipakai ulang pada render ulang ini, jadi jauh lebih cepat dari
+render dingin (Blok 1: gate dingin ±11 menit, render ulang dari cache ±13 menit
+termasuk encode 4.813 frame di Linux ini; angka mesin lain bisa beda).
+
+**Render terputus (teruji):** bila proses mati di tengah encode, mp4 tertinggal
+tanpa moov atom (`ffprobe`: "moov atom not found") dan tidak bisa diputar/dirakit.
+Jangan menambal berkasnya; ulangi perintah render yang sama — cache peta membuat
+pengulangan hanya mengulang encode frame, bukan membangun peta lagi.
+
+### Urutan lengkap video pratinjau prolog + satu blok (TERUJI 2026-12-17)
+
+Dari `engine-war` `4c3a535`, hasil: video 294,0 dtk, −16,2 LUFS, TP −1,7 dBTP,
+perakit `QA PASS`.
+
+1. Rakit aset dengan prolog:
+   `tools/build_asset_tree.py --pack <paket> --clio <cliopatria> --dest <ASSETS> --block 1 --with-prolog`
+2. Render blok dengan gate: perintah `--gate --no-video --times 3` di atas;
+   wajib `GATES PASS` sebelum lanjut.
+3. Render ulang blok tanpa `--gate` (perintah di atas) → `blok01-silent.mp4`
+   + `engine_report.json` (berisi `audio_events` untuk perakit).
+4. Render prolog dengan audio:
+   `cd ../engine-prolog && PYTHONUTF8=1 PYTHONHASHSEED=0 python prolog_engine.py configs/prolog-1204.json --assets <ASSETS> --out <PROLOG_OUT> --audio`
+   → `prolog-silent.mp4` + `sfx_events.json` (±7,5 menit di Linux ini).
+5. Rakit satu video:
+   `tools/assemble_episode.py --assets <ASSETS> --prolog-video <PROLOG_OUT>/prolog-silent.mp4 --block-video <OUT>/blok01-silent.mp4 --prolog-sfx <PROLOG_OUT>/sfx_events.json --block-report <OUT>/engine_report.json --out <RAKIT>`
+   → `prolog-blok01-final.mp4`; sukses = `QA PASS` (loudness target −16 LUFS,
+   true peak, durasi audio = video, tanpa frame hitam di sambungan).
+
+Belum teruji dari urutan ini: blok selain Blok 1, gabung lebih dari satu blok
+(perakit saat ini prolog + satu blok), dan paritas piksel video penuh antar-OS
+(yang terbukti baru frame Blok 1 dan gate Blok 10 di Linux).
+
 ## 4. Gate dan pembanding frame
 
 - `--gate` pada perintah render blok: sukses = baris `GATES PASS` (exit 0).
