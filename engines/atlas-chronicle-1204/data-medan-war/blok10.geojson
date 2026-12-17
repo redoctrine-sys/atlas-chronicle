@@ -50,10 +50,10 @@
     "id": "b10-jembatan-pulau-andely",
     "nama": "Jembatan pulau Petit-Andely / jembatan perahu Philip",
     "jenis": "jembatan",
-    "peran_cerita": "Pulau dan kota di bawah kastel direbut Agustus 1203; perahu bantuan John harus memutus jembatan perahu Philip di Seine, gagal karena pasang (B10-02–03).",
-    "sumber": "William the Breton, Philippide; Roger of Howden/Ralph of Coggeshall untuk bantuan John",
-    "certainty": "peristiwa pasti; garis jembatan skematis",
-    "catatan": "Posisi persis jembatan perahu tidak diketahui; gambar skematis melintasi Seine di pulau.",
+    "peran_cerita": "Richard membangun jembatan ke dua tepi lewat Pulau Andely (menara oktagonal + palisade); garnisun menghancurkan jembatan tepi kiri, Philip menggantinya dengan jembatan perahu/ponton berbenteng menara apung. Bantuan John: pasukan darat William Marshal + perahu malam untuk memutus jembatan perahu; perahu terlambat (arus+pasang, muatan berat) sehingga Prancis sempat berkumpul kembali dan memukul mundur keduanya (B10-02-03).",
+    "sumber": "William the Breton, Philippide (kapelan Philip, saksi mata, sumber utama pengepungan); diringkas Marc Morris, King John (2015) bab Château Gaillard",
+    "certainty": "dipertahankan (M5, 2026-12-17): jembatan perahu pasti dari sumber primer; garis persis skematis melintasi Seine di Pulau Andely",
+    "catatan": "Keputusan M5: PERTAHANKAN. Koreksi peran: kegagalan bantuan bukan hanya pasang, tapi perahu terlambat karena arus/pasang dan muatan. Garis digambar skematis, jangan klaim posisi persis.",
     "shots": [
      "B10-02",
      "B10-03"

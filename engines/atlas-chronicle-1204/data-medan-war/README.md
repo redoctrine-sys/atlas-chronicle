@@ -64,3 +64,15 @@ disebut sumber; yang tidak pasti ditandai di `certainty`.
 Lokasi ambush Adrianople + hutan/jurangnya; hutan timur Bouvines; garis persis
 jembatan perahu Gaillard dan semua garis jalan (rute pasti, garis skematis);
 titik label bukit Blachernae–Petrion dan jembatan Muret (kawasan pasti).
+
+## Keputusan M5 (2026-12-17): 3 fitur tidak pasti DIPERTAHANKAN semua
+- Hutan/jurang Adrianople: Choniates (primer) menyebut jurang + hutan teduh
+  sebagai tempat sembunyi; lokasi persis diperdebatkan (Vukelon/meander
+  Tundzha, tanpa bukti konklusif) — poligon skematis berlabel tidak pasti.
+- Hutan timur Bouvines: rekonstruksi Barthélemy (2018) via resensi
+  Francia-Recensio 2018-3 — koalisi muncul dari hutan dan terentang di
+  dalamnya; dipertahankan berlabel rekonstruksi, boleh dikeluarkan bila
+  vonis mata menolak.
+- Jembatan perahu Gaillard: William the Breton (saksi mata) — jembatan
+  perahu pasti, garis skematis di Pulau Andely; bantuan perahu John gagal
+  karena terlambat (arus/pasang + muatan), bukan pasang saja.

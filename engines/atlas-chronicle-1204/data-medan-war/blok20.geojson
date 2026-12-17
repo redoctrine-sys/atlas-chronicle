@@ -104,9 +104,9 @@
     "nama": "Hutan di timur medan (asal muncul sekutu)",
     "jenis": "hutan",
     "peran_cerita": "Pasukan sekutu muncul dari hutan dan memanjang lewat hutan sehingga tidak bisa menggelar kekuatan penuh (rekonstruksi Barthélemy).",
-    "sumber": "Barthélemy, La bataille de Bouvines (2018), diringkas Francia-Recensio 2018-3; dasar William the Breton",
-    "certainty": "tidak pasti — rekonstruksi sekunder, batas hutan tidak diketahui; poligon skematis",
-    "catatan": "Kalau vonis mata menolak, hapus fitur ini; jalan+jembatan sudah cukup. Bukit: plateau Mélantois di barat rendah, tidak perlu label — DEM cukup.",
+    "sumber": "Barthélemy, La bataille de Bouvines. Histoire et légendes (Perrin, 2018), diringkas John France, Francia-Recensio 2018-3 (DOI 10.11588/frrec.2018.3.51746): kavaleri Philip menyerang musuh yang 'emerging from the woods', koalisi 'strung out through the woods' sehingga tak bisa menggelar kekuatan penuh; dasar William the Breton (saksi mata).",
+    "certainty": "dipertahankan (M5, 2026-12-17): rekonstruksi sekunder Barthélemy, bukan fakta primer; batas hutan tidak diketahui, poligon skematis",
+    "catatan": "Keputusan M5: PERTAHANKAN sebagai rekonstruksi berlabel tidak pasti, karena menjelaskan kenapa koalisi tak tergelar penuh. Boleh dikeluarkan Code/Skipper bila vonis mata menolak; jalan+jembatan tetap cukup. Jangan klaim di VO sebagai fakta.",
     "shots": [
      "B20-16"
     ]
