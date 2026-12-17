@@ -49,7 +49,7 @@ def at(spec, default):
     return (d0 if m.group(1) == 'block_start' else DUR) + (float(m.group(2).replace(' ', '')) if m.group(2) else 0.0)
 for k, b in enumerate(C['bgm']):
     t0 = max(0.0, at(b.get('from'), b.get('from_s', 0.0))); t1 = min(DUR, at(b.get('to'), DUR)); L = t1 - t0
-    ch = 'aresample=48000,volume=%s,atrim=0:%.3f,afade=t=in:st=0:d=%s,afade=t=out:st=%.3f:d=%s,adelay=%d:all=1' % (b['volume'], L, b['fade_in'], L - b['fade_out'], b['fade_out'], int(t0 * 1000))
+    ch = 'aresample=48000,' + ('aloop=loop=-1:size=2147483647,' if C.get('loop_short_tracks') else '') + 'volume=%s,atrim=0:%.3f,afade=t=in:st=0:d=%s,afade=t=out:st=%.3f:d=%s,adelay=%d:all=1' % (b['volume'], L, b['fade_in'], L - b['fade_out'], b['fade_out'], int(t0 * 1000))
     add(os.path.join(a.assets, b['file']), ch, 'bg%d' % k, pre=['-ss', str(b['ss'])])
 print('rows %d  sfx cues %d  bgm %d  video %d+%d frames  %.3f s' % (len(rows), len(sfx), len(C['bgm']), nf0, nf1, DUR))
 lst = os.path.join(a.out, 'concat.txt'); open(lst, 'w').write("file '%s'\nfile '%s'\n" % (os.path.abspath(a.prolog_video).replace('\\', '/'), os.path.abspath(a.block_video).replace('\\', '/')))
