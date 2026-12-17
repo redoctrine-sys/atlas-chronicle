@@ -8,6 +8,11 @@ One config per block (configs/blokNN.json) + per-shot data (data-shot/blokNN.jso
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import json, math, os, subprocess, sys, hashlib, textwrap, argparse
 import numpy as np
+# deterministic text layout across machines: Pillow wheels with libraqm default to RAQM (other kerning/shaping), wheels without it to BASIC. Lock BASIC everywhere.
+from PIL import ImageFont as _IF
+_truetype = _IF.truetype
+def _truetype_basic(*a, **k): k.setdefault('layout_engine', _IF.Layout.BASIC); return _truetype(*a, **k)
+_IF.truetype = _truetype_basic
 ap = argparse.ArgumentParser()
 ap.add_argument('config'); ap.add_argument('--assets', default=''); ap.add_argument('--out', default='out')
 ap.add_argument('--frames', default=''); ap.add_argument('--times', default=''); ap.add_argument('--stride', type=int, default=0)
