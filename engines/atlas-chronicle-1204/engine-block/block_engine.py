@@ -215,10 +215,15 @@ _auto_rel=[ (sh.get('caption') or (sh['pins'][0][0].title() if sh.get('pins') el
 REL_NAMES=(list(RAIL['names'])+_auto_rel[len(RAIL['names']):]) if RAIL.get('names') else _auto_rel   # configured rail names cover the first N shots; the rest fall back to caption/pin/year (no IndexError)
 stills={}; PANEL_CACHE={}
 for i,r in enumerate(rows):
-    if SHOTS[i].get('panel')=='still' and r['still'].get('file'):
+    if SHOTS[i].get('panel')=='still' and (r['still'].get('file') or SHOTS[i].get('still_from')):
         import glob as _g
-        _hit=sorted(_g.glob(f"{BASE}/{IN.get('still_dir','still')}/{r['kode']}.*")) or [f"{BASE}/{r['still']['file']}"]
+        _src=SHOTS[i].get('still_from') or r['kode']   # still_from: shot has no still of its own, it re-uses (a crop of) another shot's still, e.g. B20-20 = detail of the Magna Carta still B20-19
+        _hit=sorted(_g.glob(f"{BASE}/{IN.get('still_dir','still')}/{_src}.*")) or ([f"{BASE}/{r['still']['file']}"] if r['still'].get('file') else [])
+        if not _hit: raise SystemExit(f"{r['kode']}: still_from {_src} but no still file in {IN.get('still_dir','still')}")
         stills[i]=Image.open(_hit[0]).convert('RGB')
+        _cr=SHOTS[i].get('still_crop')   # [x0,y0,x1,y1] as fractions of the source still (detail crop)
+        if _cr:
+            _w,_h=stills[i].size; stills[i]=stills[i].crop((int(_cr[0]*_w),int(_cr[1]*_h),int(_cr[2]*_w),int(_cr[3]*_h)))
 
 BORDER_PAPER=(110,92,72); PAPER_FILL=(246,239,222)
 def torn_rect(frame,x,y,w,h,fill=PAPER_FILL,width=2):  # border kertas satu gaya 2px sudut~6
@@ -886,7 +891,7 @@ for i in _times:
             RS=CFG['route_style'].get(kind,CFG['route_style']['_default']); rt=(s.get('route_timing') or RS['timing']) if _ri==0 else RS['timing']
             prog=smoother(min(max((lt-rt[0])/rt[1],0),1))
             col=tuple(RS['color'])
-            draw_route(d,pts,cam,shift,prog,col,dashed=False,width=RS['width'])
+            draw_route(d,pts,cam,shift,prog,col,dashed=bool(RS.get('dashed')),width=RS['width'])   # route_style kind 'flow' (money, goods, tribute): dashed, not a troop arrow
         if s.get('route_label'):
             RL=s['route_label']; ex,ey=screen_xy(RL['lon'],RL['lat'],cam,shift)
             lab=label(RL['text'],tuple(RL['color'])); frame.paste(lab,(int(ex),int(ey)),lab); d=ImageDraw.Draw(frame,'RGBA')
@@ -1087,7 +1092,10 @@ def run_gates():
             if d_<GT['pin_still_min_px']: fails.append(f"{kode}: pin {nm} only {d_} px from the still (min {GT['pin_still_min_px']})")
     if CFG.get('style',{}).get('arrow_rule',{}).get('only_movement'):   # Ridho 2026-12-16: arrow only when the shot is a journey/movement
         for _s in SHOTS:
-            if (_s.get('route') or _s.get('routes')) and not _s.get('movement'): fails.append(f"{_s['kode']}: arrow drawn but shot is not a movement (set movement:true or remove the route)")
+            _rt=([_s['route']] if _s.get('route') else [])+list(_s.get('routes',[])); _FLOW=set(CFG['style']['arrow_rule'].get('non_movement_kinds',['flow']))
+            _mv=[r_ for r_ in _rt if r_[0] not in _FLOW]
+            if _mv and not _s.get('movement'): fails.append(f"{_s['kode']}: arrow drawn but shot is not a movement (set movement:true or remove the route)")
+            if any(r_[0] in _FLOW for r_ in _rt) and not _s.get('route_label'): fails.append(f"{_s['kode']}: flow route (money/goods) needs a route_label")
     if CFG.get('style',{}).get('background_realms',{}).get('region_wash_dens')==0:   # Ridho 2026-12-16: region = no wash outside the event
         _lvl={_s['kode']:shot_level(_s) for _s in SHOTS}   # tactical keeps its own background wash (0.26): this rule is for region maps only
         for g in gate_region:   # recorded at render time (cache json); older cache entries without the key are covered by the config invariant above

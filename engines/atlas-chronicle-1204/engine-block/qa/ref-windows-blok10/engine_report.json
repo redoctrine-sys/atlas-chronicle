@@ -1,0 +1,408 @@
+{
+ "audio_events": [
+  {
+   "t": 10.058,
+   "event": "camera_move",
+   "shot": "B10-02"
+  },
+  {
+   "t": 22.381,
+   "event": "camera_move",
+   "shot": "B10-03"
+  },
+  {
+   "t": 32.015,
+   "event": "panel_in",
+   "shot": "B10-04"
+  },
+  {
+   "t": 29.313,
+   "event": "camera_move",
+   "shot": "B10-04"
+  },
+  {
+   "t": 37.418,
+   "event": "camera_move",
+   "shot": "B10-05"
+  },
+  {
+   "t": 48.827,
+   "event": "panel_in",
+   "shot": "B10-06"
+  },
+  {
+   "t": 45.654,
+   "event": "camera_move",
+   "shot": "B10-06"
+  },
+  {
+   "t": 58.716,
+   "event": "camera_move",
+   "shot": "B10-07"
+  },
+  {
+   "t": 68.256,
+   "event": "camera_move",
+   "shot": "B10-08"
+  },
+  {
+   "t": 76.075,
+   "event": "camera_move",
+   "shot": "B10-09"
+  },
+  {
+   "t": 86.833,
+   "event": "camera_move",
+   "shot": "B10-10"
+  },
+  {
+   "t": 97.104,
+   "event": "panel_in",
+   "shot": "B10-11"
+  },
+  {
+   "t": 94.504,
+   "event": "camera_move",
+   "shot": "B10-11"
+  },
+  {
+   "t": 109.241,
+   "event": "panel_in",
+   "shot": "B10-12"
+  },
+  {
+   "t": 106.131,
+   "event": "camera_move",
+   "shot": "B10-12"
+  },
+  {
+   "t": 118.149,
+   "event": "camera_move",
+   "shot": "B10-13"
+  },
+  {
+   "t": 122.472,
+   "event": "camera_move",
+   "shot": "B10-14"
+  },
+  {
+   "t": 131.394,
+   "event": "panel_in",
+   "shot": "B10-15"
+  },
+  {
+   "t": 128.664,
+   "event": "camera_move",
+   "shot": "B10-15"
+  },
+  {
+   "t": 142.509,
+   "event": "camera_move",
+   "shot": "B10-16"
+  },
+  {
+   "t": 148.267,
+   "event": "camera_move",
+   "shot": "B10-17"
+  }
+ ],
+ "panel_slots": {
+  "B10-04": {
+   "slot": "left-bottom",
+   "w": 560,
+   "h": 315,
+   "x": 24,
+   "y": 290,
+   "overlap_px": 0,
+   "pan_dx": 85.9,
+   "names_faded": 0,
+   "pan_T_s": 1.2,
+   "pan_peak_px_s": 112.0
+  },
+  "B10-06": {
+   "slot": "left-bottom",
+   "w": 560,
+   "h": 315,
+   "x": 24,
+   "y": 290,
+   "overlap_px": 0,
+   "pan_dx": 153,
+   "names_faded": 0,
+   "pan_T_s": 2.15,
+   "pan_peak_px_s": 112.0
+  },
+  "B10-11": {
+   "slot": "left-top",
+   "w": 560,
+   "h": 315,
+   "x": 24,
+   "y": 58,
+   "overlap_px": 0,
+   "pan_dx": 60.2,
+   "names_faded": 0,
+   "pan_T_s": 1.0,
+   "pan_peak_px_s": 94.6
+  },
+  "B10-12": {
+   "slot": "left-bottom",
+   "w": 560,
+   "h": 315,
+   "x": 24,
+   "y": 290,
+   "overlap_px": 0,
+   "pan_dx": 144.0,
+   "names_faded": 0,
+   "pan_T_s": 2.02,
+   "pan_peak_px_s": 112.0
+  },
+  "B10-15": {
+   "slot": "left-bottom",
+   "w": 560,
+   "h": 315,
+   "x": 24,
+   "y": 290,
+   "overlap_px": 0,
+   "pan_dx": 89.8,
+   "names_faded": 0,
+   "pan_T_s": 1.26,
+   "pan_peak_px_s": 112.0
+  }
+ },
+ "gates": {
+  "thresholds": {
+   "label_pin_max_px": 60,
+   "label_moved_max_px": 130,
+   "pin_still_min_px": 60,
+   "edge_aa_min": 0.8,
+   "density_ratio_min": 1.5
+  },
+  "per_shot": {
+   "B10-04": {
+    "pin_to_still_px": {
+     "CH\u00c2TEAU GAILLARD": 62.0
+    },
+    "label_to_pin_px": {
+     "CH\u00c2TEAU GAILLARD": 22.0
+    },
+    "terrarium": {
+     "zoom": 14,
+     "density_ratio": 1.56,
+     "edge_aa": 0.94
+    }
+   },
+   "B10-06": {
+    "pin_to_still_px": {
+     "POITOU": 271.6,
+     "MIREBEAU": 262.0,
+     "AQUITAINE": 218.9
+    },
+    "label_to_pin_px": {
+     "POITOU": 22.4,
+     "MIREBEAU": 23.0,
+     "AQUITAINE": 23.9
+    },
+    "terrarium": {
+     "zoom": 8,
+     "density_ratio": 1.63,
+     "edge_aa": 0.91
+    }
+   },
+   "B10-11": {
+    "pin_to_still_px": {
+     "NORMANDY": 163.3,
+     "ROUEN": 208.1
+    },
+    "label_to_pin_px": {
+     "NORMANDY": 29.4,
+     "ROUEN": 22.9
+    },
+    "terrarium": {
+     "zoom": 9,
+     "density_ratio": 2.44,
+     "edge_aa": 0.9
+    }
+   },
+   "B10-12": {
+    "pin_to_still_px": {
+     "PORTSMOUTH": 251.4,
+     "NORMANDY": 350.3,
+     "ENGLAND": 218.8
+    },
+    "label_to_pin_px": {
+     "PORTSMOUTH": 22.6,
+     "NORMANDY": 22.7,
+     "ENGLAND": 23.3
+    },
+    "terrarium": {
+     "zoom": 9,
+     "density_ratio": 2.93,
+     "edge_aa": 0.89
+    }
+   },
+   "B10-15": {
+    "pin_to_still_px": {
+     "LONDON": 250.4,
+     "ENGLAND": 171.6
+    },
+    "label_to_pin_px": {
+     "LONDON": 22.6,
+     "ENGLAND": 23.1
+    },
+    "terrarium": {
+     "zoom": 9,
+     "density_ratio": 2.44,
+     "edge_aa": 0.89
+    }
+   },
+   "B10-01": {
+    "label_to_pin_px": {
+     "NORMANDY": 29.8,
+     "ENGLAND": 23.5,
+     "FRANCE": 29.0,
+     "PARIS": 29.3
+    },
+    "terrarium": {
+     "zoom": 8,
+     "density_ratio": 1.79,
+     "edge_aa": 0.91
+    }
+   },
+   "B10-02": {
+    "label_to_pin_px": {
+     "CH\u00c2TEAU GAILLARD": 22.8,
+     "SEINE": 23.2
+    },
+    "terrarium": {
+     "zoom": 14,
+     "density_ratio": 2.86,
+     "edge_aa": 0.91
+    }
+   },
+   "B10-03": {
+    "label_to_pin_px": {
+     "CH\u00c2TEAU GAILLARD": 22.7,
+     "SEINE": 23.3
+    },
+    "terrarium": {
+     "zoom": 14,
+     "density_ratio": 2.08,
+     "edge_aa": 0.94
+    }
+   },
+   "B10-05": {
+    "label_to_pin_px": {
+     "CH\u00c2TEAU GAILLARD": 22.7,
+     "ROUEN": 23.2
+    },
+    "terrarium": {
+     "zoom": 13,
+     "density_ratio": 1.82,
+     "edge_aa": 0.91
+    }
+   },
+   "B10-07": {
+    "label_to_pin_px": {
+     "ENGLAND": 23.6,
+     "NORMANDY": 22.2,
+     "POITOU": 22.1,
+     "FRANCE": 23.9
+    },
+    "terrarium": {
+     "zoom": 8,
+     "density_ratio": 2.11,
+     "edge_aa": 0.91
+    }
+   },
+   "B10-08": {
+    "label_to_pin_px": {
+     "ROUEN": 22.9,
+     "NORMANDY": 23.7,
+     "ENGLAND": 23.3
+    },
+    "terrarium": {
+     "zoom": 9,
+     "density_ratio": 2.93,
+     "edge_aa": 0.89
+    }
+   },
+   "B10-09": {
+    "label_to_pin_px": {
+     "ROUEN": 22.1,
+     "CAEN": 23.7,
+     "DIEPPE": 22.0,
+     "FALAISE": 29.4,
+     "\u00c9VREUX": 22.4,
+     "PARIS": 29.9
+    },
+    "terrarium": {
+     "zoom": 9,
+     "density_ratio": 1.95,
+     "edge_aa": 0.89
+    }
+   },
+   "B10-10": {
+    "label_to_pin_px": {
+     "PARIS": 29.0,
+     "NORMANDY": 23.3,
+     "FRANCE": 28.5,
+     "FLANDERS": 22.4,
+     "CHAMPAGNE": 22.4
+    },
+    "terrarium": {
+     "zoom": 8,
+     "density_ratio": 1.95,
+     "edge_aa": 0.91
+    }
+   },
+   "B10-13": {
+    "label_to_pin_px": {
+     "PORTSMOUTH": 23.6,
+     "NORMANDY": 22.6
+    },
+    "terrarium": {
+     "zoom": 9,
+     "density_ratio": 2.44,
+     "edge_aa": 0.89
+    }
+   },
+   "B10-14": {
+    "label_to_pin_px": {
+     "ENGLAND": 23.7,
+     "LONDON": 22.1,
+     "NORMANDY": 22.9
+    },
+    "terrarium": {
+     "zoom": 9,
+     "density_ratio": 2.93,
+     "edge_aa": 0.91
+    }
+   },
+   "B10-16": {
+    "label_to_pin_px": {
+     "LONDON": 22.3,
+     "ENGLAND": 23.4,
+     "NORMANDY": 22.1
+    },
+    "terrarium": {
+     "zoom": 9,
+     "density_ratio": 2.93,
+     "edge_aa": 0.91
+    }
+   },
+   "B10-17": {
+    "label_to_pin_px": {
+     "LONDON": 22.7,
+     "WINCHESTER": 23.2,
+     "CANTERBURY": 22.7,
+     "OXFORD": 23.9
+    },
+    "terrarium": {
+     "zoom": 9,
+     "density_ratio": 1.95,
+     "edge_aa": 0.88
+    }
+   }
+  },
+  "failures": []
+ }
+}

@@ -2,7 +2,7 @@
  "block": {
   "number": 11,
   "expected_shots": 19,
-  "snapshot_year": 1200,
+  "snapshot_year": 1205,
   "tail_s": 1.2
  },
  "inputs": {
@@ -476,7 +476,10 @@
   "arrow_rule": {
    "only_movement": true,
    "note": "Ridho 2026-12-16: region arrows only for travel/movement (route, envoy, fleet, army moving). Not for a call, plan, offer. Data flag movement:true per shot; QA gate fails otherwise.",
-   "doc": "25.23"
+   "doc": "25.23",
+   "non_movement_kinds": [
+    "flow"
+   ]
   },
   "city_priority": {
    "rank": [
@@ -961,6 +964,19 @@
     0.4,
     2.6
    ]
+  },
+  "flow": {
+   "color": [
+    170,
+    130,
+    40
+   ],
+   "width": 5,
+   "timing": [
+    0.4,
+    2.6
+   ],
+   "dashed": true
   }
  },
  "panel": {
