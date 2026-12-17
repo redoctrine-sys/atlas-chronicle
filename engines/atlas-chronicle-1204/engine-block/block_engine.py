@@ -380,7 +380,9 @@ if TERR:
     TW,TH=int(R.W*(1+2*CFG.get('panel',{}).get('pan_margin',0.2))),int(R.H*(1+2*CFG.get('panel',{}).get('pan_margin',0.2)))
     V17=CFG.get('style',{}).get('terrarium_style','v17')=='v17'; KS=(MW*2)/R.W if V17 else 1.0   # v17 drawer renders at the mockup's 2x supersample; engine works at R.W (1.5x)
     TM.setup(int(TW*KS),int(TH*KS),os.path.join(args.cache or BASE,'terrarium'),os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','fonts') if V17 else f'{BASE}/peta/fonts',2 if V17 else 1)
-if TERR: TM.E.CARVE_DEFAULT[:]=[(c['pts'],c['width_km']) for c in CFG.get('style',{}).get('carve_straits',[])]   # narrow straits the DEM closes (config style.carve_straits: name, pts [lon,lat], width_km)
+if TERR:   # narrow straits the DEM closes. config style.carve_straits = list of preset names from mapstyle/straits.json (or inline {pts [lon,lat], width_km})
+    _SP=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','straits.json'),encoding='utf8'))
+    TM.E.CARVE_DEFAULT[:]=[(c['pts'],c['width_km']) for c in (_SP[x] if isinstance(x,str) else x for x in CFG.get('style',{}).get('carve_straits',[]))]
 SHIELD_BLANK={}; REGION_WASH_BAD={}; EDGE_AA=[None]; LABEL_LOG={}; PIN_LOG={}
 if not TERR: V17=False
 CHARGES={**dict(france='lis',angevin='lions',england='lions',papal='cross',venice='cross',byzantine='bars',jerusalem='cross'),**CFG.get('style',{}).get('shield',{}).get('charge_by_polity',{})}
