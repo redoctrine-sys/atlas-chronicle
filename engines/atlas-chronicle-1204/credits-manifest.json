@@ -141,36 +141,36 @@
    "jenis": "still",
    "nama": "Still panel AI-generated gaya Delacroix (133 terpasang + still blok perang)",
    "sumber": "Generate sendiri (Nano Banana/Gemini + Muse generate), tercatat di log-usage produksi",
-   "lisensi": "belum jelas",
+   "lisensi": "Gambar generated sendiri; aman menurut keputusan Skipper 2026-12-17",
    "lisensi_url": null,
    "atribusi": "Some images in this video were generated with AI.",
    "dipakai_di": "panel still per shot; mosaik tirai babak",
-   "status": "belum-jelas",
-   "catatan": "Label AI wajib (badge kecil di panel + pengungkapan 'Altered or synthetic content' saat upload). Syarat penggunaan komersial tiap penyedia generate belum diverifikasi tertulis per still; verifikasi sebelum publikasi, lalu ubah status."
+   "status": "jelas",
+   "catatan": "Gambar AI-generated, sudah ditandai label AI (badge kecil di panel + pengungkapan Altered or synthetic content saat upload). Keputusan Skipper 2026-12-17: aman, tidak perlu penelusuran/pengganti (M7)."
   },
   {
    "id": "still-delacroix-asli",
    "jenis": "still",
    "nama": "Lukisan asli Eugene Delacroix (1840, Entry of the Crusaders into Constantinople) bila dipakai sebagai still",
-   "sumber": "belum tercatat berkas/reproduksi persisnya",
+   "sumber": "Scan WGA6202, Web Gallery of Art (delacroix_flat.jpg, tercatat 2026-12-07); lukisan 1840 domain publik",
    "lisensi": "Domain publik (pelukis wafat 1863)",
    "lisensi_url": null,
    "atribusi": "Eugene Delacroix, Entry of the Crusaders into Constantinople (1840), public domain.",
    "dipakai_di": "slot still gaya Delacroix (ev_065 disebut boleh generatif bila asli tidak ada)",
-   "status": "belum-jelas",
-   "catatan": "Lukisannya domain publik, tetapi belum jelas still mana di episode final yang benar-benar reproduksi asli vs AI, dan dari sumber reproduksi mana. Tandai per still sebelum render final; yang AI masuk still-ai."
+   "status": "jelas",
+   "catatan": "Domain publik. Still episode yang generatif masuk still-ai. Keputusan Skipper 2026-12-17: aman."
   },
   {
    "id": "vo-helio",
    "jenis": "aset lain",
    "nama": "Voice-over TTS suara Helio (347 baris, speed 92)",
-   "sumber": "CLI tts lokal (produksi-vo skill); penyedia/lisensi suara belum tercatat",
-   "lisensi": "belum jelas",
+   "sumber": "Suara bawaan Muse (Helio, Shortwave TTS avocado_v2:MAI_03 via CLI tts lokal)",
+   "lisensi": "Suara bawaan Muse; aman menurut keputusan Skipper 2026-12-17",
    "lisensi_url": null,
    "atribusi": "Narration: synthetic voice (Helio).",
    "dipakai_di": "seluruh narasi episode",
-   "status": "belum-jelas",
-   "catatan": "Hak pakai komersial suara Helio dan kewajiban label suara sintetis belum diverifikasi dari ketentuan penyedia. Verifikasi sebelum publikasi."
+   "status": "jelas",
+   "catatan": "Keputusan Skipper 2026-12-17: suara bawaan Muse, aman, tidak perlu pengganti (M7)."
   },
   {
    "id": "peta-dunia-v4",
@@ -201,24 +201,24 @@
    "jenis": "aset lain",
    "nama": "Tirai babak (mosaik dua lapis dari still episode)",
    "sumber": "Turunan still-ai/still-delacroix-asli (tirai-fase/)",
-   "lisensi": "Mengikuti still penyusunnya",
+   "lisensi": "Gambar generated sendiri (mosaik still episode); aman menurut keputusan Skipper 2026-12-17",
    "lisensi_url": null,
    "atribusi": "Some images in this video were generated with AI.",
    "dipakai_di": "pengumum 4 babak",
-   "status": "belum-jelas",
-   "catatan": "Status mengikuti still-ai: jelas sesudah syarat penyedia generate terverifikasi."
+   "status": "jelas",
+   "catatan": "Dibuat sendiri dari ubin still episode, sudah ditandai label AI. Keputusan Skipper 2026-12-17: aman (M7)."
   },
   {
    "id": "sfx",
    "jenis": "aset lain",
    "nama": "SFX episode (1204_sfx_*.wav: slap-panel, zoom-peta, dll)",
-   "sumber": "belum tercatat (pack bgm-sfx; hash di engine-block/data/pack_manifest_blok01.json)",
-   "lisensi": "belum jelas",
-   "lisensi_url": null,
+   "sumber": "Mixkit, 15 berkas, URL per berkas di production-audio.json (diunduh 2026-12-12)",
+   "lisensi": "Mixkit Sound Effects Free License (proyek komersial termasuk YouTube, tanpa atribusi wajib)",
+   "lisensi_url": "https://mixkit.co/license/#sfxFree",
    "atribusi": null,
    "dipakai_di": "cue panel/kamera prolog dan blok",
-   "status": "belum-jelas",
-   "catatan": "Asal tiap berkas SFX (sintesis sendiri vs pustaka) belum tercatat. Catat per berkas; yang dari pustaka wajib lisensi+atribusi."
+   "status": "jelas",
+   "catatan": "Sumber sudah tercatat per berkas. Keputusan Skipper 2026-12-17: aman (M7)."
   }
  ]
 }
