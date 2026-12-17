@@ -1,0 +1,45 @@
+[
+ {
+  "blok": 8,
+  "file": "frame-tes-blok08.png",
+  "fitur": [
+   "b08-bukit-blachernae-petrion"
+  ]
+ },
+ {
+  "blok": 10,
+  "file": "frame-tes-blok10.png",
+  "fitur": [
+   "b10-bukit-gaillard",
+   "b10-jembatan-pulau-andely",
+   "b10-jalan-rouen"
+  ]
+ },
+ {
+  "blok": 11,
+  "file": "frame-tes-blok11.png",
+  "fitur": [
+   "b11-jalan-via-militaris",
+   "b11-hutan-jurang-ambush",
+   "b11-bukit-ambush"
+  ]
+ },
+ {
+  "blok": 19,
+  "file": "frame-tes-blok19.png",
+  "fitur": [
+   "b19-jembatan-louge",
+   "b19-jembatan-garonne",
+   "b19-jalan-toulouse"
+  ]
+ },
+ {
+  "blok": 20,
+  "file": "frame-tes-blok20.png",
+  "fitur": [
+   "b20-jalan-tournai-bouvines-lille",
+   "b20-jembatan-bouvines",
+   "b20-hutan-timur"
+  ]
+ }
+]
