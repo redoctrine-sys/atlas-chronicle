@@ -218,8 +218,7 @@ for i,r in enumerate(rows):
     if SHOTS[i].get('panel')=='still' and (r['still'].get('file') or SHOTS[i].get('still_from')):
         import glob as _g
         _src=SHOTS[i].get('still_from') or r['kode']   # still_from: shot has no still of its own, it re-uses (a crop of) another shot's still, e.g. B20-20 = detail of the Magna Carta still B20-19
-        _ENG=os.path.dirname(os.path.abspath(__file__))   # official still layout (README 'Asset layout'): <assets>/<still_dir>/<KODE>.* first, else the copy committed next to the engine <engine-block>/<still_dir>/<KODE>.*; no symlink needed on Linux
-        _hit=sorted(_g.glob(f"{BASE}/{IN.get('still_dir','still')}/{_src}.*")) or sorted(_g.glob(f"{_ENG}/{IN.get('still_dir','still')}/{_src}.*")) or ([f"{BASE}/{r['still']['file']}"] if r['still'].get('file') else [])
+        _hit=sorted(_g.glob(f"{BASE}/{IN.get('still_dir','still')}/{_src}.*")) or ([f"{BASE}/{r['still']['file']}"] if r['still'].get('file') else [])
         if not _hit: raise SystemExit(f"{r['kode']}: still_from {_src} but no still file in {IN.get('still_dir','still')}")
         stills[i]=Image.open(_hit[0]).convert('RGB')
         _cr=SHOTS[i].get('still_crop')   # [x0,y0,x1,y1] as fractions of the source still (detail crop)
@@ -1043,7 +1042,8 @@ for i in _times:
         d.rectangle([px,py+ph-38,px+pw,py+ph],fill=(38,30,22,215))
         _cs=17
         while _cs>11 and d.textlength(cap,font=font(_cs,True))>pw-28: _cs-=1   # caption always fits the (possibly small) still
-        d.text((px+14,py+ph-38+(38-_cs)//2-2),cap,font=font(_cs,True),fill=CREAM+(255,)) if _cs<17 else d.text((px+14,py+ph-30),cap,font=font(17,True),fill=CREAM+(255,))
+        while len(cap)>1 and d.textlength(cap,font=font(_cs,True))>pw-28: cap=cap[:-2].rstrip()+'…'   # still too long at the 11 px floor: ellipsis, never overflow the still
+        d.text((px+14,py+ph-38+(38-_cs)//2-2),cap,font=font(_cs,True),fill=CREAM+(255,))   # _cs=17: y = py+ph-30, identical to the old fixed position
         d.text((px+12,py+10),'AI generated',font=font(22,True),fill=(255,246,220,255),
                stroke_width=2,stroke_fill=(40,30,20,255))
     if s.get('card'):
