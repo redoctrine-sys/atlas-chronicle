@@ -137,7 +137,7 @@ def label_seed(text):
     m = LS['seed_mode']
     return LS.get('seed_const', 1204) if m == 'const' else abs(hash(text)) % 997 if m == 'python_hash' else zlib.crc32(text.encode('utf8')) % 997
 from PIL import features as _pf
-SMCP = {'features': ['smcp']} if _pf.check('raqm') else {}   # labels are upper-case, so smcp is a no-op; skipped where libraqm is missing
+SMCP = {}   # text layout is locked to BASIC (cross-OS parity); BASIC rejects font features even when libraqm exists (Linux). Labels are upper-case, so smcp is a no-op anyway
 def map_font(sz, bold=True):   # map type: Alegreya (small caps via 'smcp'), variable weight 700
     f = ImageFont.truetype(os.path.join(FD, 'Alegreya.ttf'), int(round(sz)))
     try: f.set_variation_by_axes([700 if bold else 400])
