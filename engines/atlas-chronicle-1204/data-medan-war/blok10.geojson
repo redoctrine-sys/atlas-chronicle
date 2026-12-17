@@ -1,0 +1,105 @@
+{
+ "type": "FeatureCollection",
+ "name": "blok10-medan-war",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.41,
+     49.24
+    ]
+   },
+   "properties": {
+    "id": "b10-bukit-gaillard",
+    "nama": "Punggung kapur Château Gaillard (label DEM)",
+    "jenis": "bukit",
+    "peran_cerita": "Kastel di punggung kapur ±90 m di atas Seine; hanya bisa diserang dari plateau tenggara yang lebih tinggi, tempat Prancis berkemah dan memasang mesin (B10-04–05). Label saja; relief Terrarium.",
+    "sumber": "William the Breton, Philippide (sumber utama pengepungan); Bradbury, Philip Augustus (1998)",
+    "certainty": "pasti",
+    "catatan": "Plateau tenggara lebih tinggi dari kastel = kelemahan situs menurut sumber sekunder.",
+    "shots": [
+     "B10-02",
+     "B10-03",
+     "B10-04",
+     "B10-05"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      1.398,
+      49.241
+     ],
+     [
+      1.405,
+      49.238
+     ],
+     [
+      1.414,
+      49.236
+     ]
+    ]
+   },
+   "properties": {
+    "id": "b10-jembatan-pulau-andely",
+    "nama": "Jembatan pulau Petit-Andely / jembatan perahu Philip",
+    "jenis": "jembatan",
+    "peran_cerita": "Richard membangun jembatan ke dua tepi lewat Pulau Andely (menara oktagonal + palisade); garnisun menghancurkan jembatan tepi kiri, Philip menggantinya dengan jembatan perahu/ponton berbenteng menara apung. Bantuan John: pasukan darat William Marshal + perahu malam untuk memutus jembatan perahu; perahu terlambat (arus+pasang, muatan berat) sehingga Prancis sempat berkumpul kembali dan memukul mundur keduanya (B10-02-03).",
+    "sumber": "William the Breton, Philippide (kapelan Philip, saksi mata, sumber utama pengepungan); diringkas Marc Morris, King John (2015) bab Château Gaillard",
+    "certainty": "dipertahankan (M5, 2026-12-17): jembatan perahu pasti dari sumber primer; garis persis skematis melintasi Seine di Pulau Andely",
+    "catatan": "Keputusan M5: PERTAHANKAN. Koreksi peran: kegagalan bantuan bukan hanya pasang, tapi perahu terlambat karena arus/pasang dan muatan. Garis digambar skematis, jangan klaim posisi persis.",
+    "shots": [
+     "B10-02",
+     "B10-03"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      1.41,
+      49.24
+     ],
+     [
+      1.33,
+      49.27
+     ],
+     [
+      1.24,
+      49.3
+     ],
+     [
+      1.16,
+      49.38
+     ],
+     [
+      1.1,
+      49.44
+     ]
+    ]
+   },
+   "properties": {
+    "id": "b10-jalan-rouen",
+    "nama": "Jalan Seine ke Rouen",
+    "jenis": "jalan",
+    "peran_cerita": "Pasukan darat bantuan John datang lewat jalan (B10-02); sesudah Gaillard jatuh Maret 1204 jalan ke Rouen terbuka (B10-05).",
+    "sumber": "William the Breton, Philippide; naskah terkunci B10-02/B10-05",
+    "certainty": "rute umum pasti; garis skematis mengikuti lembah Seine",
+    "catatan": "Hutan: tidak ada hutan yang disebut berperan dalam pengepungan — sengaja kosong, jangan pakai tutupan modern.",
+    "shots": [
+     "B10-02",
+     "B10-05"
+    ]
+   }
+  }
+ ]
+}

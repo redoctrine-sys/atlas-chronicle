@@ -479,6 +479,8 @@ for si,s in enumerate(SHOTS):
         if shot_level(s)=='war':   # v18-hybrid war reference as a function (mapstyle/war_v18.py), driven by shot['war']
             import mapstyle.war_v18 as WV
             RR=WV.render_war(_v,clio_dicts_for(shot_year(si)),s.get('war') or {},seeds=TERR_SEEDS,avoid=_avoid,grey=_grey)
+            if CFG.get('style',{}).get('terrain_layer'):   # M5 draf layer medan, default MATI: nyalakan via config style.terrain_layer=true (Code menilai)
+                import mapstyle.terrain_layer as _TL; RR['img']=_TL.draw(RR['img'],_v.proj,_TL.load_features(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','data-medan-war','blok%02d.geojson'%BLK)),fonts_dir=os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','fonts'),scale=2.0)
         elif shot_level(s)=='tactical':   # locked v17 tactical mockup (build_tactical16.py as a function): beige DEM base, trees, rivers, straight halo labels, dot/star cities
             import mapstyle.tactical_v17 as TV
             _cits=[(n_,lo_,la_,'star' if n_=='Paris' else 'dot') for n_,lo_,la_ in CITIES if n_ not in _pins and not any(not (_v.proj(lo_,la_)[0]+90*_fx*_kz<_a[0] or _a[2]<_v.proj(lo_,la_)[0]-8*_kz or _v.proj(lo_,la_)[1]+14*_kz<_a[1] or _a[3]<_v.proj(lo_,la_)[1]-14*_kz) for _a in _avoid)]
