@@ -13,7 +13,7 @@ Tick an item when done, in the same commit as the work.
 - [x] C7 Coast/strait audit blocks 2-21: Block 6 needs carve_straits ["bosphorus","golden_horn"]; presets in mapstyle/straits.json
 - [ ] C8 Review + gate Muse configs and stills block by block as they land
 - [ ] C9 Full-episode render 1-21 (when all 21 blocks pass)
-- [ ] C10 Credit scene: end-of-video scene + gate that fails the render when an asset has no source entry (manifest from Muse M6)
+- [x] C10 Credit scene: engine-block/tools/credits.py (card -> credits-NN.png / credits-silent.mp4, gate) + assemble_episode --credits-manifest. Preview = warnings; --final fails on missing/belum-jelas/no attribution. FINAL HELD on 4 belum-jelas entries (still-ai, vo-helio, sfx, tirai-babak): Ridho decides
 
 ## Muse
 - [ ] M1 Re-gate Blok 8 and 19 (Linux)
@@ -21,7 +21,7 @@ Tick an item when done, in the same commit as the work.
 - [ ] M3 Missing stills: B3-03, B4-02, B4-12, B5-04, B5-12, B14-09, B17-20, B18-01/06/09/13/14, plus new B20-07
 - [ ] M4 Gate Blok 11
 - [ ] M5 Terrain data, then terrain layer
-- [ ] M6 Credits manifest: asset -> source -> license -> attribution text
+- [x] M6 Credits manifest: asset -> source -> license -> attribution text
 
 ## Rules
 - Credit scene: every asset (map data e.g. Cliopatria, Terrarium DEM, music, fonts, stills) needs a source + license entry; credits shown at the end of the video; the rule goes into the skill so later episodes follow it.
