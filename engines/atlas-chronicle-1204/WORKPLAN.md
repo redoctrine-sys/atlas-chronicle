@@ -38,7 +38,9 @@ Code:
 - [x] N3 (C8) Credits manifest merged: Muse c84a4af as base (Delacroix source WGA6202), SFX entry kept from the production records (Mixkit, no commercial-use claim beyond the record)
 - [ ] N3b (C8) Review + merge Muse fixes for odd blocks
 - [ ] N4 (C11) Remaining still audit: B8-06 drop (done), B8-13 / B11-02 / B11-03 / B11-19 / B19-06 readable action (done, verify in final gates), B1-01 leader lines Cairo/Damascus (Block 1 gate PASS)
-- [ ] N5 (C9) Full episode 1-21 FINAL when all blocks pass, credits card + description; self-review; fix; push
+- [ ] N5 (C9) Full episode 1-21 FINAL: MOVED TO MUSE (Linux) once all blocks pass, credits card + description. Ridho approved the split 2026-12-17 (Code renders prolog + Blok 1)
+- [ ] N5a (C9a) Same asset set for Muse: `ep_assets_manifest.sha256` (sha256sum format: pack still/vo/bgm-sfx, new stills, Cliopatria). 533 files hashed (2026-12-17). Note: pack/still/B20-07.* is the OLD duplicate of B10-15; the repo/engine-block/still-blok20/B20-07.png is the one to render (build_asset_tree copies the repo stills over the pack stills). Muse compares before rendering: `sha256sum -c` after mapping pack/ and clio/ paths
+- [ ] N5b (C9b) Review Muse's full-episode render (frames, audio, credits card, description), decide fixes, write them in the report/WORKPLAN for Muse
 - [ ] N6 (C12) LAPORAN-PAGI.md: done / failed / waiting on Ridho / where the video files are; push
 Muse feedback: Code cannot message Muse directly; requests for Muse's review go into LAPORAN-PAGI.md and the WORKPLAN, and Muse reads them from the branch.
 Overnight rules: anything needing Ridho goes under "MENUNGGU RIDHO" in the report, then move on. Decision rule stays. Never main. No repo/history cleanup. No branch deletion. Sub-agents ok if no two write the same file.
