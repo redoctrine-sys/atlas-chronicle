@@ -30,3 +30,15 @@ Tick an item when done, in the same commit as the work.
 - Stop and ask only for: deleting files or branches, pushing to main, changing a rule Ridho set (still rule, v17/v18 style, names+flags not portraits, BABAK mapping), spending money, unresolvable conflict on Muse's files.
 
 C10b (YouTube description credits + final-gate check) done: see C10 line.
+
+## OVERNIGHT LIST (owner asleep, ~10 h, until ~08.00 WIB 2026-12-18). Work in order; no waiting for answers.
+Code:
+- [ ] N1 (C1) Gates Blok 10, 11, 6, 2, 4, 12, 14, 16, 18: fix failures, re-gate. (Muse: odd blocks)
+- [ ] N2 (C3) Prolog + Blok 1 FINAL with credits card + description text; self-check frames + audio (loudness, ducking, clipping); fix; push to a separate branch
+- [x] N3 (C8) Credits manifest merged: Muse c84a4af as base (Delacroix source WGA6202), SFX entry kept from the production records (Mixkit, no commercial-use claim beyond the record)
+- [ ] N3b (C8) Review + merge Muse fixes for odd blocks
+- [ ] N4 (C11) Remaining still audit: B8-06 drop (done), B8-13 / B11-02 / B11-03 / B11-19 / B19-06 readable action (done, verify in final gates), B1-01 leader lines Cairo/Damascus (Block 1 gate PASS)
+- [ ] N5 (C9) Full episode 1-21 FINAL when all blocks pass, credits card + description; self-review; fix; push
+- [ ] N6 (C12) LAPORAN-PAGI.md: done / failed / waiting on Ridho / where the video files are; push
+Muse feedback: Code cannot message Muse directly; requests for Muse's review go into LAPORAN-PAGI.md and the WORKPLAN, and Muse reads them from the branch.
+Overnight rules: anything needing Ridho goes under "MENUNGGU RIDHO" in the report, then move on. Decision rule stays. Never main. No repo/history cleanup. No branch deletion. Sub-agents ok if no two write the same file.
