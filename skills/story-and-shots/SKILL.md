@@ -174,3 +174,13 @@ ID di daftar itu: gaya lukisan non-grafis, tanpa darah/mayat/kepala eksplisit,
 tunjukkan akibatnya bukan lukanya. Contoh 1204: B4-11, B7-19, B8-13,
 B8-20/21, B11-18, B15-14, B16-11/12, B17-19, B21-05 — contoh, bukan daftar
 tetap; episode baru memindai naskahnya sendiri.
+
+### Still di peta perang (aturan Skipper 2026-12-17)
+
+Still BOLEH tampil selama war map dan berganti mengikuti aksi, tetapi hanya
+untuk aksi yang membuat cerita tergambarkan: tembok jebol, kota jatuh,
+pemimpin tewas atau tertangkap, pasukan kabur/pecah, perjanjian, menyerah.
+Gerak rutin (berbaris, mendekat, pindah posisi, mengejar) tanpa still —
+cukup panah dan blok pasukan di peta. Still tidak boleh menutupi pasukan,
+panah, dan titik kontak; slot still menghindari ketiganya. Aturan lama
+"tidak ada still di war map sebelum kontak" DIHAPUS.
