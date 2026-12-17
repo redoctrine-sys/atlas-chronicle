@@ -204,6 +204,10 @@ continue the same rule set whose items 1–3 live in video-creator §3,
   atribusi di deskripsi video, teks persis dari manifest. Musik CC BY per trek,
   data peta/DEM/font per entri. Pengungkapan "Altered or synthetic content"
   wajib saat upload bila ada still/VO AI; still AI juga berlabel badge kecil.
+  Kartu dan deskripsi dibuat otomatis dari manifest yang sama (`engine-block/tools/credits.py card`
+  dan `credits.py description --out description_credits.txt`); YouTube mewajibkan kredit musik
+  Creative Commons di deskripsi, bukan hanya di video. Gate `--final` memeriksa file deskripsi ada dan
+  memuat semua atribusi wajib plus pengungkapan konten sintetis.
 - **Aset baru = entri baru saat itu juga.** Menambah trek, still dari sumber
   baru, dataset, font, atau SFX pustaka tanpa entri manifest membuat plan
   belum lengkap, sama seperti beat wilayah tanpa wash.

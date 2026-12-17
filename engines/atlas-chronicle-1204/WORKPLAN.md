@@ -13,7 +13,7 @@ Tick an item when done, in the same commit as the work.
 - [x] C7 Coast/strait audit blocks 2-21: Block 6 needs carve_straits ["bosphorus","golden_horn"]; presets in mapstyle/straits.json
 - [ ] C8 Review + gate Muse configs and stills block by block as they land
 - [ ] C9 Full-episode render 1-21 (when all 21 blocks pass)
-- [x] C10 Credit scene: engine-block/tools/credits.py (card -> credits-NN.png / credits-silent.mp4, gate) + assemble_episode --credits-manifest. Preview = warnings; --final fails on missing/belum-jelas/no attribution. FINAL HELD on 4 belum-jelas entries (still-ai, vo-helio, sfx, tirai-babak): Ridho decides
+- [x] C10 Credit scene: engine-block/tools/credits.py (card -> credits-NN.png / credits-silent.mp4, gate) + assemble_episode --credits-manifest. Also `credits.py description --out description_credits.txt` (YouTube description block; --final gate requires the file with every attribution + synthetic-content disclosure; assemble_episode --credits-description). Preview = warnings; --final fails on missing/belum-jelas/no attribution. FINAL HELD on 4 belum-jelas entries (still-ai, vo-helio, sfx, tirai-babak): Ridho decides
 
 ## Muse
 - [ ] M1 Re-gate Blok 8 and 19 (Linux)

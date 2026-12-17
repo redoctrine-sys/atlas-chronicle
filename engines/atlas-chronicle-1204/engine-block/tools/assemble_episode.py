@@ -10,10 +10,11 @@ ap = argparse.ArgumentParser()
 ap.add_argument('--assets', required=True); ap.add_argument('--prolog-video', required=True); ap.add_argument('--block-video', required=True)
 ap.add_argument('--prolog-sfx', required=True); ap.add_argument('--block-report', required=True); ap.add_argument('--out', required=True)
 ap.add_argument('--config', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'configs', 'episode_audio_1204.json'))
+ap.add_argument('--credits-description', help='description_credits.txt from credits.py description (required with --credits-manifest)')
 ap.add_argument('--credits-manifest', help='credits-manifest.json: run the source gate (tools/credits.py gate --final) before mixing; exit 2 if any used asset lacks a clear source/attribution')
 a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
 if a.credits_manifest:
-    _g = subprocess.run([sys.executable, '-I', '-X', 'utf8', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'credits.py'), 'gate', '--manifest', a.credits_manifest, '--audio', a.config, '--final'], capture_output=True, text=True); print(_g.stdout)
+    _g = subprocess.run([sys.executable, '-I', '-X', 'utf8', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'credits.py'), 'gate', '--manifest', a.credits_manifest, '--audio', a.config, '--final'] + (['--description', a.credits_description] if a.credits_description else []), capture_output=True, text=True); print(_g.stdout)
     if _g.returncode: sys.exit('credits gate FAILED: final render held (preview renders are unaffected)')
 C = json.load(open(a.config, encoding='utf8')); FPS = C['fps']; T = C['targets']
 def run(cmd, **kw): return subprocess.run(cmd, capture_output=True, text=True, **kw)

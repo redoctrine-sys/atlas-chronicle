@@ -2,14 +2,16 @@
     python tools/credits.py gate  --manifest <credits-manifest.json> [--audio configs/episode_audio_1204_full.json] [--no-prolog] [--final]
     python tools/credits.py card  --manifest <credits-manifest.json> --out <dir> [--audio ...] [--w 1920 --h 1080] [--seconds 14] [--video]
 Used assets = what the render uses: always map data (Cliopatria), DEM, font, shield icons, stills, VO, SFX; Natural Earth + world map when the prolog is included;
-BGM = every bgmNN file named in the audio config. Rules (credits-manifest.README.md):
+BGM = every bgmNN file named in the audio config. python tools/credits.py description --manifest <m> --audio <cfg> --out description_credits.txt   (YouTube description block, same attributions; YouTube wants CC music credit in the description too)
+Rules (credits-manifest.README.md):
   1 used asset without a manifest entry   2 used entry status belum-jelas   3 attribution-required licence with empty attribution
   4 attribution text missing from the closing card (checked on the card's own text lines; whitespace-insensitive)
+  5 (--final) --description file missing, or any attribution / the synthetic-content disclosure missing from it
 Preview / block renders: problems are warnings (exit 0). --final: any problem exits 2 and names the asset id."""
 import argparse, json, os, re, sys
-ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['gate', 'card'])
+ap = argparse.ArgumentParser(); ap.add_argument('cmd', choices=['gate', 'card', 'description'])
 ap.add_argument('--manifest', required=True); ap.add_argument('--audio'); ap.add_argument('--no-prolog', action='store_true'); ap.add_argument('--final', action='store_true')
-ap.add_argument('--out'); ap.add_argument('--w', type=int, default=1920); ap.add_argument('--h', type=int, default=1080); ap.add_argument('--seconds', type=float, default=40.0); ap.add_argument('--video', action='store_true')
+ap.add_argument('--out'); ap.add_argument('--description', help='YouTube description credits file: gate checks it exists and holds every attribution (required with --final)'); ap.add_argument('--w', type=int, default=1920); ap.add_argument('--h', type=int, default=1080); ap.add_argument('--seconds', type=float, default=40.0); ap.add_argument('--video', action='store_true')
 a = ap.parse_args()
 M = json.load(open(a.manifest, encoding='utf8')); E = {x['id']: x for x in M['aset']}
 ALWAYS = ['data-cliopatria', 'dem-terrarium', 'font-alegreya', 'ikon-shield', 'still-ai', 'vo-helio', 'sfx', 'tirai-babak']
@@ -35,6 +37,11 @@ def card_lines(ids):
         if paras: out.append((h, paras))
     return out
 def norm(s): return re.sub(r'\s+', ' ', s).strip()
+def description_text(ids):
+    out = ['Credits', '']
+    for h, paras in lines: out += [h.upper()] + [p for p in paras] + ['']
+    if any(i in ids for i in ('still-ai', 'vo-helio')): out += ['Altered or synthetic content: some images and the narration voice in this video were generated or synthesized with AI.', '']
+    return '\n'.join(out).rstrip() + '\n'
 def check(ids, card_text):
     bad = []
     for i in ids:
@@ -44,6 +51,14 @@ def check(ids, card_text):
         lic = e.get('lisensi', '')
         if re.search(r'CC BY|attribution|atribusi|OFL|Open Font', lic, re.I) and not e.get('atribusi') and 'tanpa kewajiban' not in (e.get('catatan') or ''): bad.append(f'{i}: licence needs attribution but atribusi is empty')
         if e.get('atribusi') and norm(e['atribusi']) not in card_text: bad.append(f'{i}: attribution text not on the closing card')
+    if a.final:
+        if not a.description or not os.path.exists(a.description): bad.append('description: --description file missing (run: credits.py description --out ...)')
+        else:
+            dt = norm(open(a.description, encoding='utf8').read())
+            for i in ids:
+                e = E.get(i)
+                if e and e.get('atribusi') and norm(e['atribusi']) not in dt: bad.append(f'{i}: attribution missing from the description file')
+            if any(i in ids for i in ('still-ai', 'vo-helio')) and 'altered or synthetic content' not in dt.lower(): bad.append('description: synthetic-content disclosure missing')
     return bad
 ids = used_ids(); lines = card_lines(ids)
 card_text = norm(' '.join(h + ' ' + ' '.join(p) for h, p in lines))
@@ -52,6 +67,9 @@ if a.cmd == 'gate':
     print('used assets %d: %s' % (len(ids), ', '.join(ids)))
     for b in bad: print(('FAIL ' if a.final else 'WARN ') + b)
     print('CREDITS', 'PASS' if not bad else ('FAIL' if a.final else 'WARN (preview ok, final blocked)')); sys.exit(2 if (bad and a.final) else 0)
+if a.cmd == 'description':
+    if not a.out: sys.exit('--out required')
+    open(a.out, 'w', encoding='utf8', newline='\n').write(description_text(ids)); print('description', a.out, len(description_text(ids)), 'chars'); sys.exit(0)
 # ---- card
 if not a.out: sys.exit('--out required')
 from PIL import Image, ImageDraw, ImageFont
