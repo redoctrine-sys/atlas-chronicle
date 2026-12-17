@@ -375,3 +375,16 @@ upload Unlisted dulu untuk cek Content ID sebelum publik.
 **Catatan untuk Code (bukan skill ini):** episode_audio_1204.json menyebut
 prolog memakai The Pyre (bgm02) sementara tabel penempatan memakai Crusade
 (bgm01) — samakan sebelum render final.
+
+### Langkah umum semua episode: pindai baris kekerasan dulu
+
+Sebelum still dibuat dan sebelum VO final, setiap naskah baru WAJIB dipindai
+untuk baris kekerasan/kekejaman: pembunuhan, eksekusi, mutilasi, pembutaan,
+kelaparan ekstrem, kekerasan seksual atau ancaman seksual, pembantaian,
+pengiriman kepala/bagian tubuh, pembakaran orang, dan sejenisnya. Hasilnya
+dicatat sebagai daftar ID baris episode itu (bukan mengandalkan daftar episode
+sebelumnya). Daftar itu dipakai: (1) skill naskah — nada dokumenter, tidak
+sensasional, tidak detail grafis, kata pemicu dilarang di judul/thumbnail/
+500 karakter pertama deskripsi; (2) skill still — gaya lukisan non-grafis.
+Contoh hasil pindai episode 1204: B4-11, B7-19, B8-13, B8-20/21, B11-18,
+B15-14, B16-11/12, B17-19, B21-05. Daftar contoh tidak menggantikan pindai.
