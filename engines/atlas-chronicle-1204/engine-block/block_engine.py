@@ -399,6 +399,9 @@ PAN_P = CFG.get('panel', {}).get('pan_margin', 0.2)
 def _cache_key(si):
     src = open(os.path.join(BASE, IN['regional_module'] if IN.get('regional_module') else 'peta/regional/render_peta_regional_uji90.py'), 'rb').read() if True else b''
     return _hl.md5(json.dumps([SHOTS[si], shot_year(si), R.W, R.H, 'v3', PAN_P if (FIX.get('still_pan') and si in stills) else 0, bool(FIX.get('terrarium')) and not args.legacy_compat, 'terr5', 'v17draw24', LVL_RULE, CFG.get('style',{}).get('label_visibility_rule',{}), _hl.md5(json.dumps(POLITY_OVERRIDE,sort_keys=True).encode()).hexdigest()], sort_keys=True, default=str).encode() + src + open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','region_v17.py'),'rb').read()+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','tactical_v17.py'),'rb').read()+(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','war_v18.py'),'rb').read() if (SHOTS[si].get('war') or shot_level(SHOTS[si])=='war') else b'')).hexdigest()[:16]
+def _release_view(fr):
+    v=getattr(fr,'v',None)
+    if v is not None: v.mos=None; v.elev=None  # proj/p1 need only z/x0/y0/cx/cy/k; mosaic+elev are the RAM hogs
 _ONLY=set(filter(None,os.environ.get('ONLY_SHOTS','').split(',')))   # debug: build variants only for these shot codes (others = blank placeholders)
 for si,s in enumerate(SHOTS):
     if _ONLY and rows[si]['kode'] not in _ONLY:
@@ -406,14 +409,14 @@ for si,s in enumerate(SHOTS):
     if args.cache and not s.get('world'):
         _cp = os.path.join(args.cache, 'blok%02d_%02d_%s' % (BLK, si, _cache_key(si)))
         if os.path.exists(_cp + '.png'):
-            variants.append(Image.open(_cp + '.png').convert('RGB')); variants_nl.append(Image.open(_cp + '.nl.png').convert('RGB') if os.path.exists(_cp + '.nl.png') else None); gate_region.append(json.load(open(_cp + '.json'))); FRAMES.append(None); print('cache hit', rows[si]['kode'], flush=True)
+            variants.append(_cp + '.png'); variants_nl.append(_cp + '.nl.png' if os.path.exists(_cp + '.nl.png') else None); gate_region.append(json.load(open(_cp + '.json'))); FRAMES.append(None); print('cache hit', rows[si]['kode'], flush=True)  # path only: map loaded lazily in map_crop (RAM flat per block)
             clon, clat, vwdeg = s['cam']; _g = gate_region[-1]; _wd = _g.get('wide'); _W0, _H0 = R.W, R.H
             if TERR:
                 R.W, R.H = TW, TH; FRAMES[-1] = TM.TFrame(TM.make_view(s['cam'], PAN_P, shot_level(s)), (TW, TH, PAN_P), 1.0 / KS)
             else:
                 if _wd: R.W, R.H = _wd[0], _wd[1]
                 FRAMES[-1] = R.Frame(clon, clat, vwdeg * 111.32 * math.cos(math.radians(clat)) * (1 + 2 * (_wd[2] if _wd else 0))); FRAMES[-1].wide = tuple(_wd) if _wd else None
-            R.W, R.H = _W0, _H0; continue
+            R.W, R.H = _W0, _H0; _release_view(FRAMES[-1]); continue
     CLIO_S=clio_for(shot_year(si))
     clon,clat,vwdeg=s['cam']
     width_km=vwdeg*111.32*math.cos(math.radians(clat))
@@ -505,11 +508,11 @@ for si,s in enumerate(SHOTS):
                             'cakupan_darat_pct':round(cov,1),'sisa_netral_pct':round(100-cov,1),'label_wilayah':len(_auto),'arsir':[],'baked':BAKED_NOW,'wide':list(fr.wide) if fr.wide else None,'overlaps':RR['overlaps']})
         if args.cache:
             gate_region[-1]['dropped']=[list(x) for x in RR.get('dropped',[])]; gate_region[-1]['shield_blank']=SHIELD_BLANK.get(si,[]); gate_region[-1]['wash_bad']=REGION_WASH_BAD.get(si,[])
-            os.makedirs(args.cache, exist_ok=True); variants[-1].save(_cp + '.png'); NOLAB.save(_cp + '.nl.png'); json.dump(gate_region[-1], open(_cp + '.json', 'w'))
+            os.makedirs(args.cache, exist_ok=True); variants[-1].save(_cp + '.png'); NOLAB.save(_cp + '.nl.png'); json.dump(gate_region[-1], open(_cp + '.json', 'w')); variants[-1]=_cp + '.png'; variants_nl[-1]=_cp + '.nl.png'  # release map from RAM; map_crop reloads from cache
         print('auto labels',[a[0] for a in _auto],flush=True)
         print('labels dropped',rows[si]['kode'],RR.get('dropped'),flush=True)
         print('region v17',rows[si]['kode'],'lebar_km',round(width_km),'polity',len(_wash),'labels',len(_auto),'overlap',len(RR['overlaps']),'cakupan',round(cov,1),flush=True)
-        continue
+        _release_view(fr); continue
     if TERR:   # locked v3 region styling, but land mask + relief from the Terrarium DEM (SR_50M not used)
         land=fr.v.land_mask(TERR_SEEDS); Srel,RUG=terr_relief(fr.v,land); _vb=fr.v.bbox; bbox=(_vb[0]-1,_vb[1]-1,_vb[2]+1,_vb[3]+1)
     else:
@@ -653,8 +656,9 @@ for si,s in enumerate(SHOTS):
                         'cakupan_darat_pct':round(cov,1),'sisa_netral_pct':round(100-cov,1),
                         'label_wilayah':len(placed),'arsir':hatch_names,'baked':[[round(v,1) for v in b] for b in BAKED_NOW],'wide':list(fr.wide) if fr.wide else None})
     if args.cache:
-        os.makedirs(args.cache, exist_ok=True); variants[-1].save(_cp + '.png'); NOLAB.save(_cp + '.nl.png'); json.dump(gate_region[-1], open(_cp + '.json', 'w'))
+        os.makedirs(args.cache, exist_ok=True); variants[-1].save(_cp + '.png'); NOLAB.save(_cp + '.nl.png'); json.dump(gate_region[-1], open(_cp + '.json', 'w')); variants[-1]=_cp + '.png'; variants_nl[-1]=_cp + '.nl.png'  # release map from RAM; map_crop reloads from cache
     print('region terkunci',rows[si]['kode'],'lebar_km',round(width_km),'polity',len(masks),'cakupan',round(cov,1),flush=True)
+    _release_view(fr)
 json.dump(gate_region,open(f'{ASET}/gate-region-terkunci-blok%02d.json'%BLK,'w'),indent=1)
 CUR={'si':0,'lt':99}
 PAN_LT = {}   # si -> (dx_final, dy_final) set by choose_slot; PAN_ON toggles the pan while deciding
@@ -665,14 +669,23 @@ def pan_off(si, lt):
     if not d or not PAN_ON[0]: return 0.0, 0.0
     t0 = PNL['pan_start_s']; T = d['T']; u = min(max((lt - t0) / T, 0.0), 1.0); e = 0.5 - 0.5 * math.cos(math.pi * u)
     return d['dx'] * e, 0.0
+_VAR_LRU={}
+def _var(si, nl=False):
+    e = (variants_nl[si] if si < len(variants_nl) else None) if nl else variants[si]
+    if e is None or not isinstance(e, str): return e
+    k=(si,nl)
+    if k not in _VAR_LRU:
+        if len(_VAR_LRU)>=2: _VAR_LRU.pop(next(iter(_VAR_LRU))).close()
+        _VAR_LRU[k]=Image.open(e).convert('RGB')
+    return _VAR_LRU[k]
 def map_crop(si):
-    v = variants[si]; fr = FRAMES[si]
+    v = _var(si); fr = FRAMES[si]
     if not getattr(fr, 'wide', None): return v.resize((MW, MH), Image.LANCZOS), si
     WW, HH, p = fr.wide; sc = v.width / (MW * (1 + 2 * p))
     lt_ = 1e9 if si != CUR['si'] else CUR['lt']; dx, dy = pan_off(si, lt_)
     box = ((p * MW - dx) * sc, (p * MH - dy) * sc, (p * MW - dx + MW) * sc, (p * MH - dy + MH) * sc)
     out = v.crop([int(round(b)) for b in box]).resize((MW, MH), Image.LANCZOS)
-    nl = variants_nl[si] if si < len(variants_nl) else None
+    nl = _var(si, nl=True)
     if nl is not None and si == CUR['si'] and si in SLOT_REPORT and si in stills and FIX.get('panel_slots'):
         S = SLOT_REPORT[si]; a = ease_in(CUR['lt'], still_in(si), 0.6)
         if a > 0:
