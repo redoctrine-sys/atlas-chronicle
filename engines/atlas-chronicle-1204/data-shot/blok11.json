@@ -424,6 +424,7 @@
      ]
     ]
    ],
+   "movement": true,
    "legend": [
     "Arrow = land route"
    ],
@@ -491,6 +492,7 @@
      ]
     ]
    ],
+   "movement": true,
    "shields": [
     [
      "Baldwin",
@@ -1717,6 +1719,7 @@
      ]
     ]
    ],
+   "movement": true,
    "shields": [
     [
      "Baldwin",
@@ -1990,6 +1993,7 @@
      ]
     ]
    ],
+   "movement": true,
    "shields": [
     [
      "Baldwin",
@@ -2101,6 +2105,7 @@
      ]
     ]
    ],
+   "movement": true,
    "shields": [
     [
      "Kaloyan",

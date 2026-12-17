@@ -271,6 +271,7 @@
      ]
     ]
    ],
+   "movement": true,
    "catatan": "belum pasti: struktur route satu polyline, hanya rute Alfonso Toledo–Las Navas digambar; rute Peter (Zaragoza–Cuenca) dan Sancho (Pamplona–Soria–Toledo) belum terwakili",
    "shields": [
     [
@@ -387,6 +388,7 @@
      ]
     ]
    ],
+   "movement": true,
    "catatan": "belum pasti: celah penggembala (Puerto del Rey) perkiraan koordinat; trase jalan lain skematis"
   },
   {
@@ -537,9 +539,9 @@
   {
    "kode": "B19-08",
    "cam": [
-    1.5,
-    42.3,
-    26
+    3.0,
+    43.6,
+    24
    ],
    "act": [
     "Crown of Aragon",
@@ -609,7 +611,8 @@
      ],
      "cross"
     ]
-   ]
+   ],
+   "catatan": "cam digeser utara (17 Des): pin ARAGON/ROME + shield di paruh bawah frame supaya slot still atas bebas; sebelumnya cam [1.5,42.3,26] membuat semua slot still menimpa pin (gate: overlap 248 px, pin ARAGON 42,9 px dari still <60). Bukan artefak placeholder: ukuran still sama 560x315."
   },
   {
    "kode": "B19-09",
@@ -826,6 +829,7 @@
      ]
     ]
    ],
+   "movement": true,
    "shields": [
     [
      "Peter II",

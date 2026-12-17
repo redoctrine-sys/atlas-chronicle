@@ -215,7 +215,8 @@
       41.01
      ]
     ]
-   ]
+   ],
+   "movement": true
   },
   {
    "kode": "B8-04",
@@ -1112,7 +1113,8 @@
       41.25
      ]
     ]
-   ]
+   ],
+   "movement": true
   },
   {
    "kode": "B8-12",
@@ -1196,7 +1198,8 @@
       41.07
      ]
     ]
-   ]
+   ],
+   "movement": true
   },
   {
    "kode": "B8-14",
@@ -1373,6 +1376,7 @@
      ]
     ]
    ],
+   "movement": true,
    "card": "50,000 marks to Venice — a new bill; old ship debt settled 1203"
   },
   {
@@ -1583,6 +1587,7 @@
      ]
     ]
    ],
+   "movement": true,
    "catatan": "belum pasti: lokasi kamp Alexios III di Thrace perkiraan"
   },
   {

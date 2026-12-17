@@ -441,6 +441,7 @@
      ]
     ]
    ],
+   "movement": true,
    "shields": [
     [
      "Philip II",
@@ -810,6 +811,7 @@
      ]
     ]
    ],
+   "movement": true,
    "catatan": "belum pasti: struktur route satu polyline, hanya jepitan selatan John Poitou–Angers digambar; panah sekutu utara Flanders–Bouvines belum terwakili",
    "shields": [
     [
@@ -1492,6 +1494,7 @@
      ]
     ]
    ],
+   "movement": true,
    "shields": [
     [
      "John",
