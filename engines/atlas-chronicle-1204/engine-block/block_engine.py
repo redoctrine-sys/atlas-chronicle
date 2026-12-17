@@ -798,6 +798,8 @@ def event_boxes(si, war=True):
             x, y = screen_xy(lo, la, cam_, shift_); boxes.append((x - 10, y - 10, x + 10, y + 10))
         if s_.get('siege'):
             x, y = screen_xy(*s_.get('siege_at', ZARA), cam_, shift_); boxes.append((x - 62, y - 62, x + 62, y + 62))
+        if s_.get('contact_x'):   # contact X of a tactical battle shot without army animation (simbol_x: true), e.g. B19-06
+            x, y = screen_xy(*s_['contact_x'], cam_, shift_); boxes.append((x - 24, y - 24, x + 24, y + 24))
         if s_.get('forbid'):
             x, y = screen_xy(*s_.get('forbid_at', (12.49, 41.89)), cam_, shift_); boxes.append((x - 24, y - 24, x + 24, y + 24))
         if s_.get('route_label'):
@@ -967,6 +969,10 @@ for i in _times:
             if lt>3.4:  # X kontak saat fell
                 r=17; d.line([zx-r,zy-r,zx+r,zy+r],fill=(200,25,35,255),width=8)
                 d.line([zx-r,zy+r,zx+r,zy-r],fill=(200,25,35,255),width=8)
+        if s.get('contact_x') and lt>3.4:   # same X as the siege contact: tactical battle shot with no animated army (shot plan simbol_x)
+            cx_,cy_=screen_xy(*s['contact_x'],cam,shift); r=17
+            d.line([cx_-r,cy_-r,cx_+r,cy_+r],fill=(200,25,35,255),width=8)
+            d.line([cx_-r,cy_+r,cx_+r,cy_-r],fill=(200,25,35,255),width=8)
         if s.get('forbid'):
             rx,ry=screen_xy(*s.get('forbid_at',(12.49,41.89)),cam,shift)
             if lt>5.5:

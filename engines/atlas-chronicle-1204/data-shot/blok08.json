@@ -467,7 +467,6 @@
     0.4
    ],
    "level": "war",
-   "panel": "still",
    "caption": "Innocent had forbidden attacks on Christians",
    "act": [
     "Republic of Venice",
@@ -1162,9 +1161,9 @@
   {
    "kode": "B8-13",
    "cam": [
-    28.5,
-    41.08,
-    10
+    28.62,
+    41.05,
+    2.4
    ],
    "panel": "still",
    "caption": "A Venetian wine merchant smuggles a Greek family out",
