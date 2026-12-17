@@ -6,7 +6,7 @@ description: >
   jalankan --gate, bandingkan frame dengan acuan. Pakai saat diminta memproduksi atau mengulang
   prolog/blok episode map-timeline 1204. Bukan untuk mengubah gaya peta atau aturan visual:
   aturan ada di dokumen aturan dan config, bukan di skill ini.
-status: draf 2026-12-17, dasar engine-gatefix 0cbd9a1
+status: draf 2026-12-17, dasar engine-gatefix 0cbd9a1; bagian war TODO belum dites
 ---
 
 # atlas-chronicle-engine-muse (draf)
@@ -138,34 +138,70 @@ python tools/compare_frames.py <ref-block01 dir> <OUT>
 - Fullscreen 6–10 detik; kuota event besar 12/episode terpisah dari jeda fase;
   selama war map sampai kontak tidak ada fullscreen/still (lihat bagian war di bawah).
 
-## 6. War map — TEMPAT KOSONG, BELUM DIISI
+## 6. War map — TODO, DRAF BELUM DITES
 
-> **BELUM TERSEDIA.** Drawer war Claude Code belum di-push ke branch engine ini dan masih
-> dirender/diuji di sisi Claude Code. Skill ini sengaja tidak menulis cara render war supaya
-> agent Muse tidak mengarang jalur sendiri yang hasilnya beda.
->
-> Yang sudah ada dan boleh dipakai sebagai data: 22 shot war di data-shot Blok 2–21
-> (`level: "war"` + blok `war`: site, blocks pasukan, arcs kepungan, labels, contact;
-> posisi persis bersifat skematis, `schematic: true`) dan acuan gaya
-> `review-image/map-regen-1204-v18-hybrid/war_hybrid_still.png`.
->
-> Aturan yang sudah dikunci Skipper dan akan berlaku begitu drawer masuk: war <150 km,
-> terrain Terrarium tanpa wash wilayah, blok pasukan kecil rata sumbu (1 blok = 1 kompi),
-> perisai+nama pemimpin dekat formasi, tanda kontak X, hanya jalan/sungai/hutan/rawa
-> bersumber; tanpa fullscreen/still dari tahap pertama sampai kontak, fullscreen hanya
-> untuk akibat sesudah kontak; data sheet perang maks 1 per pertempuran, angka hanya dari naskah.
->
-> Sampai bagian ini diisi dari commit drawer war yang ter-push: shot war dilaporkan sebagai
-> belum bisa dirender dari skill ini, bukan dirender dengan cara lain.
+> **BELUM TERSEDIA / BELUM DITES.** Drawer war Claude Code belum di-push ke branch engine
+> yang dipakai skill ini. Bagian ini draf TODO supaya tinggal diisi begitu push drawer war
+> masuk (rencana Claude Code: ke `engine-duchy-border`, sesudah blok war lolos gate penuh).
+> Sampai itu terjadi: shot war dilaporkan sebagai belum bisa dirender dari skill ini,
+> bukan dirender dengan cara lain, dan tidak ada kalimat di bagian ini yang boleh dikutip
+> sebagai "sudah jalan".
+
+Yang sudah ada dan boleh dipakai sebagai data: 22 shot war di data-shot Blok 2–21
+(`level: "war"` + blok `war`: site, blocks pasukan, arcs kepungan, labels, contact;
+posisi persis bersifat skematis, `schematic: true`) di lima pertempuran —
+Konstantinopel 1204 (B8-05–B8-10), Gaillard (B10-02–B10-05), Adrianople (B11-07–B11-13),
+Muret (B19-12–B19-14), Bouvines (B20-16–B20-17) — dan acuan gaya
+`review-image/map-regen-1204-v18-hybrid/war_hybrid_still.png` di `claude/map-collage-events`.
+
+Aturan yang sudah dikunci Skipper dan akan berlaku begitu drawer masuk: war <150 km,
+terrain Terrarium tanpa wash wilayah, blok pasukan kecil rata sumbu (1 blok = 1 kompi),
+perisai+nama pemimpin dekat formasi, tanda kontak X, hanya jalan/sungai/hutan/rawa
+bersumber; tanpa fullscreen/still dari tahap pertama sampai kontak, fullscreen hanya
+untuk akibat sesudah kontak; data sheet perang maks 1 per pertempuran, angka hanya dari naskah.
+
+### TODO perintah render war (isi sesudah drawer ter-push, lalu tes sebelum menghapus tanda TODO)
+
+```
+# TODO: samakan dengan perintah blok biasa, config blok yang memuat shot war
+cd engines/atlas-chronicle-1204/engine-block
+PYTHONUTF8=1 PYTHONHASHSEED=0 python block_engine.py configs/blokNN.json \
+  --assets <ASSETS> --gate --no-video --times 3 --out <OUT> --cache <CACHE>
+```
+
+- [ ] Catat branch + commit drawer war yang ter-push, dan apakah config/data-shot war
+      perlu field tambahan di luar blok `war` yang sudah ada.
+- [ ] Catat kebutuhan cache tile war (zoom Terrarium level war) dan waktu render dinginnya.
+- [ ] Render satu blok war penuh di Linux dari commit itu; simpan lognya.
+
+### TODO gate war
+
+- [ ] Jalankan `--gate` pada blok war; catat pelanggaran apa saja yang diperiksa gate
+      untuk shot war (blok pasukan di dalam frame, label/perisai tidak tertutup,
+      panah hanya pergerakan, still/fullscreen tidak muncul sebelum kontak, dst.)
+      — daftar ini dugaan sampai dibaca dari kode gate yang ter-push.
+- [ ] Laporkan hasil gate per shot war apa adanya; `GATES FAIL` bukan untuk ditambal
+      dari skill ini.
+
+### TODO apa yang dihitung lolos
+
+- [ ] Gate lolos seluruh shot pada blok yang dirender (exit 0, `GATES PASS`).
+- [ ] Frame war dibandingkan dengan acuan Windows yang ditetapkan Claude Code memakai
+      `tools/compare_frames.py`; target sama seperti Blok 1: selisih 0,000 / 0,000%
+      di semua frame. Acuan war belum ada sampai Claude Code menetapkannya.
+- [ ] Baru sesudah dua butir di atas terbukti di Linux, tanda TODO di bagian ini dicabut
+      dan perintahnya ditulis sebagai perintah resmi.
 
 ## Belum tercakup (jangan diklaim selesai)
 
-- War map (bagian 6 di atas).
+- War map (bagian 6 di atas, masih TODO belum dites).
 - Tahap video/audio penuh per blok (encode, loudness akhir, BGM/SFX, gabung prolog+blok):
   kode ada di engine tapi belum divalidasi end-to-end dari skill ini.
-- Batas duchy Prancis pada config Blok 1 lama masih proksi; jalur batas Cliopatria tanpa duchy
-  ada di branch `engine-duchy-border` (5f08839) dan belum digabung ke `engine-gatefix`.
-  Jangan mencampur branch tanpa perintah.
+- Batas duchy Prancis sudah DIBATALKAN (bukan lagi proksi yang menunggu perbaikan):
+  branch `engine-duchy-border` berisi batas Cliopatria biasa (tanpa duchy) plus perbaikan
+  war dari Claude Code. Branch itu belum digabung ke `engine-gatefix` yang jadi dasar
+  skill ini; jangan mencampur branch dan jangan menyentuh `engine-duchy-border`
+  tanpa perintah, selagi Claude Code masih merender blok war di sana.
 - B1-19 memakai peta dunia lama.
 
 ## Laporan akhir (satu pesan)
