@@ -209,7 +209,22 @@
        48
       ],
       "schematic": true,
-      "source": "Seine bend at Les Andelys; French siege around castle, relief by land and river Aug 1203; exact positions schematic"
+      "source": "Seine bend at Les Andelys; French siege around castle, relief by land and river Aug 1203; exact positions schematic",
+      "path": [
+       [
+        1.2,
+        49.3
+       ],
+       [
+        1.24,
+        49.29
+       ],
+       [
+        1.28,
+        49.28
+       ]
+      ],
+      "arrow": true
      },
      {
       "side": "angevin",
@@ -227,7 +242,22 @@
        48
       ],
       "schematic": true,
-      "source": "Seine bend at Les Andelys; French siege around castle, relief by land and river Aug 1203; exact positions schematic"
+      "source": "Seine bend at Les Andelys; French siege around castle, relief by land and river Aug 1203; exact positions schematic",
+      "path": [
+       [
+        1.26,
+        49.245
+       ],
+       [
+        1.3,
+        49.255
+       ],
+       [
+        1.33,
+        49.265
+       ]
+      ],
+      "arrow": true
      },
      {
       "side": "french",

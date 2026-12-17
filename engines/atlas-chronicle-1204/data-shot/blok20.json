@@ -1143,7 +1143,22 @@
        168
       ],
       "schematic": true,
-      "source": "French west of Marque bridge facing east, allies east; Ferrand north, Otto centre, Renaud south; exact positions schematic"
+      "source": "French west of Marque bridge facing east, allies east; Ferrand north, Otto centre, Renaud south; exact positions schematic",
+      "path": [
+       [
+        3.08,
+        50.58
+       ],
+       [
+        3.11,
+        50.58
+       ],
+       [
+        3.13,
+        50.58
+       ]
+      ],
+      "arrow": true
      },
      {
       "side": "flanders",
@@ -1420,7 +1435,22 @@
        92
       ],
       "schematic": true,
-      "source": "French west of Marque bridge facing east, allies east; Ferrand north, Otto centre, Renaud south; exact positions schematic"
+      "source": "French west of Marque bridge facing east, allies east; Ferrand north, Otto centre, Renaud south; exact positions schematic",
+      "path": [
+       [
+        3.23,
+        50.58
+       ],
+       [
+        3.27,
+        50.585
+       ],
+       [
+        3.3,
+        50.59
+       ]
+      ],
+      "breaks": true
      }
     ],
     "arcs": [],
