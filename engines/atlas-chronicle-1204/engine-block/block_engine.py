@@ -218,7 +218,8 @@ for i,r in enumerate(rows):
     if SHOTS[i].get('panel')=='still' and (r['still'].get('file') or SHOTS[i].get('still_from')):
         import glob as _g
         _src=SHOTS[i].get('still_from') or r['kode']   # still_from: shot has no still of its own, it re-uses (a crop of) another shot's still, e.g. B20-20 = detail of the Magna Carta still B20-19
-        _hit=sorted(_g.glob(f"{BASE}/{IN.get('still_dir','still')}/{_src}.*")) or ([f"{BASE}/{r['still']['file']}"] if r['still'].get('file') else [])
+        _ENG=os.path.dirname(os.path.abspath(__file__))   # official still layout (README 'Asset layout'): <assets>/<still_dir>/<KODE>.* first, else the copy committed next to the engine <engine-block>/<still_dir>/<KODE>.*; no symlink needed on Linux
+        _hit=sorted(_g.glob(f"{BASE}/{IN.get('still_dir','still')}/{_src}.*")) or sorted(_g.glob(f"{_ENG}/{IN.get('still_dir','still')}/{_src}.*")) or ([f"{BASE}/{r['still']['file']}"] if r['still'].get('file') else [])
         if not _hit: raise SystemExit(f"{r['kode']}: still_from {_src} but no still file in {IN.get('still_dir','still')}")
         stills[i]=Image.open(_hit[0]).convert('RGB')
         _cr=SHOTS[i].get('still_crop')   # [x0,y0,x1,y1] as fractions of the source still (detail crop)
@@ -398,7 +399,7 @@ import hashlib as _hl
 PAN_P = CFG.get('panel', {}).get('pan_margin', 0.2)
 def _cache_key(si):
     src = open(os.path.join(BASE, IN['regional_module'] if IN.get('regional_module') else 'peta/regional/render_peta_regional_uji90.py'), 'rb').read() if True else b''
-    return _hl.md5(json.dumps([SHOTS[si], shot_year(si), R.W, R.H, 'v3', PAN_P if (FIX.get('still_pan') and si in stills) else 0, bool(FIX.get('terrarium')) and not args.legacy_compat, 'terr5', 'v17draw24', LVL_RULE, _hl.md5(json.dumps(POLITY_OVERRIDE,sort_keys=True).encode()).hexdigest()], sort_keys=True, default=str).encode() + src + open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','region_v17.py'),'rb').read()+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','tactical_v17.py'),'rb').read()+(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','war_v18.py'),'rb').read() if (SHOTS[si].get('war') or shot_level(SHOTS[si])=='war') else b'')).hexdigest()[:16]
+    return _hl.md5(json.dumps([SHOTS[si], shot_year(si), R.W, R.H, 'v3', PAN_P if (FIX.get('still_pan') and si in stills) else 0, bool(FIX.get('terrarium')) and not args.legacy_compat, 'terr5', 'v17draw24', LVL_RULE, CFG.get('style',{}).get('label_visibility_rule',{}), _hl.md5(json.dumps(POLITY_OVERRIDE,sort_keys=True).encode()).hexdigest()], sort_keys=True, default=str).encode() + src + open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','region_v17.py'),'rb').read()+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','tactical_v17.py'),'rb').read()+(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','war_v18.py'),'rb').read() if (SHOTS[si].get('war') or shot_level(SHOTS[si])=='war') else b'')).hexdigest()[:16]
 _ONLY=set(filter(None,os.environ.get('ONLY_SHOTS','').split(',')))   # debug: build variants only for these shot codes (others = blank placeholders)
 for si,s in enumerate(SHOTS):
     if _ONLY and rows[si]['kode'] not in _ONLY:
@@ -434,7 +435,7 @@ for si,s in enumerate(SHOTS):
         RV.BG_DENS=CFG.get('style',{}).get('background_realms',{}).get('region_wash_dens',RV.BG_DENS)   # Ridho 2026-12-16: region map, realms without event = no wash, borders+labels stay
         _rr=CFG.get('style',{}).get('realm_rules',{}); _info.LORD_MERGE_PREFIX.clear(); _info.LORD_MERGE_PREFIX.update(_rr.get('lord_merge_prefix',{})); _info.NOT_VASSAL_PREFIX[:]=[x.lower() for x in _rr.get('not_vassal_prefix',[])]; _info.PAL.clear(); _info.PAL.update(CFG.get('style',{}).get('realm_palette',{}))   # realm names live in the episode config, not in the code
         RV.VIS[:]=[MW/float(W),MH/float(H)]
-        RV.CITY_RANK[:]=CFG.get('style',{}).get('city_priority',{}).get('rank',[]); RV.CITY_LITE[:]=CFG.get('style',{}).get('city_priority',{}).get('story_lite',[])
+        RV.CITY_RANK[:]=CFG.get('style',{}).get('city_priority',{}).get('rank',[]); RV.CITY_LITE[:]=CFG.get('style',{}).get('city_priority',{}).get('story_lite',[]); _lvr=CFG.get('style',{}).get('label_visibility_rule',{}); RV.LEADER_CITIES[:]=(_lvr.get('story_labels',[]) if _lvr.get('enabled') and 'leader_line_to_free_spot' in _lvr.get('order',[]) else [])
         from shapely.geometry import Point as _Pt, box as _bx
         _v=fr.v; _pins={p[0] for p in s.get('pins',[])}; _act=set(s.get('act',[])); _grey=set(s.get('grey',()))
         _kz=1.0/fr.k; _fx=_W0/1280.0   # render px per working px; engine px per 1280-frame px
@@ -712,7 +713,7 @@ if args.gate:
 _times=sorted(sel) if sel else range(N)
 # ---- still panel slots (fix panel_slots): deterministic, size 560x315 default, shrink stepwise, never over events
 PNL = dict(CFG.get('panel', {}))
-PNL = {**dict(w=560, h=315, x=24, margin_bottom=18, min_w=440, step_w=40, slot_margin_px=24, top_y=58, right_margin=24, mat=10,
+PNL = {**dict(w=560, h=315, x=24, margin_bottom=18, min_w=440, step_w=40, war_min_w=320, war_margin_px=12, slot_margin_px=24, top_y=58, right_margin=24, mat=10,
               slots=['left-bottom', 'right-bottom', 'left-top', 'right-top'], pan_start_s=2.4, pan_max_frac_mw=0.10, pan_max_shift_px=220, pan_min_T_s=1.0, still_in_pan_frac=0.5, still_in_s=2.4), **PNL}
 SLOT_REPORT = {}
 COMPASS = {**dict(box=[MW - 92, 8, MW - 10, 90], r=30, margin_top=0), **CFG.get('compass', {})}
@@ -754,7 +755,15 @@ def _seg_pts(pts, step=8):
         n = max(1, int(math.hypot(x1 - x0, y1 - y0) // step))
         out += [(x0 + (x1 - x0) * k / n, y0 + (y1 - y0) * k / n) for k in range(n + 1)]
     return out
-def event_boxes(si):
+def war_spec(si):
+    """army-animation spec of a shot (None when the shot has no animated platoons)"""
+    s_=SHOTS[si]
+    if shot_level(s_)!='war' or not s_.get('war'): return None
+    import mapstyle.war_anim as _WA
+    if not _WA.has_anim(s_): return None
+    if si not in WAR_ANIM: WAR_ANIM[si]=_WA.spec(s_['war'])
+    return WAR_ANIM[si]
+def event_boxes(si, war=True):
     """screen-space rects (x0,y0,x1,y1) of everything the shot draws on the map, for the settled camera and the camera when the panel appears."""
     s_ = SHOTS[si]; boxes = []
     if s_.get('world'): return boxes
@@ -781,6 +790,13 @@ def event_boxes(si):
             x, y = screen_xy(*s_.get('forbid_at', (12.49, 41.89)), cam_, shift_); boxes.append((x - 24, y - 24, x + 24, y + 24))
         if s_.get('route_label'):
             x, y = screen_xy(s_['route_label']['lon'], s_['route_label']['lat'], cam_, shift_); boxes.append((x, y, x + 190, y + 28))
+    if war and shot_level(s_)=='war' and s_.get('war'):   # baked platoon blocks (no path) are obstacles too
+        import mapstyle.war_anim as _WA
+        for cam_ in cams: boxes+=_WA.static_boxes(s_['war'],lambda lo,la,c_=cam_: screen_xy(lo,la,c_,shift_))
+    _sp=war_spec(si) if war else None
+    if _sp:   # platoons (whole path), war arrows and contact X: a still never covers the troops (Ridho 2026-12-17; slot choice avoids them like pins)
+        import mapstyle.war_anim as _WA
+        for cam_ in cams: boxes+=_WA.footprint(_sp,lambda lo,la,c_=cam_: screen_xy(lo,la,c_,shift_))
     if FIX.get('compass'): boxes.append(tuple(COMPASS['box']))
     if s_.get('data_sheet'): boxes.append(tuple(CFG.get('data_sheet',{}).get('box',[24,72,464,332])))   # war data sheet (rules 23.4): fixed top-left, obstacle for still slots
     return [b for b in boxes if b[2] > 0 and b[0] < MW and b[3] > 0 and b[1] < MH]
@@ -808,25 +824,34 @@ def choose_slot(si):
     fixed = [tuple(COMPASS['box'])] if FIX.get('compass') else []
     if SHOTS[si].get('data_sheet'): fixed.append(tuple(CFG.get('data_sheet', {}).get('box', [24, 72, 464, 332])))
     ev = [b for b in ev if b not in fixed]
+    PAN_ON[0] = False
+    try: evnw = [b for b in event_boxes(si, war=False) if b not in fixed]
+    finally: PAN_ON[0] = True
+    warb = [b for b in ev if b not in evnw]   # platoons / arrows / contact X: the still box is on screen from t=0, so it must clear them over the whole pan sweep
     baked = baked_boxes(si) if FIX.get('still_pan') else []
-    moving = ev + [b for b in baked if b[2] > 0 and b[0] < MW]
+    moving = evnw + [b for b in baked if b[2] > 0 and b[0] < MW]
     m = PNL['slot_margin_px']; mat = PNL['mat']; best = None; w = PNL['w']
     can_pan = FIX.get('still_pan') and getattr(FRAMES[si], 'wide', None)
     maxdx = min(PNL['pan_max_shift_px'], (FRAMES[si].wide[2] * MW) if can_pan else 0)
-    _passes = [(moving, False), (ev, True)]   # 1) clear baked names by pan; 2) names left under the still fade out (rules: names fade, never cut)
-    for moving, relaxed in _passes:   # strict over every size first (names must stay readable), only then relaxed at full size
+    ev = evnw
+    _passes = [(moving, False, ev, False, warb), (ev, True, ev, False, warb)]
+    if warb: _passes += [(evnw + [b for b in baked if b[2] > 0 and b[0] < MW], False, evnw, True, []), (evnw, True, evnw, True, [])]   # no free slot: the whole still panel enters after the contact X (war_delay), last resort only
+    for moving, relaxed, ev, delay, wb in _passes:   # strict over every size first (names must stay readable), only then relaxed at full size
      w = PNL['w']
-     while w >= PNL['min_w']:
+     while w >= (PNL['war_min_w'] if wb else PNL['min_w']):   # war shots may shrink further to clear the troops before the still is delayed
         h = int(round(w * 9 / 16)); cands = []
         for k, nm in enumerate(PNL['slots']):
             x, y = slot_rect(nm, w, h); Rr = (x - mat - m, y - mat - m, x + w + mat + m, y + h + mat + m)
             if _ov(Rr, fixed): continue
+            _wm = PNL['war_margin_px'] - m; Rw = (Rr[0] - _wm, Rr[1] - _wm, Rr[2] + _wm, Rr[3] + _wm)   # troops get their own (smaller) safety margin
+            if _ov(Rw, wb) > 0: continue   # troops at their unshifted position (box is on screen from t=0)
             if _ov(Rr, moving) == 0: cands.append((0, k, nm, x, y, 0.0)); continue
             if not can_pan: continue
             band = [b for b in moving if b[3] > Rr[1] and b[1] < Rr[3] and b[2] > 0 and b[0] < MW]
             if nm.startswith('left'): dx = max(0.0, Rr[2] - min(b[0] for b in band)) if band else 0.0
             else: dx = min(0.0, Rr[0] - max(b[2] for b in band)) if band else 0.0
             if abs(dx) > maxdx: continue
+            if _ov(Rw, [(b[0] + min(0.0, dx), b[1], b[2] + max(0.0, dx), b[3]) for b in wb]) > 0: continue   # troops must stay clear for every map shift 0..dx (box shows from t=0)
             sh = [(b[0] + dx, b[1], b[2] + dx, b[3]) for b in ev]
             if any(b[0] < 4 or b[2] > MW - 4 for b in sh): continue
             if _ov(Rr, [(b[0] + dx, b[1], b[2] + dx, b[3]) for b in moving]) > 0 or _ov(tuple(fixed[0]) if fixed else (0, 0, 0, 0), sh) > 0: continue
@@ -835,7 +860,7 @@ def choose_slot(si):
             _, _, nm, x, y, dx = min(cands, key=lambda c: (c[0] > 0, c[0] if c[0] > 0 else 0, c[1]))
             _Rr = (x - mat - m, y - mat - m, x + w + mat + m, y + h + mat + m)
             _fade = [b for b in baked if b[2] + dx > _Rr[0] and b[0] + dx < _Rr[2] and b[3] > _Rr[1] and b[1] < _Rr[3] and b[2] > 0 and b[0] < MW]
-            best = dict(slot=nm, w=w, h=h, x=x, y=y, overlap_px=0, pan_dx=round(dx, 1), names_faded=len(_fade)); break
+            best = dict(slot=nm, w=w, h=h, x=x, y=y, overlap_px=0, pan_dx=round(dx, 1), names_faded=len(_fade), war_delay=delay); break
         if best: break
         w -= PNL['step_w']
      if best: break
@@ -850,7 +875,11 @@ def choose_slot(si):
     SLOT_REPORT[si] = best; return best
 def still_in(si):
     d = PAN_LT.get(si)
-    return (PNL['pan_start_s'] + PNL['still_in_pan_frac'] * d['T']) if d else PNL['still_in_s']
+    t_ = (PNL['pan_start_s'] + PNL['still_in_pan_frac'] * d['T']) if d else PNL['still_in_s']
+    if SLOT_REPORT.get(si, {}).get('war_delay'):
+        import mapstyle.war_anim as _WA
+        t_ = max(t_, _WA.T0 + 3.4)   # contact X is fully drawn at T0+3.4
+    return t_
 for i in _times:
     t=i/FPS; si=shot_at(t); s=SHOTS[si]; lt=t-rows[si]['offset_lokal_dtk']; CUR['si']=si; CUR['lt']=lt
     if FIX.get('panel_slots') and si in stills and s.get('pins'): choose_slot(si)
@@ -998,7 +1027,7 @@ for i in _times:
         _pad=np.pad(_map,((1250,1250),(1250,1250),(0,0)),mode='constant',constant_values=((238,238),(229,229),(208,208)))
         _bg=Image.fromarray(_pad[1250-_dy:1250-_dy+MH,1250-_dx:1250-_dx+MW])
         frame.paste(_bg,(0,0)); d=ImageDraw.Draw(frame,'RGBA')
-    if si in stills:
+    if si in stills and not (SLOT_REPORT.get(si,{}).get('war_delay') and lt<still_in(si)):   # war_delay: whole panel waits for the contact X
         im=stills[si]; pw,ph,px,py=((lambda S:(S['w'],S['h'],S['x'],S['y']))(choose_slot(si)) if FIX.get('panel_slots') else (640,360,24,78))
         u=min(lt/rows[si]['vo']['durasi_dtk'],1); sc=1.03+0.03*u
         key=(si,int(u*20))
@@ -1012,7 +1041,9 @@ for i in _times:
         frame.paste(crop,(px,py)); d=ImageDraw.Draw(frame,'RGBA')
         cap=s.get('caption','')
         d.rectangle([px,py+ph-38,px+pw,py+ph],fill=(38,30,22,215))
-        d.text((px+14,py+ph-30),cap,font=font(17,True),fill=CREAM+(255,))
+        _cs=17
+        while _cs>11 and d.textlength(cap,font=font(_cs,True))>pw-28: _cs-=1   # caption always fits the (possibly small) still
+        d.text((px+14,py+ph-38+(38-_cs)//2-2),cap,font=font(_cs,True),fill=CREAM+(255,)) if _cs<17 else d.text((px+14,py+ph-30),cap,font=font(17,True),fill=CREAM+(255,))
         d.text((px+12,py+10),'AI generated',font=font(22,True),fill=(255,246,220,255),
                stroke_width=2,stroke_fill=(40,30,20,255))
     if s.get('card'):
@@ -1102,6 +1133,18 @@ def run_gates():
         for nm,d_ in PIN_LOG.get(k,{}).items():
             t.setdefault('pin_to_still_px',{})[nm]=d_
             if d_<GT['pin_still_min_px']: fails.append(f"{kode}: pin {nm} only {d_} px from the still (min {GT['pin_still_min_px']})")
+    for k,v in sorted(SLOT_REPORT.items()):   # still must not cover platoons / arrows / contact X while it is on screen (Ridho 2026-12-17)
+        _sp=war_spec(k)
+        if shot_level(SHOTS[k])!='war' or not SHOTS[k].get('war'): continue
+        import mapstyle.war_anim as _WA
+        _t0=still_in(k) if v.get('war_delay') else 0.0; _t1=max(_t0, _WA.T0+_WA.DUR); _c=cam_at(k,rows[k]['offset_lokal_dtk']+_t0); _dx=v.get('pan_dx',0.0); _mt=PNL['mat']
+        PAN_ON[0]=False
+        try: _fp=(_WA.footprint(_sp,lambda lo,la: screen_xy(lo,la,_c,k),_t0,_t1) if _sp else [])+_WA.static_boxes(SHOTS[k]['war'],lambda lo,la: screen_xy(lo,la,_c,k))
+        finally: PAN_ON[0]=True
+        _R=(v['x']-_mt,v['y']-_mt,v['x']+v['w']+_mt,v['y']+v['h']+_mt)
+        _o=int(_ov(_R,[(b[0]+min(0.0,_dx),b[1],b[2]+max(0.0,_dx),b[3]) for b in _fp]))
+        table.setdefault(rows[k]['kode'],{})['still_war_overlap_px']=_o
+        if _o>0: fails.append(f"{rows[k]['kode']}: still covers troops/contact by {_o} px")
     if CFG.get('style',{}).get('arrow_rule',{}).get('only_movement'):   # Ridho 2026-12-16: arrow only when the shot is a journey/movement
         for _s in SHOTS:
             _rt=([_s['route']] if _s.get('route') else [])+list(_s.get('routes',[])); _FLOW=set(CFG['style']['arrow_rule'].get('non_movement_kinds',['flow']))

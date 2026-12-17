@@ -49,3 +49,20 @@ Deviations/open (reported to Ridho): (1) examples 01/03 show a still before cont
 `mapstyle/war_anim.py` draws moving platoons per frame on top of the baked war map (Windows/Linux pixel parity: Pillow only).
 Optional data in `shot.war.blocks[]`: `path` ([[lon,lat],...] start -> final block position), `breaks` (scatters after contact), `arrow` (war arrow grows along the path, max 2 per side); `war.contact` = X position.
 Beats after 1.0 s: arrow 0-1, approach 1-3, X 3.0-3.4, arrow fade 3.4-3.9, break 3.8-5.4, hold. No `path` = static baked block, no arrow (docs 3.4). Sample: `qa/war-anim-B10-03-sample.png` (test overlay data, not official).
+
+## Asset layout (official; Ridho 2026-12-17) - where the engine looks for stills
+One layout for every block, Windows and Linux, no symlinks:
+* `<assets>/<inputs.still_dir>/<KODE>.<ext>` (e.g. `<assets>/still-blok20/B20-16.webp`), the same root as `peta/`, `vo/`, `bgm-sfx/`. Wins when present (override).
+* else the copy committed next to the engine: `engine-block/<inputs.still_dir>/<KODE>.<ext>` (repo: `engine-block/still-blok08|10|11|19|20/`). Always found, whatever `--assets` is.
+* else `<assets>/<shot_plan still.file>`.
+`still_from` (a shot re-using another shot's still) and `still_crop` resolve through the same lookup. Block 1 / prolog keep `still/<KODE>.*` in the asset root (pack layout). Muse skill: put new stills in `engine-block/still-blokNN/<KODE>.<ext>` and set `inputs.still_dir` to `still-blokNN`; do not create links.
+
+## Still panel vs war shots (Ridho/Muse 2026-12-17)
+The still box (paper mat + caption) is on screen from t=0, the picture fades in at `still_in`. In a war shot with a still the slot is chosen so the box never covers:
+the animated platoons (whole path + final position, correct rotation), the baked platoon blocks (`war.blocks` without `path`), war arrows, the contact X; plus everything non-war shots already avoid (pins, shields, routes, compass, data sheet).
+* Troops use their own safety margin `panel.war_margin_px` (12); a war shot may shrink the still down to `panel.war_min_w` (320, 16:9) before giving up; the pan that moves names away is allowed only if troops stay clear for every map shift 0..dx.
+* No clear slot at all: `war_delay` - the whole panel (box included) enters only after the contact X is complete (animation T0 + 3.4 s = 4.4 s into the shot). Last resort.
+* Gate (`gates_qa` / `--gate`): every war shot with a still must have 0 px overlap between the box (while on screen) and troops / arrows / contact X; otherwise `FAIL <shot>: still covers troops/contact by N px`. Value in `engine_report.json` -> `gates.per_shot.<shot>.still_war_overlap_px`. Stills are never moved through data (the picture belongs to its shot); long captions shrink to fit a small box.
+
+## Label rule step 2 - leader line for covered story cities (region maps)
+`style.label_visibility_rule` (`enabled`, `order` contains `leader_line_to_free_spot`, `story_labels`): a story city whose name falls under an event tag is not dropped; its dot stays, the name is placed on the nearest free spot (44-150 px, 16 directions, clear of tags, cities, region labels, frame) with one straight leader line dot -> label (`mapstyle/region_v17.py` `LEADER_CITIES`). Block 1 gate is `fail` (B1-01 Cairo/Damascus).

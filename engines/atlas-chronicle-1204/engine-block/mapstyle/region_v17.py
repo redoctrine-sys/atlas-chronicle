@@ -13,6 +13,7 @@ SMOOTH_DEG = 0.15   # cosmetic corner rounding of Cliopatria polygons (not a his
 BG_DENS = 0.26
 CITY_RANK = []   # city importance order (engine sets from config style.city_priority.rank)
 CITY_LITE = []   # story cities that may fall back to dot + name without shield
+LEADER_CITIES = []   # story cities whose label is covered by an event tag: label moves to a free spot with a leader line (Ridho 2026-12-16 label rule, step 2)
 VIS = [1.0, 1.0]   # visible share of the map canvas (engine: rail on the right, subtitle band below cover the rest)
 VASSAL_DENS = 0.35   # vassal of an event party: same colour family, below the event realm's 0.55   # background (non-event) realms: coloured, clearly below the event realms' 0.55 (Ridho 2026-12-16)
 GAIN = 0.34
@@ -73,10 +74,13 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
         city_geo.append((n, x, y, ch, b_sh, b_tx))
     if tidy:   # rule 25.13 priority: tag/shield zone > city > region label. Cities in conflict with a zone or an earlier city are not drawn; labels crossing a kept city are not drawn.
         ovb = lambda a, b: not (a[2] + 2 * S <= b[0] or b[2] + 2 * S <= a[0] or a[3] + 2 * S <= b[1] or b[3] + 2 * S <= a[1])
-        kept = []; kb_ = []
+        kept = []; kb_ = []; pend_leader = []
         rk = {n_.lower(): i for i, n_ in enumerate(CITY_RANK)}; lite = {n_.lower() for n_ in CITY_LITE}
         for g_ in sorted(city_geo, key=lambda g: (rk.get(g[0].lower(), 999), city_geo.index(g))):   # importance first, then data order
-            if any(ovb(g_[4], z) or ovb(g_[5], z) for z in avoid): dropped.append((g_[0], 'city: event zone')); continue
+            if any(ovb(g_[4], z) or ovb(g_[5], z) for z in avoid):
+                if g_[0].lower() in {n_.lower() for n_ in LEADER_CITIES}: pend_leader.append(g_)
+                else: dropped.append((g_[0], 'city: event zone'))
+                continue
             if any(ovb(g_[4], z) or ovb(g_[5], z) for z in kb_):
                 if g_[0].lower() in lite and not any(ovb(g_[5], z) for z in kb_):   # story city that lost: dot + name only, no shield
                     g_ = (g_[0], g_[1], g_[2], None, None, g_[5]); kept.append(g_); kb_.append(g_[5]); continue
@@ -87,6 +91,31 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
         for i in range(len(lab_gid)):
             if i not in keep_l and lab_gid[i] not in [lab_gid[j] for j in keep_l]: dropped.append((lab_gid[i].replace('|', ' '), 'label: crosses city or frame edge'))
         lab_paths = [lab_paths[i] for i in keep_l]; lab_boxes = [lab_boxes[i] for i in keep_l]; lab_gid = [lab_gid[i] for i in keep_l]
+    leaders = []
+    if tidy and pend_leader:   # dot stays on the city, name goes to the nearest free spot, one straight leader line dot -> label
+        grp_f = {}
+        for b, gid in zip(lab_boxes, lab_gid):
+            o = grp_f.get(gid); grp_f[gid] = b if o is None else (min(o[0], b[0]), min(o[1], b[1]), max(o[2], b[2]), max(o[3], b[3]))
+        def _hit(bx, zs): return any(ovb(bx, z) for z in zs)
+        def _seg_ok(x0, y0, x1, y1):
+            for k in range(1, 17):
+                px_, py_ = x0 + (x1 - x0) * k / 17, y0 + (y1 - y0) * k / 17
+                if any(z[0] <= px_ <= z[2] and z[1] <= py_ <= z[3] for z in avoid): return False
+            return True
+        for g_ in pend_leader:
+            n, x, y = g_[0], g_[1], g_[2]; bw = text_w(fc, n) + 16 * S; bh = 24 * S; spot = None
+            if any(ovb((x - 4 * S, y - 4 * S, x + 4 * S, y + 4 * S), z) for z in avoid): dropped.append((n, 'city: event zone')); continue   # the dot itself would sit under the tag
+            for r in (44, 66, 90, 118, 150):
+                for adeg in (-90, 90, 180, 0, -135, -45, 135, 45, -112, -68, 112, 68, 157, 23, -157, -23):
+                    a_ = math.radians(adeg); cx_, cy_ = x + r * S * math.cos(a_), y + r * S * math.sin(a_)
+                    bx = (cx_ - bw / 2, cy_ - bh / 2, cx_ + bw / 2, cy_ + bh / 2)
+                    if bx[0] < 10 * S or bx[1] < 10 * S or bx[2] > W * VIS[0] - 10 * S or bx[3] > H * VIS[1] - 10 * S: continue
+                    if _hit(bx, avoid) or _hit(bx, kb_) or _hit(bx, [l_[3] for l_ in leaders]) or _hit(bx, list(grp_f.values())) or not _seg_ok(x, y, cx_, cy_): continue
+                    if any(abs(cx_ - o[1]) < bw / 2 + 6 * S and abs(cy_ - o[2]) < bh / 2 + 6 * S for o in city_geo): continue
+                    spot = (cx_, cy_, bx); break
+                if spot: break
+            if spot: leaders.append((n, x, y, spot[2], spot[0], spot[1])); kbox(spot[2], 3 * S)
+            else: dropped.append((n, 'city: event zone'))
     for g_ in city_geo:
         if g_[4] is not None: kbox(g_[4], 3 * S)
         kbox(g_[5], 3 * S)
@@ -144,6 +173,15 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
         d.ellipse([x - 3 * S, y - 3 * S, x + 3 * S, y + 3 * S], fill=GOLD, outline=(90, 60, 20, 255), width=S)
         if b_sh is not None: sx, sy = (b_sh[0] + b_sh[2]) / 2, (b_sh[1] + b_sh[3]) / 2; shield(d, sx, sy, 13 * S, 17 * S, tuple(int(c * 0.7) for c in city_col[n]), ch)
         d.text((x + 9 * S, y), n, font=fc, fill=INK, anchor='lm', stroke_width=3 * S // 2, stroke_fill=PAPERC + (235,))
+    for n, x, y, bx, cx_, cy_ in leaders:   # leader line (under dot + name), then dot, then the name on its own paper-halo
+        hw = (bx[2] - bx[0]) / 2; hh = (bx[3] - bx[1]) / 2; t_ = min(hw / max(abs(cx_ - x), 1e-6), hh / max(abs(cy_ - y), 1e-6), 1.0)
+        ex, ey = cx_ - (cx_ - x) * t_ * 0.0, cy_   # ends inside the label (centre) as the engine's other leader lines
+        d.line([(x, y), (ex, ey)], fill=(90, 60, 20, 255), width=max(1, int(1.6 * S)))
+    for n, x, y, bx, cx_, cy_ in leaders:
+        d.ellipse([x - 3 * S, y - 3 * S, x + 3 * S, y + 3 * S], fill=GOLD, outline=(90, 60, 20, 255), width=S)
+    for n, x, y, bx, cx_, cy_ in leaders:
+        d.rounded_rectangle([bx[0] + 2 * S, bx[1] + 2 * S, bx[2] - 2 * S, bx[3] - 2 * S], radius=3 * S, fill=PAPERC + (235,), outline=(90, 60, 20, 255), width=max(1, S))
+        d.text((cx_, cy_), n, font=fc, fill=INK, anchor='mm')
     if pts is not None:
         dashed(d, pts[:-6], 11 * S, 8 * S, BLUE + (255,), 3 * S)
         a = pts[-1]; b = pts[-9]; ang = math.atan2(a[1] - b[1], a[0] - b[0]); hl = 17 * S
@@ -152,7 +190,7 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
     grp = {}
     for b, gid in zip(lab_boxes, lab_gid):
         o = grp.get(gid); grp[gid] = b if o is None else (min(o[0], b[0]), min(o[1], b[1]), max(o[2], b[2]), max(o[3], b[3]))
-    allb = list(grp.values()) + [g[4] for g in city_geo] + [g[5] for g in city_geo]
+    allb = list(grp.values()) + [g[4] for g in city_geo] + [g[5] for g in city_geo] + [l_[3] for l_ in leaders]
     ov = lambda a, b: not (a[2] <= b[0] or b[2] <= a[0] or a[3] <= b[1] or b[3] <= a[1])
     pairs = [(i, j) for i in range(len(allb)) for j in range(i + 1, len(allb)) if ov(allb[i], allb[j])]
     return dict(img=img, land=land, rel=rel, wash=wash, finish=finish, names=names, boxes=allb, overlaps=pairs, route_pts=pts, dropped=dropped)

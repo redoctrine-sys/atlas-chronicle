@@ -122,3 +122,67 @@ def draw(frame, sp, lt, to_px):
     lay = lay.resize((W, H), Image.LANCZOS)
     base = frame.convert('RGBA'); base.alpha_composite(lay)
     return base.convert(frame.mode)
+
+
+def _ppk(sp, to_px):
+    ref = sp['units'][0]['path'][-1]; a = to_px(ref[0], ref[1]); b = to_px(ref[0] + 0.02, ref[1])
+    return math.hypot(b[0] - a[0], b[1] - a[1]) / (0.02 * 111.32 * math.cos(math.radians(ref[1])))
+
+def footprint(sp, to_px, t_from=None, t_to=None):
+    """Screen rects (x0,y0,x1,y1) the army layer can cover, for still-slot choice and the overlap gate.
+    t_from/t_to None = whole animation (every platoon along its whole path, arrows, contact X).
+    Given (lt seconds since shot start): only what is on screen in that window: platoons at their moving position, arrows while visible, X once it appears."""
+    out = []; ppk = _ppk(sp, to_px)
+    win = None if t_from is None else (t_from - T0, (t_to if t_to is not None else t_from) - T0)
+    ts = None if win is None else [win[0] + (win[1] - win[0]) * k / 8 for k in range(9)]
+    def _rect(u, P, prog, extra):
+        pos, _ = _sample(P, prog); ang = _tangent(P, min(max(prog, 0.0), 0.999)) + math.pi / 2
+        w = _ease((prog - 0.8) / 0.2); dA = ((u['rot'] - ang + math.pi / 2) % math.pi) - math.pi / 2
+        ang = ang + dA * w if prog > 0 else u['rot']
+        pts = _poly_sq(pos[0], pos[1], u['len_km'] * ppk, u['thick_km'] * ppk, ang)
+        return (min(p[0] for p in pts) - 4 - extra, min(p[1] for p in pts) - 4 - extra, max(p[0] for p in pts) + 4 + extra, max(p[1] for p in pts) + 4 + extra)
+    for u in sp['units']:
+        P = np.array([to_px(lo, la) for lo, la in u['path']], float)
+        t0 = 1.0 + 0.07 * u['k']
+        if ts is None:
+            n = max(4, int(np.hypot(*np.diff(P, axis=0).T).sum() / 12))
+            for k in range(n + 1): out.append(_rect(u, P, k / n, 60 if (u['breaks'] and k == n) else 0))
+        else:
+            for t in ts:
+                tt = min(max(t, 0.0), DUR); prog = _ease((tt - t0) / (3.0 - t0))
+                out.append(_rect(u, P, prog, 60 if (u['breaks'] and tt >= 3.8) else 0))
+    for ar in sp['arrows']:
+        P = np.array([to_px(lo, la) for lo, la in ar['path']], float)
+        if ts is not None and not any(min(max(t, 0.0), DUR) < 3.7 for t in ts): continue
+        n = max(2, int(np.hypot(*np.diff(P, axis=0).T).sum() / 12))
+        for k in range(n + 1):
+            pos, _ = _sample(P, k / n); out.append((pos[0] - 20, pos[1] - 20, pos[0] + 20, pos[1] + 20))
+    if sp['contact'] and (ts is None or any(min(max(t, 0.0), DUR) >= 3.0 for t in ts)):
+        x, y = to_px(*sp['contact']); out.append((x - 24, y - 24, x + 24, y + 24))
+    return out
+
+
+def static_boxes(war, to_px, pad=6):
+    """Screen rects of the BAKED platoon blocks (those without 'path', drawn by war_v18 into the map) so a still avoids them too.
+    Same geometry as war_v18: absolute schema = lon/lat centre + angle_deg (ring_km > 0: on a ring around the site), old schema = deg on a ring around the site."""
+    blocks = [b for b in (war or {}).get('blocks', []) if not b.get('path')]
+    if not blocks: return []
+    site = war.get('site'); sp_ = to_px(site['lon'], site['lat']) if site else None
+    out = []
+    for b in blocks:
+        if 'lon' in b:
+            ref = (b['lon'], b['lat'])
+        elif site: ref = (site['lon'], site['lat'])
+        else: continue
+        a0 = to_px(ref[0], ref[1]); a1 = to_px(ref[0] + 0.02, ref[1])
+        ppk = math.hypot(a1[0] - a0[0], a1[1] - a0[1]) / (0.02 * 111.32 * math.cos(math.radians(ref[1])))
+        L, T = b['len_km'] * ppk, b['thick_km'] * ppk
+        if 'lon' in b and not b.get('ring_km', 0) > 0:
+            cx, cy = a0; rot = math.radians(b.get('angle_deg', 0))
+        elif sp_:
+            a = math.radians(b.get('angle_deg', b.get('deg', 0))); r = max(b['ring_km'] * ppk, 36 + T / 2)
+            cx, cy = sp_[0] + r * math.cos(a), sp_[1] + r * math.sin(a); rot = a + math.pi / 2
+        else: continue
+        pts = _poly_sq(cx, cy, L, T, rot)
+        out.append((min(p[0] for p in pts) - pad, min(p[1] for p in pts) - pad, max(p[0] for p in pts) + pad, max(p[1] for p in pts) + pad))
+    return out

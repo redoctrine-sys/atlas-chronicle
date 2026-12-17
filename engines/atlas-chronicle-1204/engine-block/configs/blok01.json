@@ -527,8 +527,8 @@
     "Antioch",
     "Jerusalem"
    ],
-   "gate": "warn",
-   "note": "Ridho 2026-12-16: a city/region label that is cut or covered (by the still, an event tag, the frame) is fixed first by moving the camera, second by a leader line to a label placed in free space. Gate is warn-only while B1-01 (Cairo, Damascus lost under the JERUSALEM tag) is frozen for the Muse test; switch to fail when B1-01 is fixed. Leader-line drawing for city labels is not implemented yet: until then only the camera option can clear the warning."
+   "gate": "fail",
+   "note": "Ridho 2026-12-17: leader-line drawing for city labels is implemented (region_v17 LEADER_CITIES); Cairo/Damascus lost under the JERUSALEM tag in B1-01 now get a free-spot label + leader line, so the gate is fail. Ridho 2026-12-16: a city/region label that is cut or covered (by the still, an event tag, the frame) is fixed first by moving the camera, second by a leader line to a label placed in free space. Gate is warn-only while B1-01 (Cairo, Damascus lost under the JERUSALEM tag) is frozen for the Muse test; switch to fail when B1-01 is fixed. Leader-line drawing for city labels is not implemented yet: until then only the camera option can clear the warning."
   },
   "realm_palette": {
    "kingdom of france": [
