@@ -341,7 +341,14 @@ _pof=CFG.get('style',{}).get('polity_override_file')
 if _pof: POLITY_OVERRIDE+=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),_pof),encoding='utf8'))
 def shot_year(si):
     import re as _re
-    return CFG['block'].get('snapshot_year') or int(_re.search(r'\d{4}', rows[si]['tahun_layar']).group(0))
+    if CFG['block'].get('snapshot_year'): return CFG['block']['snapshot_year']
+    for j in range(si, -1, -1):   # tahun_layar without a 4-digit year ('TODAY', '12th c.'): use the nearest earlier shot's year, else the next dated shot, else 1200
+        m_ = _re.search(r'\d{4}', rows[j]['tahun_layar'])
+        if m_: return int(m_.group(0))
+    for j in range(si + 1, len(rows)):
+        m_ = _re.search(r'\d{4}', rows[j]['tahun_layar'])
+        if m_: return int(m_.group(0))
+    return 1200
 PALETTE=[tuple(c) for c in ST['hash_palette']]
 def polity_col(name):
     if name in SPEC: return SPEC[name]
