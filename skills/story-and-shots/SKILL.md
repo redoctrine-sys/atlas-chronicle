@@ -186,3 +186,24 @@ continue the same rule set whose items 1–3 live in video-creator §3,
   registered (`../character-consistency/`) before the first generation, not
   after the third reshoot.
 - **Momen manusia + callback (sesi referensi 2026-12-15, Epic History First Crusade):** anekdot pribadi tanpa foto arsip divisualkan panel still + caption nama/tahun melayang di atas peta yang tetap hidup, 8–16 dtk, bukan peta saja dan bukan fullscreen lama. Tokoh yang kembali sesudah absen ditandai perisai/kartu yang sama tampil lagi + pin lama menyala; kata jembatan saja tidak cukup. Bukti: `produksi-1204/referensi-delivery-visual-20261215.md`.
+
+## Credit dan manifest sumber (wajib tiap episode)
+
+- **Manifest kredit wajib ada sebelum render final.** Tiap episode punya
+  `credits-manifest.json` (skema `credits-manifest/1`, format di
+  `engines/atlas-chronicle-1204/credits-manifest.README.md`) di folder episode:
+  per aset terpakai — id, jenis, nama, sumber, lisensi, teks atribusi wajib
+  persis, dipakai di mana, status kejelasan lisensi.
+- **Aset tanpa sumber = gate gagal.** Aset terpakai yang tidak ada di manifest,
+  atau statusnya `belum-jelas`, menahan render final dan publikasi (cek gate
+  dipasang Code di engine; render pratinjau cukup peringatan).
+- **Lisensi tidak jelas ditandai `belum-jelas`, tidak ditebak.** Verifikasi dari
+  sumber resmi lisensi (halaman ketentuan penyedia/dataset), catat buktinya di
+  `catatan`, baru ubah status jadi `jelas`.
+- **Atribusi tampil dua tempat:** kartu kredit penutup episode dan blok
+  atribusi di deskripsi video, teks persis dari manifest. Musik CC BY per trek,
+  data peta/DEM/font per entri. Pengungkapan "Altered or synthetic content"
+  wajib saat upload bila ada still/VO AI; still AI juga berlabel badge kecil.
+- **Aset baru = entri baru saat itu juga.** Menambah trek, still dari sumber
+  baru, dataset, font, atau SFX pustaka tanpa entri manifest membuat plan
+  belum lengkap, sama seperti beat wilayah tanpa wash.
