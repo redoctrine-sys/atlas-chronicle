@@ -64,7 +64,7 @@ def render_war(v, clio, war, seeds=None, avoid=(), grey=()):
             fill = tuple(b['color']); edge = dark(fill); sides.setdefault(b['side'], (fill, edge))
             cols = max(3, int(round(b['len_km'] / 0.35))); rows = max(1, int(round(b['thick_km'] / 0.35)))
             if b.get('ring_km', 0) > 0:
-                a = math.radians(b.get('angle_deg', 0)); r = b['ring_km'] * kmpx; bx_, by_ = gx + r * math.cos(a), gy + r * math.sin(a); rot = a + math.pi / 2
+                a = math.radians(b.get('angle_deg', 0)); r = max(b['ring_km'] * kmpx, F(36) + b['thick_km'] * kmpx / 2); bx_, by_ = gx + r * math.cos(a), gy + r * math.sin(a); rot = a + math.pi / 2
             else:
                 bx_, by_ = P(b['lon'], b['lat']); rot = math.radians(b.get('angle_deg', 0))
             blocks.append((bx_, by_, b['len_km'] * kmpx, b['thick_km'] * kmpx, rot, fill, edge, cols, rows, b['side']))
@@ -82,15 +82,28 @@ def render_war(v, clio, war, seeds=None, avoid=(), grey=()):
     def lbl_box(x, y, t, sz, tr, bold=True):
         f = font(sz * S, bold=bold); lines = t.split('\n'); w_ = max(text_w(f, l, tr * S) for l in lines); h_ = sz * S * 1.12 * len(lines)
         return (x - w_ / 2, y - h_ / 2, x + w_ / 2, y + h_ / 2)
-    dropped = []; placed_b = []
+    dropped = []; placed_b = []; leaders = []
+    block_boxes = [(min(p[0] for p in rot_rect(b[0], b[1], b[2], b[3], b[4])), min(p[1] for p in rot_rect(b[0], b[1], b[2], b[3], b[4])), max(p[0] for p in rot_rect(b[0], b[1], b[2], b[3], b[4])), max(p[1] for p in rot_rect(b[0], b[1], b[2], b[3], b[4]))) for b in blocks]
+    if site: block_boxes.append((gx - F(36), gy - F(36), gx + F(36), gy + F(36)))
     for lb in war.get('labels', []):
         x, y = (P(lb['lon'], lb['lat']) if 'lon' in lb else (gx, gy)); x += lb.get('dx_km', 0) * kmpx; y += lb.get('dy_km', 0) * kmpx
         if 'italic' not in lb: lb = dict(lb, italic=not lb['text'].isupper())
         sz, tr, bold = lb.get('size', 17), lb.get('track', 0), lb.get('bold', not lb.get('italic', False))
         bx_ = lbl_box(x, y, lb['text'], sz, tr, bold)
+        if site and not (bx_[2] < gx - F(36) or bx_[0] > gx + F(36) or bx_[3] < gy - F(36) or bx_[1] > gy + F(36)):   # label must not sit under the castle icon: slide it clear of the icon (below, or above if it was above)
+            hh = bx_[3] - bx_[1]; y = gy + F(38) + hh / 2 if y >= gy else gy - F(38) - hh / 2; bx_ = lbl_box(x, y, lb['text'], sz, tr, bold)
         if not (20 < x < W - 20 and 20 < y < H - 20): dropped.append((lb['text'], 'outside frame')); continue
-        if any(not (bx_[2] + 4 * S <= q[0] or q[2] + 4 * S <= bx_[0] or bx_[3] + 3 * S <= q[1] or q[3] + 3 * S <= bx_[1]) for q in list(avoid) + placed_b):
-            dropped.append((lb['text'], 'avoid zone / overlaps label')); continue
+        hit = lambda bb: any(not (bb[2] + 4 * S <= q[0] or q[2] + 4 * S <= bb[0] or bb[3] + 3 * S <= q[1] or q[3] + 3 * S <= bb[1]) for q in list(avoid) + placed_b + block_boxes)
+        ax0, ay0 = x, y
+        if hit(bx_):   # collision: slide the label outward (8 directions, growing radius) and tie it to its anchor with a leader line
+            found = None
+            for rr in (F(34), F(58), F(86), F(120)):
+                for ang in range(0, 360, 45):
+                    cx_, cy_ = ax0 + rr * math.cos(math.radians(ang)), ay0 + rr * math.sin(math.radians(ang)); bb = lbl_box(cx_, cy_, lb['text'], sz, tr, bold)
+                    if 20 < cx_ < W - 20 and 20 < cy_ < H - 20 and not hit(bb): found = (cx_, cy_, bb); break
+                if found: break
+            if not found: dropped.append((lb['text'], 'avoid zone / overlaps label')); continue
+            x, y, bx_ = found; leaders.append((ax0, ay0, x, y, bx_))
         placed_b.append(bx_); labels.append((lb, x, y, sz, tr, bold)); keep_rect(bx_, F(10))
     for t in war.get('towns', []):
         x, y = P(t['lon'], t['lat']); keep_rect((x - F(40), y - F(30), x + F(40), y + F(30)), 0)
@@ -182,6 +195,8 @@ def render_war(v, clio, war, seeds=None, avoid=(), grey=()):
         ax_, ay_ = P(a['lon'], a['lat']) if 'lon' in a else (gx, gy)
         if 'color' in a: edge = dark(tuple(a['color']))
         dashed(d, np.stack([ax_ + r * np.cos(ang), ay_ + r * np.sin(ang)], 1), a.get('dash', 12) * S, a.get('gap', 7) * S, edge + (255,), int(a.get('w', 3) * S))
+    for ax_, ay_, lx_, ly_, bb in leaders:   # leader: anchor dot + thin line to the nearest edge of the moved label
+        ex_, ey_ = min(max(ax_, bb[0]), bb[2]), min(max(ay_, bb[1]), bb[3]); d.line([(ax_, ay_), (ex_, ey_)], fill=(70, 60, 50, 230), width=max(1, int(1.3 * S))); d.ellipse([ax_ - F(2.5), ay_ - F(2.5), ax_ + F(2.5), ay_ + F(2.5)], fill=(70, 60, 50, 255))
     for b in blocks: draw_block(d, b[0], b[1], b[2], b[3], b[4], b[5] + (255,), b[6] + (255,), b[7], b[8], S)
     if site: castle_icon(d, gx, gy, F(30), MAROON, big=True)
     lay = shadow_pass(lay, blur=3, off=(3, 4), alpha=70)

@@ -206,7 +206,8 @@ def draw_route(d,pts,cam,shift,prog,color,dashed=False,width=7):
     return seg[-1] if seg else None
 
 RAIL=CFG['rail']
-REL_NAMES=RAIL['names'] if RAIL.get('names') else [ (sh.get('caption') or (sh['pins'][0][0].title() if sh.get('pins') else rows[i]['tahun_layar'])) for i,sh in enumerate(SHOTS)]
+_auto_rel=[ (sh.get('caption') or (sh['pins'][0][0].title() if sh.get('pins') else rows[i]['tahun_layar'])) for i,sh in enumerate(SHOTS)]
+REL_NAMES=(list(RAIL['names'])+_auto_rel[len(RAIL['names']):]) if RAIL.get('names') else _auto_rel   # configured rail names cover the first N shots; the rest fall back to caption/pin/year (no IndexError)
 stills={}; PANEL_CACHE={}
 for i,r in enumerate(rows):
     if SHOTS[i].get('panel')=='still' and r['still'].get('file'):
@@ -667,6 +668,7 @@ def map_crop(si):
                 out = Image.composite(nlc, out, msk)
     return out, si
 def _xy(fr,lon,lat):
+    if fr is None: return -1e6,-1e6   # ONLY_SHOTS debug build: shot not built, its pins/shields fall outside any frame
     x,y=fr.p1(lon,lat); w=getattr(fr,'wide',None)
     if w: WW,HH,p=w; return x/WW*MW*(1+2*p)-p*MW, y/HH*MH*(1+2*p)-p*MH
     return x/R.W*MW,y/R.H*MH
