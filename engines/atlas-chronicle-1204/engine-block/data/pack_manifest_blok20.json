@@ -1,0 +1,13 @@
+{
+ "what": "sha256 of the real Block 20 stills (paket-1204, commit 380ed20), copied to engine-block/still-blok20/ for the war-map test; same manifest shape as pack_manifest_blok10.json, still section only (VO/BGM-SFX not included); B20-20 has no separate still by design (shot plan: crop detail of B20-19 still) - not included, not fabricated",
+ "still": {
+  "B20-03.webp": "dc81e60559d19e51e9eadfa42cb828864aa7250ff9639ba5800e2f9d1a2a1bd5",
+  "B20-04.webp": "dc7cca6c00d6b3b042fd1aebb3fe93afb4c07e485cc68b51adae30e18646bd96",
+  "B20-05.png": "8f75096f3a558ba7b9ed21da487ab466fd893e10fde1c3b08f8203e20a27df7c",
+  "B20-07.png": "ccd88048b867cb2b7bda66aab383685ea1f2b5e2de99cb7eb6f2b926aa465f67",
+  "B20-09.webp": "e437e935e1a04a4abe1efe2377a7e4e0aed0b9de8eda13febd0ba7343ab84e6d",
+  "B20-16.webp": "668dba96c18deb461b1cb5e90cb1fef16b92c09627d6b17f7b75af327e326804",
+  "B20-19.png": "d16913396d73fb72e8e3ad95d7823113e56e859cef78b60caf15946f341ca5ba",
+  "B20-21.webp": "d7fe77df6277abffb1816b826a4660277d464908b3e3352cd3c2c72fd6a96ba2"
+ }
+}

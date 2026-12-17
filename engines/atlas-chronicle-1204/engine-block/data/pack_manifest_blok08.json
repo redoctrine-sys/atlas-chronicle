@@ -1,0 +1,11 @@
+{
+ "what": "sha256 of the real Block 8 stills (paket-1204, commit 380ed20), copied to engine-block/still-blok08/ for the war-map test; same manifest shape as pack_manifest_blok10.json, still section only (VO/BGM-SFX not included)",
+ "still": {
+  "B8-06.png": "d2b3e6c1a0ac0d59342acf1387d574674828f48132ba1b243e0ffbc58006a648",
+  "B8-07.png": "e472e20fd47ab5ba278727d718787dde769a0f529031b0825880a2512b31d42f",
+  "B8-08.png": "1deafdc1095ad29aef80a9cccc42fd5a2c4ad8a37f12b5a499cd3f2430e6d7cb",
+  "B8-13.png": "61a799ea135ed24ab953842efd90f2997cd378bd40499345068a633ab17f460a",
+  "B8-15.webp": "c0a29a57add906a49cbf2681974bb816500c46d920d26d1e48cc53f76210d69c",
+  "B8-23.png": "672ffeb9e59afb01be499ef0dcdb09714d0c2bbe328ac603a6d38757f284ac4a"
+ }
+}

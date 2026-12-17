@@ -1,0 +1,13 @@
+{
+ "what": "sha256 of the real Block 11 stills (paket-1204, commit 380ed20), copied to engine-block/still-blok11/ for the war-map test; same manifest shape as pack_manifest_blok10.json, still section only (VO/BGM-SFX not included)",
+ "still": {
+  "B11-02.webp": "7baef1e2f9e07506f1aa4fb667102adc214ca74d8b5d5fcf081b279ec9471840",
+  "B11-03.webp": "c8124d7457884b5131dced633c84647c21975a71525f55baa32049cd4956aff7",
+  "B11-07.png": "fe467839d8969392aa91d8b10658ff1cfb80a2a079c8130a01cd747b762cfe5a",
+  "B11-10.webp": "dd1fe668381a73b82f7a5db2f0af428512f9eedab3e855301ba4a1e8d5f7ca9a",
+  "B11-13.png": "6adf0d96bc429c0e3cc4abcbc450d0b40a43adfa32768705efe14700225dcacb",
+  "B11-16.png": "b405c4774d12d28965cdf671dda466bc129f537f3f1ff8293277162798703910",
+  "B11-17.jpg": "b8f616d44a5a383e72cca49698e3dab785dbd96e99b66ccc4c6710b8dda5ee94",
+  "B11-19.png": "97de8f162a1a36c520b80c1b06128b5524ac329211524c96d1e38cf0d6d0220a"
+ }
+}
