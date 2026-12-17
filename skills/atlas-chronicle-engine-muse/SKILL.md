@@ -147,9 +147,14 @@ python tools/compare_frames.py <ref-block01 dir> <OUT>
 > Blok 8, 11, 19, dan 20 lolos gate, DAN satu blok war dirender di Linux dari commit itu
 > lalu dibandingkan dengan acuan Windows. Sampai itu terjadi tidak ada kalimat di bagian
 > ini yang boleh dikutip sebagai "sudah jalan" di Linux.
-> Status gate yang diketahui saat ditulis: Blok 10 PASS (catatan commit ea58d8b);
-> Blok 11/19/20/8 FAIL panah tanpa `movement: true` — data diperbaiki di
-> `engine-prolog-config` `b450595`, rerun gate oleh Claude Code belum dilaporkan.
+> Status gate: Blok 10 PASS; Blok 8, 11, 19 PASS sesudah data `b450595`
+> (dinyatakan Claude Code 2026-12-17), Blok 20 masih dirender saat itu.
+> Branch gabungan resmi: `engine-war` `4c3a535` (drawer + gatefix SMCP={} +
+> data b450595 + config blok08/10/11/19/20); data resmi = `data-shot/`.
+> Tes Linux pertama (2026-12-17, dari 4c3a535): Blok 10 render `--gate` dingin
+> ±21 menit, **GATES PASS** seluruh 17 shot, 18 frame sampel. Banding frame
+> BELUM bisa: acuan Windows Blok 10 belum ada di repo (hanya ref-block01) —
+> paritas piksel war belum terbukti sampai Claude Code menetapkan acuan.
 
 ### Cara kerja drawer (dari kode)
 
