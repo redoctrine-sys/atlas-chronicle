@@ -6,7 +6,7 @@ description: >
   jalankan --gate, bandingkan frame dengan acuan. Pakai saat diminta memproduksi atau mengulang
   prolog/blok episode map-timeline 1204. Bukan untuk mengubah gaya peta atau aturan visual:
   aturan ada di dokumen aturan dan config, bukan di skill ini.
-status: draf 2026-12-17, dasar engine-gatefix 0cbd9a1; bagian war TODO belum dites
+status: draf 2026-12-17, dasar engine-gatefix 0cbd9a1; bagian war diisi dari drawer ea58d8b, BELUM DITES
 ---
 
 # atlas-chronicle-engine-muse (draf)
@@ -138,65 +138,131 @@ python tools/compare_frames.py <ref-block01 dir> <OUT>
 - Fullscreen 6–10 detik; kuota event besar 12/episode terpisah dari jeda fase;
   selama war map sampai kontak tidak ada fullscreen/still (lihat bagian war di bawah).
 
-## 6. War map — TODO, DRAF BELUM DITES
+## 6. War map — DIISI DARI KODE ea58d8b, BELUM DITES
 
-> **BELUM TERSEDIA / BELUM DITES.** Drawer war Claude Code belum di-push ke branch engine
-> yang dipakai skill ini. Bagian ini draf TODO supaya tinggal diisi begitu push drawer war
-> masuk (rencana Claude Code: ke `engine-duchy-border`, sesudah blok war lolos gate penuh).
-> Sampai itu terjadi: shot war dilaporkan sebagai belum bisa dirender dari skill ini,
-> bukan dirender dengan cara lain, dan tidak ada kalimat di bagian ini yang boleh dikutip
-> sebagai "sudah jalan".
+> **BELUM DITES.** Bagian ini ditulis 2026-12-17 dari membaca kode drawer war Claude Code
+> di branch `engine-duchy-border` commit `ea58d8b`
+> (`engines/atlas-chronicle-1204/engine-block/mapstyle/war_v18.py` + `block_engine.py`),
+> atas keputusan Skipper. Tanda "belum dites" dicabut hanya sesudah Claude Code menyatakan
+> Blok 8, 11, 19, dan 20 lolos gate, DAN satu blok war dirender di Linux dari commit itu
+> lalu dibandingkan dengan acuan Windows. Sampai itu terjadi tidak ada kalimat di bagian
+> ini yang boleh dikutip sebagai "sudah jalan" di Linux.
+> Status gate yang diketahui saat ditulis: Blok 10 PASS (catatan commit ea58d8b);
+> Blok 11/19/20/8 FAIL panah tanpa `movement: true` — data diperbaiki di
+> `engine-prolog-config` `b450595`, rerun gate oleh Claude Code belum dilaporkan.
 
-Yang sudah ada dan boleh dipakai sebagai data: 22 shot war di data-shot Blok 2–21
-(`level: "war"` + blok `war`: site, blocks pasukan, arcs kepungan, labels, contact;
-posisi persis bersifat skematis, `schematic: true`) di lima pertempuran —
-Konstantinopel 1204 (B8-05–B8-10), Gaillard (B10-02–B10-05), Adrianople (B11-07–B11-13),
-Muret (B19-12–B19-14), Bouvines (B20-16–B20-17) — dan acuan gaya
-`review-image/map-regen-1204-v18-hybrid/war_hybrid_still.png` di `claude/map-collage-events`.
+### Cara kerja drawer (dari kode)
 
-Aturan yang sudah dikunci Skipper dan akan berlaku begitu drawer masuk: war <150 km,
-terrain Terrarium tanpa wash wilayah, blok pasukan kecil rata sumbu (1 blok = 1 kompi),
-perisai+nama pemimpin dekat formasi, tanda kontak X, hanya jalan/sungai/hutan/rawa
-bersumber; tanpa fullscreen/still dari tahap pertama sampai kontak, fullscreen hanya
-untuk akibat sesudah kontak; data sheet perang maks 1 per pertempuran, angka hanya dari naskah.
+- Tidak ada perintah war terpisah. Shot menjadi war dari lebar pandang
+  (`shot_level`: lebar <150 km = war, atau `level: "war"` di data) dan `block_engine.py`
+  memanggil `mapstyle.war_v18.render_war(...)` untuk shot itu, digerakkan blok `war`
+  di data-shot. Engine menambahkan di luar drawer: kartu tanggal, legenda, skala, frame,
+  kompas, pin/tag, perisai, panah pergerakan.
+- Skema `shot['war']` yang dibaca drawer (panjang km, sudut derajat, 0 = timur):
+  `site {lon,lat}` (pusat + ikon kastil; tanpa site = shot war terrain-saja),
+  `rivers` (nama sungai Natural Earth; kosong = semua sungai yang melintasi frame),
+  `towns [{lon,lat,houses,church}]`, `bridge {lon,lat,fort}`,
+  `sides {id:{fill,edge}}`, `blocks` pasukan, `arcs` garis kepungan
+  `[{r_km,from,to,side,dash,gap,w,label}]`, `labels [{text,dx_km,dy_km,size,...}]`
+  relatif ke site. Blok pasukan dua skema diterima: ring lama
+  `{side,ring_km,deg,len_km,thick_km,cols,rows}` dan skema absolut data Muse
+  `{side,lon,lat,angle_deg,len_km,thick_km,ring_km,...}` (`ring_km > 0` = ring garnisun
+  mengelilingi site; ea58d8b: ring tidak menimpa ikon kastil, label bergeser bebas
+  dengan leader line).
+- Gaya: basis DEM Terrarium beige relief dilemahkan (`mapstyle/calib_war.json`),
+  tanpa wash wilayah, batas sepia putus-putus, sungai valley-snapped, simbol tinta
+  (bukit/gunung, hachure, stipple, rumpun pohon, rumah/gereja), blok pasukan grid
+  kotak kecil, label halo. Acuan gaya v18-hybrid
+  `review-image/map-regen-1204-v18-hybrid/war_hybrid_still.png`.
+- 22 shot war di lima pertempuran: Konstantinopel 1204 (B8-05–B8-10),
+  Gaillard (B10-02–B10-05), Adrianople (B11-07–B11-13), Muret (B19-12–B19-14),
+  Bouvines (B20-16–B20-17); posisi persis skematis (`schematic: true`).
+- Aturan terkunci Skipper: tanpa fullscreen/still dari tahap pertama sampai kontak,
+  fullscreen hanya akibat sesudah kontak; data sheet perang maks 1 per pertempuran,
+  angka hanya dari naskah; 1 blok = 1 kompi, perisai+nama pemimpin dekat formasi,
+  tanda kontak X, hanya jalan/sungai/hutan/rawa bersumber.
 
-### TODO perintah render war (isi sesudah drawer ter-push, lalu tes sebelum menghapus tanda TODO)
+### Perintah render blok berisi war (belum dites di Linux)
+
+Sama dengan perintah blok biasa, tetapi dari branch drawer, bukan `engine-gatefix`:
 
 ```
-# TODO: samakan dengan perintah blok biasa, config blok yang memuat shot war
-cd engines/atlas-chronicle-1204/engine-block
+git worktree add <dir> ea58d8b   # branch engine-duchy-border
+cd <dir>/engines/atlas-chronicle-1204/engine-block
 PYTHONUTF8=1 PYTHONHASHSEED=0 python block_engine.py configs/blokNN.json \
   --assets <ASSETS> --gate --no-video --times 3 --out <OUT> --cache <CACHE>
 ```
 
-- [ ] Catat branch + commit drawer war yang ter-push, dan apakah config/data-shot war
-      perlu field tambahan di luar blok `war` yang sudah ada.
-- [ ] Catat kebutuhan cache tile war (zoom Terrarium level war) dan waktu render dinginnya.
-- [ ] Render satu blok war penuh di Linux dari commit itu; simpan lognya.
+- `--gate` memprobe satu frame settled per shot dan menjalankan gate di bawah;
+  render penuh menolak mulai bila gate gagal (help `--gate` di kode). Exit 2 = FAIL.
+- Cache render per shot ikut meng-hash isi `mapstyle/war_v18.py` untuk shot war,
+  jadi perubahan drawer otomatis membatalkan cache shot war lama.
+- Tile Terrarium zoom war lebih dalam dari region/tactical; kebutuhan cache dan
+  waktu render dingin blok war belum diukur di Linux — catat saat tes pertama.
 
-### TODO gate war
+### Daftar cek gate yang sebenarnya (dibaca dari `run_gates()` di ea58d8b)
 
-- [ ] Jalankan `--gate` pada blok war; catat pelanggaran apa saja yang diperiksa gate
-      untuk shot war (blok pasukan di dalam frame, label/perisai tidak tertutup,
-      panah hanya pergerakan, still/fullscreen tidak muncul sebelum kontak, dst.)
-      — daftar ini dugaan sampai dibaca dari kode gate yang ter-push.
-- [ ] Laporkan hasil gate per shot war apa adanya; `GATES FAIL` bukan untuk ditambal
-      dari skill ini.
+Ambang default config `gates_qa`: `label_pin_max_px=60`, `label_moved_max_px=130`,
+`pin_still_min_px=60`, `edge_aa_min=0,8`, `density_ratio_min=1,5`.
+Pelanggaran yang membuat `GATES FAIL` (exit 2), berlaku juga untuk shot war:
 
-### TODO apa yang dihitung lolos
+1. Still menimpa event/pin: `still overlaps event/pin by N px` (overlap > 0).
+2. Pin terlalu dekat still: jarak pin ke still < 60 px.
+3. Panah tanpa pergerakan: shot punya `route`/`routes` tapi `movement` tidak true
+   (bila `style.arrow_rule.only_movement` aktif) — inilah yang menggagalkan
+   Blok 8/11/19/20 pada rerun pertama.
+4. Wash polity non-event di shot **region** saja (tactical/war tidak kena aturan ini).
+5. Label cerita hilang (terpotong/tertutup) bila `label_visibility_rule` aktif dan
+   `gate: fail`; selain itu hanya peringatan `LABEL-RULE WARNING`.
+6. Perisai kosong: config tanpa `style.shield.fallback_charge`, atau perisai kota
+   tanpa emblem tercatat saat render (`shield_blank`).
+7. Legenda rail tanpa simbol bila `legend_in_rail` aktif tapi
+   `legend.symbols.enabled` mati.
+8. Label jauh dari pin: >60 px (tidak digeser) atau >130 px (digeser);
+   label digeser tanpa leader line juga gagal.
+9. Basis bukan Terrarium; densitas DEM < x1,5; edge anti-alias < 0,8 (tangga piksel).
 
-- [ ] Gate lolos seluruh shot pada blok yang dirender (exit 0, `GATES PASS`).
-- [ ] Frame war dibandingkan dengan acuan Windows yang ditetapkan Claude Code memakai
-      `tools/compare_frames.py`; target sama seperti Blok 1: selisih 0,000 / 0,000%
-      di semua frame. Acuan war belum ada sampai Claude Code menetapkannya.
-- [ ] Baru sesudah dua butir di atas terbukti di Linux, tanda TODO di bagian ini dicabut
-      dan perintahnya ditulis sebagai perintah resmi.
+Yang **tidak** diperiksa gate saat ini (jangan diklaim diperiksa): blok pasukan
+keluar frame, label war yang di-drop drawer (`dropped` dicatat di gate-region json
+tapi hanya label cerita di butir 5 yang bisa menggagalkan), still/fullscreen sebelum
+kontak, dan kebenaran posisi pasukan. Itu tetap vonis mata Skipper.
+
+### Syarat lolos war
+
+- [ ] Claude Code menyatakan Blok 8, 11, 19, 20 `GATES PASS` (Blok 10 sudah PASS).
+- [ ] Satu blok war dirender di Linux dari commit drawer yang dinyatakan final,
+      `--gate` PASS seluruh shot, log disimpan.
+- [ ] Frame war dibandingkan acuan Windows yang ditetapkan Claude Code dengan
+      `tools/compare_frames.py`; target sama seperti Blok 1: 0,000 / 0,000%.
+- [ ] Baru sesudah itu tanda "belum dites" di bagian ini dicabut.
+
+### Pertanyaan terbuka (jangan ditebak)
+
+- **Config blok war belum ada di repo.** Di `ea58d8b` folder `configs/` hanya berisi
+  `blok01.json` + `episode_audio_1204.json`. Perintah di atas mengasumsikan
+  `configs/blokNN.json` untuk blok war; apakah Claude Code memakai config lokal
+  belum ter-push, `--set` override dari blok01, atau config akan di-push menyusul —
+  belum jelas dari kode. Tanyakan sebelum render war pertama dari skill ini.
+- **Paritas teks belum masuk branch drawer.** Di `ea58d8b` `block_engine.py` baris 85
+  masih `SMCP={'features':['smcp']} if raqm else {}` dan tidak ada kunci
+  `layout_engine=BASIC` — perbaikan `211bad3`/`0cbd9a1` di `engine-gatefix` belum
+  ada di `engine-duchy-border`. Di Linux (libraqm ada) itu pola crash yang sama
+  seperti retest Blok 1 pertama. Apakah Claude Code akan menggabungkan gatefix ke
+  drawer sebelum tes Linux, atau skill ini yang harus mencatat urutan gabungnya —
+  keputusan belum ada; jangan menambal engine sendiri.
+- Data-shot di `engine-duchy-border` belum memuat perbaikan `movement: true`
+  `b450595` (itu di `engine-prolog-config`); branch mana yang jadi sumber data
+  saat render war resmi juga belum dinyatakan.
 
 ## Belum tercakup (jangan diklaim selesai)
 
-- War map (bagian 6 di atas, masih TODO belum dites).
-- Tahap video/audio penuh per blok (encode, loudness akhir, BGM/SFX, gabung prolog+blok):
-  kode ada di engine tapi belum divalidasi end-to-end dari skill ini.
+- War map (bagian 6 di atas: terisi dari kode ea58d8b, belum dites di Linux).
+- Tahap video/audio penuh: perakit ada di `engine-block/tools/assemble_episode.py`
+  (prolog + Blok 1 jadi satu video, VO+BGM+SFX dicampur sekali, loudnorm dua tahap;
+  exit 0 = loudness dalam target, true peak lolos, durasi audio=video, tanpa frame
+  hitam di sambungan; perintah persis di docstring berkas itu). Belum divalidasi
+  end-to-end dari skill ini, dan perakit saat ini hanya menggabung prolog + satu blok —
+  gabung seluruh episode (Blok 2–21) belum ada di kode yang terbaca.
 - Batas duchy Prancis sudah DIBATALKAN (bukan lagi proksi yang menunggu perbaikan):
   branch `engine-duchy-border` berisi batas Cliopatria biasa (tanpa duchy) plus perbaikan
   war dari Claude Code. Branch itu belum digabung ke `engine-gatefix` yang jadi dasar
