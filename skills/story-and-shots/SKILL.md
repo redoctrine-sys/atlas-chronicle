@@ -203,3 +203,13 @@ continue the same rule set whose items 1–3 live in video-creator §3,
 
 **Boleh nanti (catatan untuk Code, bukan skill ini):** typo rail kanan
 "1204 Chateau Gaillard," koma menggantung — teks engine/config.
+
+### Langkah umum semua episode: terima daftar baris kekerasan
+
+Still tidak dibuat sebelum daftar ID baris kekerasan episode itu ada (hasil
+pindai naskah di script-forge: pembunuhan, eksekusi, mutilasi, kelaparan
+ekstrem, kekerasan seksual, pembantaian, dan sejenisnya). Setiap still untuk
+ID di daftar itu: gaya lukisan non-grafis, tanpa darah/mayat/kepala eksplisit,
+tunjukkan akibatnya bukan lukanya. Contoh 1204: B4-11, B7-19, B8-13,
+B8-20/21, B11-18, B15-14, B16-11/12, B17-19, B21-05 — contoh, bukan daftar
+tetap; episode baru memindai naskahnya sendiri.
