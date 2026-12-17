@@ -141,12 +141,12 @@
    "jenis": "still",
    "nama": "Still panel AI-generated gaya Delacroix (133 terpasang + still blok perang)",
    "sumber": "Generate sendiri (Nano Banana/Gemini + Muse generate), tercatat di log-usage produksi",
-   "lisensi": "belum jelas",
+   "lisensi": "Generated (AI) oleh produksi; pemilik menyatakan aman dipakai",
    "lisensi_url": null,
    "atribusi": "Some images in this video were generated with AI.",
    "dipakai_di": "panel still per shot; mosaik tirai babak",
-   "status": "belum-jelas",
-   "catatan": "Label AI wajib (badge kecil di panel + pengungkapan 'Altered or synthetic content' saat upload). Syarat penggunaan komersial tiap penyedia generate belum diverifikasi tertulis per still; verifikasi sebelum publikasi, lalu ubah status."
+   "status": "jelas",
+   "catatan": "Diputuskan pemilik (Ridho) 2026-12-17. Still AI-generated dan sudah diberi label (badge kecil di panel + teks atribusi + pengungkapan \"Altered or synthetic content\" di deskripsi). Syarat komersial penyedia tidak diverifikasi ulang secara tertulis per still."
   },
   {
    "id": "still-delacroix-asli",
@@ -164,13 +164,13 @@
    "id": "vo-helio",
    "jenis": "aset lain",
    "nama": "Voice-over TTS suara Helio (347 baris, speed 92)",
-   "sumber": "CLI tts lokal (produksi-vo skill); penyedia/lisensi suara belum tercatat",
-   "lisensi": "belum jelas",
+   "sumber": "Muse built-in voice (suara Helio, CLI tts produksi-vo)",
+   "lisensi": "Suara bawaan Muse; pemilik menyatakan aman dipakai",
    "lisensi_url": null,
    "atribusi": "Narration: synthetic voice (Helio).",
    "dipakai_di": "seluruh narasi episode",
-   "status": "belum-jelas",
-   "catatan": "Hak pakai komersial suara Helio dan kewajiban label suara sintetis belum diverifikasi dari ketentuan penyedia. Verifikasi sebelum publikasi."
+   "status": "jelas",
+   "catatan": "Diputuskan pemilik (Ridho) 2026-12-17. Suara bawaan Muse. Label suara sintetis tetap dicantumkan (atribusi + pengungkapan di deskripsi). Syarat penyedia tidak diverifikasi ulang secara tertulis."
   },
   {
    "id": "peta-dunia-v4",
@@ -200,25 +200,25 @@
    "id": "tirai-babak",
    "jenis": "aset lain",
    "nama": "Tirai babak (mosaik dua lapis dari still episode)",
-   "sumber": "Turunan still-ai/still-delacroix-asli (tirai-fase/)",
-   "lisensi": "Mengikuti still penyusunnya",
+   "sumber": "Generated: mosaik dari still episode (tirai-fase/)",
+   "lisensi": "Generated (AI), mengikuti still-ai",
    "lisensi_url": null,
    "atribusi": "Some images in this video were generated with AI.",
    "dipakai_di": "pengumum 4 babak",
-   "status": "belum-jelas",
-   "catatan": "Status mengikuti still-ai: jelas sesudah syarat penyedia generate terverifikasi."
+   "status": "jelas",
+   "catatan": "Diputuskan pemilik (Ridho) 2026-12-17. Tirai babak adalah generated; mengikuti still-ai."
   },
   {
    "id": "sfx",
    "jenis": "aset lain",
-   "nama": "SFX episode (1204_sfx_*.wav: slap-panel, zoom-peta, dll)",
-   "sumber": "belum tercatat (pack bgm-sfx; hash di engine-block/data/pack_manifest_blok01.json)",
-   "lisensi": "belum jelas",
-   "lisensi_url": null,
+   "nama": "SFX episode (15 berkas 1204_sfx_*.wav, dikonversi lokal dari mp3 preview resmi Mixkit)",
+   "sumber": "Mixkit Sound Effects (https://mixkit.co/free-sound-effects/); URL tiap berkas + sha256 di bgm-sfx/production-audio.json (kunci \"sfx\"), kata kunci dan kejadian di bgm-sfx/sfx_cues.json (kunci \"aset\")",
+   "lisensi": "Mixkit Sound Effects Free License (tanpa atribusi)",
+   "lisensi_url": "https://mixkit.co/license/#sfxFree",
    "atribusi": null,
    "dipakai_di": "cue panel/kamera prolog dan blok",
-   "status": "belum-jelas",
-   "catatan": "Asal tiap berkas SFX (sintesis sendiri vs pustaka) belum tercatat. Catat per berkas; yang dari pustaka wajib lisensi+atribusi."
+   "status": "jelas",
+   "catatan": "Diputuskan pemilik (Ridho) 2026-12-17. Sumber dan lisensi disalin apa adanya dari catatan produksi: sfx_cues.json aset.*.sumber=\"Mixkit SFX\" / lisensi=\"Mixkit Sound Effects Free License (tanpa atribusi)\"; production-audio.json sfx[].atribusi=\"tidak wajib\"; bgm-sfx-1204.md baris 12 dan 67-69. Atribusi tidak wajib; boleh dikreditkan sukarela."
   }
  ]
 }

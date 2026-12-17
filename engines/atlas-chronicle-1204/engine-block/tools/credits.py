@@ -49,7 +49,7 @@ def check(ids, card_text):
         if not e: bad.append(f'{i}: used but has no entry in the manifest'); continue
         if e.get('status') != 'jelas': bad.append(f"{i}: status {e.get('status')} ({(e.get('catatan') or '')[:90]})")
         lic = e.get('lisensi', '')
-        if re.search(r'CC BY|attribution|atribusi|OFL|Open Font', lic, re.I) and not e.get('atribusi') and 'tanpa kewajiban' not in (e.get('catatan') or ''): bad.append(f'{i}: licence needs attribution but atribusi is empty')
+        if re.search(r'CC BY|Creative Commons|By Attribution|atribusi wajib|OFL|Open Font', lic, re.I) and not re.search(r'tanpa atribusi|no attribution', lic, re.I) and not e.get('atribusi') and 'tanpa kewajiban' not in (e.get('catatan') or ''): bad.append(f'{i}: licence needs attribution but atribusi is empty')
         if e.get('atribusi') and norm(e['atribusi']) not in card_text: bad.append(f'{i}: attribution text not on the closing card')
     if a.final:
         if not a.description or not os.path.exists(a.description): bad.append('description: --description file missing (run: credits.py description --out ...)')
