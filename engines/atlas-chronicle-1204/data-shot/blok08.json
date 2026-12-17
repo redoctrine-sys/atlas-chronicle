@@ -1292,7 +1292,7 @@
     ]
    ],
    "route": [
-    "plan",
+    "flow",
     [
      [
       28.9,
@@ -1376,8 +1376,18 @@
      ]
     ]
    ],
-   "movement": true,
-   "card": "50,000 marks to Venice — a new bill; old ship debt settled 1203"
+   "card": "50,000 marks to Venice — a new bill; old ship debt settled 1203",
+   "route_label": {
+    "text": "50,000 MARKS TO VENICE",
+    "lon": 19.0,
+    "lat": 39.0,
+    "color": [
+     190,
+     140,
+     40
+    ]
+   },
+   "catatan": "rute flow (pembayaran 50.000 mark ke Venesia, bukan gerakan pasukan): route_label wajib, tanpa movement (format engine-war 28ba60f)"
   },
   {
    "kode": "B8-17",

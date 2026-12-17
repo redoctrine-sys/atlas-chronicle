@@ -1630,7 +1630,15 @@
      ],
      "cross"
     ]
-   ]
+   ],
+   "still_from": "B20-19",
+   "still_crop": [
+    0.3,
+    0.55,
+    0.94,
+    0.91
+   ],
+   "catatan": "still_from B20-19 crop detail [0.30,0.55,0.94,0.91]: piagam di meja + tangan raja memegang segel + gulungan di tangan rohaniwan kanan (Langton sebagai penasihat); rasio crop 16:9 sesuai panel 560x315, langit/sungai/tenda dibuang"
   },
   {
    "kode": "B20-21",
