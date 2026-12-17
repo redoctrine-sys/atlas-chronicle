@@ -271,6 +271,7 @@
      ]
     ]
    ],
+   "movement": true,
    "catatan": "belum pasti: struktur route satu polyline, hanya rute Alfonso Toledo–Las Navas digambar; rute Peter (Zaragoza–Cuenca) dan Sancho (Pamplona–Soria–Toledo) belum terwakili",
    "shields": [
     [
@@ -387,6 +388,7 @@
      ]
     ]
    ],
+   "movement": true,
    "catatan": "belum pasti: celah penggembala (Puerto del Rey) perkiraan koordinat; trase jalan lain skematis"
   },
   {
@@ -537,9 +539,9 @@
   {
    "kode": "B19-08",
    "cam": [
-    1.5,
-    42.3,
-    26
+    3.0,
+    43.6,
+    24
    ],
    "act": [
     "Crown of Aragon",
@@ -609,7 +611,8 @@
      ],
      "cross"
     ]
-   ]
+   ],
+   "catatan": "cam digeser utara (17 Des): pin ARAGON/ROME + shield di paruh bawah frame supaya slot still atas bebas; sebelumnya cam [1.5,42.3,26] membuat semua slot still menimpa pin (gate: overlap 248 px, pin ARAGON 42,9 px dari still <60). Bukan artefak placeholder: ukuran still sama 560x315."
   },
   {
    "kode": "B19-09",
@@ -826,6 +829,7 @@
      ]
     ]
    ],
+   "movement": true,
    "shields": [
     [
      "Peter II",
@@ -887,10 +891,11 @@
   {
    "kode": "B19-12",
    "cam": [
-    1.33,
-    43.46,
-    4
+    1.37,
+    43.52,
+    0.5
    ],
+   "level": "war",
    "act": [
     "Crown of Aragon",
     "County of Toulouse"
@@ -925,8 +930,8 @@
    "shields": [
     [
      "Peter II",
-     0.75,
-     43.15,
+     1.24,
+     43.42,
      [
       [
        216,
@@ -943,8 +948,8 @@
     ],
     [
      "Simon de Montfort",
-     1.95,
-     43.75,
+     1.46,
+     43.55,
      [
       [
        110,
@@ -959,15 +964,116 @@
      ],
      "lion"
     ]
-   ]
+   ],
+   "war": {
+    "site": {
+     "name": "Muret",
+     "lon": 1.33,
+     "lat": 43.46
+    },
+    "blocks": [
+     {
+      "side": "crusader",
+      "label": "Simon de Montfort in Muret",
+      "kind": "garrison",
+      "lon": 1.33,
+      "lat": 43.46,
+      "len_km": 2,
+      "thick_km": 0.7,
+      "ring_km": 1.0,
+      "angle_deg": 0,
+      "color": [
+       110,
+       70,
+       160
+      ],
+      "schematic": true,
+      "source": "Simon de Montfort inside Muret, Peter II besieging; crusader sally 12 Sep 1213; exact positions schematic"
+     },
+     {
+      "side": "aragon",
+      "label": "Peter II's army",
+      "kind": "army",
+      "lon": 1.28,
+      "lat": 43.42,
+      "len_km": 5,
+      "thick_km": 1.2,
+      "ring_km": 0,
+      "angle_deg": 40,
+      "color": [
+       216,
+       164,
+       32
+      ],
+      "schematic": true,
+      "source": "Simon de Montfort inside Muret, Peter II besieging; crusader sally 12 Sep 1213; exact positions schematic"
+     },
+     {
+      "side": "toulouse",
+      "label": "Toulouse militia",
+      "kind": "army",
+      "lon": 1.38,
+      "lat": 43.5,
+      "len_km": 4,
+      "thick_km": 1.0,
+      "ring_km": 0,
+      "angle_deg": -30,
+      "color": [
+       156,
+       48,
+       84
+      ],
+      "schematic": true,
+      "source": "Simon de Montfort inside Muret, Peter II besieging; crusader sally 12 Sep 1213; exact positions schematic"
+     }
+    ],
+    "arcs": [
+     {
+      "side": "aragon",
+      "lon": 1.33,
+      "lat": 43.46,
+      "r_km": 2.6,
+      "from_deg": 120,
+      "to_deg": 300,
+      "color": [
+       216,
+       164,
+       32
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "text": "Muret",
+      "lon": 1.33,
+      "lat": 43.46,
+      "dx_km": 1.5,
+      "dy_km": 0.8
+     },
+     {
+      "text": "Toulouse road",
+      "lon": 1.42,
+      "lat": 43.56,
+      "dx_km": 1.5,
+      "dy_km": 1.0
+     }
+    ],
+    "contact": {
+     "lon": 1.31,
+     "lat": 43.44
+    },
+    "schematic": true,
+    "source_note": "Simon de Montfort inside Muret, Peter II besieging; crusader sally 12 Sep 1213; exact positions schematic"
+   }
   },
   {
    "kode": "B19-13",
    "cam": [
     1.33,
     43.46,
-    4
+    0.35
    ],
+   "level": "war",
    "act": [
     "Crown of Aragon",
     "County of Toulouse"
@@ -993,8 +1099,8 @@
    "shields": [
     [
      "Simon de Montfort",
-     1.95,
-     43.75,
+     1.4,
+     43.5,
      [
       [
        110,
@@ -1009,15 +1115,95 @@
      ],
      "lion"
     ]
-   ]
+   ],
+   "war": {
+    "site": {
+     "name": "Muret",
+     "lon": 1.33,
+     "lat": 43.46
+    },
+    "blocks": [
+     {
+      "side": "crusader",
+      "label": "Simon's smaller army sallies",
+      "kind": "army",
+      "lon": 1.315,
+      "lat": 43.45,
+      "len_km": 3.5,
+      "thick_km": 0.9,
+      "ring_km": 0,
+      "angle_deg": 50,
+      "color": [
+       110,
+       70,
+       160
+      ],
+      "schematic": true,
+      "source": "Simon de Montfort inside Muret, Peter II besieging; crusader sally 12 Sep 1213; exact positions schematic"
+     },
+     {
+      "side": "aragon",
+      "label": "Peter's army routed (Peter killed)",
+      "kind": "army",
+      "lon": 1.28,
+      "lat": 43.42,
+      "len_km": 5,
+      "thick_km": 1.2,
+      "ring_km": 0,
+      "angle_deg": 40,
+      "color": [
+       216,
+       164,
+       32
+      ],
+      "schematic": true,
+      "source": "Simon de Montfort inside Muret, Peter II besieging; crusader sally 12 Sep 1213; exact positions schematic"
+     },
+     {
+      "side": "toulouse",
+      "label": "Toulouse militia",
+      "kind": "army",
+      "lon": 1.37,
+      "lat": 43.49,
+      "len_km": 3.5,
+      "thick_km": 0.9,
+      "ring_km": 0,
+      "angle_deg": -30,
+      "color": [
+       156,
+       48,
+       84
+      ],
+      "schematic": true,
+      "source": "Simon de Montfort inside Muret, Peter II besieging; crusader sally 12 Sep 1213; exact positions schematic"
+     }
+    ],
+    "arcs": [],
+    "labels": [
+     {
+      "text": "Peter killed",
+      "lon": 1.29,
+      "lat": 43.43,
+      "dx_km": -1.8,
+      "dy_km": -1.0
+     }
+    ],
+    "contact": {
+     "lon": 1.3,
+     "lat": 43.44
+    },
+    "schematic": true,
+    "source_note": "Simon de Montfort inside Muret, Peter II besieging; crusader sally 12 Sep 1213; exact positions schematic"
+   }
   },
   {
    "kode": "B19-14",
    "cam": [
     1.33,
-    43.46,
-    5
+    43.47,
+    0.45
    ],
+   "level": "war",
    "act": [
     "County of Toulouse"
    ],
@@ -1036,7 +1222,65 @@
      ],
      "r"
     ]
-   ]
+   ],
+   "war": {
+    "site": {
+     "name": "Muret",
+     "lon": 1.33,
+     "lat": 43.46
+    },
+    "blocks": [
+     {
+      "side": "crusader",
+      "label": "Crusader garrison in Muret",
+      "kind": "garrison",
+      "lon": 1.33,
+      "lat": 43.46,
+      "len_km": 2,
+      "thick_km": 0.7,
+      "ring_km": 1.0,
+      "angle_deg": 0,
+      "color": [
+       110,
+       70,
+       160
+      ],
+      "schematic": true,
+      "source": "Simon de Montfort inside Muret, Peter II besieging; crusader sally 12 Sep 1213; exact positions schematic"
+     },
+     {
+      "side": "aragon",
+      "label": "Aragonese survivors",
+      "kind": "army",
+      "lon": 1.27,
+      "lat": 43.41,
+      "len_km": 3.5,
+      "thick_km": 0.9,
+      "ring_km": 0,
+      "angle_deg": 40,
+      "color": [
+       216,
+       164,
+       32
+      ],
+      "schematic": true,
+      "source": "Simon de Montfort inside Muret, Peter II besieging; crusader sally 12 Sep 1213; exact positions schematic"
+     }
+    ],
+    "arcs": [],
+    "labels": [
+     {
+      "text": "Muret",
+      "lon": 1.33,
+      "lat": 43.46,
+      "dx_km": 1.5,
+      "dy_km": 0.8
+     }
+    ],
+    "contact": null,
+    "schematic": true,
+    "source_note": "Simon de Montfort inside Muret, Peter II besieging; crusader sally 12 Sep 1213; exact positions schematic"
+   }
   },
   {
    "kode": "B19-15",

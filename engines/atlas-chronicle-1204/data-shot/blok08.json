@@ -215,7 +215,8 @@
       41.01
      ]
     ]
-   ]
+   ],
+   "movement": true
   },
   {
    "kode": "B8-04",
@@ -300,10 +301,11 @@
   {
    "kode": "B8-05",
    "cam": [
-    28.9,
-    41.03,
-    6
+    28.96,
+    41.025,
+    0.45
    ],
+   "level": "war",
    "act": [
     "Republic of Venice",
     "Byzantine Empire"
@@ -354,15 +356,117 @@
     "Cog = Venetian fleet carrying crusaders"
    ],
    "cogs": true,
-   "siege": true
+   "siege": true,
+   "war": {
+    "site": {
+     "name": "Constantinople",
+     "lon": 28.98,
+     "lat": 41.01
+    },
+    "blocks": [
+     {
+      "side": "venetian",
+      "label": "Venetian fleet",
+      "kind": "fleet",
+      "lon": 28.965,
+      "lat": 41.028,
+      "len_km": 5,
+      "thick_km": 0.8,
+      "ring_km": 0,
+      "angle_deg": -35,
+      "color": [
+       190,
+       84,
+       44
+      ],
+      "schematic": true,
+      "source": "Villehardouin/Clari: fleet against Golden Horn sea walls, land force at Blachernae; exact block positions schematic"
+     },
+     {
+      "side": "byzantine",
+      "label": "Sea-wall garrison",
+      "kind": "garrison",
+      "lon": 28.978,
+      "lat": 41.018,
+      "len_km": 5,
+      "thick_km": 0.6,
+      "ring_km": 1.2,
+      "angle_deg": -35,
+      "color": [
+       122,
+       52,
+       132
+      ],
+      "schematic": true,
+      "source": "Villehardouin/Clari: fleet against Golden Horn sea walls, land force at Blachernae; exact block positions schematic"
+     },
+     {
+      "side": "crusader",
+      "label": "Crusader camp (Galata)",
+      "kind": "camp",
+      "lon": 28.96,
+      "lat": 41.04,
+      "len_km": 3,
+      "thick_km": 1.2,
+      "ring_km": 0,
+      "angle_deg": 20,
+      "color": [
+       146,
+       64,
+       110
+      ],
+      "schematic": true,
+      "source": "Villehardouin/Clari: fleet against Golden Horn sea walls, land force at Blachernae; exact block positions schematic"
+     }
+    ],
+    "arcs": [
+     {
+      "side": "venetian",
+      "lon": 28.98,
+      "lat": 41.01,
+      "r_km": 2.2,
+      "from_deg": 20,
+      "to_deg": 160,
+      "color": [
+       190,
+       84,
+       44
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "text": "Golden Horn",
+      "lon": 28.965,
+      "lat": 41.03,
+      "dx_km": 0,
+      "dy_km": 1.5
+     },
+     {
+      "text": "Sea walls",
+      "lon": 28.985,
+      "lat": 41.015,
+      "dx_km": 1.5,
+      "dy_km": 0
+     }
+    ],
+    "contact": {
+     "lon": 28.972,
+     "lat": 41.022
+    },
+    "schematic": true,
+    "source_note": "Villehardouin/Clari: fleet against Golden Horn sea walls, land force at Blachernae; exact block positions schematic"
+   },
+   "movement": true
   },
   {
    "kode": "B8-06",
    "cam": [
-    28.85,
-    41.05,
-    8
+    28.95,
+    41.035,
+    0.4
    ],
+   "level": "war",
    "panel": "still",
    "caption": "Innocent had forbidden attacks on Christians",
    "act": [
@@ -398,8 +502,8 @@
    "shields": [
     [
      "Innocent III",
-     28.45,
-     41.35,
+     28.88,
+     41.06,
      [
       [
        214,
@@ -415,15 +519,92 @@
      "cross"
     ]
    ],
-   "forbid": true
+   "forbid": true,
+   "war": {
+    "site": {
+     "name": "Constantinople",
+     "lon": 28.98,
+     "lat": 41.01
+    },
+    "blocks": [
+     {
+      "side": "crusader",
+      "label": "Crusader camp",
+      "kind": "camp",
+      "lon": 28.96,
+      "lat": 41.04,
+      "len_km": 3.5,
+      "thick_km": 1.4,
+      "ring_km": 0,
+      "angle_deg": 20,
+      "color": [
+       146,
+       64,
+       110
+      ],
+      "schematic": true,
+      "source": "Villehardouin/Clari: fleet against Golden Horn sea walls, land force at Blachernae; exact block positions schematic"
+     },
+     {
+      "side": "venetian",
+      "label": "Venetian fleet",
+      "kind": "fleet",
+      "lon": 28.965,
+      "lat": 41.028,
+      "len_km": 4,
+      "thick_km": 0.8,
+      "ring_km": 0,
+      "angle_deg": -35,
+      "color": [
+       190,
+       84,
+       44
+      ],
+      "schematic": true,
+      "source": "Villehardouin/Clari: fleet against Golden Horn sea walls, land force at Blachernae; exact block positions schematic"
+     },
+     {
+      "side": "byzantine",
+      "label": "Sea-wall garrison",
+      "kind": "garrison",
+      "lon": 28.978,
+      "lat": 41.018,
+      "len_km": 4,
+      "thick_km": 0.6,
+      "ring_km": 1.2,
+      "angle_deg": -35,
+      "color": [
+       122,
+       52,
+       132
+      ],
+      "schematic": true,
+      "source": "Villehardouin/Clari: fleet against Golden Horn sea walls, land force at Blachernae; exact block positions schematic"
+     }
+    ],
+    "arcs": [],
+    "labels": [
+     {
+      "text": "Crusader camp",
+      "lon": 28.96,
+      "lat": 41.04,
+      "dx_km": -2,
+      "dy_km": 1.2
+     }
+    ],
+    "contact": null,
+    "schematic": true,
+    "source_note": "Villehardouin/Clari: fleet against Golden Horn sea walls, land force at Blachernae; exact block positions schematic"
+   }
   },
   {
    "kode": "B8-07",
    "cam": [
-    28.9,
+    28.96,
     41.03,
-    6
+    0.4
    ],
+   "level": "war",
    "panel": "still",
    "caption": "12 April 1204 — a north wind drives the ships in",
    "act": [
@@ -461,15 +642,92 @@
      ]
     ]
    ],
-   "siege": true
+   "siege": true,
+   "war": {
+    "site": {
+     "name": "Constantinople",
+     "lon": 28.98,
+     "lat": 41.01
+    },
+    "blocks": [
+     {
+      "side": "venetian",
+      "label": "Venetian ships driven in",
+      "kind": "fleet",
+      "lon": 28.97,
+      "lat": 41.024,
+      "len_km": 5,
+      "thick_km": 0.8,
+      "ring_km": 0,
+      "angle_deg": -35,
+      "color": [
+       190,
+       84,
+       44
+      ],
+      "schematic": true,
+      "source": "Villehardouin/Clari: fleet against Golden Horn sea walls, land force at Blachernae; exact block positions schematic"
+     },
+     {
+      "side": "byzantine",
+      "label": "Sea-wall garrison",
+      "kind": "garrison",
+      "lon": 28.978,
+      "lat": 41.018,
+      "len_km": 5,
+      "thick_km": 0.6,
+      "ring_km": 1.2,
+      "angle_deg": -35,
+      "color": [
+       122,
+       52,
+       132
+      ],
+      "schematic": true,
+      "source": "Villehardouin/Clari: fleet against Golden Horn sea walls, land force at Blachernae; exact block positions schematic"
+     }
+    ],
+    "arcs": [
+     {
+      "side": "venetian",
+      "lon": 28.98,
+      "lat": 41.01,
+      "r_km": 2.0,
+      "from_deg": 20,
+      "to_deg": 160,
+      "color": [
+       190,
+       84,
+       44
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "text": "North wind",
+      "lon": 28.955,
+      "lat": 41.045,
+      "dx_km": 0,
+      "dy_km": 1.2
+     }
+    ],
+    "contact": {
+     "lon": 28.975,
+     "lat": 41.02
+    },
+    "schematic": true,
+    "source_note": "Villehardouin/Clari: fleet against Golden Horn sea walls, land force at Blachernae; exact block positions schematic"
+   },
+   "movement": true
   },
   {
    "kode": "B8-08",
    "cam": [
-    28.88,
+    28.95,
     41.03,
-    4
+    0.28
    ],
+   "level": "war",
    "panel": "still",
    "caption": "Aleaumes goes in first, on hands and knees",
    "act": [
@@ -493,8 +751,8 @@
    "shields": [
     [
      "Crusaders",
-     28.7,
-     41.18,
+     28.9,
+     41.045,
      [
       [
        146,
@@ -511,15 +769,77 @@
     ]
    ],
    "siege": true,
-   "catatan": "belum pasti: gerbang persis yang dibuka Aleaumes perkiraan di tembok laut dekat Blachernae"
+   "catatan": "belum pasti: gerbang persis yang dibuka Aleaumes perkiraan di tembok laut dekat Blachernae",
+   "war": {
+    "site": {
+     "name": "Blachernae",
+     "lon": 28.94,
+     "lat": 41.03
+    },
+    "blocks": [
+     {
+      "side": "crusader",
+      "label": "Crusaders at the gate",
+      "kind": "army",
+      "lon": 28.935,
+      "lat": 41.032,
+      "len_km": 1.6,
+      "thick_km": 0.7,
+      "ring_km": 0,
+      "angle_deg": 70,
+      "color": [
+       146,
+       64,
+       110
+      ],
+      "schematic": true,
+      "source": "Villehardouin/Clari: fleet against Golden Horn sea walls, land force at Blachernae; exact block positions schematic"
+     },
+     {
+      "side": "byzantine",
+      "label": "Wall garrison",
+      "kind": "garrison",
+      "lon": 28.945,
+      "lat": 41.03,
+      "len_km": 1.8,
+      "thick_km": 0.5,
+      "ring_km": 0.7,
+      "angle_deg": 70,
+      "color": [
+       122,
+       52,
+       132
+      ],
+      "schematic": true,
+      "source": "Villehardouin/Clari: fleet against Golden Horn sea walls, land force at Blachernae; exact block positions schematic"
+     }
+    ],
+    "arcs": [],
+    "labels": [
+     {
+      "text": "Bricked-up gate",
+      "lon": 28.94,
+      "lat": 41.03,
+      "dx_km": -1.2,
+      "dy_km": 0.8
+     }
+    ],
+    "contact": {
+     "lon": 28.94,
+     "lat": 41.031
+    },
+    "schematic": true,
+    "source_note": "Villehardouin/Clari: fleet against Golden Horn sea walls, land force at Blachernae; exact block positions schematic"
+   }
   },
   {
    "kode": "B8-09",
    "cam": [
-    28.88,
+    28.945,
     41.03,
-    4
+    0.22
    ],
+   "level": "war",
    "act": [
     "Republic of Venice",
     "Byzantine Empire"
@@ -551,15 +871,78 @@
      ]
     ]
    ],
-   "siege": true
+   "siege": true,
+   "war": {
+    "site": {
+     "name": "Blachernae",
+     "lon": 28.94,
+     "lat": 41.03
+    },
+    "blocks": [
+     {
+      "side": "crusader",
+      "label": "Aleaumes and the men at the gate",
+      "kind": "army",
+      "lon": 28.938,
+      "lat": 41.031,
+      "len_km": 1.0,
+      "thick_km": 0.5,
+      "ring_km": 0,
+      "angle_deg": 70,
+      "color": [
+       146,
+       64,
+       110
+      ],
+      "schematic": true,
+      "source": "Villehardouin/Clari: fleet against Golden Horn sea walls, land force at Blachernae; exact block positions schematic"
+     },
+     {
+      "side": "byzantine",
+      "label": "Wall garrison",
+      "kind": "garrison",
+      "lon": 28.945,
+      "lat": 41.03,
+      "len_km": 1.2,
+      "thick_km": 0.5,
+      "ring_km": 0.6,
+      "angle_deg": 70,
+      "color": [
+       122,
+       52,
+       132
+      ],
+      "schematic": true,
+      "source": "Villehardouin/Clari: fleet against Golden Horn sea walls, land force at Blachernae; exact block positions schematic"
+     }
+    ],
+    "arcs": [],
+    "labels": [
+     {
+      "text": "Gate",
+      "lon": 28.94,
+      "lat": 41.03,
+      "dx_km": -0.8,
+      "dy_km": 0.6
+     }
+    ],
+    "contact": {
+     "lon": 28.94,
+     "lat": 41.031
+    },
+    "schematic": true,
+    "source_note": "Villehardouin/Clari: fleet against Golden Horn sea walls, land force at Blachernae; exact block positions schematic"
+   },
+   "movement": true
   },
   {
    "kode": "B8-10",
    "cam": [
-    28.88,
-    41.03,
-    6
+    28.96,
+    41.025,
+    0.45
    ],
+   "level": "war",
    "act": [
     "Latin Empire",
     "Byzantine Empire"
@@ -588,7 +971,86 @@
      ],
      "r"
     ]
-   ]
+   ],
+   "war": {
+    "site": {
+     "name": "Blachernae",
+     "lon": 28.94,
+     "lat": 41.03
+    },
+    "blocks": [
+     {
+      "side": "crusader",
+      "label": "Crusaders on the walls",
+      "kind": "army",
+      "lon": 28.95,
+      "lat": 41.028,
+      "len_km": 3,
+      "thick_km": 0.8,
+      "ring_km": 0,
+      "angle_deg": -20,
+      "color": [
+       146,
+       64,
+       110
+      ],
+      "schematic": true,
+      "source": "Villehardouin/Clari: fleet against Golden Horn sea walls, land force at Blachernae; exact block positions schematic"
+     },
+     {
+      "side": "venetian",
+      "label": "Venetian fleet",
+      "kind": "fleet",
+      "lon": 28.968,
+      "lat": 41.026,
+      "len_km": 4,
+      "thick_km": 0.8,
+      "ring_km": 0,
+      "angle_deg": -35,
+      "color": [
+       190,
+       84,
+       44
+      ],
+      "schematic": true,
+      "source": "Villehardouin/Clari: fleet against Golden Horn sea walls, land force at Blachernae; exact block positions schematic"
+     },
+     {
+      "side": "byzantine",
+      "label": "Blachernae garrison",
+      "kind": "garrison",
+      "lon": 28.955,
+      "lat": 41.022,
+      "len_km": 2.5,
+      "thick_km": 0.6,
+      "ring_km": 1.0,
+      "angle_deg": -20,
+      "color": [
+       122,
+       52,
+       132
+      ],
+      "schematic": true,
+      "source": "Villehardouin/Clari: fleet against Golden Horn sea walls, land force at Blachernae; exact block positions schematic"
+     }
+    ],
+    "arcs": [],
+    "labels": [
+     {
+      "text": "Blachernae quarter falls",
+      "lon": 28.95,
+      "lat": 41.03,
+      "dx_km": 0,
+      "dy_km": 1.2
+     }
+    ],
+    "contact": {
+     "lon": 28.952,
+     "lat": 41.026
+    },
+    "schematic": true,
+    "source_note": "Villehardouin/Clari: fleet against Golden Horn sea walls, land force at Blachernae; exact block positions schematic"
+   }
   },
   {
    "kode": "B8-11",
@@ -651,7 +1113,8 @@
       41.25
      ]
     ]
-   ]
+   ],
+   "movement": true
   },
   {
    "kode": "B8-12",
@@ -735,7 +1198,8 @@
       41.07
      ]
     ]
-   ]
+   ],
+   "movement": true
   },
   {
    "kode": "B8-14",
@@ -912,6 +1376,7 @@
      ]
     ]
    ],
+   "movement": true,
    "card": "50,000 marks to Venice — a new bill; old ship debt settled 1203"
   },
   {
@@ -1122,6 +1587,7 @@
      ]
     ]
    ],
+   "movement": true,
    "catatan": "belum pasti: lokasi kamp Alexios III di Thrace perkiraan"
   },
   {

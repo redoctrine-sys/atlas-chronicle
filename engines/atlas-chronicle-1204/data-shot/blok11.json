@@ -424,6 +424,7 @@
      ]
     ]
    ],
+   "movement": true,
    "legend": [
     "Arrow = land route"
    ],
@@ -491,6 +492,7 @@
      ]
     ]
    ],
+   "movement": true,
    "shields": [
     [
      "Baldwin",
@@ -551,10 +553,11 @@
   {
    "kode": "B11-07",
    "cam": [
-    25.9,
-    41.72,
-    6
+    26.5,
+    41.68,
+    0.55
    ],
+   "level": "war",
    "act": [
     "Latin Empire",
     "Second Bulgarian Empire",
@@ -580,8 +583,8 @@
    "shields": [
     [
      "Baldwin",
-     26.15,
-     41.35,
+     26.4,
+     41.62,
      [
       [
        168,
@@ -598,8 +601,8 @@
     ],
     [
      "Kaloyan",
-     25.85,
-     42.05,
+     26.36,
+     41.76,
      [
       [
        60,
@@ -618,15 +621,127 @@
    "legend": [
     "1 block = 1 company"
    ],
-   "catatan": "belum pasti: nama polity Cumans tidak ada padanan persis di daftar Cliopatria; posisi blok pertempuran skematis"
+   "catatan": "belum pasti: nama polity Cumans tidak ada padanan persis di daftar Cliopatria; posisi blok pertempuran skematis",
+   "war": {
+    "site": {
+     "name": "Adrianople",
+     "lon": 26.56,
+     "lat": 41.68
+    },
+    "blocks": [
+     {
+      "side": "latin",
+      "label": "Latin besiegers",
+      "kind": "army",
+      "lon": 26.48,
+      "lat": 41.66,
+      "len_km": 5,
+      "thick_km": 1.2,
+      "ring_km": 0,
+      "angle_deg": 60,
+      "color": [
+       168,
+       40,
+       40
+      ],
+      "schematic": true,
+      "source": "Villehardouin: Latin siege of Adrianople, Cuman feigned flight and ambush 13-14 Apr 1205; exact positions schematic"
+     },
+     {
+      "side": "cuman",
+      "label": "Cumans (feigned flight)",
+      "kind": "army",
+      "lon": 26.42,
+      "lat": 41.72,
+      "len_km": 4,
+      "thick_km": 1.0,
+      "ring_km": 0,
+      "angle_deg": -40,
+      "color": [
+       196,
+       150,
+       60
+      ],
+      "schematic": true,
+      "source": "Villehardouin: Latin siege of Adrianople, Cuman feigned flight and ambush 13-14 Apr 1205; exact positions schematic"
+     },
+     {
+      "side": "bulgarian",
+      "label": "Kaloyan's army",
+      "kind": "army",
+      "lon": 26.38,
+      "lat": 41.78,
+      "len_km": 5,
+      "thick_km": 1.2,
+      "ring_km": 0,
+      "angle_deg": 30,
+      "color": [
+       60,
+       140,
+       70
+      ],
+      "schematic": true,
+      "source": "Villehardouin: Latin siege of Adrianople, Cuman feigned flight and ambush 13-14 Apr 1205; exact positions schematic"
+     },
+     {
+      "side": "bulgarian",
+      "label": "Adrianople garrison",
+      "kind": "garrison",
+      "lon": 26.56,
+      "lat": 41.68,
+      "len_km": 2,
+      "thick_km": 0.7,
+      "ring_km": 1.2,
+      "angle_deg": 0,
+      "color": [
+       60,
+       140,
+       70
+      ],
+      "schematic": true,
+      "source": "Villehardouin: Latin siege of Adrianople, Cuman feigned flight and ambush 13-14 Apr 1205; exact positions schematic"
+     }
+    ],
+    "arcs": [
+     {
+      "side": "latin",
+      "lon": 26.56,
+      "lat": 41.68,
+      "r_km": 3.0,
+      "from_deg": 90,
+      "to_deg": 270,
+      "color": [
+       168,
+       40,
+       40
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "text": "Adrianople",
+      "lon": 26.56,
+      "lat": 41.68,
+      "dx_km": 1.8,
+      "dy_km": 0
+     }
+    ],
+    "contact": {
+     "lon": 26.45,
+     "lat": 41.69
+    },
+    "schematic": true,
+    "source_note": "Villehardouin: Latin siege of Adrianople, Cuman feigned flight and ambush 13-14 Apr 1205; exact positions schematic"
+   }
   },
   {
    "kode": "B11-08",
    "cam": [
-    26.1,
-    41.7,
-    6
+    26.48,
+    41.66,
+    0.45
    ],
+   "level": "war",
    "act": [
     "Latin Empire",
     "Second Bulgarian Empire"
@@ -649,8 +764,8 @@
    "shields": [
     [
      "Baldwin",
-     26.05,
-     41.35,
+     26.4,
+     41.62,
      [
       [
        168,
@@ -667,8 +782,8 @@
     ],
     [
      "Louis of Blois",
-     26.35,
-     41.95,
+     26.5,
+     41.6,
      [
       [
        34,
@@ -683,15 +798,88 @@
      ],
      "cross"
     ]
-   ]
+   ],
+   "war": {
+    "site": {
+     "name": "Adrianople",
+     "lon": 26.56,
+     "lat": 41.68
+    },
+    "blocks": [
+     {
+      "side": "latin",
+      "label": "Latin camp (order: hold the line)",
+      "kind": "camp",
+      "lon": 26.47,
+      "lat": 41.65,
+      "len_km": 5,
+      "thick_km": 1.4,
+      "ring_km": 0,
+      "angle_deg": 60,
+      "color": [
+       168,
+       40,
+       40
+      ],
+      "schematic": true,
+      "source": "Villehardouin: Latin siege of Adrianople, Cuman feigned flight and ambush 13-14 Apr 1205; exact positions schematic"
+     },
+     {
+      "side": "bulgarian",
+      "label": "Adrianople garrison",
+      "kind": "garrison",
+      "lon": 26.56,
+      "lat": 41.68,
+      "len_km": 2,
+      "thick_km": 0.7,
+      "ring_km": 1.2,
+      "angle_deg": 0,
+      "color": [
+       60,
+       140,
+       70
+      ],
+      "schematic": true,
+      "source": "Villehardouin: Latin siege of Adrianople, Cuman feigned flight and ambush 13-14 Apr 1205; exact positions schematic"
+     }
+    ],
+    "arcs": [
+     {
+      "side": "latin",
+      "lon": 26.56,
+      "lat": 41.68,
+      "r_km": 3.0,
+      "from_deg": 90,
+      "to_deg": 270,
+      "color": [
+       168,
+       40,
+       40
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "text": "Latin camp",
+      "lon": 26.47,
+      "lat": 41.65,
+      "dx_km": -2,
+      "dy_km": 1.0
+     }
+    ],
+    "contact": null,
+    "schematic": true,
+    "source_note": "Villehardouin: Latin siege of Adrianople, Cuman feigned flight and ambush 13-14 Apr 1205; exact positions schematic"
+   }
   },
   {
    "kode": "B11-09",
    "cam": [
-    25.95,
-    41.72,
-    6
+    26.48,
+    41.68,
+    0.6
    ],
+   "level": "war",
    "act": [
     "Latin Empire",
     "Second Bulgarian Empire",
@@ -714,8 +902,8 @@
    "shields": [
     [
      "Louis of Blois",
-     26.1,
-     42.0,
+     26.42,
+     41.72,
      [
       [
        34,
@@ -732,8 +920,8 @@
     ],
     [
      "Baldwin",
-     25.8,
-     41.4,
+     26.38,
+     41.62,
      [
       [
        168,
@@ -750,8 +938,8 @@
     ],
     [
      "Kaloyan",
-     25.55,
-     42.05,
+     26.34,
+     41.78,
      [
       [
        60,
@@ -767,15 +955,113 @@
      "lion"
     ]
    ],
-   "catatan": "belum pasti: nama polity Cumans tidak ada padanan persis di daftar Cliopatria; posisi blok pertempuran skematis"
+   "catatan": "belum pasti: nama polity Cumans tidak ada padanan persis di daftar Cliopatria; posisi blok pertempuran skematis",
+   "war": {
+    "site": {
+     "name": "Adrianople",
+     "lon": 26.56,
+     "lat": 41.68
+    },
+    "blocks": [
+     {
+      "side": "latin",
+      "label": "Louis and Baldwin pursue",
+      "kind": "army",
+      "lon": 26.43,
+      "lat": 41.7,
+      "len_km": 4,
+      "thick_km": 1.0,
+      "ring_km": 0,
+      "angle_deg": -50,
+      "color": [
+       168,
+       40,
+       40
+      ],
+      "schematic": true,
+      "source": "Villehardouin: Latin siege of Adrianople, Cuman feigned flight and ambush 13-14 Apr 1205; exact positions schematic"
+     },
+     {
+      "side": "cuman",
+      "label": "Cumans turn back",
+      "kind": "army",
+      "lon": 26.38,
+      "lat": 41.74,
+      "len_km": 4,
+      "thick_km": 1.0,
+      "ring_km": 0,
+      "angle_deg": -40,
+      "color": [
+       196,
+       150,
+       60
+      ],
+      "schematic": true,
+      "source": "Villehardouin: Latin siege of Adrianople, Cuman feigned flight and ambush 13-14 Apr 1205; exact positions schematic"
+     },
+     {
+      "side": "bulgarian",
+      "label": "Kaloyan's main body",
+      "kind": "army",
+      "lon": 26.35,
+      "lat": 41.79,
+      "len_km": 5,
+      "thick_km": 1.2,
+      "ring_km": 0,
+      "angle_deg": 30,
+      "color": [
+       60,
+       140,
+       70
+      ],
+      "schematic": true,
+      "source": "Villehardouin: Latin siege of Adrianople, Cuman feigned flight and ambush 13-14 Apr 1205; exact positions schematic"
+     },
+     {
+      "side": "bulgarian",
+      "label": "Adrianople garrison",
+      "kind": "garrison",
+      "lon": 26.56,
+      "lat": 41.68,
+      "len_km": 2,
+      "thick_km": 0.7,
+      "ring_km": 1.2,
+      "angle_deg": 0,
+      "color": [
+       60,
+       140,
+       70
+      ],
+      "schematic": true,
+      "source": "Villehardouin: Latin siege of Adrianople, Cuman feigned flight and ambush 13-14 Apr 1205; exact positions schematic"
+     }
+    ],
+    "arcs": [],
+    "labels": [
+     {
+      "text": "Ambush",
+      "lon": 26.4,
+      "lat": 41.72,
+      "dx_km": -1.8,
+      "dy_km": 1.2
+     }
+    ],
+    "contact": {
+     "lon": 26.41,
+     "lat": 41.72
+    },
+    "schematic": true,
+    "source_note": "Villehardouin: Latin siege of Adrianople, Cuman feigned flight and ambush 13-14 Apr 1205; exact positions schematic"
+   }
   },
   {
    "kode": "B11-10",
    "cam": [
-    25.9,
-    41.72,
-    6
+    26.46,
+    41.68,
+    0.45
    ],
+   "level": "war",
    "act": [
     "Latin Empire",
     "Second Bulgarian Empire"
@@ -799,8 +1085,8 @@
    "shields": [
     [
      "Louis of Blois",
-     26.1,
-     42.0,
+     26.44,
+     41.7,
      [
       [
        34,
@@ -817,8 +1103,8 @@
     ],
     [
      "Baldwin",
-     25.8,
-     41.4,
+     26.36,
+     41.62,
      [
       [
        168,
@@ -833,15 +1119,95 @@
      ],
      "cross"
     ]
-   ]
+   ],
+   "war": {
+    "site": {
+     "name": "Adrianople",
+     "lon": 26.56,
+     "lat": 41.68
+    },
+    "blocks": [
+     {
+      "side": "latin",
+      "label": "Louis's rearguard",
+      "kind": "army",
+      "lon": 26.44,
+      "lat": 41.7,
+      "len_km": 3,
+      "thick_km": 0.9,
+      "ring_km": 0,
+      "angle_deg": -40,
+      "color": [
+       168,
+       40,
+       40
+      ],
+      "schematic": true,
+      "source": "Villehardouin: Latin siege of Adrianople, Cuman feigned flight and ambush 13-14 Apr 1205; exact positions schematic"
+     },
+     {
+      "side": "cuman",
+      "label": "Cuman horse-archers",
+      "kind": "army",
+      "lon": 26.4,
+      "lat": 41.74,
+      "len_km": 3.5,
+      "thick_km": 0.9,
+      "ring_km": 0,
+      "angle_deg": -40,
+      "color": [
+       196,
+       150,
+       60
+      ],
+      "schematic": true,
+      "source": "Villehardouin: Latin siege of Adrianople, Cuman feigned flight and ambush 13-14 Apr 1205; exact positions schematic"
+     },
+     {
+      "side": "bulgarian",
+      "label": "Bulgarian army",
+      "kind": "army",
+      "lon": 26.37,
+      "lat": 41.76,
+      "len_km": 4,
+      "thick_km": 1.1,
+      "ring_km": 0,
+      "angle_deg": 30,
+      "color": [
+       60,
+       140,
+       70
+      ],
+      "schematic": true,
+      "source": "Villehardouin: Latin siege of Adrianople, Cuman feigned flight and ambush 13-14 Apr 1205; exact positions schematic"
+     }
+    ],
+    "arcs": [],
+    "labels": [
+     {
+      "text": "Louis will not leave",
+      "lon": 26.44,
+      "lat": 41.7,
+      "dx_km": -2,
+      "dy_km": 1.0
+     }
+    ],
+    "contact": {
+     "lon": 26.42,
+     "lat": 41.72
+    },
+    "schematic": true,
+    "source_note": "Villehardouin: Latin siege of Adrianople, Cuman feigned flight and ambush 13-14 Apr 1205; exact positions schematic"
+   }
   },
   {
    "kode": "B11-11",
    "cam": [
-    26.0,
-    41.72,
-    6
+    26.5,
+    41.68,
+    0.55
    ],
+   "level": "war",
    "act": [
     "Latin Empire",
     "Second Bulgarian Empire",
@@ -864,8 +1230,8 @@
    "shields": [
     [
      "Kaloyan",
-     25.85,
-     42.05,
+     26.36,
+     41.76,
      [
       [
        60,
@@ -882,8 +1248,8 @@
     ],
     [
      "Baldwin",
-     26.15,
-     41.35,
+     26.42,
+     41.62,
      [
       [
        168,
@@ -899,15 +1265,127 @@
      "cross"
     ]
    ],
-   "catatan": "belum pasti: nama polity Cumans tidak ada padanan persis di daftar Cliopatria; posisi blok pertempuran skematis"
+   "catatan": "belum pasti: nama polity Cumans tidak ada padanan persis di daftar Cliopatria; posisi blok pertempuran skematis",
+   "war": {
+    "site": {
+     "name": "Adrianople",
+     "lon": 26.56,
+     "lat": 41.68
+    },
+    "blocks": [
+     {
+      "side": "latin",
+      "label": "Latin army breaks",
+      "kind": "army",
+      "lon": 26.46,
+      "lat": 41.67,
+      "len_km": 4,
+      "thick_km": 1.1,
+      "ring_km": 0,
+      "angle_deg": 50,
+      "color": [
+       168,
+       40,
+       40
+      ],
+      "schematic": true,
+      "source": "Villehardouin: Latin siege of Adrianople, Cuman feigned flight and ambush 13-14 Apr 1205; exact positions schematic"
+     },
+     {
+      "side": "cuman",
+      "label": "Cumans",
+      "kind": "army",
+      "lon": 26.41,
+      "lat": 41.73,
+      "len_km": 4,
+      "thick_km": 1.0,
+      "ring_km": 0,
+      "angle_deg": -40,
+      "color": [
+       196,
+       150,
+       60
+      ],
+      "schematic": true,
+      "source": "Villehardouin: Latin siege of Adrianople, Cuman feigned flight and ambush 13-14 Apr 1205; exact positions schematic"
+     },
+     {
+      "side": "bulgarian",
+      "label": "Kaloyan's army",
+      "kind": "army",
+      "lon": 26.38,
+      "lat": 41.78,
+      "len_km": 5,
+      "thick_km": 1.2,
+      "ring_km": 0,
+      "angle_deg": 30,
+      "color": [
+       60,
+       140,
+       70
+      ],
+      "schematic": true,
+      "source": "Villehardouin: Latin siege of Adrianople, Cuman feigned flight and ambush 13-14 Apr 1205; exact positions schematic"
+     },
+     {
+      "side": "bulgarian",
+      "label": "Adrianople garrison",
+      "kind": "garrison",
+      "lon": 26.56,
+      "lat": 41.68,
+      "len_km": 2,
+      "thick_km": 0.7,
+      "ring_km": 1.2,
+      "angle_deg": 0,
+      "color": [
+       60,
+       140,
+       70
+      ],
+      "schematic": true,
+      "source": "Villehardouin: Latin siege of Adrianople, Cuman feigned flight and ambush 13-14 Apr 1205; exact positions schematic"
+     }
+    ],
+    "arcs": [
+     {
+      "side": "latin",
+      "lon": 26.56,
+      "lat": 41.68,
+      "r_km": 3.0,
+      "from_deg": 90,
+      "to_deg": 270,
+      "color": [
+       168,
+       40,
+       40
+      ]
+     }
+    ],
+    "labels": [
+     {
+      "text": "14 April 1205",
+      "lon": 26.48,
+      "lat": 41.64,
+      "dx_km": 0,
+      "dy_km": -1.2
+     }
+    ],
+    "contact": {
+     "lon": 26.44,
+     "lat": 41.7
+    },
+    "schematic": true,
+    "source_note": "Villehardouin: Latin siege of Adrianople, Cuman feigned flight and ambush 13-14 Apr 1205; exact positions schematic"
+   }
   },
   {
    "kode": "B11-12",
    "cam": [
-    26.2,
-    41.6,
-    8
+    26.52,
+    41.67,
+    0.5
    ],
+   "level": "war",
    "act": [
     "Latin Empire",
     "Second Bulgarian Empire"
@@ -924,24 +1402,13 @@
       70
      ],
      "r"
-    ],
-    [
-     "CONSTANTINOPLE",
-     28.98,
-     41.01,
-     [
-      168,
-      40,
-      40
-     ],
-     "r"
     ]
    ],
    "shields": [
     [
      "Louis of Blois",
-     26.1,
-     42.05,
+     26.44,
+     41.71,
      [
       [
        34,
@@ -956,15 +1423,95 @@
      ],
      "cross"
     ]
-   ]
+   ],
+   "war": {
+    "site": {
+     "name": "Adrianople",
+     "lon": 26.56,
+     "lat": 41.68
+    },
+    "blocks": [
+     {
+      "side": "latin",
+      "label": "Latin dead (Louis among them)",
+      "kind": "army",
+      "lon": 26.45,
+      "lat": 41.69,
+      "len_km": 3,
+      "thick_km": 0.8,
+      "ring_km": 0,
+      "angle_deg": -40,
+      "color": [
+       168,
+       40,
+       40
+      ],
+      "schematic": true,
+      "source": "Villehardouin: Latin siege of Adrianople, Cuman feigned flight and ambush 13-14 Apr 1205; exact positions schematic"
+     },
+     {
+      "side": "bulgarian",
+      "label": "Bulgarian army",
+      "kind": "army",
+      "lon": 26.4,
+      "lat": 41.76,
+      "len_km": 4.5,
+      "thick_km": 1.1,
+      "ring_km": 0,
+      "angle_deg": 30,
+      "color": [
+       60,
+       140,
+       70
+      ],
+      "schematic": true,
+      "source": "Villehardouin: Latin siege of Adrianople, Cuman feigned flight and ambush 13-14 Apr 1205; exact positions schematic"
+     },
+     {
+      "side": "bulgarian",
+      "label": "Adrianople garrison",
+      "kind": "garrison",
+      "lon": 26.56,
+      "lat": 41.68,
+      "len_km": 2,
+      "thick_km": 0.7,
+      "ring_km": 1.2,
+      "angle_deg": 0,
+      "color": [
+       60,
+       140,
+       70
+      ],
+      "schematic": true,
+      "source": "Villehardouin: Latin siege of Adrianople, Cuman feigned flight and ambush 13-14 Apr 1205; exact positions schematic"
+     }
+    ],
+    "arcs": [],
+    "labels": [
+     {
+      "text": "Adrianople",
+      "lon": 26.56,
+      "lat": 41.68,
+      "dx_km": 1.8,
+      "dy_km": 0
+     }
+    ],
+    "contact": {
+     "lon": 26.44,
+     "lat": 41.71
+    },
+    "schematic": true,
+    "source_note": "Villehardouin: Latin siege of Adrianople, Cuman feigned flight and ambush 13-14 Apr 1205; exact positions schematic"
+   }
   },
   {
    "kode": "B11-13",
    "cam": [
-    25.9,
-    41.72,
-    6
+    26.5,
+    41.68,
+    0.5
    ],
+   "level": "war",
    "act": [
     "Latin Empire",
     "Second Bulgarian Empire"
@@ -988,8 +1535,8 @@
    "shields": [
     [
      "Baldwin",
-     26.15,
-     41.35,
+     26.44,
+     41.64,
      [
       [
        168,
@@ -1006,8 +1553,8 @@
     ],
     [
      "Kaloyan",
-     25.85,
-     42.05,
+     26.38,
+     41.75,
      [
       [
        60,
@@ -1022,7 +1569,86 @@
      ],
      "lion"
     ]
-   ]
+   ],
+   "war": {
+    "site": {
+     "name": "Adrianople",
+     "lon": 26.56,
+     "lat": 41.68
+    },
+    "blocks": [
+     {
+      "side": "bulgarian",
+      "label": "Kaloyan's army (Baldwin prisoner)",
+      "kind": "army",
+      "lon": 26.42,
+      "lat": 41.74,
+      "len_km": 5,
+      "thick_km": 1.2,
+      "ring_km": 0,
+      "angle_deg": 30,
+      "color": [
+       60,
+       140,
+       70
+      ],
+      "schematic": true,
+      "source": "Villehardouin: Latin siege of Adrianople, Cuman feigned flight and ambush 13-14 Apr 1205; exact positions schematic"
+     },
+     {
+      "side": "latin",
+      "label": "Latin survivors",
+      "kind": "army",
+      "lon": 26.49,
+      "lat": 41.65,
+      "len_km": 3,
+      "thick_km": 0.9,
+      "ring_km": 0,
+      "angle_deg": 50,
+      "color": [
+       168,
+       40,
+       40
+      ],
+      "schematic": true,
+      "source": "Villehardouin: Latin siege of Adrianople, Cuman feigned flight and ambush 13-14 Apr 1205; exact positions schematic"
+     },
+     {
+      "side": "bulgarian",
+      "label": "Adrianople garrison",
+      "kind": "garrison",
+      "lon": 26.56,
+      "lat": 41.68,
+      "len_km": 2,
+      "thick_km": 0.7,
+      "ring_km": 1.2,
+      "angle_deg": 0,
+      "color": [
+       60,
+       140,
+       70
+      ],
+      "schematic": true,
+      "source": "Villehardouin: Latin siege of Adrianople, Cuman feigned flight and ambush 13-14 Apr 1205; exact positions schematic"
+     }
+    ],
+    "arcs": [],
+    "labels": [
+     {
+      "text": "Baldwin taken alive",
+      "lon": 26.44,
+      "lat": 41.72,
+      "dx_km": -2.2,
+      "dy_km": 1.2
+     }
+    ],
+    "contact": {
+     "lon": 26.45,
+     "lat": 41.71
+    },
+    "schematic": true,
+    "source_note": "Villehardouin: Latin siege of Adrianople, Cuman feigned flight and ambush 13-14 Apr 1205; exact positions schematic"
+   }
   },
   {
    "kode": "B11-14",
@@ -1093,6 +1719,7 @@
      ]
     ]
    ],
+   "movement": true,
    "shields": [
     [
      "Baldwin",
@@ -1366,6 +1993,7 @@
      ]
     ]
    ],
+   "movement": true,
    "shields": [
     [
      "Baldwin",
@@ -1477,6 +2105,7 @@
      ]
     ]
    ],
+   "movement": true,
    "shields": [
     [
      "Kaloyan",
