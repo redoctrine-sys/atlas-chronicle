@@ -380,6 +380,7 @@ if TERR:
     TW,TH=int(R.W*(1+2*CFG.get('panel',{}).get('pan_margin',0.2))),int(R.H*(1+2*CFG.get('panel',{}).get('pan_margin',0.2)))
     V17=CFG.get('style',{}).get('terrarium_style','v17')=='v17'; KS=(MW*2)/R.W if V17 else 1.0   # v17 drawer renders at the mockup's 2x supersample; engine works at R.W (1.5x)
     TM.setup(int(TW*KS),int(TH*KS),os.path.join(args.cache or BASE,'terrarium'),os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','fonts') if V17 else f'{BASE}/peta/fonts',2 if V17 else 1)
+if TERR: TM.E.CARVE_DEFAULT[:]=[(c['pts'],c['width_km']) for c in CFG.get('style',{}).get('carve_straits',[])]   # narrow straits the DEM closes (config style.carve_straits: name, pts [lon,lat], width_km)
 SHIELD_BLANK={}; REGION_WASH_BAD={}; EDGE_AA=[None]; LABEL_LOG={}; PIN_LOG={}
 if not TERR: V17=False
 CHARGES={**dict(france='lis',angevin='lions',england='lions',papal='cross',venice='cross',byzantine='bars',jerusalem='cross'),**CFG.get('style',{}).get('shield',{}).get('charge_by_polity',{})}
@@ -398,7 +399,7 @@ import hashlib as _hl
 PAN_P = CFG.get('panel', {}).get('pan_margin', 0.2)
 def _cache_key(si):
     src = open(os.path.join(BASE, IN['regional_module'] if IN.get('regional_module') else 'peta/regional/render_peta_regional_uji90.py'), 'rb').read() if True else b''
-    return _hl.md5(json.dumps([SHOTS[si], shot_year(si), R.W, R.H, 'v3', PAN_P if (FIX.get('still_pan') and si in stills) else 0, bool(FIX.get('terrarium')) and not args.legacy_compat, 'terr5', 'v17draw24', LVL_RULE, CFG.get('style',{}).get('label_visibility_rule',{}), _hl.md5(json.dumps(POLITY_OVERRIDE,sort_keys=True).encode()).hexdigest()], sort_keys=True, default=str).encode() + src + open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','region_v17.py'),'rb').read()+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','tactical_v17.py'),'rb').read()+(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','war_v18.py'),'rb').read() if (SHOTS[si].get('war') or shot_level(SHOTS[si])=='war') else b'')).hexdigest()[:16]
+    return _hl.md5(json.dumps([SHOTS[si], shot_year(si), R.W, R.H, 'v3', PAN_P if (FIX.get('still_pan') and si in stills) else 0, bool(FIX.get('terrarium')) and not args.legacy_compat, 'terr5', 'v17draw24', LVL_RULE, CFG.get('style',{}).get('label_visibility_rule',{}), CFG.get('style',{}).get('carve_straits',[]),_hl.md5(json.dumps(POLITY_OVERRIDE,sort_keys=True).encode()).hexdigest()], sort_keys=True, default=str).encode() + src + open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','region_v17.py'),'rb').read()+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','tactical_v17.py'),'rb').read()+(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','war_v18.py'),'rb').read() if (SHOTS[si].get('war') or shot_level(SHOTS[si])=='war') else b'')).hexdigest()[:16]
 def _release_view(fr):
     v=getattr(fr,'v',None)
     if v is not None: v.mos=None; v.elev=None  # proj/p1 need only z/x0/y0/cx/cy/k; mosaic+elev are the RAM hogs

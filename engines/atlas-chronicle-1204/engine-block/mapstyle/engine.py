@@ -17,6 +17,8 @@ MW, MH = 1120, 622          # map area in final frame
 S = int(os.environ.get('MAP_S', 2))   # supersample
 W, H = int(os.environ.get('MAP_W', MW * S)), int(os.environ.get('MAP_H', MH * S))   # working size (block engine: 2352x1323, S=1)
 
+CARVE_DEFAULT = []   # [(lonlat polyline, width_km)] narrow straits the DEM grid closes (Bosphorus, Golden Horn); the block engine fills it from config style.carve_straits
+
 PAPER = np.array([236, 226, 204], float)
 SEA = np.array([234, 223, 201], float)      # sampled from world v4
 INK = (52, 40, 30)
@@ -100,6 +102,7 @@ class View:
         return km * 1000 / self.mpp
 
     def land_mask(self, seeds, carve=None):
+        carve = list(carve or []) + [(pts, max(2.0, self.km_to_px(wkm)) / S) for pts, wkm in CARVE_DEFAULT]   # block config style.carve_straits: width in km -> px of THIS view, never under 2 working px
         e = ndi.gaussian_filter(self.elev, 1.2 * S)
         neg = e <= 0.0
         lab, n = ndi.label(neg)
