@@ -213,7 +213,7 @@ def draw_route(d,pts,cam,shift,prog,color,dashed=False,width=7):
 RAIL=CFG['rail']
 _auto_rel=[ (sh.get('caption') or (sh['pins'][0][0].title() if sh.get('pins') else rows[i]['tahun_layar'])) for i,sh in enumerate(SHOTS)]
 REL_NAMES=(list(RAIL['names'])+_auto_rel[len(RAIL['names']):]) if RAIL.get('names') else _auto_rel   # configured rail names cover the first N shots; the rest fall back to caption/pin/year (no IndexError)
-stills={}; PANEL_CACHE={}
+stills={}; PANEL_CACHE={}; WAR_ANIM={}
 for i,r in enumerate(rows):
     if SHOTS[i].get('panel')=='still' and (r['still'].get('file') or SHOTS[i].get('still_from')):
         import glob as _g
@@ -899,6 +899,11 @@ for i in _times:
             prog=smoother(min(max((lt-rt[0])/rt[1],0),1))
             col=tuple(RS['color'])
             draw_route(d,pts,cam,shift,prog,col,dashed=bool(RS.get('dashed')),width=RS['width'])   # route_style kind 'flow' (money, goods, tribute): dashed, not a troop arrow
+        if shot_level(s)=='war' and s.get('war'):   # army animation (Pillow, per frame): blocks with 'path' move, arrows grow, contact X, one side breaks; static war shots skip this
+            import mapstyle.war_anim as _WA
+            if _WA.has_anim(s):
+                if si not in WAR_ANIM: WAR_ANIM[si]=_WA.spec(s['war'])
+                _reg=frame.crop((0,0,MW,MH)); frame.paste(_WA.draw(_reg,WAR_ANIM[si],lt,lambda lo,la: screen_xy(lo,la,cam,si)),(0,0)); d=ImageDraw.Draw(frame,'RGBA')
         if s.get('route_label'):
             RL=s['route_label']; ex,ey=screen_xy(RL['lon'],RL['lat'],cam,shift)
             lab=label(RL['text'],tuple(RL['color'])); frame.paste(lab,(int(ex),int(ey)),lab); d=ImageDraw.Draw(frame,'RGBA')

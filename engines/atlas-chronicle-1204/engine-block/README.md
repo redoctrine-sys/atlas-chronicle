@@ -44,3 +44,8 @@ Deviations/open (reported to Ridho): (1) examples 01/03 show a still before cont
 
 ## Work list (Ridho via relay, 2026-12-16) - status
 1 commit pending config (war compass box, skip state-A sheet): done. 2 map pans away from still (centre = transition, then pan): code in, render check running. 3 map style per level v17/v18/Terrarium: not started. 4 QA gates fullscreen: specified, not coded (no fullscreen/war scenes in Block 1 yet). 5 rail+legend full-rail test: not done. 6 label collisions (shield name vs label, baked names vs still): baked names now obstacles/pan; shield-name overlap open. 7 leader lines, camera stations, cinematography gates, data sheet render, kata_ts, loudnorm, full Block 1 render: open. 8 visual-rules doc: waiting for the file.
+
+## War army animation (Pillow, no Node/resvg)
+`mapstyle/war_anim.py` draws moving platoons per frame on top of the baked war map (Windows/Linux pixel parity: Pillow only).
+Optional data in `shot.war.blocks[]`: `path` ([[lon,lat],...] start -> final block position), `breaks` (scatters after contact), `arrow` (war arrow grows along the path, max 2 per side); `war.contact` = X position.
+Beats after 1.0 s: arrow 0-1, approach 1-3, X 3.0-3.4, arrow fade 3.4-3.9, break 3.8-5.4, hold. No `path` = static baked block, no arrow (docs 3.4). Sample: `qa/war-anim-B10-03-sample.png` (test overlay data, not official).

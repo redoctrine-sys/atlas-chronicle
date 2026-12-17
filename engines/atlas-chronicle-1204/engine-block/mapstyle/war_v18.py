@@ -67,11 +67,11 @@ def render_war(v, clio, war, seeds=None, avoid=(), grey=()):
                 a = math.radians(b.get('angle_deg', 0)); r = max(b['ring_km'] * kmpx, F(36) + b['thick_km'] * kmpx / 2); bx_, by_ = gx + r * math.cos(a), gy + r * math.sin(a); rot = a + math.pi / 2
             else:
                 bx_, by_ = P(b['lon'], b['lat']); rot = math.radians(b.get('angle_deg', 0))
-            blocks.append((bx_, by_, b['len_km'] * kmpx, b['thick_km'] * kmpx, rot, fill, edge, cols, rows, b['side']))
+            blocks.append((bx_, by_, b['len_km'] * kmpx, b['thick_km'] * kmpx, rot, fill, edge, cols, rows, b['side'], bool(b.get('path'))))   # [10] animated by war_anim (not baked)
         else:
             a = math.radians(b['deg']); r = b['ring_km'] * kmpx
             fill, edge = sides[b['side']]
-            blocks.append((gx + r * math.cos(a), gy + r * math.sin(a), b['len_km'] * kmpx, b['thick_km'] * kmpx, a + math.pi / 2, fill, edge, b.get('cols', 6), b.get('rows', 2), b['side']))
+            blocks.append((gx + r * math.cos(a), gy + r * math.sin(a), b['len_km'] * kmpx, b['thick_km'] * kmpx, a + math.pi / 2, fill, edge, b.get('cols', 6), b.get('rows', 2), b['side'], False))
     keep = np.zeros((H, W), np.uint8)
     def keep_poly(pts): cv2.fillPoly(keep, [np.array(pts, np.int32)], 1)
     def keep_rect(b, m=0): keep_poly([(b[0] - m, b[1] - m), (b[2] + m, b[1] - m), (b[2] + m, b[3] + m), (b[0] - m, b[3] + m)])
@@ -197,7 +197,8 @@ def render_war(v, clio, war, seeds=None, avoid=(), grey=()):
         dashed(d, np.stack([ax_ + r * np.cos(ang), ay_ + r * np.sin(ang)], 1), a.get('dash', 12) * S, a.get('gap', 7) * S, edge + (255,), int(a.get('w', 3) * S))
     for ax_, ay_, lx_, ly_, bb in leaders:   # leader: anchor dot + thin line to the nearest edge of the moved label
         ex_, ey_ = min(max(ax_, bb[0]), bb[2]), min(max(ay_, bb[1]), bb[3]); d.line([(ax_, ay_), (ex_, ey_)], fill=(70, 60, 50, 230), width=max(1, int(1.3 * S))); d.ellipse([ax_ - F(2.5), ay_ - F(2.5), ax_ + F(2.5), ay_ + F(2.5)], fill=(70, 60, 50, 255))
-    for b in blocks: draw_block(d, b[0], b[1], b[2], b[3], b[4], b[5] + (255,), b[6] + (255,), b[7], b[8], S)
+    for b in blocks:
+        if not b[10]: draw_block(d, b[0], b[1], b[2], b[3], b[4], b[5] + (255,), b[6] + (255,), b[7], b[8], S)
     if site: castle_icon(d, gx, gy, F(30), MAROON, big=True)
     lay = shadow_pass(lay, blur=3, off=(3, 4), alpha=70)
     ter.alpha_composite(lay)
