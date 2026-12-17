@@ -446,3 +446,27 @@ Susunan berkas (urutan dan judul bagian). Contoh lengkap yang lolos gerbang dan 
 16. Mengisi atau menaikkan durasi target sesudah draf tanpa persetujuan tercatat; meloloskan draf >+20% di atas target (§3.4).
 17. Judul berpola terlarang J-1; kartu yang tidak cocok dengan gambarnya (V-1); tanggal berpresisi hari yang bersumber `naskah:`/`warisan:` (F-4).
 18. Pergantian keluarga atau adegan yang baris pertamanya tanpa tempat, waktu, atau subjek bernama (H-8); nama tokoh yang ditunda ke baris kedua; "Meanwhile" untuk peristiwa yang tidak bersamaan; lompatan mundur tanpa penanda mundur terucap.
+
+## Audit monetisasi 1204 (2026-12-17) — naskah
+
+**WAJIB sebelum render final:**
+- Baris kekerasan (daftar di story-and-shots: B4-11, B7-19, B8-13, B8-20/21,
+  B11-18, B15-14, B16-11/12, B17-19, B21-05) aman iklan selama nada dokumenter:
+  tidak sensasional, tidak detail grafis, akibat disebut tanpa mengumbar cara.
+- Kata pemicu (massacre, beheaded, gore, dan sejenisnya) DILARANG di judul,
+  thumbnail, dan 500 karakter pertama deskripsi. Di badan narasi boleh bila
+  faktual dan dokumenter.
+- G-HUMAN pelafalan: nama non-Inggris wajib uji dengar sebelum VO final.
+  Daftar 1204 yang belum dicek: Mourtzouphlos, Choniates, Qutb al-Din Aibak,
+  Zhongxingfu, Chakirmaut (tambah nama lain yang muncul saat menulis).
+  Tandai di naskah dengan [CEK-LAFAL: nama] sampai Skipper mendengar dan
+  meloloskan; tanda tidak boleh ikut terbaca VO.
+
+**WAJIB saat upload (bukan render):** label pengungkapan "Altered or synthetic
+content"; blok atribusi musik CC BY 4.0 (Kevin MacLeod, 7 trek) + Cliopatria,
+Terrarium, Natural Earth, Alegreya di deskripsi dan kartu kredit penutup;
+upload Unlisted dulu untuk cek Content ID sebelum publik.
+
+**Catatan untuk Code (bukan skill ini):** episode_audio_1204.json menyebut
+prolog memakai The Pyre (bgm02) sementara tabel penempatan memakai Crusade
+(bgm01) — samakan sebelum render final.

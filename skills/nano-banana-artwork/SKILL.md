@@ -407,7 +407,7 @@ naskah asli dan foto lokasi yang gayanya cocok tidak ada — dan hanya atas brie
   lembar acuan visual (butir cek fakta di bawah), BUKAN dari lukisan anchor: kostum
   *Entry of the Crusaders* adalah imajinasi 1840, dan "ala Delacroix" menarik model ke
   busana Orientalis abad ke-19 (sorban Utsmani, busana Maroko/Aljazair) yang anakronistik
-  untuk 1198–1210. Setiap prompt memuat kalimat ini (EN): "The Delacroix reference governs
+  untuk periode episode. Setiap prompt memuat kalimat ini (EN): "The Delacroix reference governs
   brushwork, light and palette ONLY. Do NOT copy its costumes, armour, architecture or
   composition. Do NOT add 19th-century Orientalist dress or ornament. Depict [wilayah]
   in [tahun] exactly as specified below. Do NOT include any object, vehicle, clothing, material, or technology from after [tahun] — no electricity, engines, modern glass, plastic, or printed text."
@@ -468,3 +468,16 @@ naskah asli dan foto lokasi yang gayanya cocok tidak ada — dan hanya atas brie
   wilayah, fakta, anchor gaya Delacroix). Nano-banana tidak memutuskan sendiri gambar panel
   mana yang digenerate, dan tidak menggantikan pencarian naskah asli (map-timeline §7 butir 6:
   menggenerate sebelum pencarian naskah asli selesai = pelanggaran).
+
+### Aturan still: ketepatan zaman dan QC (universal, semua episode map-timeline)
+Aturan ini tidak menyebut tahun atau budaya tertentu; isi per episode ada di **profil zaman** episode itu (data episode, bukan skill).
+
+1. **Profil zaman wajib sebelum still dibuat.** Tiap episode punya satu berkas profil zaman: rentang tahun dan wilayah episode, lalu **per budaya/pihak yang tampil** — pakaian sipil, pakaian rohaniwan, zirah dan senjata, pasukan berkuda, armada/kapal, bangunan/kastil/kota, heraldik/lambang, benda sehari-hari. Tiap kategori memuat daftar **boleh** dan **dilarang (anakronisme)**, masing-masing dengan **sumber** (objek museum, naskah bergambar sezaman, kajian budaya material). Profil menjadi bahan lembar acuan visual per still (butir cek fakta di atas); butir tanpa sumber tidak dimasukkan ke prompt.
+2. **Tiap pihak/budaya memakai budaya materialnya sendiri.** Jangan menyamakan pihak yang berbeda (mis. satu "gaya Eropa" untuk semuanya, atau satu "gaya Timur" untuk semuanya); pakaian, zirah, kapal, dan bangunan dibedakan per pihak.
+3. **Heraldik** mengikuti emblem yang dipakai di peta episode itu (set emblem episode); polos bila ragu atau tidak tercatat dipakai pihak itu pada periodenya.
+4. **Batas akhir periode:** tidak ada benda, bangunan, kapal, senjata, atau gaya yang baru muncul sesudah akhir rentang episode. Prompt memuat kalimat larangan anakronisme dari butir "Gaya ≠ isi" dengan periode dan wilayah episode.
+5. **Bila ragu, sederhanakan.** Hindari detail yang tidak bisa diverifikasi; komposisi menghindarinya (jarak, siluet, potongan) alih-alih diserahkan ke tebakan model.
+6. **Tanda khas AI ditolak:** tangan/jari cacat, wajah rusak pada figuran, huruf atau tulisan palsu, simetri aneh, kilap render 3D. **Tidak ada teks terbaca di dalam gambar**; satu-satunya teks adalah label layar "AI generated" yang dipasang perakitan.
+7. **Satu gaya lukisan konsisten** per episode/seri (palet dan cahaya sama antar blok); tokoh bernama tanpa wajah, figuran boleh berwajah (aturan yang sudah ada di atas).
+8. **Checklist QC per still — wajib sebelum dipakai, hasil dicatat** (satu baris per still di log yang sama dengan log-usage): (a) tiap kategori profil zaman untuk tiap pihak yang tampil, (b) heraldik, (c) tokoh bernama tanpa wajah, (d) tanda khas AI, (e) gaya konsisten, (f) label "AI generated" terpasang. **Satu butir gagal = still dibuat ulang**, bukan diberi catatan.
+9. **Platform:** still AI bergaya lukisan tetap diberi label; saat upload periksa kebutuhan pengungkapan konten sintetis/AI di platform tujuan (mis. YouTube) pada hari upload.
