@@ -4,7 +4,7 @@ Branches: separate branches only, fetch + rebase before push, never main or clau
 Tick an item when done, in the same commit as the work.
 
 ## Code (in order)
-- [ ] C1 Gates Blok 1, 8, 10, 11, 19 (running, fix what fails). Blok 20 PASS.
+- [ ] C1 Gates: Blok 1 PASS, Blok 8 PASS (B8-13 camera moved south, was 57.6 px from the still), Blok 20 PASS; Blok 10, 11, 19 running
 - [x] C2 Muse still audit applied (B8-06 dropped, B20-07 dropped, B8-13/B11-02/B11-03/B11-19/B19-06 fixed) - 66f4e33
 - [ ] C3 Final render prolog + Blok 1, push
 - [x] C4 engine-war-handoff pushed for Muse to base on

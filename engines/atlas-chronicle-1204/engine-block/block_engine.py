@@ -1179,7 +1179,7 @@ def run_gates():
     if CFG.get('style',{}).get('background_realms',{}).get('region_wash_dens')==0:   # Ridho 2026-12-16: region = no wash outside the event
         _lvl={_s['kode']:shot_level(_s) for _s in SHOTS}   # tactical keeps its own background wash (0.26): this rule is for region maps only
         for g in gate_region:   # recorded at render time (cache json); older cache entries without the key are covered by the config invariant above
-            if _lvl.get(g['shot'])=='region' and g.get('wash_bad'): fails.append(f"{g['shot']}: wash on non-event realms {sorted(g['wash_bad'])[:5]}")
+            if g.get('shot') and _lvl.get(g['shot'])=='region' and g.get('wash_bad'): fails.append(f"{g['shot']}: wash on non-event realms {sorted(g['wash_bad'])[:5]}")
     LVR=CFG.get('style',{}).get('label_visibility_rule',{})   # Ridho 2026-12-16: label cut/covered -> 1) move the camera, 2) leader line to a free spot
     if LVR.get('enabled'):
         for g in gate_region:
