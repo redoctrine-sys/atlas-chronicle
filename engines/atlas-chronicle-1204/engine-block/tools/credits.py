@@ -100,17 +100,26 @@ def measure(d, fb, fh, h, paras, mx):
     for p in paras: n += len(wrap(d, p, fb, cw))
     return int(sz * 1.9) + int(n * sz * 1.25) + int(len(paras) * sz * 0.45) + int(sz * 0.6)
 _im = Image.new('RGB', (W, H)); _d = ImageDraw.Draw(_im); _fb, _fh = font(sz), font(int(sz * 1.2), True); _mx = int(W * 0.08); _top = int(H * 0.07) + int(sz * 3.2); _limit = H * 0.93
-cur, y = [], _top
-for h, paras in lines:
-    chunk = []
-    for p in paras:   # a group may be split between pages at paragraph borders, heading repeated with "(cont.)"
-        need = measure(_d, _fb, _fh, h, [p], _mx) - (int(sz * 1.9) if chunk else 0)   # the heading counts once per page chunk
-        if y + need > _limit and (chunk or cur):
-            if chunk: cur.append((h, chunk)); chunk = []
-            PAGES.append(cur); cur, y = [], _top
-        chunk.append(p); y += need
-    if chunk: cur.append((h, chunk))
-if cur: PAGES.append(cur)
+def paginate(limit):
+    pages = []; cur, y = [], _top
+    for h, paras in lines:
+        chunk = []
+        for p in paras:   # a group may be split between pages at paragraph borders, heading repeated with "(cont.)"
+            need = measure(_d, _fb, _fh, h, [p], _mx) - (int(sz * 1.9) if chunk else 0)   # the heading counts once per page chunk
+            if y + need > limit and (chunk or cur):
+                if chunk: cur.append((h, chunk)); chunk = []
+                pages.append(cur); cur, y = [], _top
+            chunk.append(p); y += need
+        if chunk: cur.append((h, chunk))
+    if cur: pages.append(cur)
+    return pages
+PAGES = paginate(_limit)
+# balance: keep the page count, lower the limit until just before it would grow, so the last page is not nearly empty
+_n = len(PAGES); _lim = _limit
+while _lim > H * 0.45:
+    _t = paginate(_lim - H * 0.01)
+    if len(_t) != _n: break
+    _lim -= H * 0.01; PAGES = _t
 def render(page, k, n):
     im = Image.new('RGB', (W, H), PAPER); d = ImageDraw.Draw(im); fb, fh, ft = font(sz), font(int(sz * 1.2), True), font(int(sz * 2.1), True)
     mx = int(W * 0.08); cw = W - 2 * mx; y = int(H * 0.07)
@@ -122,16 +131,18 @@ def render(page, k, n):
             y += int(sz * 0.45)
         y += int(sz * 0.6)
     return im, y
-paths = []
+paths = []; heights = []
 for k, pg in enumerate(PAGES):
-    im, y = render(pg, k, len(PAGES)); pth = os.path.join(a.out, 'credits-%02d.png' % (k + 1)); im.save(pth); paths.append(pth)
+    im, y = render(pg, k, len(PAGES)); heights.append(y); pth = os.path.join(a.out, 'credits-%02d.png' % (k + 1)); im.save(pth); paths.append(pth)
     if y > H: sys.exit('page %d overflows (%d > %d)' % (k + 1, y, H))
 print('cards', len(paths), 'font', sz, 'px:', ', '.join(os.path.basename(x) for x in paths))
 if a.video:
     import subprocess
-    fps = 30; fade = 1.0; per = a.seconds / len(paths); segs = []
+    fps = 30; fade = 1.0; segs = []
+    _w = [max(h_ - int(H * 0.07), 1) for h_ in heights]; _min = 6.0   # reading time follows the amount of text (min 6 s per page), total stays a.seconds
+    _rest = max(a.seconds - _min * len(paths), 0); durs = [_min + _rest * w_ / sum(_w) for w_ in _w]
     for k, pth in enumerate(paths):
-        o = os.path.join(a.out, 'seg%02d.mp4' % k); segs.append(o)
+        per = durs[k]; o = os.path.join(a.out, 'seg%02d.mp4' % k); segs.append(o)
         r = subprocess.run(['ffmpeg', '-y', '-loop', '1', '-framerate', str(fps), '-i', pth, '-t', '%.3f' % per, '-vf', 'fade=t=in:st=0:d=%s,fade=t=out:st=%.2f:d=%s,format=yuv420p' % (fade, per - fade, fade),
                             '-c:v', 'libx264', '-crf', '18', '-r', str(fps), o], capture_output=True, text=True)
         if r.returncode: sys.exit(r.stderr[-800:])

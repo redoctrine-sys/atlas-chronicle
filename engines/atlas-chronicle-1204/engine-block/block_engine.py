@@ -935,8 +935,11 @@ for i in _times:
             dx=(pc[0]-cc[0])/cc[2]*MW*u; dy=-(pc[1]-cc[1])/(cc[2]*math.cos(math.radians(40))*MH/MW)*MH*u
             # affine inverse: layar -> prev
             a=1/k; cx0,cy0=MW/2,MH/2
-            warped=prev.transform((MW,MH),Image.AFFINE,
-                (a,0,cx0-a*(cx0+dx),0,a,cy0-a*(cy0+dy)),resample=Image.BILINEAR,fillcolor=(238,229,208))
+            _aff=(a,0,cx0-a*(cx0+dx),0,a,cy0-a*(cy0+dy))
+            warped=prev.transform((MW,MH),Image.AFFINE,_aff,resample=Image.BILINEAR,fillcolor=(238,229,208))
+            # camera jump far enough that the previous map leaves the screen: where it is gone, show the new map (soft edge), never an empty paper frame (Kowalski M8: blank ~0.5 s at the 1199->1200 jump)
+            _cov=Image.new('L',(MW,MH),255).transform((MW,MH),Image.AFFINE,_aff,resample=Image.BILINEAR,fillcolor=0).filter(ImageFilter.GaussianBlur(18))
+            warped=Image.composite(warped,mp,_cov)
             mp=Image.blend(warped,mp,smoother(min(max((lt-1.2)/0.4,0),1)))
         frame.paste(mp,(0,0)); d=ImageDraw.Draw(frame,'RGBA')
         # rute (one or several arrows; style/timing per kind from config route_style, per-shot override route_timing)
