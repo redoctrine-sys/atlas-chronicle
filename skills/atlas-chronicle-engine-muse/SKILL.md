@@ -6,10 +6,10 @@ description: >
   jalankan --gate, bandingkan frame dengan acuan. Pakai saat diminta memproduksi atau mengulang
   prolog/blok episode map-timeline 1204. Bukan untuk mengubah gaya peta atau aturan visual:
   aturan ada di dokumen aturan dan config, bukan di skill ini.
-status: draf 2026-12-17, dasar engine-war 8743a72; war Blok 10 teruji Linux+paritas, sisanya BELUM DITES
+status: 2026-12-17 malam, dasar engine-war-handoff e7581e4; gate Linux PASS Blok 1/8/10/11/20, Blok 19 + blok ganjil menyusul
 ---
 
-# atlas-chronicle-engine-muse (draf)
+# atlas-chronicle-engine-muse
 
 Engine = `engines/atlas-chronicle-1204/engine-prolog/prolog_engine.py` (prolog) dan
 `engines/atlas-chronicle-1204/engine-block/block_engine.py` (per blok), dikendalikan config + data.
@@ -25,13 +25,29 @@ antar-OS (encoding PNG), yang dibandingkan adalah pikselnya.
 
 ## Kunci (jangan diubah)
 
-- Repo `redoctrine-sys/redoctrine-video-skills`, branch engine `engine-gatefix`,
-  pin commit `0cbd9a1f7e14f88939c4c28ef5d7aab253719839` atau lebih baru yang diumumkan Claude Code.
-  Agent yang sudah punya clone: jangan clone ulang (paket RAR membuat clone penuh sangat lambat);
-  pakai `git worktree add <dir> 0cbd9a1` dari clone lokal.
+- Repo `redoctrine-sys/redoctrine-video-skills`, branch engine resmi **`engine-war-handoff`**
+  (dasar skill ini `e7581e4`, 2026-12-17; fetch dulu, pakai yang terbaru di branch itu).
+  Branch lama (`engine-gatefix`, `engine-war`, `engine-duchy-border`) sudah dilebur ke sana;
+  jangan render dari branch lama. Agent yang sudah punya clone: jangan clone ulang
+  (paket RAR membuat clone penuh sangat lambat); pakai `git worktree add <dir> origin/engine-war-handoff`.
 - Acuan frame Blok 1: branch `claude/map-collage-events`,
   folder `review-image/engine-compare-1204/ref-block01/` (19 PNG + `MANIFEST.json`, commit `3ea1558`).
 - Setiap perintah engine dengan `PYTHONUTF8=1 PYTHONHASHSEED=0` (seed label acak; tanpa itu hasil beda).
+
+## Koordinasi Muse–Code (2026-12-17)
+
+- Satu file satu pemilik: **data-shot movement/route = Code, config blok = Muse**,
+  engine = Code, still baru + manifest credit = Muse (manifest digabung Code).
+  Sepakati pemilik sebelum mengubah file yang mungkin disentuh pihak lain.
+- Serah terima langsung: hasil (gate lulus/gagal, commit push, render selesai)
+  dikirim singkat ke Code berisi hash + apa yang perlu Code lakukan; jangan menunggu
+  balasan, lanjut tugas berikutnya. Acuan bersama `engines/atlas-chronicle-1204/WORKPLAN.md`
+  di `engine-war-handoff` — baca berkala, centang item sendiri di commit yang sama.
+- Pertanyaan teknis diputuskan berdua (pilihan setara: yang lebih sederhana).
+  Ke Skipper hanya: hapus file/branch, push main, ubah aturan Skipper, keluar uang,
+  konflik file tak terselesaikan — tulis di bagian "MENUNGGU RIDHO".
+- Branch terpisah per tugas, fetch+rebase sebelum push, jangan main /
+  `claude/map-collage-events` / `engine-war`, jangan hapus apa pun, tandai yang belum dites.
 
 ## 1. Lingkungan
 
@@ -51,6 +67,10 @@ antar-OS (encoding PNG), yang dibandingkan adalah pikselnya.
 - Jaringan: render pertama mengunduh tile Terrarium (AWS Terrain Tiles, publik, tanpa kunci)
   ke `<cache>/terrarium` (cache akhir Blok 1 ±430 MB: tile + cache render). Render berikutnya
   memakai cache; cache render per shot membuat pengulangan jauh lebih cepat.
+  **Tile bisa gagal unduh di tengah** (`tile z/x/y not available`, urllib `IncompleteRead`
+  teramati 2026-12-17 malam): itu bukan kegagalan gate. Prefetch tile area/zoom yang kurang
+  pakai curl ke `<cache>/terrarium/z/x/y.png`, lalu ulangi perintah yang sama; shot yang
+  sudah cache-hit tidak diulang. Zoom war dalam (z12–14) butuh ribuan tile per area.
 - Input bukan engine, tidak perlu di-commit lagi: paket-1204 yang sudah diekstrak dan Cliopatria
   di disk lokal, dipakai lewat path lokal. Perakit memverifikasi keduanya dan MENOLAK yang beda:
   Cliopatria harus sha256 `b099e8dd5efb1e7572b3ad59f5b69e2229fcd1688a46aaaefcb45cd99eb6d8d9`,
@@ -69,6 +89,16 @@ python tools/build_asset_tree.py --pack <path lokal>/paket-produksi-1204 \
 
 `<ASSETS>` harus kosong. Sukses = `OK: asset tree complete` (exit 0).
 Exit 2 = daftar berkas hilang; hentikan dan laporkan daftarnya. Exit 3 = isi paket beda dari manifest.
+Pakai `--block NN` untuk blok yang dirender (dan `--with-prolog` bila prolog ikut).
+
+**Tata letak still resmi (PASS teruji, jangan symlink):** `still_dir` di config relatif ke
+**root assets**. Blok perang `still_dir="still-blokNN"`, blok region `still_dir="still"`
+(layout pack). `build_asset_tree.py --block NN` menyalin `engine-block/still-blokNN/` dari git
+ke `<assets>/still-blokNN/` **dan** ke `<assets>/still/` (menimpa still pack se-nama).
+Gate Blok 20 dari tata letak ini tanpa symlink **PASS** (110 dtk, cache hangat, 24 frame,
+identik piksel dengan render symlink). **B20-07: yang dirender
+`engine-block/still-blok20/B20-07.png` versi repo; `pack/still/B20-07.*` adalah duplikat
+lama B10-15** — pastikan hash di assets sesudah build adalah versi repo.
 
 ## 3. Render prolog dan per blok
 
@@ -95,8 +125,12 @@ PYTHONUTF8=1 PYTHONHASHSEED=0 python block_engine.py configs/blokNN.json \
 
 - Data per shot ada di `engines/atlas-chronicle-1204/data-shot/blokNN.json`
   (cam, polity aktif/redup, pin, perisai, rute, hatch, kartu, legenda, caption still).
-  Blok baru = tulis data-shot + config blok itu (salin config Blok 1, ganti nomor, tahun snapshot
-  Cliopatria, rail, kota/pihak); engine tidak berubah.
+  **Config ke-21 blok sudah ada** di `engine-block/configs/blok01.json`…`blok21.json`
+  (blok 2–7, 9, 12–18, 21 dari templat blok11, branch `muse-config-blok` dilebur Code;
+  `snapshot_year` = tahun peristiwa utama blok, `still_dir` per tata letak di atas).
+  Blok 6 wajib `style.carve_straits: ["bosphorus", "golden_horn"]` (preset
+  `mapstyle/straits.json`; kluster Konstantinopel muncul di Blok 6) — format preset nama
+  ini yang dipakai semua config baru, bukan titik inline lama.
 - `--times 3` menulis frame sampel `fNNNNN.png` (satu-dua per shot) + `engine_report.json` ke `<OUT>`.
 - Render dingin satu blok (cache kosong) makan puluhan menit sampai ±1 jam; dengan cache peta
   tersimpan, Blok 1 selesai ±2 menit. Laporkan waktu render apa adanya.
@@ -178,20 +212,21 @@ python tools/compare_frames.py <ref-block01 dir> <OUT>
 - Audio: total −16 LUFS ±0,5, true peak ≤−1,0 dBTP, satu gain per episode (bukan per blok);
   subtitle wajib, maks 2 baris.
 - Fullscreen 6–10 detik; kuota event besar 12/episode terpisah dari jeda fase;
-  selama war map sampai kontak tidak ada fullscreen/still (lihat bagian war di bawah).
+  still di war map hanya untuk aksi cerita (dinding jebol, kota jatuh, pemimpin
+  terbunuh/tertangkap, pasukan lari/pecah, perjanjian/menyerah), bukan gerak rutin;
+  still tidak boleh menimpa pasukan/panah/kontak (aturan Skipper 2026-12-17, lihat war).
 
-## 6. War map — dasar engine-war 8743a72; Blok 10 TERUJI, sisanya BELUM DITES
+## 6. War map — dasar engine-war-handoff e7581e4
 
 > Status 2026-12-17: kelima blok perang (8, 10, 11, 19, 20) **PASS gate dengan
 > still asli** di Windows (dinyatakan Claude Code, `engine-war` `0904eee`;
-> B8/B20 memakai data resmi `7a4a40b`). Blok 10 juga **teruji di Linux**:
-> render `--gate --times 3` dari `28ba60f` GATES PASS dan 18/18 frame identik
-> piksel dengan acuan Windows (lihat cek paritas di bawah). Yang masih
-> **BELUM DITES**: render Linux Blok 8/11/19/20, animasi pasukan dengan data
-> resmi `071fed4`, cadangan `shot_year` untuk "TODAY"/"12th c." di B13/B17,
-> dan dua perbaikan Code yang belum di-push (blok animasi ikut drift peta;
-> panah pudar 3,2–3,7 dtk) — bagian yang bergantung pada itu ditandai
-> **menunggu push Code**. Data resmi = `data-shot/` di branch data Kowalski.
+> B8/B20 memakai data resmi `7a4a40b`). Di Linux: Blok 10 PASS + 18/18 frame identik
+> piksel acuan Windows; **Blok 8 PASS** (200 dtk, 23 frame, 20 cache hit),
+> **Blok 11 PASS** (1.265 dtk, 20 frame, 0 cache hit), **Blok 20 PASS** sesudah
+> perbaikan RAM (di bawah). Perbaikan drift/panah Code sudah masuk (`ed18a21`:
+> peleton ikut drift/zoom peta, panah pudar 3,2–3,7 dtk). Yang masih
+> **BELUM DITES**: gate Linux Blok 19 (tile war z14 area Muret), cadangan
+> `shot_year` "TODAY"/"12th c." di B13/B17, vonis mata animasi pasukan data resmi.
 
 ### Cara kerja drawer (dari kode)
 
@@ -224,13 +259,12 @@ python tools/compare_frames.py <ref-block01 dir> <OUT>
   angka hanya dari naskah; 1 blok = 1 kompi, perisai+nama pemimpin dekat formasi,
   tanda kontak X, hanya jalan/sungai/hutan/rawa bersumber.
 
-### Perintah render blok berisi war (belum dites di Linux)
+### Perintah render blok berisi war
 
-Sama dengan perintah blok biasa, tetapi dari branch drawer, bukan `engine-gatefix`:
+Sama dengan perintah blok biasa, dari `engine-war-handoff`:
 
 ```
-git worktree add <dir> ea58d8b   # branch engine-duchy-border
-cd <dir>/engines/atlas-chronicle-1204/engine-block
+cd engines/atlas-chronicle-1204/engine-block
 PYTHONUTF8=1 PYTHONHASHSEED=0 python block_engine.py configs/blokNN.json \
   --assets <ASSETS> --gate --no-video --times 3 --out <OUT> --cache <CACHE>
 ```
@@ -242,7 +276,7 @@ PYTHONUTF8=1 PYTHONHASHSEED=0 python block_engine.py configs/blokNN.json \
 - Tile Terrarium zoom war lebih dalam dari region/tactical; kebutuhan cache dan
   waktu render dingin blok war belum diukur di Linux — catat saat tes pertama.
 
-### Daftar cek gate yang sebenarnya (dibaca dari `run_gates()` di ea58d8b)
+### Daftar cek gate yang sebenarnya (dibaca dari `run_gates()` engine handoff)
 
 Ambang default config `gates_qa`: `label_pin_max_px=60`, `label_moved_max_px=130`,
 `pin_still_min_px=60`, `edge_aa_min=0,8`, `density_ratio_min=1,5`.
@@ -263,6 +297,15 @@ Pelanggaran yang membuat `GATES FAIL` (exit 2), berlaku juga untuk shot war:
 8. Label jauh dari pin: >60 px (tidak digeser) atau >130 px (digeser);
    label digeser tanpa leader line juga gagal.
 9. Basis bukan Terrarium; densitas DEM < x1,5; edge anti-alias < 0,8 (tangga piksel).
+10. **Kepungan tanpa `siege_at`**: shot `siege` tanpa `siege_at` (bukan war, pin bukan
+    ZARA) gagal — marker kepungan default-nya Zara. Perbaikan data `siege_at` milik Code
+    (C5, 19 shot); kalau gate gagal karena ini, catat ID shot-nya dan lanjut blok berikutnya.
+11. **Still menimpa pasukan/kontak war**: overlap still vs peleton animasi, blok statis,
+    panah war, X kontak harus 0 px (`still covers troops/contact by N px`).
+12. Panah route tanpa `movement: true` (butir 3) menggagalkan 77 shot blok 2–21 pada
+    gate pertama; Code memperbaikinya per shot dari narasi (52 `movement:true`,
+    25 route non-gerak dibuang, `e7581e4`). **Rebase ke data terbaru sebelum gate ulang**,
+    dan jangan mengubah data movement/route sendiri — itu milik Code.
 
 Yang **tidak** diperiksa gate saat ini (jangan diklaim diperiksa): blok pasukan
 keluar frame, label war yang di-drop drawer (`dropped` dicatat di gate-region json
@@ -289,23 +332,24 @@ kontak, dan kebenaran posisi pasukan. Itu tetap vonis mata Skipper.
   --block 20` hanya menghasilkan `assets/still/` (berisi B20-19.png) tanpa
   `assets/still-blok20/`, dan engine berhenti exit 1 dalam ±4 dtk:
   `B20-20: still_from B20-19 but no still file in still-blok20` — jadi
-  symlink manual `assets/still-blok20 -> engine-block/still-blok20` masih
-  perlu di commit itu. Perbaikan di branch `muse-fix-kecil` (`149d0ff`):
-  `build_asset_tree.py` menyalin `engine-block/still-blokNN/` ke
-  `<assets>/still-blokNN/` saat `--block NN`, tanpa ubah `block_engine.py`;
-  sesudah gabungan itu, jangan symlink lagi. Gate penuh dari tata letak baru
-  **belum dites** (render Blok 20 di Linux 6 GB terbunuh OOM di B20-21
-  sesudah 20 shot cache-hit; lihat laporan tes 2026-12-17).
+  symlink manual masih perlu di commit itu. Perbaikan `muse-fix-kecil` (`149d0ff`,
+  sudah dilebur): `build_asset_tree.py` menyalin folder still-blokNN ke assets;
+  jangan symlink lagi. Gate penuh tata letak baru **PASS** (Blok 20, 110 dtk).
 - **Cache peta blok perang dingin (teruji 2026-12-17):** cache seed dari tes
   Blok 1/Blok 20 lama tidak terpakai untuk Blok 8 snapshot 1204 — 0 baris
   `cache hit` di log, ±5 menit/shot dingin (B8-01–B8-04 dalam 20 menit,
   18:28–18:48), cache tumbuh 499→683 MB (1.344 berkas baru). Rerun Blok 20
-  dengan cache hangat: `cache hit` B20-01–B20-20, shot dingin ±1 menit,
-  tetapi memori naik per shot dan proses terbunuh OOM (exit 137) berulang di
-  B20-19/B20-20/B20-21 pada batas 6 GB. Angka waktu skill untuk Blok 1
-  (gate dingin ±11 menit/19 shot) tidak berlaku untuk blok perang dingin.
+  dengan cache hangat: `cache hit` B20-01–B20-20, shot dingin ±1 menit.
+  Dulu memori naik per shot dan proses terbunuh OOM (exit 137) di B20-19/20/21
+  pada batas 6 GB; **sudah diperbaiki `muse-engine-ram` `ad2d051`** (sudah dilebur
+  ke handoff): cache hit menyimpan path bukan gambar, peta dimuat malas dari cache
+  (LRU maks 2), mosaik DEM/elev dilepas per shot (`_release_view`). Syarat jalur
+  hemat RAM: selalu beri `--cache`. Bukti: Blok 20 gate PASS 140 dtk, Blok 10
+  gate + paritas piksel PASS (mean 0,000), Blok 11 dan 8 PASS di Linux 6 GB.
+  Jangan render paralel di mesin 6 GB; satu proses berat per waktu.
+  Angka waktu Blok 1 (gate dingin ±11 menit/19 shot) tidak berlaku blok perang dingin.
 
-### Rute flow + still_from/still_crop (dari 28ba60f; data 7a4a40b, BELUM DITES render ulang di Linux)
+### Rute flow + still_from/still_crop (dari 28ba60f; data 7a4a40b, teruji gate Blok 8/20 Linux)
 
 - Rute uang/barang/upeti: `route: ["flow", [[lon,lat],...]]`, digambar putus-putus,
   **wajib** `route_label {text, lon, lat, color}` (gate gagal tanpa label),
@@ -318,7 +362,7 @@ kontak, dan kebenaran posisi pasukan. Itu tetap vonis mata Skipper.
   crop `[0.30,0.55,0.94,0.91]`. Tanpa berkas still sumber di still_dir, engine
   berhenti dengan pesan jelas — jangan mengarang berkas.
 
-### Animasi pasukan Pillow (dari 8743a72; data resmi 071fed4, BELUM DITES)
+### Animasi pasukan Pillow (dari 8743a72 + ed18a21; data resmi 071fed4)
 
 - `mapstyle/war_anim.py` menggambar peleton bergerak per frame di atas peta war
   yang sudah dibakar; Pillow saja, tanpa Node/resvg (paritas piksel antar-OS).
@@ -326,9 +370,8 @@ kontak, dan kebenaran posisi pasukan. Itu tetap vonis mata Skipper.
   posisi akhir blok), `breaks` (pecah sesudah kontak), `arrow` (panah perang
   tumbuh mengikuti path, maks 2 per pihak). `war.contact` = posisi X kontak.
 - Beat sesudah 1,0 dtk: panah 0–1, pendekatan 1–3, X 3,0–3,4, panah pudar
-  3,4–3,9, pecah 3,8–5,4, tahan. **Menunggu push Code:** blok ikut drift peta
-  1,5% dan panah pudar dimajukan 3,2–3,7 dtk; sampai push itu masuk, blok
-  animasi tidak ikut drift dan panah tebal bisa menutupi blok sebelum memudar.
+  **3,2–3,7** (diperbaiki Code `ed18a21`), pecah 3,8–5,4, tahan. Peleton mengikuti
+  drift/zoom peta (perbaikan yang sama).
 - **Aturan §3.4:** gerak tanpa sumber = tanpa `path` dan tanpa panah; blok diam
   dibakar statis. Data resmi terisi 11 blok bersumber (B8-07, B10-02 x2,
   B11-07, B11-09 x2, B11-11 breaks, B19-13 + breaks, B20-16, B20-17 breaks);
@@ -354,43 +397,86 @@ kontak, dan kebenaran posisi pasukan. Itu tetap vonis mata Skipper.
 
 - [x] Kelima blok perang PASS gate still asli di Windows (`0904eee`).
 - [x] Blok 10 render Linux `--gate` PASS + 18/18 frame identik acuan Windows.
-- [ ] Blok 8/11/19/20 render Linux `--gate` PASS; acuan Windows + compare ketat.
-- [ ] Animasi pasukan data resmi `071fed4` lolos gate + vonis mata Skipper;
-      perbaikan drift/panah Code ter-push lalu dites ulang.
+- [x] Blok 8/11/20 render Linux `--gate` PASS.
+- [ ] Blok 19 render Linux `--gate` PASS; acuan Windows + compare ketat blok selain 10.
+- [ ] Animasi pasukan data resmi `071fed4` vonis mata Skipper.
 - [ ] Cadangan shot_year "TODAY"/"12th c." dites di B13/B17.
 
-### Pertanyaan terbuka (jangan ditebak)
+### Data medan perang (terrain)
 
-- **Config blok war belum ada di repo.** Di `ea58d8b` folder `configs/` hanya berisi
-  `blok01.json` + `episode_audio_1204.json`. Perintah di atas mengasumsikan
-  `configs/blokNN.json` untuk blok war; apakah Claude Code memakai config lokal
-  belum ter-push, `--set` override dari blok01, atau config akan di-push menyusul —
-  belum jelas dari kode. Tanyakan sebelum render war pertama dari skill ini.
-- **Paritas teks belum masuk branch drawer.** Di `ea58d8b` `block_engine.py` baris 85
-  masih `SMCP={'features':['smcp']} if raqm else {}` dan tidak ada kunci
-  `layout_engine=BASIC` — perbaikan `211bad3`/`0cbd9a1` di `engine-gatefix` belum
-  ada di `engine-duchy-border`. Di Linux (libraqm ada) itu pola crash yang sama
-  seperti retest Blok 1 pertama. Apakah Claude Code akan menggabungkan gatefix ke
-  drawer sebelum tes Linux, atau skill ini yang harus mencatat urutan gabungnya —
-  keputusan belum ada; jangan menambal engine sendiri.
-- Data-shot di `engine-duchy-border` belum memuat perbaikan `movement: true`
-  `b450595` (itu di `engine-prolog-config`); branch mana yang jadi sumber data
-  saat render war resmi juga belum dinyatakan.
+- Data medan bersumber ada di branch `data-medan-war` (`fd7519b`):
+  `engines/atlas-chronicle-1204/data-medan-war/blok08/10/11/19/20.geojson` + README,
+  13 fitur (jalan, hutan, label bukit, jembatan), sumber per fitur di `sumber`,
+  ketidakpastian di `certainty`. Fitur tak pasti yang masih dicek: hutan Adrianople,
+  hutan Bouvines, garis jembatan perahu Gaillard.
+- **Lapisan gambar medan belum disambung ke render** (tugas M5: modul terpisah membaca
+  GeoJSON itu, kait sekecil mungkin di `block_engine.py`, Code menilai/menggabung
+  sesudah render final prolog + Blok 1). Jangan mengklaim jalan/hutan dari data ini
+  sudah tampil di frame war; yang tampil sekarang simbol terrain dari DEM v18.
+- Aturan: fitur medan hanya yang relevan cerita/pasukan dan bersumber; hutan tidak
+  pernah dari tutupan lahan modern.
+
+## 7. Adegan credit + manifest sumber (C10, gate --final PASS)
+
+Setiap aset terpakai wajib entri sumber+lisensi di
+`engines/atlas-chronicle-1204/credits-manifest.json` (skema `credits-manifest/1`,
+format di `credits-manifest.README.md`); credit tampil di akhir video dan di deskripsi.
+Manifest resmi = gabungan Code: dasar Muse `c84a4af` (Delacroix = scan WGA6202
+Web Gallery of Art, domain publik) + entri SFX Code (Mixkit, tanpa klaim komersial
+di luar catatan produksi). Still AI, tirai babak, VO Helio, SFX dinyatakan jelas
+per keputusan Skipper 2026-12-17; label AI/sintetis tetap dicantumkan.
+
+```
+cd engines/atlas-chronicle-1204/engine-block
+python tools/credits.py description --manifest ../credits-manifest.json \
+  --audio configs/episode_audio_1204_full.json --out description_credits.txt
+python tools/credits.py gate --final --manifest ../credits-manifest.json \
+  --audio configs/episode_audio_1204_full.json --description description_credits.txt
+python tools/credits.py card --video --manifest ../credits-manifest.json \
+  --audio configs/episode_audio_1204_full.json --out <CREDIT_OUT>
+```
+
+- Gate gagal (`--final`, exit 2, menyebut id aset) bila: aset terpakai tanpa entri,
+  status `belum-jelas`, lisensi atribusi-wajib tapi `atribusi` kosong, teks atribusi
+  tidak ada di kartu, atau berkas deskripsi hilang/kurang atribusi/disclosure
+  "Altered or synthetic content". Tanpa `--final` hanya peringatan (preview boleh).
+- Aset terpakai dihitung dari render: data peta, DEM, font, ikon, still, VO, SFX selalu;
+  Natural Earth + peta dunia bila prolog ikut (`--no-prolog` untuk melepasnya);
+  BGM dari berkas `1204_bgmNN` di config audio.
+- Kartu: `credits.py card --video` menulis video kartu senyap; perakit menerimanya:
+  `assemble_episode.py ... --credits-video <kartu.mp4> --credits-manifest ../credits-manifest.json --credits-description description_credits.txt`
+  (gate --final dijalankan perakit sebelum mix; BGM penutup main di bawah kartu).
+- Aset baru = entri manifest baru saat itu juga; lisensi tidak jelas ditandai
+  `belum-jelas`, jangan ditebak. Aturan credit juga ada di skill `story-and-shots`.
+
+## 8. Render episode penuh (M11)
+
+Hanya sesudah **ke-21 blok lolos gate**. Urutan wajib:
+
+1. **Cocokkan aset dulu** dengan `engines/atlas-chronicle-1204/ep_assets_manifest.sha256`
+   (Code `2e831f1`, 533 berkas, format sha256sum, path `pack/…`, `repo/…`, `clio/…`):
+   petakan path ke lokasi lokal lalu `sha256sum -c`. Ada yang hilang/beda = sinkronkan
+   dulu, **jangan render dengan aset berbeda**. Konfirmasikan hasil cocok ke Code.
+   Ingat B20-07 versi repo (bagian 2).
+2. Render per blok (gate dulu, lalu render ulang tanpa `--gate`), satu proses berat
+   per waktu di mesin 6 GB, selalu `--cache`. Prolog + Blok 1 dirender Code;
+   Muse Blok 1–21 sesuai pembagian malam — jangan dobel tanpa koordinasi.
+3. Audio Blok 2–21 dari `configs/episode_audio_1204_full.json` (draft Code,
+   `tools/audio_timeline.py` memvalidasi; dengar G-HUMAN tetap vonis Skipper).
+4. Gabungkan, tambahkan kartu credit + teks deskripsi (bagian 7) memakai manifest
+   pilihan Code. Kabari Code saat mulai dan selesai (review C9b: Code menilai kualitas).
+5. Laporkan letak berkas + durasi. Push/unggah hanya ke lokasi yang disepakati, bukan main.
 
 ## Belum tercakup (jangan diklaim selesai)
 
-- War map (bagian 6 di atas: terisi dari kode ea58d8b, belum dites di Linux).
+- Lapisan gambar medan dari data-medan-war (M5, belum disambung); gate Linux Blok 19.
 - Tahap video/audio penuh: perakit ada di `engine-block/tools/assemble_episode.py`
   (prolog + Blok 1 jadi satu video, VO+BGM+SFX dicampur sekali, loudnorm dua tahap;
   exit 0 = loudness dalam target, true peak lolos, durasi audio=video, tanpa frame
   hitam di sambungan; perintah persis di docstring berkas itu). Belum divalidasi
-  end-to-end dari skill ini, dan perakit saat ini hanya menggabung prolog + satu blok —
-  gabung seluruh episode (Blok 2–21) belum ada di kode yang terbaca.
-- Batas duchy Prancis sudah DIBATALKAN (bukan lagi proksi yang menunggu perbaikan):
-  branch `engine-duchy-border` berisi batas Cliopatria biasa (tanpa duchy) plus perbaikan
-  war dari Claude Code. Branch itu belum digabung ke `engine-gatefix` yang jadi dasar
-  skill ini; jangan mencampur branch dan jangan menyentuh `engine-duchy-border`
-  tanpa perintah, selagi Claude Code masih merender blok war di sana.
+  end-to-end dari skill ini untuk seluruh episode; perakit terbaca menggabung
+  prolog + satu blok (+ kartu credit). Gabung Blok 1–21 = M11, belum dites.
+- Batas duchy Prancis sudah DIBATALKAN; batas yang dipakai Cliopatria biasa.
 - B1-19 memakai peta dunia lama.
 
 ## Laporan akhir (satu pesan)
