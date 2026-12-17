@@ -282,6 +282,28 @@ kontak, dan kebenaran posisi pasukan. Itu tetap vonis mata Skipper.
 - Still asli wajib: gate dengan still placeholder tidak memvonis slot still.
   Still Blok 8/11/19/20 di `engine-block/still-blokNN/` + manifest sha256
   (`25e7494`); Blok 10 di `still-blok10/` (`c53fb21`).
+- **Tata letak still resmi (teruji Linux 2026-12-17, `ed18a21`):**
+  `still_dir="still-blokNN"` di config dihitung relatif ke **root assets**
+  (`BASE=args.assets`), sedangkan folder sumber di git ada di
+  `engine-block/still-blokNN/`. Di `ed18a21` apa adanya, `build_asset_tree.py
+  --block 20` hanya menghasilkan `assets/still/` (berisi B20-19.png) tanpa
+  `assets/still-blok20/`, dan engine berhenti exit 1 dalam ±4 dtk:
+  `B20-20: still_from B20-19 but no still file in still-blok20` — jadi
+  symlink manual `assets/still-blok20 -> engine-block/still-blok20` masih
+  perlu di commit itu. Perbaikan di branch `muse-fix-kecil` (`149d0ff`):
+  `build_asset_tree.py` menyalin `engine-block/still-blokNN/` ke
+  `<assets>/still-blokNN/` saat `--block NN`, tanpa ubah `block_engine.py`;
+  sesudah gabungan itu, jangan symlink lagi. Gate penuh dari tata letak baru
+  **belum dites** (render Blok 20 di Linux 6 GB terbunuh OOM di B20-21
+  sesudah 20 shot cache-hit; lihat laporan tes 2026-12-17).
+- **Cache peta blok perang dingin (teruji 2026-12-17):** cache seed dari tes
+  Blok 1/Blok 20 lama tidak terpakai untuk Blok 8 snapshot 1204 — 0 baris
+  `cache hit` di log, ±5 menit/shot dingin (B8-01–B8-04 dalam 20 menit,
+  18:28–18:48), cache tumbuh 499→683 MB (1.344 berkas baru). Rerun Blok 20
+  dengan cache hangat: `cache hit` B20-01–B20-20, shot dingin ±1 menit,
+  tetapi memori naik per shot dan proses terbunuh OOM (exit 137) berulang di
+  B20-19/B20-20/B20-21 pada batas 6 GB. Angka waktu skill untuk Blok 1
+  (gate dingin ±11 menit/19 shot) tidak berlaku untuk blok perang dingin.
 
 ### Rute flow + still_from/still_crop (dari 28ba60f; data 7a4a40b, BELUM DITES render ulang di Linux)
 
