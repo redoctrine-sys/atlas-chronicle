@@ -264,35 +264,6 @@
      "cross"
     ]
    ],
-   "route": [
-    "land",
-    [
-     [
-      30.52,
-      50.45
-     ],
-     [
-      36.0,
-      48.5
-     ],
-     [
-      41.0,
-      46.0
-     ],
-     [
-      44.0,
-      44.0
-     ],
-     [
-      44.63,
-      42.72
-     ],
-     [
-      44.79,
-      41.72
-     ]
-    ]
-   ],
    "catatan": "belum pasti: kota asal Yuri di Rus' dan rute kedatangannya tidak pasti; pin RUS' di Kyiv dan rute darat skematik"
   },
   {
@@ -373,7 +344,8 @@
       44.8
      ]
     ]
-   ]
+   ],
+   "movement": true
   },
   {
    "kode": "B4-06",
@@ -448,7 +420,8 @@
      ]
     ]
    ],
-   "catatan": "belum pasti: rute masuk Yuri ke Georgia barat tidak pasti; panah dari pesisir Laut Hitam skematik"
+   "catatan": "belum pasti: rute masuk Yuri ke Georgia barat tidak pasti; panah dari pesisir Laut Hitam skematik",
+   "movement": true
   },
   {
    "kode": "B4-07",
@@ -589,7 +562,8 @@
      ]
     ]
    ],
-   "catatan": "belum pasti: posisi persis Tmogvi/Erusheti dan rute kampanye loyalis perlu verifikasi; titik Erusheti perkiraan"
+   "catatan": "belum pasti: posisi persis Tmogvi/Erusheti dan rute kampanye loyalis perlu verifikasi; titik Erusheti perkiraan",
+   "movement": true
   },
   {
    "kode": "B4-09",
@@ -700,7 +674,8 @@
     "Hatching = disputed / tributary frontier",
     "Arrow = tribute"
    ],
-   "catatan": "belum pasti: emir perbatasan (Eldiguzid/Shaddadid) tidak ada padanan Cliopatria; Shirvan dipakai sebagai proksi wilayah emir"
+   "catatan": "belum pasti: emir perbatasan (Eldiguzid/Shaddadid) tidak ada padanan Cliopatria; Shirvan dipakai sebagai proksi wilayah emir",
+   "movement": true
   },
   {
    "kode": "B4-10",
@@ -812,7 +787,8 @@
       40.6
      ]
     ]
-   ]
+   ],
+   "movement": true
   },
   {
    "kode": "B4-11",
@@ -973,7 +949,8 @@
      ]
     ]
    ],
-   "catatan": "belum pasti: lokasi persis medan Basiani diperdebatkan; pin perkiraan di dataran Basiani dekat Erzurum-Sarikamis"
+   "catatan": "belum pasti: lokasi persis medan Basiani diperdebatkan; pin perkiraan di dataran Basiani dekat Erzurum-Sarikamis",
+   "movement": true
   },
   {
    "kode": "B4-13",
@@ -1062,7 +1039,8 @@
      ]
     ]
    ],
-   "catatan": "belum pasti: tahun jatuhnya Kars diperselisihkan (c.1203-1207)"
+   "catatan": "belum pasti: tahun jatuhnya Kars diperselisihkan (c.1203-1207)",
+   "movement": true
   }
  ]
 }

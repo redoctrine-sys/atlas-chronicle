@@ -301,35 +301,6 @@
      "cross"
     ]
    ],
-   "route": [
-    "call",
-    [
-     [
-      12.49,
-      41.89
-     ],
-     [
-      11.25,
-      43.77
-     ],
-     [
-      9.19,
-      45.46
-     ],
-     [
-      4.83,
-      45.76
-     ],
-     [
-      3.88,
-      43.61
-     ],
-     [
-      3.21,
-      43.34
-     ]
-    ]
-   ],
    "legend": [
     "Arrow = call to crusade"
    ],
@@ -540,7 +511,8 @@
     ]
    ],
    "catatan": "belum pasti: nama 'Trencavel lordship' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; nama 'Albigensian crusade host' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya",
-   "grey": []
+   "grey": [],
+   "movement": true
   },
   {
    "kode": "B16-09",
@@ -657,7 +629,8 @@
    "siege_at": [
     3.21,
     43.34
-   ]
+   ],
+   "movement": true
   },
   {
    "kode": "B16-11",
@@ -799,7 +772,8 @@
    "siege_at": [
     2.35,
     43.21
-   ]
+   ],
+   "movement": true
   },
   {
    "kode": "B16-14",

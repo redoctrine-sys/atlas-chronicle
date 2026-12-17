@@ -145,50 +145,6 @@
    ],
    "card": "expansion",
    "caption": "Mountain men from Ghor",
-   "routes": [
-    [
-     "land",
-     [
-      [
-       65.5,
-       34.5
-      ],
-      [
-       62.2,
-       34.35
-      ],
-      [
-       58.8,
-       36.21
-      ]
-     ]
-    ],
-    [
-     "land",
-     [
-      [
-       65.5,
-       34.5
-      ],
-      [
-       68.42,
-       33.55
-      ],
-      [
-       71.58,
-       34.01
-      ],
-      [
-       74.34,
-       31.55
-      ],
-      [
-       77.21,
-       28.61
-      ]
-     ]
-    ]
-   ],
    "legend": [
     "Arrow = land campaign route"
    ],
@@ -638,7 +594,8 @@
      ]
     ]
    ],
-   "catatan": "belum pasti: titik berhenti rute perkiraan Damyak di Indus; lokasi pembunuhan tidak disebut VO, jangan dicaption"
+   "catatan": "belum pasti: titik berhenti rute perkiraan Damyak di Indus; lokasi pembunuhan tidak disebut VO, jangan dicaption",
+   "movement": true
   },
   {
    "kode": "B5-09",
@@ -989,42 +946,6 @@
       ]
      ],
      "crescent"
-    ]
-   ],
-   "routes": [
-    [
-     "land",
-     [
-      [
-       66.95,
-       39.65
-      ],
-      [
-       68.9,
-       34.5
-      ],
-      [
-       70.5,
-       33.2
-      ]
-     ]
-    ],
-    [
-     "land",
-     [
-      [
-       62.2,
-       34.35
-      ],
-      [
-       68.42,
-       33.55
-      ],
-      [
-       70.8,
-       32.6
-      ]
-     ]
     ]
    ],
    "catatan": "belum pasti: negara penerus Ghurid di India tidak ada padanan polity Cliopatria; nama jelas dipakai; fast-forward 1206-1526: batas Sultanate Delhi tahun tertentu jangan diklaim tanpa snapshot tahun itu, panah Mongol generik berhenti di perbatasan Indus"

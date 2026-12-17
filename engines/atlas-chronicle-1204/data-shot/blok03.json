@@ -169,7 +169,8 @@
     "Shield = ruler / leader",
     "Arrow = sea route"
    ],
-   "catatan": "belum pasti: shot gabungan dunia (stepa) ke region Zara; cam = keadaan akhir Zara, Temujin hanya act awal di luar frame; rute utusan digambar dari Konstantinopel menyusuri laut, jalur historis utusan Alexios/Philip tidak pasti"
+   "catatan": "belum pasti: shot gabungan dunia (stepa) ke region Zara; cam = keadaan akhir Zara, Temujin hanya act awal di luar frame; rute utusan digambar dari Konstantinopel menyusuri laut, jalur historis utusan Alexios/Philip tidak pasti",
+   "movement": true
   },
   {
    "kode": "B3-02",
@@ -341,79 +342,6 @@
      ],
      "eagle"
     ]
-   ],
-   "route": [
-    "sea",
-    [
-     [
-      15.23,
-      44.12
-     ],
-     [
-      14.6,
-      43.5
-     ],
-     [
-      13.9,
-      42.7
-     ],
-     [
-      15.0,
-      41.7
-     ],
-     [
-      16.8,
-      41.1
-     ],
-     [
-      18.5,
-      40.2
-     ],
-     [
-      19.5,
-      40.0
-     ],
-     [
-      19.9,
-      38.8
-     ],
-     [
-      21.0,
-      37.2
-     ],
-     [
-      22.2,
-      36.3
-     ],
-     [
-      23.2,
-      36.1
-     ],
-     [
-      24.5,
-      37.0
-     ],
-     [
-      26.0,
-      38.3
-     ],
-     [
-      26.8,
-      39.5
-     ],
-     [
-      27.0,
-      40.2
-     ],
-     [
-      28.3,
-      40.4
-     ],
-     [
-      28.98,
-      41.01
-     ]
-    ]
    ]
   },
   {
@@ -464,115 +392,7 @@
      "l"
     ]
    ],
-   "caption": "Constantinople first. Egypt after.",
-   "routes": [
-    [
-     "sea",
-     [
-      [
-       15.23,
-       44.12
-      ],
-      [
-       14.6,
-       43.5
-      ],
-      [
-       13.9,
-       42.7
-      ],
-      [
-       15.0,
-       41.7
-      ],
-      [
-       16.8,
-       41.1
-      ],
-      [
-       18.5,
-       40.2
-      ],
-      [
-       19.5,
-       40.0
-      ],
-      [
-       19.9,
-       38.8
-      ],
-      [
-       21.0,
-       37.2
-      ],
-      [
-       22.2,
-       36.3
-      ],
-      [
-       23.2,
-       36.1
-      ],
-      [
-       24.5,
-       37.0
-      ],
-      [
-       26.0,
-       38.3
-      ],
-      [
-       26.8,
-       39.5
-      ],
-      [
-       27.0,
-       40.2
-      ],
-      [
-       28.3,
-       40.4
-      ],
-      [
-       28.98,
-       41.01
-      ]
-     ]
-    ],
-    [
-     "plan",
-     [
-      [
-       28.98,
-       41.01
-      ],
-      [
-       27.0,
-       40.2
-      ],
-      [
-       26.2,
-       38.8
-      ],
-      [
-       25.2,
-       36.8
-      ],
-      [
-       28.0,
-       35.6
-      ],
-      [
-       30.0,
-       32.8
-      ],
-      [
-       31.81,
-       31.42
-      ]
-     ]
-    ]
-   ]
+   "caption": "Constantinople first. Egypt after."
   },
   {
    "kode": "B3-06",
@@ -662,31 +482,6 @@
       ]
      ],
      "lion"
-    ]
-   ],
-   "route": [
-    "envoy",
-    [
-     [
-      12.49,
-      41.89
-     ],
-     [
-      13.2,
-      42.7
-     ],
-     [
-      13.51,
-      43.62
-     ],
-     [
-      13.8,
-      44.4
-     ],
-     [
-      12.34,
-      45.44
-     ]
     ]
    ]
   },

@@ -132,7 +132,8 @@
    ],
    "legend": [
     "Arrow = army / march route"
-   ]
+   ],
+   "movement": true
   },
   {
    "kode": "B18-03",
@@ -206,7 +207,8 @@
      ],
      "crescent"
     ]
-   ]
+   ],
+   "movement": true
   },
   {
    "kode": "B18-04",
@@ -714,7 +716,8 @@
      "star"
     ]
    ],
-   "catatan": "belum pasti: titik kematian Kuchlug (Badakhshan/Pamir) perkiraan; trase pengejaran Mongol skematis mengikuti koridor barat"
+   "catatan": "belum pasti: titik kematian Kuchlug (Badakhshan/Pamir) perkiraan; trase pengejaran Mongol skematis mengikuti koridor barat",
+   "movement": true
   },
   {
    "kode": "B18-13",
@@ -766,7 +769,8 @@
    ],
    "legend": [
     "Arrow = caravan route"
-   ]
+   ],
+   "movement": true
   },
   {
    "kode": "B18-14",
@@ -957,7 +961,8 @@
      ],
      "sun"
     ]
-   ]
+   ],
+   "movement": true
   },
   {
    "kode": "B18-17",
@@ -1020,7 +1025,8 @@
    "siege_at": [
     66.95,
     39.65
-   ]
+   ],
+   "movement": true
   },
   {
    "kode": "B18-18",
@@ -1109,7 +1115,8 @@
      "crescent"
     ]
    ],
-   "catatan": "belum pasti: pulau Abaskun di Teluk Gorgan perkiraan koordinat; trase pelarian via Merv–Nishapur–Ray–Qazvin skematis"
+   "catatan": "belum pasti: pulau Abaskun di Teluk Gorgan perkiraan koordinat; trase pelarian via Merv–Nishapur–Ray–Qazvin skematis",
+   "movement": true
   },
   {
    "kode": "B18-19",

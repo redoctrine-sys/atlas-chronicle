@@ -312,7 +312,8 @@
     "Arrow = land route"
    ],
    "catatan": "belum pasti: nama 'Naiman' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; nama 'Ongud' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; jalur utusan Ongud ke kamp Temujin perkiraan koridor stepa",
-   "grey": []
+   "grey": [],
+   "movement": true
   },
   {
    "kode": "B14-05",
@@ -396,7 +397,8 @@
     ]
    ],
    "catatan": "belum pasti: nama 'Naiman' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; koordinat Chakirmaut perkiraan (lokasi pertempuran tidak pasti, lereng selatan Khangai)",
-   "grey": []
+   "grey": [],
+   "movement": true
   },
   {
    "kode": "B14-06",
@@ -480,7 +482,8 @@
      ]
     ]
    ],
-   "catatan": "belum pasti: nama 'Naiman' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; jalur pelarian Kuchlug ke barat perkiraan menuju Kara-Khitans"
+   "catatan": "belum pasti: nama 'Naiman' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; jalur pelarian Kuchlug ke barat perkiraan menuju Kara-Khitans",
+   "movement": true
   },
   {
    "kode": "B14-07",

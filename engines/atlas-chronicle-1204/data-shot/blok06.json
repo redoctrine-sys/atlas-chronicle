@@ -139,7 +139,8 @@
     "Shield = ruler / leader",
     "Arrow = sea route"
    ],
-   "cogs": true
+   "cogs": true,
+   "movement": true
   },
   {
    "kode": "B6-02",
@@ -281,7 +282,8 @@
       41.008
      ]
     ]
-   ]
+   ],
+   "movement": true
   },
   {
    "kode": "B6-04",
@@ -378,7 +380,8 @@
    "legend": [
     "Block = company",
     "Shield = leader"
-   ]
+   ],
+   "movement": true
   },
   {
    "kode": "B6-05",
@@ -450,7 +453,8 @@
       41.015
      ]
     ]
-   ]
+   ],
+   "movement": true
   },
   {
    "kode": "B6-06",
@@ -518,7 +522,8 @@
      ]
     ]
    ],
-   "catatan": "belum pasti: rute pelarian Alexios III ke arah Thrace/Adrianople adalah perkiraan koridor darat ke barat"
+   "catatan": "belum pasti: rute pelarian Alexios III ke arah Thrace/Adrianople adalah perkiraan koridor darat ke barat",
+   "movement": true
   },
   {
    "kode": "B6-07",
@@ -576,23 +581,6 @@
       ]
      ],
      "eagle"
-    ]
-   ],
-   "route": [
-    "sea",
-    [
-     [
-      28.96,
-      41.04
-     ],
-     [
-      28.975,
-      41.02
-     ],
-     [
-      28.98,
-      41.01
-     ]
     ]
    ]
   },
@@ -878,7 +866,8 @@
      ]
     ]
    ],
-   "catatan": "belum pasti: lokasi persis masjid di Galata tidak diketahui; pin di Galata perkiraan"
+   "catatan": "belum pasti: lokasi persis masjid di Galata tidak diketahui; pin di Galata perkiraan",
+   "movement": true
   },
   {
    "kode": "B6-13",
@@ -916,19 +905,6 @@
       44
      ],
      "l"
-    ]
-   ],
-   "route": [
-    "sea",
-    [
-     [
-      28.97,
-      41.032
-     ],
-     [
-      28.96,
-      41.04
-     ]
     ]
    ]
   },
@@ -980,7 +956,8 @@
       41.04
      ]
     ]
-   ]
+   ],
+   "movement": true
   },
   {
    "kode": "B6-15",
@@ -1035,7 +1012,8 @@
      ]
     ]
    ],
-   "card": "Pay what you promised. Or we will take it ourselves."
+   "card": "Pay what you promised. Or we will take it ourselves.",
+   "movement": true
   },
   {
    "kode": "B6-16",

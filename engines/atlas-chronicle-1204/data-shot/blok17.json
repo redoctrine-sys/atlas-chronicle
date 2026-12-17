@@ -151,7 +151,8 @@
      ]
     ]
    ],
-   "grey": []
+   "grey": [],
+   "movement": true
   },
   {
    "kode": "B17-03",
@@ -285,7 +286,8 @@
    "siege_at": [
     106.27,
     38.47
-   ]
+   ],
+   "movement": true
   },
   {
    "kode": "B17-05",
@@ -573,27 +575,6 @@
      "dragon"
     ]
    ],
-   "route": [
-    "envoy",
-    [
-     [
-      116.4,
-      39.9
-     ],
-     [
-      113.3,
-      40.08
-     ],
-     [
-      111,
-      43
-     ],
-     [
-      110,
-      48.8
-     ]
-    ]
-   ],
    "catatan": "belum pasti: lokasi kamp pertemuan utusan Jin perkiraan di stepa Mongol; jalur utusan perkiraan koridor Datong-stepa",
    "grey": []
   },
@@ -678,7 +659,8 @@
     ]
    ],
    "catatan": "belum pasti: titik celah pegunungan 1211 perkiraan koridor Yehuling-Zhangjiakou-Juyongguan",
-   "grey": []
+   "grey": [],
+   "movement": true
   },
   {
    "kode": "B17-11",
@@ -900,23 +882,6 @@
      "dragon"
     ]
    ],
-   "route": [
-    "tribute",
-    [
-     [
-      116.4,
-      39.9
-     ],
-     [
-      115,
-      41
-     ],
-     [
-      113,
-      42.5
-     ]
-    ]
-   ],
    "siege": true,
    "grey": [],
    "siege_at": [
@@ -1018,7 +983,8 @@
      ]
     ]
    ],
-   "grey": []
+   "grey": [],
+   "movement": true
   },
   {
    "kode": "B17-15",
@@ -1271,7 +1237,8 @@
     "Arrow = envoy route"
    ],
    "catatan": "belum pasti: jalur utusan Khwarezm ke Zhongdu perkiraan koridor Jalur Sutra-Datong; cam taktis hanya memuat ujung timur rute",
-   "grey": []
+   "grey": [],
+   "movement": true
   },
   {
    "kode": "B17-19",

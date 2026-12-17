@@ -151,7 +151,8 @@
      ]
     ]
    ],
-   "catatan": "belum pasti: rute persis pasukan Georgia ke Trebizond perkiraan koridor pesisir Laut Hitam"
+   "catatan": "belum pasti: rute persis pasukan Georgia ke Trebizond perkiraan koridor pesisir Laut Hitam",
+   "movement": true
   },
   {
    "kode": "B9-03",
@@ -352,39 +353,6 @@
      "eagle"
     ]
    ],
-   "route": [
-    "plan",
-    [
-     [
-      44.83,
-      41.72
-     ],
-     [
-      41.6,
-      41.6
-     ],
-     [
-      39.72,
-      41.0
-     ],
-     [
-      36.0,
-      41.3
-     ],
-     [
-      32.9,
-      40.9
-     ],
-     [
-      30.5,
-      40.8
-     ],
-     [
-      28.98,
-      41.01
-     ]
-    ]
-   ],
    "catatan": "belum pasti: rute uang biarawan Tbilisi-Konstantinopel perkiraan koridor Anatolia utara"
   },
   {
@@ -422,23 +390,6 @@
       64
      ],
      "r"
-    ]
-   ],
-   "route": [
-    "sea",
-    [
-     [
-      39.72,
-      41.0
-     ],
-     [
-      40.6,
-      41.35
-     ],
-     [
-      41.65,
-      41.65
-     ]
     ]
    ]
   },
@@ -590,23 +541,6 @@
       ]
      ],
      "crescent"
-    ]
-   ],
-   "route": [
-    "plan",
-    [
-     [
-      48.5,
-      44.0
-     ],
-     [
-      46.8,
-      43.2
-     ],
-     [
-      45.6,
-      42.6
-     ]
     ]
    ],
    "catatan": "belum pasti: panah masa depan Khwarezm (1225) belum terwakili karena format route tunggal; hanya panah Mongol digambar, berhenti di perbatasan Georgia"

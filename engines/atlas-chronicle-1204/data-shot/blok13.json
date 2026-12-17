@@ -220,39 +220,6 @@
      "r"
     ]
    ],
-   "route": [
-    "tribute",
-    [
-     [
-      59.15,
-      42.33
-     ],
-     [
-      60.36,
-      41.38
-     ],
-     [
-      64.43,
-      39.77
-     ],
-     [
-      66.97,
-      39.65
-     ],
-     [
-      69.24,
-      41.3
-     ],
-     [
-      72.5,
-      42.3
-     ],
-     [
-      75.25,
-      42.85
-     ]
-    ]
-   ],
    "card": "tribute",
    "shields": [
     [
@@ -396,7 +363,8 @@
    "siege_at": [
     59.15,
     42.33
-   ]
+   ],
+   "movement": true
   },
   {
    "kode": "B13-05",
@@ -683,31 +651,6 @@
     ]
    ],
    "hatch": "khurasan",
-   "route": [
-    "land",
-    [
-     [
-      65.12,
-      36.95
-     ],
-     [
-      63.5,
-      35.5
-     ],
-     [
-      62.2,
-      34.35
-     ],
-     [
-      65.0,
-      33.9
-     ],
-     [
-      68.42,
-      33.55
-     ]
-    ]
-   ],
    "legend": [
     "Hatching = disputed / lost"
    ],
@@ -796,7 +739,8 @@
      "crescent"
     ]
    ],
-   "catatan": "belum pasti: koordinat Damyak perkiraan di kawasan Jhelum; lokasi persisnya diperdebatkan"
+   "catatan": "belum pasti: koordinat Damyak perkiraan di kawasan Jhelum; lokasi persisnya diperdebatkan",
+   "movement": true
   },
   {
    "kode": "B13-10",

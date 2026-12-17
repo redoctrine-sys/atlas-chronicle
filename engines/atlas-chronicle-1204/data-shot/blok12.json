@@ -255,7 +255,8 @@
    ],
    "legend": [
     "Arrow = sea route"
-   ]
+   ],
+   "movement": true
   },
   {
    "kode": "B12-04",
@@ -429,27 +430,6 @@
    ],
    "panel": "still",
    "caption": "The road to Jerusalem, opened to pilgrims",
-   "route": [
-    "land",
-    [
-     [
-      34.75,
-      32.05
-     ],
-     [
-      34.87,
-      31.93
-     ],
-     [
-      35.0,
-      31.85
-     ],
-     [
-      35.21,
-      31.77
-     ]
-    ]
-   ],
    "legend": [
     "Arrow = land route"
    ],

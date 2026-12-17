@@ -283,7 +283,8 @@
    "legend": [
     "Arrow = army / march route"
    ],
-   "catatan": "belum pasti: trase pulang Louis Lincoln–London–Dover–Boulogne–Paris skematis"
+   "catatan": "belum pasti: trase pulang Louis Lincoln–London–Dover–Boulogne–Paris skematis",
+   "movement": true
   },
   {
    "kode": "B21-04",
@@ -980,7 +981,8 @@
    "legend": [
     "Arrow = flight route"
    ],
-   "catatan": "belum pasti: Delhi Sultanate tidak ada di daftar nama polity Cliopatria, nama jelas dipakai; titik seberang Indus (dekat Kalabagh) perkiraan"
+   "catatan": "belum pasti: Delhi Sultanate tidak ada di daftar nama polity Cliopatria, nama jelas dipakai; titik seberang Indus (dekat Kalabagh) perkiraan",
+   "movement": true
   },
   {
    "kode": "B21-13",
@@ -1225,7 +1227,8 @@
    ],
    "legend": [
     "Arrow = sea route"
-   ]
+   ],
+   "movement": true
   }
  ]
 }

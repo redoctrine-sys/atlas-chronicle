@@ -226,60 +226,6 @@
      "sun"
     ]
    ],
-   "routes": [
-    [
-     "raid",
-     [
-      [
-       110.5,
-       48.3
-      ],
-      [
-       113.5,
-       48.0
-      ]
-     ]
-    ],
-    [
-     "raid",
-     [
-      [
-       115.5,
-       47.4
-      ],
-      [
-       112.5,
-       47.2
-      ]
-     ]
-    ],
-    [
-     "raid",
-     [
-      [
-       104.0,
-       47.5
-      ],
-      [
-       99.0,
-       47.3
-      ]
-     ]
-    ],
-    [
-     "raid",
-     [
-      [
-       106.0,
-       49.3
-      ],
-      [
-       107.5,
-       48.9
-      ]
-     ]
-    ]
-   ],
    "legend": [
     "Shield = ruler / leader",
     "Arrow = raid"
@@ -409,7 +355,8 @@
      ]
     ]
    ],
-   "catatan": "belum pasti: suku stepa (Mongol/Tatar/Kereit/Naiman/Merkit) tidak ada padanan polity Cliopatria; nama jelas dipakai, batas wilayah suku perkiraan; lokasi pertempuran/rute kampanye 1202 tidak pasti, panah skematik"
+   "catatan": "belum pasti: suku stepa (Mongol/Tatar/Kereit/Naiman/Merkit) tidak ada padanan polity Cliopatria; nama jelas dipakai, batas wilayah suku perkiraan; lokasi pertempuran/rute kampanye 1202 tidak pasti, panah skematik",
+   "movement": true
   },
   {
    "kode": "B2-05",
@@ -724,7 +671,8 @@
      ]
     ]
    ],
-   "catatan": "belum pasti: suku stepa (Mongol/Tatar/Kereit/Naiman/Merkit) tidak ada padanan polity Cliopatria; nama jelas dipakai, batas wilayah suku perkiraan; rute kampanye dan pelarian skematik, jalur persis tidak bersumber"
+   "catatan": "belum pasti: suku stepa (Mongol/Tatar/Kereit/Naiman/Merkit) tidak ada padanan polity Cliopatria; nama jelas dipakai, batas wilayah suku perkiraan; rute kampanye dan pelarian skematik, jalur persis tidak bersumber",
+   "movement": true
   },
   {
    "kode": "B2-09",
