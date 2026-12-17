@@ -387,6 +387,10 @@
    ],
    "legend": [
     "Hatching = disputed / contested"
+   ],
+   "siege_at": [
+    1.44,
+    43.6
    ]
   },
   {
@@ -1095,7 +1099,11 @@
      "crescent"
     ]
    ],
-   "catatan": "belum pasti: act tentara salib di Damietta diwakili Kingdom of Jerusalem (polity terdekat di daftar)"
+   "catatan": "belum pasti: act tentara salib di Damietta diwakili Kingdom of Jerusalem (polity terdekat di daftar)",
+   "siege_at": [
+    31.81,
+    31.42
+   ]
   },
   {
    "kode": "B21-15",
@@ -1154,6 +1162,10 @@
      ],
      "cross"
     ]
+   ],
+   "siege_at": [
+    31.81,
+    31.42
    ]
   },
   {

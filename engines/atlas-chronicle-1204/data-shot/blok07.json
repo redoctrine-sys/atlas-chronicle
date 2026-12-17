@@ -1024,7 +1024,11 @@
     "Block = company",
     "Shield = leader"
    ],
-   "siege": true
+   "siege": true,
+   "siege_at": [
+    0.17,
+    46.78
+   ]
   },
   {
    "kode": "B7-14",
@@ -1242,7 +1246,11 @@
      ]
     ]
    ],
-   "siege": true
+   "siege": true,
+   "siege_at": [
+    1.4,
+    49.24
+   ]
   },
   {
    "kode": "B7-17",
@@ -1309,7 +1317,11 @@
      "lion"
     ]
    ],
-   "siege": true
+   "siege": true,
+   "siege_at": [
+    1.4,
+    49.24
+   ]
   },
   {
    "kode": "B7-18",
@@ -1356,7 +1368,11 @@
      "fleur"
     ]
    ],
-   "siege": true
+   "siege": true,
+   "siege_at": [
+    1.4,
+    49.24
+   ]
   },
   {
    "kode": "B7-19",
@@ -1384,7 +1400,11 @@
     ]
    ],
    "siege": true,
-   "catatan": "belum pasti: still opsional warga kelaparan (S7-08) belum dibuat; panel tidak dipasang"
+   "catatan": "belum pasti: still opsional warga kelaparan (S7-08) belum dibuat; panel tidak dipasang",
+   "siege_at": [
+    1.4,
+    49.24
+   ]
   }
  ]
 }

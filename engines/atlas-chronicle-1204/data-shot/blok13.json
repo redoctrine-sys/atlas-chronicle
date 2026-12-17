@@ -392,7 +392,11 @@
    "legend": [
     "Arrow = land route"
    ],
-   "catatan": "belum pasti: trase persis gerak Ghurid dari Merv ke Gurganj skematis; panah bantuan Qara Khitai dan mundur tidak digambar (satu rute per shot)"
+   "catatan": "belum pasti: trase persis gerak Ghurid dari Merv ke Gurganj skematis; panah bantuan Qara Khitai dan mundur tidak digambar (satu rute per shot)",
+   "siege_at": [
+    59.15,
+    42.33
+   ]
   },
   {
    "kode": "B13-05",

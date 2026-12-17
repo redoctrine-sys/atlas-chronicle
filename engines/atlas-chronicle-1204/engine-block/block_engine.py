@@ -1165,6 +1165,9 @@ def run_gates():
         _o=int(_ov(_R,[(b[0]+min(0.0,_dx),b[1],b[2]+max(0.0,_dx),b[3]) for b in _fp]))
         table.setdefault(rows[k]['kode'],{})['still_war_overlap_px']=_o
         if _o>0: fails.append(f"{rows[k]['kode']}: still covers troops/contact by {_o} px")
+    for _s in SHOTS:   # the siege marker defaults to Zara: any other besieged city needs siege_at (B11-19 drew it at Zara, 2026-12-17). War-data shots use the army animation instead.
+        if _s.get('siege') and not _s.get('siege_at') and not _s.get('war') and not any(str(p[0]).upper()=='ZARA' for p in _s.get('pins',[])):
+            fails.append(f"{_s.get('kode','?')}: siege without siege_at (the marker would be drawn at Zara)")
     if CFG.get('style',{}).get('arrow_rule',{}).get('only_movement'):   # Ridho 2026-12-16: arrow only when the shot is a journey/movement
         for _s in SHOTS:
             _rt=([_s['route']] if _s.get('route') else [])+list(_s.get('routes',[])); _FLOW=set(CFG['style']['arrow_rule'].get('non_movement_kinds',['flow']))

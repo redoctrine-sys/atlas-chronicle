@@ -653,7 +653,11 @@
    ],
    "siege": true,
    "catatan": "belum pasti: nama 'Trencavel lordship' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; nama 'Albigensian crusade host' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya",
-   "grey": []
+   "grey": [],
+   "siege_at": [
+    3.21,
+    43.34
+   ]
   },
   {
    "kode": "B16-11",
@@ -682,7 +686,11 @@
    ],
    "siege": true,
    "catatan": "belum pasti: nama 'Albigensian crusade host' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya",
-   "grey": []
+   "grey": [],
+   "siege_at": [
+    3.21,
+    43.34
+   ]
   },
   {
    "kode": "B16-12",
@@ -787,7 +795,11 @@
    ],
    "siege": true,
    "catatan": "belum pasti: nama 'Trencavel lordship' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; nama 'Albigensian crusade host' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya",
-   "grey": []
+   "grey": [],
+   "siege_at": [
+    2.35,
+    43.21
+   ]
   },
   {
    "kode": "B16-14",
