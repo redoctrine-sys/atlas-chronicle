@@ -1,0 +1,124 @@
+{
+ "type": "FeatureCollection",
+ "name": "blok11-medan-war",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      26.3,
+      41.85
+     ],
+     [
+      26.45,
+      41.75
+     ],
+     [
+      26.56,
+      41.68
+     ],
+     [
+      26.8,
+      41.55
+     ],
+     [
+      27.09,
+      41.43
+     ],
+     [
+      27.36,
+      41.41
+     ]
+    ]
+   },
+   "properties": {
+    "id": "b11-jalan-via-militaris",
+    "nama": "Via Militaris (jalan Romawi Adrianople)",
+    "jenis": "jalan",
+    "peran_cerita": "Jalan militer Romawi Belgrade–Adrianople–Konstantinopel; poros gerak Latin dan mundur ke Rodosto sesudah kalah (B11-07–13). BUKAN Via Egnatia (itu lewat Thessalonica).",
+    "sumber": "Itinerarium Antonini / Tabula Peutingeriana (rute); Villehardouin untuk mundur ke Rodosto",
+    "certainty": "rute kota-ke-kota pasti; garis skematis",
+    "catatan": "Pengejaran Cuman 13–14 April menyimpang dari jalan ke tanah ambush di utara; arah persis tidak pasti.",
+    "shots": [
+     "B11-07",
+     "B11-09",
+     "B11-11",
+     "B11-13"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       26.47,
+       41.72
+      ],
+      [
+       26.56,
+       41.76
+      ],
+      [
+       26.64,
+       41.74
+      ],
+      [
+       26.62,
+       41.7
+      ],
+      [
+       26.52,
+       41.69
+      ],
+      [
+       26.47,
+       41.72
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "b11-hutan-jurang-ambush",
+    "nama": "Hutan teduh & jurang ambush Kaloyan",
+    "jenis": "hutan",
+    "peran_cerita": "Kaloyan menyembunyikan pasukan di jurang/hutan teduh; Cuman pura-pura kabur 2 league (7–9 km) menarik ksatria ke ambush, lalu berbalik (B11-07, B11-09–11).",
+    "sumber": "Niketas Choniates, Historia (jurang, dataran tinggi, 'hutan teduh'); Villehardouin (jarak pengejaran)",
+    "certainty": "tidak pasti — lokasi ambush diperdebatkan (utara Adrianople dekat Vukelon / meander Tundzha); poligon skematis",
+    "catatan": "Jangan digambar sebagai hutan modern; ini kawasan sembunyi menurut Choniates saja.",
+    "shots": [
+     "B11-07",
+     "B11-09",
+     "B11-11"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     26.56,
+     41.74
+    ]
+   },
+   "properties": {
+    "id": "b11-bukit-ambush",
+    "nama": "Dataran tinggi ambush (label DEM)",
+    "jenis": "bukit",
+    "peran_cerita": "Pasukan Kaloyan merayap ke dataran tinggi tanpa terlihat sebelum ambush (B11-09–11). Label saja; relief Terrarium.",
+    "sumber": "Niketas Choniates, Historia",
+    "certainty": "tidak pasti (mengikuti lokasi ambush)",
+    "catatan": "Titik mengikuti poligon hutan/jurang di atas.",
+    "shots": [
+     "B11-09",
+     "B11-11"
+    ]
+   }
+  }
+ ]
+}

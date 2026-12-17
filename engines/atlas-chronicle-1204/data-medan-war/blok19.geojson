@@ -1,0 +1,89 @@
+{
+ "type": "FeatureCollection",
+ "name": "blok19-medan-war",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.33,
+     43.468
+    ]
+   },
+   "properties": {
+    "id": "b19-jembatan-louge",
+    "nama": "Jembatan Louge",
+    "jenis": "jembatan",
+    "peran_cerita": "Pasukan Foix/Toulouse memaksa masuk gerbang utara lewat jembatan sempit Louge dan dipukul mundur; kamp sekutu di utara kota di atas Louge (B19-12).",
+    "sumber": "Peter of les Vaux-de-Cernay, Historia Albigensis; Song of the Albigensian Crusade; Delpech (1878) topografi",
+    "certainty": "peristiwa pasti; titik perkiraan",
+    "catatan": "Sungai Louge + Garonne melindungi kamp timur/selatan; rawa Pesquies di utara disebut sumber — bukan hutan.",
+    "shots": [
+     "B19-12",
+     "B19-13"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     1.342,
+     43.46
+    ]
+   },
+   "properties": {
+    "id": "b19-jembatan-garonne",
+    "nama": "Jembatan Garonne Muret",
+    "jenis": "jembatan",
+    "peran_cerita": "Simon masuk Muret malam 11 September lewat jembatan Garonne (piagam pendirian jembatan 1203); milisi Toulouse tenggelam mengejar perahu di Garonne sesudah rout (B19-12–13).",
+    "sumber": "Delpech (1878) mengutip piagam 2 Juni 1203; Peter of les Vaux-de-Cernay",
+    "certainty": "pasti ada; titik perkiraan",
+    "catatan": "",
+    "shots": [
+     "B19-12",
+     "B19-13"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      1.33,
+      43.46
+     ],
+     [
+      1.36,
+      43.5
+     ],
+     [
+      1.4,
+      43.55
+     ],
+     [
+      1.44,
+      43.6
+     ]
+    ]
+   },
+   "properties": {
+    "id": "b19-jalan-toulouse",
+    "nama": "Jalan Muret–Toulouse (tepi Garonne)",
+    "jenis": "jalan",
+    "peran_cerita": "Poros Muret–Toulouse: sekutu datang dari Toulouse, Raymond kabur kembali ke Toulouse sesudah Peter tewas (B19-12–14).",
+    "sumber": "Peter of les Vaux-de-Cernay; Song of the Albigensian Crusade",
+    "certainty": "rute umum pasti; garis skematis",
+    "catatan": "Hutan: tidak ada sumber hutan berperan — sengaja kosong. Bukit: kastel di pertemuan Louge–Garonne sedikit lebih tinggi, tidak perlu label bukit terpisah; DEM cukup.",
+    "shots": [
+     "B19-12",
+     "B19-14"
+    ]
+   }
+  }
+ ]
+}

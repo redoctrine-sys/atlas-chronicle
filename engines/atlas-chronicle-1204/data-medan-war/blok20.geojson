@@ -1,0 +1,116 @@
+{
+ "type": "FeatureCollection",
+ "name": "blok20-medan-war",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      3.39,
+      50.61
+     ],
+     [
+      3.28,
+      50.6
+     ],
+     [
+      3.17,
+      50.58
+     ],
+     [
+      3.1,
+      50.61
+     ],
+     [
+      3.06,
+      50.63
+     ]
+    ]
+   },
+   "properties": {
+    "id": "b20-jalan-tournai-bouvines-lille",
+    "nama": "Jalan Romawi Tournai–Bouvines–Lille (Chaussée Brunehaut)",
+    "jenis": "jalan",
+    "peran_cerita": "Philip mundur dari Tournai ke Lille lewat jalan Romawi; sekutu menyusul dan memaksa perang saat penyeberangan Marque (B20-16–17).",
+    "sumber": "William the Breton, Gesta Philippi Augusti & Philippide (saksi mata); Barthélemy, La bataille de Bouvines (2018)",
+    "certainty": "rute pasti; garis skematis",
+    "catatan": "Jalan Romawi aslinya Seclin–Tournai lewat Bouvines; cabang ke Lille di barat laut.",
+    "shots": [
+     "B20-16",
+     "B20-17"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     3.165,
+     50.582
+    ]
+   },
+   "properties": {
+    "id": "b20-jembatan-bouvines",
+    "nama": "Jembatan Bouvines di atas Marque",
+    "jenis": "jembatan",
+    "peran_cerita": "Bagasi dan infanteri Prancis sudah menyeberang; Philip memanggil kembali dan berperang dengan sungai/rawa Marque di belakang, 150 sersan menjaga jembatan sebagai jalan mundur satu-satunya (B20-16).",
+    "sumber": "William the Breton, Gesta Philippi Augusti; Relatio Marchianensis de pugna Bouvinis",
+    "certainty": "pasti",
+    "catatan": "Rawa Marque membatasi gerak kavaleri — catat sebagai rawa di lapisan sungai engine, bukan hutan.",
+    "shots": [
+     "B20-16",
+     "B20-17"
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       3.2,
+       50.6
+      ],
+      [
+       3.26,
+       50.61
+      ],
+      [
+       3.28,
+       50.58
+      ],
+      [
+       3.24,
+       50.56
+      ],
+      [
+       3.2,
+       50.57
+      ],
+      [
+       3.2,
+       50.6
+      ]
+     ]
+    ]
+   },
+   "properties": {
+    "id": "b20-hutan-timur",
+    "nama": "Hutan di timur medan (asal muncul sekutu)",
+    "jenis": "hutan",
+    "peran_cerita": "Pasukan sekutu muncul dari hutan dan memanjang lewat hutan sehingga tidak bisa menggelar kekuatan penuh (rekonstruksi Barthélemy).",
+    "sumber": "Barthélemy, La bataille de Bouvines (2018), diringkas Francia-Recensio 2018-3; dasar William the Breton",
+    "certainty": "tidak pasti — rekonstruksi sekunder, batas hutan tidak diketahui; poligon skematis",
+    "catatan": "Kalau vonis mata menolak, hapus fitur ini; jalan+jembatan sudah cukup. Bukit: plateau Mélantois di barat rendah, tidak perlu label — DEM cukup.",
+    "shots": [
+     "B20-16"
+    ]
+   }
+  }
+ ]
+}
