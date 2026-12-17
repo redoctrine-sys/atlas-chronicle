@@ -22,6 +22,11 @@ def cp(rel):
     os.makedirs(os.path.dirname(d), exist_ok=True)
     shutil.copytree(s, d, dirs_exist_ok=True) if os.path.isdir(s) else shutil.copy2(s, d)
 for rel in ('format', 'shot_plan.json', 'data-shot', 'peta/fonts', 'peta/regional', 'peta/peta-dunia-1204-plain-v4-borderless.png', 'peta/ne_110m_land.geojson', 'segmen-01/final-v36/builder-beku'): cp(rel)
+# Official still layout (2026-12-17): config still_dir="still-blokNN" is relative to the ASSETS root
+# (block_engine.py BASE=args.assets), so this builder copies engine-block/still-blokNN (tracked in
+# git, war blocks 8/10/11/19/20) to <dest>/still-blokNN. No symlink, no engine change.
+_sd = os.path.join(ROOT, 'engine-block', 'still-blok%02d' % a.block)
+if os.path.isdir(_sd): shutil.copytree(_sd, os.path.join(dest, 'still-blok%02d' % a.block), dirs_exist_ok=True)
 if a.with_prolog:
     cp('peta/mask-prolog-20261214')
     for f_ in glob.glob(os.path.join(ROOT, 'peta', 'mask-*-v4.png')): cp('peta/' + os.path.basename(f_))

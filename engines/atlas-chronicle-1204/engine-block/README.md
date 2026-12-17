@@ -10,6 +10,17 @@ Refactor of `../perakitan-akhir/render_blok01_v5_20261215.py`. Logic in `block_e
 `peta/ne_110m_land.geojson`, `peta/regional/ne_10m_land.zip` (Natural Earth, public domain) and optionally `peta/SR_50M/SR_50M.tif` (relief; without it hills are flat).
 Pillow without libraqm: `smcp` is skipped (labels are upper-case, so no visible change).
 
+## Official still layout (2026-12-17, muse-fix-kecil)
+One layout, no symlinks: config `still_dir="still-blokNN"` is relative to the **assets root**
+(`block_engine.py`: `BASE=args.assets`, stills globbed as `{BASE}/{still_dir}/{kode}.*`, incl.
+`still_from` crops such as B20-20 from B20-19). The tracked source folders stay in
+`engine-block/still-blokNN/` (war blocks 8/10/11/19/20); `tools/build_asset_tree.py --block NN`
+copies that folder to `<assets>/still-blokNN/` when assembling the asset tree. Pack stills still
+land in `<assets>/still/`. Before this, a fresh asset tree had no `still-blok20/` and Blok 20
+stopped at once: `B20-20: still_from B20-19 but no still file in still-blok20`.
+Note: skill `atlas-chronicle-engine-muse` lives on branch `muse-engine-skill`, not on
+`engine-war`; copy this layout note into that skill when the branches merge.
+
 ## Map style (correction, Ridho 2026-12-16): follow the final v18 map style, not the old Block 1 style
 Reference: `review-image/map-regen-1204-v18-hybrid/` (+ `map-regen-1204-v17/`, `map-regen-1204-v16/` for method/attribution) on branch `claude/map-collage-events`; commits v17 `6371119`, v18-hybrid `42c79e1`.
 * **tactical + war**: terrain symbols (trees, hills, mountains, ...) drawn by reusing the SAME symbol modules as v18 (`scripts/sym16.py`, `symbols.py`, `kit.py`, placement from DEM elevation/slope; v18-hybrid = raster base + SVG vector layer for war). No separate/new placement code in the engine.
