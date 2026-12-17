@@ -18,7 +18,7 @@ Tick an item when done, in the same commit as the work.
 ## Muse
 - [ ] M1 Re-gate Blok 8 and 19 (Linux)
 - [ ] M2 Configs for the 14 missing blocks (2-7, 9, 12-18, 21); Block 6 uses carve_straits
-- [ ] M3 Missing stills: B3-03, B4-02, B4-12, B5-04, B5-12, B14-09, B17-20, B18-01/06/09/13/14, plus new B20-07
+- [x] M3 Missing stills: B3-03, B4-02, B4-12, B5-04, B5-12, B14-09, B17-20, B18-01/06/09/13/14, plus new B20-07
 - [ ] M4 Gate Blok 11
 - [ ] M5 Terrain data, then terrain layer
 - [x] M6 Credits manifest: asset -> source -> license -> attribution text
