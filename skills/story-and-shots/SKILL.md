@@ -147,3 +147,20 @@ continue the same rule set whose items 1–3 live in video-creator §3,
 - **Lock assets before generating.** Characters, products, key props get
   registered (`../character-consistency/`) before the first generation, not
   after the third reshoot.
+
+## Audit monetisasi 1204 (2026-12-17) — still
+
+**WAJIB sebelum render final:**
+- Cek frame kosong/abu-abu untuk SEMUA still sebelum ekspor (kasus: slot still
+  kosong abu-abu war_contact_b10.png). Hitungan episode 1204 terverifikasi:
+  133 still (74 png, 57 webp, 2 jpg) — semuanya lolos cek ini, bukan sampel.
+- Still baris bertema kekerasan: gaya lukisan non-grafis, tanpa darah, mayat,
+  atau kepala terpenggal eksplisit. Baris 1204 yang kena aturan ini: B4-11,
+  B7-19, B8-13, B8-20/21, B11-18, B15-14, B16-11/12, B17-19, B21-05.
+  Tunjukkan akibatnya (kota kosong, gerbang tertutup, asap jauh), bukan lukanya.
+- Badge "AI generated" wajib ada di tiap still AI (transparansi), tapi kecil
+  dan halus di pojok — bukan besar/kontras sampai mengganggu gambar. Ukuran
+  persisnya vonis mata Skipper; belum dites di render final.
+
+**Boleh nanti (catatan untuk Code, bukan skill ini):** typo rail kanan
+"1204 Chateau Gaillard," koma menggantung — teks engine/config.
