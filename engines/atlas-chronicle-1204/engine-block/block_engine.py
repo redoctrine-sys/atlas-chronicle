@@ -903,7 +903,7 @@ for i in _times:
             import mapstyle.war_anim as _WA
             if _WA.has_anim(s):
                 if si not in WAR_ANIM: WAR_ANIM[si]=_WA.spec(s['war'])
-                _reg=frame.crop((0,0,MW,MH)); frame.paste(_WA.draw(_reg,WAR_ANIM[si],lt,lambda lo,la: screen_xy(lo,la,cam,si)),(0,0)); d=ImageDraw.Draw(frame,'RGBA')
+                _reg=frame.crop((0,0,MW,MH)); frame.paste(_WA.draw(_reg,WAR_ANIM[si],lt,lambda lo,la: ((lambda p:(MW/2+(p[0]-MW/2)*_sc, MH/2+(p[1]-MH/2)*_sc))(screen_xy(lo,la,cam,si)))),(0,0))   # units follow the same slow drift/zoom (_sc) as the map crop; d=ImageDraw.Draw(frame,'RGBA')
         if s.get('route_label'):
             RL=s['route_label']; ex,ey=screen_xy(RL['lon'],RL['lat'],cam,shift)
             lab=label(RL['text'],tuple(RL['color'])); frame.paste(lab,(int(ex),int(ey)),lab); d=ImageDraw.Draw(frame,'RGBA')

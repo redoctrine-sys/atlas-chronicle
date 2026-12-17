@@ -6,7 +6,7 @@ Data (shot['war']), all optional; a war shot without these stays fully static (b
   blocks[i].breaks  true             this block scatters and fades after contact (the side that breaks / retreats)
   blocks[i].arrow   true             a war arrow grows along this block's path before it moves (max 2 per side)
   contact           {lon,lat}        where the X appears (required when any block breaks)
-Beats (seconds after the animation start T0): arrow grows 0-1, blocks approach 1-3, contact X 3.0-3.4, arrows fade 3.4-3.9, break 3.8-5.4, hold to 6.
+Beats (seconds after the animation start T0): arrow grows 0-1, blocks approach 1-3, contact X 3.0-3.4, arrows fade 3.2-3.7, break 3.8-5.4, hold to 6.
 Rules (docs 3.4): no path = no arrow; blocks move straight along their path, flat to the front, settling into the sourced orientation at the end."""
 import math
 import numpy as np
@@ -83,7 +83,7 @@ def draw(frame, sp, lt, to_px):
     S = SS
     cx_ = to_px(*sp['contact']) if sp['contact'] else None
     # war arrows: grow first, fade as the X appears
-    fade_a = 1.0 - _ease((t - 3.4) / 0.5)
+    fade_a = 1.0 - _ease((t - 3.2) / 0.5)   # arrows under the blocks, already thin when the X appears (3.0-3.4)
     for ar in sp['arrows']:
         frac = _ease(t / 1.0)
         if frac <= 0 or fade_a <= 0: continue
