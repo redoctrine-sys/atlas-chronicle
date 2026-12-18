@@ -44,7 +44,8 @@
    ],
    "world": true,
    "catatan": "belum pasti: nama 'Naiman' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; nama 'Ongud' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; mask 'Mongol Empire' untuk 1204 (sebelum kurultai 1206) perlu dicek rentang tahunnya",
-   "grey": []
+   "grey": [],
+   "year_dec": 1204.5
   },
   {
    "kode": "B14-02",
@@ -108,7 +109,8 @@
     ]
    ],
    "catatan": "belum pasti: nama 'Naiman' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; nama 'Ongud' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; nama 'Merkit' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; batas wilayah suku stepa 1204 perkiraan",
-   "grey": []
+   "grey": [],
+   "year_dec": 1204.6
   },
   {
    "kode": "B14-03",
@@ -148,7 +150,8 @@
    ],
    "card": "temujins-enemies",
    "catatan": "belum pasti: nama 'Naiman' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; nama 'Ongud' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; lokasi kamp Tayang perkiraan di wilayah Naiman timur",
-   "grey": []
+   "grey": [],
+   "year_dec": 1204.6
   },
   {
    "kode": "B14-04",
@@ -252,7 +255,8 @@
    ],
    "catatan": "belum pasti: nama 'Naiman' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; nama 'Ongud' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; jalur utusan Ongud ke kamp Temujin perkiraan koridor stepa",
    "grey": [],
-   "movement": true
+   "movement": true,
+   "year_dec": 1204.7
   },
   {
    "kode": "B14-05",
@@ -319,7 +323,8 @@
    ],
    "catatan": "belum pasti: nama 'Naiman' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; koordinat Chakirmaut perkiraan (lokasi pertempuran tidak pasti, lereng selatan Khangai)",
    "grey": [],
-   "movement": true
+   "movement": true,
+   "year_dec": 1204.8
   },
   {
    "kode": "B14-06",
@@ -384,7 +389,8 @@
     ]
    ],
    "catatan": "belum pasti: nama 'Naiman' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; jalur pelarian Kuchlug ke barat perkiraan menuju Kara-Khitans",
-   "movement": true
+   "movement": true,
+   "year_dec": 1204.9
   },
   {
    "kode": "B14-07",
@@ -412,7 +418,8 @@
      "r"
     ]
    ],
-   "catatan": "belum pasti: nama 'Naiman' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; arah lolosnya Jamukha tidak diberi pin bernama (nama ditahan sampai B14-08); lokasi tidak pasti"
+   "catatan": "belum pasti: nama 'Naiman' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; arah lolosnya Jamukha tidak diberi pin bernama (nama ditahan sampai B14-08); lokasi tidak pasti",
+   "year_dec": 1204.9
   },
   {
    "kode": "B14-08",
@@ -440,7 +447,8 @@
     ]
    ],
    "card": "jamukha",
-   "grey": []
+   "grey": [],
+   "year_dec": 1205.3
   },
   {
    "kode": "B14-09",
@@ -506,7 +514,8 @@
     ]
    ],
    "catatan": "belum pasti: still_file kosong di input; panel dari visual rencana (crop still-19-jamukha); lokasi penyerahan Jamukha perkiraan di kamp Mongol",
-   "grey": []
+   "grey": [],
+   "year_dec": 1205.3
   },
   {
    "kode": "B14-10",
@@ -533,7 +542,8 @@
      "r"
     ]
    ],
-   "grey": []
+   "grey": [],
+   "year_dec": 1205.3
   },
   {
    "kode": "B14-11",
@@ -560,7 +570,8 @@
      "r"
     ]
    ],
-   "grey": []
+   "grey": [],
+   "year_dec": 1205.3
   },
   {
    "kode": "B14-12",
@@ -621,7 +632,8 @@
      "r"
     ]
    ],
-   "catatan": "belum pasti: nama 'Naiman' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; pin Tatar/Kereit/Naiman menandai bekas wilayah suku, koordinat perkiraan"
+   "catatan": "belum pasti: nama 'Naiman' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; pin Tatar/Kereit/Naiman menandai bekas wilayah suku, koordinat perkiraan",
+   "year_dec": 1205.3
   },
   {
    "kode": "B14-13",

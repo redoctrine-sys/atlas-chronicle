@@ -20,6 +20,7 @@ ap.add_argument('--sheet-frames', action='store_true'); ap.add_argument('--gate'
 ap.add_argument('--set', action='append', default=[], help='config override a.b.c=<json>')
 args = ap.parse_args()
 CFG = json.load(open(args.config, encoding='utf8'))
+if os.environ.get('LANDSCAPE')=='1': CFG.setdefault('style',{})['landscape']={'on':True}   # contact-sheet test switch: landscape ON without editing the config (the config flag style.landscape stays default OFF)
 for kv in args.set:
     k_, v_ = kv.split('=', 1); d_ = CFG
     for part in k_.split('.')[:-1]: d_ = d_[part]
@@ -398,6 +399,7 @@ def clio_dicts_for(year,yd=None):
         elif _o['op']=='union': _hit[0]['geom']=_hit[0]['geom'].union(_og)
         elif _o['op']=='subtract': _hit[0]['geom']=_hit[0]['geom'].difference(_og)
         elif _o['op']=='intersect': _hit[0]['geom']=_hit[0]['geom'].intersection(_og)
+    if os.environ.get('CLIO_DEBUG'): print('CLIO_DEBUG',year,round(yd,2),[(d_['name'],round(d_['geom'].area,1),[round(x) for x in d_['geom'].bounds]) for d_ in out if d_['geom'].bounds[0]<130 and d_['geom'].bounds[2]>85 and d_['geom'].bounds[1]<56 and d_['geom'].bounds[3]>38],flush=True)
     _CLIO_DICTS[(year,round(yd,3))]=out; return out
 _CLIO_DICTS={}
 _NEAR_ONLY={}
@@ -410,11 +412,13 @@ _NYNB=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'da
 POLITY_OVERRIDE=list(CFG.get('style',{}).get('polity_override',[]))
 _pof=CFG.get('style',{}).get('polity_override_file')
 if _pof: POLITY_OVERRIDE+=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),_pof),encoding='utf8'))
+_NOLBL={_o_['name'] for _o_ in POLITY_OVERRIDE if _o_.get('nolabel')}   # override polities that are washes only (tribes): their pin tag already names them
 _MON={'jan':1,'feb':2,'mar':3,'apr':4,'may':5,'jun':6,'jul':7,'aug':8,'sep':9,'oct':10,'nov':11,'dec':12}
 _SEAS={'spring':4.0,'summer':7.0,'autumn':10.0,'fall':10.0,'winter':1.5}
 def shot_year_dec(si):
     """decimal year of a shot from its rail text ('Aug 1203', 'spring 1205'); no month -> mid-year. Only when it agrees with shot_year(si) (a pinned snapshot keeps mid-year)."""
     import re as _r
+    if SHOTS[si].get('year_dec'): return float(SHOTS[si]['year_dec'])   # explicit month-level date in the shot data wins (e.g. B10-05 1204.2 = Mar 1204)
     _y=shot_year(si); _t=(rows[si].get('teks_rel_panel') or '')+' '+(rows[si].get('tahun_layar') or '')
     _m=_r.search(r'\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|spring|summer|autumn|fall|winter)[a-z]*\.?\s+(\d{4})',_t,_r.I)
     if _m and int(_m.group(2))==_y and not CFG['block'].get('snapshot_year'):
@@ -423,6 +427,7 @@ def shot_year_dec(si):
     return _y+0.5
 def shot_year(si):
     import re as _re
+    if SHOTS[si].get('year_dec'): return int(float(SHOTS[si]['year_dec']))   # explicit month-level date beats the block's pinned snapshot_year (B14: pinned 1206 made the Mongol Empire swallow the tribes in 1204)
     if CFG['block'].get('snapshot_year'): return CFG['block']['snapshot_year']
     for j in range(si, -1, -1):   # tahun_layar without a 4-digit year ('TODAY', '12th c.'): use the nearest earlier shot's year, else the next dated shot, else 1200
         m_ = _re.search(r'\d{4}', rows[j]['tahun_layar'])
@@ -481,7 +486,7 @@ def terr_relief(v,land):
     S_=np.clip(dv/(dv[land].std()+1e-6),-2.5,2.5).astype(np.float32)
     RUG=np.clip((R.fblur(np.abs(S_),4*R.K)-0.4)/1.0,0,1).astype(np.float32)
     return S_,RUG
-STILL_EMPTY={}; TERRAIN_LOG={}; SEA_LOG={}; SHOT_SEA={}; SYM_POS={}   # gate logs: terrain layer px in tag/pin zones, deep sea read as land (per shot index)
+STILL_EMPTY={}; SHOT_WASHCOL={}; LANDSCAPE_LOG={}; TERRAIN_LOG={}; SEA_LOG={}; SHOT_SEA={}; SYM_POS={}   # gate logs: terrain layer px in tag/pin zones, deep sea read as land (per shot index)
 FRAMES=[]; variants=[]; gate_region=[]; variants_nl=[]   # variants_nl: same map WITHOUT baked names (names fade under the still)
 import hashlib as _hl
 PAN_P = CFG.get('panel', {}).get('pan_margin', 0.2)
@@ -491,6 +496,8 @@ def _cache_extra():   # engine.py (land mask / sea fix), terrain layer module + 
         b_+=b'TL1'+open(os.path.join(_d,'mapstyle','terrain_layer.py'),'rb').read()
         _g=os.path.join(_d,'..','data-medan-war','blok%02d.geojson'%BLK)
         if os.path.exists(_g): b_+=open(_g,'rb').read()
+    if CFG.get('style',{}).get('landscape'):   # landscape layer: module + flag + options invalidate only blocks that turn it on
+        b_+=b'LS1'+open(os.path.join(_d,'landscape.py'),'rb').read()+json.dumps(CFG['style']['landscape'],sort_keys=True,default=str).encode()
     return b_
 def _cache_key(si):
     src = open(os.path.join(BASE, IN['regional_module'] if IN.get('regional_module') else 'peta/regional/render_peta_regional_uji90.py'), 'rb').read() if True else b''
@@ -556,7 +563,8 @@ for si,s in enumerate(SHOTS):
         for _w in sorted(_w0,key=lambda w:-w['geom'].area):
             if len(_auto)>=10: break
             _t=short_name(_w['name'])
-            if _t in _pins or SHORT.get(_w['name'],'x') is None: continue
+            if _t in _pins or SHORT.get(_w['name'],'x') is None or _w['name'] in _NOLBL: continue
+            if any(len(_p_)>=4 and (_p_ in _t.upper() or _t.upper() in _p_) for _p_ in {str(x_).upper() for x_ in _pins}): continue   # doubled label (Muse: KHWAREZMID EMPIRE beside the KHWAREZM tag): a realm whose name contains / is contained in a pin tag of the shot is named by that tag only
             if _w['name'] in _DENY_LBL and not (_DENY_LBL[_w['name']][0]<=shot_year_dec(si) and _yd_in(shot_year_dec(si),_DENY_LBL[_w['name']][0],_DENY_LBL[_w['name']][1])): continue   # verified deny-list (data/label-deny-list.json, status terverifikasi): no label outside the polity's verified years
             if _w['name'] in _NEAR_ONLY.get(shot_year(si),()) and not CFG.get('style',{}).get('near_year_tol_label',0): continue   # P0 2026-12-18: no label for a realm that is not in force in the shot year (wash stays, rule 25.17)
             _two=(_t.rsplit(' ',1)[0]+chr(10)+_t.rsplit(' ',1)[1]) if ' ' in _t else None
@@ -595,6 +603,17 @@ for si,s in enumerate(SHOTS):
             RR=TV.render_tactical(_v,clio_dicts_for(shot_year(si),shot_year_dec(si)),_act,auto_labels=_auto,cities=_cits,grey=_grey,seeds=TERR_SEEDS,avoid=_avoid,inside=_inside)
         else:
             RR=RV.render_region(_v,clio_dicts_for(shot_year(si),shot_year_dec(si)),_act,TERR_SEEDS+[(28.0,40.75)],[],[],{},strait=(RV.STRAIT_1204 if shot_level(s)=='region' else None),grey=_grey,auto_labels=_auto,city_fn=_cityfn,avoid=_avoid,inside=_inside)
+        _lsc=CFG.get('style',{}).get('landscape')
+        if _lsc and not (isinstance(_lsc,dict) and _lsc.get('off')) and not s.get('no_landscape'):   # Skipper 2026-12-18: landscape on every map level, separate layer, default OFF (style.landscape)
+            _prev_fn=RR.get('terrain_fn')
+            def _land_fn(L_,_v=_v,_RR=RR,_s=s,_si=si,_prev=_prev_fn,_lvl=shot_level(s),_av=list(_avoid)+[tuple(b_) for b_ in RR.get('block_boxes',[])]):
+                if _prev: L_=_prev(L_)
+                import landscape as _LS
+                _pn=[_v.proj(_lo_,_la_) for _n_,_lo_,_la_,_c_,_sd_ in _s.get('pins',[])]
+                _sx=L_.width/_v.elev.shape[1]; _pn=[(float(_a_)*_sx,float(_b_)*_sx) for _a_,_b_ in _pn]
+                _o,_lg=_LS.draw(L_,_v,_lvl,_s.get('kode',str(_si)),_av,_pn,_RR.get('land'),_lsc if isinstance(_lsc,dict) else {},os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','data') if False else TM.E.DATA)
+                LANDSCAPE_LOG[_si]=_lg; return _o
+            RR['terrain_fn']=_land_fn
         try:   # gate "sea read as land" (C2, 2026-12-18): deep water that the land mask calls land gets trees / land wash
             from scipy import ndimage as _ndi
             SEA_LOG[si]=round(float(TM.E.sea_as_land(RR['land'],_v.elev,TM.E.S).mean()),6) if RR.get('land') is not None else None
@@ -602,7 +621,7 @@ for si,s in enumerate(SHOTS):
         try: SHOT_SEA[si]=(np.asarray(RR['land'])[::4,::4].copy(),_v.proj)   # fleet symbol must sit on water: land mask (1/4 res) + lon/lat -> view px
         except Exception: SHOT_SEA[si]=None
         REGION_WASH_BAD[si]=[w_['name'] for w_ in RR['wash'] if w_['name'] not in _act and not w_.get('vassal_event') and w_.get('dens',0)>0.001]
-        _img=RR['img']; _land=RR['land']; _wash=RR['wash']
+        _img=RR['img']; _land=RR['land']; _wash=RR['wash']; SHOT_WASHCOL[si]=[(w_['name'],tuple(int(c_) for c_ in w_['color'])) for w_ in _wash if 'color' in w_]   # colours the renderer really painted (recolor_background changes them), for the legend swatch
         _dg=lambda geom:_info.hatch(_v,geom,_land,spacing=5,width=1.6)
         if s.get('hatch')=='syria':
             _ay=[w for w in _wash if w['name']=='Ayyubid Sultanate']
@@ -1292,7 +1311,8 @@ for i in _times:
         _sy=LG.get('symbols',{}); _ecol=tuple(s['pins'][0][3]) if s.get('pins') else (150,110,50)
         for k,txt in enumerate(_leg):
             if _sy.get('enabled'):
-                _kd=leg_kind(txt); leg_symbol(d,frame,MW+10,ly0+6+k*LG.get('row_px',17)+7,_kd,_ecol); txt=(shield_leg_label(s['shields']) if (_kd=='shield' and s.get('shields')) else _sy['labels'].get(_kd,txt)); _tx=MW+10+_sy.get('sym_w_px',22)
+                _kd=leg_kind(txt); _wc=next((_c_ for _n_,_c_ in SHOT_WASHCOL.get(si,[]) if _n_ in s.get('act',[]) and _n_ not in set(s.get('grey',())) and _n_ not in VASAL),None) if _kd in('wash','event_wash') else None; leg_symbol(d,frame,MW+10,ly0+6+k*LG.get('row_px',17)+7,_kd,_wc or _ecol);   # wash swatch = colour of the first active realm drawn (B11-01: the swatch was the first pin's red while the wash was green)
+                txt=(shield_leg_label(s['shields']) if (_kd=='shield' and s.get('shields')) else _sy['labels'].get(_kd,txt)); _tx=MW+10+_sy.get('sym_w_px',22)
             else: _tx=MW+10
             d.text((_tx,ly0+6+k*LG.get('row_px',17)),txt,font=font(LG.get('font_px',11)),fill=INK+(255,))
     d.rectangle([MW+4,543,W-4,589],fill=(246,239,222,255))
@@ -1359,6 +1379,13 @@ def run_gates():
         table.setdefault(rows[k]['kode'],{})['terrain_layer']=v
         if v['in_avoid_px']>0: fails.append(f"{rows[k]['kode']}: terrain layer covers tag/pin zone by {v['in_avoid_px']} px")
         if v.get('sea_px',0)>0: fails.append(f"{rows[k]['kode']}: terrain layer drawn on water by {v['sea_px']} px")
+    _lg_mode=CFG.get('gates_qa',{}).get('landscape_gate','warn')   # landscape layer: glyphs must stay off tags/pins/blocks (in_avoid_px 0); cut pixels are reported
+    for k,v in sorted(LANDSCAPE_LOG.items()):
+        table.setdefault(rows[k]['kode'],{})['landscape']=v
+        if v['in_avoid_px']>0:
+            _m_=f"{rows[k]['kode']}: landscape covers tag/pin/block zone by {v['in_avoid_px']} px"
+            if _lg_mode=='fail': fails.append(_m_)
+            else: print('LANDSCAPE WARNING',_m_,flush=True)
     for k,v in sorted(SEA_LOG.items()):   # deep sea read as land (trees in the Adriatic, B1-16): tolerance 0.02 % of the frame
         if v is None: continue
         table.setdefault(rows[k]['kode'],{})['sea_as_land_frac']=v

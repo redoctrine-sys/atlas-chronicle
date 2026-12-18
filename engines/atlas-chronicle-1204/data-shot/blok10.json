@@ -66,7 +66,8 @@
    "legend": [
     "Territory wash = ruler",
     "Hatching = disputed / contested"
-   ]
+   ],
+   "year_dec": 1204.2
   },
   {
    "kode": "B10-02",
@@ -249,7 +250,8 @@
     },
     "schematic": true,
     "source_note": "Seine bend at Les Andelys; French siege around castle, relief by land and river Aug 1203; exact positions schematic"
-   }
+   },
+   "year_dec": 1203.6
   },
   {
    "kode": "B10-03",
@@ -418,7 +420,8 @@
     },
     "schematic": true,
     "source_note": "Seine bend at Les Andelys; French siege around castle, relief by land and river Aug 1203; exact positions schematic"
-   }
+   },
+   "year_dec": 1203.6
   },
   {
    "kode": "B10-04",
@@ -523,7 +526,8 @@
     },
     "schematic": true,
     "source_note": "Seine bend at Les Andelys; French siege around castle, relief by land and river Aug 1203; exact positions schematic"
-   }
+   },
+   "year_dec": 1204.2
   },
   {
    "kode": "B10-05",
@@ -670,7 +674,8 @@
     "schematic": true,
     "source_note": "Seine bend at Les Andelys; French siege around castle, relief by land and river Aug 1203; exact positions schematic"
    },
-   "movement": true
+   "movement": true,
+   "year_dec": 1204.2
   },
   {
    "kode": "B10-06",
@@ -722,7 +727,8 @@
     ]
    ],
    "panel": "still",
-   "caption": "April 1204 — Eleanor of Aquitaine dies"
+   "caption": "April 1204 — Eleanor of Aquitaine dies",
+   "year_dec": 1204.2
   },
   {
    "kode": "B10-07",

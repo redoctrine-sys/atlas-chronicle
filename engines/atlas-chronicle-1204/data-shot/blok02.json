@@ -443,7 +443,8 @@
     ]
    ],
    "catatan": "belum pasti: suku stepa (Mongol/Tatar/Kereit/Naiman/Merkit) tidak ada padanan polity Cliopatria; nama jelas dipakai, batas wilayah suku perkiraan; rute kampanye dan pelarian skematik, jalur persis tidak bersumber",
-   "movement": true
+   "movement": true,
+   "year_dec": 1203.85
   },
   {
    "kode": "B2-09",
@@ -497,7 +498,8 @@
     ]
    ],
    "caption": "The steppe had fewer khans",
-   "catatan": "belum pasti: suku stepa (Mongol/Tatar/Kereit/Naiman/Merkit) tidak ada padanan polity Cliopatria; nama jelas dipakai, batas wilayah suku perkiraan"
+   "catatan": "belum pasti: suku stepa (Mongol/Tatar/Kereit/Naiman/Merkit) tidak ada padanan polity Cliopatria; nama jelas dipakai, batas wilayah suku perkiraan",
+   "year_dec": 1203.9
   }
  ]
 }
