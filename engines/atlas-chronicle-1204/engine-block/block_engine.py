@@ -253,8 +253,13 @@ REL_NAMES=(list(RAIL['names'])+_auto_rel[len(RAIL['names']):]) if RAIL.get('name
 import re as _re_r
 _yr_=lambda t:[int(x_) for x_ in _re_r.findall(r'\d{4}',str(t))]
 _fy_,_ly_,_cur_=_yr_(rows[0]['tahun_layar']),_yr_(rows[-1]['tahun_layar']),_yr_(RAIL.get('title',''))
-if _fy_ and _ly_ and len(_cur_)>=2 and (_fy_[0]<_cur_[0] or _ly_[-1]>_cur_[1]):   # rail header must cover the block: B20 (1204-1215) said '1198-1203' (Ridho 2026-12-18); header outside the block's years -> block span
+if _fy_ and _ly_:   # rail header = the block's own year span (never a fixed '1198-1203' for the whole video: Skipper 2026-12-18); subtitle = BABAK name (data/babak-rail.json)
     RAIL=dict(RAIL); RAIL['title']=('%d\u2013%d'%(_fy_[0],_ly_[-1])) if _fy_[0]!=_ly_[-1] else str(_fy_[0])
+    try:
+        _bn_=int(CFG.get('block',{}).get('number',0))
+        for _bb_ in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'data','babak-rail.json'),encoding='utf-8'))['babak']:
+            if _bb_['blok'][0]<=_bn_<=_bb_['blok'][1]: RAIL['subtitle']=_bb_['subtitle']
+    except Exception: pass
 def wrap_rail(d,text,f,maxw,maxlines=2):
     """word-wrap rail text into at most maxlines lines of width maxw; the last line gets an ellipsis only if text is still left over (never a hard character cut)"""
     words=str(text).split(); lines=[]; cur=''
@@ -1301,7 +1306,9 @@ for i in _times:
     d.rectangle([MW,0,W,MH],fill=(84,74,62,255))
     d.rectangle([MW,0,W,54],fill=(178,74,32,255))
     d.text((MW+12,7),RAIL['title'],font=font(14,True),fill=CREAM+(255,))
-    d.text((MW+12,28),RAIL['subtitle'],font=font(13,True),fill=CREAM+(255,))
+    _sf=13
+    while _sf>8 and d.textlength(RAIL['subtitle'],font=font(_sf,True))>W-MW-20: _sf-=1   # long Babak subtitle must fit the 160 px rail
+    d.text((MW+12,28+(13-_sf)//2),RAIL['subtitle'],font=font(_sf,True),fill=CREAM+(255,))
     _leg=s.get('legend') or []
     if not _leg and FIX.get('auto_legend') and not s.get('world') and 1.0<=lt<=6.4:   # rules 3.5: max 3 rows, only symbols that are drawn, shown 4-6 s
         if TERR and not s.get('world'): _leg+=['Strong colour: realm in the event','Same colour, pale: its vassals']+([] if (shot_level(s)=='region' and CFG.get('legend',{}).get('symbols',{}).get('region_drops_other_wash')) else ['Other colours, pale: other realms'])   # rule 25.17

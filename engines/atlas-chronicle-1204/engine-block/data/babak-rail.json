@@ -1,0 +1,33 @@
+{
+ "_catatan": "Subjudul rail kanan per BABAK (judul dari naskah v3.19.11). Judul rail = rentang tahun shot blok itu sendiri (engine). Mekanisme Code; teks babak dari naskah terkunci.",
+ "babak": [
+  {
+   "blok": [
+    1,
+    7
+   ],
+   "subtitle": "DEBTS AND CRACKED THRONES"
+  },
+  {
+   "blok": [
+    8,
+    14
+   ],
+   "subtitle": "THE MAP BREAKS"
+  },
+  {
+   "blok": [
+    15,
+    18
+   ],
+   "subtitle": "WARS COME HOME"
+  },
+  {
+   "blok": [
+    19,
+    21
+   ],
+   "subtitle": "LAW ANSWERS KINGS"
+  }
+ ]
+}
