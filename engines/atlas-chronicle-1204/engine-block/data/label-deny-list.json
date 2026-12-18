@@ -1,5 +1,5 @@
 {
- "_catatan": "Daftar label anakronis. Entri status 'terverifikasi' (Muse, bersumber) DITEGAKKAN engine: label polity tidak digambar di luar [not_before, not_after] (tingkat tahun). Wash tidak diubah (itu polity_override). Status lain hanya peringatan preflight.",
+ "_catatan": "Daftar label anakronis. Entri status 'terverifikasi' (Muse, bersumber) DITEGAKKAN engine: label polity tidak digambar di luar [not_before, not_after] (tingkat tahun). Wash tidak diubah (itu polity_override). Status lain hanya peringatan preflight. Batas desimal (float) tepat sampai bulan: 1204.35 = 9 Mei 1204; bilangan bulat = tahun penuh.",
  "entries": [
   {
    "match": "BUDAPEST",
@@ -32,14 +32,14 @@
   {
    "match": "Latin Empire",
    "kind": "polity",
-   "not_before": 1204,
+   "not_before": 1204.35,
    "status": "terverifikasi",
    "note": "Baldwin dipilih 9 Mei 1204, dimahkotai 16 Mei 1204; engine hanya tahun (label muncul 1204 penuh) -> bulan Jan-Apr 1204 perlu pemotongan per-shot; sumber: Muse 2026-12-18 (PARALEL-MUSE-20261218.md)"
   },
   {
    "match": "Nicaean Empire",
    "kind": "polity",
-   "not_before": 1205,
+   "not_before": 1205.25,
    "status": "terverifikasi",
    "note": "Theodore Laskaris kaisar musim semi 1205; sumber: Muse 2026-12-18 (PARALEL-MUSE-20261218.md)"
   },
@@ -53,7 +53,7 @@
   {
    "match": "Mamluk Dynasty",
    "kind": "polity",
-   "not_before": 1206,
+   "not_before": 1206.3,
    "status": "terverifikasi",
    "note": "Mamluk Delhi 1206-1290 (Britannica); sumber: Muse 2026-12-18 (PARALEL-MUSE-20261218.md)"
   },

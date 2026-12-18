@@ -1,10 +1,11 @@
 {
  "stats": {
   "total": 378,
-  "dicabut": 213,
+  "dicabut": 214,
   "jadi_negara": 18,
-  "jadi_pasukan": 147,
-  "tetap_pasukan_asli": 0
+  "jadi_pasukan": 146,
+  "tetap_pasukan_asli": 0,
+  "dicabut_manual": 1
  },
  "shots": [
   {
@@ -2106,6 +2107,19 @@
    "panel": null,
    "still_file": null,
    "vo": "Pelagius, the legate sent by Rome, said no. That November, the crusaders took Damietta."
+  },
+  {
+   "shot": "B8-06",
+   "dicabut": [
+    "Innocent III"
+   ],
+   "alasan": [
+    "dicabut manual (keputusan Skipper)"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": "shotplan-still-per-blok-20261214/still-baru-blok08/media-generation-still-b8-06-pendeta-kamp-0-11b16760-64c7-4157-9bab-2c77d38a77c2.png",
+   "vo": "Pope Innocent had forbidden attacks on Christians. But the priests in the crusader camp told the soldiers that this war "
   }
  ]
 }

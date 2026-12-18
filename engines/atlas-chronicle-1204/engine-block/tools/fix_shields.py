@@ -35,6 +35,7 @@ def main():
             for x in sh:
                 stats['total'] += 1
                 kd = P.classify_shield(x[0], army)
+                if x[0] in (kinds.get('cabut_manual', {}).get(s['kode']) or []): kd = 'cabut-manual'
                 if kd == 'negara':
                     cap = kinds['negara'][x[0]]
                     vb = P.view_box(s['cam']) if s.get('cam') else None
@@ -55,7 +56,7 @@ def main():
                             x[1] = round(nb['lon'], 4); x[2] = round(nb['lat'] + nb.get('len_km', 3) * 0.3 / 110.57, 4); stats['digeser_ke_pasukan'] = stats.get('digeser_ke_pasukan', 0) + 1
                     keep.append(x); kinds_kept.add('pasukan'); stats['jadi_pasukan'] += 1
                 else:
-                    gone.append((x[0], 'tokoh tanpa aksi perang/pasukan'))
+                    gone.append((x[0], 'dicabut manual (keputusan Skipper)' if kd == 'cabut-manual' else 'tokoh tanpa aksi perang/pasukan'))
             if gone:
                 stats['dicabut'] += len(gone); changed = True
                 r = rows.get(s['kode']) or {}
@@ -80,7 +81,7 @@ def main():
         for f, d in touched.items():
             with open(f, 'w', encoding='utf-8', newline='\n') as fh:
                 fh.write(json.dumps(d, ensure_ascii=False, indent=1) + '\n')
-        if log:   # jangan timpa log pencabutan saat dijalankan ulang (idempoten)
+        if log and not os.path.exists(os.path.join(P.ENG, 'data', 'shield-removed.json')):   # log pencabutan awal tidak ditimpa (tambahan manual dicatat tangan)
           with open(os.path.join(P.ENG, 'data', 'shield-removed.json'), 'w', encoding='utf-8', newline='\n') as fh:
               json.dump(dict(stats=stats, shots=log), fh, ensure_ascii=False, indent=1)
         print('ditulis:', len(touched), 'file blok')

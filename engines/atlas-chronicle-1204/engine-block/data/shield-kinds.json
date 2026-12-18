@@ -73,5 +73,11 @@
   "Crusaders",
   "French crusaders",
   "Jin army"
- ]
+ ],
+ "cabut_manual": {
+  "B8-06": [
+   "Innocent III"
+  ],
+  "_catatan": "Keputusan Skipper 2026-12-18: tokoh bukan komandan walau VO ada kata kerja perang -> shield dicabut. Tambahkan shot -> nama di sini."
+ }
 }

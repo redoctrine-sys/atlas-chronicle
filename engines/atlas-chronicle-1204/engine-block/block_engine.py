@@ -370,8 +370,12 @@ def clio_for(year):
             _CLIO_GEO[key] = (_polys, (_pts[:, 0].min(), _pts[:, 1].min(), _pts[:, 0].max(), _pts[:, 1].max()))
         out.append((_p['Name'],) + _CLIO_GEO[key])
     _CLIO_CACHE[year] = out; print('cliopatria', year, 'polity', len(out), flush=True); return out
-def clio_dicts_for(year):
-    if year in _CLIO_DICTS: return _CLIO_DICTS[year]
+def _yd_in(yd,lo,hi):
+    """decimal-year window test (P0 2026-12-18, Skipper: desimal tahun): integer bounds stay inclusive whole years (to=1205 includes all of 1205), float bounds are exact (1204.35 = 9 May 1204)"""
+    return (yd>=lo) and (yd<=hi if isinstance(hi,float) else int(yd)<=hi)
+def clio_dicts_for(year,yd=None):
+    yd=year+0.5 if yd is None else yd
+    if (year,round(yd,3)) in _CLIO_DICTS: return _CLIO_DICTS[(year,round(yd,3))]
     from shapely.geometry import shape as _shape
     out=[]
     _tol=CFG.get('style',{}).get('near_year_tol',5); _have={_p['Name'] for _p,_g in _CLIO_RAW if _p['FromYear']<=year<=_p['ToYear']}
@@ -380,12 +384,12 @@ def clio_dicts_for(year):
         if SHORT.get(_p['Name'],'x') is None: continue
         _ex=_p['FromYear']<=year<=_p['ToYear']
         if not _ex and not (_p['Name'] not in _have and not _p['Name'].startswith('(') and _p['FromYear']-_tol<=year<=_p['ToYear']+_tol): continue
-        if not _ex and year<_NYNB.get(_p['Name'],-9999): continue   # successor states of the 1204 conquest etc.: the +-tol rule never draws them before their founding year (data/near-year-not-before.json)
+        if not _ex and yd<_NYNB.get(_p['Name'],-9999): continue   # successor states of the 1204 conquest etc.: the +-tol rule never draws them before their founding year (data/near-year-not-before.json)
         if not _ex: _near.add(_p['Name'])   # rule 25.17: a realm that starts/ends within +-tol years of the snapshot is still drawn (HRE starts 1202 in Cliopatria)
         out.append(dict(name=_p['Name'],member=(_p.get('MemberOf') or ''),geom=_shape(_g)))
     for _o in POLITY_OVERRIDE:   # swappable corrections on top of Cliopatria (duchy outlines etc.): {name, op: replace|union|subtract|intersect, geometry: GeoJSON geometry | file, member, from, to}
-        if not (_o.get('from',-9999)<=year<=_o.get('to',9999)): continue
-        _og=_shape(_o['geometry'] if 'geometry' in _o else json.load(open(os.path.join(BASE,_o['file']),encoding='utf8')))
+        if not _yd_in(yd,_o.get('from',-9999),_o.get('to',9999)): continue
+        _og=_shape(_o['geometry'] if 'geometry' in _o else json.load(open(next(q for q in (os.path.join(BASE,_o['file']),os.path.join(os.path.dirname(os.path.abspath(__file__)),_o['file'])) if os.path.exists(q)),encoding='utf8')))
         _hit=[d_ for d_ in out if d_['name']==_o['name']]
         if _o['op']=='replace' or (not _hit and _o['op']!='intersect'):
             if _hit: _hit[0].update(geom=_og)
@@ -394,7 +398,7 @@ def clio_dicts_for(year):
         elif _o['op']=='union': _hit[0]['geom']=_hit[0]['geom'].union(_og)
         elif _o['op']=='subtract': _hit[0]['geom']=_hit[0]['geom'].difference(_og)
         elif _o['op']=='intersect': _hit[0]['geom']=_hit[0]['geom'].intersection(_og)
-    _CLIO_DICTS[year]=out; return out
+    _CLIO_DICTS[(year,round(yd,3))]=out; return out
 _CLIO_DICTS={}
 _NEAR_ONLY={}
 _DENY_LBL={}
@@ -406,6 +410,17 @@ _NYNB=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'da
 POLITY_OVERRIDE=list(CFG.get('style',{}).get('polity_override',[]))
 _pof=CFG.get('style',{}).get('polity_override_file')
 if _pof: POLITY_OVERRIDE+=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),_pof),encoding='utf8'))
+_MON={'jan':1,'feb':2,'mar':3,'apr':4,'may':5,'jun':6,'jul':7,'aug':8,'sep':9,'oct':10,'nov':11,'dec':12}
+_SEAS={'spring':4.0,'summer':7.0,'autumn':10.0,'fall':10.0,'winter':1.5}
+def shot_year_dec(si):
+    """decimal year of a shot from its rail text ('Aug 1203', 'spring 1205'); no month -> mid-year. Only when it agrees with shot_year(si) (a pinned snapshot keeps mid-year)."""
+    import re as _r
+    _y=shot_year(si); _t=(rows[si].get('teks_rel_panel') or '')+' '+(rows[si].get('tahun_layar') or '')
+    _m=_r.search(r'\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|spring|summer|autumn|fall|winter)[a-z]*\.?\s+(\d{4})',_t,_r.I)
+    if _m and int(_m.group(2))==_y and not CFG['block'].get('snapshot_year'):
+        _k=_m.group(1).lower(); _mo=_MON.get(_k) or _SEAS.get(_k)
+        return _y+(_mo-0.5)/12.0
+    return _y+0.5
 def shot_year(si):
     import re as _re
     if CFG['block'].get('snapshot_year'): return CFG['block']['snapshot_year']
@@ -479,7 +494,7 @@ def _cache_extra():   # engine.py (land mask / sea fix), terrain layer module + 
     return b_
 def _cache_key(si):
     src = open(os.path.join(BASE, IN['regional_module'] if IN.get('regional_module') else 'peta/regional/render_peta_regional_uji90.py'), 'rb').read() if True else b''
-    return _hl.md5(json.dumps([SHOTS[si], shot_year(si), R.W, R.H, 'v3', PAN_P if (FIX.get('still_pan') and si in stills) else 0, bool(FIX.get('terrarium')) and not args.legacy_compat, 'terr5', 'v17draw24', LVL_RULE, CFG.get('style',{}).get('label_visibility_rule',{}), CFG.get('style',{}).get('carve_straits',[]),_hl.md5(json.dumps(POLITY_OVERRIDE,sort_keys=True).encode()).hexdigest(), 'lblnear', json.dumps(_NYNB,sort_keys=True), json.dumps(_DENY_LBL,sort_keys=True), _hl.md5(json.dumps(CITIES,default=str).encode()).hexdigest(), CFG.get('style',{}).get('near_year_tol_label',0), CFG.get('style',{}).get('near_year_tol',5)], sort_keys=True, default=str).encode() + src + open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','region_v17.py'),'rb').read()+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','tactical_v17.py'),'rb').read()+(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','war_v18.py'),'rb').read() if (SHOTS[si].get('war') or shot_level(SHOTS[si])=='war') else b'')+_cache_extra()).hexdigest()[:16]
+    return _hl.md5(json.dumps([SHOTS[si], shot_year(si), round(shot_year_dec(si),2), R.W, R.H, 'v3', PAN_P if (FIX.get('still_pan') and si in stills) else 0, bool(FIX.get('terrarium')) and not args.legacy_compat, 'terr5', 'v17draw24', LVL_RULE, CFG.get('style',{}).get('label_visibility_rule',{}), CFG.get('style',{}).get('carve_straits',[]),_hl.md5(json.dumps(POLITY_OVERRIDE,sort_keys=True).encode()).hexdigest(), 'lblnear', json.dumps(_NYNB,sort_keys=True), json.dumps(_DENY_LBL,sort_keys=True), _hl.md5(json.dumps(CITIES,default=str).encode()).hexdigest(), CFG.get('style',{}).get('near_year_tol_label',0), CFG.get('style',{}).get('near_year_tol',5)], sort_keys=True, default=str).encode() + src + open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','region_v17.py'),'rb').read()+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','tactical_v17.py'),'rb').read()+(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','war_v18.py'),'rb').read() if (SHOTS[si].get('war') or shot_level(SHOTS[si])=='war') else b'')+_cache_extra()).hexdigest()[:16]
 def _release_view(fr):
     v=getattr(fr,'v',None)
     if v is not None: v.mos=None; v.elev=None  # proj/p1 need only z/x0/y0/cx/cy/k; mosaic+elev are the RAM hogs
@@ -536,13 +551,13 @@ for si,s in enumerate(SHOTS):
         if FIX.get('compass') and not s.get('card'):   # compass zone (frame px -> render px: centre + (px-frame centre)*_W0/MW*_kz): no label/city under it
             _cb=globals().get('COMPASS',{}).get('box',[MW-92,8,MW-10,90]); _sc=(_W0/float(MW))*_kz
             _avoid.append((_cxw+(_cb[0]-14-MW/2.0)*_sc,_cyw+(0-MH/2.0)*_sc,_cxw+(_cb[2]+14-MW/2.0)*_sc,_cyw+(_cb[3]+8-MH/2.0)*_sc))
-        _w0=_info.build_washes(_v,clio_dicts_for(shot_year(si)))
+        _w0=_info.build_washes(_v,clio_dicts_for(shot_year(si),shot_year_dec(si)))
         _auto=[]
         for _w in sorted(_w0,key=lambda w:-w['geom'].area):
             if len(_auto)>=10: break
             _t=short_name(_w['name'])
             if _t in _pins or SHORT.get(_w['name'],'x') is None: continue
-            if _w['name'] in _DENY_LBL and not (_DENY_LBL[_w['name']][0]<=shot_year(si)<=_DENY_LBL[_w['name']][1]): continue   # verified deny-list (data/label-deny-list.json, status terverifikasi): no label outside the polity's verified years
+            if _w['name'] in _DENY_LBL and not (_DENY_LBL[_w['name']][0]<=shot_year_dec(si) and _yd_in(shot_year_dec(si),_DENY_LBL[_w['name']][0],_DENY_LBL[_w['name']][1])): continue   # verified deny-list (data/label-deny-list.json, status terverifikasi): no label outside the polity's verified years
             if _w['name'] in _NEAR_ONLY.get(shot_year(si),()) and not CFG.get('style',{}).get('near_year_tol_label',0): continue   # P0 2026-12-18: no label for a realm that is not in force in the shot year (wash stays, rule 25.17)
             _two=(_t.rsplit(' ',1)[0]+chr(10)+_t.rsplit(' ',1)[1]) if ' ' in _t else None
             _auto.append((_t,_w['geom'],_two))
@@ -561,7 +576,7 @@ for si,s in enumerate(SHOTS):
             _war=dict(s.get('war') or {}); _pn_={str(p_[0]).strip().lower() for p_ in s.get('pins',[])}; _lb0=list(_war.get('labels',[]))
             _war['labels']=[l_ for l_ in _lb0 if str(l_.get('text','')).strip().lower() not in _pn_]   # a war label that repeats a pin tag of the same shot (SEINE tag + 'Seine' label) is redundant: the tag already names it
             if len(_war['labels'])!=len(_lb0): print('war label duplicates pin tag, dropped:',[l_.get('text') for l_ in _lb0 if l_ not in _war['labels']],flush=True)
-            RR=WV.render_war(_v,clio_dicts_for(shot_year(si)),_war,seeds=TERR_SEEDS,avoid=_avoid,grey=_grey)
+            RR=WV.render_war(_v,clio_dicts_for(shot_year(si),shot_year_dec(si)),_war,seeds=TERR_SEEDS,avoid=_avoid,grey=_grey)
             if CFG.get('style',{}).get('terrain_layer'):   # M5 terrain layer (roads, bridges, hill/forest labels), applied AFTER RR['finish'] so rivers/relief never paint over its labels; default OFF (style.terrain_layer)
                 def _terrain_fn(L_,_v=_v,_avoid=list(_avoid)+[tuple(b_) for b_ in RR.get('block_boxes',[])],_RR=RR,_s=s,_si=si,_fx=_fx,_kz=_kz):
                     import mapstyle.terrain_layer as _TL
@@ -577,9 +592,9 @@ for si,s in enumerate(SHOTS):
         elif shot_level(s)=='tactical':   # locked v17 tactical mockup (build_tactical16.py as a function): beige DEM base, trees, rivers, straight halo labels, dot/star cities
             import mapstyle.tactical_v17 as TV
             _cits=[(n_,lo_,la_,'star' if n_=='Paris' else 'dot') for n_,lo_,la_ in CITIES if n_ not in _pins and not any(not (_v.proj(lo_,la_)[0]+90*_fx*_kz<_a[0] or _a[2]<_v.proj(lo_,la_)[0]-8*_kz or _v.proj(lo_,la_)[1]+14*_kz<_a[1] or _a[3]<_v.proj(lo_,la_)[1]-14*_kz) for _a in _avoid)]
-            RR=TV.render_tactical(_v,clio_dicts_for(shot_year(si)),_act,auto_labels=_auto,cities=_cits,grey=_grey,seeds=TERR_SEEDS,avoid=_avoid,inside=_inside)
+            RR=TV.render_tactical(_v,clio_dicts_for(shot_year(si),shot_year_dec(si)),_act,auto_labels=_auto,cities=_cits,grey=_grey,seeds=TERR_SEEDS,avoid=_avoid,inside=_inside)
         else:
-            RR=RV.render_region(_v,clio_dicts_for(shot_year(si)),_act,TERR_SEEDS+[(28.0,40.75)],[],[],{},strait=(RV.STRAIT_1204 if shot_level(s)=='region' else None),grey=_grey,auto_labels=_auto,city_fn=_cityfn,avoid=_avoid,inside=_inside)
+            RR=RV.render_region(_v,clio_dicts_for(shot_year(si),shot_year_dec(si)),_act,TERR_SEEDS+[(28.0,40.75)],[],[],{},strait=(RV.STRAIT_1204 if shot_level(s)=='region' else None),grey=_grey,auto_labels=_auto,city_fn=_cityfn,avoid=_avoid,inside=_inside)
         try:   # gate "sea read as land" (C2, 2026-12-18): deep water that the land mask calls land gets trees / land wash
             from scipy import ndimage as _ndi
             SEA_LOG[si]=round(float(TM.E.sea_as_land(RR['land'],_v.elev,TM.E.S).mean()),6) if RR.get('land') is not None else None
@@ -1119,6 +1134,8 @@ for i in _times:
             x,y=screen_xy(lon,lat,cam,shift); _att=nama in s.get('shield_attach',())
             if _att: y+=SHIELD_DY
             if -40<x<MW+40 and -40<y<MH:
+                _hw=17 if _att else max(17,(len(nama)*7+10)/2)   # P0 2026-12-18: a shield (and its caption) is clamped inside the frame, never cut by the edge (checklist: tag/shield terpotong)
+                x=min(max(x,_hw+4),MW-_hw-4); y=min(max(y,25),MH-(25 if _att else 46))
                 u=ease_in(lt,0.1*_k,0.35)*(1-ease_in(lt,rows[si]['vo']['durasi_dtk']-0.25,0.25)); sh=shield_img(c1,c2,emb)
                 paste_fade(frame,sh,x-17,y-21,u,0.7+0.3*u)
                 d=ImageDraw.Draw(frame,'RGBA'); f=(map_font(14,True) if FIX.get('font_unify') else font(12,True)); tw=d.textlength(nama,font=f)
@@ -1371,6 +1388,12 @@ def run_gates():
     for g in gate_region:
         if g.get('shield_blank'): fails.append(f"{g['shot']}: blank shield (no emblem) on {sorted(set(g['shield_blank']))}")
     if FIX.get('legend_in_rail') and not CFG.get('legend',{}).get('symbols',{}).get('enabled'): fails.append('legend: rows must carry a symbol (legend.symbols.enabled)')   # Ridho 2026-12-16
+    _stm=CFG.get('gates_qa',{}).get('still_subject_gate','warn')   # P0 2026-12-18: the still panel must never cover the subject (pins, shields, troops, contact): slot choice reports overlap_px>0 only in its last-resort pass
+    for _k_,_sr_ in sorted(SLOT_REPORT.items()):
+        if _sr_.get('overlap_px',0)>0:
+            _msg_=f"{rows[_k_]['kode']}: still panel overlaps the event by {_sr_['overlap_px']} px (slot {_sr_.get('slot')}); no free slot"
+            if _stm=='fail': fails.append(_msg_)
+            else: print('STILL-SUBJECT WARNING',_msg_,flush=True)
     _lgm=CFG.get('gates_qa',{}).get('legend_gate','warn')   # P0 2026-12-18: legend rows only for symbols that are drawn, never data-sheet text (debt/utang); 'warn' (default) | 'fail'
     import re as _re2
     for _si_,_s_ in enumerate(SHOTS):

@@ -51,6 +51,16 @@ Mode PERINGATAN (exit 0); `--strict` untuk exit 2. Gate: shield_kind, legend, la
 - `data/label-deny-list.json`: hanya entri berstatus `terverifikasi` yang boleh dijadikan gagal; sisanya peringatan sampai diverifikasi.
 - Kota "BUDAPEST" diganti "BUDA" (Buda-Pest baru bersatu 1873).
 
+## Perbaikan engine P0 (2026-12-18) - aturan yang kini ditegakkan mesin
+- **Tahun desimal**: mesin membaca bulan dari `teks_rel_panel`/`tahun_layar` ("Aug 1203", "spring 1205") -> `shot_year_dec`. `from`/`to` di `polity_override`, `not_before`/`not_after` di deny-list, dan `near-year-not-before.json` boleh float (1204.35 = 9 Mei 1204); bilangan bulat = tahun penuh. Tanpa bulan -> pertengahan tahun.
+- **Toleransi near-year**: polity yang hanya lolos lewat +-5 tahun tidak diberi label (`near_year_tol_label`=0) dan negara penerus 1204/Mongol/Mamluk tidak digambar (wash+label) sebelum tahun berdirinya (`data/near-year-not-before.json`). Wash yang salah per tahun diperbaiki lewat `data/polity-override.json` (subtract/replace/union, `from`/`to`, geometri atau `file` di `data/override-geom/`), disertai `_nota` sumber.
+- **Deny-list label**: entri `terverifikasi` di `data/label-deny-list.json` ditegakkan engine (tidak ada label di luar tahun sahnya); status lain hanya peringatan preflight. Verifikasi sejarah dimiliki Muse, mekanisme Code.
+- **Shield**: lihat aturan negara/pasukan di atas. Shield negara menempel di atas pin ibu kotanya (agar tidak menutup kepala panah); shield pasukan di shot war digeser ke blok pasukan sewarna; shield di-clamp dalam bingkai (margin 4 px, termasuk caption); tag sudah di-clamp. `cabut_manual` di `data/shield-kinds.json` untuk tokoh non-komandan (mis. B8-06 Innocent III).
+- **Panah**: arah kepala dari ~26 px panjang busur terakhir; kepala digambar 20 px sebelum ujung agar tidak tertutup pin/shield.
+- **Legend**: baris legenda shield memakai jenis (State shield (capital) / Army shield / State / army shield). Gate legend (`gates_qa.legend_gate`: warn|fail) menolak baris shield/hatching tanpa simbol tergambar dan teks data-sheet.
+- **Still vs subjek**: pemilihan slot menghindari pin, shield, pasukan, kontak; gate `gates_qa.still_subject_gate` (warn|fail) melaporkan slot terakhir yang masih menimpa subjek (`overlap_px`>0).
+- **Alur uji**: setiap perbaikan diuji dengan contact sheet per pola (`ONLY_SHOTS=<shot> block_engine.py ... --no-video --sheet-frames`) dan file contact sheet dikirim ke Skipper sebelum render video. Preflight (`tools/preflight.py`) berjalan tanpa render.
+
 ## Belum tercakup (jangan diklaim selesai)
 - Tahap video/audio (encode, loudness −16 LUFS, BGM/SFX, prolog + Blok 1 jadi satu video): kode ffmpeg ada di engine tapi belum divalidasi.
 - Level war (`build_war18`): belum dibungkus.

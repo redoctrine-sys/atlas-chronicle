@@ -31,5 +31,157 @@
   },
   "from": 1026,
   "_nota": "Habbari Emirate (Mansura) berakhir c.1011-1025 (Wikipedia Habbari Emirate; UNESCO Silk Road vol IVa: 1025, Mahmud dari Ghazna). Cliopatria memuatnya sampai 1201 -> wash dibuang mulai 1026. Diverifikasi 2026-12-18."
+ },
+ {
+  "name": "Sultanate of Rum",
+  "op": "subtract",
+  "geometry": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      29.4,
+      35.5
+     ],
+     [
+      34.0,
+      35.5
+     ],
+     [
+      34.0,
+      37.6
+     ],
+     [
+      29.4,
+      37.6
+     ],
+     [
+      29.4,
+      35.5
+     ]
+    ]
+   ]
+  },
+  "from": 1198,
+  "to": 1206.9,
+  "_nota": "Antalya baru direbut Rum 1207: pesisir selatan bukan Rum sebelum itu. Muse PARALEL-MUSE-20261218.md bagian 4 (Antalya direbut Rum 1207; Rouen 24 Jun 1204; Kaifeng 1233); mekanisme Code"
+ },
+ {
+  "name": "Sultanate of Rum",
+  "op": "subtract",
+  "geometry": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      25.0,
+      35.0
+     ],
+     [
+      29.4,
+      35.0
+     ],
+     [
+      29.4,
+      41.5
+     ],
+     [
+      25.0,
+      41.5
+     ],
+     [
+      25.0,
+      35.0
+     ]
+    ]
+   ]
+  },
+  "from": 1198,
+  "to": 1209.9,
+  "_nota": "Rum tidak sampai pesisir Aegea 1202 (Muse). Kotak = strip barat 29.4E, perkiraan; Cliopatria 1202-1205 menjangkau 27.6E. Muse PARALEL-MUSE-20261218.md bagian 4 (Antalya direbut Rum 1207; Rouen 24 Jun 1204; Kaifeng 1233); mekanisme Code"
+ },
+ {
+  "name": "Byzantine Empire",
+  "op": "subtract",
+  "geometry": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      -180,
+      -90
+     ],
+     [
+      180,
+      -90
+     ],
+     [
+      180,
+      90
+     ],
+     [
+      -180,
+      90
+     ],
+     [
+      -180,
+      -90
+     ]
+    ]
+   ]
+  },
+  "from": 1204.3,
+  "to": 1205.99,
+  "_nota": "Konstantinopel jatuh April 1204: tidak ada lagi polity 'Byzantine Empire'; penerus: Latin (Thrace/Konstantinopel), Nicaea 1205, Epirus, Trebizond. Muse PARALEL-MUSE-20261218.md bagian 4 (Antalya direbut Rum 1207; Rouen 24 Jun 1204; Kaifeng 1233); mekanisme Code"
+ },
+ {
+  "name": "Latin Empire",
+  "op": "replace",
+  "file": "data/override-geom/latin-1206.json",
+  "from": 1204.35,
+  "to": 1205.99,
+  "_nota": "Baldwin dipilih 9 Mei 1204; pakai garis luar Cliopatria 1206 untuk 1204.35-1205. Muse PARALEL-MUSE-20261218.md bagian 4 (Antalya direbut Rum 1207; Rouen 24 Jun 1204; Kaifeng 1233); mekanisme Code"
+ },
+ {
+  "name": "Nicaean Empire",
+  "op": "replace",
+  "file": "data/override-geom/nicaea-1206.json",
+  "from": 1205.25,
+  "to": 1205.99,
+  "_nota": "Laskaris kaisar musim semi 1205; garis luar Cliopatria 1206. Muse PARALEL-MUSE-20261218.md bagian 4 (Antalya direbut Rum 1207; Rouen 24 Jun 1204; Kaifeng 1233); mekanisme Code"
+ },
+ {
+  "name": "Great Jin",
+  "op": "subtract",
+  "geometry": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      -180,
+      -90
+     ],
+     [
+      180,
+      -90
+     ],
+     [
+      180,
+      90
+     ],
+     [
+      -180,
+      90
+     ],
+     [
+      -180,
+      -90
+     ]
+    ]
+   ]
+  },
+  "from": 1233.4,
+  "to": 1240,
+  "_nota": "Kaifeng jatuh 29 Mei 1233, Jin berakhir 1234 (Britannica/Muse). Muse PARALEL-MUSE-20261218.md bagian 4 (Antalya direbut Rum 1207; Rouen 24 Jun 1204; Kaifeng 1233); mekanisme Code"
  }
 ]
