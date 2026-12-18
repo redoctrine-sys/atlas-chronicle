@@ -236,6 +236,28 @@ def draw_route(d,pts,cam,shift,prog,color,dashed=False,width=7):
 RAIL=CFG['rail']
 _auto_rel=[ (sh.get('caption') or (sh['pins'][0][0].title() if sh.get('pins') else rows[i]['tahun_layar'])) for i,sh in enumerate(SHOTS)]
 REL_NAMES=(list(RAIL['names'])+_auto_rel[len(RAIL['names']):]) if RAIL.get('names') else _auto_rel   # configured rail names cover the first N shots; the rest fall back to caption/pin/year (no IndexError)
+import re as _re_r
+_yr_=lambda t:[int(x_) for x_ in _re_r.findall(r'\d{4}',str(t))]
+_fy_,_ly_,_cur_=_yr_(rows[0]['tahun_layar']),_yr_(rows[-1]['tahun_layar']),_yr_(RAIL.get('title',''))
+if _fy_ and _ly_ and len(_cur_)>=2 and (_fy_[0]<_cur_[0] or _ly_[-1]>_cur_[1]):   # rail header must cover the block: B20 (1204-1215) said '1198-1203' (Ridho 2026-12-18); header outside the block's years -> block span
+    RAIL=dict(RAIL); RAIL['title']=('%d\u2013%d'%(_fy_[0],_ly_[-1])) if _fy_[0]!=_ly_[-1] else str(_fy_[0])
+def wrap_rail(d,text,f,maxw,maxlines=2):
+    """word-wrap rail text into at most maxlines lines of width maxw; the last line gets an ellipsis only if text is still left over (never a hard character cut)"""
+    words=str(text).split(); lines=[]; cur=''
+    for w_ in words:
+        t_=(cur+' '+w_).strip()
+        if d.textlength(t_,font=f)<=maxw or not cur: cur=t_
+        else: lines.append(cur); cur=w_
+    if cur: lines.append(cur)
+    if len(lines)>maxlines:
+        keep=lines[:maxlines]; last=' '.join(lines[maxlines-1:])
+        while last and d.textlength(last+'\u2026',font=f)>maxw: last=last[:-1]
+        keep[-1]=last.rstrip()+'\u2026'; lines=keep
+    out=[]
+    for ln in lines:   # a single over-long word: shrink by ellipsis
+        while len(ln)>1 and d.textlength(ln,font=f)>maxw: ln=ln[:-2].rstrip()+'\u2026'
+        out.append(ln)
+    return out
 stills={}; PANEL_CACHE={}; WAR_ANIM={}
 for i,r in enumerate(rows):
     if SHOTS[i].get('panel')=='still' and (r['still'].get('file') or SHOTS[i].get('still_from')):
@@ -520,7 +542,7 @@ for si,s in enumerate(SHOTS):
                 def _terrain_fn(L_,_v=_v,_avoid=list(_avoid)+[tuple(b_) for b_ in RR.get('block_boxes',[])],_RR=RR,_s=s,_si=si,_fx=_fx,_kz=_kz):
                     import mapstyle.terrain_layer as _TL
                     _a0=np.asarray(L_.convert('RGB')).copy(); _pn=[_v.proj(_lo_,_la_) for _n_,_lo_,_la_,_c_,_sd_ in _s.get('pins',[])]
-                    _o=_TL.draw(_a0,_v.proj,_TL.load_features(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','data-medan-war','blok%02d.geojson'%BLK)),fonts_dir=os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','fonts'),scale=2.0,**{k_:v_ for k_,v_ in dict(avoid=_avoid,pins=_pn).items() if k_ in __import__('inspect').signature(_TL.draw).parameters})   # avoid = event tag/shield/compass boxes (render px), pins = pin centres
+                    _o=_TL.draw(_a0,_v.proj,_TL.load_features(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','data-medan-war','blok%02d.geojson'%BLK)),fonts_dir=os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','fonts'),scale=2.0,**{k_:v_ for k_,v_ in dict(avoid=_avoid,pins=_pn,land=_RR.get('land'),elev=getattr(_v,'elev',None)).items() if k_ in __import__('inspect').signature(_TL.draw).parameters})   # avoid = event tag/shield/compass boxes (render px), pins = pin centres
                     _df=np.abs(np.asarray(_o,np.int16)-_a0.astype(np.int16)).sum(2)>0; _in=np.zeros(_df.shape,bool)   # gate: terrain-layer pixels must not touch tag/shield/compass boxes or pin rings
                     for _b_ in _avoid: _in[max(0,int(_b_[1])):max(0,int(_b_[3])),max(0,int(_b_[0])):max(0,int(_b_[2]))]=True
                     _yy,_xx=np.ogrid[:_df.shape[0],:_df.shape[1]]
@@ -1213,7 +1235,7 @@ for i in _times:
         col=INK if j==si else CREAM
         d.ellipse([MW+12,yy+4,MW+22,yy+14],outline=col+(255,),width=2)
         d.text((MW+28,yy),rows[j]['tahun_layar'],font=font(12,True),fill=col+(255,))
-        d.text((MW+28,yy+17),REL_NAMES[j][:17],font=font(11),fill=col+(235,))
+        for _k,_ln in enumerate(wrap_rail(d,REL_NAMES[j],font(11),W-4-(MW+28)-2)): d.text((MW+28,yy+16+_k*13),_ln,font=font(11),fill=col+(235,))
     if FIX.get('legend_in_rail') and _leg:   # legend under the rail timeline entries, above the active slot, never over the still
         LG=CFG.get('legend',{}); ly0=78+(_hist+1)*52+LG.get('gap_px',4); n_=len(_leg)
         d.rectangle([MW+4,ly0,W-4,ly0+10+n_*LG.get('row_px',17)],fill=(246,239,222,255))
@@ -1224,8 +1246,8 @@ for i in _times:
             else: _tx=MW+10
             d.text((_tx,ly0+6+k*LG.get('row_px',17)),txt,font=font(LG.get('font_px',11)),fill=INK+(255,))
     d.rectangle([MW+4,543,W-4,589],fill=(246,239,222,255))
-    d.text((MW+14,550),rows[si]['tahun_layar'],font=font(14,True),fill=INK+(255,))
-    d.text((MW+14,569),REL_NAMES[si][:18],font=font(12,med=True),fill=INK+(255,))
+    d.text((MW+14,546),rows[si]['tahun_layar'],font=font(14,True),fill=INK+(255,))
+    for _k,_ln in enumerate(wrap_rail(d,REL_NAMES[si],font(11,med=True),W-4-(MW+14)-4)): d.text((MW+14,564+_k*12),_ln,font=font(11,med=True),fill=INK+(255,))
     # subtitle band 97px
     d.rectangle([0,MH,W,H],fill=(38,30,22,255))
     vo_dur=rows[si]['vo']['durasi_dtk']
