@@ -76,3 +76,9 @@ titik label bukit Blachernae–Petrion dan jembatan Muret (kawasan pasti).
 - Jembatan perahu Gaillard: William the Breton (saksi mata) — jembatan
   perahu pasti, garis skematis di Pulau Andely; bantuan perahu John gagal
   karena terlambat (arus/pasang + muatan), bukan pasang saja.
+
+## Tinjauan aturan cerita (Skipper, 2026-12-18)
+
+Aturan: "Untuk landscape. Aturan harus ada adalah ketika itu mempengaruhi cerita" — sungai/jalan/hutan/bukit hanya digambar kalau berperan dalam cerita. Tiga fitur belum pasti DIBUANG (nonaktif `aktif:false`, file tidak dihapus): hutan Adrianople (+ label dataran tinggi ambush yang mengikutinya), hutan Bouvines, garis jembatan perahu Gaillard. Tanpa tanda (?) di layar.
+
+Tersisa 9 fitur aktif, semua berperan: bukit Blachernae–Petrion (B8), punggung kapur Gaillard + jalan Rouen (B10), Via Militaris (B11), jembatan Louge + jembatan Garonne + jalan Toulouse (B19), jalan Romawi Lille + jembatan Bouvines (B20). Alasan per fitur ada di `alasan_keputusan` tiap geojson; label layar Inggris di `label_en`.

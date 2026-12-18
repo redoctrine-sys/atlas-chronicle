@@ -20,7 +20,8 @@ Branch kerja: `engine-war-handoff` (bukan main). Rincian tugas dan centang ada d
 
 ## Masih berjalan / belum
 - Muse: gate blok ganjil di Linux, ulang Blok 19, render penuh 1-21 (M11).
-- Layer medan Muse (`muse-layer-medan`, 04a23d9): belum kunilai/sambungkan. Default mati, tidak mempengaruhi render yang sudah jadi.
+- Layer medan Muse (`muse-layer-medan`, 04a23d9): sudah kumerge (59ab487), TETAP MATI. Uji B11-09 hidup vs mati: label berbahasa Indonesia (video Inggris), dua label menumpuk, polygon hutan menutup tag ADRIANOPLE dan pasukan, garis jalan menembus pin. Belum layak nyala; permintaan perbaikan sudah dikirim ke Muse. Keputusan Ridho nanti: apakah fitur bertanda "(?)" (hutan Adrianople, hutan Bouvines, jembatan perahu Gaillard) boleh tampil di video.
+- Semua 21 blok lulus gate (genap + 1 + 19 dari Code, ganjil dari Muse, B3-01 dan B17-06 diperbaiki, commit 20e8121). Muse memulai M11 (render penuh 1-21) dengan engine-war-handoff terbaru; hasilnya belum ada.
 - Review perbaikan blok ganjil dari Muse (menunggu Muse push).
 - Review kualitas render penuh Muse (C9b), setelah Muse selesai.
 

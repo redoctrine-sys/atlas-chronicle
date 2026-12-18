@@ -46,7 +46,10 @@
      "B11-09",
      "B11-11",
      "B11-13"
-    ]
+    ],
+    "aktif": true,
+    "label_en": "Via Militaris",
+    "alasan_keputusan": "DIPAKAI aturan Skipper 2026-12-18: mempengaruhi cerita — Jalan militer Romawi Belgrade–Adrianople–Konstantinopel; poros gerak Latin dan mundur ke Rodosto sesudah kalah (B11-07–13). BUKAN Via Egnatia (itu lewat Thessalonica)."
    }
   },
   {
@@ -94,7 +97,9 @@
      "B11-07",
      "B11-09",
      "B11-11"
-    ]
+    ],
+    "aktif": false,
+    "alasan_keputusan": "DIBUANG keputusan Skipper 2026-12-18: fitur belum pasti (hutan Adrianople)."
    }
   },
   {
@@ -117,7 +122,9 @@
     "shots": [
      "B11-09",
      "B11-11"
-    ]
+    ],
+    "aktif": false,
+    "alasan_keputusan": "DIBUANG mengikuti hutan Adrianople: titik label mengikuti lokasi ambush yang belum pasti."
    }
   }
  ]
