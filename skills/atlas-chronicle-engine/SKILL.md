@@ -83,3 +83,9 @@ Commit repo yang dipakai, hasil tiga tahap (PASS/FAIL + baris yang gagal), waktu
 - Zoom `region` level: mountains only, NO trees / grass (Skipper 2026-12-18, corrected: first said no landscape, then "gunungnya masih ada, pohonnya hilangkan"). Tactical and war keep forests.
 - Rail header: title = the block's own shot-year span (engine, always), subtitle = BABAK name from `data/babak-rail.json` (I DEBTS AND CRACKED THRONES 1-7, II THE MAP BREAKS 8-14, III WARS COME HOME 15-18, IV LAW ANSWERS KINGS 19-21); long subtitles shrink to fit the 160 px rail. Config `rail.title/subtitle` are only fallbacks.
 - Route direction: `tools/audit_routes.py <asset_root>` lists FROM->TO per route; `data/route-direction-verified.json` holds the checked pairs. Army goes TO the captured place, tribute goes TO the overlord.
+
+## Update 2026-12-18 malam (Muse ambil alih engine)
+- Contact sheet full per 6 detik dikerjakan Muse, bukan Code.
+- Still selingan 26 terpasang di engine-block/still-selingan + rujukan fullscreen_still di data-shot; still panel/cadangan/B21-07 di engine-block/still-baru-20261218.
+- Deny-list label anakronis = gate keras: preflight --strict gagal bila label deny tampil (termasuk Khwarezmid Dynasty duplikat, Brythons, Byzantine sesudah Apr 1204).
+- Cek masa/anti-anakronisme dan still non-grafis tanpa darah wajib tiap still (lihat story-and-shots).

@@ -68,7 +68,8 @@
    ],
    "world": true,
    "fullscreen_start": 0.0,
-   "fullscreen_dur": 3.0
+   "fullscreen_dur": 3.0,
+   "fullscreen_still": "still-selingan/B9-01.webp"
   },
   {
    "kode": "B9-02",

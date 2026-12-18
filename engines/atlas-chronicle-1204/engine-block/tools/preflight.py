@@ -235,7 +235,7 @@ def run_block(assets, n, deny, over, plan):
                     present = nm in cities
                 bad = (d.get('not_before') and yr < d['not_before']) or (d.get('not_after') and yr > d['not_after'])
                 if present and bad:
-                    add(k, 'label_deny', 'info' if d['status'] == 'terverifikasi' else 'warn', '%s (%s) tahun %d: %s [status: %s]%s' % (
+                    add(k, 'label_deny', 'warn', '%s (%s) tahun %d: %s [status: %s]%s' % (
                         nm, d['kind'], yr, d['note'], d['status'], ' -> label disembunyikan engine' if d['status'] == 'terverifikasi' else ''))
         # snapshot_pin: blok dengan snapshot_year terkunci tetapi chip tahun shot jauh berbeda (kilas balik)
         if pin:

@@ -25,8 +25,8 @@
   {
    "match": "Byzantine Empire",
    "kind": "polity",
-   "not_after": 1204,
-   "status": "perlu-verifikasi",
+   "not_after": 1204.3,
+   "status": "terverifikasi",
    "note": "setelah April 1204 Konstantinopel jatuh; Cliopatria meneruskan sampai 1452. Engine tidak mengenal bulan: butuh polity_override from/to (Muse)"
   },
   {
@@ -73,8 +73,29 @@
     46.0,
     38.5
    ],
-   "status": "kode-geometri",
+   "status": "terverifikasi",
    "note": "Label ZENGID muncul di Armenia/Azerbaijan (pemilik salah). Zengid = Mosul/Aleppo/Jazira; label dibatasi ke kotak lon 35.5-46, lat 32.5-38.5; wash tidak diubah. Mekanisme Code; Muse tolong konfirmasi batas kotak dan nama polity di Cliopatria."
+  },
+  {
+   "match": "Khwarezmid Dynasty",
+   "kind": "polity",
+   "not_before": 9999,
+   "status": "terverifikasi",
+   "note": "Duplikat Khwarezmid Empire di Cliopatria; satu label KHWAREZM saja (spesifikasi Muse 2026-12-18)"
+  },
+  {
+   "match": "Brythons",
+   "kind": "polity",
+   "not_after": 1100,
+   "status": "terverifikasi",
+   "note": "Label kuno; wilayah tampil sebagai Wales/Gwynedd pada 1198-1215 (spesifikasi Muse 2026-12-18)"
+  },
+  {
+   "match": "(Brythonic Kingdoms)",
+   "kind": "polity",
+   "not_after": 1100,
+   "status": "terverifikasi",
+   "note": "Sama Brythons"
   }
  ]
 }

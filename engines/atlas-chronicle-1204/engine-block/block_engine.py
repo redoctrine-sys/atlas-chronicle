@@ -211,8 +211,11 @@ def sea_frac(si,cx,cy,rad,jac):
     return bad/max(1,n)
 
 def draw_route(d,pts,cam,shift,prog,color,dashed=False,width=7):
+    """Route arrow: progress by ARC LENGTH (not point count), dash phase anchored to the route start
+    (never to time, so dashes cannot blink/march), and a head on every visible stub, scaled down
+    when the grown route is still short. Head direction = tangent over the last ~26 px of arc."""
     sp=[screen_xy(lon,lat,cam,shift) for lon,lat in pts]
-    # Catmull-Rom halus
+    if len(sp)<2 or prog<=0: return None
     ext=[sp[0]]+sp+[sp[-1]]; fine=[]
     for i in range(len(ext)-3):
         p0,p1,p2,p3=ext[i:i+4]
@@ -220,32 +223,52 @@ def draw_route(d,pts,cam,shift,prog,color,dashed=False,width=7):
             u=j/32; u2,u3=u*u,u*u*u
             fine.append(tuple(0.5*((2*p1[k])+(-p0[k]+p2[k])*u+(2*p0[k]-5*p1[k]+4*p2[k]-p3[k])*u2+(-p0[k]+3*p1[k]-3*p2[k]+p3[k])*u3) for k in (0,1)))
     fine.append(sp[-1])
-    n=max(2,int(len(fine)*prog)); seg=fine[:n]
-    # pita solid meruncing: lingkaran rapat sepanjang jalur (tanpa titik/putus)
-    # garis titik: tebal 4px, dash 14, gap 10, jalan 350px/dtk
-    off=(CUR.get('lt',0)*350)%24; acc=0.0
+    cum=[0.0]
+    for a,b in zip(fine,fine[1:]): cum.append(cum[-1]+math.hypot(b[0]-a[0],b[1]-a[1]))
+    total=cum[-1]
+    if total<2: return None
+    target=total*min(max(prog,0.0),1.0)
+    seg=[]; 
+    for pt,c in zip(fine,cum):
+        if c<=target: seg.append(pt)
+        else:
+            prev=fine[len(seg)-1] if seg else fine[0]; c0=cum[len(seg)-1] if seg else 0.0
+            f=(target-c0)/max(c-c0,1e-9); seg.append((prev[0]+(pt[0]-prev[0])*f,prev[1]+(pt[1]-prev[1])*f)); break
+    if len(seg)<2: seg=[fine[0],fine[min(1,len(fine)-1)]]
+    # dashes: fixed 14 on / 10 off from the route start, clipped per sub-segment (stable phase)
+    acc=0.0
     for (x1,y1),(x2,y2) in zip(seg,seg[1:]):
-        ln=math.hypot(x2-x1,y2-y1); pos=(acc+off)%24
-        if pos<14:
-            d.line([x1,y1,x2,y2],fill=(244,236,216,235),width=7)
-            d.line([x1,y1,x2,y2],fill=color+(255,),width=4)
+        ln=math.hypot(x2-x1,y2-y1)
+        if ln<=0: continue
+        pos=0.0
+        while pos<ln:
+            phase=(acc+pos)%24.0
+            step=min(ln-pos,(14.0-phase) if phase<14 else (24.0-phase))
+            if phase<14:
+                a=(x1+(x2-x1)*pos/ln,y1+(y2-y1)*pos/ln); b=(x1+(x2-x1)*(pos+step)/ln,y1+(y2-y1)*(pos+step)/ln)
+                d.line([a,b],fill=(244,236,216,235),width=7)
+                d.line([a,b],fill=color+(255,),width=4)
+            pos+=step
         acc+=ln
-    if prog>0.03 and len(seg)>4:
-        ex,ey=seg[-1]; _acc=0.0; px,py=seg[-1]; _hx=None
-        for _q in range(len(seg)-1,0,-1):   # direction = tangent over the last ~26 px of ARC LENGTH (not a fixed point count): steady while the route grows, head always along the path (P0 2026-12-18)
-            _acc+=math.hypot(seg[_q][0]-seg[_q-1][0],seg[_q][1]-seg[_q-1][1]); px,py=seg[_q-1]
-            if _hx is None and _acc>=20: _hx=(seg[_q-1][0],seg[_q-1][1])   # head sits ~20 px before the end so the pin ring / shield at the end never hides it
-            if _acc>=26: break
+    # head: always, once >=6 px of route is visible; sits ~20 px before the end on long routes
+    # so a pin ring/shield at the destination never hides it, at the tip on short stubs.
+    if acc>=6:
+        ex,ey=seg[-1]; back_acc=0.0; px,py=seg[0]; hx,hy=ex,ey
+        for q in range(len(seg)-1,0,-1):
+            back_acc+=math.hypot(seg[q][0]-seg[q-1][0],seg[q][1]-seg[q-1][1]); px,py=seg[q-1]
+            if back_acc>=20 and hx==ex and hy==ey: hx,hy=seg[q-1]
+            if back_acc>=26: break
         ang=math.atan2(ey-py,ex-px)
-        if _hx is not None and _acc>=26: ex,ey=_hx
+        if acc>=46: ex,ey=hx,hy
+        hsc=min(1.0,max(0.45,acc/46.0))
         for wd,col,sc in [(width+5,(244,236,216,235),1.18),(width+2,INK+(235,),1.08),(width,color+(255,),1.0)]:
-            L=28*sc; Wd=14*sc
+            L=28*sc*hsc; Wd=14*sc*hsc
             tip=(ex+math.cos(ang)*L*0.55,ey+math.sin(ang)*L*0.55)
             lft=(ex+math.cos(ang+2.55)*Wd,ey+math.sin(ang+2.55)*Wd)
             rgt=(ex+math.cos(ang-2.55)*Wd,ey+math.sin(ang-2.55)*Wd)
             back=(ex-math.cos(ang)*L*0.30,ey-math.sin(ang)*L*0.30)
             d.polygon([tip,lft,back,rgt],fill=col)
-    return seg[-1] if seg else None
+    return seg[-1]
 
 RAIL=CFG['rail']
 _auto_rel=[ (sh.get('caption') or (sh['pins'][0][0].title() if sh.get('pins') else rows[i]['tahun_layar'])) for i,sh in enumerate(SHOTS)]
@@ -490,9 +513,11 @@ TERR_SEEDS=[(18,34),(34,43),(-9,40),(34,27),(37,46),(5,38),(25,35),(-12,45),(0,6
 def terr_relief(v,land):
     """signed shading S (-2.5..2.5) and ruggedness RUG (0..1) from the Terrarium DEM, same ranges as R.relief (SR_50M)"""
     import cv2 as _cv
-    es=_cv.GaussianBlur(v.elev.astype(np.float32),(0,0),1.4); g0=np.hypot(*np.gradient(es)); sc=1.0/max(np.percentile(g0[land],90),1e-6)
-    hs=TM.E.hillshade(es*sc,1.0,1.0,0.01); dv=hs-hs[land].mean()
-    S_=np.clip(dv/(dv[land].std()+1e-6),-2.5,2.5).astype(np.float32)
+    es=_cv.GaussianBlur(v.elev.astype(np.float32),(0,0),1.4)
+    # fixed gain (2026-12-18): relief contrast must not be renormalised from this frame's
+    # gradient percentile/std, or the same terrain changes texture between shots at one zoom.
+    hs=TM.E.hillshade(es/220.0,1.0,1.0,0.01); dv=hs-0.5
+    S_=np.clip(dv/0.22,-2.5,2.5).astype(np.float32)
     RUG=np.clip((R.fblur(np.abs(S_),4*R.K)-0.4)/1.0,0,1).astype(np.float32)
     return S_,RUG
 STILL_EMPTY={}; SHOT_WASHCOL={}; LANDSCAPE_LOG={}; TERRAIN_LOG={}; SEA_LOG={}; SHOT_SEA={}; SYM_POS={}   # gate logs: terrain layer px in tag/pin zones, deep sea read as land (per shot index)
@@ -500,7 +525,7 @@ FRAMES=[]; variants=[]; gate_region=[]; variants_nl=[]   # variants_nl: same map
 import hashlib as _hl
 PAN_P = CFG.get('panel', {}).get('pan_margin', 0.2)
 def _cache_extra():   # engine.py (land mask / sea fix), terrain layer module + its block data + on/off flag now invalidate cached shots (2026-12-18: engine fixes used to reuse stale renders)
-    _d=os.path.dirname(os.path.abspath(__file__)); b_=open(os.path.join(_d,'mapstyle','engine.py'),'rb').read()
+    _d=os.path.dirname(os.path.abspath(__file__)); b_=open(os.path.abspath(__file__),'rb').read()+open(os.path.join(_d,'mapstyle','engine.py'),'rb').read()   # + block_engine.py itself: city/label/relief fixes live here and must invalidate the map cache
     if CFG.get('style',{}).get('terrain_layer'):
         b_+=b'TL1'+open(os.path.join(_d,'mapstyle','terrain_layer.py'),'rb').read()
         _g=os.path.join(_d,'..','data-medan-war','blok%02d.geojson'%BLK)
@@ -586,7 +611,7 @@ for si,s in enumerate(SHOTS):
         def _cityfn(wash):
             out=[]; col={}
             for nama,lon,lat in CITIES:
-                if nama in _pins: continue
+                if nama.upper() in {str(_p_).upper() for _p_ in _pins}: continue
                 _cx,_cy=_v.proj(lon,lat)   # city under a tag/shield zone: not drawn (rule 25.13 priority)
                 if any(not (_cx+90*_fx*_kz<_a[0] or _a[2]<_cx-8*_kz or _cy+14*_kz<_a[1] or _a[3]<_cy-14*_kz) for _a in _avoid): continue
                 pt=_Pt(lon,lat); own=[w for w in wash if w['geom'].contains(pt)]; own=min(own,key=lambda w:w['geom'].area) if own else None
@@ -706,7 +731,7 @@ for si,s in enumerate(SHOTS):
             zx,zy=fr.p1(*ZARA); zm=Image.new('L',(R.W,R.H),0); ImageDraw.Draw(zm).ellipse([zx-16,zy-16,zx+16,zy+16],fill=255)
             m=(np.asarray(zm)>0)&land; col=np.asarray((158,44,52) if s['zara']=='hungary' else (190,84,44),np.float32); arr[m]=arr[m]*0.45+col*0.55
     else:
-        a_land,e_land=R.wash(land.astype(np.float32),1204+si,R.LAND_DENS)
+        a_land,e_land=R.wash(land.astype(np.float32),1204,R.LAND_DENS)
         if not TERR: Srel,RUG=R.relief(fr,a_land)
         k=(0.55*RUG)[...,None]
         land_col=np.asarray(R.LAND_WASH,np.float32)*(1-k)+np.asarray(R.MOUNT_COL,np.float32)*k
@@ -720,7 +745,7 @@ for si,s in enumerate(SHOTS):
             elif name in VASAL: dens,col=(0.20 if name in act else 0.10),VASAL_TUAN[name]
             elif name in act: dens,col=(TERR_WASH['active'] if TERR else 0.38),polity_col(name)
             else: dens,col=(TERR_WASH['inactive'] if TERR else 0.16),polity_col(name)
-            a,e=R.wash(m.astype(np.float32),2000+si*37+(sum(name.encode())%500),dens)
+            a,e=R.wash(m.astype(np.float32),2000+(sum(name.encode())%500),dens)
             a=np.where(m,a,0).astype(np.float32); e=np.where(m,e,0).astype(np.float32)
             if TERR and EDGE_AA[0] is None and m.sum()>20000:   # edge roughness of the wash alpha: share of boundary pixels with an intermediate value
                 _bb=m; _eg=_bb^_ndi.binary_erosion(_bb); EDGE_AA[0]=round(float(((a>0.02)&(a<0.98)&_ndi.binary_dilation(_eg,iterations=2)).sum()/max(_eg.sum(),1)),2)
@@ -729,7 +754,7 @@ for si,s in enumerate(SHOTS):
         sisa=land&~covered
         cov=float((land&covered).sum()/max(land.sum(),1)*100)
         if sisa.sum()>0:
-            a,e=R.wash(sisa.astype(np.float32),2900+si,0.20)
+            a,e=R.wash(sisa.astype(np.float32),2900,0.20)
             a=np.where(sisa,a,0).astype(np.float32); e=np.where(sisa,e,0).astype(np.float32)
             arr=R.lay(arr,a,e,(150,140,110),R.EDGE_DARK_EVENT)
         # arsir vasal + sengketa
@@ -757,7 +782,7 @@ for si,s in enumerate(SHOTS):
         for d0,alpha in ((8,0.30),(17,0.16)):
             line=np.clip(1-np.abs(dist-d0)/2.5,0,1)*alpha
             arr=R.lay(arr,line.astype(np.float32),np.zeros_like(line,np.float32),R.WATER_COL,0.0)
-        arr=R.paper_grade(arr,1204+si)
+        arr=R.paper_grade(arr,1204)
     img=Image.fromarray(np.clip(arr,0,255).astype(np.uint8)).convert('RGBA')
     d=ImageDraw.Draw(img,'RGBA')
     # border polity tipis + pantai
@@ -832,8 +857,8 @@ def _var(si, nl=False):
         if len(_VAR_LRU)>=2: _VAR_LRU.pop(next(iter(_VAR_LRU))).close()
         _VAR_LRU[k]=Image.open(e).convert('RGB')
     return _VAR_LRU[k]
-def map_crop(si):
-    v = _var(si); fr = FRAMES[si]
+def map_crop(si, nl_only=False):
+    v = (_var(si, nl=True) or _var(si)) if nl_only else _var(si); fr = FRAMES[si]   # nl_only: map without baked names (transition duplicate-label fix)
     if not getattr(fr, 'wide', None): return v.resize((MW, MH), Image.LANCZOS), si
     WW, HH, p = fr.wide; sc = v.width / (MW * (1 + 2 * p))
     lt_ = 1e9 if si != CUR['si'] else CUR['lt']; dx, dy = pan_off(si, lt_)
@@ -848,7 +873,8 @@ def map_crop(si):
             if hit:
                 nlc = nl.crop([int(round(b)) for b in box]).resize((MW, MH), Image.LANCZOS)
                 msk = Image.new('L', (MW, MH), 0); dm = ImageDraw.Draw(msk)
-                for b in hit: dm.rectangle([b[0] + dx - 3, b[1] + dy - 3, b[2] + dx + 3, b[3] + dy + 3], fill=int(255 * a))
+                for b in hit: dm.rectangle([b[0] + dx - 6, b[1] + dy - 6, b[2] + dx + 6, b[3] + dy + 6], fill=int(255 * a))
+                msk = msk.filter(ImageFilter.GaussianBlur(6))   # feathered edge: a hard rectangle of no-name map read as a ghost patch beside the still
                 out = Image.composite(nlc, out, msk)
     return out, si
 def _xy(fr,lon,lat):
@@ -856,9 +882,11 @@ def _xy(fr,lon,lat):
     x,y=fr.p1(lon,lat); w=getattr(fr,'wide',None)
     if w: WW,HH,p=w; return x/WW*MW*(1+2*p)-p*MW, y/HH*MH*(1+2*p)-p*MH
     return x/R.W*MW,y/R.H*MH
-def screen_xy(lon,lat,cam,shift):
-    si=shift; x,y=_xy(FRAMES[si],lon,lat); dx,dy=pan_off(si,CUR['lt'] if si==CUR['si'] else 1e9); x+=dx; y+=dy
-    if si>0 and CUR['lt']<1.6 and not SHOTS[si].get('world'):
+def screen_xy(lon,lat,cam,shift,settled=False):
+    si=shift; x,y=_xy(FRAMES[si],lon,lat)
+    if settled: return x,y   # layout/gate geometry: no pan, no transition interpolation (those depend on CUR and made event boxes wrong)
+    dx,dy=pan_off(si,CUR['lt'] if si==CUR['si'] else 1e9); x+=dx; y+=dy
+    if si>0 and si==CUR['si'] and CUR['lt']<1.6 and not SHOTS[si].get('world'):
         px,py=_xy(FRAMES[si-1],lon,lat); pdx,pdy=pan_off(si-1,1e9); px+=pdx; py+=pdy; u=smoother(CUR['lt']/1.6)
         return px+(x-px)*u,py+(y-py)*u
     return x,y
@@ -883,7 +911,7 @@ PNL = {**dict(w=560, h=315, x=24, margin_bottom=18, min_w=440, step_w=40, war_mi
               slots=['left-bottom', 'right-bottom', 'left-top', 'right-top'], pan_start_s=2.4, pan_max_frac_mw=0.10, pan_max_shift_px=220, pan_min_T_s=1.0, still_in_pan_frac=0.5, still_in_s=2.4), **PNL}
 SLOT_REPORT = {}
 COMPASS = {**dict(box=[MW - 92, 8, MW - 10, 90], r=30, margin_top=0), **CFG.get('compass', {})}
-LEG_KIND=[('other','other_wash'),('vassal','vassal'),('pale','vassal'),('strong','event_wash'),('shield','shield'),('hatch','hatch'),('route','route'),('dashed','route'),('arrow','route'),('ring','pin'),('pin','pin'),('wash','wash'),('colour','wash')]
+LEG_KIND=[('other','other_wash'),('vassal','vassal'),('pale','vassal'),('strong','event_wash'),('shield','shield'),('hatch','hatch'),('block','block'),('route','route'),('dashed','route'),('arrow','route'),('ring','pin'),('pin','pin'),('wash','wash'),('colour','wash'),('territory','wash')]
 _SHK=None
 def shield_leg_label(shields):
     """legend text per shield kind (Skipper 2026-12-18): state shield sits on a capital, army shield follows an army; data/shield-kinds.json"""
@@ -911,12 +939,52 @@ def leg_symbol(d,frame_,x,y,kind,col):
         hc=tuple(int(v*0.7) for v in col); _t=Image.new('RGBA',(17,11),cream+(255,)); _td=ImageDraw.Draw(_t)
         for k in range(-10,24,4): _td.line([(k,10),(k+10,0)],fill=hc+(255,),width=1)
         _td.rectangle([0,0,16,10],outline=hc+(255,)); frame_.paste(_t,(x,y-5))
+    elif kind=='block': d.rectangle([x+1,y-4,x+15,y+4],fill=col+(255,),outline=INK+(255,))
     elif kind=='route':
         rc=tuple(CFG['route_style']['_default']['color'])
         for k in(0,7): d.line([(x+k,y),(x+k+4,y)],fill=rc+(255,),width=2)
         d.polygon([(x+17,y),(x+12,y-4),(x+12,y+4)],fill=rc+(255,))
     else:   # pin: ring + dot
         d.ellipse([x+3,y-6,x+15,y+6],outline=col+(255,),width=2); d.ellipse([x+7,y-2,x+11,y+2],fill=col+(255,))
+LEG_LABELS={'event_wash':'Event realm','vassal':'Its vassals','other_wash':'Other realms','wash':'Realm colour','hatch':'Disputed land','route':'Route','pin':'Event place','block':'Army block','shield':'City shield'}
+LEG_DATA_WORDS=('debt','utang','hutang','owed','owing','price','paid','marks','party shield','data sheet','datasheet')
+def leg_drawn(s_,kind):
+    """is this legend symbol actually drawn on the shot? (region city shields count as shields)"""
+    if kind=='shield': return bool(s_.get('shields')) or shot_level(s_)=='region'
+    if kind=='hatch': return bool(s_.get('hatch') or s_.get('zara'))
+    if kind=='route': return bool(s_.get('route') or s_.get('routes') or s_.get('war'))
+    if kind=='pin': return bool(s_.get('pins'))
+    if kind=='block': return bool(s_.get('war') or s_.get('gather'))
+    return not s_.get('world')   # wash kinds
+def legend_rows(si):
+    """Sanitised legend [(kind,label)]: no data-sheet text (debt/price/party...), only symbols drawn,
+    no duplicate kinds, shield = state (capital) / army, war shots always carry a wash row."""
+    s_=SHOTS[si]
+    if s_.get('world'): return []
+    out=[]; seen=set()
+    for txt in (s_.get('legend') or []):
+        low=str(txt).lower()
+        if any(w in low for w in LEG_DATA_WORDS): continue
+        kind=leg_kind(txt)
+        if kind in seen or not leg_drawn(s_,kind): continue
+        seen.add(kind)
+        out.append((kind, shield_leg_label(s_['shields']) if (kind=='shield' and s_.get('shields')) else LEG_LABELS.get(kind,txt)))
+    if not out and FIX.get('auto_legend') and not s_.get('world'):
+        if TERR: out+=[('event_wash',LEG_LABELS['event_wash']),('vassal',LEG_LABELS['vassal'])]+([] if (shot_level(s_)=='region' and CFG.get('legend',{}).get('symbols',{}).get('region_drops_other_wash')) else [('other_wash',LEG_LABELS['other_wash'])])
+        if s_.get('shields'): out.append(('shield',shield_leg_label(s_['shields'])))
+        elif s_.get('hatch') or s_.get('zara'): out.append(('hatch',LEG_LABELS['hatch']))
+        elif s_.get('routes') or s_.get('route'): out.append(('route',LEG_LABELS['route']))
+        elif s_.get('pins'): out.append(('pin',LEG_LABELS['pin']))
+        else: out.append(('wash',LEG_LABELS['wash']))
+    if shot_level(s_)=='war' and out and not any(k in('wash','event_wash') for k,_ in out) and leg_drawn(s_,'wash'):
+        out=[('event_wash',LEG_LABELS['event_wash'])]+out   # war legend must explain the wash too
+    maxr=CFG.get('legend',{}).get('max_rows',3)
+    if len(out)>maxr:
+        keep=out[:maxr]
+        sh=[r for r in out if r[0]=='shield']
+        if sh and not any(r[0]=='shield' for r in keep): keep[-1]=sh[0]   # shield row never pushed out
+        out=keep
+    return out
 def draw_compass(d):
     cx, cy = (COMPASS['box'][0] + COMPASS['box'][2]) // 2, (COMPASS['box'][1] + COMPASS['box'][3]) // 2 + 6; r = COMPASS['r']
     d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=INK + (200,), width=2, fill=(246, 239, 222, 150))
@@ -939,49 +1007,59 @@ def war_spec(si):
     if si not in WAR_ANIM: WAR_ANIM[si]=_WA.spec(s_['war'])
     return WAR_ANIM[si]
 def event_boxes(si, war=True):
-    """screen-space rects (x0,y0,x1,y1) of everything the shot draws on the map, for the settled camera and the camera when the panel appears."""
+    """screen-space rects (x0,y0,x1,y1) of everything the shot draws on the map, settled camera,
+    with the same edge clamps the drawing code applies (so still-slot avoidance matches the frame)."""
     s_ = SHOTS[si]; boxes = []
     if s_.get('world'): return boxes
-    shift_ = si
-    cams = [s_['cam']] + ([cam_at(si, rows[si]['offset_lokal_dtk'] + 1.2)] if si > 0 else [])
-    for cam_ in cams:
-        for nama, lon, lat, col, side in s_.get('pins', []):
-            x, y = screen_xy(lon, lat, cam_, shift_); lab = label(nama, col); r = 16
-            boxes.append((x - r, y - r, x + r, y + r))
-            lx = int(x + r + 12) if side == 'r' else int(x - r - 12 - lab.width); ly = int(y - lab.height / 2)
-            boxes.append((lx, ly, lx + lab.width, ly + lab.height))
-        for nama, lon, lat, (c1, c2), emb in s_.get('shields', []):
-            x, y = screen_xy(lon, lat, cam_, shift_); tw = len(nama) * 7 + 10
-            if nama in s_.get('shield_attach', ()): y += SHIELD_DY; boxes.append((x - 17, y - 21, x + 17, y + 21)); continue
-            boxes.append((x - max(17, tw / 2), y - 21, x + max(17, tw / 2), y + 40))
-        for kind, pts in ([s_['route']] if s_.get('route') else []) + list(s_.get('routes', [])):
-            sp = [screen_xy(lo, la, cam_, shift_) for lo, la in pts]
-            for x, y in _seg_pts(sp): boxes.append((x - 8, y - 8, x + 8, y + 8))
-        for lo, la in s_.get('gather', []):
-            x, y = screen_xy(lo, la, cam_, shift_); boxes.append((x - 10, y - 10, x + 10, y + 10))
-        if s_.get('siege'):
-            x, y = screen_xy(*s_.get('siege_at', ZARA), cam_, shift_); boxes.append((x - 62, y - 62, x + 62, y + 62))
-        if s_.get('contact_x'):   # contact X of a tactical battle shot without army animation (simbol_x: true), e.g. B19-06
-            x, y = screen_xy(*s_['contact_x'], cam_, shift_); boxes.append((x - 24, y - 24, x + 24, y + 24))
-        if s_.get('forbid'):
-            x, y = screen_xy(*s_.get('forbid_at', (12.49, 41.89)), cam_, shift_); boxes.append((x - 24, y - 24, x + 24, y + 24))
-        if s_.get('route_label'):
-            x, y = screen_xy(s_['route_label']['lon'], s_['route_label']['lat'], cam_, shift_); boxes.append((x, y, x + 190, y + 28))
-    if war and shot_level(s_)=='war' and s_.get('war'):   # baked platoon blocks (no path) are obstacles too
+    def XY(lo, la): return screen_xy(lo, la, s_['cam'], si, settled=True)
+    for nama, lon, lat, col, side in s_.get('pins', []):
+        x, y = XY(lon, lat); x = min(max(x, 18), MW - 18); y = min(max(y, 18), MH - 18)
+        lab = label(nama, col); r = 16
+        boxes.append((x - r, y - r, x + r, y + r))
+        lx = int(x + r + 12) if side == 'r' else int(x - r - 12 - lab.width)
+        lx = min(max(lx, 4), MW - lab.width - 4); ly = int(min(max(y - lab.height / 2, 4), MH - lab.height - 4))
+        boxes.append((lx, ly, lx + lab.width, ly + lab.height))
+    for nama, lon, lat, (c1, c2), emb in s_.get('shields', []):
+        x, y = XY(lon, lat)
+        if nama in s_.get('shield_attach', ()):
+            y += SHIELD_DY; x = min(max(x, 21), MW - 21); y = min(max(y, 25), MH - 25)
+            boxes.append((x - 17, y - 21, x + 17, y + 21)); continue
+        tw = len(nama) * 8 + 10
+        x = min(max(x, max(17, tw / 2) + 4), MW - max(17, tw / 2) - 4); y = min(max(y, 25), MH - 46)
+        boxes.append((x - max(17, tw / 2), y - 21, x + max(17, tw / 2), y + 40))
+    for kind, pts in ([s_['route']] if s_.get('route') else []) + list(s_.get('routes', [])):
+        sp = [XY(lo, la) for lo, la in pts]
+        for x, y in _seg_pts(sp): boxes.append((x - 16, y - 16, x + 16, y + 16))   # 16 px: covers the arrow head, not just the dashed line
+    for lo, la in s_.get('gather', []):
+        x, y = XY(lo, la); boxes.append((x - 10, y - 10, x + 10, y + 10))
+    if s_.get('siege'):
+        x, y = XY(*s_.get('siege_at', ZARA)); boxes.append((x - 62, y - 62, x + 62, y + 62))
+    if s_.get('contact_x'):
+        x, y = XY(*s_['contact_x']); boxes.append((x - 24, y - 24, x + 24, y + 24))
+    if s_.get('forbid'):
+        x, y = XY(*s_.get('forbid_at', (12.49, 41.89))); boxes.append((x - 24, y - 24, x + 24, y + 24))
+    if s_.get('route_label'):
+        x, y = XY(s_['route_label']['lon'], s_['route_label']['lat'])
+        lab = label(s_['route_label']['text'], tuple(s_['route_label']['color']))
+        x = min(max(x, 4), MW - lab.width - 4); y = min(max(y, 4), MH - lab.height - 4)
+        boxes.append((x, y, x + lab.width, y + lab.height))
+    if war and shot_level(s_) == 'war' and s_.get('war'):
         import mapstyle.war_anim as _WA
-        for cam_ in cams: boxes+=_WA.static_boxes(s_['war'],lambda lo,la,c_=cam_: screen_xy(lo,la,c_,shift_))
-    _sp=war_spec(si) if war else None
-    if _sp:   # platoons (whole path), war arrows and contact X: a still never covers the troops (Ridho 2026-12-17; slot choice avoids them like pins)
+        boxes += _WA.static_boxes(s_['war'], lambda lo, la: XY(lo, la))
+    _sp = war_spec(si) if war else None
+    if _sp:   # platoons (whole path), war arrows and contact X: a still never covers the troops/contact
         import mapstyle.war_anim as _WA
-        for cam_ in cams: boxes+=_WA.footprint(_sp,lambda lo,la,c_=cam_: screen_xy(lo,la,c_,shift_))
+        boxes += _WA.footprint(_sp, lambda lo, la: XY(lo, la))
     if FIX.get('compass'): boxes.append(tuple(COMPASS['box']))
-    if s_.get('data_sheet'): boxes.append(tuple(CFG.get('data_sheet',{}).get('box',[24,72,464,332])))   # war data sheet (rules 23.4): fixed top-left, obstacle for still slots
+    if s_.get('data_sheet'): boxes.append(tuple(CFG.get('data_sheet', {}).get('box', [24, 72, 464, 332])))
     return [b for b in boxes if b[2] > 0 and b[0] < MW and b[3] > 0 and b[1] < MH]
 def slot_rect(name, w, h):
-    mat = PNL['mat']
     if name.startswith('left'): x = PNL['x']
-    else: x = MW - PNL['right_margin'] - w
-    y = (MH - PNL['margin_bottom'] - h) if name.endswith('bottom') else PNL['top_y']
+    elif name.startswith('right'): x = MW - PNL['right_margin'] - w
+    else: x = (MW - w) // 2
+    if name.endswith('bottom'): y = MH - PNL['margin_bottom'] - h
+    elif name.endswith('middle'): y = (MH - h) // 2
+    else: y = PNL['top_y']
     return int(x), int(y)
 def baked_boxes(si):
     g = next((g_ for g_ in gate_region if g_.get('shot') == rows[si]['kode']), None); out = []
@@ -998,7 +1076,7 @@ def choose_slot(si):
     PAN_ON[0] = False
     try: ev = event_boxes(si)
     finally: PAN_ON[0] = True
-    fixed = [tuple(COMPASS['box'])] if FIX.get('compass') else []
+    fixed = ([tuple(COMPASS['box'])] if FIX.get('compass') else []) + [(12, 10, 230, 56)]   # year plate top-left is drawn over the map too
     if SHOTS[si].get('data_sheet'): fixed.append(tuple(CFG.get('data_sheet', {}).get('box', [24, 72, 464, 332])))
     ev = [b for b in ev if b not in fixed]
     PAN_ON[0] = False
@@ -1015,9 +1093,9 @@ def choose_slot(si):
     if warb: _passes += [(evnw + [b for b in baked if b[2] > 0 and b[0] < MW], False, evnw, True, []), (evnw, True, evnw, True, [])]   # no free slot: the whole still panel enters after the contact X (war_delay), last resort only
     for moving, relaxed, ev, delay, wb in _passes:   # strict over every size first (names must stay readable), only then relaxed at full size
      w = PNL['w']
-     while w >= (PNL['war_min_w'] if wb else PNL['min_w']):   # war shots may shrink further to clear the troops before the still is delayed
+     while w >= min(PNL['war_min_w'], PNL['min_w']):   # shrink to the war floor for any shot rather than cover the subject/contact
         h = int(round(w * 9 / 16)); cands = []
-        for k, nm in enumerate(PNL['slots']):
+        for k, nm in enumerate(list(PNL['slots']) + [x_ for x_ in ('left-middle', 'right-middle', 'centre-bottom', 'centre-top') if x_ not in PNL['slots']]):   # edge-centre fallbacks before shrinking/overlapping the subject
             x, y = slot_rect(nm, w, h); Rr = (x - mat - m, y - mat - m, x + w + mat + m, y + h + mat + m)
             if _ov(Rr, fixed): continue
             _wm = PNL['war_margin_px'] - m; Rw = (Rr[0] - _wm, Rr[1] - _wm, Rr[2] + _wm, Rr[3] + _wm)   # troops get their own (smaller) safety margin
@@ -1042,9 +1120,9 @@ def choose_slot(si):
         w -= PNL['step_w']
      if best: break
     if not best:
-        w = PNL['min_w']; h = int(round(w * 9 / 16)); cand = []
-        for nm in PNL['slots']:
-            x, y = slot_rect(nm, w, h); ov = _ov((x - mat, y - mat, x + w + mat, y + h + mat), moving + fixed); cand.append((ov, nm, x, y))
+        w = min(PNL['war_min_w'], PNL['min_w']); h = int(round(w * 9 / 16)); cand = []
+        for nm in list(PNL['slots']) + ['left-middle', 'right-middle', 'centre-bottom', 'centre-top']:
+            x, y = slot_rect(nm, w, h); ov = _ov((x - mat, y - mat, x + w + mat, y + h + mat), moving + fixed + warb); cand.append((ov, nm, x, y))
         ov, nm, x, y = min(cand); best = dict(slot=nm, w=w, h=h, x=x, y=y, overlap_px=int(ov), pan_dx=0.0)
     if best['pan_dx']:
         T = max(PNL['pan_min_T_s'], (math.pi / 2) * abs(best['pan_dx']) / (PNL['pan_max_frac_mw'] * MW))
@@ -1079,7 +1157,7 @@ for i in _times:
             px=MW/2+0.8487*math.radians(lon)*rx*(MW/(2*0.8487*math.pi))*1.02
             py=MH/2-1.3523*ry*(MH/(2*1.3523))*0.92
             d.ellipse([px-7,py-7,px+7,py+7],fill=col+(255,),outline=CREAM+(255,),width=2)
-            lab=label(nama,col); frame.paste(lab,(int(px+14),int(py-11)),lab)
+            lab=label(nama,col); frame.paste(lab,(int(min(max(px+14,4),MW-lab.width-4)),int(min(max(py-11,4),MH-lab.height-4))),lab)
         d=ImageDraw.Draw(frame,'RGBA')
     else:
         mp,shift=map_crop(si)
@@ -1088,7 +1166,11 @@ for i in _times:
         _cw,_ch=int(MW/_sc),int(MH/_sc)
         mp=mp.crop(((MW-_cw)//2,(MH-_ch)//2,(MW+_cw)//2,(MH+_ch)//2)).resize((MW,MH),Image.BILINEAR)
         if si>0 and lt<1.6 and not SHOTS[si-1].get('world'):
-            prev,_=map_crop(si-1); u=smoother(lt/1.6)
+            _cur_names={str(_p_[0]).upper() for _p_ in s.get('pins',[])}|{str(_p_[0]).upper() for _p_ in s.get('shields',[])}
+            _prev_pins={str(_p_[0]).upper() for _p_ in SHOTS[si-1].get('pins',[])}
+            _city_names={str(_c_[0]).upper() for _c_ in CITIES}
+            _dup=bool((_cur_names & _city_names) - _prev_pins)   # e.g. CAIRO: baked city label on the previous map + pin tag on this shot = doubled during the blend
+            prev,_=map_crop(si-1, nl_only=_dup); u=smoother(lt/1.6)
             pc,cc=SHOTS[si-1]['cam'],s['cam']
             # skala prev relatif cur + geser pusat (derajat -> px layar cur)
             k=(pc[2]/cc[2])**u  # >1 bila zoom masuk: prev membesar menuju cur
@@ -1115,7 +1197,9 @@ for i in _times:
                 _reg=frame.crop((0,0,MW,MH)); frame.paste(_WA.draw(_reg,WAR_ANIM[si],lt,lambda lo,la: ((lambda p:(MW/2+(p[0]-MW/2)*_sc, MH/2+(p[1]-MH/2)*_sc))(screen_xy(lo,la,cam,si)))),(0,0))   # units follow the same slow drift/zoom (_sc) as the map crop; d=ImageDraw.Draw(frame,'RGBA')
         if s.get('route_label'):
             RL=s['route_label']; ex,ey=screen_xy(RL['lon'],RL['lat'],cam,shift)
-            lab=label(RL['text'],tuple(RL['color'])); frame.paste(lab,(int(ex),int(ey)),lab); d=ImageDraw.Draw(frame,'RGBA')
+            lab=label(RL['text'],tuple(RL['color']))
+            ex=min(max(ex,4),MW-lab.width-4); ey=min(max(ey,4),MH-lab.height-4)   # clamp: route label never cut by the frame edge
+            frame.paste(lab,(int(ex),int(ey)),lab); d=ImageDraw.Draw(frame,'RGBA')
         if s.get('gather'):
             cx,cy=screen_xy(*s.get('gather_to',(4.3,48.7)),cam,shift)
             for k,(lon,lat) in enumerate(s['gather']):
@@ -1166,12 +1250,13 @@ for i in _times:
         for _k,(nama,lon,lat,(c1,c2),emb) in enumerate(s.get('shields',[])):
             x,y=screen_xy(lon,lat,cam,shift); _att=nama in s.get('shield_attach',())
             if _att: y+=SHIELD_DY
-            if -40<x<MW+40 and -40<y<MH:
-                _hw=17 if _att else max(17,(len(nama)*7+10)/2)   # P0 2026-12-18: a shield (and its caption) is clamped inside the frame, never cut by the edge (checklist: tag/shield terpotong)
+            if -80<x<MW+80 and -60<y<MH+40:
+                d=ImageDraw.Draw(frame,'RGBA'); f=(map_font(14,True) if FIX.get('font_unify') else font(12,True)); tw=d.textlength(nama,font=f)
+                _hw=17 if _att else max(17,tw/2+3)   # measured caption width (len*7 underestimated wide names): shield+caption clamped inside the frame
                 x=min(max(x,_hw+4),MW-_hw-4); y=min(max(y,25),MH-(25 if _att else 46))
                 u=ease_in(lt,0.1*_k,0.35)*(1-ease_in(lt,rows[si]['vo']['durasi_dtk']-0.25,0.25)); sh=shield_img(c1,c2,emb)
                 paste_fade(frame,sh,x-17,y-21,u,0.7+0.3*u)
-                d=ImageDraw.Draw(frame,'RGBA'); f=(map_font(14,True) if FIX.get('font_unify') else font(12,True)); tw=d.textlength(nama,font=f)
+                d=ImageDraw.Draw(frame,'RGBA')
                 if u>0 and not _att:
                     d.text((x-tw/2,y+24),nama,font=f,fill=INK+(int(255*u),),stroke_width=3,stroke_fill=PAPER+(int(235*u),))   # rule 25.13: shield caption = plain text + paper halo, no torn plate (plates only for event tags)
         # pin + label sobek di samping pin (tidak menutupi lokasi)
@@ -1185,7 +1270,8 @@ for i in _times:
                 _px,_py=screen_xy(_lo,_la,cam,shift); _obst.append((_px-17,_py-17,_px+17,_py+17))
         for nama,lon,lat,col,side in s.get('pins',[]):
             x,y=screen_xy(lon,lat,cam,shift)
-            if not (-60<x<MW+20 and -20<y<MH): continue
+            if not (-60<x<MW+60 and -40<y<MH+40): continue
+            x=min(max(x,18),MW-18); y=min(max(y,18),MH-18)   # clamp ring+dot inside the frame (tag clamp below follows this centre)
             u=ease_in(lt,0,0.35)*(1-ease_in(lt,rows[si]['vo']['durasi_dtk']-0.25,0.25)); r=(11+5*math.sin(min(lt*2.6,math.pi)) if lt<1.4 else 11)*(0.7+0.3*u)
             d.ellipse([x-r,y-r,x+r,y+r],outline=(255,240,200,int(255*u)),width=3)
             d.ellipse([x-5,y-5,x+5,y+5],fill=col+(int(255*u),),outline=CREAM+(int(255*u),),width=2)
@@ -1262,7 +1348,7 @@ for i in _times:
     if si in stills and (_fs_on if _fsd else True) and not (SLOT_REPORT.get(si,{}).get('war_delay') and lt<still_in(si) and not _fsd):   # war_delay: whole panel waits for the contact X
         im=stills[si]; pw,ph,px,py=((MW,MH,0,0) if (s.get('fullscreen') or _fsd) else (lambda S:(S['w'],S['h'],S['x'],S['y']))(choose_slot(si)) if FIX.get('panel_slots') else (640,360,24,78))   # fullscreen still (Skipper 2026-12-18): fills the whole map area; rail, subtitle band and 'AI generated' badge stay
         u=min(((lt-_fs0)/_fsd) if _fsd else lt/rows[si]['vo']['durasi_dtk'],1); u=max(u,0); sc=1.03+0.03*u
-        key=(si,int(u*20))
+        key=(si,int(u*20),pw,ph)   # size in the key: panel and fullscreen crops of one shot must not reuse each other
         if key not in PANEL_CACHE:
             cw,ch=int(im.width/sc),int(im.height/sc)
             PANEL_CACHE[key]=im.crop(((im.width-cw)//2,(im.height-ch)//2,(im.width+cw)//2,(im.height+ch)//2)).resize((pw,ph),Image.BILINEAR)
@@ -1292,11 +1378,13 @@ for i in _times:
         _cf=frame.copy(); draw_card(_cf,s['card'],smoother(min(max((lt-0.5)/2.2,0),1)))
         frame.paste(Image.blend(frame,_cf,ease_in(lt,0,0.6)),(0,0)); d=ImageDraw.Draw(frame,'RGBA')
     # legenda maks 3, hanya shot kemunculan simbol
-    if s.get('legend') and not FIX.get('legend_in_rail'):
-        lx,ly=(700 if (si in stills and not _fsd) else 18),MH-24-26*len(s['legend'])  # legenda tidak tertutup still 640x360
+    _leg_rows=legend_rows(si) if (s.get('legend') or (FIX.get('auto_legend') and 1.0<=lt<=6.4)) else []
+    if _leg_rows and not FIX.get('legend_in_rail'):
+        lx,ly=(700 if (si in stills and not _fsd) else 18),MH-24-26*len(_leg_rows)
         d=torn_rect(frame,lx-6,ly-6,306,MH-14-(ly-6))
-        for k,txt in enumerate(s['legend']):
-            d.text((lx+6,ly+k*26),txt,font=font(15),fill=INK+(255,))
+        for k,(_kd,txt) in enumerate(_leg_rows):
+            leg_symbol(d,frame,lx+6,ly+k*26+8,_kd,tuple(s['pins'][0][3]) if s.get('pins') else (150,110,50))
+            d.text((lx+30,ly+k*26),txt,font=font(15),fill=INK+(255,))
     if FIX.get('compass') and not s.get('card'): draw_compass(d)
     # tahun layar kiri atas
     yr=rows[si]['tahun_layar']; f=font(20,True); tw=d.textlength(yr,font=f)
@@ -1309,15 +1397,7 @@ for i in _times:
     _sf=13
     while _sf>8 and d.textlength(RAIL['subtitle'],font=font(_sf,True))>W-MW-20: _sf-=1   # long Babak subtitle must fit the 160 px rail
     d.text((MW+12,28+(13-_sf)//2),RAIL['subtitle'],font=font(_sf,True),fill=CREAM+(255,))
-    _leg=s.get('legend') or []
-    if not _leg and FIX.get('auto_legend') and not s.get('world') and 1.0<=lt<=6.4:   # rules 3.5: max 3 rows, only symbols that are drawn, shown 4-6 s
-        if TERR and not s.get('world'): _leg+=['Strong colour: realm in the event','Same colour, pale: its vassals']+([] if (shot_level(s)=='region' and CFG.get('legend',{}).get('symbols',{}).get('region_drops_other_wash')) else ['Other colours, pale: other realms'])   # rule 25.17
-        if s.get('shields'): _leg.append('Shield: '+shield_leg_label(s['shields']))
-        elif s.get('hatch') or s.get('zara'): _leg.append('Hatching: disputed land')
-        elif s.get('routes') or s.get('route'): _leg.append('Dashed line: route')
-        elif s.get('pins'): _leg.append('Ring + tag: event place')
-        else: _leg.append('Colour wash: realm')
-        _leg=_leg[:CFG.get('legend',{}).get('max_rows',3)]
+    _leg=_leg_rows
     _hist=(CFG.get('legend',{}).get('rail_history_max',6) if (FIX.get('legend_in_rail') and _leg) else 8)
     for j in range(max(0,si-_hist),si+1):
         yy=78+(j-max(0,si-_hist))*52
@@ -1330,9 +1410,9 @@ for i in _times:
         LG=CFG.get('legend',{}); ly0=78+(_hist+1)*52+LG.get('gap_px',4); n_=len(_leg)
         d.rectangle([MW+4,ly0,W-4,ly0+10+n_*LG.get('row_px',17)],fill=(246,239,222,255))
         _sy=LG.get('symbols',{}); _ecol=tuple(s['pins'][0][3]) if s.get('pins') else (150,110,50)
-        for k,txt in enumerate(_leg):
+        for k,(_kd,txt) in enumerate(_leg):
             if _sy.get('enabled'):
-                _kd=leg_kind(txt); _wc=None
+                _wc=None
                 if _kd in('wash','event_wash'):
                     for _n_,_c_,_pp_ in SHOT_WASHCOL.get(si,[]):
                         if _n_ in set(s.get('grey',())) or _n_ in VASAL: continue
@@ -1340,9 +1420,11 @@ for i in _times:
                         if 6<_sx_<MW-6 and 6<_sy_<MH-6:
                             _px_=np.asarray(frame.convert('RGB').crop((int(_sx_)-3,int(_sy_)-3,int(_sx_)+4,int(_sy_)+4))).reshape(-1,3); _wc=tuple(int(min(255,max(0,(v_-246*0.45 if i_==0 else v_-239*0.45 if i_==1 else v_-222*0.45)/0.55))) for i_,v_ in enumerate(np.median(_px_,0))); break   # leg_symbol re-mixes with paper at 0.55: undo it so the swatch equals the seen colour
                 leg_symbol(d,frame,MW+10,ly0+6+k*LG.get('row_px',17)+7,_kd,_wc or _ecol);   # wash swatch = colour of the first active realm drawn (B11-01: the swatch was the first pin's red while the wash was green)
-                txt=(shield_leg_label(s['shields']) if (_kd=='shield' and s.get('shields')) else _sy['labels'].get(_kd,txt)); _tx=MW+10+_sy.get('sym_w_px',22)
+                _tx=MW+10+_sy.get('sym_w_px',22)   # label already canonical from legend_rows (never 'Party shield' / data-sheet text)
             else: _tx=MW+10
-            d.text((_tx,ly0+6+k*LG.get('row_px',17)),txt,font=font(LG.get('font_px',11)),fill=INK+(255,))
+            _lf=LG.get('font_px',11)
+            while _lf>8 and d.textlength(txt,font=font(_lf))>W-6-_tx: _lf-=1   # legend label never cut by the rail edge
+            d.text((_tx,ly0+6+k*LG.get('row_px',17)),txt,font=font(_lf),fill=INK+(255,))
     d.rectangle([MW+4,543,W-4,589],fill=(246,239,222,255))
     d.text((MW+14,546),rows[si]['tahun_layar'],font=font(14,True),fill=INK+(255,))
     for _k,_ln in enumerate(wrap_rail(d,REL_NAMES[si],font(11,med=True),W-4-(MW+14)-4)): d.text((MW+14,564+_k*12),_ln,font=font(11,med=True),fill=INK+(255,))
@@ -1391,7 +1473,7 @@ def run_gates():
         import mapstyle.war_anim as _WA
         _t0=still_in(k) if v.get('war_delay') else 0.0; _t1=max(_t0, _WA.T0+_WA.DUR); _c=cam_at(k,rows[k]['offset_lokal_dtk']+_t0); _dx=v.get('pan_dx',0.0); _mt=PNL['mat']
         PAN_ON[0]=False
-        try: _fp=(_WA.footprint(_sp,lambda lo,la: screen_xy(lo,la,_c,k),_t0,_t1) if _sp else [])+_WA.static_boxes(SHOTS[k]['war'],lambda lo,la: screen_xy(lo,la,_c,k))
+        try: _fp=(_WA.footprint(_sp,lambda lo,la: screen_xy(lo,la,_c,k,settled=True),_t0,_t1) if _sp else [])+_WA.static_boxes(SHOTS[k]['war'],lambda lo,la: screen_xy(lo,la,_c,k,settled=True))
         finally: PAN_ON[0]=True
         _R=(v['x']-_mt,v['y']-_mt,v['x']+v['w']+_mt,v['y']+v['h']+_mt)
         _o=int(_ov(_R,[(b[0]+min(0.0,_dx),b[1],b[2]+max(0.0,_dx),b[3]) for b in _fp]))
@@ -1463,18 +1545,25 @@ def run_gates():
             _msg_=f"{rows[_k_]['kode']}: still panel overlaps the event by {_sr_['overlap_px']} px (slot {_sr_.get('slot')}); no free slot"
             if _stm=='fail': fails.append(_msg_)
             else: print('STILL-SUBJECT WARNING',_msg_,flush=True)
-    _lgm=CFG.get('gates_qa',{}).get('legend_gate','warn')   # P0 2026-12-18: legend rows only for symbols that are drawn, never data-sheet text (debt/utang); 'warn' (default) | 'fail'
-    import re as _re2
+    _lgm=CFG.get('gates_qa',{}).get('legend_gate','fail')   # legend gate (2026-12-18): rows only for drawn symbols, never data-sheet/party text; config may relax to 'warn'
     for _si_,_s_ in enumerate(SHOTS):
-        for _row_ in (_s_.get('legend') or []):
-            _why_=None
-            if _re2.search(r'shield',_row_,_re2.I) and not _s_.get('shields'): _why_='legend row names a shield but the shot draws none'
-            elif _re2.search(r'\b(debt|utang|hutang|owed?)\b',_row_,_re2.I): _why_='legend row carries data-sheet text'
-            elif _re2.search(r'hatch',_row_,_re2.I) and not (_s_.get('hatch') or _s_.get('zara')): _why_='legend row names hatching but the shot draws none'
-            if _why_:
-                _msg_=f"{_s_.get('kode')}: {_why_}: '{_row_}'"
+        _seen=set(); _rows=_s_.get('legend') or []
+        if len(_rows)>CFG.get('legend',{}).get('max_rows',3)+1:
+            _msg_=f"{_s_.get('kode')}: legend has {len(_rows)} rows (max {CFG.get('legend',{}).get('max_rows',3)})"
+            if _lgm=='fail': fails.append(_msg_)
+            else: print('LEGEND WARNING',_msg_,flush=True)
+        for _row_ in _rows:
+            _low=str(_row_).lower(); _kind=leg_kind(_row_); _why=None
+            if any(_w in _low for _w in LEG_DATA_WORDS): _why='legend row carries data-sheet/party text'
+            elif _kind in _seen: _why=f'legend row duplicates kind {_kind}'
+            elif not leg_drawn(_s_,_kind): _why=f'legend row names {_kind} but the shot draws none'
+            _seen.add(_kind)
+            if _why:
+                _msg_=f"{_s_.get('kode')}: {_why}: '{_row_}'"
                 if _lgm=='fail': fails.append(_msg_)
                 else: print('LEGEND WARNING',_msg_,flush=True)
+        if shot_level(_s_)=='war' and _rows and not any(leg_kind(_r) in('wash','event_wash') for _r in _rows):
+            print('LEGEND NOTE',f"{_s_.get('kode')}: war legend lacks a wash row in data; engine adds one at draw time",flush=True)
     for k,lg in sorted(LABEL_LOG.items()):
         kode=rows[k]['kode']; t=table.setdefault(kode,{})
         for nm,d_ in lg.items():

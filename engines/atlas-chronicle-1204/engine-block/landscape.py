@@ -57,6 +57,56 @@ def biome(v):
     return 'steppe' if (48 <= clon <= 130 and 38 <= clat <= 56) else 'temperate'
 
 
+def _hash01(*vals):
+    """deterministic 0..1 from geographic cell identity (never from shot index or screen position)"""
+    import zlib
+    return zlib.crc32(':'.join(str(v) for v in vals).encode()) / 4294967295.0
+
+
+def _cell_rng(kind, ix, iy):
+    import zlib
+    return np.random.default_rng(zlib.crc32(f'{kind}:{ix}:{iy}'.encode()))
+
+
+def _geo_noise(lon, lat, scale_deg):
+    """smooth value noise anchored to lon/lat: the same place gets the same value in every shot at the same zoom"""
+    if scale_deg <= 0: return 0.5
+    gx, gy = lon / scale_deg, lat / scale_deg
+    ix, iy = math.floor(gx), math.floor(gy); fx, fy = gx - ix, gy - iy
+    sx, sy = fx * fx * (3 - 2 * fx), fy * fy * (3 - 2 * fy)
+    a = _hash01('nz', ix, iy); b = _hash01('nz', ix + 1, iy); c = _hash01('nz', ix, iy + 1); d = _hash01('nz', ix + 1, iy + 1)
+    return a + (b - a) * sx + (c - a) * sy + (a - b - c + d) * sx * sy
+
+
+_STEPS = (0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1.0, 2.0, 5.0)
+
+
+def _quant_step(raw):
+    """snap a spacing to a fixed geographic step, so shots at the same zoom share the exact same grid"""
+    return min(_STEPS, key=lambda s: abs(math.log(max(raw, 1e-9) / s)))
+
+
+def _grid(v, Wd, Hd, sp_px):
+    """geographic grid cells covering the view: [(x, y, lon, lat, ix, iy, step_lon, step_lat)] in render px.
+    Cell centres sit on fixed lon/lat multiples, so a mountain/tree patch does not jump between shots."""
+    lo0, la0, lo1, la1 = v.bbox[0], v.bbox[1], v.bbox[2], v.bbox[3]
+    slon = _quant_step(sp_px / max(Wd, 1) * abs(lo1 - lo0))
+    slat = _quant_step(sp_px / max(Hd, 1) * abs(la1 - la0))
+    out = []
+    for ix in range(math.floor(lo0 / slon), math.floor(lo1 / slon) + 1):
+        lon = (ix + 0.5) * slon
+        for iy in range(math.floor(la0 / slat), math.floor(la1 / slat) + 1):
+            lat = (iy + 0.5) * slat
+            try:
+                px, py = v.proj(lon, lat)
+                x = float(px) * Wd / v.elev.shape[1]; y = float(py) * Hd / v.elev.shape[0]
+            except Exception:
+                x = (lon - lo0) / (lo1 - lo0) * Wd; y = (la1 - lat) / (la1 - la0) * Hd
+            if -sp_px <= x <= Wd + sp_px and -sp_px <= y <= Hd + sp_px:
+                out.append((x, y, lon, lat, ix, iy, slon, slat))
+    return out
+
+
 def _blocked(avoid, pins, shape, ring):
     m = np.zeros(shape, bool)
     for b in avoid:
@@ -73,94 +123,97 @@ def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0
     k = Wd / scale_ref                                   # glyph scale vs a 1280-px-wide frame
     el = cv2.resize(v.elev, (Wd, Hd), interpolation=cv2.INTER_LINEAR)
     lnd = cv2.resize(land.astype(np.uint8), (Wd, Hd), interpolation=cv2.INTER_NEAREST) > 0 if land is not None else el > 0
-    import zlib
-    rng = np.random.default_rng(seed if isinstance(seed, int) else zlib.crc32(str(seed).encode()))
+    # Geographic anchoring (2026-12-18): no per-shot seed, no screen-space grid/noise, no per-frame
+    # percentile/gain. Same zoom -> same cells, same jitter, same forest; `seed` kept only for API compat.
     blk = _blocked(avoid, pins, (Hd, Wd), 30 * k)
-    # SMOOTH elevation only for classification (no per-frame normalisation)
-    es = cv2.GaussianBlur(el, (0, 0), 2.0 * k)
+    es = cv2.GaussianBlur(el, (0, 0), 2.0 * k)   # smooth only for classification; thresholds are absolute metres
     gy, gx = np.gradient(cv2.GaussianBlur(el, (0, 0), 3.0 * k))
     clat = (v.bbox[1] + v.bbox[3]) / 2
-    mpp = max((v.bbox[2] - v.bbox[0]) * 111320.0 * math.cos(math.radians(clat)) / Wd, 1.0)   # ground metres per render px (View.mpp is per tile px, not usable here)
-    slope = np.hypot(gx, gy) / mpp                       # rise/run
+    mpp = max((v.bbox[2] - v.bbox[0]) * 111320.0 * math.cos(math.radians(clat)) / Wd, 1.0)
+    slope = np.hypot(gx, gy) / mpp                       # rise/run, absolute
     lay = Image.new('RGBA', (Wd, Hd), (0, 0, 0, 0)); dr = ImageDraw.Draw(lay)
-    sk = opt.get('glyphs', 'sketch') == 'sketch'   # LOCKED by Skipper 2026-12-18 (mountains + forest, sketch style): the default when landscape is on; glyphs='classic' only for the old set   # hand-inked glyph set (landscape_sketch.py)
+    sk = opt.get('glyphs', 'sketch') == 'sketch'   # LOCKED by Skipper 2026-12-18: sketch is the default glyph set
     if sk:
         import landscape_sketch as SK
     log = dict(peaks=0, hills=0, trees=0, grass=0, river_px=0, in_avoid_px=0)
     sp = int(lv['sp'] * k); g = lv['g'] * k
-    am = int(255 * lv['a_m'])
-    # ---- mountains and hills: jittered grid, accepted by absolute elevation
-    for y0 in range(int(sp * 0.5), Hd - 4, sp):
-        for x0 in range(int(sp * 0.5), Wd - 4, sp):
-            x = x0 + rng.uniform(-0.35, 0.35) * sp; y = y0 + rng.uniform(-0.35, 0.35) * sp
-            xi, yi = int(min(max(x, 0), Wd - 1)), int(min(max(y, 0), Hd - 1))
-            if not lnd[yi, xi] or blk[yi, xi]: continue
-            e = es[yi, xi]
-            if e >= lv['peak'] and slope[yi, xi] > 0.008 and (slope[yi, xi] > 0.02 or rng.random() < 0.4):
-                s = g * (0.9 + 0.5 * min((e - lv['peak']) / 2200.0, 1.0)) * rng.uniform(0.85, 1.15)
-                if blk[max(0, int(y - s)):int(y + 2), max(0, int(x - s)):int(x + s)].any(): continue
-                if sk:
-                    (SK.range_ if (e > lv['peak'] + 1500 and rng.random() < 0.35) else SK.peak)(dr, x, y, s * 1.15, rng, 0.85 * k, am)
-                    log['peaks'] += 1; continue
-                # peak: ink outline triangle, shaded right face
-                dr.polygon([(x - s, y), (x, y - s * 1.15), (x + s, y)], outline=INK + (am,), fill=(214, 198, 168, int(am * 0.55)))
-                dr.polygon([(x, y - s * 1.15), (x + s, y), (x + s * 0.15, y)], fill=INK_L + (int(am * 0.8),))
-                if e > lv['peak'] + 1200: dr.polygon([(x - s * 0.28, y - s * 0.72), (x, y - s * 1.15), (x + s * 0.28, y - s * 0.72), (x, y - s * 0.62)], fill=(246, 242, 232, int(am * 0.95)))
-                log['peaks'] += 1
-            elif e >= lv['hill'] and slope[yi, xi] > 0.004 and rng.random() < 0.55:
-                s = g * 0.75 * rng.uniform(0.85, 1.15)
-                if blk[max(0, int(y - s * 0.6)):int(y + 2), max(0, int(x - s)):int(x + s)].any(): continue
-                if sk:   # Skipper 2026-12-18: sketch style = mountains + forest only; the old inverted-bowl hill glyph is dropped
-                    continue
-                else:
-                    dr.arc([x - s, y - s * 0.9, x + s, y + s * 0.9], 200, 340, fill=INK + (int(am * 0.8),), width=max(1, int(1.4 * k)))
-                log['hills'] += 1
-    # ---- trees (temperate) / grass (steppe): low-frequency noise picks clumps; never on mountains, sea or blocked zones
-    nz = cv2.resize(rng.random((max(3, Hd // 90), max(3, Wd // 90))).astype(np.float32), (Wd, Hd), interpolation=cv2.INTER_CUBIC)
+    am = int(255 * lv['a_m'])   # fixed gain per level (LV), never normalised from this frame
+    # ---- mountains and hills: geographic grid, accepted by absolute elevation
+    for x0, y0, lon, lat, ix, iy, _slon, _slat in _grid(v, Wd, Hd, sp):
+        rng = _cell_rng('peak', ix, iy)
+        x = x0 + rng.uniform(-0.35, 0.35) * sp; y = y0 + rng.uniform(-0.35, 0.35) * sp
+        xi, yi = int(min(max(x, 0), Wd - 1)), int(min(max(y, 0), Hd - 1))
+        if not lnd[yi, xi] or blk[yi, xi]: continue
+        e = es[yi, xi]
+        if e >= lv['peak'] and slope[yi, xi] > 0.008 and (slope[yi, xi] > 0.02 or _hash01('peakacc', ix, iy) < 0.4):
+            s_ = g * (0.9 + 0.5 * min((e - lv['peak']) / 2200.0, 1.0)) * (0.85 + 0.3 * _hash01('peaksz', ix, iy))
+            if blk[max(0, int(y - s_)):int(y + 2), max(0, int(x - s_)):int(x + s_)].any(): continue
+            if sk:
+                (SK.range_ if (e > lv['peak'] + 1500 and _hash01('range', ix, iy) < 0.35) else SK.peak)(dr, x, y, s_ * 1.15, rng, 0.85 * k, am)
+                log['peaks'] += 1; continue
+            dr.polygon([(x - s_, y), (x, y - s_ * 1.15), (x + s_, y)], outline=INK + (am,), fill=(214, 198, 168, int(am * 0.55)))
+            dr.polygon([(x, y - s_ * 1.15), (x + s_, y), (x + s_ * 0.15, y)], fill=INK_L + (int(am * 0.8),))
+            if e > lv['peak'] + 1200: dr.polygon([(x - s_ * 0.28, y - s_ * 0.72), (x, y - s_ * 1.15), (x + s_ * 0.28, y - s_ * 0.72), (x, y - s_ * 0.62)], fill=(246, 242, 232, int(am * 0.95)))
+            log['peaks'] += 1
+        elif e >= lv['hill'] and slope[yi, xi] > 0.004 and _hash01('hillacc', ix, iy) < 0.55:
+            if sk: continue   # sketch style = mountains + forest only
+            s_ = g * 0.75 * (0.85 + 0.3 * _hash01('hillsz', ix, iy))
+            if blk[max(0, int(y - s_ * 0.6)):int(y + 2), max(0, int(x - s_)):int(x + s_)].any(): continue
+            dr.arc([x - s_, y - s_ * 0.9, x + s_, y + s_ * 0.9], 200, 340, fill=INK + (int(am * 0.8),), width=max(1, int(1.4 * k)))
+            log['hills'] += 1
+    # ---- trees (temperate) / grass (steppe): geographic noise picks patches; never on mountains, sea or blocked zones
     bio = biome(v); arid = arid_at(v, None, None, Wd, Hd)
-    tsp = int(((80 if level == 'war' else 43) if sk else lv['tsp']) * k)   # sketch forests (trees +20% 2026-12-18; patch + grid scaled with them so coverage and trees per patch stay): one patch grid on every level (consistent look, Skipper 2026-12-18)
-    for y0 in (range(int(tsp * 0.5), Hd - 4, tsp) if level != 'region' else ()):   # Skipper 2026-12-18: zoom region keeps mountains, NO trees / grass
-        for x0 in range(int(tsp * 0.5), Wd - 4, tsp):
+    tsp = int(((80 if level == 'war' else 43) if sk else lv['tsp']) * k)
+    if level != 'region':   # Skipper 2026-12-18: region keeps mountains, NO trees / grass
+        for x0, y0, lon, lat, ix, iy, slon, _slat in _grid(v, Wd, Hd, tsp):
+            rng = _cell_rng('tree', ix, iy)
             x = x0 + rng.uniform(-0.4, 0.4) * tsp; y = y0 + rng.uniform(-0.4, 0.4) * tsp
             xi, yi = int(min(max(x, 0), Wd - 1)), int(min(max(y, 0), Hd - 1))
             if not lnd[yi, xi] or blk[yi, xi] or es[yi, xi] > lv['peak'] or es[yi, xi] < 5 or (arid[yi, xi] and bio != 'steppe'): continue
+            nz = _geo_noise(lon, lat, slon * 4.0)
             if bio == 'steppe':
-                if sk or nz[yi, xi] < 0.40 or slope[yi, xi] > 0.03: continue   # sketch style: old steppe grass tufts dropped too
-                a = int(255 * lv['a_g']); n = rng.integers(2, 4)
-                for j in range(n):   # short grass tufts
+                if sk or nz < 0.40 or slope[yi, xi] > 0.03: continue
+                a = int(255 * lv['a_g']); n = int(rng.integers(2, 4))
+                for j in range(n):
                     gx0 = x + (j - n / 2) * 4 * k; h = rng.uniform(5, 8) * k
                     dr.line([(gx0, y), (gx0 - 1.5 * k, y - h)], fill=GRASS + (a,), width=max(1, int(1.2 * k)))
                     dr.line([(gx0, y), (gx0 + 1.5 * k, y - h * 0.9)], fill=GRASS + (a,), width=max(1, int(1.2 * k)))
                 log['grass'] += 1
             else:
-                if nz[yi, xi] < ((0.58 if level == 'war' else 0.44) if sk else 0.52) or slope[yi, xi] > 0.03: continue
-                a = int(255 * lv['a_t']); n = int(rng.integers(3, 6)); r = 5.0 * k
+                if nz < ((0.58 if level == 'war' else 0.44) if sk else 0.52) or slope[yi, xi] > 0.03: continue
+                a = int(255 * lv['a_t']); r = 5.0 * k
                 if blk[max(0, int(y - 2 * r)):int(y + r), max(0, int(x - 2 * r)):int(x + 2 * r)].any(): continue
-                if sk:   # same patch size, same opacity, same conifer/broadleaf rule on region, tactical and war: no per-level or per-latitude style change
-                    _kind = 'conifer' if es[yi, xi] > 500 else ('conifer' if rng.random() < 0.4 else 'broadleaf')
-                    SK.forest(dr, x, y, 26.4 * k, 18 * k, rng, 1.5 * k, 235, _kind, size=4.32 * k, line_a=0.6)   # outline thickened (Skipper 2026-12-18): ~2 px pen at 0.6 alpha (0.9 buried the green fill); pen width is independent of the tree size; log['trees'] += 1; continue
-                for j in range(n):   # unnamed clump: small ink-outlined round crown on a short trunk
+                if sk:   # locked patch size/opacity/kind rule; rng is the geographic cell's, so the patch is identical shot to shot
+                    _kind = 'conifer' if es[yi, xi] > 500 else ('conifer' if _hash01('treekind', ix, iy) < 0.4 else 'broadleaf')
+                    SK.forest(dr, x, y, 26.4 * k, 18 * k, rng, 1.5 * k, 235, _kind, size=4.32 * k, line_a=0.6)
+                    log['trees'] += 1; continue
+                n = int(rng.integers(3, 6))
+                for j in range(n):
                     cx = x + rng.uniform(-1.8, 1.8) * r; cy = y + rng.uniform(-0.9, 0.9) * r; q = r * 0.62
                     dr.line([(cx, cy + q * 0.9), (cx, cy + q * 1.7)], fill=TREE_D + (a,), width=max(1, int(1.2 * k)))
                     dr.ellipse([cx - q, cy - q, cx + q, cy + q], fill=TREE + (int(a * 0.85),), outline=TREE_D + (a,))
                 log['trees'] += 1
-    # ---- war level only: story terrain readable on a calm background (Marque marsh, Gaillard cliff): steep slope -> downhill hachures, low flat ground -> reed tufts
+    # ---- war only: story terrain readable (Marque marsh, Gaillard cliff). Absolute thresholds, fixed gain:
+    # marsh = low flat ground (<=50 m, slope <=0.012) with a visible wash + bold reeds, not a per-frame percentile.
     if level == 'war' and sk:
-        lo = float(np.percentile(es[lnd], 14)) if lnd.any() else 0.0
         hs = int(9 * k); ms = int(26 * k)
-        for y0 in range(hs, Hd - hs, hs):
-            for x0 in range(hs, Wd - hs, hs):
-                x = x0 + rng.uniform(-0.4, 0.4) * hs; y = y0 + rng.uniform(-0.4, 0.4) * hs
-                xi, yi = int(min(max(x, 0), Wd - 1)), int(min(max(y, 0), Hd - 1))
-                if not lnd[yi, xi] or blk[yi, xi] or slope[yi, xi] < 0.16: continue
-                n_ = math.hypot(gx[yi, xi], gy[yi, xi]) or 1.0
-                SK.hachure(dr, x, y, gx[yi, xi] / n_, gy[yi, xi] / n_, rng.uniform(5.0, 8.0) * k, k, int(150 * rng.uniform(0.7, 1.0))); log['cliff'] = log.get('cliff', 0) + 1
-        for y0 in range(ms, Hd - ms, ms):
-            for x0 in range(ms, Wd - ms, ms):
-                x = x0 + rng.uniform(-0.4, 0.4) * ms; y = y0 + rng.uniform(-0.4, 0.4) * ms
-                xi, yi = int(min(max(x, 0), Wd - 1)), int(min(max(y, 0), Hd - 1))
-                if not lnd[yi, xi] or blk[yi, xi] or es[yi, xi] > lo + 6 or slope[yi, xi] > 0.003 or rng.random() > 0.55: continue
-                SK.reeds(dr, x, y, 5.0 * k, rng, k, 170); log['marsh'] = log.get('marsh', 0) + 1
+        for x0, y0, lon, lat, ix, iy, _slon, _slat in _grid(v, Wd, Hd, hs):
+            rng = _cell_rng('cliff', ix, iy)
+            x = x0 + rng.uniform(-0.4, 0.4) * hs; y = y0 + rng.uniform(-0.4, 0.4) * hs
+            xi, yi = int(min(max(x, 0), Wd - 1)), int(min(max(y, 0), Hd - 1))
+            if not lnd[yi, xi] or blk[yi, xi] or slope[yi, xi] < 0.16: continue
+            n_ = math.hypot(gx[yi, xi], gy[yi, xi]) or 1.0
+            SK.hachure(dr, x, y, gx[yi, xi] / n_, gy[yi, xi] / n_, rng.uniform(5.0, 8.0) * k, k, int(170 * (0.7 + 0.3 * _hash01('cliffa', ix, iy))))
+            log['cliff'] = log.get('cliff', 0) + 1
+        for x0, y0, lon, lat, ix, iy, _slon, _slat in _grid(v, Wd, Hd, ms):
+            rng = _cell_rng('marsh', ix, iy)
+            x = x0 + rng.uniform(-0.4, 0.4) * ms; y = y0 + rng.uniform(-0.4, 0.4) * ms
+            xi, yi = int(min(max(x, 0), Wd - 1)), int(min(max(y, 0), Hd - 1))
+            if not lnd[yi, xi] or blk[yi, xi] or es[yi, xi] > 45 or es[yi, xi] < 2 or slope[yi, xi] > 0.012 or _hash01('marshacc', ix, iy) > 0.75: continue
+            if blk[max(0, int(y - 8 * k)):int(y + 8 * k), max(0, int(x - 14 * k)):int(x + 14 * k)].any(): continue
+            dr.ellipse([x - 11 * k, y - 4 * k, x + 11 * k, y + 5 * k], fill=(92, 128, 112, 60))   # marsh wash: readable at a glance, still under troops/labels (blocked zones cut it)
+            SK.reeds(dr, x, y, 7.5 * k, rng, k, 235)
+            log['marsh'] = log.get('marsh', 0) + 1
     # ---- rivers: bolder line, only region/tactical/war, cut where blocked
     try:
         from shapely.geometry import box

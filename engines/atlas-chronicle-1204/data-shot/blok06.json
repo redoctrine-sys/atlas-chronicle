@@ -141,7 +141,8 @@
    "cogs": true,
    "movement": true,
    "fullscreen_start": 0.0,
-   "fullscreen_dur": 3.4
+   "fullscreen_dur": 3.4,
+   "fullscreen_still": "still-selingan/B6-01.webp"
   },
   {
    "kode": "B6-02",
@@ -586,7 +587,8 @@
     ]
    ],
    "fullscreen_start": 13.9,
-   "fullscreen_dur": 4.0
+   "fullscreen_dur": 4.0,
+   "fullscreen_still": "still-selingan/B6-11.webp"
   },
   {
    "kode": "B6-12",

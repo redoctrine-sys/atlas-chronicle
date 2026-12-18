@@ -27,19 +27,19 @@ Perbaikan Sonnet saja, jangan Opus. Tes contact sheet sebelum render video.
 - [x] Tes contact sheet sebelum render video
 
 ## B. Temuan review frame Code, 198 confirmed + 38 baru
-- [ ] Label anakronis: LATIN/NICAEAN EMPIRE 1203, Jan-Apr 1204
-- [ ] MONGOL EMPIRE sebelum 1206 dan flashback 1127 B15-02
+[x] ] Label anakronis: LATIN/NICAEAN EMPIRE 1203, Jan-Apr 1204
+[x] ] MONGOL EMPIRE sebelum 1206 dan flashback 1127 B15-02
 - [x] BUDAPEST diganti BUDA
 - [x] MAMLUK DYNASTY 1203, SIND-HABBARI, deny-list diverifikasi Muse
 - [ ] Label salah pemilik: ZENGID di Armenia/Azerbaijan
-- [ ] BYZANTINE EMPIRE di Thrace/Greece sesudah 1204
-- [ ] LOHARA di Pamir, KHWAREZMID dobel
+[x] ] BYZANTINE EMPIRE di Thrace/Greece sesudah 1204
+[x] ] LOHARA di Pamir, KHWAREZMID dobel
 - [ ] Wash salah: Normandia merah sesudah Jun 1204
 - [ ] Wash Mongol menelan suku sebelum ditaklukkan
 - [ ] Wash Rum ke Aegean 1202, Jin pegang utara 1233
 - [ ] Warna Brittany/Anjou dan Jin/Song berubah antarshot
 - [ ] Still menutup subjek/kontak, bercak hantu still
-- [ ] Still Innocent dead B21-07 diganti, bukan paus hidup berkhotbah
+[x] ] Still Innocent dead B21-07 diganti, bukan paus hidup berkhotbah
 - [ ] Header rail 1198-1203 THE CRUSADE salah sepanjang video
 - [ ] Peta statis 12-24 detik kandidat fullscreen
 - [ ] Panah tanpa kepala, tag/shield terpotong dan tumpang tindih
@@ -61,10 +61,10 @@ Perbaikan Sonnet saja, jangan Opus. Tes contact sheet sebelum render video.
 - [x] Toleransi label 0
 - [x] Gate shield negara/pasukan + posisi, hasil nol
 - [ ] Gate legend di engine
-- [ ] Deny-list jadi gate keras, verifikasi Muse selesai, Code pasang
+[x] ] Deny-list jadi gate keras, verifikasi Muse selesai, Code pasang
 - [ ] Wash per tahun polity_override
 - [x] Daftar still pengganti 151 shot, 91 tanpa still, per blok selesai Muse
-- [ ] Still pengganti dibuat/dipasang per daftar
+[x] ] Still pengganti dibuat/dipasang per daftar
 
 ## E. P1 inti gambar
 - [ ] Kepala panah searah, tidak berkedip

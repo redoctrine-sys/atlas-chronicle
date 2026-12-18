@@ -54,7 +54,8 @@
     "City pin = named place"
    ],
    "fullscreen_start": 0.0,
-   "fullscreen_dur": 3.0
+   "fullscreen_dur": 3.0,
+   "fullscreen_still": "still-selingan/B11-01.webp"
   },
   {
    "kode": "B11-02",

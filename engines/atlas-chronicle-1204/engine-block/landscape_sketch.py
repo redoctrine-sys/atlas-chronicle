@@ -174,13 +174,15 @@ def forest(d, x, y, rx, ry, rng, k, a, kind='conifer', size=4.0, gap=0.8, line_a
 
 
 def reeds(d, x, y, s, rng, k, a):
-    """marsh tuft: a few reed strokes over two short water dashes (blue-grey ink)"""
-    col = (92, 112, 118)
-    for dx in (-0.5, 0.0, 0.5):
-        h = s * rng.uniform(0.7, 1.1)
-        d.line([(x + dx * s, y), (x + dx * s + _j(rng, 0.15 * s), y - h)], fill=col + (a,), width=max(1, int(round(0.9 * k))))
-    for dy, ln in ((0.18, 0.9), (0.34, 0.6)):
-        d.line([(x - ln * s, y + dy * s), (x + ln * s, y + dy * s)], fill=col + (int(a * 0.8),), width=max(1, int(round(0.8 * k))))
+    """marsh tuft: bold reed strokes over two water dashes (dark blue-green ink).
+    Thickened 2026-12-18: the old 0.9k pale strokes were near-invisible on the war map (Marque)."""
+    col = (52, 92, 88)
+    for dx in (-0.7, -0.35, 0.0, 0.35, 0.7):
+        h = s * rng.uniform(0.75, 1.15)
+        d.line([(x + dx * s, y), (x + dx * s + _j(rng, 0.15 * s), y - h)], fill=col + (a,), width=max(2, int(round(1.6 * k))))
+        d.ellipse([x + dx * s - 1.1 * k, y - h - 2.2 * k, x + dx * s + 1.1 * k, y - h + 0.6 * k], fill=(96, 74, 44, a))   # reed head
+    for dy, ln in ((0.18, 1.1), (0.38, 0.75)):
+        d.line([(x - ln * s, y + dy * s), (x + ln * s, y + dy * s)], fill=col + (int(a * 0.9),), width=max(2, int(round(1.4 * k))))
 
 
 def hachure(d, x, y, ux, uy, ln, k, a):
