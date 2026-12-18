@@ -480,13 +480,22 @@ for si,s in enumerate(SHOTS):
             import mapstyle.war_v18 as WV
             RR=WV.render_war(_v,clio_dicts_for(shot_year(si)),s.get('war') or {},seeds=TERR_SEEDS,avoid=_avoid,grey=_grey)
             if CFG.get('style',{}).get('terrain_layer'):   # M5 draf layer medan, default MATI: nyalakan via config style.terrain_layer=true (Code menilai)
-                import mapstyle.terrain_layer as _TL; RR['img']=_TL.draw(RR['img'],_v.proj,_TL.load_features(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','data-medan-war','blok%02d.geojson'%BLK)),fonts_dir=os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','fonts'),scale=2.0,**{k_:v_ for k_,v_ in dict(avoid=_avoid,pins=[_v.proj(_lo_,_la_) for _n_,_lo_,_la_,_c_,_sd_ in s.get('pins',[])]).items() if k_ in __import__('inspect').signature(_TL.draw).parameters})   # avoid = event tag/shield/compass boxes (render px), pins = pin centres: layer keeps polygons, labels, glyphs out of the boxes and stops roads at their edge (C4, Ridho 2026-12-18); passed only if terrain_layer.draw accepts them
+                import mapstyle.terrain_layer as _TL; _img0=np.asarray(RR['img']).copy(); RR['img']=_TL.draw(RR['img'],_v.proj,_TL.load_features(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','data-medan-war','blok%02d.geojson'%BLK)),fonts_dir=os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','fonts'),scale=2.0,**{k_:v_ for k_,v_ in dict(avoid=_avoid,pins=[_v.proj(_lo_,_la_) for _n_,_lo_,_la_,_c_,_sd_ in s.get('pins',[])]).items() if k_ in __import__('inspect').signature(_TL.draw).parameters})   # avoid = event tag/shield/compass boxes (render px), pins = pin centres: layer keeps polygons, labels, glyphs out of the boxes and stops roads at their edge (C4, Ridho 2026-12-18); passed only if terrain_layer.draw accepts them
+                _df=np.abs(np.asarray(RR['img'],np.int16)-_img0.astype(np.int16)).sum(2)>0; _in=np.zeros(_df.shape,bool)   # gate: terrain-layer pixels must not touch tag/shield/compass boxes or pin rings (C4, Ridho 2026-12-18)
+                for _b_ in _avoid: _in[max(0,int(_b_[1])):max(0,int(_b_[3])),max(0,int(_b_[0])):max(0,int(_b_[2]))]=True
+                _yy,_xx=np.ogrid[:_df.shape[0],:_df.shape[1]]
+                for _px_,_py_ in [_v.proj(_lo_,_la_) for _n_,_lo_,_la_,_c_,_sd_ in s.get('pins',[])]: _in|=((_xx-_px_)**2+(_yy-_py_)**2)<=(13*_fx*_kz)**2
+                TERRAIN_LOG[si]=dict(layer_px=int(_df.sum()),in_avoid_px=int((_df&_in).sum()))
         elif shot_level(s)=='tactical':   # locked v17 tactical mockup (build_tactical16.py as a function): beige DEM base, trees, rivers, straight halo labels, dot/star cities
             import mapstyle.tactical_v17 as TV
             _cits=[(n_,lo_,la_,'star' if n_=='Paris' else 'dot') for n_,lo_,la_ in CITIES if n_ not in _pins and not any(not (_v.proj(lo_,la_)[0]+90*_fx*_kz<_a[0] or _a[2]<_v.proj(lo_,la_)[0]-8*_kz or _v.proj(lo_,la_)[1]+14*_kz<_a[1] or _a[3]<_v.proj(lo_,la_)[1]-14*_kz) for _a in _avoid)]
             RR=TV.render_tactical(_v,clio_dicts_for(shot_year(si)),_act,auto_labels=_auto,cities=_cits,grey=_grey,seeds=TERR_SEEDS,avoid=_avoid,inside=_inside)
         else:
             RR=RV.render_region(_v,clio_dicts_for(shot_year(si)),_act,TERR_SEEDS+[(28.0,40.75)],[],[],{},strait=(RV.STRAIT_1204 if shot_level(s)=='region' else None),grey=_grey,auto_labels=_auto,city_fn=_cityfn,avoid=_avoid,inside=_inside)
+        try:   # gate "sea read as land" (C2, 2026-12-18): deep water that the land mask calls land gets trees / land wash
+            from scipy import ndimage as _ndi
+            SEA_LOG[si]=round(float((RR['land']&(_ndi.gaussian_filter(_v.elev,2.0*TM.E.S)<-20.0)).mean()),6) if RR.get('land') is not None else None
+        except Exception as _e_: SEA_LOG[si]=None
         REGION_WASH_BAD[si]=[w_['name'] for w_ in RR['wash'] if w_['name'] not in _act and not w_.get('vassal_event') and w_.get('dens',0)>0.001]
         _img=RR['img']; _land=RR['land']; _wash=RR['wash']
         _dg=lambda geom:_info.hatch(_v,geom,_land,spacing=5,width=1.6)
@@ -1172,6 +1181,13 @@ def run_gates():
         _o=int(_ov(_R,[(b[0]+min(0.0,_dx),b[1],b[2]+max(0.0,_dx),b[3]) for b in _fp]))
         table.setdefault(rows[k]['kode'],{})['still_war_overlap_px']=_o
         if _o>0: fails.append(f"{rows[k]['kode']}: still covers troops/contact by {_o} px")
+    for k,v in sorted(TERRAIN_LOG.items()):   # terrain layer (roads/forest/hill labels) must stay off tags, shields, compass and pin rings
+        table.setdefault(rows[k]['kode'],{})['terrain_layer']=v
+        if v['in_avoid_px']>0: fails.append(f"{rows[k]['kode']}: terrain layer covers tag/pin zone by {v['in_avoid_px']} px")
+    for k,v in sorted(SEA_LOG.items()):   # deep sea read as land (trees in the Adriatic, B1-16): tolerance 0.02 % of the frame
+        if v is None: continue
+        table.setdefault(rows[k]['kode'],{})['sea_as_land_frac']=v
+        if v>2e-4: fails.append(f"{rows[k]['kode']}: deep sea read as land ({100*v:.3f} % of the frame) - trees/land wash on water")
     for _s in SHOTS:   # the siege marker defaults to Zara: any other besieged city needs siege_at (B11-19 drew it at Zara, 2026-12-17). War-data shots use the army animation instead.
         if _s.get('siege') and not _s.get('siege_at') and not _s.get('war') and not any(str(p[0]).upper()=='ZARA' for p in _s.get('pins',[])):
             fails.append(f"{_s.get('kode','?')}: siege without siege_at (the marker would be drawn at Zara)")
