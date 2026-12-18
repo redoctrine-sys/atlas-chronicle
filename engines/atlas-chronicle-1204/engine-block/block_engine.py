@@ -1307,7 +1307,7 @@ for i in _times:
                 _b=VS.badge(VSYM['width_px']); _tag_right=(lx+lab.width/2)>x; _bx=None; _jc=_jac(lon,lat,cam,shift,si); _rad=_b.width*0.55
                 if (si,nama) in SYM_POS and _jc is not None:   # same lon/lat offset every frame of the shot: no jumping while the camera pans
                     _o=SYM_POS[(si,nama)]
-                    if _o: _c=np.array([lon,lat])+_o; _q=screen_xy(_c[0],_c[1],cam,shift); _bx=(int(_q[0]-_b.width/2),int(_q[1]-_b.height/2))
+                    if _o is not None: _c=np.array([lon,lat])+_o; _q=screen_xy(_c[0],_c[1],cam,shift); _bx=(int(_q[0]-_b.width/2),int(_q[1]-_b.height/2))
                 else:
                     _cands=[]
                     for _sd in (('l','r') if _tag_right else ('r','l')):
