@@ -83,7 +83,7 @@ def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0
     mpp = max((v.bbox[2] - v.bbox[0]) * 111320.0 * math.cos(math.radians(clat)) / Wd, 1.0)   # ground metres per render px (View.mpp is per tile px, not usable here)
     slope = np.hypot(gx, gy) / mpp                       # rise/run
     lay = Image.new('RGBA', (Wd, Hd), (0, 0, 0, 0)); dr = ImageDraw.Draw(lay)
-    sk = opt.get('glyphs') == 'sketch'   # hand-inked glyph set (landscape_sketch.py)
+    sk = opt.get('glyphs', 'sketch') == 'sketch'   # LOCKED by Skipper 2026-12-18 (mountains + forest, sketch style): the default when landscape is on; glyphs='classic' only for the old set   # hand-inked glyph set (landscape_sketch.py)
     if sk:
         import landscape_sketch as SK
     log = dict(peaks=0, hills=0, trees=0, grass=0, river_px=0, in_avoid_px=0)
@@ -138,7 +138,7 @@ def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0
                 if blk[max(0, int(y - 2 * r)):int(y + r), max(0, int(x - 2 * r)):int(x + 2 * r)].any(): continue
                 if sk:   # same patch size, same opacity, same conifer/broadleaf rule on region, tactical and war: no per-level or per-latitude style change
                     _kind = 'conifer' if es[yi, xi] > 500 else ('conifer' if rng.random() < 0.4 else 'broadleaf')
-                    SK.forest(dr, x, y, 26.4 * k, 18 * k, rng, 0.55 * k, 190, _kind, size=4.32 * k)   # pen width stays at the old 0.55*k: it does NOT scale with the +20% tree size; log['trees'] += 1; continue
+                    SK.forest(dr, x, y, 26.4 * k, 18 * k, rng, 1.5 * k, 190, _kind, size=4.32 * k, line_a=0.6)   # outline thickened (Skipper 2026-12-18): ~2 px pen at 0.6 alpha (0.9 buried the green fill); pen width is independent of the tree size; log['trees'] += 1; continue
                 for j in range(n):   # unnamed clump: small ink-outlined round crown on a short trunk
                     cx = x + rng.uniform(-1.8, 1.8) * r; cy = y + rng.uniform(-0.9, 0.9) * r; q = r * 0.62
                     dr.line([(cx, cy + q * 0.9), (cx, cy + q * 1.7)], fill=TREE_D + (a,), width=max(1, int(1.2 * k)))
