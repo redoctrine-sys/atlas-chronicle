@@ -17,6 +17,7 @@ MW, MH = 1120, 622          # map area in final frame
 S = int(os.environ.get('MAP_S', 2))   # supersample
 W, H = int(os.environ.get('MAP_W', MW * S)), int(os.environ.get('MAP_H', MH * S))   # working size (block engine: 2352x1323, S=1)
 
+DEEP_SEA_KEEP = True   # land_mask: deep-water components are sea whatever their size (False = pre-2026-12-18 behaviour, QA comparison only)
 CARVE_DEFAULT = []   # [(lonlat polyline, width_km)] narrow straits the DEM grid closes (Bosphorus, Golden Horn); the block engine fills it from config style.carve_straits
 
 PAPER = np.array([236, 226, 204], float)
@@ -122,6 +123,13 @@ class View:
         for i, s in enumerate(sizes, 1):
             if s > 0.03 * W * H:
                 keep.add(i)
+        if n and DEEP_SEA_KEEP:   # deep water is sea whatever its size (2026-12-18): a sea cut by the frame edge or by a DEM seam is small in view but never a lake
+            emin = ndi.minimum(e, lab, range(1, n + 1))
+            rim = np.zeros(neg.shape, bool); rim[0, :] = rim[-1, :] = rim[:, 0] = rim[:, -1] = True
+            touch = set(np.unique(lab[rim & neg]).tolist()) - {0}
+            for i, m_ in enumerate(emin, 1):
+                if m_ < -200 or (i in touch and m_ < -20):
+                    keep.add(i)
         sea = np.isin(lab, list(keep)) if keep else np.zeros_like(neg)
         land = (~sea).astype(np.float32)
         land = cv2.GaussianBlur(land, (0, 0), 1.4 * S)
