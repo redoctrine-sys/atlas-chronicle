@@ -1,7 +1,5 @@
 {
- "_catatan": "Pengecualian preflight yang dicatat alasannya. shield_ok: shield boleh walau VO tanpa kata pasukan; shield_nonwar_ok: shield non-war sah (ibu kota/negara).",
- "shield_ok": {
-  "B21-02": "Skipper 2026-12-18: perang internal berpasukan (William Marshal/Henry III) boleh shield"
- },
+ "_catatan": "Pengecualian preflight dengan alasan. shield_ok: shield boleh walau bukan negara/pasukan menurut gate. Override B21-02 (buatan Code) DICABUT 2026-12-18: dinilai ulang dengan aturan negara-ATAU-pasukan.",
+ "shield_ok": {},
  "shield_nonwar_ok": {}
 }

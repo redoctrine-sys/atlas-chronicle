@@ -5,8 +5,9 @@ Membaca configs/blokNN.json + data-shot + shot_plan.json + cliopatria.geojson. T
 tidak menulis ke engine. Semua temuan = PERINGATAN (exit 0) kecuali --strict (exit 2 bila ada).
 
 Gate:
-  shield_army     shield tampil tapi kalimat VO tidak memuat kata pasukan (army/troops/...) [aturan Skipper]
-  shield_non_war  shield di peta non-war (hanya ibu kota/negara yang boleh) -> info untuk ditinjau
+  shield_kind     shield bukan negara/ibu kota DAN VO tanpa kata pasukan (aturan Skipper: sah bila negara ATAU pasukan)
+  shield_ok       info: jenis tiap shield (negara | pasukan | override)
+  shield_non_war  info: shield pasukan di peta non-war
   legend          baris legenda berisi teks data-sheet (debt/utang) atau menyebut shield tanpa shield
   label_near      polity digambar hanya lewat toleransi +-near_year_tol (belum/tidak berlaku di tahun shot):
                   label disembunyikan engine (style.near_year_tol_label=0); wash tetap digambar
@@ -106,15 +107,25 @@ def run_block(assets, n, deny, over, plan):
         yr = shot_years(rows, k, pin) if rows else (pin or 1200)
         lvl = s.get('level') or 'region/tactical'
         sh = s.get('shields') or []
-        # shield_army / shield_non_war
+        # shield: sah bila mewakili NEGARA/ibu kota ATAU PASUKAN (kata pasukan di kalimat VO)
         if sh:
             ov = over.get('shield_ok', {}).get(k)
-            if not ARMY_RE.search(txt) and not ov:
-                add(k, 'shield_army', 'warn', 'shield %s tanpa kata pasukan di VO: "%s"' % (
-                    ', '.join(x[0] for x in sh), txt[:90]))
-            if s.get('level') != 'war' and not over.get('shield_nonwar_ok', {}).get(k):
-                add(k, 'shield_non_war', 'info', 'shield di peta %s (hanya ibu kota/negara): %s' % (
-                    lvl, ', '.join(x[0] for x in sh)))
+            army = bool(ARMY_RE.search(txt))
+            polnames = {x.lower() for x in (s.get('act') or [])}
+            polnames |= {short[x].lower() for x in (s.get('act') or []) if short.get(x)}
+            cityset = {c.lower() for c in cities} | {p_[0].lower() for p_ in (s.get('pins') or [])}
+            kinds = []
+            for x in sh:
+                nm = str(x[0]).lower()
+                neg = any(nm == q or (len(nm) > 3 and (nm in q or q in nm)) for q in polnames | cityset)
+                kinds.append('negara' if neg else ('pasukan' if army else 'tak-terklasifikasi'))
+            for x, kd in zip(sh, kinds):
+                if kd == 'tak-terklasifikasi' and not ov:
+                    add(k, 'shield_kind', 'warn', 'shield "%s" bukan negara/ibu kota (tidak cocok act/pin/kota) dan VO tanpa kata pasukan: "%s"' % (x[0], txt[:90]))
+                else:
+                    add(k, 'shield_ok', 'info', 'shield "%s" = %s%s' % (x[0], kd if kd != 'tak-terklasifikasi' else 'override', ' (override)' if ov and kd == 'tak-terklasifikasi' else ''))
+            if s.get('level') != 'war' and not over.get('shield_nonwar_ok', {}).get(k) and 'pasukan' in kinds:
+                add(k, 'shield_non_war', 'info', 'shield pasukan di peta %s: %s' % (lvl, ', '.join(x[0] for x in sh)))
         # legend
         for row in s.get('legend') or []:
             if DATA_LEGEND_RE.search(row):
