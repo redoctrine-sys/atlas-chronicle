@@ -35,3 +35,6 @@ Saran perbaikan landscape (dari Muse, disetujui Skipper, dikerjakan NANTI setela
 6. Frame contoh B2-02 (stepa Mongol, frame B02_B2-02_t5m09s) dengan landscape latar + wash area suku bila data memungkinkan; B10-03/B20-16 untuk dinilai Skipper.
 Catatan perbaikan lain dari Skipper (dikumpulkan Muse, belum dikerjakan): fullscreen still bila tidak ada perpindahan peta sekian detik; shield party hanya war / ibu kota negara, konflik internal pakai still fullscreen; legend = shield party + aturan pewarnaan (bukan teks debt); glitch panah berkedip / kepala terbalik.
 Status kode saat ditunda: engine-medan-gate e1b2aa4 sudah di-push; terrain_background.py + hook latar (war saja) BELUM di-commit di worktree.
+
+## REVIEW FRAME 6 DETIK 1204 (18 Des, selesai, review saja)
+Laporan per blok + per frame (tanda [S] Skipper/Muse, [K] cacat diketahui, [C] tambahan Code): REVIEW-FRAME-6DETIK-20261218.md. Tidak ada render/perbaikan; M14 tetap ditahan.
