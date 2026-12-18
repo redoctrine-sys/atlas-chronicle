@@ -2,3 +2,11 @@ __pycache__/
 *.pyc
 *.bak*
 .DS_Store
+
+# cache/hasil lokal, bukan sumber (jangan di-commit)
+**/mapstyle/terrarium/
+**/mapstyle/out/
+**/*.nl.png
+*.rar
+*.7z
+Thumbs.db

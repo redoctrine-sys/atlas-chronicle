@@ -1,5 +1,8 @@
 # Redoctrine Video Skills
 
+> **Titik kerja saat ini:** branch `baseline-1204` (engine atlas-chronicle-1204 + dokumen kerja). Lihat [BRANCHES.md](BRANCHES.md) untuk peta branch dan status. `main` hanya memuat `skills/`.
+
+
 Koleksi 16 skill produksi video end to end — dari analisis niche/referensi
 sampai naskah, template, produksi, dan QC — tanpa improvisasi antar tahap.
 
