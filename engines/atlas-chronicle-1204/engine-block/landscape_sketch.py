@@ -155,7 +155,7 @@ def grass(d, x, y, s, rng, k, a):
     _stroke(d, _wobbly(rng, (x - 0.7 * s, y + 0.04 * s), (x + 0.7 * s, y + 0.04 * s), 3, 0.02 * s), int(a * 0.5), w * 0.8)
 
 
-def forest(d, x, y, rx, ry, rng, k, a, kind='conifer', size=4.0, gap=0.8):
+def forest(d, x, y, rx, ry, rng, k, a, kind='conifer', size=4.0, gap=0.8, line_a=0.5):
     """dense forest patch (reference sheet style): many small trees packed inside an ellipse, back to front.
     Each tree gets its own green and its own fill opacity so the patch reads as a full, varied canopy."""
     pts = []; tries = 0; mind = size * gap
@@ -167,6 +167,7 @@ def forest(d, x, y, rx, ry, rng, k, a, kind='conifer', size=4.0, gap=0.8):
     for px, py in sorted(pts, key=lambda q: q[1]):
         kk = kind if rng.random() < 0.85 else ('broadleaf' if kind == 'conifer' else 'conifer')
         sz = size * rng.uniform(0.8, 1.15); fa = rng.uniform(0.45, 0.95)
-        if kk == 'conifer': conifer(d, px, py, sz, rng, k, a, fa, tiers=2 if sz < 4.2 else 3)
-        else: broadleaf(d, px, py, sz, rng, k, a, fa)
+        al = max(1, int(a * line_a)); fe = fa * a / al   # thinner-looking pen: pixel width is integer (min 1), so soften the outline alpha and keep the fill alpha as it was
+        if kk == 'conifer': conifer(d, px, py, sz, rng, k, al, fe, tiers=2 if sz < 4.2 else 3)
+        else: broadleaf(d, px, py, sz, rng, k, al, fe)
     return len(pts)

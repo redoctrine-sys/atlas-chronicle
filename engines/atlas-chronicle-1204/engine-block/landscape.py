@@ -118,7 +118,7 @@ def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0
     # ---- trees (temperate) / grass (steppe): low-frequency noise picks clumps; never on mountains, sea or blocked zones
     nz = cv2.resize(rng.random((max(3, Hd // 90), max(3, Wd // 90))).astype(np.float32), (Wd, Hd), interpolation=cv2.INTER_CUBIC)
     bio = biome(v); arid = arid_at(v, None, None, Wd, Hd)
-    tsp = int((36 if sk else lv['tsp']) * k)   # sketch forests: one patch grid on every level (consistent look, Skipper 2026-12-18)
+    tsp = int((43 if sk else lv['tsp']) * k)   # sketch forests (trees +20% 2026-12-18; patch + grid scaled with them so coverage and trees per patch stay): one patch grid on every level (consistent look, Skipper 2026-12-18)
     for y0 in range(int(tsp * 0.5), Hd - 4, tsp):
         for x0 in range(int(tsp * 0.5), Wd - 4, tsp):
             x = x0 + rng.uniform(-0.4, 0.4) * tsp; y = y0 + rng.uniform(-0.4, 0.4) * tsp
@@ -138,7 +138,7 @@ def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0
                 if blk[max(0, int(y - 2 * r)):int(y + r), max(0, int(x - 2 * r)):int(x + 2 * r)].any(): continue
                 if sk:   # same patch size, same opacity, same conifer/broadleaf rule on region, tactical and war: no per-level or per-latitude style change
                     _kind = 'conifer' if es[yi, xi] > 500 else ('conifer' if rng.random() < 0.4 else 'broadleaf')
-                    SK.forest(dr, x, y, 22 * k, 15 * k, rng, 0.55 * k, 190, _kind, size=3.6 * k); log['trees'] += 1; continue
+                    SK.forest(dr, x, y, 26.4 * k, 18 * k, rng, 0.55 * k, 190, _kind, size=4.32 * k)   # pen width stays at the old 0.55*k: it does NOT scale with the +20% tree size; log['trees'] += 1; continue
                 for j in range(n):   # unnamed clump: small ink-outlined round crown on a short trunk
                     cx = x + rng.uniform(-1.8, 1.8) * r; cy = y + rng.uniform(-0.9, 0.9) * r; q = r * 0.62
                     dr.line([(cx, cy + q * 0.9), (cx, cy + q * 1.7)], fill=TREE_D + (a,), width=max(1, int(1.2 * k)))
