@@ -39,29 +39,8 @@
     ]
    ],
    "world": true,
-   "shields": [
-    [
-     "Innocent III",
-     10.0,
-     43.5,
-     [
-      [
-       214,
-       178,
-       84
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
-    ]
-   ],
    "legend": [
     "Territory wash = ruler",
-    "Shield = ruler / leader",
     "City pin = named place"
    ],
    "catatan": "belum pasti: cam dunia lebar 80 tidak memuat Jin/Genghis di timur jauh; keduanya hanya disebut VO, visual berjangkar Iberia"
@@ -474,28 +453,10 @@
       ]
      ],
      "cross"
-    ],
-    [
-     "Almohads",
-     -2.9,
-     37.95,
-     [
-      [
-       20,
-       96,
-       110
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
     ]
    ],
    "legend": [
-    "Shield = ruler / leader",
+    "Shield = army",
     "City pin = named place"
    ],
    "contact_x": [
@@ -578,44 +539,6 @@
    ],
    "panel": "still",
    "caption": "Rome, 1204 — Innocent crowns Peter",
-   "shields": [
-    [
-     "Peter II",
-     0.8,
-     42.6,
-     [
-      [
-       216,
-       164,
-       32
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
-    ],
-    [
-     "Innocent III",
-     11.0,
-     43.4,
-     [
-      [
-       214,
-       178,
-       84
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
-    ]
-   ],
    "catatan": "cam digeser utara (17 Des): pin ARAGON/ROME + shield di paruh bawah frame supaya slot still atas bebas; sebelumnya cam [1.5,42.3,26] membuat semua slot still menimpa pin (gate: overlap 248 px, pin ARAGON 42,9 px dari still <60). Bukan artefak placeholder: ukuran still sama 560x315."
   },
   {
@@ -1353,45 +1276,7 @@
     ]
    ],
    "panel": "still",
-   "caption": "James, aged five — already in Simon's hands",
-   "shields": [
-    [
-     "James I",
-     -1.7,
-     42.5,
-     [
-      [
-       216,
-       164,
-       32
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
-    ],
-    [
-     "Simon de Montfort",
-     2.8,
-     43.9,
-     [
-      [
-       110,
-       70,
-       160
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "lion"
-    ]
-   ]
+   "caption": "James, aged five — already in Simon's hands"
   },
   {
    "kode": "B19-16",
@@ -1504,27 +1389,7 @@
      "l"
     ]
    ],
-   "hatch": "toulouse-vassals",
-   "shields": [
-    [
-     "Simon de Montfort",
-     2.9,
-     43.9,
-     [
-      [
-       110,
-       70,
-       160
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "lion"
-    ]
-   ]
+   "hatch": "toulouse-vassals"
   },
   {
    "kode": "B19-18",

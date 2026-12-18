@@ -48,29 +48,8 @@
      "r"
     ]
    ],
-   "shields": [
-    [
-     "al-Adil",
-     32.3,
-     30.7,
-     [
-      [
-       200,
-       150,
-       36
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
-    ]
-   ],
    "legend": [
     "Territory wash = ruler",
-    "Shield = ruler / leader",
     "City pin = named place"
    ]
   },
@@ -110,27 +89,7 @@
     ]
    ],
    "panel": "still",
-   "caption": "Cairo — al-Adil, sultan since 1200",
-   "shields": [
-    [
-     "al-Adil",
-     32.3,
-     30.7,
-     [
-      [
-       200,
-       150,
-       36
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
-    ]
-   ]
+   "caption": "Cairo — al-Adil, sultan since 1200"
   },
   {
    "kode": "B12-03",
@@ -315,26 +274,6 @@
      ],
      "r"
     ]
-   ],
-   "shields": [
-    [
-     "al-Adil",
-     34.2,
-     31.3,
-     [
-      [
-       200,
-       150,
-       36
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
-    ]
    ]
   },
   {
@@ -483,26 +422,6 @@
      ],
      "l"
     ]
-   ],
-   "shields": [
-    [
-     "al-Adil",
-     32.3,
-     30.7,
-     [
-      [
-       200,
-       150,
-       36
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
-    ]
    ]
   },
   {
@@ -538,26 +457,6 @@
       36
      ],
      "r"
-    ]
-   ],
-   "shields": [
-    [
-     "al-Adil",
-     32.3,
-     30.7,
-     [
-      [
-       200,
-       150,
-       36
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
     ]
    ]
   }

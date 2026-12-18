@@ -49,47 +49,8 @@
      "l"
     ]
    ],
-   "shields": [
-    [
-     "Baldwin",
-     28.2,
-     40.45,
-     [
-      [
-       168,
-       40,
-       40
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
-    ],
-    [
-     "Kaloyan",
-     24.6,
-     43.55,
-     [
-      [
-       60,
-       140,
-       70
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "lion"
-    ]
-   ],
    "legend": [
     "Territory wash = ruler",
-    "Shield = ruler / leader",
     "City pin = named place"
    ]
   },
@@ -142,44 +103,6 @@
    ],
    "panel": "still",
    "caption": "1204 — Kaloyan offers an alliance",
-   "shields": [
-    [
-     "Kaloyan",
-     24.6,
-     43.55,
-     [
-      [
-       60,
-       140,
-       70
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "lion"
-    ],
-    [
-     "Baldwin",
-     28.2,
-     40.45,
-     [
-      [
-       168,
-       40,
-       40
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
-    ]
-   ],
    "route": [
     "land",
     [
@@ -239,26 +162,6 @@
    ],
    "panel": "still",
    "caption": "Years before — Kaloyan, hostage in Constantinople",
-   "shields": [
-    [
-     "Kaloyan",
-     27.9,
-     41.75,
-     [
-      [
-       60,
-       140,
-       70
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "lion"
-    ]
-   ],
    "route": [
     "land",
     [
@@ -330,44 +233,6 @@
     ]
    ],
    "hatch": "thrace-claim",
-   "shields": [
-    [
-     "Baldwin",
-     28.2,
-     40.45,
-     [
-      [
-       168,
-       40,
-       40
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
-    ],
-    [
-     "Kaloyan",
-     24.6,
-     43.55,
-     [
-      [
-       60,
-       140,
-       70
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "lion"
-    ]
-   ],
    "legend": [
     "Hatching = disputed / claimed"
    ]
@@ -816,44 +681,6 @@
     ]
    ],
    "forbid": true,
-   "shields": [
-    [
-     "Baldwin",
-     26.4,
-     41.62,
-     [
-      [
-       168,
-       40,
-       40
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
-    ],
-    [
-     "Louis of Blois",
-     26.5,
-     41.6,
-     [
-      [
-       34,
-       74,
-       168
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
-    ]
-   ],
    "war": {
     "site": {
      "name": "Adrianople",
@@ -952,62 +779,6 @@
       70
      ],
      "r"
-    ]
-   ],
-   "shields": [
-    [
-     "Louis of Blois",
-     26.42,
-     41.72,
-     [
-      [
-       34,
-       74,
-       168
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
-    ],
-    [
-     "Baldwin",
-     26.38,
-     41.62,
-     [
-      [
-       168,
-       40,
-       40
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
-    ],
-    [
-     "Kaloyan",
-     26.34,
-     41.78,
-     [
-      [
-       60,
-       140,
-       70
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "lion"
     ]
    ],
    "catatan": "belum pasti: nama polity Cumans tidak ada padanan persis di daftar Cliopatria; posisi blok pertempuran skematis",
@@ -1167,44 +938,6 @@
    ],
    "panel": "still",
    "caption": "Adrianople, 1205 — Louis will not leave",
-   "shields": [
-    [
-     "Louis of Blois",
-     26.44,
-     41.7,
-     [
-      [
-       34,
-       74,
-       168
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
-    ],
-    [
-     "Baldwin",
-     26.36,
-     41.62,
-     [
-      [
-       168,
-       40,
-       40
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
-    ]
-   ],
    "war": {
     "site": {
      "name": "Adrianople",
@@ -1632,44 +1365,6 @@
    ],
    "panel": "still",
    "caption": "1205 — Baldwin taken alive",
-   "shields": [
-    [
-     "Baldwin",
-     26.44,
-     41.64,
-     [
-      [
-       168,
-       40,
-       40
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
-    ],
-    [
-     "Kaloyan",
-     26.38,
-     41.75,
-     [
-      [
-       60,
-       140,
-       70
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "lion"
-    ]
-   ],
    "war": {
     "site": {
      "name": "Adrianople",
@@ -1820,26 +1515,6 @@
     ]
    ],
    "movement": true,
-   "shields": [
-    [
-     "Baldwin",
-     26.9,
-     42.55,
-     [
-      [
-       168,
-       40,
-       40
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
-    ]
-   ],
    "catatan": "belum pasti: trase persis perjalanan tawanan Baldwin ke Tarnovo tidak diketahui; rute lewat koridor Shipka"
   },
   {
@@ -1997,26 +1672,6 @@
    ],
    "panel": "still",
    "caption": "September 1207 — Boniface ambushed",
-   "shields": [
-    [
-     "Boniface",
-     22.2,
-     39.95,
-     [
-      [
-       190,
-       90,
-       60
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
-    ]
-   ],
    "catatan": "belum pasti: lokasi persis penyergapan Boniface tidak ditandai; pin hanya Thessalonica"
   },
   {
@@ -2094,62 +1749,6 @@
     ]
    ],
    "movement": true,
-   "shields": [
-    [
-     "Baldwin",
-     28.2,
-     40.45,
-     [
-      [
-       168,
-       40,
-       40
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
-    ],
-    [
-     "Dandolo",
-     29.35,
-     41.55,
-     [
-      [
-       190,
-       84,
-       44
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "lion"
-    ],
-    [
-     "Boniface",
-     22.2,
-     39.95,
-     [
-      [
-       190,
-       90,
-       60
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
-    ]
-   ],
    "catatan": "belum pasti: trase persis pengiriman kepala Boniface ke Kaloyan tidak diketahui"
   },
   {

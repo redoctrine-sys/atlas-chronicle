@@ -135,44 +135,6 @@
      "r"
     ]
    ],
-   "shields": [
-    [
-     "Raymond of Toulouse",
-     3.2,
-     44.6,
-     [
-      [
-       156,
-       48,
-       84
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
-    ],
-    [
-     "Innocent III",
-     5.5,
-     42.8,
-     [
-      [
-       214,
-       178,
-       84
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
-    ]
-   ],
    "grey": []
   },
   {
@@ -210,26 +172,6 @@
       84
      ],
      "r"
-    ]
-   ],
-   "shields": [
-    [
-     "Pierre de Castelnau",
-     5.8,
-     44.6,
-     [
-      [
-       214,
-       178,
-       84
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
     ]
    ],
    "grey": []
@@ -382,26 +324,6 @@
      "r"
     ]
    ],
-   "shields": [
-    [
-     "Raymond of Toulouse",
-     5.8,
-     44.6,
-     [
-      [
-       156,
-       48,
-       84
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
-    ]
-   ],
    "grey": []
   },
   {
@@ -449,44 +371,6 @@
       84
      ],
      "l"
-    ]
-   ],
-   "shields": [
-    [
-     "Raymond Roger Trencavel",
-     1.2,
-     42.6,
-     [
-      [
-       70,
-       120,
-       170
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
-    ],
-    [
-     "Arnaud Amaury",
-     5.2,
-     44.8,
-     [
-      [
-       214,
-       178,
-       84
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
     ]
    ],
    "route": [
@@ -540,26 +424,6 @@
      "r"
     ]
    ],
-   "shields": [
-    [
-     "Bishop of Beziers",
-     4.6,
-     44.2,
-     [
-      [
-       214,
-       178,
-       84
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
-    ]
-   ],
    "catatan": "belum pasti: nama 'Trencavel lordship' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; nama 'Albigensian crusade host' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya",
    "grey": []
   },
@@ -585,26 +449,6 @@
       170
      ],
      "r"
-    ]
-   ],
-   "shields": [
-    [
-     "Arnaud Amaury",
-     5,
-     44.3,
-     [
-      [
-       214,
-       178,
-       84
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
     ]
    ],
    "route": [
@@ -686,26 +530,6 @@
       168
      ],
      "r"
-    ]
-   ],
-   "shields": [
-    [
-     "Arnaud Amaury",
-     5,
-     44.3,
-     [
-      [
-       214,
-       178,
-       84
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
     ]
    ],
    "card": "kill-them-all",
@@ -810,26 +634,6 @@
       84
      ],
      "l"
-    ]
-   ],
-   "shields": [
-    [
-     "Raymond of Toulouse",
-     0.2,
-     44.7,
-     [
-      [
-       156,
-       48,
-       84
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
     ]
    ],
    "catatan": "belum pasti: nama 'Trencavel lordship' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya"

@@ -188,26 +188,6 @@
      ]
     ]
    ],
-   "shields": [
-    [
-     "Muhammad of Khwarezm",
-     63.5,
-     41.5,
-     [
-      [
-       146,
-       62,
-       118
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
-    ]
-   ],
    "movement": true
   },
   {
@@ -292,27 +272,7 @@
     ]
    ],
    "panel": "still",
-   "caption": "Samarkand, 1210 — hailed as a second Alexander",
-   "shields": [
-    [
-     "Muhammad of Khwarezm",
-     65.2,
-     40.9,
-     [
-      [
-       146,
-       62,
-       118
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
-    ]
-   ]
+   "caption": "Samarkand, 1210 — hailed as a second Alexander"
   },
   {
    "kode": "B18-06",
@@ -350,27 +310,7 @@
     ]
    ],
    "panel": "still",
-   "caption": "Samarkand — Uthman marries Khan-Sultan",
-   "shields": [
-    [
-     "Uthman",
-     68.3,
-     40.6,
-     [
-      [
-       146,
-       62,
-       118
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
-    ]
-   ]
+   "caption": "Samarkand — Uthman marries Khan-Sultan"
   },
   {
    "kode": "B18-07",
@@ -397,26 +337,6 @@
     ]
    ],
    "hatch": "samarkand-revolt",
-   "shields": [
-    [
-     "Uthman",
-     68.0,
-     40.3,
-     [
-      [
-       146,
-       62,
-       118
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
-    ]
-   ],
    "legend": [
     "Hatching = disputed / contested"
    ]
@@ -448,44 +368,6 @@
    "panel": "still",
    "caption": "Samarkand, 1212 — sword and burial shroud",
    "siege": true,
-   "shields": [
-    [
-     "Uthman",
-     67.9,
-     40.2,
-     [
-      [
-       146,
-       62,
-       118
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
-    ],
-    [
-     "Muhammad of Khwarezm",
-     64.6,
-     40.4,
-     [
-      [
-       146,
-       62,
-       118
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
-    ]
-   ],
    "siege_at": [
     66.95,
     39.65
@@ -516,27 +398,7 @@
     ]
    ],
    "panel": "still",
-   "caption": "Samarkand, 1212 — Uthman executed",
-   "shields": [
-    [
-     "Khan-Sultan",
-     67.9,
-     40.2,
-     [
-      [
-       146,
-       62,
-       118
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
-    ]
-   ]
+   "caption": "Samarkand, 1212 — Uthman executed"
   },
   {
    "kode": "B18-10",
@@ -599,45 +461,7 @@
     ]
    ],
    "panel": "still",
-   "caption": "Samarkand — Terken Khatun keeps her own court",
-   "shields": [
-    [
-     "Terken Khatun",
-     68.2,
-     40.5,
-     [
-      [
-       146,
-       62,
-       118
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
-    ],
-    [
-     "Muhammad of Khwarezm",
-     63.8,
-     40.6,
-     [
-      [
-       146,
-       62,
-       118
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
-    ]
-   ]
+   "caption": "Samarkand — Terken Khatun keeps her own court"
   },
   {
    "kode": "B18-12",
@@ -845,45 +669,7 @@
     ]
    ],
    "panel": "still",
-   "caption": "1218 — one envoy killed, two sent back shaved",
-   "shields": [
-    [
-     "Genghis Khan",
-     72.5,
-     44.5,
-     [
-      [
-       140,
-       32,
-       44
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "sun"
-    ],
-    [
-     "Muhammad of Khwarezm",
-     63.5,
-     40.5,
-     [
-      [
-       146,
-       62,
-       118
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
-    ]
-   ]
+   "caption": "1218 — one envoy killed, two sent back shaved"
   },
   {
    "kode": "B18-16",

@@ -154,24 +154,6 @@
      "star"
     ],
     [
-     "Tatar",
-     115.0,
-     49.2,
-     [
-      [
-       180,
-       84,
-       40
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "star"
-    ],
-    [
      "Toghrul",
      104.0,
      46.6,
@@ -188,46 +170,10 @@
       ]
      ],
      "cross"
-    ],
-    [
-     "Naiman",
-     93.5,
-     46.3,
-     [
-      [
-       132,
-       92,
-       156
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "moon"
-    ],
-    [
-     "Merkit",
-     105.0,
-     50.7,
-     [
-      [
-       196,
-       160,
-       64
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "sun"
     ]
    ],
    "legend": [
-    "Shield = ruler / leader",
+    "Shield = army",
     "Arrow = raid"
    ],
    "catatan": "belum pasti: suku stepa (Mongol/Tatar/Kereit/Naiman/Merkit) tidak ada padanan polity Cliopatria; nama jelas dipakai, batas wilayah suku perkiraan; panah razia skematik antar-suku, bukan rute pasti"
@@ -396,44 +342,6 @@
    ],
    "card": "christian-tribe",
    "caption": "Kereit: a Christian tribe of the steppe",
-   "shields": [
-    [
-     "Toghrul",
-     104.2,
-     46.6,
-     [
-      [
-       92,
-       146,
-       88
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
-    ],
-    [
-     "Temujin",
-     110.5,
-     47.2,
-     [
-      [
-       140,
-       32,
-       44
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "star"
-    ]
-   ],
    "catatan": "belum pasti: suku stepa (Mongol/Tatar/Kereit/Naiman/Merkit) tidak ada padanan polity Cliopatria; nama jelas dipakai, batas wilayah suku perkiraan"
   },
   {
@@ -474,44 +382,6 @@
    ],
    "panel": "still",
    "caption": "A bride refused: rivals, 1203",
-   "shields": [
-    [
-     "Senggum",
-     104.2,
-     46.6,
-     [
-      [
-       92,
-       146,
-       88
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
-    ],
-    [
-     "Temujin",
-     110.5,
-     47.2,
-     [
-      [
-       140,
-       32,
-       44
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "star"
-    ]
-   ],
    "catatan": "belum pasti: suku stepa (Mongol/Tatar/Kereit/Naiman/Merkit) tidak ada padanan polity Cliopatria; nama jelas dipakai, batas wilayah suku perkiraan"
   },
   {
@@ -541,26 +411,6 @@
    ],
    "panel": "still",
    "caption": "The betrothal feast was a trap",
-   "shields": [
-    [
-     "Toghrul",
-     104.2,
-     46.6,
-     [
-      [
-       92,
-       146,
-       88
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
-    ]
-   ],
    "catatan": "belum pasti: suku stepa (Mongol/Tatar/Kereit/Naiman/Merkit) tidak ada padanan polity Cliopatria; nama jelas dipakai, batas wilayah suku perkiraan"
   },
   {

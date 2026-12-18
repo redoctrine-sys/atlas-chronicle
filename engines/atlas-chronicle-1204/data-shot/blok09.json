@@ -64,7 +64,6 @@
    ],
    "legend": [
     "Territory wash = ruler",
-    "Shield = ruler / leader",
     "City pin = named place"
    ],
    "world": true
@@ -179,44 +178,6 @@
      ],
      "l"
     ]
-   ],
-   "shields": [
-    [
-     "David Komnenos",
-     38.7,
-     41.8,
-     [
-      [
-       44,
-       96,
-       160
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "eagle"
-    ],
-    [
-     "Alexios Komnenos",
-     40.8,
-     41.8,
-     [
-      [
-       44,
-       96,
-       160
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "eagle"
-    ]
    ]
   },
   {
@@ -253,26 +214,6 @@
       160
      ],
      "l"
-    ]
-   ],
-   "shields": [
-    [
-     "Tamar of Georgia",
-     44.2,
-     42.6,
-     [
-      [
-       164,
-       40,
-       64
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
     ]
    ]
   },
@@ -417,26 +358,6 @@
      ],
      "r"
     ]
-   ],
-   "shields": [
-    [
-     "Tamar of Georgia",
-     44.1,
-     42.7,
-     [
-      [
-       164,
-       40,
-       64
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
-    ]
    ]
   },
   {
@@ -505,42 +426,6 @@
       ]
      ],
      "cross"
-    ],
-    [
-     "Mongols",
-     47.5,
-     44.8,
-     [
-      [
-       140,
-       32,
-       44
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "sun"
-    ],
-    [
-     "Khwarezmians",
-     47.5,
-     38.8,
-     [
-      [
-       146,
-       62,
-       118
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
     ]
    ],
    "catatan": "belum pasti: panah masa depan Khwarezm (1225) belum terwakili karena format route tunggal; hanya panah Mongol digambar, berhenti di perbatasan Georgia"

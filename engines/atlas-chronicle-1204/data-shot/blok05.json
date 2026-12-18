@@ -49,47 +49,8 @@
    ],
    "panel": "still",
    "caption": "Ghiyath the elder, Muhammad the younger",
-   "shields": [
-    [
-     "Ghiyath",
-     60.5,
-     36.2,
-     [
-      [
-       150,
-       98,
-       58
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
-    ],
-    [
-     "Muhammad",
-     74.0,
-     31.0,
-     [
-      [
-       150,
-       98,
-       58
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
-    ]
-   ],
    "legend": [
     "Territory wash = ruler",
-    "Shield = ruler / leader",
     "City pin = named place"
    ],
    "catatan": "belum pasti: titik GHOR perkiraan wilayah Ghor/Firozkoh, ibu kota persis tidak pasti"
@@ -186,45 +147,7 @@
     ]
    ],
    "card": "two-halves",
-   "caption": "Ghiyath held the west; Muhammad pushed east",
-   "shields": [
-    [
-     "Ghiyath",
-     60.5,
-     36.2,
-     [
-      [
-       150,
-       98,
-       58
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
-    ],
-    [
-     "Muhammad",
-     74.0,
-     31.0,
-     [
-      [
-       150,
-       98,
-       58
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
-    ]
-   ]
+   "caption": "Ghiyath held the west; Muhammad pushed east"
   },
   {
    "kode": "B5-04",
@@ -371,27 +294,7 @@
     ]
    ],
    "card": "slave-generals",
-   "caption": "Turkish slave generals held the cities",
-   "shields": [
-    [
-     "Aibak",
-     75.4,
-     30.2,
-     [
-      [
-       150,
-       98,
-       58
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
-    ]
-   ]
+   "caption": "Turkish slave generals held the cities"
   },
   {
    "kode": "B5-06",
@@ -429,26 +332,6 @@
     ]
    ],
    "caption": "1203: Ghiyath dies at Herat",
-   "shields": [
-    [
-     "Muhammad",
-     63.8,
-     32.6,
-     [
-      [
-       150,
-       98,
-       58
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
-    ]
-   ],
    "catatan": "belum pasti: titik GHOR perkiraan wilayah Ghor/Firozkoh"
   },
   {
@@ -487,27 +370,7 @@
     ]
    ],
    "card": "never-one-empire",
-   "caption": "One ruler, never one empire — and no son",
-   "shields": [
-    [
-     "Muhammad",
-     70.0,
-     35.8,
-     [
-      [
-       150,
-       98,
-       58
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
-    ]
-   ]
+   "caption": "One ruler, never one empire — and no son"
   },
   {
    "kode": "B5-08",
@@ -557,26 +420,6 @@
    ],
    "panel": "still",
    "caption": "1206: Muhammad assassinated",
-   "shields": [
-    [
-     "Muhammad",
-     72.0,
-     33.8,
-     [
-      [
-       150,
-       98,
-       58
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
-    ]
-   ],
    "route": [
     "return",
     [
@@ -750,80 +593,6 @@
    ],
    "card": "each-general",
    "caption": "Each general kept what he held",
-   "shields": [
-    [
-     "Aibak",
-     75.6,
-     27.2,
-     [
-      [
-       160,
-       60,
-       44
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
-    ],
-    [
-     "Yildiz",
-     67.0,
-     35.2,
-     [
-      [
-       120,
-       90,
-       50
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
-    ],
-    [
-     "Qabacha",
-     69.8,
-     28.6,
-     [
-      [
-       70,
-       140,
-       100
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
-    ],
-    [
-     "Khalji",
-     86.2,
-     26.6,
-     [
-      [
-       90,
-       110,
-       170
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "star"
-    ]
-   ],
    "catatan": "belum pasti: negara penerus Ghurid di India tidak ada padanan polity Cliopatria; nama jelas dipakai; titik BENGAL di Gaur/Lakhnauti perkiraan ibu kota Khalji"
   },
   {
@@ -866,26 +635,6 @@
    ],
    "panel": "still",
    "caption": "1206: Slave Dynasty, Delhi",
-   "shields": [
-    [
-     "Aibak",
-     75.8,
-     30.4,
-     [
-      [
-       160,
-       60,
-       44
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
-    ]
-   ],
    "catatan": "belum pasti: negara penerus Ghurid di India tidak ada padanan polity Cliopatria; nama jelas dipakai"
   },
   {
@@ -931,8 +680,8 @@
    "shields": [
     [
      "Delhi Sultanate",
-     80.5,
-     30.8,
+     77.21,
+     28.61,
      [
       [
        36,

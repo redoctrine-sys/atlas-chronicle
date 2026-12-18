@@ -56,8 +56,8 @@
    "shields": [
     [
      "Venice",
-     13.4,
-     46.3,
+     12.34,
+     45.44,
      [
       [
        190,
@@ -74,8 +74,8 @@
     ],
     [
      "Byzantium",
-     27.2,
-     42.3,
+     28.97,
+     41.01,
      [
       [
        122,
@@ -166,7 +166,7 @@
    ],
    "legend": [
     "Territory wash = ruler",
-    "Shield = ruler / leader",
+    "Shield = state (capital)",
     "Arrow = sea route"
    ],
    "catatan": "belum pasti: shot gabungan dunia (stepa) ke region Zara; cam = keadaan akhir Zara, Temujin hanya act awal di luar frame; rute utusan digambar dari Konstantinopel menyusuri laut, jalur historis utusan Alexios/Philip tidak pasti",
@@ -210,27 +210,7 @@
     ]
    ],
    "panel": "still",
-   "caption": "Isaac II: deposed and blinded, 1195",
-   "shields": [
-    [
-     "Alexios",
-     27.0,
-     42.4,
-     [
-      [
-       122,
-       52,
-       132
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "eagle"
-    ]
-   ]
+   "caption": "Isaac II: deposed and blinded, 1195"
   },
   {
    "kode": "B3-03",
@@ -322,27 +302,7 @@
      "r"
     ]
    ],
-   "caption": "In return: his father's throne",
-   "shields": [
-    [
-     "Alexios",
-     27.0,
-     42.4,
-     [
-      [
-       122,
-       52,
-       132
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "eagle"
-    ]
-   ]
+   "caption": "In return: his father's throne"
   },
   {
    "kode": "B3-05",
@@ -448,27 +408,9 @@
    "caption": "Zara forgiven. Venice still excommunicated.",
    "shields": [
     [
-     "Innocent III",
-     11.2,
-     42.8,
-     [
-      [
-       214,
-       178,
-       84
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
-    ],
-    [
      "Venice",
-     13.6,
-     46.3,
+     12.34,
+     45.44,
      [
       [
        190,
@@ -529,8 +471,8 @@
    "shields": [
     [
      "Venice",
-     16.2,
-     45.0,
+     12.34,
+     45.44,
      [
       [
        190,

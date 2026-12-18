@@ -150,26 +150,6 @@
      ],
      "r"
     ]
-   ],
-   "shields": [
-    [
-     "Ala al-Din Muhammad",
-     60.6,
-     43.3,
-     [
-      [
-       146,
-       62,
-       118
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
-    ]
    ]
   },
   {
@@ -221,26 +201,6 @@
     ]
    ],
    "card": "tribute",
-   "shields": [
-    [
-     "Ala al-Din Muhammad",
-     60.6,
-     43.3,
-     [
-      [
-       146,
-       62,
-       118
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
-    ]
-   ],
    "legend": [
     "Arrow = tribute route"
    ],
@@ -490,26 +450,6 @@
       118
      ],
      "l"
-    ]
-   ],
-   "shields": [
-    [
-     "Muhammad",
-     64.4,
-     36.25,
-     [
-      [
-       38,
-       102,
-       96
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
     ]
    ],
    "catatan": "belum pasti: posisi persis benteng tempat sultan berlindung perkiraan di sekitar Andkhud modern"
@@ -841,27 +781,7 @@
     ]
    ],
    "panel": "still",
-   "caption": "Qutb al-Din Aibak — sold as a child",
-   "shields": [
-    [
-     "Aibak",
-     76.0,
-     30.3,
-     [
-      [
-       36,
-       124,
-       84
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
-    ]
-   ]
+   "caption": "Qutb al-Din Aibak — sold as a child"
   },
   {
    "kode": "B13-12",
@@ -907,26 +827,6 @@
       84
      ],
      "l"
-    ]
-   ],
-   "shields": [
-    [
-     "Aibak",
-     73.2,
-     32.6,
-     [
-      [
-       36,
-       124,
-       84
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
     ]
    ]
   },
@@ -1036,27 +936,7 @@
     ]
    ],
    "panel": "still",
-   "caption": "Delhi — mosque and victory tower",
-   "shields": [
-    [
-     "Aibak",
-     76.0,
-     30.0,
-     [
-      [
-       36,
-       124,
-       84
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
-    ]
-   ]
+   "caption": "Delhi — mosque and victory tower"
   },
   {
    "kode": "B13-15",

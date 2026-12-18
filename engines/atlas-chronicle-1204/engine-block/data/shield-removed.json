@@ -1,0 +1,2111 @@
+{
+ "stats": {
+  "total": 378,
+  "dicabut": 213,
+  "jadi_negara": 18,
+  "jadi_pasukan": 147,
+  "tetap_pasukan_asli": 0
+ },
+ "shots": [
+  {
+   "shot": "B1-07",
+   "dicabut": [
+    "al-Adil"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "In Egypt, in 1200, the brother won. Al-Adil took the throne, deposing the young sultan, al-Mansur, a boy."
+  },
+  {
+   "shot": "B1-11",
+   "dicabut": [
+    "Boniface"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "Weeks later, Thibaut was dead. Boniface of Montferrat, an Italian marquis, was chosen to lead in his place. Venice spent"
+  },
+  {
+   "shot": "B1-15",
+   "dicabut": [
+    "Hungary"
+   ],
+   "alasan": [
+    "negara tanpa ibu kota pasti/di luar bingkai"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "Zara was a Christian city that had rebelled against Venice. The crusade's leaders accepted."
+  },
+  {
+   "shot": "B2-02",
+   "dicabut": [
+    "Tatar",
+    "Naiman",
+    "Merkit"
+   ],
+   "alasan": [
+    "negara tanpa ibu kota pasti/di luar bingkai",
+    "negara tanpa ibu kota pasti/di luar bingkai",
+    "negara tanpa ibu kota pasti/di luar bingkai"
+   ],
+   "tersisa": [
+    "Temujin",
+    "Toghrul"
+   ],
+   "panel": null,
+   "still_file": null,
+   "vo": "The steppe was not one country. It was tribes, each with its own khan, raiding each other for horses, women, and revenge"
+  },
+  {
+   "shot": "B2-05",
+   "dicabut": [
+    "Toghrul",
+    "Temujin"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "But the steppe still had many khans. The greatest near him were the Kereit, a Christian tribe of the steppe. Their khan,"
+  },
+  {
+   "shot": "B2-06",
+   "dicabut": [
+    "Senggum",
+    "Temujin"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-baru/still-B2-06-penolakan-nikah-kereit.png",
+   "vo": "The break came over a marriage. Temujin asked for a Kereit bride for his eldest son, Jochi, but the khan's son, Senggum,"
+  },
+  {
+   "shot": "B2-07",
+   "dicabut": [
+    "Toghrul"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "still-paket-a-20261214/still-P01-pesta-pertunangan-kereit.png",
+   "vo": "Then, a Mongol chronicle says, the Kereit invited Temujin to the betrothal feast after all. It was a trap, but he was wa"
+  },
+  {
+   "shot": "B3-02",
+   "dicabut": [
+    "Alexios"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-baru-blok03/media-generation-still-b3-02-s3-2-isaac-dibutak-0-0b9fbbed-aafd-4346-bc24-b6b6b4ec5c2c.webp",
+   "vo": "It came from Alexios Angelos. His father, Isaac, had been emperor of Constantinople, until eight years before, when Isaa"
+  },
+  {
+   "shot": "B3-04",
+   "dicabut": [
+    "Alexios"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "In return, the crusade would put him on his father's throne."
+  },
+  {
+   "shot": "B3-06",
+   "dicabut": [
+    "Innocent III"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [
+    "Venice"
+   ],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-baru-blok03/media-generation-still-b3-06-s3-3-surat-pengamp-0-dd1f17fe-6b25-4701-ac88-7c2a979f19c1.webp",
+   "vo": "That spring, the pope forgave the crusaders for Zara, but Venice remained excommunicated."
+  },
+  {
+   "shot": "B4-02",
+   "dicabut": [
+    "Tamar"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": null,
+   "vo": "The turmoil was over the throne, where Tamar held her father's crown while her nobles resisted a woman on it."
+  },
+  {
+   "shot": "B4-03",
+   "dicabut": [
+    "George III",
+    "Tamar"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-baru-blok04/media-generation-still-b4-03-penobatan-tamar-0-60487cf6-a160-4ffe-8e84-6ce8b62ef86d.png",
+   "vo": "Her father, George III, had named her his heir and crowned her beside him, so no one could call her claim an accident. W"
+  },
+  {
+   "shot": "B4-04",
+   "dicabut": [
+    "Yuri",
+    "Tamar"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-baru-blok04/media-generation-still-b4-04-pernikahan-yuri-v2-0-c67ed713-74a8-4b2d-9551-a3cec02db3e1.webp",
+   "vo": "The nobles tried to rule through her. They forced a husband on her, Yuri, a prince from Rus', expecting the crown to pas"
+  },
+  {
+   "shot": "B4-05",
+   "dicabut": [
+    "Tamar"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "The marriage failed. Tamar divorced Yuri and expelled him from the country."
+  },
+  {
+   "shot": "B4-11",
+   "dicabut": [
+    "Tamar"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-baru-blok04/media-generation-still-b4-11-utusan-dijatuhkan-0-7de9fd7f-72b6-4b05-b6a9-52e75d71b6a4.png",
+   "vo": "His message was simple. Take his faith, and be his wife. Refuse, and he would take her as a concubine. Another of her ge"
+  },
+  {
+   "shot": "B4-13",
+   "dicabut": [
+    "Tamar"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "After Basiani, Kars followed. The victory secured Georgia's southern border, and Tamar held the greatest influence in th"
+  },
+  {
+   "shot": "B5-01",
+   "dicabut": [
+    "Ghiyath",
+    "Muhammad"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-blok05/still-b5-01-dua-bersaudara-ghor.png",
+   "vo": "Far to the east, in what is now Afghanistan and northern India, two brothers from the Ghurid dynasty ruled together: Ghi"
+  },
+  {
+   "shot": "B5-03",
+   "dicabut": [
+    "Ghiyath",
+    "Muhammad"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "Ghiyath held Herat and part of Khorasan in eastern Persia. Muhammad pushed into northern India, kingdom by kingdom."
+  },
+  {
+   "shot": "B5-05",
+   "dicabut": [
+    "Aibak"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "Most of these cities were then controlled by Turkish slaves whom Muhammad had raised as his generals."
+  },
+  {
+   "shot": "B5-06",
+   "dicabut": [
+    "Muhammad"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "Everything changed in 1203, when Ghiyath, the elder brother, died at Herat, leaving Muhammad as sole ruler."
+  },
+  {
+   "shot": "B5-07",
+   "dicabut": [
+    "Muhammad"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "One man now ruled from northern India to Persia. But it was never one empire, and Muhammad had no son to succeed him."
+  },
+  {
+   "shot": "B5-08",
+   "dicabut": [
+    "Muhammad"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-blok05/still-b5-08-pembunuhan-muhammad.png",
+   "vo": "Soon, in 1206, Muhammad was assassinated on his way home from India. The two brothers who built the empire, and held it "
+  },
+  {
+   "shot": "B5-10",
+   "dicabut": [
+    "Aibak",
+    "Yildiz",
+    "Qabacha",
+    "Khalji"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan",
+    "negara tanpa ibu kota pasti/di luar bingkai"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "Each general kept what he held: Qutb al-Din Aibak held Delhi and Lahore, Taj al-Din Yildiz took Ghazni, Nasir al-Din Qab"
+  },
+  {
+   "shot": "B5-11",
+   "dicabut": [
+    "Aibak"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-blok05/still-b5-11-delhi-aibak-qutb.png",
+   "vo": "Of them all, Aibak would found the Slave Dynasty in Delhi, the beginning of the Delhi Sultanate, the first great Muslim "
+  },
+  {
+   "shot": "B6-02",
+   "dicabut": [
+    "Alexios III",
+    "Dandolo"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-baru-blok06/S6-01-B6-02-alexios-geladak.png",
+   "vo": "He had promised the crusaders a fortune for his father's throne. His uncle, the man who had blinded his father, still sa"
+  },
+  {
+   "shot": "B6-05",
+   "dicabut": [
+    "Dandolo"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "still-v3192-baru/still-08-dandolo-haluan.png",
+   "vo": "Dandolo, the blind doge, stood at the bow of his galley, and ordered his men to put him ashore. When the other Venetians"
+  },
+  {
+   "shot": "B6-06",
+   "dicabut": [
+    "Alexios III"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "The city held. But that night, the uncle took gold and jewels, and fled."
+  },
+  {
+   "shot": "B6-07",
+   "dicabut": [
+    "Isaac II"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-baru-blok06/S6-03-B6-07-isaac-takhta.png",
+   "vo": "Palace officials freed Isaac, and put him back on the throne. The crusaders sent envoys to ask if he would honour his so"
+  },
+  {
+   "shot": "B6-08",
+   "dicabut": [
+    "Isaac II",
+    "Alexios IV"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-baru-blok06/S6-04-B6-08-penobatan.png",
+   "vo": "In August, Alexios was crowned beside his father. Now the promise came due. Two hundred thousand silver marks."
+  },
+  {
+   "shot": "B6-09",
+   "dicabut": [
+    "Alexios IV"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "still-paket-a-20261214/still-PB03-ikon-dilebur.png",
+   "vo": "The treasury could not cover it, so Alexios turned to the churches. Icons were hacked apart for their metal, and the hol"
+  },
+  {
+   "shot": "B7-02",
+   "dicabut": [
+    "John"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "His brother John took the crown of England, and with it, Normandy and Anjou."
+  },
+  {
+   "shot": "B7-03",
+   "dicabut": [
+    "Philip",
+    "John"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "For those French lands, John was a vassal. His lord was Philip, king of France, who ruled far less land, and wanted more"
+  },
+  {
+   "shot": "B7-05",
+   "dicabut": [
+    "Philip"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-baru-blok07/media-generation-still-b7-05-ingeborg-biara-0-c9eb4848-2271-4503-a5aa-abcc79fe2f9e.webp",
+   "vo": "But Philip had trouble at home. He had thrown out his Danish queen, Ingeborg, and married another woman."
+  },
+  {
+   "shot": "B7-07",
+   "dicabut": [
+    "John",
+    "Philip"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "That May, the two kings made peace. Philip dropped Arthur. John paid twenty thousand marks, and gave his niece Blanche t"
+  },
+  {
+   "shot": "B7-08",
+   "dicabut": [
+    "Louis & Blanche"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-baru-blok07/media-generation-still-b7-08-nikah-louis-blanch-0-99a7910b-75c8-4b7a-a60f-82f594351e6d.webp",
+   "vo": "But with France's churches closed, the wedding was held on John's land."
+  },
+  {
+   "shot": "B7-09",
+   "dicabut": [
+    "Philip"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "By September, Philip had given way, and the churches reopened."
+  },
+  {
+   "shot": "B7-10",
+   "dicabut": [
+    "John",
+    "Philip"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-baru-blok07/media-generation-still-b7-10-isabella-angouleme-0-dc323023-3213-4b22-af69-129c0f1d2087.webp",
+   "vo": "By then, John had handed him a new excuse. He had married Isabella of Angoulême, already promised to one of his own lord"
+  },
+  {
+   "shot": "B7-11",
+   "dicabut": [
+    "Philip",
+    "John"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "The lord's family appealed to Philip. Philip summoned John. John did not come."
+  },
+  {
+   "shot": "B7-14",
+   "dicabut": [
+    "Philip"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "In April, Arthur vanished. One chronicle says John killed him with his own hand. Arthur's people, the Bretons, rose, and"
+  },
+  {
+   "shot": "B7-15",
+   "dicabut": [
+    "Philip"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "Innocent ordered the kings to make peace. Philip answered that a quarrel with his vassal was no business of the pope. Ov"
+  },
+  {
+   "shot": "B7-18",
+   "dicabut": [
+    "Philip"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "The first groups were let through. Then Philip forbade it. The last group was driven back, and found the castle gate shu"
+  },
+  {
+   "shot": "B8-02",
+   "dicabut": [
+    "Mourtzouphlos"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "The courtier was nicknamed Mourtzouphlos, for his heavy eyebrows. On the eighth of February, he had young Alexios murder"
+  },
+  {
+   "shot": "B8-03",
+   "dicabut": [
+    "Dandolo"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [
+    "Crusaders"
+   ],
+   "panel": null,
+   "still_file": null,
+   "vo": "With young Alexios dead, no one would pay what he had promised. The crusaders were far from home. So they decided to tak"
+  },
+  {
+   "shot": "B8-11",
+   "dicabut": [
+    "Mourtzouphlos"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "That night, Mourtzouphlos fled, the second emperor to run from the crusaders, after young Alexios's uncle. On the thirte"
+  },
+  {
+   "shot": "B8-18",
+   "dicabut": [
+    "Baldwin of Flanders",
+    "Boniface",
+    "Dandolo"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "Now the conquerors needed an emperor of their own. Boniface had led the crusade, and was expected to take the crown. But"
+  },
+  {
+   "shot": "B8-19",
+   "dicabut": [
+    "Mourtzouphlos"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "Meanwhile, Mourtzouphlos reached the camp of young Alexios's uncle, the first emperor who had fled, and married his daug"
+  },
+  {
+   "shot": "B8-20",
+   "dicabut": [
+    "Alexios III",
+    "Mourtzouphlos"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "Then the uncle had Mourtzouphlos blinded, as he had once blinded his own brother, Isaac."
+  },
+  {
+   "shot": "B8-23",
+   "dicabut": [
+    "Theodore Laskaris"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-baru-blok08/media-generation-still-b8-23-laskaris-nicaea-0-62d77362-58c2-42be-9d18-d5940a6abd4f.png",
+   "vo": "There, in 1205, Theodore Laskaris, a Greek noble who had fled Constantinople, took the title of emperor."
+  },
+  {
+   "shot": "B9-03",
+   "dicabut": [
+    "David Komnenos",
+    "Alexios Komnenos"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "The brothers were David Komnenos and another Alexios, grandsons of an earlier emperor of Constantinople."
+  },
+  {
+   "shot": "B9-04",
+   "dicabut": [
+    "Tamar of Georgia"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "They were Tamar's relatives. By 1204, they were at her court."
+  },
+  {
+   "shot": "B9-07",
+   "dicabut": [
+    "Tamar of Georgia"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "Tamar died around 1213, though the year is disputed. She had built her kingdom up, not lost it."
+  },
+  {
+   "shot": "B9-08",
+   "dicabut": [
+    "Mongols",
+    "Khwarezmians"
+   ],
+   "alasan": [
+    "negara tanpa ibu kota pasti/di luar bingkai",
+    "negara tanpa ibu kota pasti/di luar bingkai"
+   ],
+   "tersisa": [
+    "George IV Lasha"
+   ],
+   "panel": null,
+   "still_file": null,
+   "vo": "Her son, George the Fourth, called Lasha, succeeded her. Within a generation, Mongol and Khwarezmian armies would break "
+  },
+  {
+   "shot": "B10-01",
+   "dicabut": [
+    "John",
+    "Philip"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "Back in the west, in the spring of 1204, a second empire was breaking. Philip, king of France, was taking it from John."
+  },
+  {
+   "shot": "B10-06",
+   "dicabut": [
+    "Eleanor"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "still-v3192-baru/still-14-eleanor.png",
+   "vo": "That April, the month Constantinople fell, John's mother, Eleanor of Aquitaine, died. She had held his southern lands fo"
+  },
+  {
+   "shot": "B10-07",
+   "dicabut": [
+    "John",
+    "Philip"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "Without her, John began to lose Poitou, part of her own inheritance. The empire his parents built was coming apart at bo"
+  },
+  {
+   "shot": "B10-08",
+   "dicabut": [
+    "Philip"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "In June, Rouen surrendered. Normandy now belonged to the king of France, cut off from England."
+  },
+  {
+   "shot": "B10-10",
+   "dicabut": [
+    "Philip"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "The king of a small land around Paris was becoming king of France in fact, not only in name."
+  },
+  {
+   "shot": "B10-14",
+   "dicabut": [
+    "John"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "So John Lackland came home, and made England pay for the land he had lost."
+  },
+  {
+   "shot": "B10-15",
+   "dicabut": [
+    "John"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "still-v3192-baru/still-15-pajak-john.png",
+   "vo": "He squeezed his barons with heavy fees to inherit, and fines for everything. In his whole reign, he demanded shield-mone"
+  },
+  {
+   "shot": "B11-01",
+   "dicabut": [
+    "Baldwin",
+    "Kaloyan"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "Now we go back to Constantinople. Its new emperor, Baldwin of Flanders, already had one enemy he did not need."
+  },
+  {
+   "shot": "B11-02",
+   "dicabut": [
+    "Kaloyan",
+    "Baldwin"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-baru-blok11/media-generation-still-b11-02-utusan-kaloyan-di-0-bd643202-338e-45b2-9caf-3d77d5a98757.webp",
+   "vo": "Kaloyan, tsar of the Bulgarians, ruled to the north. He had offered the crusaders an alliance against the Greeks, but th"
+  },
+  {
+   "shot": "B11-03",
+   "dicabut": [
+    "Kaloyan"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-baru-blok11/media-generation-still-b11-03-kaloyan-sandera-0-8be954f8-e9a2-4eb9-a9d2-2fe5235b7ffd.webp",
+   "vo": "Years before, Kaloyan had been held in Constantinople as a hostage, and somehow he got free."
+  },
+  {
+   "shot": "B11-04",
+   "dicabut": [
+    "Baldwin",
+    "Kaloyan"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "Baldwin refused him again, and claimed the lands Kaloyan held. So the man who could have been their ally became their en"
+  },
+  {
+   "shot": "B11-08",
+   "dicabut": [
+    "Baldwin",
+    "Louis of Blois"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "That night, the leaders gave an order. Next time, no one was to leave the line."
+  },
+  {
+   "shot": "B11-09",
+   "dicabut": [
+    "Louis of Blois",
+    "Baldwin",
+    "Kaloyan"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "But when the Cumans came back, Louis of Blois rode after them. Baldwin followed him, and the Cumans turned."
+  },
+  {
+   "shot": "B11-10",
+   "dicabut": [
+    "Louis of Blois",
+    "Baldwin"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-baru-blok11/media-generation-still-b11-10-louis-terluka-0-43e9a8cd-12dd-4ff2-b5c3-96f23a3d9301.webp",
+   "vo": "Louis was wounded twice, and urged to leave the field. He answered that he would never abandon his emperor."
+  },
+  {
+   "shot": "B11-13",
+   "dicabut": [
+    "Baldwin",
+    "Kaloyan"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "still-v3192-baru/still-17-baldwin-ditawan-v2.png",
+   "vo": "Baldwin was taken alive. The emperor was now Kaloyan's prisoner."
+  },
+  {
+   "shot": "B11-14",
+   "dicabut": [
+    "Baldwin"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "He never came home. He died in captivity, and no one knows for certain how."
+  },
+  {
+   "shot": "B11-17",
+   "dicabut": [
+    "Boniface"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "still-v37-baru/v187a-boniface-disergap-v2.jpg",
+   "vo": "Boniface, who had lost the crown to Baldwin, now ruled Thessalonica as king. In September 1207, Bulgarians ambushed and "
+  },
+  {
+   "shot": "B11-18",
+   "dicabut": [
+    "Baldwin",
+    "Dandolo",
+    "Boniface"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "They sent his head to Kaloyan. Baldwin, Dandolo, Boniface. Three great victors of 1204 were gone."
+  },
+  {
+   "shot": "B12-01",
+   "dicabut": [
+    "al-Adil"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "Now we turn south, to Egypt in 1204. This was the land the crusade had set out to strike."
+  },
+  {
+   "shot": "B12-02",
+   "dicabut": [
+    "al-Adil"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-baru-blok12/media-generation-still-b12-02-al-adil-takhta-0-453587ea-04e2-4ed9-ba0f-2b813188529e.webp",
+   "vo": "Its sultan was still al-Adil, Saladin's brother, who had taken the throne from a boy in 1200."
+  },
+  {
+   "shot": "B12-04",
+   "dicabut": [
+    "al-Adil"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "In September 1204, al-Adil made a truce with the Christians of the Holy Land."
+  },
+  {
+   "shot": "B12-07",
+   "dicabut": [
+    "al-Adil"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "For him, it was a small price. The great crusade was no longer coming for his throne."
+  },
+  {
+   "shot": "B12-08",
+   "dicabut": [
+    "al-Adil"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "Egypt still stood. The sultan the crusade had set out to break was now one of its great winners."
+  },
+  {
+   "shot": "B13-02",
+   "dicabut": [
+    "Ala al-Din Muhammad"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "To the north lay Khwarezm, a kingdom in Central Asia. Its ruler, the shah, had inherited the throne from his father, Tek"
+  },
+  {
+   "shot": "B13-03",
+   "dicabut": [
+    "Ala al-Din Muhammad"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "The shah was also named Muhammad, Ala al-Din Muhammad, and he was no less hungry. But he still paid tribute to the Qara "
+  },
+  {
+   "shot": "B13-06",
+   "dicabut": [
+    "Muhammad"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "The sultan fled into a fortress. His enemies broke through its walls, and he was about to be taken."
+  },
+  {
+   "shot": "B13-11",
+   "dicabut": [
+    "Aibak"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-baru-blok13/media-generation-still-b13-11-aibak-budak-anak-0-b3732783-6ad9-40ee-9a05-95febf439baf.webp",
+   "vo": "The greatest of them was Qutb al-Din Aibak. He had been sold as a slave when he was a child. Later, Muhammad bought him "
+  },
+  {
+   "shot": "B13-12",
+   "dicabut": [
+    "Aibak"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "Now the former slave ruled northern India from Lahore."
+  },
+  {
+   "shot": "B13-14",
+   "dicabut": [
+    "Aibak"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-blok05/still-b5-11-delhi-aibak-qutb.png",
+   "vo": "In Delhi, a mosque and a victory tower had already begun rising from the stones of Hindu and Jain temples. The conqueror"
+  },
+  {
+   "shot": "B14-02",
+   "dicabut": [
+    "Tayang Khan",
+    "Temujin"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "He had destroyed the Kereit. Now he faced the Naiman, a powerful people in the western steppe."
+  },
+  {
+   "shot": "B14-03",
+   "dicabut": [
+    "Tayang Khan"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "The Naiman khan had gathered Temujin's enemies around him. With them rode a man Temujin had once called his brother."
+  },
+  {
+   "shot": "B14-06",
+   "dicabut": [
+    "Kuchlug"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "The khan's son, Kuchlug, escaped to the west. Remember Kuchlug."
+  },
+  {
+   "shot": "B14-07",
+   "dicabut": [
+    "Temujin"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "The man Temujin had called brother got away too."
+  },
+  {
+   "shot": "B14-08",
+   "dicabut": [
+    "Jamukha"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "still-v3192-baru/still-19-jamukha.png",
+   "vo": "His name was Jamukha. He and Temujin had once sworn to be brothers. Later, they became rivals for the steppe."
+  },
+  {
+   "shot": "B14-10",
+   "dicabut": [
+    "Temujin",
+    "Jamukha"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "still-v3192-baru/still-19-jamukha.png",
+   "vo": "Temujin executed the men for betraying their master. Then he offered Jamukha his friendship again."
+  },
+  {
+   "shot": "B14-11",
+   "dicabut": [
+    "Jamukha",
+    "Temujin"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-baru-blok14/media-generation-still-b14-11-jamukha-menolak-0-c27522e2-d6de-4a74-9a14-ea32a5dbd64d.webp",
+   "vo": "The Mongols' own chronicle says Jamukha refused. He asked only to die without his blood being spilled. Temujin granted i"
+  },
+  {
+   "shot": "B14-12",
+   "dicabut": [
+    "Temujin"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "The Tatars, the Kereit and the Naiman had been beaten. The brother who became his rival was dead."
+  },
+  {
+   "shot": "B14-13",
+   "dicabut": [
+    "Temujin"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "still-v3192-baru/still-20-kurultai.png",
+   "vo": "In the spring of 1206, the Mongol clans met at the source of the Onon river, in a great assembly called a kurultai."
+  },
+  {
+   "shot": "B14-14",
+   "dicabut": [
+    "Genghis Khan"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "still-v3192-baru/still-20-kurultai.png",
+   "vo": "There they proclaimed Temujin their ruler, under the title Genghis Khan."
+  },
+  {
+   "shot": "B14-15",
+   "dicabut": [
+    "Genghis Khan"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-baru/still-B2-03-temujin-kalung-kayu.png",
+   "vo": "The boy who once wore a wooden collar now ruled the steppe."
+  },
+  {
+   "shot": "B15-05",
+   "dicabut": [
+    "Han Tuozhou"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "still-v3192-baru/still-21-han-tuozhou.png",
+   "vo": "One man wanted the north back: Han Tuozhou, the minister who dominated the Song court."
+  },
+  {
+   "shot": "B15-08",
+   "dicabut": [
+    "Jin emperor",
+    "Song emperor"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "And the Jurchen were few, ruling a far larger Chinese population. Han's envoys came home and reported a wounded empire."
+  },
+  {
+   "shot": "B15-12",
+   "dicabut": [
+    "Wu Xi"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "That December, the Song lost the west as well. Wu Xi, their own general in Sichuan, went over to the Jin. Within months,"
+  },
+  {
+   "shot": "B15-14",
+   "dicabut": [
+    "Jin emperor"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "In December 1207, Han's own court had him killed. In 1208, it sent his head north, to the Jin."
+  },
+  {
+   "shot": "B15-17",
+   "dicabut": [
+    "Song emperor",
+    "Jin emperor"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "The peace also ranked the two emperors like a family. The Song emperor had called the Jin emperor his junior uncle. Now "
+  },
+  {
+   "shot": "B16-03",
+   "dicabut": [
+    "Raymond of Toulouse",
+    "Innocent III"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "The greatest lord in the south was Raymond, count of Toulouse. He tolerated the Cathars in his lands, so in 1207, the Ch"
+  },
+  {
+   "shot": "B16-04",
+   "dicabut": [
+    "Pierre de Castelnau"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "segmen-08/still/s106-v193-castelnau-rhone.png",
+   "vo": "In January 1208, after a bitter meeting with Raymond, the pope's envoy, Pierre de Castelnau, was murdered. Innocent blam"
+  },
+  {
+   "shot": "B16-07",
+   "dicabut": [
+    "Raymond of Toulouse"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-baru-blok16/media-generation-still-b16-07-raymond-saint-gil-0-6293f2e6-965a-4150-b385-e3a0af6319ac.webp",
+   "vo": "In June 1209, Raymond gave in. He was whipped as a penance at the church of Saint-Gilles, and then he joined the crusade"
+  },
+  {
+   "shot": "B16-08",
+   "dicabut": [
+    "Raymond Roger Trencavel",
+    "Arnaud Amaury"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "With Raymond on its side, the crusade turned on his nephew, Raymond Roger Trencavel, lord of Béziers and Carcassonne. Ma"
+  },
+  {
+   "shot": "B16-09",
+   "dicabut": [
+    "Bishop of Beziers"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "still-paket-a-20261214/still-P12-daftar-nama-beziers.png",
+   "vo": "At Béziers, the town's bishop brought a list of two hundred and twenty-two names, in a town of thousands. Hand these peo"
+  },
+  {
+   "shot": "B16-10",
+   "dicabut": [
+    "Arnaud Amaury"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "The townspeople refused to give up their neighbours. On the twenty-second of July, the crusaders broke in."
+  },
+  {
+   "shot": "B16-12",
+   "dicabut": [
+    "Arnaud Amaury"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "A story written down years later says the pope's legate, Arnaud Amaury, gave the order. Kill them all. God will know his"
+  },
+  {
+   "shot": "B16-14",
+   "dicabut": [
+    "Raymond of Toulouse"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "Trencavel was taken prisoner, and died in prison that same year. The pope had blamed the uncle. The nephew paid for it."
+  },
+  {
+   "shot": "B17-02",
+   "dicabut": [
+    "Genghis Khan"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "still-v3192-baru/still-20-kurultai.png",
+   "vo": "It was Genghis Khan, made ruler of the Mongol clans three years before. He led the Mongols south, against Western Xia, t"
+  },
+  {
+   "shot": "B17-06",
+   "dicabut": [
+    "Genghis Khan"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "segmen-09/still/s117-v202-bendungan-xia.png",
+   "vo": "So the Tangut capital, Zhongxingfu, faced the Mongols alone. The Mongols dammed the Yellow River to flood the city, but "
+  },
+  {
+   "shot": "B17-07",
+   "dicabut": [
+    "Tangut emperor",
+    "Genghis Khan"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "The Mongols could not take the city, but no help was coming for it. In January 1210, the Tangut emperor submitted, and g"
+  },
+  {
+   "shot": "B17-08",
+   "dicabut": [
+    "Ambaghai"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-baru-blok17/media-generation-still-b17-08-ambaghai-rangka-k-0-2d9b0358-914c-4749-aac3-7393aeadad79.webp",
+   "vo": "The Mongols had an old score with the Jin. Their tradition said a Jin emperor had once nailed a Mongol khan to a wooden "
+  },
+  {
+   "shot": "B17-09",
+   "dicabut": [
+    "Genghis Khan"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "still-v37-baru/v204a-utusan-jin-1210-v2.jpg",
+   "vo": "In 1210, an envoy from the Jin told Genghis Khan to bow to Yongji. A Chinese history says Genghis Khan turned to the sou"
+  },
+  {
+   "shot": "B17-11",
+   "dicabut": [
+    "Wanyan Yongji",
+    "Genghis Khan"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "Two years earlier, the Jin had left Western Xia to face the Mongols alone. Now the Jin faced them alone."
+  },
+  {
+   "shot": "B17-13",
+   "dicabut": [
+    "Xuanzong",
+    "Genghis Khan"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-baru-blok17/media-generation-still-b17-13-upeti-zhongdu-0-08a18d8d-7359-4dd2-9b03-22b14686e353.webp",
+   "vo": "In 1214, the Mongols reached Zhongdu, the Jin capital. The next emperor, Xuanzong, bought peace with gold, silk, and Yon"
+  },
+  {
+   "shot": "B17-14",
+   "dicabut": [
+    "Xuanzong",
+    "Genghis Khan"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "Then Xuanzong moved his court south to Kaifeng, the old Song capital, out of the Mongols' reach. Genghis Khan called it "
+  },
+  {
+   "shot": "B17-15",
+   "dicabut": [
+    "Genghis Khan"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "still-v3192-baru/still-23-zhongdu-utusan-v2.png",
+   "vo": "On the thirty-first of May, 1215, Zhongdu surrendered. Today, we call it Beijing."
+  },
+  {
+   "shot": "B17-16",
+   "dicabut": [
+    "Genghis Khan"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "Far to the south, the Song watched the Jin bleed, the same Jin who had beaten them only seven years before."
+  },
+  {
+   "shot": "B17-17",
+   "dicabut": [
+    "Genghis Khan"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "Years later, the Song would join the Mongols to finish off the Jin. Then the Mongols turned on the Song, and within half"
+  },
+  {
+   "shot": "B17-18",
+   "dicabut": [
+    "Muhammad of Khwarezm"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "Back in 1215, another visitor came to Zhongdu, an envoy from Muhammad, the shah of Khwarezm, far to the west."
+  },
+  {
+   "shot": "B17-19",
+   "dicabut": [
+    "Khwarezm envoy"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-baru-blok17/media-generation-still-b17-19-bukit-tulang-puti-0-9b19f29d-97a3-403a-ac96-1324fe0b8813.webp",
+   "vo": "A Persian chronicler, writing decades later, says the envoy saw a white hill outside the city, and was told it was made "
+  },
+  {
+   "shot": "B17-20",
+   "dicabut": [
+    "Muhammad of Khwarezm"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": null,
+   "vo": "The shah had been warned."
+  },
+  {
+   "shot": "B18-03",
+   "dicabut": [
+    "Muhammad of Khwarezm"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "The Ghurids were no longer a threat, but the shah still paid tribute to the Qara Khitai. Now he turned on them."
+  },
+  {
+   "shot": "B18-05",
+   "dicabut": [
+    "Muhammad of Khwarezm"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-baru-blok18/media-generation-still-b18-05-istana-second-ale-0-82ffbd6f-9ff8-4f41-9c36-e490df4dcbb0.webp",
+   "vo": "A Persian historian says his court now hailed him as a second Alexander."
+  },
+  {
+   "shot": "B18-06",
+   "dicabut": [
+    "Uthman"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": null,
+   "vo": "Those lands included Samarkand. Its prince was Uthman, who had saved the Ghurid sultan's life at Andkhud, and he married"
+  },
+  {
+   "shot": "B18-07",
+   "dicabut": [
+    "Uthman"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "In 1212, Samarkand rose against the shah. Its people massacred the Khwarezmians living in the city, and Uthman backed th"
+  },
+  {
+   "shot": "B18-08",
+   "dicabut": [
+    "Uthman",
+    "Muhammad of Khwarezm"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-baru-blok18/media-generation-still-b18-08-uthman-kafhan-0-bf450def-4893-4a7a-a180-94c1880c36cc.webp",
+   "vo": "The shah retook Samarkand in blood. A Persian historian says Uthman came out with a sword and a burial shroud, to beg fo"
+  },
+  {
+   "shot": "B18-09",
+   "dicabut": [
+    "Khan-Sultan"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": null,
+   "vo": "The same historian says the shah was ready to spare him, but Uthman's wife, the shah's own daughter, demanded his death."
+  },
+  {
+   "shot": "B18-11",
+   "dicabut": [
+    "Terken Khatun",
+    "Muhammad of Khwarezm"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-baru-blok18/media-generation-still-b18-11-terken-khatun-0-7f2f4622-6138-497f-a14f-082aa1989c52.webp",
+   "vo": "The shah made Samarkand his capital, but he did not rule alone. His mother, Terken Khatun, kept her own court, her own v"
+  },
+  {
+   "shot": "B18-15",
+   "dicabut": [
+    "Genghis Khan",
+    "Muhammad of Khwarezm"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-baru-blok18/media-generation-still-b18-15-utusan-jenggot-0-83da1421-dac9-4811-8723-40ab6876d943.webp",
+   "vo": "Genghis Khan sent three envoys to demand the governor. The shah had one killed, and sent the other two back with their b"
+  },
+  {
+   "shot": "B19-01",
+   "dicabut": [
+    "Innocent III"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "Now we move back to 1212. While Genghis Khan was breaking the Jin in the east, Pope Innocent called one more crusade in "
+  },
+  {
+   "shot": "B19-06",
+   "dicabut": [
+    "Almohads"
+   ],
+   "alasan": [
+    "negara tanpa ibu kota pasti/di luar bingkai"
+   ],
+   "tersisa": [
+    "Alfonso VIII",
+    "Peter II",
+    "Sancho VII"
+   ],
+   "panel": "still",
+   "still_file": "still-v3192-baru/still-25-las-navas-v2.png",
+   "vo": "On the sixteenth of July 1212, at Las Navas de Tolosa, the three kings broke the Almohad army. Almohad power in Spain ne"
+  },
+  {
+   "shot": "B19-08",
+   "dicabut": [
+    "Peter II",
+    "Innocent III"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-baru-blok19/media-generation-still-b19-08-peter-dimahkotai-0-7ed2486d-1557-4060-9096-fc35b4156099.webp",
+   "vo": "Among the victors was Peter of Aragon. In 1204, the year Constantinople fell, Innocent himself had crowned him."
+  },
+  {
+   "shot": "B19-15",
+   "dicabut": [
+    "James I",
+    "Simon de Montfort"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "still-paket-a-20261214/still-P16-anak-peter-simon.png",
+   "vo": "Peter's heir, James, was five years old, and Simon already had him. In 1211, Peter himself had handed the boy to Simon, "
+  },
+  {
+   "shot": "B19-17",
+   "dicabut": [
+    "Simon de Montfort"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "With Peter dead, Aragon's hold on the south of France was over. No king now stood between Simon and the lands of Toulous"
+  },
+  {
+   "shot": "B20-01",
+   "dicabut": [
+    "John",
+    "Philip II"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "The king of France had another enemy across the sea. John of England had lost Normandy to him in 1204, and by 1207, John"
+  },
+  {
+   "shot": "B20-02",
+   "dicabut": [
+    "Stephen Langton"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "That year, Innocent chose a new archbishop of Canterbury, the head of England's Church. He was Stephen Langton, an Engli"
+  },
+  {
+   "shot": "B20-03",
+   "dicabut": [
+    "John"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-baru-blok20/media-generation-still-b20-03-langton-ditolak-0-4e9327a4-161c-4c14-af69-4ea8972b4919.webp",
+   "vo": "English kings had long picked their own archbishops. John refused to accept Langton, and would not let him into England."
+  },
+  {
+   "shot": "B20-07",
+   "dicabut": [
+    "John"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "still-v3192-baru/still-15-pajak-john.png",
+   "vo": "England lived without its church, while its king grew rich on the silence."
+  },
+  {
+   "shot": "B20-09",
+   "dicabut": [
+    "John"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-baru-blok20/media-generation-still-b20-09-john-serah-keraja-0-a3bd9fb5-6fd7-4d1d-9f06-87bac699c598.webp",
+   "vo": "So in May 1213, John gave in. He accepted Langton, and handed England and Ireland over to the pope."
+  },
+  {
+   "shot": "B20-10",
+   "dicabut": [
+    "John",
+    "Innocent III"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "Innocent gave them back to John as a fief. John was now the pope's vassal, as he had once been Philip's for Normandy, an"
+  },
+  {
+   "shot": "B20-12",
+   "dicabut": [
+    "John",
+    "Philip II"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "The king who would not bow to Philip had bowed to Innocent."
+  },
+  {
+   "shot": "B20-14",
+   "dicabut": [
+    "Ferrand",
+    "Louis"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "The count of Flanders was Ferrand, husband of Joan, daughter of Baldwin, the emperor who had died a prisoner of the Bulg"
+  },
+  {
+   "shot": "B20-17",
+   "dicabut": [
+    "Philip II",
+    "Ferrand",
+    "Renaud",
+    "Otto IV"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "Philip won. Ferrand and Renaud, count of Boulogne, were taken to Paris in chains, and Otto fled. In less than four weeks"
+  },
+  {
+   "shot": "B20-19",
+   "dicabut": [
+    "John"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "still-v3192-baru/still-29-magna-carta.png",
+   "vo": "To make peace, John met the barons at Runnymede, a meadow beside the Thames. There, in June 1215, he sealed their charte"
+  },
+  {
+   "shot": "B20-20",
+   "dicabut": [
+    "Stephen Langton"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": null,
+   "vo": "They called it Magna Carta, the Great Charter. Among the king's advisers it named was Stephen Langton, the archbishop Jo"
+  },
+  {
+   "shot": "B20-23",
+   "dicabut": [
+    "John"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "It spoke for the Church, the barons, and free men, not for the serfs who worked their land. But it was now in writing: t"
+  },
+  {
+   "shot": "B21-01",
+   "dicabut": [
+    "John",
+    "Louis"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "still-v3192-baru/still-29-magna-carta.png",
+   "vo": "The charter lasted about ten weeks. At John's request, Pope Innocent, his overlord, declared it void, and the barons off"
+  },
+  {
+   "shot": "B21-02",
+   "dicabut": [
+    "Henry III",
+    "William Marshal"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "The next year, John died, and his son, Henry, was nine. Within weeks, William Marshal, who ruled for the boy, issued the"
+  },
+  {
+   "shot": "B21-06",
+   "dicabut": [
+    "James I",
+    "Ferdinand III"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "Across the Pyrenees, James, the boy Simon had held as a hostage, grew up to take Majorca and Valencia from the Muslims. "
+  },
+  {
+   "shot": "B21-07",
+   "dicabut": [
+    "Innocent III"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-baru-blok01/still-b1-01-innocent-seruan.png",
+   "vo": "In Rome, the year John died, Innocent died too, and a churchman who saw his body wrote that thieves had stripped it in t"
+  },
+  {
+   "shot": "B21-10",
+   "dicabut": [
+    "Mongols",
+    "Jin emperor"
+   ],
+   "alasan": [
+    "negara tanpa ibu kota pasti/di luar bingkai",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "Far to the east, the Jin had fled to Kaifeng, the Song capital they had taken generations before. Eighteen years after Z"
+  },
+  {
+   "shot": "B21-12",
+   "dicabut": [
+    "Jalal al-Din",
+    "Iltutmish"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-baru-blok21/still-B21-12-jalal-indus.webp",
+   "vo": "The year Gurganj fell, Jalal al-Din, son of the shah of Khwarezm, escaped Genghis Khan, a Persian historian says, by rid"
+  },
+  {
+   "shot": "B21-15",
+   "dicabut": [
+    "Pelagius"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "Pelagius, the legate sent by Rome, said no. That November, the crusaders took Damietta."
+  }
+ ]
+}

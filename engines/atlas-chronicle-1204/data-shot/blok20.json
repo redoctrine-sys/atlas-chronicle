@@ -49,47 +49,8 @@
     ]
    ],
    "hatch": "normandy",
-   "shields": [
-    [
-     "John",
-     -1.6,
-     52.2,
-     [
-      [
-       128,
-       32,
-       48
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "lion"
-    ],
-    [
-     "Philip II",
-     3.9,
-     48.2,
-     [
-      [
-       34,
-       74,
-       168
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "fleur"
-    ]
-   ],
    "legend": [
     "Territory wash = ruler",
-    "Shield = ruler / leader",
     "Hatching = disputed / contested"
    ],
    "catatan": "belum pasti: act Inggris memakai Angevin Empire (wash wine) untuk kontinuitas; padanan Kingdom of England juga ada di daftar"
@@ -128,26 +89,6 @@
      ],
      "l"
     ]
-   ],
-   "shields": [
-    [
-     "Stephen Langton",
-     2.2,
-     50.6,
-     [
-      [
-       214,
-       178,
-       84
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
-    ]
    ]
   },
   {
@@ -175,27 +116,7 @@
     ]
    ],
    "panel": "still",
-   "caption": "1207 — John refuses Langton entry to England",
-   "shields": [
-    [
-     "John",
-     -1.8,
-     52.4,
-     [
-      [
-       128,
-       32,
-       48
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "lion"
-    ]
-   ]
+   "caption": "1207 — John refuses Langton entry to England"
   },
   {
    "kode": "B20-04",
@@ -359,26 +280,6 @@
     ]
    ],
    "caption": "John grows rich on the silence",
-   "shields": [
-    [
-     "John",
-     -1.9,
-     52.5,
-     [
-      [
-       128,
-       32,
-       48
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "lion"
-    ]
-   ],
    "panel": "still"
   },
   {
@@ -503,27 +404,7 @@
     ]
    ],
    "panel": "still",
-   "caption": "May 1213 — John hands England and Ireland to the pope",
-   "shields": [
-    [
-     "John",
-     -1.5,
-     52.2,
-     [
-      [
-       128,
-       32,
-       48
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "lion"
-    ]
-   ]
+   "caption": "May 1213 — John hands England and Ireland to the pope"
   },
   {
    "kode": "B20-10",
@@ -562,45 +443,7 @@
     ]
    ],
    "card": "thousand-marks",
-   "caption": "The pope's vassal — a thousand marks a year",
-   "shields": [
-    [
-     "John",
-     -1.6,
-     52.4,
-     [
-      [
-       128,
-       32,
-       48
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "lion"
-    ],
-    [
-     "Innocent III",
-     11.0,
-     43.4,
-     [
-      [
-       214,
-       178,
-       84
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
-    ]
-   ]
+   "caption": "The pope's vassal — a thousand marks a year"
   },
   {
    "kode": "B20-11",
@@ -695,44 +538,6 @@
       168
      ],
      "r"
-    ]
-   ],
-   "shields": [
-    [
-     "John",
-     -1.6,
-     52.2,
-     [
-      [
-       128,
-       32,
-       48
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "lion"
-    ],
-    [
-     "Philip II",
-     3.9,
-     48.2,
-     [
-      [
-       34,
-       74,
-       168
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "fleur"
     ]
    ]
   },
@@ -939,45 +744,7 @@
      "r"
     ]
    ],
-   "hatch": "aire-saint-omer",
-   "shields": [
-    [
-     "Ferrand",
-     4.3,
-     51.5,
-     [
-      [
-       70,
-       110,
-       180
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "lion"
-    ],
-    [
-     "Louis",
-     1.2,
-     50.0,
-     [
-      [
-       34,
-       74,
-       168
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "fleur"
-    ]
-   ]
+   "hatch": "aire-saint-omer"
   },
   {
    "kode": "B20-15",
@@ -1055,7 +822,7 @@
     ]
    ],
    "legend": [
-    "Shield = ruler / leader",
+    "Shield = army",
     "City pin = named place"
    ],
    "siege_at": [
@@ -1285,80 +1052,6 @@
      ]
     ]
    ],
-   "shields": [
-    [
-     "Philip II",
-     3.08,
-     50.55,
-     [
-      [
-       34,
-       74,
-       168
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "fleur"
-    ],
-    [
-     "Ferrand",
-     3.24,
-     50.62,
-     [
-      [
-       70,
-       110,
-       180
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "lion"
-    ],
-    [
-     "Renaud",
-     3.26,
-     50.56,
-     [
-      [
-       150,
-       110,
-       60
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "star"
-    ],
-    [
-     "Otto IV",
-     3.32,
-     50.6,
-     [
-      [
-       176,
-       150,
-       92
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "eagle"
-    ]
-   ],
    "legend": [
     "Arrow = captives taken toward Paris"
    ],
@@ -1586,27 +1279,7 @@
     ]
    ],
    "panel": "still",
-   "caption": "June 1215 — Magna Carta sealed at Runnymede",
-   "shields": [
-    [
-     "John",
-     -1.9,
-     52.0,
-     [
-      [
-       128,
-       32,
-       48
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "lion"
-    ]
-   ]
+   "caption": "June 1215 — Magna Carta sealed at Runnymede"
   },
   {
    "kode": "B20-20",
@@ -1645,26 +1318,6 @@
    ],
    "panel": "still",
    "caption": "Langton, once refused, now named adviser",
-   "shields": [
-    [
-     "Stephen Langton",
-     1.9,
-     50.8,
-     [
-      [
-       214,
-       178,
-       84
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
-    ]
-   ],
    "still_from": "B20-19",
    "still_crop": [
     0.3,
@@ -1820,26 +1473,6 @@
       48
      ],
      "r"
-    ]
-   ],
-   "shields": [
-    [
-     "John",
-     -1.9,
-     52.5,
-     [
-      [
-       128,
-       32,
-       48
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "lion"
     ]
    ]
   }

@@ -94,6 +94,21 @@ def intersects(a, b):
     return not (a[2] < b[0] or b[2] < a[0] or a[3] < b[1] or b[3] < a[1])
 
 
+_KINDS = None
+
+
+def classify_shield(name, army_in_vo):
+    """negara (nama negara/rakyat, data/shield-kinds.json) | pasukan (nama pasukan, atau tokoh + VO ada aksi perang) | tokoh (tidak sah)"""
+    global _KINDS
+    if _KINDS is None:
+        _KINDS = jload(os.path.join(ENG, 'data', 'shield-kinds.json'))
+    if name in _KINDS['negara']:
+        return 'negara'
+    if name in _KINDS['pasukan_nama'] or army_in_vo:
+        return 'pasukan'
+    return 'tokoh-tak-sah'
+
+
 def run_block(assets, n, deny, over, plan):
     cfg = jload(os.path.join(ENG, 'configs', 'blok%02d.json' % n))
     ds = jload(os.path.join(assets, cfg['inputs']['data_shot']))
@@ -121,14 +136,7 @@ def run_block(assets, n, deny, over, plan):
         if sh:
             ov = over.get('shield_ok', {}).get(k)
             army = bool(ARMY_RE.search(txt) or WAR_VERB_RE.search(txt))   # kata pasukan ATAU kata kerja serang/perang (Skipper: 'Philip menyerang John')
-            polnames = {x.lower() for x in (s.get('act') or [])}
-            polnames |= {short[x].lower() for x in (s.get('act') or []) if short.get(x)}
-            cityset = {c.lower() for c in cities} | {p_[0].lower() for p_ in (s.get('pins') or [])}
-            kinds = []
-            for x in sh:
-                nm = str(x[0]).lower()
-                neg = any(nm == q or (len(nm) > 3 and (nm in q or q in nm)) for q in polnames | cityset)
-                kinds.append('negara' if neg else ('pasukan' if army else 'tak-terklasifikasi'))
+            kinds = [classify_shield(x[0], army) for x in sh]
             import math
             def dkm(a, b, c, d):
                 return math.hypot((a - c) * 111.32 * math.cos(math.radians((b + d) / 2)), (b - d) * 110.57)
@@ -136,21 +144,22 @@ def run_block(assets, n, deny, over, plan):
             pinpos = {str(p_[0]).lower(): (p_[1], p_[2]) for p_ in (s.get('pins') or [])}
             for x, kd in zip(sh, kinds):
                 if kd == 'negara':   # aturan Skipper: shield negara hanya di ibu kota
-                    near = min(((dkm(x[1], x[2], lo, la), nm) for nm, lo, la in citypos), default=(1e9, ''))
+                    cap = (_KINDS or {}).get('negara', {}).get(x[0])   # ibu kota dari data/shield-kinds.json
+                    near = (dkm(x[1], x[2], cap[0], cap[1]), cap[2]) if cap else (1e9, 'tanpa ibu kota pasti')
                     pp = pinpos.get(str(x[0]).lower())
                     ok_pos = near[0] <= CITY_KM or (pp and dkm(x[1], x[2], pp[0], pp[1]) <= CITY_KM)
                     if not ok_pos and not over.get('shield_pos_ok', {}).get(k):
-                        add(k, 'shield_pos', 'warn', 'shield negara "%s" tidak di ibu kota/kota (terdekat %s %.0f km, batas %d km)' % (x[0], near[1], near[0], CITY_KM))
+                        add(k, 'shield_pos', 'warn', 'shield negara "%s" tidak di ibu kota/kota (ibu kota: %s, %.0f km, batas %d km)' % (x[0], near[1], near[0], CITY_KM))
                 elif kd == 'pasukan' and wb:   # shield pasukan mengikuti posisi pasukan
                     d_ = min(dkm(x[1], x[2], lo, la) for lo, la in wb)
                     if d_ > ARMY_KM and not over.get('shield_pos_ok', {}).get(k):
                         add(k, 'shield_pos', 'warn', 'shield pasukan "%s" %.0f km dari blok pasukan terdekat (batas %d km)' % (x[0], d_, ARMY_KM))
                 elif kd == 'pasukan':
                     add(k, 'shield_pos', 'info', 'shield pasukan "%s": posisi pasukan tidak ada di data (bukan shot war), tidak bisa dicek' % x[0])
-                if kd == 'tak-terklasifikasi' and not ov:
-                    add(k, 'shield_kind', 'warn', 'shield "%s" bukan negara/ibu kota (tidak cocok act/pin/kota) dan VO tanpa kata pasukan/kata kerja perang: "%s"' % (x[0], txt[:90]))
+                if kd == 'tokoh-tak-sah' and not ov:
+                    add(k, 'shield_kind', 'warn', 'shield tokoh "%s" tidak sah (bukan negara, VO tanpa pasukan/aksi perang): "%s"' % (x[0], txt[:90]))
                 else:
-                    add(k, 'shield_ok', 'info', 'shield "%s" = %s%s' % (x[0], kd if kd != 'tak-terklasifikasi' else 'override', ' (override)' if ov and kd == 'tak-terklasifikasi' else ''))
+                    add(k, 'shield_ok', 'info', 'shield "%s" = %s%s' % (x[0], kd, ' (override)' if ov and kd == 'tokoh-tak-sah' else ''))
             if s.get('level') != 'war' and not over.get('shield_nonwar_ok', {}).get(k) and 'pasukan' in kinds:
                 add(k, 'shield_non_war', 'info', 'shield pasukan di peta %s: %s' % (lvl, ', '.join(x[0] for x in sh)))
         # legend

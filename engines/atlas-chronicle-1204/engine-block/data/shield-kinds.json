@@ -1,0 +1,77 @@
+{
+ "_catatan": "Keputusan Skipper 2026-12-18: shield hanya sah sebagai NEGARA di ibu kota atau sebagai PASUKAN dengan aksi perang/bawa pasukan. Tokoh (raja/khan/paus dst) tanpa aksi = tidak sah. 'negara': nama bukan orang yang melambangkan negara/rakyat; capital=[lon,lat,nama] hanya bila ibu kota pada ~1200-1230 pasti, null = tanpa ibu kota pasti -> shield dicabut. 'pasukan_nama': nama yang berarti pasukan.",
+ "negara": {
+  "Venice": [
+   12.34,
+   45.44,
+   "Venice"
+  ],
+  "Byzantium": [
+   28.97,
+   41.01,
+   "Constantinople"
+  ],
+  "Latin Empire": [
+   28.97,
+   41.01,
+   "Constantinople"
+  ],
+  "Champagne": [
+   4.07,
+   48.3,
+   "Troyes"
+  ],
+  "Blois": [
+   1.33,
+   47.59,
+   "Blois"
+  ],
+  "Georgia": [
+   44.79,
+   41.72,
+   "Tbilisi"
+  ],
+  "Nicaea": [
+   29.72,
+   40.43,
+   "Nicaea"
+  ],
+  "Epirus": [
+   21.0,
+   39.16,
+   "Arta"
+  ],
+  "Trebizond": [
+   39.72,
+   41.0,
+   "Trebizond"
+  ],
+  "Delhi Sultanate": [
+   77.21,
+   28.61,
+   "Delhi"
+  ],
+  "Almohads": [
+   -8.0,
+   31.63,
+   "Marrakesh"
+  ],
+  "Jurchen": [
+   116.39,
+   39.9,
+   "Zhongdu"
+  ],
+  "Hungary": null,
+  "Khalji": null,
+  "Khwarezmians": null,
+  "Mongols": null,
+  "Tatar": null,
+  "Naiman": null,
+  "Merkit": null
+ },
+ "pasukan_nama": [
+  "Crusaders",
+  "French crusaders",
+  "Jin army"
+ ]
+}

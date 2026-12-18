@@ -107,47 +107,6 @@
      "r"
     ]
    ],
-   "shields": [
-    [
-     "Tayang Khan",
-     92,
-     49.3,
-     [
-      [
-       52,
-       110,
-       140
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
-    ],
-    [
-     "Temujin",
-     112.5,
-     50,
-     [
-      [
-       140,
-       32,
-       44
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "star"
-    ]
-   ],
-   "legend": [
-    "Shield = ruler / leader"
-   ],
    "catatan": "belum pasti: nama 'Naiman' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; nama 'Ongud' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; nama 'Merkit' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; batas wilayah suku stepa 1204 perkiraan",
    "grey": []
   },
@@ -185,26 +144,6 @@
       44
      ],
      "r"
-    ]
-   ],
-   "shields": [
-    [
-     "Tayang Khan",
-     95.5,
-     49.2,
-     [
-      [
-       52,
-       110,
-       140
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
     ]
    ],
    "card": "temujins-enemies",
@@ -437,26 +376,6 @@
      "r"
     ]
    ],
-   "shields": [
-    [
-     "Kuchlug",
-     85.5,
-     47.8,
-     [
-      [
-       52,
-       110,
-       140
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
-    ]
-   ],
    "route": [
     "land",
     [
@@ -511,26 +430,6 @@
      "r"
     ]
    ],
-   "shields": [
-    [
-     "Temujin",
-     112.5,
-     50,
-     [
-      [
-       140,
-       32,
-       44
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "star"
-    ]
-   ],
    "catatan": "belum pasti: nama 'Naiman' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; arah lolosnya Jamukha tidak diberi pin bernama (nama ditahan sampai B14-08); lokasi tidak pasti"
   },
   {
@@ -556,26 +455,6 @@
       44
      ],
      "r"
-    ]
-   ],
-   "shields": [
-    [
-     "Jamukha",
-     107,
-     50,
-     [
-      [
-       120,
-       90,
-       160
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "moon"
     ]
    ],
    "card": "jamukha",
@@ -672,44 +551,6 @@
      "r"
     ]
    ],
-   "shields": [
-    [
-     "Temujin",
-     112.5,
-     50,
-     [
-      [
-       140,
-       32,
-       44
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "star"
-    ],
-    [
-     "Jamukha",
-     107,
-     50,
-     [
-      [
-       120,
-       90,
-       160
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "moon"
-    ]
-   ],
    "grey": []
   },
   {
@@ -735,44 +576,6 @@
       44
      ],
      "r"
-    ]
-   ],
-   "shields": [
-    [
-     "Jamukha",
-     107,
-     50,
-     [
-      [
-       120,
-       90,
-       160
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "moon"
-    ],
-    [
-     "Temujin",
-     112.5,
-     50,
-     [
-      [
-       140,
-       32,
-       44
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "star"
     ]
    ],
    "grey": []
@@ -836,26 +639,6 @@
      "r"
     ]
    ],
-   "shields": [
-    [
-     "Temujin",
-     112.5,
-     50.8,
-     [
-      [
-       140,
-       32,
-       44
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "star"
-    ]
-   ],
    "catatan": "belum pasti: nama 'Naiman' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; pin Tatar/Kereit/Naiman menandai bekas wilayah suku, koordinat perkiraan"
   },
   {
@@ -881,26 +664,6 @@
       44
      ],
      "r"
-    ]
-   ],
-   "shields": [
-    [
-     "Temujin",
-     114.5,
-     50.2,
-     [
-      [
-       140,
-       32,
-       44
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "star"
     ]
    ],
    "catatan": "belum pasti: titik sumber Sungai Onon perkiraan (Khentii)",
@@ -931,26 +694,6 @@
      "r"
     ]
    ],
-   "shields": [
-    [
-     "Genghis Khan",
-     114.5,
-     50.2,
-     [
-      [
-       140,
-       32,
-       44
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "dragon"
-    ]
-   ],
    "card": "genghis-khan",
    "catatan": "belum pasti: titik sumber Sungai Onon perkiraan (Khentii)",
    "grey": []
@@ -978,26 +721,6 @@
       44
      ],
      "r"
-    ]
-   ],
-   "shields": [
-    [
-     "Genghis Khan",
-     112.5,
-     50.2,
-     [
-      [
-       140,
-       32,
-       44
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "dragon"
     ]
    ],
    "grey": []

@@ -110,26 +110,6 @@
      "r"
     ]
    ],
-   "shields": [
-    [
-     "Genghis Khan",
-     113,
-     50,
-     [
-      [
-       140,
-       32,
-       44
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "dragon"
-    ]
-   ],
    "route": [
     "land",
     [
@@ -373,26 +353,6 @@
      "r"
     ]
    ],
-   "shields": [
-    [
-     "Genghis Khan",
-     104,
-     40.3,
-     [
-      [
-       140,
-       32,
-       44
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "dragon"
-    ]
-   ],
    "siege": true,
    "grey": [],
    "siege_at": [
@@ -427,44 +387,6 @@
      "r"
     ]
    ],
-   "shields": [
-    [
-     "Tangut emperor",
-     108.5,
-     40.3,
-     [
-      [
-       128,
-       84,
-       140
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "moon"
-    ],
-    [
-     "Genghis Khan",
-     101,
-     40.5,
-     [
-      [
-       140,
-       32,
-       44
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "dragon"
-    ]
-   ],
    "legend": [
     "Faded wash = vassal"
    ],
@@ -494,26 +416,6 @@
       44
      ],
      "r"
-    ]
-   ],
-   "shields": [
-    [
-     "Ambaghai",
-     107,
-     50.2,
-     [
-      [
-       140,
-       32,
-       44
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "star"
     ]
    ],
    "grey": []
@@ -553,26 +455,6 @@
       24
      ],
      "l"
-    ]
-   ],
-   "shields": [
-    [
-     "Genghis Khan",
-     112.5,
-     50.2,
-     [
-      [
-       140,
-       32,
-       44
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "dragon"
     ]
    ],
    "catatan": "belum pasti: lokasi kamp pertemuan utusan Jin perkiraan di stepa Mongol; jalur utusan perkiraan koridor Datong-stepa",
@@ -701,44 +583,6 @@
      "r"
     ]
    ],
-   "shields": [
-    [
-     "Wanyan Yongji",
-     117,
-     40.5,
-     [
-      [
-       176,
-       110,
-       24
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "eagle"
-    ],
-    [
-     "Genghis Khan",
-     110,
-     48.8,
-     [
-      [
-       140,
-       32,
-       44
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "dragon"
-    ]
-   ],
    "grey": []
   },
   {
@@ -844,44 +688,6 @@
      "r"
     ]
    ],
-   "shields": [
-    [
-     "Xuanzong",
-     118.5,
-     41.3,
-     [
-      [
-       176,
-       110,
-       24
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "eagle"
-    ],
-    [
-     "Genghis Khan",
-     114,
-     42,
-     [
-      [
-       140,
-       32,
-       44
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "dragon"
-    ]
-   ],
    "siege": true,
    "grey": [],
    "siege_at": [
@@ -922,44 +728,6 @@
       24
      ],
      "l"
-    ]
-   ],
-   "shields": [
-    [
-     "Xuanzong",
-     117.5,
-     33,
-     [
-      [
-       176,
-       110,
-       24
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "eagle"
-    ],
-    [
-     "Genghis Khan",
-     110,
-     42.5,
-     [
-      [
-       140,
-       32,
-       44
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "dragon"
     ]
    ],
    "route": [
@@ -1010,26 +778,6 @@
       24
      ],
      "r"
-    ]
-   ],
-   "shields": [
-    [
-     "Genghis Khan",
-     114,
-     42,
-     [
-      [
-       140,
-       32,
-       44
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "dragon"
     ]
    ],
    "siege": true,
@@ -1086,26 +834,6 @@
      "l"
     ]
    ],
-   "shields": [
-    [
-     "Genghis Khan",
-     110,
-     44,
-     [
-      [
-       140,
-       32,
-       44
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "dragon"
-    ]
-   ],
    "grey": []
   },
   {
@@ -1146,26 +874,6 @@
      "l"
     ]
    ],
-   "shields": [
-    [
-     "Genghis Khan",
-     110,
-     44,
-     [
-      [
-       140,
-       32,
-       44
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "dragon"
-    ]
-   ],
    "catatan": "belum pasti: ekor 1233-1279 di luar rentang mask 1204; wash Mongol menelan Jin lalu Song bertahap, mask tahun ekor perlu dicek"
   },
   {
@@ -1190,26 +898,6 @@
       24
      ],
      "r"
-    ]
-   ],
-   "shields": [
-    [
-     "Muhammad of Khwarezm",
-     108.5,
-     42,
-     [
-      [
-       146,
-       62,
-       118
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
     ]
    ],
    "route": [
@@ -1266,26 +954,6 @@
      "r"
     ]
    ],
-   "shields": [
-    [
-     "Khwarezm envoy",
-     114,
-     42,
-     [
-      [
-       146,
-       62,
-       118
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
-    ]
-   ],
    "grey": []
   },
   {
@@ -1312,26 +980,6 @@
       24
      ],
      "r"
-    ]
-   ],
-   "shields": [
-    [
-     "Muhammad of Khwarezm",
-     114,
-     42,
-     [
-      [
-       146,
-       62,
-       118
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
     ]
    ],
    "catatan": "belum pasti: still_file kosong di input; panel dari visual rencana (tahan still bukit tulang B17-19)",
