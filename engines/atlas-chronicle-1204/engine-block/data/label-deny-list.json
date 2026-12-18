@@ -1,5 +1,5 @@
 {
- "_catatan": "Daftar label yang dicurigai anakronis/salah. MODE PERINGATAN. status: terverifikasi | perlu-verifikasi | tidak-pasti. Hanya 'terverifikasi' boleh naik jadi fail (keputusan Skipper). Cek tahun saja, tidak per bulan.",
+ "_catatan": "Daftar label anakronis. Entri status 'terverifikasi' (Muse, bersumber) DITEGAKKAN engine: label polity tidak digambar di luar [not_before, not_after] (tingkat tahun). Wash tidak diubah (itu polity_override). Status lain hanya peringatan preflight.",
  "entries": [
   {
    "match": "BUDAPEST",
@@ -18,9 +18,9 @@
   {
    "match": "Gahadavala Dynasty",
    "kind": "polity",
-   "not_after": 1194,
-   "status": "tidak-pasti",
-   "note": "Jayachandra tewas di Chandawar 1194 (kekuatan runtuh), dinasti dilaporkan bertahan lokal sampai c.1237; Cliopatria sampai 1201: dibiarkan, perlu keputusan"
+   "not_after": 1197,
+   "status": "terverifikasi",
+   "note": "Jayachandra kalah di Chandawar 1194, sisa sampai 1197 (Wikipedia Gahadavala); sumber: Muse 2026-12-18 (PARALEL-MUSE-20261218.md)"
   },
   {
    "match": "Byzantine Empire",
@@ -28,6 +28,41 @@
    "not_after": 1204,
    "status": "perlu-verifikasi",
    "note": "setelah April 1204 Konstantinopel jatuh; Cliopatria meneruskan sampai 1452. Engine tidak mengenal bulan: butuh polity_override from/to (Muse)"
+  },
+  {
+   "match": "Latin Empire",
+   "kind": "polity",
+   "not_before": 1204,
+   "status": "terverifikasi",
+   "note": "Baldwin dipilih 9 Mei 1204, dimahkotai 16 Mei 1204; engine hanya tahun (label muncul 1204 penuh) -> bulan Jan-Apr 1204 perlu pemotongan per-shot; sumber: Muse 2026-12-18 (PARALEL-MUSE-20261218.md)"
+  },
+  {
+   "match": "Nicaean Empire",
+   "kind": "polity",
+   "not_before": 1205,
+   "status": "terverifikasi",
+   "note": "Theodore Laskaris kaisar musim semi 1205; sumber: Muse 2026-12-18 (PARALEL-MUSE-20261218.md)"
+  },
+  {
+   "match": "Mongol Empire",
+   "kind": "polity",
+   "not_before": 1206,
+   "status": "terverifikasi",
+   "note": "Temujin Genghis Khan kurultai 1206 (worldhistory.org); sumber: Muse 2026-12-18 (PARALEL-MUSE-20261218.md)"
+  },
+  {
+   "match": "Mamluk Dynasty",
+   "kind": "polity",
+   "not_before": 1206,
+   "status": "terverifikasi",
+   "note": "Mamluk Delhi 1206-1290 (Britannica); sumber: Muse 2026-12-18 (PARALEL-MUSE-20261218.md)"
+  },
+  {
+   "match": "Lohara Dynasty",
+   "kind": "polity",
+   "not_after": 1171,
+   "status": "terverifikasi",
+   "note": "Dinasti Kashmir berakhir c.1171; sumber: Muse 2026-12-18 (PARALEL-MUSE-20261218.md)"
   }
  ]
 }

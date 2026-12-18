@@ -152,8 +152,9 @@ def run_block(assets, n, deny, over, plan):
                         add(k, 'shield_pos', 'warn', 'shield negara "%s" tidak di ibu kota/kota (ibu kota: %s, %.0f km, batas %d km)' % (x[0], near[1], near[0], CITY_KM))
                 elif kd == 'pasukan' and wb:   # shield pasukan mengikuti posisi pasukan
                     d_ = min(dkm(x[1], x[2], lo, la) for lo, la in wb)
-                    if d_ > ARMY_KM and not over.get('shield_pos_ok', {}).get(k):
-                        add(k, 'shield_pos', 'warn', 'shield pasukan "%s" %.0f km dari blok pasukan terdekat (batas %d km)' % (x[0], d_, ARMY_KM))
+                    lim_ = min(ARMY_KM, 0.12 * s['cam'][2] * 111.32 * math.cos(math.radians(s['cam'][1])))   # <=12% lebar bingkai (zoom war lebar ~40 km)
+                    if d_ > lim_ and not over.get('shield_pos_ok', {}).get(k):
+                        add(k, 'shield_pos', 'warn', 'shield pasukan "%s" %.1f km dari blok pasukan terdekat (batas %.1f km)' % (x[0], d_, lim_))
                 elif kd == 'pasukan':
                     add(k, 'shield_pos', 'info', 'shield pasukan "%s": posisi pasukan tidak ada di data (bukan shot war), tidak bisa dicek' % x[0])
                 if kd == 'tokoh-tak-sah' and not ov:
@@ -196,8 +197,8 @@ def run_block(assets, n, deny, over, plan):
                     present = nm in cities
                 bad = (d.get('not_before') and yr < d['not_before']) or (d.get('not_after') and yr > d['not_after'])
                 if present and bad:
-                    add(k, 'label_deny', 'warn', '%s (%s) tahun %d: %s [status: %s]' % (
-                        nm, d['kind'], yr, d['note'], d['status']))
+                    add(k, 'label_deny', 'info' if d['status'] == 'terverifikasi' else 'warn', '%s (%s) tahun %d: %s [status: %s]%s' % (
+                        nm, d['kind'], yr, d['note'], d['status'], ' -> label disembunyikan engine' if d['status'] == 'terverifikasi' else ''))
         # snapshot_pin: blok dengan snapshot_year terkunci tetapi chip tahun shot jauh berbeda (kilas balik)
         if pin:
             r_ = next((r for r in rows if r['kode'] == k), None)

@@ -43,6 +43,16 @@ def main():
                     else:
                         gone.append((x[0], 'negara tanpa ibu kota pasti/di luar bingkai')); 
                 elif kd == 'pasukan':
+                    x = list(x)
+                    blk = [b_ for b_ in ((s.get('war') or {}).get('blocks') or []) if b_.get('kind') in ('army', 'fleet', 'garrison') and b_.get('lon') is not None]
+                    if blk and s.get('cam'):   # Skipper: shield pasukan mengikuti posisi pasukan -> geser ke blok pasukan sewarna terdekat bila lebih jauh dari batas
+                        import math
+                        lim = min(P.ARMY_KM, 0.12 * s['cam'][2] * 111.32 * math.cos(math.radians(s['cam'][1])))
+                        dk = lambda b_: math.hypot((x[1] - b_['lon']) * 111.32 * math.cos(math.radians(x[2])), (x[2] - b_['lat']) * 110.57)
+                        same = [b_ for b_ in blk if list(b_.get('color') or []) == list(x[3][0])] or blk
+                        nb = min(same, key=dk)
+                        if dk(nb) > lim:
+                            x[1] = round(nb['lon'], 4); x[2] = round(nb['lat'] + nb.get('len_km', 3) * 0.3 / 110.57, 4); stats['digeser_ke_pasukan'] = stats.get('digeser_ke_pasukan', 0) + 1
                     keep.append(x); kinds_kept.add('pasukan'); stats['jadi_pasukan'] += 1
                 else:
                     gone.append((x[0], 'tokoh tanpa aksi perang/pasukan'))
@@ -70,8 +80,9 @@ def main():
         for f, d in touched.items():
             with open(f, 'w', encoding='utf-8', newline='\n') as fh:
                 fh.write(json.dumps(d, ensure_ascii=False, indent=1) + '\n')
-        with open(os.path.join(P.ENG, 'data', 'shield-removed.json'), 'w', encoding='utf-8', newline='\n') as fh:
-            json.dump(dict(stats=stats, shots=log), fh, ensure_ascii=False, indent=1)
+        if log:   # jangan timpa log pencabutan saat dijalankan ulang (idempoten)
+          with open(os.path.join(P.ENG, 'data', 'shield-removed.json'), 'w', encoding='utf-8', newline='\n') as fh:
+              json.dump(dict(stats=stats, shots=log), fh, ensure_ascii=False, indent=1)
         print('ditulis:', len(touched), 'file blok')
 
 if __name__ == '__main__':

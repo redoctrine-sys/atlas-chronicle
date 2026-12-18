@@ -51,7 +51,13 @@ def _fix_shot(s):
         _nz=lambda t:''.join(c for c in _ud.normalize('NFD',t) if _ud.category(c)!='Mn').casefold()
         _pm={_nz(p_[0]):p_ for p_ in s['pins']}; _at=set(); _sh=[]
         for n,lo,la,c,e in s['shields']:
-            if _nz(n) in _pm: lo,la=_pm[_nz(n)][1],_pm[_nz(n)][2]; _at.add(n)
+            _kk=_nz(n)
+            if _kk not in _pm:   # state shield named after the state (Byzantium) attaches to the pin of its capital (Constantinople): data/shield-kinds.json
+                try:
+                    _cap=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'data','shield-kinds.json'),encoding='utf-8'))['negara'].get(n)
+                    if _cap and _nz(_cap[2]) in _pm: _kk=_nz(_cap[2])
+                except Exception: pass
+            if _kk in _pm: lo,la=_pm[_kk][1],_pm[_kk][2]; _at.add(n)
             _sh.append((n,lo,la,c,e))
         s['shields']=_sh; s['shield_attach']=_at
     for key in ('route',):
@@ -223,7 +229,13 @@ def draw_route(d,pts,cam,shift,prog,color,dashed=False,width=7):
             d.line([x1,y1,x2,y2],fill=color+(255,),width=4)
         acc+=ln
     if prog>0.03 and len(seg)>4:
-        ex,ey=seg[-1]; px,py=seg[-min(8,len(seg))]; ang=math.atan2(ey-py,ex-px)
+        ex,ey=seg[-1]; _acc=0.0; px,py=seg[-1]; _hx=None
+        for _q in range(len(seg)-1,0,-1):   # direction = tangent over the last ~26 px of ARC LENGTH (not a fixed point count): steady while the route grows, head always along the path (P0 2026-12-18)
+            _acc+=math.hypot(seg[_q][0]-seg[_q-1][0],seg[_q][1]-seg[_q-1][1]); px,py=seg[_q-1]
+            if _hx is None and _acc>=20: _hx=(seg[_q-1][0],seg[_q-1][1])   # head sits ~20 px before the end so the pin ring / shield at the end never hides it
+            if _acc>=26: break
+        ang=math.atan2(ey-py,ex-px)
+        if _hx is not None and _acc>=26: ex,ey=_hx
         for wd,col,sc in [(width+5,(244,236,216,235),1.18),(width+2,INK+(235,),1.08),(width,color+(255,),1.0)]:
             L=28*sc; Wd=14*sc
             tip=(ex+math.cos(ang)*L*0.55,ey+math.sin(ang)*L*0.55)
@@ -368,6 +380,7 @@ def clio_dicts_for(year):
         if SHORT.get(_p['Name'],'x') is None: continue
         _ex=_p['FromYear']<=year<=_p['ToYear']
         if not _ex and not (_p['Name'] not in _have and not _p['Name'].startswith('(') and _p['FromYear']-_tol<=year<=_p['ToYear']+_tol): continue
+        if not _ex and year<_NYNB.get(_p['Name'],-9999): continue   # successor states of the 1204 conquest etc.: the +-tol rule never draws them before their founding year (data/near-year-not-before.json)
         if not _ex: _near.add(_p['Name'])   # rule 25.17: a realm that starts/ends within +-tol years of the snapshot is still drawn (HRE starts 1202 in Cliopatria)
         out.append(dict(name=_p['Name'],member=(_p.get('MemberOf') or ''),geom=_shape(_g)))
     for _o in POLITY_OVERRIDE:   # swappable corrections on top of Cliopatria (duchy outlines etc.): {name, op: replace|union|subtract|intersect, geometry: GeoJSON geometry | file, member, from, to}
@@ -384,6 +397,12 @@ def clio_dicts_for(year):
     _CLIO_DICTS[year]=out; return out
 _CLIO_DICTS={}
 _NEAR_ONLY={}
+_DENY_LBL={}
+_dlp=os.path.join(os.path.dirname(os.path.abspath(__file__)),'data','label-deny-list.json')
+if os.path.exists(_dlp):
+    for _e in json.load(open(_dlp,encoding='utf-8')).get('entries',[]):
+        if _e.get('kind')=='polity' and _e.get('status')=='terverifikasi': _DENY_LBL[_e['match']]=(_e.get('not_before',-9999),_e.get('not_after',9999))
+_NYNB=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'data','near-year-not-before.json'),encoding='utf-8')) if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'data','near-year-not-before.json')) else {}
 POLITY_OVERRIDE=list(CFG.get('style',{}).get('polity_override',[]))
 _pof=CFG.get('style',{}).get('polity_override_file')
 if _pof: POLITY_OVERRIDE+=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),_pof),encoding='utf8'))
@@ -460,7 +479,7 @@ def _cache_extra():   # engine.py (land mask / sea fix), terrain layer module + 
     return b_
 def _cache_key(si):
     src = open(os.path.join(BASE, IN['regional_module'] if IN.get('regional_module') else 'peta/regional/render_peta_regional_uji90.py'), 'rb').read() if True else b''
-    return _hl.md5(json.dumps([SHOTS[si], shot_year(si), R.W, R.H, 'v3', PAN_P if (FIX.get('still_pan') and si in stills) else 0, bool(FIX.get('terrarium')) and not args.legacy_compat, 'terr5', 'v17draw24', LVL_RULE, CFG.get('style',{}).get('label_visibility_rule',{}), CFG.get('style',{}).get('carve_straits',[]),_hl.md5(json.dumps(POLITY_OVERRIDE,sort_keys=True).encode()).hexdigest(), 'lblnear', _hl.md5(json.dumps(CITIES,default=str).encode()).hexdigest(), CFG.get('style',{}).get('near_year_tol_label',0), CFG.get('style',{}).get('near_year_tol',5)], sort_keys=True, default=str).encode() + src + open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','region_v17.py'),'rb').read()+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','tactical_v17.py'),'rb').read()+(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','war_v18.py'),'rb').read() if (SHOTS[si].get('war') or shot_level(SHOTS[si])=='war') else b'')+_cache_extra()).hexdigest()[:16]
+    return _hl.md5(json.dumps([SHOTS[si], shot_year(si), R.W, R.H, 'v3', PAN_P if (FIX.get('still_pan') and si in stills) else 0, bool(FIX.get('terrarium')) and not args.legacy_compat, 'terr5', 'v17draw24', LVL_RULE, CFG.get('style',{}).get('label_visibility_rule',{}), CFG.get('style',{}).get('carve_straits',[]),_hl.md5(json.dumps(POLITY_OVERRIDE,sort_keys=True).encode()).hexdigest(), 'lblnear', json.dumps(_NYNB,sort_keys=True), json.dumps(_DENY_LBL,sort_keys=True), _hl.md5(json.dumps(CITIES,default=str).encode()).hexdigest(), CFG.get('style',{}).get('near_year_tol_label',0), CFG.get('style',{}).get('near_year_tol',5)], sort_keys=True, default=str).encode() + src + open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','region_v17.py'),'rb').read()+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','tactical_v17.py'),'rb').read()+(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','war_v18.py'),'rb').read() if (SHOTS[si].get('war') or shot_level(SHOTS[si])=='war') else b'')+_cache_extra()).hexdigest()[:16]
 def _release_view(fr):
     v=getattr(fr,'v',None)
     if v is not None: v.mos=None; v.elev=None  # proj/p1 need only z/x0/y0/cx/cy/k; mosaic+elev are the RAM hogs
@@ -523,6 +542,7 @@ for si,s in enumerate(SHOTS):
             if len(_auto)>=10: break
             _t=short_name(_w['name'])
             if _t in _pins or SHORT.get(_w['name'],'x') is None: continue
+            if _w['name'] in _DENY_LBL and not (_DENY_LBL[_w['name']][0]<=shot_year(si)<=_DENY_LBL[_w['name']][1]): continue   # verified deny-list (data/label-deny-list.json, status terverifikasi): no label outside the polity's verified years
             if _w['name'] in _NEAR_ONLY.get(shot_year(si),()) and not CFG.get('style',{}).get('near_year_tol_label',0): continue   # P0 2026-12-18: no label for a realm that is not in force in the shot year (wash stays, rule 25.17)
             _two=(_t.rsplit(' ',1)[0]+chr(10)+_t.rsplit(' ',1)[1]) if ' ' in _t else None
             _auto.append((_t,_w['geom'],_two))
