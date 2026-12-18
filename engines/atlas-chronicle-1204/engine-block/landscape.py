@@ -133,12 +133,12 @@ def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0
                     dr.line([(gx0, y), (gx0 + 1.5 * k, y - h * 0.9)], fill=GRASS + (a,), width=max(1, int(1.2 * k)))
                 log['grass'] += 1
             else:
-                if nz[yi, xi] < 0.52 or slope[yi, xi] > 0.03: continue
+                if nz[yi, xi] < (0.44 if sk else 0.52) or slope[yi, xi] > 0.03: continue
                 a = int(255 * lv['a_t']); n = int(rng.integers(3, 6)); r = 5.0 * k
                 if blk[max(0, int(y - 2 * r)):int(y + r), max(0, int(x - 2 * r)):int(x + 2 * r)].any(): continue
                 if sk:
                     _cl = clat_ if False else (v.bbox[1] + v.bbox[3]) / 2
-                    SK.clump(dr, x, y + r, r * 1.5, rng, 0.8 * k, int(a * 1.5), 'conifer' if (es[yi, xi] > 500 or _cl > 46) else 'broadleaf'); log['trees'] += 1; continue
+                    SK.forest(dr, x, y, tsp * 0.62, tsp * 0.42, rng, 0.55 * k, int(min(255, a * 1.6)), 'conifer' if (es[yi, xi] > 500 or _cl > 46) else 'broadleaf', size=3.6 * k); log['trees'] += 1; continue
                 for j in range(n):   # unnamed clump: small ink-outlined round crown on a short trunk
                     cx = x + rng.uniform(-1.8, 1.8) * r; cy = y + rng.uniform(-0.9, 0.9) * r; q = r * 0.62
                     dr.line([(cx, cy + q * 0.9), (cx, cy + q * 1.7)], fill=TREE_D + (a,), width=max(1, int(1.2 * k)))

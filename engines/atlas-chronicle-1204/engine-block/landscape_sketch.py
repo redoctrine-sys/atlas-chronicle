@@ -25,6 +25,15 @@ def _wobbly(rng, p0, p1, n, amp):
     return out
 
 
+GREENS = [(88, 126, 68), (104, 140, 76), (74, 112, 64), (124, 150, 84), (66, 102, 62), (140, 158, 92), (96, 134, 88), (112, 132, 70)]
+
+
+def _green(rng):
+    """varied tree fill: a palette pick plus a small per-tree brightness shift"""
+    c = GREENS[int(rng.integers(len(GREENS)))]; k = rng.uniform(0.9, 1.1)
+    return tuple(max(0, min(255, int(v * k))) for v in c)
+
+
 def _bez(p0, p1, p2, n=8):
     return [((1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * p1[0] + t * t * p2[0], (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * p1[1] + t * t * p2[1]) for t in [i / n for i in range(n + 1)]]
 
@@ -87,15 +96,16 @@ def hill(d, x, y, s, rng, k, a):
     _stroke(d, _wobbly(rng, (x + 1.2 * s, y), (x + 1.8 * s, y), 2, 0.015 * s), int(a * 0.6), w * 0.8)
 
 
-def conifer(d, x, y, s, rng, k, a):
+def conifer(d, x, y, s, rng, k, a, fa=0.9, tiers=None):
     """one pine: leaning trunk, 3-4 ragged tiers, vertical shade strokes on the right"""
     w = 1.05 * k
-    lean = _j(rng, 0.06 * s); tiers = int(rng.integers(3, 5))
+    lean = _j(rng, 0.06 * s); tiers = tiers or int(rng.integers(3, 5)); fillc = _green(rng)
     _stroke(d, [(x, y), (x + lean, y - 0.5 * s)], a, w)
     for i in range(tiers):
         cy = y - s * (0.3 + 0.36 * i); top = cy - s * 0.5; hw = s * (0.44 - 0.07 * i) * rng.uniform(0.9, 1.1); cx = x + lean * (0.4 + 0.2 * i)
         L = [(cx - hw, cy), (cx - hw * 0.45, cy - 0.12 * s), (cx - hw * 0.5, cy - 0.1 * s), (cx + _j(rng, 0.04 * s), top)]
         R = [(cx + _j(rng, 0.04 * s), top), (cx + hw * 0.5, cy - 0.1 * s), (cx + hw * 0.45, cy - 0.12 * s), (cx + hw, cy)]
+        d.polygon([(cx - hw, cy), (cx - hw * 0.45, cy - 0.12 * s), (cx - hw * 0.5, cy - 0.1 * s), (cx, top), (cx + hw * 0.5, cy - 0.1 * s), (cx + hw * 0.45, cy - 0.12 * s), (cx + hw, cy), (cx + hw * 0.3, cy + 0.06 * s), (cx - hw * 0.3, cy + 0.06 * s)], fill=fillc + (int(a * fa),))
         _stroke(d, L, a, w); _stroke(d, R, a, w)
         _stroke(d, [(cx - hw, cy), (cx - hw * 0.3, cy + 0.07 * s), (cx + hw * 0.3, cy + 0.03 * s), (cx + hw, cy)], int(a * 0.8), w * 0.9)
         for j2 in range(3):
@@ -103,16 +113,19 @@ def conifer(d, x, y, s, rng, k, a):
             _stroke(d, [(xx, cy - 0.05 * s), (xx + 0.05 * s, cy - 0.25 * s * (1 - 0.25 * j2))], int(a * 0.55), w * 0.7)
 
 
-def broadleaf(d, x, y, s, rng, k, a):
+def broadleaf(d, x, y, s, rng, k, a, fa=0.9):
     """one broadleaf tree: smooth scalloped crown, curved shade arcs lower right, trunk with a fork"""
     w = 1.0 * k
     _stroke(d, [(x, y), (x + _j(rng, 0.03 * s), y - 0.42 * s)], a, w * 1.1)
     cx, cy, r = x, y - 0.8 * s, 0.52 * s
     n = 13
     pts = [(cx + r * (1.0 + 0.1 * math.sin(i * 2.1)) * math.cos(2 * math.pi * i / n) * 1.1, cy + r * (1.0 + 0.1 * math.sin(i * 2.1)) * math.sin(2 * math.pi * i / n) * 0.9) for i in range(n + 1)]
+    arcs = []
     for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
         mx, my = (x0 + x1) / 2, (y0 + y1) / 2; vx, vy = mx - cx, my - cy; ln = math.hypot(vx, vy) or 1.0
-        _stroke(d, _bez((x0, y0), (mx + vx / ln * 0.2 * s, my + vy / ln * 0.2 * s), (x1, y1), 5), a, w)
+        arcs.append(_bez((x0, y0), (mx + vx / ln * 0.2 * s, my + vy / ln * 0.2 * s), (x1, y1), 5))
+    d.polygon([q for ar in arcs for q in ar], fill=_green(rng) + (int(a * fa),))
+    for ar in arcs: _stroke(d, ar, a, w)
     for i in range(3):
         ax0 = cx - r * 0.1 + r * 0.38 * i; ay0 = cy + r * (0.2 + 0.1 * i)
         _stroke(d, _bez((ax0, ay0), (ax0 + 0.12 * s, ay0 + 0.12 * s), (ax0 + 0.26 * s, ay0 - 0.02 * s), 5), int(a * 0.65), w * 0.8)
@@ -140,3 +153,20 @@ def grass(d, x, y, s, rng, k, a):
         px = x + _j(rng, 0.7 * s); py = y + rng.uniform(0.02, 0.18) * s
         d.ellipse([px - 0.7 * k, py - 0.7 * k, px + 0.7 * k, py + 0.7 * k], fill=INK + (int(a * 0.7),))
     _stroke(d, _wobbly(rng, (x - 0.7 * s, y + 0.04 * s), (x + 0.7 * s, y + 0.04 * s), 3, 0.02 * s), int(a * 0.5), w * 0.8)
+
+
+def forest(d, x, y, rx, ry, rng, k, a, kind='conifer', size=4.0, gap=0.8):
+    """dense forest patch (reference sheet style): many small trees packed inside an ellipse, back to front.
+    Each tree gets its own green and its own fill opacity so the patch reads as a full, varied canopy."""
+    pts = []; tries = 0; mind = size * gap
+    while tries < 260 and len(pts) < 70:
+        tries += 1
+        t = rng.uniform(0, 2 * math.pi); r = math.sqrt(rng.uniform(0, 1))
+        px = x + rx * r * math.cos(t); py = y + ry * r * math.sin(t)
+        if all((px - qx) ** 2 + ((py - qy) * 1.6) ** 2 > mind * mind for qx, qy in pts): pts.append((px, py))
+    for px, py in sorted(pts, key=lambda q: q[1]):
+        kk = kind if rng.random() < 0.85 else ('broadleaf' if kind == 'conifer' else 'conifer')
+        sz = size * rng.uniform(0.8, 1.15); fa = rng.uniform(0.45, 0.95)
+        if kk == 'conifer': conifer(d, px, py, sz, rng, k, a, fa, tiers=2 if sz < 4.2 else 3)
+        else: broadleaf(d, px, py, sz, rng, k, a, fa)
+    return len(pts)
