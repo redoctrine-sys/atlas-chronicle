@@ -69,6 +69,8 @@ def _blocked(avoid, pins, shape, ring):
 
 def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0):
     lv = LV.get(level, LV['region']); opt = (style or {})
+    if level == 'region':   # Skipper 2026-12-18: zoom region = no landscape (tactical + war only)
+        return L.convert('RGBA').copy(), dict(peaks=0, hills=0, trees=0, grass=0, river_px=0, in_avoid_px=0, removed_px=0, skipped='region')
     Wd, Hd = L.size
     k = Wd / scale_ref                                   # glyph scale vs a 1280-px-wide frame
     el = cv2.resize(v.elev, (Wd, Hd), interpolation=cv2.INTER_LINEAR)
