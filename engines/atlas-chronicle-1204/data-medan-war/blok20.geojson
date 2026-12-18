@@ -43,7 +43,8 @@
     ],
     "aktif": true,
     "label_en": "Roman road to Lille",
-    "alasan_keputusan": "DIPAKAI aturan Skipper 2026-12-18: mempengaruhi cerita — Philip mundur dari Tournai ke Lille lewat jalan Romawi; sekutu menyusul dan memaksa perang saat penyeberangan Marque (B20-16–17)."
+    "alasan_keputusan": "UTAMA koreksi Skipper 2026-12-18: landscape selalu ada; fitur ini mempengaruhi cerita jadi paling jelas terlihat — Philip mundur dari Tournai ke Lille lewat jalan Romawi; sekutu menyusul dan memaksa perang saat penyeberangan Marque (B20-16–17).",
+    "tingkat_tampilan": "utama"
    }
   },
   {
@@ -69,7 +70,8 @@
     ],
     "aktif": true,
     "label_en": "Bouvines bridge",
-    "alasan_keputusan": "DIPAKAI aturan Skipper 2026-12-18: mempengaruhi cerita — Bagasi dan infanteri Prancis sudah menyeberang; Philip memanggil kembali dan berperang dengan sungai/rawa Marque di belakang, 150 sersan menjaga jembatan sebagai jalan mundur satu-satunya (B20-16)."
+    "alasan_keputusan": "UTAMA koreksi Skipper 2026-12-18: landscape selalu ada; fitur ini mempengaruhi cerita jadi paling jelas terlihat — Bagasi dan infanteri Prancis sudah menyeberang; Philip memanggil kembali dan berperang dengan sungai/rawa Marque di belakang, 150 sersan menjaga jembatan sebagai jalan mundur satu-satunya (B20-16).",
+    "tingkat_tampilan": "utama"
    }
   },
   {
@@ -117,7 +119,8 @@
      "B20-16"
     ],
     "aktif": false,
-    "alasan_keputusan": "DIBUANG keputusan Skipper 2026-12-18: fitur belum pasti (hutan Bouvines)."
+    "alasan_keputusan": "DIBUANG keputusan Skipper 2026-12-18: fitur belum pasti (hutan Bouvines).",
+    "tingkat_tampilan": "dibuang-belum-pasti"
    }
   }
  ]

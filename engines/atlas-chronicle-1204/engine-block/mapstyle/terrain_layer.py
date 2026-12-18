@@ -6,7 +6,8 @@ berbingkai, hutan = wash hijau + glyph pohon, bukit = label halo di atas DEM,
 jembatan = garis papan melintasi sungai. Fitur ber-certainty tidak pasti
 digambar lebih transparan. Sejak keputusan Skipper 2026-12-18: fitur belum pasti
 nonaktif (aktif=False), tanpa tanda (?) di layar, dan hanya fitur yang
-mempengaruhi cerita yang digambar.
+mempengaruhi cerita tampil utama, fitur lain latar lebih tenang
+(koreksi Skipper 2026-12-18: landscape selalu ada).
 
 Hook di block_engine.py default MATI (style.terrain_layer di config);
 Code menilai dan menyambungnya sesudah render final prolog + Blok 1.
@@ -69,7 +70,7 @@ def draw(img_rgb, proj, features, fonts_dir=None, scale=1.0, avoid=(), pins=()):
         p = feat.get('properties', {}); g = feat.get('geometry') or {}
         if p.get('aktif') is False: continue
         jenis = p.get('jenis'); unc = _uncertain(p)
-        alpha = 150 if unc else 225
+        alpha = 225 if p.get('tingkat_tampilan') == 'utama' else (110 if p.get('tingkat_tampilan') == 'latar' else (150 if unc else 225))
         coords = g.get('coordinates') or []
         if g.get('type') == 'Polygon':
             rings = [[proj(lo, la) for lo, la in ring] for ring in coords]

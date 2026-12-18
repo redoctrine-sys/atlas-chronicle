@@ -25,7 +25,8 @@
     ],
     "aktif": true,
     "label_en": "Louge bridge",
-    "alasan_keputusan": "DIPAKAI aturan Skipper 2026-12-18: mempengaruhi cerita — Pasukan Foix/Toulouse memaksa masuk gerbang utara lewat jembatan sempit Louge dan dipukul mundur; kamp sekutu di utara kota di atas Louge (B19-12)."
+    "alasan_keputusan": "UTAMA koreksi Skipper 2026-12-18: landscape selalu ada; fitur ini mempengaruhi cerita jadi paling jelas terlihat — Pasukan Foix/Toulouse memaksa masuk gerbang utara lewat jembatan sempit Louge dan dipukul mundur; kamp sekutu di utara kota di atas Louge (B19-12).",
+    "tingkat_tampilan": "utama"
    }
   },
   {
@@ -51,7 +52,8 @@
     ],
     "aktif": true,
     "label_en": "Garonne bridge",
-    "alasan_keputusan": "DIPAKAI aturan Skipper 2026-12-18: mempengaruhi cerita — Simon masuk Muret malam 11 September lewat jembatan Garonne (piagam pendirian jembatan 1203); milisi Toulouse tenggelam mengejar perahu di Garonne sesudah rout (B19-12–13)."
+    "alasan_keputusan": "UTAMA koreksi Skipper 2026-12-18: landscape selalu ada; fitur ini mempengaruhi cerita jadi paling jelas terlihat — Simon masuk Muret malam 11 September lewat jembatan Garonne (piagam pendirian jembatan 1203); milisi Toulouse tenggelam mengejar perahu di Garonne sesudah rout (B19-12–13).",
+    "tingkat_tampilan": "utama"
    }
   },
   {
@@ -91,7 +93,8 @@
     ],
     "aktif": true,
     "label_en": "Road to Toulouse",
-    "alasan_keputusan": "DIPAKAI aturan Skipper 2026-12-18: mempengaruhi cerita — Poros Muret–Toulouse: sekutu datang dari Toulouse, Raymond kabur kembali ke Toulouse sesudah Peter tewas (B19-12–14)."
+    "alasan_keputusan": "UTAMA koreksi Skipper 2026-12-18: landscape selalu ada; fitur ini mempengaruhi cerita jadi paling jelas terlihat — Poros Muret–Toulouse: sekutu datang dari Toulouse, Raymond kabur kembali ke Toulouse sesudah Peter tewas (B19-12–14).",
+    "tingkat_tampilan": "utama"
    }
   }
  ]

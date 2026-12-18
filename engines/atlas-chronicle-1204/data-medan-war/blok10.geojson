@@ -27,7 +27,8 @@
     ],
     "aktif": true,
     "label_en": "Gaillard chalk ridge",
-    "alasan_keputusan": "DIPAKAI aturan Skipper 2026-12-18: mempengaruhi cerita — Kastel di punggung kapur ±90 m di atas Seine; hanya bisa diserang dari plateau tenggara yang lebih tinggi, tempat Prancis berkemah dan memasang mesin (B10-04–05). Label saja; relief Terrarium."
+    "alasan_keputusan": "UTAMA koreksi Skipper 2026-12-18: landscape selalu ada; fitur ini mempengaruhi cerita jadi paling jelas terlihat — Kastel di punggung kapur ±90 m di atas Seine; hanya bisa diserang dari plateau tenggara yang lebih tinggi, tempat Prancis berkemah dan memasang mesin (B10-04–05). Label saja; relief Terrarium.",
+    "tingkat_tampilan": "utama"
    }
   },
   {
@@ -62,7 +63,8 @@
      "B10-03"
     ],
     "aktif": false,
-    "alasan_keputusan": "DIBUANG keputusan Skipper 2026-12-18: garis jembatan perahu Gaillard dikeluarkan."
+    "alasan_keputusan": "DIBUANG keputusan Skipper 2026-12-18: garis jembatan perahu Gaillard dikeluarkan.",
+    "tingkat_tampilan": "dibuang-belum-pasti"
    }
   },
   {
@@ -106,7 +108,8 @@
     ],
     "aktif": true,
     "label_en": "Road to Rouen",
-    "alasan_keputusan": "DIPAKAI aturan Skipper 2026-12-18: mempengaruhi cerita — Pasukan darat bantuan John datang lewat jalan (B10-02); sesudah Gaillard jatuh Maret 1204 jalan ke Rouen terbuka (B10-05)."
+    "alasan_keputusan": "UTAMA koreksi Skipper 2026-12-18: landscape selalu ada; fitur ini mempengaruhi cerita jadi paling jelas terlihat — Pasukan darat bantuan John datang lewat jalan (B10-02); sesudah Gaillard jatuh Maret 1204 jalan ke Rouen terbuka (B10-05).",
+    "tingkat_tampilan": "utama"
    }
   }
  ]
