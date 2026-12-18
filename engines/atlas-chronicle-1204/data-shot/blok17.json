@@ -50,7 +50,9 @@
    ],
    "world": true,
    "catatan": "belum pasti: shot transisi dunia Prancis ke China; cam dunia tidak memuat kedua ujung sekaligus, pan mengikuti rencana visual",
-   "grey": []
+   "grey": [],
+   "fullscreen_start": 0.0,
+   "fullscreen_dur": 3.0
   },
   {
    "kode": "B17-02",

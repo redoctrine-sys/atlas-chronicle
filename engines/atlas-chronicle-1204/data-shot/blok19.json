@@ -43,7 +43,9 @@
     "Territory wash = ruler",
     "City pin = named place"
    ],
-   "catatan": "belum pasti: cam dunia lebar 80 tidak memuat Jin/Genghis di timur jauh; keduanya hanya disebut VO, visual berjangkar Iberia"
+   "catatan": "belum pasti: cam dunia lebar 80 tidak memuat Jin/Genghis di timur jauh; keduanya hanya disebut VO, visual berjangkar Iberia",
+   "fullscreen_start": 0.0,
+   "fullscreen_dur": 3.9
   },
   {
    "kode": "B19-02",
@@ -1125,7 +1127,9 @@
     ]
    ],
    "panel": "still",
-   "caption": "James, aged five — already in Simon's hands"
+   "caption": "James, aged five — already in Simon's hands",
+   "fullscreen_start": 6.5,
+   "fullscreen_dur": 4.0
   },
   {
    "kode": "B19-16",

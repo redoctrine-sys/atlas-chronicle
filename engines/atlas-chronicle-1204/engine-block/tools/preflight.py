@@ -27,8 +27,8 @@ import argparse, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ENG = os.path.normpath(os.path.join(HERE, '..'))
 
-FS_MIN_S = 6.0   # ambang fullscreen (Skipper)
-FS_MAX = 42      # batas fullscreen per episode (Skipper)
+FS_MIN_S = 12.0   # shot statis minimal untuk selingan (Skipper 18.14)
+FS_MAX = 37      # jumlah selingan per episode (Skipper 18.14)
 FS_COUNT = [0]
 CITY_KM = 40   # toleransi shield negara dari kota/ibu kota (km)
 ARMY_KM = 30   # toleransi shield pasukan dari blok pasukan (km)
@@ -187,17 +187,20 @@ def run_block(assets, n, deny, over, plan):
                     add(k, 'shield_ok', 'info', 'shield "%s" = %s%s' % (x[0], kd, ' (override)' if ov and kd == 'tokoh-tak-sah' else ''))
             if s.get('level') != 'war' and not over.get('shield_nonwar_ok', {}).get(k) and 'pasukan' in kinds:
                 add(k, 'shield_non_war', 'info', 'shield pasukan di peta %s: %s' % (lvl, ', '.join(x[0] for x in sh)))
-        # fullscreen still (Skipper 2026-12-18): maks 42 per episode, shot >= 6 dtk, ada still, tanpa gerak (war/route)
+        # selingan fullscreen (Skipper 2026-12-18 18.14): transisi antarblok (start 0) atau statis >= 12 dtk; 3-4 dtk; maks 37 per episode
         r_ = next((r for r in rows if r['kode'] == k), None)
         dur_ = ((r_ or {}).get('vo') or {}).get('durasi_dtk') or 0
+        fd_ = float(s.get('fullscreen_dur') or 0); f0_ = float(s.get('fullscreen_start') or 0)
         static_ = not (s.get('war') or s.get('route') or s.get('routes') or s.get('world'))
-        if s.get('fullscreen'):
+        if fd_:
             FS_COUNT[0] += 1
-            if dur_ < FS_MIN_S: add(k, 'fullscreen', 'warn', 'fullscreen tetapi durasi %.1f dtk < %g dtk' % (dur_, FS_MIN_S))
-            if not static_: add(k, 'fullscreen', 'warn', 'fullscreen tetapi shot punya gerak (war/route/world): peta harus tetap')
-            if not ((r_ or {}).get('still') or {}).get('file'): add(k, 'fullscreen', 'warn', 'fullscreen tanpa file still di shot_plan')
+            if not (3.0 - 1e-6 <= fd_ <= 4.0 + 1e-6): add(k, 'fullscreen', 'warn', 'selingan %.1f dtk di luar 3-4 dtk' % fd_)
+            if f0_ + fd_ > dur_ + 0.05: add(k, 'fullscreen', 'warn', 'selingan %.1f+%.1f melewati durasi shot %.1f' % (f0_, fd_, dur_))
+            if f0_ > 0.05 and dur_ < FS_MIN_S: add(k, 'fullscreen', 'warn', 'selingan statis di shot %.1f dtk < %g dtk' % (dur_, FS_MIN_S))
+            if f0_ > 0.05 and not static_: add(k, 'fullscreen', 'warn', 'selingan statis di shot dengan gerak (war/route/world)')
+            if not ((r_ or {}).get('still') or {}).get('file'): add(k, 'fullscreen', 'info', 'selingan menunggu still (belum ada file di shot_plan)')
         elif static_ and dur_ >= FS_MIN_S and k in _lost_all_shields():
-            add(k, 'fullscreen_kandidat', 'info', 'shot statis %.1f dtk, shield tokoh dicabut semua: kandidat still fullscreen (konflik/keputusan tanpa pasukan)' % dur_)
+            add(k, 'fullscreen_kandidat', 'info', 'shot statis %.1f dtk, shield tokoh dicabut semua: kandidat selingan' % dur_)
         # legend
         for row in s.get('legend') or []:
             if DATA_LEGEND_RE.search(row):

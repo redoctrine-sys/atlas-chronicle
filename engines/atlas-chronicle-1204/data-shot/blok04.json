@@ -74,7 +74,9 @@
     "Territory wash = ruler",
     "Shield = state (capital)",
     "City pin = named place"
-   ]
+   ],
+   "fullscreen_start": 0.0,
+   "fullscreen_dur": 3.0
   },
   {
    "kode": "B4-02",
@@ -128,7 +130,9 @@
     ]
    ],
    "panel": "still",
-   "caption": "George III crowns Tamar beside him"
+   "caption": "George III crowns Tamar beside him",
+   "fullscreen_start": 9.1,
+   "fullscreen_dur": 4.0
   },
   {
    "kode": "B4-04",

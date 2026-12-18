@@ -63,7 +63,9 @@
     "Territory wash = ruler",
     "City pin = named place"
    ],
-   "catatan": "belum pasti: pin GHOR di Firozkoh perkiraan; lokasi persis ibu kota Ghor diperdebatkan"
+   "catatan": "belum pasti: pin GHOR di Firozkoh perkiraan; lokasi persis ibu kota Ghor diperdebatkan",
+   "fullscreen_start": 0.0,
+   "fullscreen_dur": 3.8
   },
   {
    "kode": "B13-02",

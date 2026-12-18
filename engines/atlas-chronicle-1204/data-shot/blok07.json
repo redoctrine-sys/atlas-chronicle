@@ -76,7 +76,9 @@
     "Shield = ruler / leader",
     "City pin = named place"
    ],
-   "world": true
+   "world": true,
+   "fullscreen_start": 0.0,
+   "fullscreen_dur": 4.0
   },
   {
    "kode": "B7-02",
@@ -773,7 +775,9 @@
      "r"
     ]
    ],
-   "card": "Over a marriage, he had bent. Over Normandy, he would not."
+   "card": "Over a marriage, he had bent. Over Normandy, he would not.",
+   "fullscreen_start": 8.0,
+   "fullscreen_dur": 4.0
   },
   {
    "kode": "B7-16",

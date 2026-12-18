@@ -170,7 +170,9 @@
     "Arrow = sea route"
    ],
    "catatan": "belum pasti: shot gabungan dunia (stepa) ke region Zara; cam = keadaan akhir Zara, Temujin hanya act awal di luar frame; rute utusan digambar dari Konstantinopel menyusuri laut, jalur historis utusan Alexios/Philip tidak pasti",
-   "movement": true
+   "movement": true,
+   "fullscreen_start": 0.0,
+   "fullscreen_dur": 3.4
   },
   {
    "kode": "B3-02",

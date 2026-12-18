@@ -849,7 +849,7 @@ def screen_xy(lon,lat,cam,shift):
         return px+(x-px)*u,py+(y-py)*u
     return x,y
 
-N=int(round(DUR*FPS)); sheet_idx={int((r['offset_lokal_dtk']+r['vo']['durasi_dtk']*0.62)*FPS):r['kode'] for r in rows}
+N=int(round(DUR*FPS)); _sf=[float(x) for x in os.environ.get('SHEET_FRACS','0.62').split(',')]; sheet_idx={int((r['offset_lokal_dtk']+r['vo']['durasi_dtk']*_f)*FPS):r['kode'] for r in rows for _f in _sf}   # SHEET_FRACS=0.1,0.5,0.9 samples several moments per shot (selingan checks)
 sheet=[]
 sel=set()
 if args.frames: sel|={int(x) for x in args.frames.split(',') if x}
@@ -1231,7 +1231,9 @@ for i in _times:
                 SYM_LOG.setdefault(si,{})[nama]=('ok' if _bx else 'no_water_spot')
             paste_fade(frame,lab,lx,ly,u,0.85+0.15*u); d=ImageDraw.Draw(frame,'RGBA')
     # panel still / kartu fakta
-    if si in stills and s.get('pins') and not FIX.get('panel_slots'):
+    _fsd=float(s.get('fullscreen_dur') or 0); _fs0=float(s.get('fullscreen_start') or 0); _shd=rows[si]['vo']['durasi_dtk']   # selingan (Skipper 2026-12-18): still fullscreen replaces the map only in [start, start+dur] of the shot
+    _fs_on=bool(_fsd) and _fs0<=lt<=_fs0+_fsd
+    if si in stills and s.get('pins') and not FIX.get('panel_slots') and not _fsd:
         # marker aktif ke (979,311): geser area peta (pin ikut), panel kiri 830x467
         _n,_lon,_lat,_c,_side=s['pins'][0]
         _x,_y=screen_xy(_lon,_lat,cam,shift) if not s.get('world') else (979,311)
@@ -1243,17 +1245,20 @@ for i in _times:
         _pad=np.pad(_map,((1250,1250),(1250,1250),(0,0)),mode='constant',constant_values=((238,238),(229,229),(208,208)))
         _bg=Image.fromarray(_pad[1250-_dy:1250-_dy+MH,1250-_dx:1250-_dx+MW])
         frame.paste(_bg,(0,0)); d=ImageDraw.Draw(frame,'RGBA')
-    if si in stills and not (SLOT_REPORT.get(si,{}).get('war_delay') and lt<still_in(si)):   # war_delay: whole panel waits for the contact X
-        im=stills[si]; pw,ph,px,py=((MW,MH,0,0) if s.get('fullscreen') else (lambda S:(S['w'],S['h'],S['x'],S['y']))(choose_slot(si)) if FIX.get('panel_slots') else (640,360,24,78))   # fullscreen still (Skipper 2026-12-18): fills the whole map area; rail, subtitle band and 'AI generated' badge stay
-        u=min(lt/rows[si]['vo']['durasi_dtk'],1); sc=1.03+0.03*u
+    if si in stills and (_fs_on if _fsd else True) and not (SLOT_REPORT.get(si,{}).get('war_delay') and lt<still_in(si) and not _fsd):   # war_delay: whole panel waits for the contact X
+        im=stills[si]; pw,ph,px,py=((MW,MH,0,0) if (s.get('fullscreen') or _fsd) else (lambda S:(S['w'],S['h'],S['x'],S['y']))(choose_slot(si)) if FIX.get('panel_slots') else (640,360,24,78))   # fullscreen still (Skipper 2026-12-18): fills the whole map area; rail, subtitle band and 'AI generated' badge stay
+        u=min(((lt-_fs0)/_fsd) if _fsd else lt/rows[si]['vo']['durasi_dtk'],1); u=max(u,0); sc=1.03+0.03*u
         key=(si,int(u*20))
         if key not in PANEL_CACHE:
             cw,ch=int(im.width/sc),int(im.height/sc)
             PANEL_CACHE[key]=im.crop(((im.width-cw)//2,(im.height-ch)//2,(im.width+cw)//2,(im.height+ch)//2)).resize((pw,ph),Image.BILINEAR)
         crop=PANEL_CACHE[key].copy()
         fade=ease_in(lt,0.3 if s.get('fullscreen') else (still_in(si) if FIX.get('panel_slots') else 1.2),0.6)
+        if _fsd:   # selingan: 0.3 s fade in (not for a transition at 0.0: the still is already up), 0.3 s fade out unless it ends with the shot (punch at the end: next shot opens on its map)
+            fade=1.0 if _fs0<0.05 and lt<0.3 else ease_in(lt,_fs0,0.3)
+            if _fs0+_fsd<_shd-0.05: fade=min(fade,1-ease_in(lt,_fs0+_fsd-0.3,0.3))
         _base=frame.copy() if fade<1 else None   # box (paper mat), image, caption and 'AI generated' fade in together as ONE layer (Ridho 2026-12-18: the box used to appear first, the picture later)
-        if not s.get('fullscreen'): d=torn_rect(frame,px-10,py-10,pw+20,ph+20,fill=(246,239,222))  # mat kertas sobek di belakang still (not for fullscreen)
+        if not (s.get('fullscreen') or _fsd): d=torn_rect(frame,px-10,py-10,pw+20,ph+20,fill=(246,239,222))  # mat kertas sobek di belakang still (not for fullscreen)
         frame.paste(crop,(px,py)); d=ImageDraw.Draw(frame,'RGBA')
         cap=s.get('caption','')
         d.rectangle([px,py+ph-38,px+pw,py+ph],fill=(38,30,22,215))
@@ -1261,7 +1266,7 @@ for i in _times:
         while _cs>11 and d.textlength(cap,font=font(_cs,True))>pw-28: _cs-=1   # caption always fits the (possibly small) still
         while len(cap)>1 and d.textlength(cap,font=font(_cs,True))>pw-28: cap=cap[:-2].rstrip()+'…'   # still too long at the 11 px floor: ellipsis, never overflow the still
         d.text((px+14,py+ph-38+(38-_cs)//2-2),cap,font=font(_cs,True),fill=CREAM+(255,))   # _cs=17: y = py+ph-30, identical to the old fixed position
-        d.text((px+12,py+10),'AI generated',font=font(22,True),fill=(255,246,220,255),
+        d.text((px+12,py+10+(52 if (s.get('fullscreen') or _fsd) else 0)),'AI generated',font=font(22,True),fill=(255,246,220,255),
                stroke_width=2,stroke_fill=(40,30,20,255))
         if _base is not None:
             frame=Image.blend(_base,frame,max(0.0,min(1.0,fade))); d=ImageDraw.Draw(frame,'RGBA')
@@ -1274,7 +1279,7 @@ for i in _times:
         frame.paste(Image.blend(frame,_cf,ease_in(lt,0,0.6)),(0,0)); d=ImageDraw.Draw(frame,'RGBA')
     # legenda maks 3, hanya shot kemunculan simbol
     if s.get('legend') and not FIX.get('legend_in_rail'):
-        lx,ly=(700 if si in stills else 18),MH-24-26*len(s['legend'])  # legenda tidak tertutup still 640x360
+        lx,ly=(700 if (si in stills and not _fsd) else 18),MH-24-26*len(s['legend'])  # legenda tidak tertutup still 640x360
         d=torn_rect(frame,lx-6,ly-6,306,MH-14-(ly-6))
         for k,txt in enumerate(s['legend']):
             d.text((lx+6,ly+k*26),txt,font=font(15),fill=INK+(255,))
@@ -1343,7 +1348,7 @@ def audio_events():
     ev=[]
     for si,r in enumerate(rows):
         st=r['offset_lokal_dtk']; s_=SHOTS[si]
-        if si in stills and s_.get('pins'): ev.append({'t':round(st+still_in(si),3),'event':'panel_in','shot':r['kode']})
+        if si in stills and s_.get('pins') and not s_.get('fullscreen_dur'): ev.append({'t':round(st+still_in(si),3),'event':'panel_in','shot':r['kode']})
         if si>0 and not s_.get('world') and s_['cam']!=SHOTS[si-1]['cam']: ev.append({'t':round(st+0.3,3),'event':'camera_move','shot':r['kode']})
     return ev
 json.dump({'audio_events': audio_events(), 'panel_slots': {rows[k]['kode']: v for k, v in sorted(SLOT_REPORT.items())}}, open(os.path.join(OUT, 'engine_report.json'), 'w'), indent=1)
@@ -1422,16 +1427,19 @@ def run_gates():
     for g in gate_region:
         if g.get('shield_blank'): fails.append(f"{g['shot']}: blank shield (no emblem) on {sorted(set(g['shield_blank']))}")
     if FIX.get('legend_in_rail') and not CFG.get('legend',{}).get('symbols',{}).get('enabled'): fails.append('legend: rows must carry a symbol (legend.symbols.enabled)')   # Ridho 2026-12-16
-    _fsm=CFG.get('gates_qa',{}).get('fullscreen_gate','warn'); _fsmin=CFG.get('gates_qa',{}).get('fullscreen_min_s',6.0)   # Skipper 2026-12-18: fullscreen still limited (42 per episode), only on shots >= 6 s, needs a still
+    _fsm=CFG.get('gates_qa',{}).get('fullscreen_gate','warn')   # selingan fullscreen (Skipper 2026-12-18 18.14): only block transitions (start 0) or static shots >= 12 s; 3-4 s long; needs a still; max 37 per episode (counted in preflight)
     for _si_,_s_ in enumerate(SHOTS):
-        if not _s_.get('fullscreen'): continue
-        _why_=None
-        if _si_ not in stills: _why_='fullscreen shot has no still'
-        elif rows[_si_]['vo']['durasi_dtk']<_fsmin: _why_=f"fullscreen shot shorter than {_fsmin:g} s ({rows[_si_]['vo']['durasi_dtk']:.1f} s)"
-        elif _s_.get('war') or _s_.get('route') or _s_.get('routes'): _why_='fullscreen shot has movement (war/route): map must stay'
+        _d_=float(_s_.get('fullscreen_dur') or 0)
+        if not _d_ and not _s_.get('fullscreen'): continue
+        _why_=None; _sh_=rows[_si_]['vo']['durasi_dtk']; _st_=float(_s_.get('fullscreen_start') or 0)
+        if _si_ not in stills: _why_='selingan fullscreen has no still yet'
+        elif _d_ and not (3.0-1e-6<=_d_<=4.0+1e-6): _why_=f'selingan {_d_:g} s outside 3-4 s'
+        elif _d_ and _st_+_d_>_sh_+0.05: _why_=f'selingan {_st_:g}+{_d_:g} s runs past the shot ({_sh_:.1f} s)'
+        elif _d_ and _st_>0.05 and _sh_<12.0: _why_=f'static selingan in a shot shorter than 12 s ({_sh_:.1f} s)'
+        elif _st_>0.05 and (_s_.get('war') or _s_.get('route') or _s_.get('routes')): _why_='static selingan in a shot with army/route movement'
         if _why_:
             _msg_=f"{_s_.get('kode')}: {_why_}"
-            if _fsm=='fail': fails.append(_msg_)
+            if _fsm=='fail' and 'no still yet' not in _why_: fails.append(_msg_)
             else: print('FULLSCREEN WARNING',_msg_,flush=True)
     _stm=CFG.get('gates_qa',{}).get('still_subject_gate','warn')   # P0 2026-12-18: the still panel must never cover the subject (pins, shields, troops, contact): slot choice reports overlap_px>0 only in its last-resort pass
     for _k_,_sr_ in sorted(SLOT_REPORT.items()):

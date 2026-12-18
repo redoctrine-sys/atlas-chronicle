@@ -39,7 +39,9 @@
    ],
    "legend": [
     "Territory wash = ruler"
-   ]
+   ],
+   "fullscreen_start": 0.0,
+   "fullscreen_dur": 3.8
   },
   {
    "kode": "B8-02",
@@ -1342,7 +1344,9 @@
      ],
      "r"
     ]
-   ]
+   ],
+   "fullscreen_start": 11.1,
+   "fullscreen_dur": 4.0
   },
   {
    "kode": "B8-19",

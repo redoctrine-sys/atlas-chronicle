@@ -53,7 +53,9 @@
     "Territory wash = ruler",
     "Hatching = disputed / contested"
    ],
-   "catatan": "belum pasti: act Inggris memakai Angevin Empire (wash wine) untuk kontinuitas; padanan Kingdom of England juga ada di daftar"
+   "catatan": "belum pasti: act Inggris memakai Angevin Empire (wash wine) untuk kontinuitas; padanan Kingdom of England juga ada di daftar",
+   "fullscreen_start": 0.0,
+   "fullscreen_dur": 4.0
   },
   {
    "kode": "B20-02",
@@ -1187,7 +1189,9 @@
     ]
    ],
    "panel": "still",
-   "caption": "June 1215 — Magna Carta sealed at Runnymede"
+   "caption": "June 1215 — Magna Carta sealed at Runnymede",
+   "fullscreen_start": 6.9,
+   "fullscreen_dur": 4.0
   },
   {
    "kode": "B20-20",
@@ -1260,7 +1264,9 @@
     ]
    ],
    "panel": "still",
-   "caption": "Sealed in wax — justice not sold, denied, or delayed"
+   "caption": "Sealed in wax — justice not sold, denied, or delayed",
+   "fullscreen_start": 10.8,
+   "fullscreen_dur": 4.0
   },
   {
    "kode": "B20-22",
@@ -1364,7 +1370,9 @@
      ],
      "r"
     ]
-   ]
+   ],
+   "fullscreen_start": 10.0,
+   "fullscreen_dur": 4.0
   }
  ]
 }

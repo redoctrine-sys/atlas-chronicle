@@ -46,7 +46,9 @@
     "Territory wash = ruler",
     "City pin = named place"
    ],
-   "catatan": "belum pasti: suku stepa (Mongol/Tatar/Kereit/Naiman/Merkit) tidak ada padanan polity Cliopatria; nama jelas dipakai, batas wilayah suku perkiraan"
+   "catatan": "belum pasti: suku stepa (Mongol/Tatar/Kereit/Naiman/Merkit) tidak ada padanan polity Cliopatria; nama jelas dipakai, batas wilayah suku perkiraan",
+   "fullscreen_start": 0.0,
+   "fullscreen_dur": 3.0
   },
   {
    "kode": "B2-02",
@@ -167,7 +169,9 @@
    ],
    "panel": "still",
    "caption": "Fatherless, abandoned, in a wooden collar",
-   "catatan": "belum pasti: suku stepa (Mongol/Tatar/Kereit/Naiman/Merkit) tidak ada padanan polity Cliopatria; nama jelas dipakai, batas wilayah suku perkiraan"
+   "catatan": "belum pasti: suku stepa (Mongol/Tatar/Kereit/Naiman/Merkit) tidak ada padanan polity Cliopatria; nama jelas dipakai, batas wilayah suku perkiraan",
+   "fullscreen_start": 10.9,
+   "fullscreen_dur": 4.0
   },
   {
    "kode": "B2-04",
@@ -283,7 +287,9 @@
    ],
    "card": "christian-tribe",
    "caption": "Kereit: a Christian tribe of the steppe",
-   "catatan": "belum pasti: suku stepa (Mongol/Tatar/Kereit/Naiman/Merkit) tidak ada padanan polity Cliopatria; nama jelas dipakai, batas wilayah suku perkiraan"
+   "catatan": "belum pasti: suku stepa (Mongol/Tatar/Kereit/Naiman/Merkit) tidak ada padanan polity Cliopatria; nama jelas dipakai, batas wilayah suku perkiraan",
+   "fullscreen_start": 9.6,
+   "fullscreen_dur": 4.0
   },
   {
    "kode": "B2-06",
@@ -323,7 +329,9 @@
    ],
    "panel": "still",
    "caption": "A bride refused: rivals, 1203",
-   "catatan": "belum pasti: suku stepa (Mongol/Tatar/Kereit/Naiman/Merkit) tidak ada padanan polity Cliopatria; nama jelas dipakai, batas wilayah suku perkiraan"
+   "catatan": "belum pasti: suku stepa (Mongol/Tatar/Kereit/Naiman/Merkit) tidak ada padanan polity Cliopatria; nama jelas dipakai, batas wilayah suku perkiraan",
+   "fullscreen_start": 11.0,
+   "fullscreen_dur": 4.0
   },
   {
    "kode": "B2-07",

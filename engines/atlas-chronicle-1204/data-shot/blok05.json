@@ -53,7 +53,9 @@
     "Territory wash = ruler",
     "City pin = named place"
    ],
-   "catatan": "belum pasti: titik GHOR perkiraan wilayah Ghor/Firozkoh, ibu kota persis tidak pasti"
+   "catatan": "belum pasti: titik GHOR perkiraan wilayah Ghor/Firozkoh, ibu kota persis tidak pasti",
+   "fullscreen_start": 0.0,
+   "fullscreen_dur": 3.8
   },
   {
    "kode": "B5-02",

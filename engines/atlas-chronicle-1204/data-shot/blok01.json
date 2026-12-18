@@ -76,7 +76,9 @@
       48.2
      ]
     ]
-   ]
+   ],
+   "fullscreen_start": 0.0,
+   "fullscreen_dur": 3.0
   },
   {
    "kode": "B1-02",
@@ -246,7 +248,9 @@
      ],
      "cross"
     ]
-   ]
+   ],
+   "fullscreen_start": 5.9,
+   "fullscreen_dur": 4.0
   },
   {
    "kode": "B1-04",

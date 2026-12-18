@@ -45,7 +45,9 @@
    "world": true,
    "catatan": "belum pasti: nama 'Naiman' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; nama 'Ongud' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya; mask 'Mongol Empire' untuk 1204 (sebelum kurultai 1206) perlu dicek rentang tahunnya",
    "grey": [],
-   "year_dec": 1204.5
+   "year_dec": 1204.5,
+   "fullscreen_start": 0.0,
+   "fullscreen_dur": 3.0
   },
   {
    "kode": "B14-02",

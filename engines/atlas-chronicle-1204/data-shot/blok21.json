@@ -43,7 +43,9 @@
    "legend": [
     "Territory wash = ruler",
     "City pin = named place"
-   ]
+   ],
+   "fullscreen_start": 0.0,
+   "fullscreen_dur": 4.0
   },
   {
    "kode": "B21-02",

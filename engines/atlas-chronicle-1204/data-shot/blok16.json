@@ -62,7 +62,9 @@
    ],
    "world": true,
    "catatan": "belum pasti: shot transisi dunia China ke Prancis selatan; cam dunia tidak memuat kedua ujung sekaligus, pan mengikuti rencana visual",
-   "grey": []
+   "grey": [],
+   "fullscreen_start": 0.0,
+   "fullscreen_dur": 4.0
   },
   {
    "kode": "B16-02",

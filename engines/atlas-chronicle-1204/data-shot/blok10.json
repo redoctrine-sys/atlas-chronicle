@@ -67,7 +67,9 @@
     "Territory wash = ruler",
     "Hatching = disputed / contested"
    ],
-   "year_dec": 1204.2
+   "year_dec": 1204.2,
+   "fullscreen_start": 0.0,
+   "fullscreen_dur": 3.1
   },
   {
    "kode": "B10-02",
@@ -728,7 +730,9 @@
    ],
    "panel": "still",
    "caption": "April 1204 — Eleanor of Aquitaine dies",
-   "year_dec": 1204.2
+   "year_dec": 1204.2,
+   "fullscreen_start": 3.8,
+   "fullscreen_dur": 4.0
   },
   {
    "kode": "B10-07",
@@ -1314,7 +1318,9 @@
     ]
    ],
    "panel": "still",
-   "caption": "Shield-money, eleven times"
+   "caption": "Shield-money, eleven times",
+   "fullscreen_start": 9.4,
+   "fullscreen_dur": 4.0
   },
   {
    "kode": "B10-16",

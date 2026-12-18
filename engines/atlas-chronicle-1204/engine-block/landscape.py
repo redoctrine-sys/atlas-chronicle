@@ -110,8 +110,8 @@ def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0
             elif e >= lv['hill'] and slope[yi, xi] > 0.004 and rng.random() < 0.55:
                 s = g * 0.75 * rng.uniform(0.85, 1.15)
                 if blk[max(0, int(y - s * 0.6)):int(y + 2), max(0, int(x - s)):int(x + s)].any(): continue
-                if sk:
-                    SK.hill(dr, x, y, s * 0.9, rng, 0.85 * k, am)
+                if False:   # Skipper 2026-12-18: sketch style only for mountains and tree clumps; hills keep the default glyph
+                    pass
                 else:
                     dr.arc([x - s, y - s * 0.9, x + s, y + s * 0.9], 200, 340, fill=INK + (int(am * 0.8),), width=max(1, int(1.4 * k)))
                 log['hills'] += 1
@@ -127,8 +127,6 @@ def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0
             if bio == 'steppe':
                 if nz[yi, xi] < 0.40 or slope[yi, xi] > 0.03: continue
                 a = int(255 * lv['a_g']); n = rng.integers(2, 4)
-                if sk:
-                    SK.grass(dr, x, y, 9 * k, rng, 0.8 * k, int(a * 1.4)); log['grass'] += 1; continue
                 for j in range(n):   # short grass tufts
                     gx0 = x + (j - n / 2) * 4 * k; h = rng.uniform(5, 8) * k
                     dr.line([(gx0, y), (gx0 - 1.5 * k, y - h)], fill=GRASS + (a,), width=max(1, int(1.2 * k)))

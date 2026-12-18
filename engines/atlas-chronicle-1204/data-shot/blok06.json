@@ -139,7 +139,9 @@
     "Arrow = sea route"
    ],
    "cogs": true,
-   "movement": true
+   "movement": true,
+   "fullscreen_start": 0.0,
+   "fullscreen_dur": 3.4
   },
   {
    "kode": "B6-02",
@@ -502,7 +504,9 @@
      "r"
     ]
    ],
-   "card": "Niketas Choniates: no one protested"
+   "card": "Niketas Choniates: no one protested",
+   "fullscreen_start": 4.7,
+   "fullscreen_dur": 4.0
   },
   {
    "kode": "B6-10",
@@ -580,7 +584,9 @@
      ],
      "l"
     ]
-   ]
+   ],
+   "fullscreen_start": 13.9,
+   "fullscreen_dur": 4.0
   },
   {
    "kode": "B6-12",

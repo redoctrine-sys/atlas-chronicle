@@ -49,7 +49,9 @@
      "r"
     ]
    ],
-   "grey": []
+   "grey": [],
+   "fullscreen_start": 0.0,
+   "fullscreen_dur": 3.6
   },
   {
    "kode": "B15-02",
@@ -264,7 +266,9 @@
      "dragon"
     ]
    ],
-   "grey": []
+   "grey": [],
+   "fullscreen_start": 7.1,
+   "fullscreen_dur": 4.0
   },
   {
    "kode": "B15-07",
