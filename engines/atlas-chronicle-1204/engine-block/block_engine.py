@@ -20,7 +20,8 @@ ap.add_argument('--sheet-frames', action='store_true'); ap.add_argument('--gate'
 ap.add_argument('--set', action='append', default=[], help='config override a.b.c=<json>')
 args = ap.parse_args()
 CFG = json.load(open(args.config, encoding='utf8'))
-if os.environ.get('LANDSCAPE')=='1': CFG.setdefault('style',{})['landscape']={'on':True}   # contact-sheet test switch: landscape ON without editing the config (the config flag style.landscape stays default OFF)
+if os.environ.get('LANDSCAPE')=='sketch': CFG.setdefault('style',{})['landscape']={'on':True,'glyphs':'sketch'}   # sketch glyphs (mountains + tree clumps) for contact sheets
+elif os.environ.get('LANDSCAPE')=='1': CFG.setdefault('style',{})['landscape']={'on':True}   # contact-sheet test switch: landscape ON without editing the config (the config flag style.landscape stays default OFF)
 for kv in args.set:
     k_, v_ = kv.split('=', 1); d_ = CFG
     for part in k_.split('.')[:-1]: d_ = d_[part]
@@ -273,6 +274,8 @@ def wrap_rail(d,text,f,maxw,maxlines=2):
     return out
 stills={}; PANEL_CACHE={}; WAR_ANIM={}
 for i,r in enumerate(rows):
+    if SHOTS[i].get('panel')=='still' and SHOTS[i].get('fullscreen_still') and os.path.exists(f"{BASE}/{SHOTS[i]['fullscreen_still']}"):   # selingan still chosen by Skipper (replaces the shot's own still); path relative to the asset root
+        stills[i]=Image.open(f"{BASE}/{SHOTS[i]['fullscreen_still']}").convert('RGB'); continue
     if SHOTS[i].get('panel')=='still' and (r['still'].get('file') or SHOTS[i].get('still_from')):
         import glob as _g
         _src=SHOTS[i].get('still_from') or r['kode']   # still_from: shot has no still of its own, it re-uses (a crop of) another shot's still, e.g. B20-20 = detail of the Magna Carta still B20-19
@@ -497,7 +500,7 @@ def _cache_extra():   # engine.py (land mask / sea fix), terrain layer module + 
         _g=os.path.join(_d,'..','data-medan-war','blok%02d.geojson'%BLK)
         if os.path.exists(_g): b_+=open(_g,'rb').read()
     if CFG.get('style',{}).get('landscape'):   # landscape layer: module + flag + options invalidate only blocks that turn it on
-        b_+=b'LS1'+open(os.path.join(_d,'landscape.py'),'rb').read()+json.dumps(CFG['style']['landscape'],sort_keys=True,default=str).encode()
+        b_+=b'LS1'+open(os.path.join(_d,'landscape.py'),'rb').read()+open(os.path.join(_d,'landscape_sketch.py'),'rb').read()+json.dumps(CFG['style']['landscape'],sort_keys=True,default=str).encode()
     return b_
 def _cache_key(si):
     src = open(os.path.join(BASE, IN['regional_module'] if IN.get('regional_module') else 'peta/regional/render_peta_regional_uji90.py'), 'rb').read() if True else b''
