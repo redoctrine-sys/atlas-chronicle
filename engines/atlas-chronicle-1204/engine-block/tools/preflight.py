@@ -6,6 +6,7 @@ tidak menulis ke engine. Semua temuan = PERINGATAN (exit 0) kecuali --strict (ex
 
 Gate:
   shield_kind     shield bukan negara/ibu kota DAN VO tanpa kata pasukan (aturan Skipper: sah bila negara ATAU pasukan)
+  shield_pos      shield negara bukan di ibu kota / shield pasukan jauh dari posisi pasukan (Skipper)
   shield_ok       info: jenis tiap shield (negara | pasukan | override)
   shield_non_war  info: shield pasukan di peta non-war
   legend          baris legenda berisi teks data-sheet (debt/utang) atau menyebut shield tanpa shield
@@ -25,9 +26,17 @@ import argparse, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ENG = os.path.normpath(os.path.join(HERE, '..'))
 
+CITY_KM = 40   # toleransi shield negara dari kota/ibu kota (km)
+ARMY_KM = 30   # toleransi shield pasukan dari blok pasukan (km)
 ARMY_RE = re.compile(
     r"\b(army|armies|troops?|soldiers?|horsemen|cavalry|infantry|knights|fleets?|warriors|garrisons?|"
     r"host of|forces(?!\s+(him|her|them|it|us|you|me)\b)|pasukan)\b", re.I)
+WAR_VERB_RE = re.compile(
+    r"\b(attack(?:s|ed|ing)?|invad(?:e|es|ed|ing)|invasion|besieg(?:e|es|ed|ing)|siege[sd]?|storm(?:s|ed|ing)?|"
+    r"march(?:es|ed|ing)?|conquer(?:s|ed|ing)?|captur(?:e|es|ed|ing)|sack(?:s|ed|ing)?|raid(?:s|ed|ing)?|"
+    r"fought|fight(?:s|ing)?|battle[sd]?|defeat(?:s|ed|ing)?|war|crush(?:es|ed|ing)?|"
+    r"seiz(?:e|es|ed|ing)|assault(?:s|ed|ing)?|retreat(?:s|ed|ing)?|"
+    r"menyerang|serang(?:an)?|mengepung|kepung|menaklukkan|perang|bertempur|merebut)\b", re.I)
 DATA_LEGEND_RE = re.compile(r"\b(debt|utang|hutang|owed?|marks? owed)\b", re.I)
 
 
@@ -96,6 +105,7 @@ def run_block(assets, n, deny, over, plan):
     textof = {r['kode']: r.get('teks', '') for r in rows}
     clio = load_clio(assets, cfg)
     cities = {c[0] for c in cfg['style'].get('cities', [])}
+    citypos = [(c[0], c[1], c[2]) for c in cfg['style'].get('cities', [])]
     out = []
 
     def add(kode, gate, sev, msg):
@@ -110,7 +120,7 @@ def run_block(assets, n, deny, over, plan):
         # shield: sah bila mewakili NEGARA/ibu kota ATAU PASUKAN (kata pasukan di kalimat VO)
         if sh:
             ov = over.get('shield_ok', {}).get(k)
-            army = bool(ARMY_RE.search(txt))
+            army = bool(ARMY_RE.search(txt) or WAR_VERB_RE.search(txt))   # kata pasukan ATAU kata kerja serang/perang (Skipper: 'Philip menyerang John')
             polnames = {x.lower() for x in (s.get('act') or [])}
             polnames |= {short[x].lower() for x in (s.get('act') or []) if short.get(x)}
             cityset = {c.lower() for c in cities} | {p_[0].lower() for p_ in (s.get('pins') or [])}
@@ -119,9 +129,26 @@ def run_block(assets, n, deny, over, plan):
                 nm = str(x[0]).lower()
                 neg = any(nm == q or (len(nm) > 3 and (nm in q or q in nm)) for q in polnames | cityset)
                 kinds.append('negara' if neg else ('pasukan' if army else 'tak-terklasifikasi'))
+            import math
+            def dkm(a, b, c, d):
+                return math.hypot((a - c) * 111.32 * math.cos(math.radians((b + d) / 2)), (b - d) * 110.57)
+            wb = [(b_.get('lon'), b_.get('lat')) for b_ in ((s.get('war') or {}).get('blocks') or []) if b_.get('lon') is not None]
+            pinpos = {str(p_[0]).lower(): (p_[1], p_[2]) for p_ in (s.get('pins') or [])}
             for x, kd in zip(sh, kinds):
+                if kd == 'negara':   # aturan Skipper: shield negara hanya di ibu kota
+                    near = min(((dkm(x[1], x[2], lo, la), nm) for nm, lo, la in citypos), default=(1e9, ''))
+                    pp = pinpos.get(str(x[0]).lower())
+                    ok_pos = near[0] <= CITY_KM or (pp and dkm(x[1], x[2], pp[0], pp[1]) <= CITY_KM)
+                    if not ok_pos and not over.get('shield_pos_ok', {}).get(k):
+                        add(k, 'shield_pos', 'warn', 'shield negara "%s" tidak di ibu kota/kota (terdekat %s %.0f km, batas %d km)' % (x[0], near[1], near[0], CITY_KM))
+                elif kd == 'pasukan' and wb:   # shield pasukan mengikuti posisi pasukan
+                    d_ = min(dkm(x[1], x[2], lo, la) for lo, la in wb)
+                    if d_ > ARMY_KM and not over.get('shield_pos_ok', {}).get(k):
+                        add(k, 'shield_pos', 'warn', 'shield pasukan "%s" %.0f km dari blok pasukan terdekat (batas %d km)' % (x[0], d_, ARMY_KM))
+                elif kd == 'pasukan':
+                    add(k, 'shield_pos', 'info', 'shield pasukan "%s": posisi pasukan tidak ada di data (bukan shot war), tidak bisa dicek' % x[0])
                 if kd == 'tak-terklasifikasi' and not ov:
-                    add(k, 'shield_kind', 'warn', 'shield "%s" bukan negara/ibu kota (tidak cocok act/pin/kota) dan VO tanpa kata pasukan: "%s"' % (x[0], txt[:90]))
+                    add(k, 'shield_kind', 'warn', 'shield "%s" bukan negara/ibu kota (tidak cocok act/pin/kota) dan VO tanpa kata pasukan/kata kerja perang: "%s"' % (x[0], txt[:90]))
                 else:
                     add(k, 'shield_ok', 'info', 'shield "%s" = %s%s' % (x[0], kd if kd != 'tak-terklasifikasi' else 'override', ' (override)' if ov and kd == 'tak-terklasifikasi' else ''))
             if s.get('level') != 'war' and not over.get('shield_nonwar_ok', {}).get(k) and 'pasukan' in kinds:

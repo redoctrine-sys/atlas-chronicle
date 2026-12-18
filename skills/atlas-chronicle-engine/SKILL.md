@@ -43,6 +43,8 @@ Engine tidak berubah. Per blok: tulis `data-shot/blokNN.json` dan `engine-block/
 Jalankan sebelum render apa pun: `python engine-block/tools/preflight.py --assets <ep_assets> [--blocks 1,2] [--md out.md]`.
 Mode PERINGATAN (exit 0); `--strict` untuk exit 2. Gate: shield_kind, legend, label_near, label_deny, snapshot_pin, rail_span.
 - Shield sah bila mewakili NEGARA/ibu kota (nama cocok polity di `act`, nama pendek, kota, atau pin) ATAU PASUKAN (kalimat VO menyebut army/troops/soldiers/pasukan...). Preflight menandai jenis tiap shield (`shield_ok`: negara | pasukan) dan memperingatkan hanya yang bukan keduanya (`shield_kind`). Pengecualian dicatat di `data/preflight-overrides.json` beserta alasannya.
+- Penanda PASUKAN = kata pasukan (army/troops/soldiers/armada...) ATAU kata kerja serang/perang di kalimat (attack, invade, besiege, march, conquer, capture, fought, battle, defeat, menyerang, mengepung, ...). Contoh Skipper: "Philip menyerang John" pasti pasukan, shield boleh.
+- Posisi shield: shield NEGARA hanya di ibu kota/kota (preflight `shield_pos`, batas 40 km); shield PASUKAN mengikuti posisi blok pasukan (batas 30 km; hanya bisa dicek di shot war).
 - Perbaikan yang menuju video diuji dulu dengan contact sheet (frame sampel per 6 dtk, `--no-video`) sebelum render video penuh; render video hanya setelah sheet diperiksa.
 - Legenda hanya memuat simbol yang benar-benar tergambar; teks data-sheet (mis. utang) tidak boleh masuk legenda.
 - Label polity yang belum/tidak berlaku di tahun shot disembunyikan (`style.near_year_tol_label`=0); wash tetap lewat `near_year_tol`. Perbaikan kepemilikan wash = `polity_override` dengan `from`/`to`.
