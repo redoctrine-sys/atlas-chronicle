@@ -16,3 +16,11 @@ C. Ibu kota negara pada `shield-kinds.json` (Venice, Konstantinopel, Troyes, Blo
 D. Pemotongan bulan (Latin Empire sebelum Mei 1204, Byzantium sesudah Apr 1204) tidak bisa di engine tahun-saja: butuh `polity_override` dengan desimal tahun atau pemisahan per shot. Pilih: (1) desimal tahun di engine, (2) per-shot override data.
 E. Gahadavala dihentikan labelnya setelah 1197 (Muse); wash tetap Cliopatria sampai 1201. Dibiarkan?
 F. Landscape: dua lapis (`style.landscape` flag per blok default mati) disetujui? Sketsa tiga frame menunggu langkah P0 selesai.
+
+## Pembaruan 2026-12-18 (sesudah jawaban Skipper)
+- **A (Innocent III B8-06)**: diputuskan dicabut. Terpasang lewat `cabut_manual` di `shield-kinds.json`.
+- **D (tahun desimal)**: diputuskan, terpasang (`shot_year_dec`, batas float di override/deny-list/near-year-not-before).
+- **Fullscreen**: terpasang (`"fullscreen": true`, gate, preflight). Daftar shot fullscreen (maks 42) menunggu pilihan Muse/Skipper; preflight memberi 131 kandidat statis >= 6 dtk.
+- **Aturan shield tokoh diperketat**: aksi harus di kalimat VO yang menyebut tokoh itu. Total 378: 297 dicabut, 18 negara, 63 pasukan.
+- **Wash override baru** (`polity-override.json`): Rum (Antalya 1207, strip Aegea), Byzantine hilang sesudah Apr 1204, Latin dari 9 Mei 1204, Nicaea dari musim semi 1205, Great Jin hilang dari 1233.4. Batas strip Aegea Rum adalah perkiraan; perlu penilaian Skipper pada contact sheet.
+- **Belum dikerjakan**: landscape (rencana di `RENCANA-LANDSCAPE-20261218.md`), Normandy merah sampai 24 Jun 1204, wash suku B2/B14, swatch legend "Realm colour" tidak cocok warna wash (B11-01).
