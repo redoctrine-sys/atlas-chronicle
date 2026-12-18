@@ -15,7 +15,7 @@ from scipy import ndimage as ndi
 
 HERE = os.path.dirname(os.path.abspath(__file__)); EB = os.path.dirname(HERE)
 DEEP_M = 20.0          # water deeper than this must never be land
-TOL_FRAC = 2e-4        # allowed land-on-deep-water share of the frame (specks, river mouths)
+TOL_FRAC = 1e-4        # allowed land-on-deep-water share of the frame (specks, river mouths)
 TERR_SEEDS = [(18, 34), (34, 43), (-9, 40), (34, 27), (37, 46), (5, 38), (25, 35), (-12, 45), (0, 60)]   # same list as block_engine.TERR_SEEDS
 
 ap = argparse.ArgumentParser()
@@ -23,6 +23,7 @@ ap.add_argument('--tiles', required=True, help='Terrarium tile root ({z}/{x}/{y}
 ap.add_argument('--blocks', default='', help='comma list of block numbers (default: all configs/blokNN.json)')
 ap.add_argument('--only', default='', help='comma list of shot codes')
 ap.add_argument('--out', default='')
+ap.add_argument('--dump', default='', help='folder: write <shot>_bad.png (red = land on deep water, blue = land mask edge) for every failing shot')
 ap.add_argument('--no-legacy', action='store_true', help='skip the pre-fix comparison')
 a = ap.parse_args()
 
@@ -32,8 +33,8 @@ TM.setup(3136, 1764, a.tiles, os.path.join(EB, 'mapstyle', 'fonts'), 2)   # same
 E = TM.E
 straits = json.load(open(os.path.join(EB, 'mapstyle', 'straits.json'), encoding='utf8'))
 
-def deep_water(elev):
-    return ndi.gaussian_filter(elev, 2.0 * E.S) < -DEEP_M
+def deep_water_bad(land, elev):
+    return E.sea_as_land(land, elev, E.S)
 
 def legacy_elev(v):
     return cv2.resize(v.mos[v.cy:v.cy + v.ch, v.cx:v.cx + v.cw], (E.W, E.H), interpolation=cv2.INTER_CUBIC)
@@ -56,8 +57,13 @@ for b in blocks:
         t0 = time.time(); v = TM.make_view(cam, pan, lvl)
         r = dict(kode=s['kode'], block=b, level=lvl, cam=cam)
         for tag, el in [('new', v.elev)] + ([] if a.no_legacy else [('old', legacy_elev(v))]):
-            v.elev = el; E.DEEP_SEA_KEEP = (tag == 'new'); land = v.land_mask(TERR_SEEDS, None); bad = land & deep_water(el)
+            v.elev = el; E.DEEP_SEA_KEEP = (tag == 'new'); land = v.land_mask(TERR_SEEDS, None); bad = deep_water_bad(land, el)
             r[tag + '_px'] = int(bad.sum()); r[tag + '_frac'] = float(bad.mean())
+            if a.dump and tag == 'new' and bad.mean() > TOL_FRAC:
+                os.makedirs(a.dump, exist_ok=True); im = np.where(land[..., None], np.array([200, 200, 190], np.uint8), np.array([120, 150, 190], np.uint8)).astype(np.uint8)
+                im = np.ascontiguousarray(im); im[bad] = (0, 0, 255); ys, xs = np.nonzero(bad)
+                cv2.imwrite(os.path.join(a.dump, s['kode'] + '_bad.png'), cv2.resize(im, (1568, 882), interpolation=cv2.INTER_AREA if False else cv2.INTER_NEAREST))
+                r['bbox'] = [int(xs.min()), int(ys.min()), int(xs.max()), int(ys.max())]
         r['pass'] = r['new_frac'] <= TOL_FRAC; r['sec'] = round(time.time() - t0, 1)
         seen[key] = r; rows.append(r)
         print('%-7s %-8s new %8d px (%.4f%%) old %s  %s' % (r['kode'], lvl, r['new_px'], 100 * r['new_frac'], ('%8d' % r['old_px']) if 'old_px' in r else '   -   ', 'ok' if r['pass'] else 'FAIL'), flush=True)

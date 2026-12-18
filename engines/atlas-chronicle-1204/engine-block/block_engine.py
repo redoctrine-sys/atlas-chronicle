@@ -495,7 +495,7 @@ for si,s in enumerate(SHOTS):
             RR=RV.render_region(_v,clio_dicts_for(shot_year(si)),_act,TERR_SEEDS+[(28.0,40.75)],[],[],{},strait=(RV.STRAIT_1204 if shot_level(s)=='region' else None),grey=_grey,auto_labels=_auto,city_fn=_cityfn,avoid=_avoid,inside=_inside)
         try:   # gate "sea read as land" (C2, 2026-12-18): deep water that the land mask calls land gets trees / land wash
             from scipy import ndimage as _ndi
-            SEA_LOG[si]=round(float((RR['land']&(_ndi.gaussian_filter(_v.elev,2.0*TM.E.S)<-20.0)).mean()),6) if RR.get('land') is not None else None
+            SEA_LOG[si]=round(float(TM.E.sea_as_land(RR['land'],_v.elev,TM.E.S).mean()),6) if RR.get('land') is not None else None
         except Exception as _e_: SEA_LOG[si]=None
         REGION_WASH_BAD[si]=[w_['name'] for w_ in RR['wash'] if w_['name'] not in _act and not w_.get('vassal_event') and w_.get('dens',0)>0.001]
         _img=RR['img']; _land=RR['land']; _wash=RR['wash']

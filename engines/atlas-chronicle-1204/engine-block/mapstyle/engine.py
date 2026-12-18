@@ -17,6 +17,7 @@ MW, MH = 1120, 622          # map area in final frame
 S = int(os.environ.get('MAP_S', 2))   # supersample
 W, H = int(os.environ.get('MAP_W', MW * S)), int(os.environ.get('MAP_H', MH * S))   # working size (block engine: 2352x1323, S=1)
 
+SEAM_PX = 16   # work px (not x S): max thickness of a DEM-seam ridge that may separate a deep pocket from its sea
 DEEP_SEA_KEEP = True   # land_mask: deep-water components are sea whatever their size (False = pre-2026-12-18 behaviour, QA comparison only)
 CARVE_DEFAULT = []   # [(lonlat polyline, width_km)] narrow straits the DEM grid closes (Bosphorus, Golden Horn); the block engine fills it from config style.carve_straits
 
@@ -59,6 +60,19 @@ def load_mosaic(z, x0, x1, y0, y1):
             r, g, b = im[..., 2].astype(np.float32), im[..., 1].astype(np.float32), im[..., 0].astype(np.float32)
             m[(y - y0) * 256:(y - y0 + 1) * 256, (x - x0) * 256:(x - x0 + 1) * 256] = r * 256 + g + b / 256 - 32768
     return m
+
+DEEP_M = 20.0; DEPRESSION_M = 200.0   # QA: water deeper than DEEP_M must never be land; a basin whose floor stays above -DEPRESSION_M and that does not reach the frame edge is a land depression (Qattara -133, Danakil, Turpan), not sea
+def sea_as_land(land, elev, S_=None):
+    """bool mask: land pixels sitting on deep sea (blurred DEM < -20 m, component floor < -200 m or reaching the frame edge); coast hairlines (< ~4 work px) are ignored."""
+    S_ = S_ or S
+    g = ndi.gaussian_filter(elev, 2.0 * S_); neg = g < -DEEP_M; lab, n = ndi.label(neg)
+    if not n: return np.zeros(neg.shape, bool)
+    gmin = ndi.minimum(g, lab, range(1, n + 1)); rim = np.zeros(neg.shape, bool); rim[0, :] = rim[-1, :] = rim[:, 0] = rim[:, -1] = True
+    touch = set(np.unique(lab[rim & neg]).tolist()) - {0}
+    sea_like = [i for i in range(1, n + 1) if gmin[i - 1] < -DEPRESSION_M or i in touch]
+    bad = (land & np.isin(lab, sea_like)).astype(np.uint8)
+    return cv2.morphologyEx(bad, cv2.MORPH_OPEN, np.ones((4 * S_ + 1, 4 * S_ + 1), np.uint8)) > 0
+
 
 class View:
     def __init__(self, z, x0, y0, mosaic, center_lonlat, crop_w):
@@ -130,6 +144,15 @@ class View:
             for i, m_ in enumerate(emin, 1):
                 if m_ < -200 or (i in touch and m_ < -20):
                     keep.add(i)
+        if n and DEEP_SEA_KEEP and keep:   # pockets cut off by a thin DEM seam ridge (blank-tile edge): any sub-sea-level component within SEAM_PX of kept sea and below -20 m is the same sea. Qattara-type land depressions are far from the sea and stay land.
+            if 'emin' not in dir(): emin = ndi.minimum(e, lab, range(1, n + 1))
+            k_ = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * SEAM_PX + 1, 2 * SEAM_PX + 1))
+            for _ in range(2):
+                near = cv2.dilate(np.isin(lab, list(keep)).astype(np.uint8), k_) > 0
+                hit = set(np.unique(lab[near & neg]).tolist()) - {0}
+                add = {i for i in hit if i not in keep and emin[i - 1] < -20}
+                if not add: break
+                keep |= add
         sea = np.isin(lab, list(keep)) if keep else np.zeros_like(neg)
         land = (~sea).astype(np.float32)
         land = cv2.GaussianBlur(land, (0, 0), 1.4 * S)
