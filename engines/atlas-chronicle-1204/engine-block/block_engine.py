@@ -512,7 +512,7 @@ for si,s in enumerate(SHOTS):
     if args.cache and not s.get('world'):
         _cp = os.path.join(args.cache, 'blok%02d_%02d_%s' % (BLK, si, _cache_key(si)))
         if os.path.exists(_cp + '.png'):
-            variants.append(_cp + '.png'); variants_nl.append(_cp + '.nl.png' if os.path.exists(_cp + '.nl.png') else None); gate_region.append(json.load(open(_cp + '.json'))); FRAMES.append(None); print('cache hit', rows[si]['kode'], flush=True)  # path only: map loaded lazily in map_crop (RAM flat per block)
+            variants.append(_cp + '.png'); variants_nl.append(_cp + '.nl.png' if os.path.exists(_cp + '.nl.png') else None); gate_region.append(json.load(open(_cp + '.json'))); SHOT_WASHCOL[si]=[(n_,tuple(c_),tuple(p_)) for n_,c_,p_ in (gate_region[-1].get('washcol') or [])]; FRAMES.append(None); print('cache hit', rows[si]['kode'], flush=True)  # path only: map loaded lazily in map_crop (RAM flat per block)
             clon, clat, vwdeg = s['cam']; _g = gate_region[-1]; _wd = _g.get('wide'); _W0, _H0 = R.W, R.H
             if TERR:
                 R.W, R.H = TW, TH; FRAMES[-1] = TM.TFrame(TM.make_view(s['cam'], PAN_P, shot_level(s)), (TW, TH, PAN_P), 1.0 / KS)
@@ -621,7 +621,7 @@ for si,s in enumerate(SHOTS):
         try: SHOT_SEA[si]=(np.asarray(RR['land'])[::4,::4].copy(),_v.proj)   # fleet symbol must sit on water: land mask (1/4 res) + lon/lat -> view px
         except Exception: SHOT_SEA[si]=None
         REGION_WASH_BAD[si]=[w_['name'] for w_ in RR['wash'] if w_['name'] not in _act and not w_.get('vassal_event') and w_.get('dens',0)>0.001]
-        _img=RR['img']; _land=RR['land']; _wash=RR['wash']; SHOT_WASHCOL[si]=[(w_['name'],tuple(int(c_) for c_ in w_['color'])) for w_ in _wash if 'color' in w_]   # colours the renderer really painted (recolor_background changes them), for the legend swatch
+        _img=RR['img']; _land=RR['land']; _wash=RR['wash']; SHOT_WASHCOL[si]=[(w_['name'],tuple(int(c_) for c_ in w_['color']),tuple(round(v_,3) for v_ in w_['geom'].representative_point().coords[0])) for w_ in _wash if 'color' in w_ and w_['name'] in _act]   # active realms: painted colour + an inside point; the legend swatch samples the map there (recolor/vassal opacity make w['color'] differ from what is seen)
         _dg=lambda geom:_info.hatch(_v,geom,_land,spacing=5,width=1.6)
         if s.get('hatch')=='syria':
             _ay=[w for w in _wash if w['name']=='Ayyubid Sultanate']
@@ -648,7 +648,7 @@ for si,s in enumerate(SHOTS):
                             'cakupan_darat_pct':round(cov,1),'sisa_netral_pct':round(100-cov,1),'label_wilayah':len(_auto),'arsir':[],'baked':BAKED_NOW,'wide':list(fr.wide) if fr.wide else None,'overlaps':RR['overlaps']})
         if args.cache:
             gate_region[-1]['dropped']=[list(x) for x in RR.get('dropped',[])]; gate_region[-1]['shield_blank']=SHIELD_BLANK.get(si,[]); gate_region[-1]['wash_bad']=REGION_WASH_BAD.get(si,[])
-            os.makedirs(args.cache, exist_ok=True); variants[-1].save(_cp + '.png'); NOLAB.save(_cp + '.nl.png'); json.dump(gate_region[-1], open(_cp + '.json', 'w')); variants[-1]=_cp + '.png'; variants_nl[-1]=_cp + '.nl.png'  # release map from RAM; map_crop reloads from cache
+            os.makedirs(args.cache, exist_ok=True); variants[-1].save(_cp + '.png'); NOLAB.save(_cp + '.nl.png'); gate_region[-1]['washcol']=SHOT_WASHCOL.get(si); json.dump(gate_region[-1], open(_cp + '.json', 'w')); variants[-1]=_cp + '.png'; variants_nl[-1]=_cp + '.nl.png'  # release map from RAM; map_crop reloads from cache
         print('auto labels',[a[0] for a in _auto],flush=True)
         print('labels dropped',rows[si]['kode'],RR.get('dropped'),flush=True)
         print('region v17',rows[si]['kode'],'lebar_km',round(width_km),'polity',len(_wash),'labels',len(_auto),'overlap',len(RR['overlaps']),'cakupan',round(cov,1),flush=True)
@@ -796,7 +796,7 @@ for si,s in enumerate(SHOTS):
                         'cakupan_darat_pct':round(cov,1),'sisa_netral_pct':round(100-cov,1),
                         'label_wilayah':len(placed),'arsir':hatch_names,'baked':[[round(v,1) for v in b] for b in BAKED_NOW],'wide':list(fr.wide) if fr.wide else None})
     if args.cache:
-        os.makedirs(args.cache, exist_ok=True); variants[-1].save(_cp + '.png'); NOLAB.save(_cp + '.nl.png'); json.dump(gate_region[-1], open(_cp + '.json', 'w')); variants[-1]=_cp + '.png'; variants_nl[-1]=_cp + '.nl.png'  # release map from RAM; map_crop reloads from cache
+        os.makedirs(args.cache, exist_ok=True); variants[-1].save(_cp + '.png'); NOLAB.save(_cp + '.nl.png'); gate_region[-1]['washcol']=SHOT_WASHCOL.get(si); json.dump(gate_region[-1], open(_cp + '.json', 'w')); variants[-1]=_cp + '.png'; variants_nl[-1]=_cp + '.nl.png'  # release map from RAM; map_crop reloads from cache
     print('region terkunci',rows[si]['kode'],'lebar_km',round(width_km),'polity',len(masks),'cakupan',round(cov,1),flush=True)
     _release_view(fr)
 json.dump(gate_region,open(f'{ASET}/gate-region-terkunci-blok%02d.json'%BLK,'w'),indent=1)
@@ -1311,7 +1311,14 @@ for i in _times:
         _sy=LG.get('symbols',{}); _ecol=tuple(s['pins'][0][3]) if s.get('pins') else (150,110,50)
         for k,txt in enumerate(_leg):
             if _sy.get('enabled'):
-                _kd=leg_kind(txt); _wc=next((_c_ for _n_,_c_ in SHOT_WASHCOL.get(si,[]) if _n_ in s.get('act',[]) and _n_ not in set(s.get('grey',())) and _n_ not in VASAL),None) if _kd in('wash','event_wash') else None; leg_symbol(d,frame,MW+10,ly0+6+k*LG.get('row_px',17)+7,_kd,_wc or _ecol);   # wash swatch = colour of the first active realm drawn (B11-01: the swatch was the first pin's red while the wash was green)
+                _kd=leg_kind(txt); _wc=None
+                if _kd in('wash','event_wash'):
+                    for _n_,_c_,_pp_ in SHOT_WASHCOL.get(si,[]):
+                        if _n_ in set(s.get('grey',())) or _n_ in VASAL: continue
+                        _sx_,_sy_=screen_xy(_pp_[0],_pp_[1],cam,shift)
+                        if 6<_sx_<MW-6 and 6<_sy_<MH-6:
+                            _px_=np.asarray(frame.convert('RGB').crop((int(_sx_)-3,int(_sy_)-3,int(_sx_)+4,int(_sy_)+4))).reshape(-1,3); _wc=tuple(int(min(255,max(0,(v_-246*0.45 if i_==0 else v_-239*0.45 if i_==1 else v_-222*0.45)/0.55))) for i_,v_ in enumerate(np.median(_px_,0))); break   # leg_symbol re-mixes with paper at 0.55: undo it so the swatch equals the seen colour
+                leg_symbol(d,frame,MW+10,ly0+6+k*LG.get('row_px',17)+7,_kd,_wc or _ecol);   # wash swatch = colour of the first active realm drawn (B11-01: the swatch was the first pin's red while the wash was green)
                 txt=(shield_leg_label(s['shields']) if (_kd=='shield' and s.get('shields')) else _sy['labels'].get(_kd,txt)); _tx=MW+10+_sy.get('sym_w_px',22)
             else: _tx=MW+10
             d.text((_tx,ly0+6+k*LG.get('row_px',17)),txt,font=font(LG.get('font_px',11)),fill=INK+(255,))
