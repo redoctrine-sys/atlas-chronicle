@@ -24,3 +24,14 @@
 ## Aturan tetap
 Push ke branch terpisah (bukan main / claude/map-collage-events), fetch+rebase sebelum push. Putuskan hal teknis sendiri dan catat alasannya.
 Berhenti hanya untuk hapus file/branch, push ke main, ubah aturan Ridho, keluar uang, konflik tak terselesaikan. Koordinasi Kowalski lewat Chrome (muse.ai). Jangan ganggu render M11.
+
+## DISETUJUI, BELUM DIKERJAKAN (ditunda atas ralat Skipper 18 Des ~11.45 WIB; M14 tetap ditahan)
+Saran perbaikan landscape (dari Muse, disetujui Skipper, dikerjakan NANTI setelah Skipper bilang lanjut):
+1. Gunung/bukit otomatis dari DEM Terrarium (glyph di elevasi/lereng tinggi), data nyata.
+2. Hutan latar = rumpun pohon ilustratif kepadatan rendah di dataran rendah lembap, dibatasi mask darat, tanpa label; hutan cerita bersumber tetap fitur utama (muse-layer-medan).
+3. Sungai/danau Natural Earth lebih terlihat di region/tactical, bukan hanya war.
+4. Stepa: glyph rumput kecil tersebar.
+5. Landscape latar diperluas ke region/tactical (kini hanya war). Modul terrain_background.py = milik Code; terrain_layer.py + data medan = milik Muse.
+6. Frame contoh B2-02 (stepa Mongol, frame B02_B2-02_t5m09s) dengan landscape latar + wash area suku bila data memungkinkan; B10-03/B20-16 untuk dinilai Skipper.
+Catatan perbaikan lain dari Skipper (dikumpulkan Muse, belum dikerjakan): fullscreen still bila tidak ada perpindahan peta sekian detik; shield party hanya war / ibu kota negara, konflik internal pakai still fullscreen; legend = shield party + aturan pewarnaan (bukan teks debt); glitch panah berkedip / kepala terbalik.
+Status kode saat ditunda: engine-medan-gate e1b2aa4 sudah di-push; terrain_background.py + hook latar (war saja) BELUM di-commit di worktree.
