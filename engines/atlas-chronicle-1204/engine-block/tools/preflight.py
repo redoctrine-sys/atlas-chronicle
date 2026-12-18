@@ -1,0 +1,223 @@
+#!/usr/bin/env python3
+"""preflight.py - gate teks/data TANPA render untuk blok 1204 (P0, 2026-12-18).
+
+Membaca configs/blokNN.json + data-shot + shot_plan.json + cliopatria.geojson. Tidak merender,
+tidak menulis ke engine. Semua temuan = PERINGATAN (exit 0) kecuali --strict (exit 2 bila ada).
+
+Gate:
+  shield_army     shield tampil tapi kalimat VO tidak memuat kata pasukan (army/troops/...) [aturan Skipper]
+  shield_non_war  shield di peta non-war (hanya ibu kota/negara yang boleh) -> info untuk ditinjau
+  legend          baris legenda berisi teks data-sheet (debt/utang) atau menyebut shield tanpa shield
+  label_near      polity digambar hanya lewat toleransi +-near_year_tol (belum/tidak berlaku di tahun shot):
+                  label disembunyikan engine (style.near_year_tol_label=0); wash tetap digambar
+  label_deny      label polity/kota ada di daftar deny (data/label-deny-list.json); status verifikasi dicatat
+  wash_near       wash digambar hanya via toleransi (kepemilikan salah di tahun shot) -> butuh keputusan/data Muse
+  snapshot_pin    snapshot_year terkunci beda jauh dari chip tahun shot (kilas balik)
+  rail_span       rail.title tidak mencakup tahun shot blok (engine memperbaiki otomatis; hanya info)
+
+Pakai:
+  python tools/preflight.py --assets <ep_assets> [--blocks 1,2,..] [--strict]
+         [--overrides data/preflight-overrides.json] [--json out.json] [--md out.md]
+"""
+import argparse, json, os, re, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ENG = os.path.normpath(os.path.join(HERE, '..'))
+
+ARMY_RE = re.compile(
+    r"\b(army|armies|troops?|soldiers?|horsemen|cavalry|infantry|knights|fleets?|warriors|garrisons?|"
+    r"host of|forces(?!\s+(him|her|them|it|us|you|me)\b)|pasukan)\b", re.I)
+DATA_LEGEND_RE = re.compile(r"\b(debt|utang|hutang|owed?|marks? owed)\b", re.I)
+
+
+def jload(p):
+    with open(p, encoding='utf-8') as f:
+        return json.load(f)
+
+
+_CLIO = {}
+
+
+def load_clio(assets, cfg):
+    p = os.path.join(assets, cfg['inputs']['cliopatria'])
+    if p in _CLIO:
+        return _CLIO[p]
+    d = jload(p)
+    pol = []
+    for ft in d['features']:
+        pr = ft['properties']
+        if pr.get('Type') != 'POLITY' or pr['Name'].startswith('('):
+            continue
+        g = ft['geometry']
+        polys = g['coordinates'] if g['type'] == 'MultiPolygon' else [g['coordinates']]
+        xs = [c[0] for poly in polys for c in poly[0]]
+        ys = [c[1] for poly in polys for c in poly[0]]
+        pol.append((pr['Name'], pr['FromYear'], pr['ToYear'], (min(xs), min(ys), max(xs), max(ys))))
+    _CLIO[p] = pol
+    return pol
+
+
+def shot_years(rows, kode, pin):
+    """replika block_engine.shot_year: pin, lalu tahun_layar terdekat sebelumnya, lalu sesudahnya, lalu 1200"""
+    if pin:
+        return pin
+    idx = next(i for i, r in enumerate(rows) if r['kode'] == kode)
+    for j in range(idx, -1, -1):
+        m = re.search(r'\d{4}', rows[j].get('tahun_layar', '') or '')
+        if m:
+            return int(m.group(0))
+    for j in range(idx + 1, len(rows)):
+        m = re.search(r'\d{4}', rows[j].get('tahun_layar', '') or '')
+        if m:
+            return int(m.group(0))
+    return 1200
+
+
+def view_box(cam):
+    lon, lat, w = cam
+    import math
+    h = w * math.cos(math.radians(lat)) * (623.0 / 1120.0)
+    return (lon - w / 2 * 1.1, lat - h / 2 * 1.1, lon + w / 2 * 1.1, lat + h / 2 * 1.1)
+
+
+def intersects(a, b):
+    return not (a[2] < b[0] or b[2] < a[0] or a[3] < b[1] or b[3] < a[1])
+
+
+def run_block(assets, n, deny, over, plan):
+    cfg = jload(os.path.join(ENG, 'configs', 'blok%02d.json' % n))
+    ds = jload(os.path.join(assets, cfg['inputs']['data_shot']))
+    short = cfg['style'].get('short', {})
+    tol = cfg['style'].get('near_year_tol', 5)
+    tol_label = cfg['style'].get('near_year_tol_label', 0)
+    pin = cfg['block'].get('snapshot_year')
+    rows = [r for r in plan['baris'] if r['kode'].startswith('B%d-' % n)]
+    textof = {r['kode']: r.get('teks', '') for r in rows}
+    clio = load_clio(assets, cfg)
+    cities = {c[0] for c in cfg['style'].get('cities', [])}
+    out = []
+
+    def add(kode, gate, sev, msg):
+        out.append(dict(block=n, shot=kode, gate=gate, severity=sev, msg=msg))
+
+    for s in ds['shots']:
+        k = s['kode']
+        txt = textof.get(k, '')
+        yr = shot_years(rows, k, pin) if rows else (pin or 1200)
+        lvl = s.get('level') or 'region/tactical'
+        sh = s.get('shields') or []
+        # shield_army / shield_non_war
+        if sh:
+            ov = over.get('shield_ok', {}).get(k)
+            if not ARMY_RE.search(txt) and not ov:
+                add(k, 'shield_army', 'warn', 'shield %s tanpa kata pasukan di VO: "%s"' % (
+                    ', '.join(x[0] for x in sh), txt[:90]))
+            if s.get('level') != 'war' and not over.get('shield_nonwar_ok', {}).get(k):
+                add(k, 'shield_non_war', 'info', 'shield di peta %s (hanya ibu kota/negara): %s' % (
+                    lvl, ', '.join(x[0] for x in sh)))
+        # legend
+        for row in s.get('legend') or []:
+            if DATA_LEGEND_RE.search(row):
+                add(k, 'legend', 'warn', 'legenda berisi teks data-sheet: "%s"' % row)
+            if re.search(r'shield', row, re.I) and not sh:
+                add(k, 'legend', 'warn', 'legenda menyebut shield tetapi shot tanpa shield: "%s"' % row)
+        # label_near / label_deny (hanya polity yang menyentuh bbox pandang)
+        if s.get('cam'):
+            vb = view_box(s['cam'])
+            have = {nm for nm, a, b, _ in clio if a <= yr <= b}
+            seen = set()
+            for nm, a, b, bb in clio:
+                if short.get(nm, 'x') is None or nm in seen or not intersects(bb, vb):
+                    continue
+                ex = a <= yr <= b
+                near = (not ex) and nm not in have and a - tol <= yr <= b + tol
+                if near:
+                    seen.add(nm)
+                    gap = (a - yr) if yr < a else (yr - b)
+                    hid = 'label disembunyikan' if not tol_label else 'label TETAP tampil'
+                    add(k, 'wash_near', 'info',
+                        '%s: wash digambar lewat toleransi +-%d th padahal tidak berlaku di %d (Cliopatria %d-%d); butuh near_year_tol=0 atau polity_override from/to (Muse)' % (nm, tol, yr, a, b))
+                    add(k, 'label_near', 'warn' if tol_label else 'info',
+                        '%s hanya via toleransi (Cliopatria %d-%d, shot %d, selisih %d th): %s; wash tetap digambar' % (
+                            nm, a, b, yr, gap, hid))
+            for d in deny:
+                nm = d['match']
+                if d['kind'] == 'polity':
+                    hit = [x for x in clio if x[0] == nm and x[1] <= yr <= x[2] and intersects(x[3], vb)]
+                    present = bool(hit)
+                else:
+                    present = nm in cities
+                bad = (d.get('not_before') and yr < d['not_before']) or (d.get('not_after') and yr > d['not_after'])
+                if present and bad:
+                    add(k, 'label_deny', 'warn', '%s (%s) tahun %d: %s [status: %s]' % (
+                        nm, d['kind'], yr, d['note'], d['status']))
+        # snapshot_pin: blok dengan snapshot_year terkunci tetapi chip tahun shot jauh berbeda (kilas balik)
+        if pin:
+            r_ = next((r for r in rows if r['kode'] == k), None)
+            m_ = re.search(r'\d{4}', (r_ or {}).get('tahun_layar', '') or '')
+            if m_ and abs(int(m_.group(0)) - pin) > tol:
+                add(k, 'snapshot_pin', 'info', 'chip tahun %s tetapi wash/label memakai snapshot %d (kilas balik)' % (m_.group(0), pin))
+    rt = (cfg.get('rail', {}).get('title') or '')
+    ym = re.findall(r'\d{4}', rt)
+    if ym and rows:
+        ys = [shot_years(rows, r['kode'], pin) for r in rows]
+        if min(ys) < int(ym[0]) or max(ys) > int(ym[-1]):
+            out.append(dict(block=n, shot='*', gate='rail_span', severity='info',
+                            msg='rail.title "%s" tidak mencakup tahun shot %d-%d (engine menyesuaikan otomatis)' % (rt, min(ys), max(ys))))
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--assets', required=True)
+    ap.add_argument('--blocks', default='')
+    ap.add_argument('--strict', action='store_true')
+    ap.add_argument('--overrides', default=os.path.join(ENG, 'data', 'preflight-overrides.json'))
+    ap.add_argument('--deny', default=os.path.join(ENG, 'data', 'label-deny-list.json'))
+    ap.add_argument('--json', default='')
+    ap.add_argument('--md', default='')
+    a = ap.parse_args()
+    over = jload(a.overrides) if os.path.exists(a.overrides) else {}
+    deny = jload(a.deny)['entries'] if os.path.exists(a.deny) else []
+    plan = jload(os.path.join(a.assets, 'shot_plan.json'))
+    blocks = [int(x) for x in a.blocks.split(',') if x] or list(range(1, 22))
+    allf = []
+    for n in blocks:
+        if not os.path.exists(os.path.join(ENG, 'configs', 'blok%02d.json' % n)):
+            continue
+        try:
+            allf += run_block(a.assets, n, deny, over, plan)
+        except Exception as e:  # satu blok rusak tidak menghentikan yang lain
+            allf.append(dict(block=n, shot='*', gate='preflight_error', severity='warn', msg=repr(e)))
+    by = {}
+    for f in allf:
+        by.setdefault(f['gate'], {}).setdefault(f['severity'], 0)
+        by[f['gate']][f['severity']] += 1
+    print('preflight: %d temuan' % len(allf))
+    for g, v in sorted(by.items()):
+        print('  %-16s %s' % (g, v))
+    if a.json:
+        with open(a.json, 'w', encoding='utf-8') as f:
+            json.dump(allf, f, ensure_ascii=False, indent=1)
+    if a.md:
+        L = ['# Preflight P0 (tanpa render)', '', 'Ringkasan: ' + json.dumps(by, ensure_ascii=False), '']
+        for g in sorted(by):
+            L.append('## ' + g)
+            cur = None
+            for f in allf:
+                if f['gate'] != g:
+                    continue
+                if f['block'] != cur:
+                    cur = f['block']
+                    L.append('\n### B%02d' % cur)
+                L.append('- %s [%s] %s' % (f['shot'], f['severity'], f['msg']))
+            L.append('')
+        with open(a.md, 'w', encoding='utf-8') as f:
+            f.write('\n'.join(L))
+    warns = sum(1 for f in allf if f['severity'] == 'warn')
+    if a.strict and warns:
+        sys.exit(2)
+
+
+if __name__ == '__main__':
+    main()

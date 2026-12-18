@@ -39,6 +39,15 @@ Sukses = `RESULT PASS` (selisih rata-rata ≤0,5 dan piksel berbeda >24 level �
 ## Blok lain (2–21)
 Engine tidak berubah. Per blok: tulis `data-shot/blokNN.json` dan `engine-block/configs/blokNN.json` (salin config Blok 1, ganti nomor, tahun snapshot Cliopatria, rail, kota/pihak); aturan visual per level berlaku sama (region ≥1500 km, taktis 150–1499 km, war <150 km; war belum terpasang di engine). Jalankan tahap 1–2 dengan `configs/blokNN.json`. Acuan baru ditetapkan Code, bukan agent produksi.
 
+## Preflight tanpa render (P0, 2026-12-18)
+Jalankan sebelum render apa pun: `python engine-block/tools/preflight.py --assets <ep_assets> [--blocks 1,2] [--md out.md]`.
+Mode PERINGATAN (exit 0); `--strict` untuk exit 2. Gate: shield_army, legend, label_near, label_deny, snapshot_pin, rail_span.
+- Shield di peta hanya untuk pihak yang kalimat VO-nya menyebut pasukan (army/troops/soldiers/pasukan...). Pengecualian dicatat di `data/preflight-overrides.json` beserta alasannya.
+- Legenda hanya memuat simbol yang benar-benar tergambar; teks data-sheet (mis. utang) tidak boleh masuk legenda.
+- Label polity yang belum/tidak berlaku di tahun shot disembunyikan (`style.near_year_tol_label`=0); wash tetap lewat `near_year_tol`. Perbaikan kepemilikan wash = `polity_override` dengan `from`/`to`.
+- `data/label-deny-list.json`: hanya entri berstatus `terverifikasi` yang boleh dijadikan gagal; sisanya peringatan sampai diverifikasi.
+- Kota "BUDAPEST" diganti "BUDA" (Buda-Pest baru bersatu 1873).
+
 ## Belum tercakup (jangan diklaim selesai)
 - Tahap video/audio (encode, loudness −16 LUFS, BGM/SFX, prolog + Blok 1 jadi satu video): kode ffmpeg ada di engine tapi belum divalidasi.
 - Level war (`build_war18`): belum dibungkus.

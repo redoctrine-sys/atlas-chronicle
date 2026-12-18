@@ -1,0 +1,33 @@
+{
+ "_catatan": "Daftar label yang dicurigai anakronis/salah. MODE PERINGATAN. status: terverifikasi | perlu-verifikasi | tidak-pasti. Hanya 'terverifikasi' boleh naik jadi fail (keputusan Skipper). Cek tahun saja, tidak per bulan.",
+ "entries": [
+  {
+   "match": "BUDAPEST",
+   "kind": "city",
+   "not_before": 1873,
+   "status": "terverifikasi",
+   "note": "Buda, Pest, dan Obuda baru bersatu 1873; label diganti BUDA di semua config (gate regresi)"
+  },
+  {
+   "match": "Sind-Habbari Dynasty",
+   "kind": "polity",
+   "not_after": 1025,
+   "status": "perlu-verifikasi",
+   "note": "Cliopatria memuat sampai 1201; REREVIEW pass 2 menyebut berakhir c.1025 (belum dicek ke sumber)"
+  },
+  {
+   "match": "Gahadavala Dynasty",
+   "kind": "polity",
+   "not_after": 1194,
+   "status": "tidak-pasti",
+   "note": "REREVIEW pass 2 (UNSURE): runtuh 1194; Cliopatria memuat sampai 1201"
+  },
+  {
+   "match": "Byzantine Empire",
+   "kind": "polity",
+   "not_after": 1204,
+   "status": "perlu-verifikasi",
+   "note": "setelah April 1204 Konstantinopel jatuh; Cliopatria meneruskan sampai 1452. Engine tidak mengenal bulan: butuh polity_override from/to (Muse)"
+  }
+ ]
+}

@@ -363,10 +363,12 @@ def clio_dicts_for(year):
     from shapely.geometry import shape as _shape
     out=[]
     _tol=CFG.get('style',{}).get('near_year_tol',5); _have={_p['Name'] for _p,_g in _CLIO_RAW if _p['FromYear']<=year<=_p['ToYear']}
+    _near=_NEAR_ONLY.setdefault(year,set())   # polities drawn ONLY through the +-tol rule (not in force in `year`): their label is suppressed (style.near_year_tol_label, default 0)
     for _p,_g in _CLIO_RAW:
         if SHORT.get(_p['Name'],'x') is None: continue
         _ex=_p['FromYear']<=year<=_p['ToYear']
-        if not _ex and not (_p['Name'] not in _have and not _p['Name'].startswith('(') and _p['FromYear']-_tol<=year<=_p['ToYear']+_tol): continue   # rule 25.17: a realm that starts/ends within +-tol years of the snapshot is still drawn (HRE starts 1202 in Cliopatria)
+        if not _ex and not (_p['Name'] not in _have and not _p['Name'].startswith('(') and _p['FromYear']-_tol<=year<=_p['ToYear']+_tol): continue
+        if not _ex: _near.add(_p['Name'])   # rule 25.17: a realm that starts/ends within +-tol years of the snapshot is still drawn (HRE starts 1202 in Cliopatria)
         out.append(dict(name=_p['Name'],member=(_p.get('MemberOf') or ''),geom=_shape(_g)))
     for _o in POLITY_OVERRIDE:   # swappable corrections on top of Cliopatria (duchy outlines etc.): {name, op: replace|union|subtract|intersect, geometry: GeoJSON geometry | file, member, from, to}
         if not (_o.get('from',-9999)<=year<=_o.get('to',9999)): continue
@@ -381,6 +383,7 @@ def clio_dicts_for(year):
         elif _o['op']=='intersect': _hit[0]['geom']=_hit[0]['geom'].intersection(_og)
     _CLIO_DICTS[year]=out; return out
 _CLIO_DICTS={}
+_NEAR_ONLY={}
 POLITY_OVERRIDE=list(CFG.get('style',{}).get('polity_override',[]))
 _pof=CFG.get('style',{}).get('polity_override_file')
 if _pof: POLITY_OVERRIDE+=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),_pof),encoding='utf8'))
@@ -457,7 +460,7 @@ def _cache_extra():   # engine.py (land mask / sea fix), terrain layer module + 
     return b_
 def _cache_key(si):
     src = open(os.path.join(BASE, IN['regional_module'] if IN.get('regional_module') else 'peta/regional/render_peta_regional_uji90.py'), 'rb').read() if True else b''
-    return _hl.md5(json.dumps([SHOTS[si], shot_year(si), R.W, R.H, 'v3', PAN_P if (FIX.get('still_pan') and si in stills) else 0, bool(FIX.get('terrarium')) and not args.legacy_compat, 'terr5', 'v17draw24', LVL_RULE, CFG.get('style',{}).get('label_visibility_rule',{}), CFG.get('style',{}).get('carve_straits',[]),_hl.md5(json.dumps(POLITY_OVERRIDE,sort_keys=True).encode()).hexdigest()], sort_keys=True, default=str).encode() + src + open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','region_v17.py'),'rb').read()+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','tactical_v17.py'),'rb').read()+(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','war_v18.py'),'rb').read() if (SHOTS[si].get('war') or shot_level(SHOTS[si])=='war') else b'')+_cache_extra()).hexdigest()[:16]
+    return _hl.md5(json.dumps([SHOTS[si], shot_year(si), R.W, R.H, 'v3', PAN_P if (FIX.get('still_pan') and si in stills) else 0, bool(FIX.get('terrarium')) and not args.legacy_compat, 'terr5', 'v17draw24', LVL_RULE, CFG.get('style',{}).get('label_visibility_rule',{}), CFG.get('style',{}).get('carve_straits',[]),_hl.md5(json.dumps(POLITY_OVERRIDE,sort_keys=True).encode()).hexdigest(), 'lblnear', _hl.md5(json.dumps(CITIES,default=str).encode()).hexdigest(), CFG.get('style',{}).get('near_year_tol_label',0), CFG.get('style',{}).get('near_year_tol',5)], sort_keys=True, default=str).encode() + src + open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','region_v17.py'),'rb').read()+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','tactical_v17.py'),'rb').read()+(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','war_v18.py'),'rb').read() if (SHOTS[si].get('war') or shot_level(SHOTS[si])=='war') else b'')+_cache_extra()).hexdigest()[:16]
 def _release_view(fr):
     v=getattr(fr,'v',None)
     if v is not None: v.mos=None; v.elev=None  # proj/p1 need only z/x0/y0/cx/cy/k; mosaic+elev are the RAM hogs
@@ -520,6 +523,7 @@ for si,s in enumerate(SHOTS):
             if len(_auto)>=10: break
             _t=short_name(_w['name'])
             if _t in _pins or SHORT.get(_w['name'],'x') is None: continue
+            if _w['name'] in _NEAR_ONLY.get(shot_year(si),()) and not CFG.get('style',{}).get('near_year_tol_label',0): continue   # P0 2026-12-18: no label for a realm that is not in force in the shot year (wash stays, rule 25.17)
             _two=(_t.rsplit(' ',1)[0]+chr(10)+_t.rsplit(' ',1)[1]) if ' ' in _t else None
             _auto.append((_t,_w['geom'],_two))
         def _cityfn(wash):
