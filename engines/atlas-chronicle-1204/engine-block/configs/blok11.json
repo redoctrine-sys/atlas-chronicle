@@ -427,6 +427,7 @@
    "doc": "25.15"
   },
   "near_year_tol": 5,
+  "polity_override_file": "data/polity-override.json",
   "shield_placement": {
    "attach_to_pin": true,
    "dy_px": -36,

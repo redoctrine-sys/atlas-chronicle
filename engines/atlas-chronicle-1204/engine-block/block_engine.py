@@ -816,6 +816,15 @@ PNL = {**dict(w=560, h=315, x=24, margin_bottom=18, min_w=440, step_w=40, war_mi
 SLOT_REPORT = {}
 COMPASS = {**dict(box=[MW - 92, 8, MW - 10, 90], r=30, margin_top=0), **CFG.get('compass', {})}
 LEG_KIND=[('other','other_wash'),('vassal','vassal'),('pale','vassal'),('strong','event_wash'),('shield','shield'),('hatch','hatch'),('route','route'),('dashed','route'),('arrow','route'),('ring','pin'),('pin','pin'),('wash','wash'),('colour','wash')]
+_SHK=None
+def shield_leg_label(shields):
+    """legend text per shield kind (Skipper 2026-12-18): state shield sits on a capital, army shield follows an army; data/shield-kinds.json"""
+    global _SHK
+    if _SHK is None:
+        _p=os.path.join(os.path.dirname(os.path.abspath(__file__)),'data','shield-kinds.json')
+        _SHK=set(json.load(open(_p,encoding='utf-8'))['negara']) if os.path.exists(_p) else set()
+    _k={('state' if x[0] in _SHK else 'army') for x in shields}
+    return 'State shield (capital)' if _k=={'state'} else 'Army shield' if _k=={'army'} else 'State / army shield'
 def leg_kind(txt):
     t=txt.lower()
     for k,v in LEG_KIND:
@@ -1226,7 +1235,7 @@ for i in _times:
     _leg=s.get('legend') or []
     if not _leg and FIX.get('auto_legend') and not s.get('world') and 1.0<=lt<=6.4:   # rules 3.5: max 3 rows, only symbols that are drawn, shown 4-6 s
         if TERR and not s.get('world'): _leg+=['Strong colour: realm in the event','Same colour, pale: its vassals']+([] if (shot_level(s)=='region' and CFG.get('legend',{}).get('symbols',{}).get('region_drops_other_wash')) else ['Other colours, pale: other realms'])   # rule 25.17
-        if s.get('shields'): _leg.append('Shield: party in the event')
+        if s.get('shields'): _leg.append('Shield: '+shield_leg_label(s['shields']))
         elif s.get('hatch') or s.get('zara'): _leg.append('Hatching: disputed land')
         elif s.get('routes') or s.get('route'): _leg.append('Dashed line: route')
         elif s.get('pins'): _leg.append('Ring + tag: event place')
@@ -1246,7 +1255,7 @@ for i in _times:
         _sy=LG.get('symbols',{}); _ecol=tuple(s['pins'][0][3]) if s.get('pins') else (150,110,50)
         for k,txt in enumerate(_leg):
             if _sy.get('enabled'):
-                _kd=leg_kind(txt); leg_symbol(d,frame,MW+10,ly0+6+k*LG.get('row_px',17)+7,_kd,_ecol); txt=_sy['labels'].get(_kd,txt); _tx=MW+10+_sy.get('sym_w_px',22)
+                _kd=leg_kind(txt); leg_symbol(d,frame,MW+10,ly0+6+k*LG.get('row_px',17)+7,_kd,_ecol); txt=(shield_leg_label(s['shields']) if (_kd=='shield' and s.get('shields')) else _sy['labels'].get(_kd,txt)); _tx=MW+10+_sy.get('sym_w_px',22)
             else: _tx=MW+10
             d.text((_tx,ly0+6+k*LG.get('row_px',17)),txt,font=font(LG.get('font_px',11)),fill=INK+(255,))
     d.rectangle([MW+4,543,W-4,589],fill=(246,239,222,255))
@@ -1342,6 +1351,18 @@ def run_gates():
     for g in gate_region:
         if g.get('shield_blank'): fails.append(f"{g['shot']}: blank shield (no emblem) on {sorted(set(g['shield_blank']))}")
     if FIX.get('legend_in_rail') and not CFG.get('legend',{}).get('symbols',{}).get('enabled'): fails.append('legend: rows must carry a symbol (legend.symbols.enabled)')   # Ridho 2026-12-16
+    _lgm=CFG.get('gates_qa',{}).get('legend_gate','warn')   # P0 2026-12-18: legend rows only for symbols that are drawn, never data-sheet text (debt/utang); 'warn' (default) | 'fail'
+    import re as _re2
+    for _si_,_s_ in enumerate(SHOTS):
+        for _row_ in (_s_.get('legend') or []):
+            _why_=None
+            if _re2.search(r'shield',_row_,_re2.I) and not _s_.get('shields'): _why_='legend row names a shield but the shot draws none'
+            elif _re2.search(r'\b(debt|utang|hutang|owed?)\b',_row_,_re2.I): _why_='legend row carries data-sheet text'
+            elif _re2.search(r'hatch',_row_,_re2.I) and not (_s_.get('hatch') or _s_.get('zara')): _why_='legend row names hatching but the shot draws none'
+            if _why_:
+                _msg_=f"{_s_.get('kode')}: {_why_}: '{_row_}'"
+                if _lgm=='fail': fails.append(_msg_)
+                else: print('LEGEND WARNING',_msg_,flush=True)
     for k,lg in sorted(LABEL_LOG.items()):
         kode=rows[k]['kode']; t=table.setdefault(kode,{})
         for nm,d_ in lg.items():

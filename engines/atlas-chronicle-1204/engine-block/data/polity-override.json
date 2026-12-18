@@ -1,0 +1,35 @@
+[
+ {
+  "name": "Sind-Habbari Dynasty",
+  "op": "subtract",
+  "geometry": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      -180,
+      -90
+     ],
+     [
+      180,
+      -90
+     ],
+     [
+      180,
+      90
+     ],
+     [
+      -180,
+      90
+     ],
+     [
+      -180,
+      -90
+     ]
+    ]
+   ]
+  },
+  "from": 1026,
+  "_nota": "Habbari Emirate (Mansura) berakhir c.1011-1025 (Wikipedia Habbari Emirate; UNESCO Silk Road vol IVa: 1025, Mahmud dari Ghazna). Cliopatria memuatnya sampai 1201 -> wash dibuang mulai 1026. Diverifikasi 2026-12-18."
+ }
+]

@@ -6,21 +6,21 @@
    "kind": "city",
    "not_before": 1873,
    "status": "terverifikasi",
-   "note": "Buda, Pest, dan Obuda baru bersatu 1873; label diganti BUDA di semua config (gate regresi)"
+   "note": "Buda, Pest, dan Obuda baru bersatu 1873; label diganti BUDA di semua config (gate regresi) (Buda+Pest+Obuda bersatu 17 Nov 1873; Act XXXVI/1872)"
   },
   {
    "match": "Sind-Habbari Dynasty",
    "kind": "polity",
    "not_after": 1025,
-   "status": "perlu-verifikasi",
-   "note": "Cliopatria memuat sampai 1201; REREVIEW pass 2 menyebut berakhir c.1025 (belum dicek ke sumber)"
+   "status": "terverifikasi",
+   "note": "Emirat Habbari berakhir c.1011-1025 (Wikipedia 'Habbari Emirate' 1011; UNESCO Silk Road IVa 1025). Wash dibuang lewat data/polity-override.json mulai 1026; label ikut hilang"
   },
   {
    "match": "Gahadavala Dynasty",
    "kind": "polity",
    "not_after": 1194,
    "status": "tidak-pasti",
-   "note": "REREVIEW pass 2 (UNSURE): runtuh 1194; Cliopatria memuat sampai 1201"
+   "note": "Jayachandra tewas di Chandawar 1194 (kekuatan runtuh), dinasti dilaporkan bertahan lokal sampai c.1237; Cliopatria sampai 1201: dibiarkan, perlu keputusan"
   },
   {
    "match": "Byzantine Empire",
