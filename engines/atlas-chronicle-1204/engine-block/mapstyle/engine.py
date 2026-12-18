@@ -71,7 +71,13 @@ class View:
         self.k = W / self.cw
         self.lat0 = center_lonlat[1]
         self.mpp = 156543.03392 * math.cos(math.radians(self.lat0)) / (2 ** z) / self.k   # metres per working px
-        self.elev = cv2.resize(mosaic[self.cy:self.cy + self.ch, self.cx:self.cx + self.cw], (W, H), interpolation=cv2.INTER_CUBIC)
+        _src = mosaic[self.cy:self.cy + self.ch, self.cx:self.cx + self.cw]
+        _cub = cv2.resize(_src, (W, H), interpolation=cv2.INTER_CUBIC)
+        # Anti-ringing (2026-12-18, B1-16 trees in the Adriatic): blank Terrarium tiles (constant 0, no bathymetry) next to deep-sea tiles make the cubic
+        # resample overshoot to small POSITIVE values along the seam; that thin ridge split one sea into pieces each under land_mask's 3 % rule,
+        # so the pieces were read as land and got trees. Bilinear is monotonic: where it says sea (<=0) the cubic result must not flip to land.
+        _lin = cv2.resize(_src, (W, H), interpolation=cv2.INTER_LINEAR)
+        self.elev = np.where((_lin <= 0) & (_cub > 0), _lin, _cub).astype(np.float32)
         # lon/lat bbox of view
         self.bbox = self.lonlat_bbox()
 
