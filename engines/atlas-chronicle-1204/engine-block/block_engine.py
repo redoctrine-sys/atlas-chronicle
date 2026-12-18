@@ -396,6 +396,7 @@ def terr_relief(v,land):
     S_=np.clip(dv/(dv[land].std()+1e-6),-2.5,2.5).astype(np.float32)
     RUG=np.clip((R.fblur(np.abs(S_),4*R.K)-0.4)/1.0,0,1).astype(np.float32)
     return S_,RUG
+TERRAIN_LOG={}; SEA_LOG={}   # gate logs: terrain layer px in tag/pin zones, deep sea read as land (per shot index)
 FRAMES=[]; variants=[]; gate_region=[]; variants_nl=[]   # variants_nl: same map WITHOUT baked names (names fade under the still)
 import hashlib as _hl
 PAN_P = CFG.get('panel', {}).get('pan_margin', 0.2)
