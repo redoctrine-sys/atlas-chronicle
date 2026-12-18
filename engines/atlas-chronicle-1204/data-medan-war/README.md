@@ -82,3 +82,18 @@ titik label bukit Blachernae–Petrion dan jembatan Muret (kawasan pasti).
 Aturan: "Untuk landscape. Aturan harus ada adalah ketika itu mempengaruhi cerita" — sungai/jalan/hutan/bukit hanya digambar kalau berperan dalam cerita. Tiga fitur belum pasti DIBUANG (nonaktif `aktif:false`, file tidak dihapus): hutan Adrianople (+ label dataran tinggi ambush yang mengikutinya), hutan Bouvines, garis jembatan perahu Gaillard. Tanpa tanda (?) di layar.
 
 Tersisa 9 fitur aktif, semua berperan: bukit Blachernae–Petrion (B8), punggung kapur Gaillard + jalan Rouen (B10), Via Militaris (B11), jembatan Louge + jembatan Garonne + jalan Toulouse (B19), jalan Romawi Lille + jembatan Bouvines (B20). Alasan per fitur ada di `alasan_keputusan` tiap geojson; label layar Inggris di `label_en`.
+
+## Koreksi aturan landscape (Skipper, 2026-12-18 10.11 WIB)
+
+"Kamu salah tentang aturan landscape. Maksudnya ga gitu. Landscape tetap harus ada. Apapun yang terjadi. Apalagi ketika itu mempengaruhi cerita."
+
+Lapisan medan SELALU ada di war map. Fitur yang mempengaruhi cerita wajib ada dan paling jelas (`tingkat_tampilan: utama`); fitur lain tetap digambar sebagai latar lebih tenang (`latar`). Yang dibuang hanya tiga fitur belum pasti: hutan Adrianople, hutan Bouvines, garis jembatan perahu Gaillard. Label dataran tinggi ambush Adrianople dinyalakan lagi sebagai utama. Kini 10 fitur utama aktif.
+
+### Usulan medan latar (untuk disepakati dengan Code)
+
+Data sekarang hanya fitur cerita, jadi latar ditambah prosedural dari data yang sudah ada di engine, tanpa mengklaim tutupan lahan historis persis:
+1. Sungai: Natural Earth yang sudah dipakai tactical/war, alpha rendah, tanpa label kecuali sungai cerita.
+2. Bukit/pegunungan: DEM Terrarium yang sudah jadi relief + glyph bukit/gunung sym16 di lereng curam, alpha latar, menjauhi tag/pin/pasukan (avoid/pins).
+3. Hutan latar: scatter pohon ilustratif war_v18 yang sudah ada, dibatasi mask darat (gate laut-jadi-darat Code), kepadatan rendah, tanpa poligon bernama — bukan klaim hutan historis.
+4. Jalan utama: hanya jalan bersumber (Via Militaris, Chaussée Brunehaut, dsb) sebagai utama; jalan latar lain tidak digambar supaya tidak mengarang rute.
+Gate: latar tidak menimpa tag/pin/pasukan/kontak, 0 px di laut, alpha latar < utama.

@@ -27,7 +27,8 @@
     ],
     "aktif": true,
     "label_en": "Blachernae–Petrion hill",
-    "alasan_keputusan": "DIPAKAI aturan Skipper 2026-12-18: mempengaruhi cerita — Tenda kaisar di bukit di luar Petrion mengawasi kapal; serangan 9 & 12 April ke tembok Golden Horn di bawahnya, Blachernae jatuh (B8-05, B8-07–B8-10). Label saja; relief dari Terrarium engine."
+    "alasan_keputusan": "UTAMA koreksi Skipper 2026-12-18: landscape selalu ada; fitur ini mempengaruhi cerita jadi paling jelas terlihat — Tenda kaisar di bukit di luar Petrion mengawasi kapal; serangan 9 & 12 April ke tembok Golden Horn di bawahnya, Blachernae jatuh (B8-05, B8-07–B8-10). Label saja; relief dari Terrarium engine.",
+    "tingkat_tampilan": "utama"
    }
   }
  ]
