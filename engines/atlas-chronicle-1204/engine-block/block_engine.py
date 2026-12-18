@@ -426,9 +426,16 @@ STILL_EMPTY={}; TERRAIN_LOG={}; SEA_LOG={}; SHOT_SEA={}; SYM_POS={}   # gate log
 FRAMES=[]; variants=[]; gate_region=[]; variants_nl=[]   # variants_nl: same map WITHOUT baked names (names fade under the still)
 import hashlib as _hl
 PAN_P = CFG.get('panel', {}).get('pan_margin', 0.2)
+def _cache_extra():   # engine.py (land mask / sea fix), terrain layer module + its block data + on/off flag now invalidate cached shots (2026-12-18: engine fixes used to reuse stale renders)
+    _d=os.path.dirname(os.path.abspath(__file__)); b_=open(os.path.join(_d,'mapstyle','engine.py'),'rb').read()
+    if CFG.get('style',{}).get('terrain_layer'):
+        b_+=b'TL1'+open(os.path.join(_d,'mapstyle','terrain_layer.py'),'rb').read()
+        _g=os.path.join(_d,'..','data-medan-war','blok%02d.geojson'%BLK)
+        if os.path.exists(_g): b_+=open(_g,'rb').read()
+    return b_
 def _cache_key(si):
     src = open(os.path.join(BASE, IN['regional_module'] if IN.get('regional_module') else 'peta/regional/render_peta_regional_uji90.py'), 'rb').read() if True else b''
-    return _hl.md5(json.dumps([SHOTS[si], shot_year(si), R.W, R.H, 'v3', PAN_P if (FIX.get('still_pan') and si in stills) else 0, bool(FIX.get('terrarium')) and not args.legacy_compat, 'terr5', 'v17draw24', LVL_RULE, CFG.get('style',{}).get('label_visibility_rule',{}), CFG.get('style',{}).get('carve_straits',[]),_hl.md5(json.dumps(POLITY_OVERRIDE,sort_keys=True).encode()).hexdigest()], sort_keys=True, default=str).encode() + src + open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','region_v17.py'),'rb').read()+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','tactical_v17.py'),'rb').read()+(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','war_v18.py'),'rb').read() if (SHOTS[si].get('war') or shot_level(SHOTS[si])=='war') else b'')).hexdigest()[:16]
+    return _hl.md5(json.dumps([SHOTS[si], shot_year(si), R.W, R.H, 'v3', PAN_P if (FIX.get('still_pan') and si in stills) else 0, bool(FIX.get('terrarium')) and not args.legacy_compat, 'terr5', 'v17draw24', LVL_RULE, CFG.get('style',{}).get('label_visibility_rule',{}), CFG.get('style',{}).get('carve_straits',[]),_hl.md5(json.dumps(POLITY_OVERRIDE,sort_keys=True).encode()).hexdigest()], sort_keys=True, default=str).encode() + src + open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','region_v17.py'),'rb').read()+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','tactical_v17.py'),'rb').read()+(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','war_v18.py'),'rb').read() if (SHOTS[si].get('war') or shot_level(SHOTS[si])=='war') else b'')+_cache_extra()).hexdigest()[:16]
 def _release_view(fr):
     v=getattr(fr,'v',None)
     if v is not None: v.mos=None; v.elev=None  # proj/p1 need only z/x0/y0/cx/cy/k; mosaic+elev are the RAM hogs
@@ -506,13 +513,18 @@ for si,s in enumerate(SHOTS):
         if shot_level(s)=='war':   # v18-hybrid war reference as a function (mapstyle/war_v18.py), driven by shot['war']
             import mapstyle.war_v18 as WV
             RR=WV.render_war(_v,clio_dicts_for(shot_year(si)),s.get('war') or {},seeds=TERR_SEEDS,avoid=_avoid,grey=_grey)
-            if CFG.get('style',{}).get('terrain_layer'):   # M5 draf layer medan, default MATI: nyalakan via config style.terrain_layer=true (Code menilai)
-                import mapstyle.terrain_layer as _TL; _img0=np.asarray(RR['img']).copy(); RR['img']=_TL.draw(RR['img'],_v.proj,_TL.load_features(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','data-medan-war','blok%02d.geojson'%BLK)),fonts_dir=os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','fonts'),scale=2.0,**{k_:v_ for k_,v_ in dict(avoid=_avoid,pins=[_v.proj(_lo_,_la_) for _n_,_lo_,_la_,_c_,_sd_ in s.get('pins',[])]).items() if k_ in __import__('inspect').signature(_TL.draw).parameters})   # avoid = event tag/shield/compass boxes (render px), pins = pin centres: layer keeps polygons, labels, glyphs out of the boxes and stops roads at their edge (C4, Ridho 2026-12-18); passed only if terrain_layer.draw accepts them
-                _df=np.abs(np.asarray(RR['img'],np.int16)-_img0.astype(np.int16)).sum(2)>0; _in=np.zeros(_df.shape,bool)   # gate: terrain-layer pixels must not touch tag/shield/compass boxes or pin rings (C4, Ridho 2026-12-18)
-                for _b_ in _avoid: _in[max(0,int(_b_[1])):max(0,int(_b_[3])),max(0,int(_b_[0])):max(0,int(_b_[2]))]=True
-                _yy,_xx=np.ogrid[:_df.shape[0],:_df.shape[1]]
-                for _px_,_py_ in [_v.proj(_lo_,_la_) for _n_,_lo_,_la_,_c_,_sd_ in s.get('pins',[])]: _in|=((_xx-_px_)**2+(_yy-_py_)**2)<=(13*_fx*_kz)**2
-                TERRAIN_LOG[si]=dict(layer_px=int(_df.sum()),in_avoid_px=int((_df&_in).sum()),sea_px=int((_df&~RR['land']).sum()) if RR.get('land') is not None else 0)   # sea_px: layer pixels on water (background terrain is clipped to the land mask)
+            if CFG.get('style',{}).get('terrain_layer'):   # M5 terrain layer (roads, bridges, hill/forest labels), applied AFTER RR['finish'] so rivers/relief never paint over its labels; default OFF (style.terrain_layer)
+                def _terrain_fn(L_,_v=_v,_avoid=list(_avoid)+[tuple(b_) for b_ in RR.get('block_boxes',[])],_RR=RR,_s=s,_si=si,_fx=_fx,_kz=_kz):
+                    import mapstyle.terrain_layer as _TL
+                    _a0=np.asarray(L_.convert('RGB')).copy(); _pn=[_v.proj(_lo_,_la_) for _n_,_lo_,_la_,_c_,_sd_ in _s.get('pins',[])]
+                    _o=_TL.draw(_a0,_v.proj,_TL.load_features(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','data-medan-war','blok%02d.geojson'%BLK)),fonts_dir=os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','fonts'),scale=2.0,**{k_:v_ for k_,v_ in dict(avoid=_avoid,pins=_pn).items() if k_ in __import__('inspect').signature(_TL.draw).parameters})   # avoid = event tag/shield/compass boxes (render px), pins = pin centres
+                    _df=np.abs(np.asarray(_o,np.int16)-_a0.astype(np.int16)).sum(2)>0; _in=np.zeros(_df.shape,bool)   # gate: terrain-layer pixels must not touch tag/shield/compass boxes or pin rings
+                    for _b_ in _avoid: _in[max(0,int(_b_[1])):max(0,int(_b_[3])),max(0,int(_b_[0])):max(0,int(_b_[2]))]=True
+                    _yy,_xx=np.ogrid[:_df.shape[0],:_df.shape[1]]
+                    for _px_,_py_ in _pn: _in|=((_xx-_px_)**2+(_yy-_py_)**2)<=(13*_fx*_kz)**2
+                    TERRAIN_LOG[_si]=dict(layer_px=int(_df.sum()),in_avoid_px=int((_df&_in).sum()),sea_px=int((_df&~_RR['land']).sum()) if _RR.get('land') is not None else 0)
+                    return Image.fromarray(np.asarray(_o)).convert('RGBA')
+                RR['terrain_fn']=_terrain_fn
         elif shot_level(s)=='tactical':   # locked v17 tactical mockup (build_tactical16.py as a function): beige DEM base, trees, rivers, straight halo labels, dot/star cities
             import mapstyle.tactical_v17 as TV
             _cits=[(n_,lo_,la_,'star' if n_=='Paris' else 'dot') for n_,lo_,la_ in CITIES if n_ not in _pins and not any(not (_v.proj(lo_,la_)[0]+90*_fx*_kz<_a[0] or _a[2]<_v.proj(lo_,la_)[0]-8*_kz or _v.proj(lo_,la_)[1]+14*_kz<_a[1] or _a[3]<_v.proj(lo_,la_)[1]-14*_kz) for _a in _avoid)]
@@ -536,7 +548,9 @@ for si,s in enumerate(SHOTS):
         if s.get('zara'):
             _zg=_Pt(*ZARA).buffer(0.30)
             _hm,_=_dg(_zg); _img=_info.apply_alpha(_img,_hm*1.3,(158,44,52) if s['zara']=='hungary' else (190,84,44))
-        _L=RR['finish'](_img); _base=_L.convert('RGB'); _L.alpha_composite(RR['names']); _full=_L.convert('RGB')
+        _L=RR['finish'](_img)
+        if RR.get('terrain_fn'): _L=RR['terrain_fn'](_L)
+        _base=_L.convert('RGB'); _L.alpha_composite(RR['names']); _full=_L.convert('RGB')
         NOLAB=_base.resize((TW,TH),Image.LANCZOS); _fullr=_full.resize((TW,TH),Image.LANCZOS)
         _big=max(_wash,key=lambda w:w['geom'].area) if _wash else None
         if _big is not None:

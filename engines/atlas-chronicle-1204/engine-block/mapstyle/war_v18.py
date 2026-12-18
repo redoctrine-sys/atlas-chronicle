@@ -215,4 +215,4 @@ def render_war(v, clio, war, seeds=None, avoid=(), grey=()):
         L = to_rgba(img_rgb); L.alpha_composite(ter); return L
     allb = placed_b; ov = lambda a, b: not (a[2] <= b[0] or b[2] <= a[0] or a[3] <= b[1] or b[3] <= a[1])
     pairs = [(i, j) for i in range(len(allb)) for j in range(i + 1, len(allb)) if ov(allb[i], allb[j])]
-    return dict(img=img, land=land, rel=rel, wash=wash, finish=finish, names=names, boxes=allb, overlaps=pairs, trees=len(trees), dropped=dropped, hills=(n_mtn, n_hill))
+    return dict(img=img, land=land, rel=rel, wash=wash, finish=finish, names=names, boxes=allb, overlaps=pairs, trees=len(trees), dropped=dropped, hills=(n_mtn, n_hill), block_boxes=list(block_boxes))
