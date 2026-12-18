@@ -225,6 +225,10 @@ continue the same rule set whose items 1–3 live in video-creator §3,
 - Badge "AI generated" wajib ada di tiap still AI (transparansi), tapi kecil
   dan halus di pojok — bukan besar/kontras sampai mengganggu gambar. Ukuran
   persisnya vonis mata Skipper; belum dites di render final.
+- Cek masa / anti-anakronisme untuk SEMUA still (panel, selingan fullscreen,
+  peta perang): tahun + wilayah eksplisit di brief/prompt, isi dari profil
+  zaman, still anakronistik = GAGAL dibuat ulang. Rinciannya di subbagian
+  "Cek masa / anti-anakronisme still" di bawah.
 
 **Boleh nanti (catatan untuk Code, bukan skill ini):** typo rail kanan
 "1204 Chateau Gaillard," koma menggantung — teks engine/config.
@@ -238,6 +242,62 @@ ID di daftar itu: gaya lukisan non-grafis, tanpa darah/mayat/kepala eksplisit,
 tunjukkan akibatnya bukan lukanya. Contoh 1204: B4-11, B7-19, B8-13,
 B8-20/21, B11-18, B15-14, B16-11/12, B17-19, B21-05 — contoh, bukan daftar
 tetap; episode baru memindai naskahnya sendiri.
+
+### Cek masa / anti-anakronisme still (aturan Skipper 2026-12-08; ditulis di bagian still ini 2026-12-18)
+
+Aturan ini berlaku untuk **semua still** dalam proses ini — panel di peta,
+selingan fullscreen, dan still di peta perang — baik still generate baru
+maupun still pakai ulang. Ia bukan hanya aturan prompt: shot plan dan brief
+per shot wajib membawanya sejak still direncanakan, bukan baru dicek sesudah
+gambar jadi. Sumber aturan yang sama: `footage-finder` §14 (brief generate),
+`nano-banana-artwork` (prompt + profil zaman + checklist QC per still),
+`video-prompt-craft` (brief per shot), `review_kontinuitas` dan `video-qa`
+(gerbang QC). Bila ada perbedaan redaksi, aturan Skipper yang menang.
+
+- **Tahun + wilayah eksplisit.** Setiap brief/prompt still WAJIB menyebut
+  periode (tahun event) dan wilayah secara eksplisit, dan membawa larangan
+  anakronisme eksplisit: tidak ada benda, kendaraan, pakaian, material, atau
+  teknologi dari sesudah tahun itu (tanpa listrik, mesin, kaca modern,
+  plastik, teks tercetak — jangan sampai ada motor listrik di zaman
+  Konstantinopel). Kalimat wajibnya ada di `nano-banana-artwork` butir
+  "Gaya ≠ isi" dan `video-prompt-craft`; salin apa adanya, ganti tahun dan
+  wilayahnya.
+- **Fakta dari profil zaman, bukan tebakan model.** Isi still (pakaian sipil
+  dan rohaniwan, zirah dan senjata, pasukan berkuda, armada/kapal,
+  bangunan/kastil/kota, heraldik/lambang, benda sehari-hari) diambil dari
+  **profil zaman episode** dan lembar acuan visual per still, tiap butir
+  dengan sumbernya. Butir tanpa sumber tidak dimasukkan ke prompt; komposisi
+  menghindarinya (jarak, siluet, potongan). Tiap pihak/budaya memakai budaya
+  materialnya sendiri — jangan satu "gaya Eropa" atau satu "gaya Timur"
+  untuk semua pihak. Heraldik mengikuti emblem yang dipakai di peta episode;
+  polos bila ragu atau tidak tercatat dipakai pihak itu pada periodenya.
+- **Gaya ≠ isi.** Anchor gaya (pilot: Delacroix) mengatur sapuan, cahaya, dan
+  palet SAJA. Kostum, zirah, arsitektur, dan benda dari anchor tidak disalin;
+  busana Orientalis abad ke-19 (sorban Utsmani, busana Maroko/Aljazair) adalah
+  anakronisme untuk periode episode, walaupun gayanya sudah Delacroix.
+- **Batas akhir periode.** Tidak ada benda, bangunan, kapal, senjata, atau
+  gaya yang baru muncul sesudah akhir rentang episode — termasuk yang baru
+  muncul sesudah tahun event tetapi masih di dalam rentang episode, bila
+  shot-nya mengklaim tahun event itu.
+- **Cek masa per still, sebelum dipakai.** Pemeriksa membuka still pada
+  ukuran penuh dan memeriksa tiap kategori profil zaman untuk tiap pihak yang
+  tampil, heraldik, tokoh bernama tanpa wajah, tanda khas AI (termasuk teks
+  terbaca/palsu di dalam gambar), gaya konsisten, dan label "AI generated";
+  hasil dicatat satu baris per still di log yang sama dengan log-usage
+  (checklist `nano-banana-artwork` butir 8). **Still yang memuat benda
+  anakronistik = GAGAL, dibuat ulang — bukan catatan**, sama seperti still
+  kekerasan grafis dan frame kosong di atas.
+- **Cek massal per batch.** Still yang digenerate atau dipasang dalam satu
+  batch dicek semuanya, bukan sampel: contact sheet batch berlabel kode shot
+  untuk vonis mata Skipper, ditambah cek masa ukuran penuh per still di atas
+  untuk detail yang tidak terbaca di contact sheet. Batch belum serah terima
+  sebelum tiap still-nya punya putusan tercatat (lolos / generate ulang).
+- **Pengecualian hanya untuk gambar asli.** Lukisan/potret asli yang
+  anakronistik boleh tampil hanya dengan label tanggal sebenarnya di layar
+  (mis. Delacroix "1840", potret Temujin era Yuan dilabeli digambar ±70 tahun
+  kemudian — map-timeline L6). Pengecualian ini tidak berlaku untuk still
+  generate: anakronisme di still generate tidak bisa diselamatkan dengan
+  label, tetap GAGAL.
 
 ### Still di peta perang (aturan Skipper 2026-12-17)
 
