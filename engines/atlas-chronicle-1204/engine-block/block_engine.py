@@ -406,11 +406,12 @@ def clio_dicts_for(year,yd=None):
     _CLIO_DICTS[(year,round(yd,3))]=out; return out
 _CLIO_DICTS={}
 _NEAR_ONLY={}
-_DENY_LBL={}
+_DENY_LBL={}; _DENY_BOX={}
 _dlp=os.path.join(os.path.dirname(os.path.abspath(__file__)),'data','label-deny-list.json')
 if os.path.exists(_dlp):
     for _e in json.load(open(_dlp,encoding='utf-8')).get('entries',[]):
         if _e.get('kind')=='polity' and _e.get('status')=='terverifikasi': _DENY_LBL[_e['match']]=(_e.get('not_before',-9999),_e.get('not_after',9999))
+        if _e.get('kind')=='polity' and _e.get('label_box') and _e.get('status') in ('terverifikasi','kode-geometri'): _DENY_BOX[_e['match']]=tuple(_e['label_box'])   # label only inside this lon/lat box (wrong-owner label, e.g. ZENGID drawn in Armenia/Azerbaijan); wash untouched
 _NYNB=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'data','near-year-not-before.json'),encoding='utf-8')) if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'data','near-year-not-before.json')) else {}
 POLITY_OVERRIDE=list(CFG.get('style',{}).get('polity_override',[]))
 _pof=CFG.get('style',{}).get('polity_override_file')
@@ -570,8 +571,13 @@ for si,s in enumerate(SHOTS):
             if any(len(_p_)>=4 and (_p_ in _t.upper() or _t.upper() in _p_) for _p_ in {str(x_).upper() for x_ in _pins}): continue   # doubled label (Muse: KHWAREZMID EMPIRE beside the KHWAREZM tag): a realm whose name contains / is contained in a pin tag of the shot is named by that tag only
             if _w['name'] in _DENY_LBL and not (_DENY_LBL[_w['name']][0]<=shot_year_dec(si) and _yd_in(shot_year_dec(si),_DENY_LBL[_w['name']][0],_DENY_LBL[_w['name']][1])): continue   # verified deny-list (data/label-deny-list.json, status terverifikasi): no label outside the polity's verified years
             if _w['name'] in _NEAR_ONLY.get(shot_year(si),()) and not CFG.get('style',{}).get('near_year_tol_label',0): continue   # P0 2026-12-18: no label for a realm that is not in force in the shot year (wash stays, rule 25.17)
+            _lg_=_w['geom']
+            if _w['name'] in _DENY_BOX:
+                from shapely.geometry import box as _bx_
+                _lg_=_w['geom'].intersection(_bx_(*_DENY_BOX[_w['name']]))
+                if _lg_.is_empty or _lg_.area<1e-3: continue
             _two=(_t.rsplit(' ',1)[0]+chr(10)+_t.rsplit(' ',1)[1]) if ' ' in _t else None
-            _auto.append((_t,_w['geom'],_two))
+            _auto.append((_t,_lg_,_two))
         def _cityfn(wash):
             out=[]; col={}
             for nama,lon,lat in CITIES:

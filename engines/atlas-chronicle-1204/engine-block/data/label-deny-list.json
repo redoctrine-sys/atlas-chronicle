@@ -63,6 +63,18 @@
    "not_after": 1171,
    "status": "terverifikasi",
    "note": "Dinasti Kashmir berakhir c.1171; sumber: Muse 2026-12-18 (PARALEL-MUSE-20261218.md)"
+  },
+  {
+   "match": "Zengid Dynasty",
+   "kind": "polity",
+   "label_box": [
+    35.5,
+    32.5,
+    46.0,
+    38.5
+   ],
+   "status": "kode-geometri",
+   "note": "Label ZENGID muncul di Armenia/Azerbaijan (pemilik salah). Zengid = Mosul/Aleppo/Jazira; label dibatasi ke kotak lon 35.5-46, lat 32.5-38.5; wash tidak diubah. Mekanisme Code; Muse tolong konfirmasi batas kotak dan nama polity di Cliopatria."
   }
  ]
 }

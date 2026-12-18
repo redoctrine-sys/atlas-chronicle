@@ -75,3 +75,8 @@ Mode PERINGATAN (exit 0); `--strict` untuk exit 2. Gate: shield_kind, legend, la
 
 ## Laporan akhir (satu pesan)
 Commit repo yang dipakai, hasil tiga tahap (PASS/FAIL + baris yang gagal), waktu render dingin, daftar berkas yang hilang, dan semua penyimpangan dari perintah di atas.
+
+### Tree opacity + war-level terrain + wrong-owner labels (2026-12-18)
+- Tree fill opacity LOCKED at 0.72-1.0 per tree, outline alpha 235 (Skipper: "naikan opacity dikit lalu kunci"). Do not lower without a Skipper order.
+- War level (sketch): sparse forest (grid 80, threshold 0.58), steep slope -> cliff hachures (`SK.hachure`), low flat ground -> marsh reeds (`SK.reeds`). Log counters `cliff`, `marsh`.
+- `data/label-deny-list.json` entry with `label_box` [lon0,lat0,lon1,lat1] limits a polity LABEL to that box (wash untouched). First user: Zengid Dynasty (Mosul/Aleppo/Jazira). Status `kode-geometri` = Code mechanism, Muse confirms the box.

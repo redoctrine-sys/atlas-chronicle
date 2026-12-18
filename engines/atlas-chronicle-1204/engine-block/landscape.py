@@ -118,7 +118,7 @@ def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0
     # ---- trees (temperate) / grass (steppe): low-frequency noise picks clumps; never on mountains, sea or blocked zones
     nz = cv2.resize(rng.random((max(3, Hd // 90), max(3, Wd // 90))).astype(np.float32), (Wd, Hd), interpolation=cv2.INTER_CUBIC)
     bio = biome(v); arid = arid_at(v, None, None, Wd, Hd)
-    tsp = int((43 if sk else lv['tsp']) * k)   # sketch forests (trees +20% 2026-12-18; patch + grid scaled with them so coverage and trees per patch stay): one patch grid on every level (consistent look, Skipper 2026-12-18)
+    tsp = int(((80 if level == 'war' else 43) if sk else lv['tsp']) * k)   # sketch forests (trees +20% 2026-12-18; patch + grid scaled with them so coverage and trees per patch stay): one patch grid on every level (consistent look, Skipper 2026-12-18)
     for y0 in range(int(tsp * 0.5), Hd - 4, tsp):
         for x0 in range(int(tsp * 0.5), Wd - 4, tsp):
             x = x0 + rng.uniform(-0.4, 0.4) * tsp; y = y0 + rng.uniform(-0.4, 0.4) * tsp
@@ -133,17 +133,34 @@ def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0
                     dr.line([(gx0, y), (gx0 + 1.5 * k, y - h * 0.9)], fill=GRASS + (a,), width=max(1, int(1.2 * k)))
                 log['grass'] += 1
             else:
-                if nz[yi, xi] < (0.44 if sk else 0.52) or slope[yi, xi] > 0.03: continue
+                if nz[yi, xi] < ((0.58 if level == 'war' else 0.44) if sk else 0.52) or slope[yi, xi] > 0.03: continue
                 a = int(255 * lv['a_t']); n = int(rng.integers(3, 6)); r = 5.0 * k
                 if blk[max(0, int(y - 2 * r)):int(y + r), max(0, int(x - 2 * r)):int(x + 2 * r)].any(): continue
                 if sk:   # same patch size, same opacity, same conifer/broadleaf rule on region, tactical and war: no per-level or per-latitude style change
                     _kind = 'conifer' if es[yi, xi] > 500 else ('conifer' if rng.random() < 0.4 else 'broadleaf')
-                    SK.forest(dr, x, y, 26.4 * k, 18 * k, rng, 1.5 * k, 190, _kind, size=4.32 * k, line_a=0.6)   # outline thickened (Skipper 2026-12-18): ~2 px pen at 0.6 alpha (0.9 buried the green fill); pen width is independent of the tree size; log['trees'] += 1; continue
+                    SK.forest(dr, x, y, 26.4 * k, 18 * k, rng, 1.5 * k, 235, _kind, size=4.32 * k, line_a=0.6)   # outline thickened (Skipper 2026-12-18): ~2 px pen at 0.6 alpha (0.9 buried the green fill); pen width is independent of the tree size; log['trees'] += 1; continue
                 for j in range(n):   # unnamed clump: small ink-outlined round crown on a short trunk
                     cx = x + rng.uniform(-1.8, 1.8) * r; cy = y + rng.uniform(-0.9, 0.9) * r; q = r * 0.62
                     dr.line([(cx, cy + q * 0.9), (cx, cy + q * 1.7)], fill=TREE_D + (a,), width=max(1, int(1.2 * k)))
                     dr.ellipse([cx - q, cy - q, cx + q, cy + q], fill=TREE + (int(a * 0.85),), outline=TREE_D + (a,))
                 log['trees'] += 1
+    # ---- war level only: story terrain readable on a calm background (Marque marsh, Gaillard cliff): steep slope -> downhill hachures, low flat ground -> reed tufts
+    if level == 'war' and sk:
+        lo = float(np.percentile(es[lnd], 14)) if lnd.any() else 0.0
+        hs = int(9 * k); ms = int(26 * k)
+        for y0 in range(hs, Hd - hs, hs):
+            for x0 in range(hs, Wd - hs, hs):
+                x = x0 + rng.uniform(-0.4, 0.4) * hs; y = y0 + rng.uniform(-0.4, 0.4) * hs
+                xi, yi = int(min(max(x, 0), Wd - 1)), int(min(max(y, 0), Hd - 1))
+                if not lnd[yi, xi] or blk[yi, xi] or slope[yi, xi] < 0.16: continue
+                n_ = math.hypot(gx[yi, xi], gy[yi, xi]) or 1.0
+                SK.hachure(dr, x, y, gx[yi, xi] / n_, gy[yi, xi] / n_, rng.uniform(5.0, 8.0) * k, k, int(150 * rng.uniform(0.7, 1.0))); log['cliff'] = log.get('cliff', 0) + 1
+        for y0 in range(ms, Hd - ms, ms):
+            for x0 in range(ms, Wd - ms, ms):
+                x = x0 + rng.uniform(-0.4, 0.4) * ms; y = y0 + rng.uniform(-0.4, 0.4) * ms
+                xi, yi = int(min(max(x, 0), Wd - 1)), int(min(max(y, 0), Hd - 1))
+                if not lnd[yi, xi] or blk[yi, xi] or es[yi, xi] > lo + 6 or slope[yi, xi] > 0.003 or rng.random() > 0.55: continue
+                SK.reeds(dr, x, y, 5.0 * k, rng, k, 170); log['marsh'] = log.get('marsh', 0) + 1
     # ---- rivers: bolder line, only region/tactical/war, cut where blocked
     try:
         from shapely.geometry import box

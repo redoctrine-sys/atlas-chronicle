@@ -166,8 +166,23 @@ def forest(d, x, y, rx, ry, rng, k, a, kind='conifer', size=4.0, gap=0.8, line_a
         if all((px - qx) ** 2 + ((py - qy) * 1.6) ** 2 > mind * mind for qx, qy in pts): pts.append((px, py))
     for px, py in sorted(pts, key=lambda q: q[1]):
         kk = kind if rng.random() < 0.85 else ('broadleaf' if kind == 'conifer' else 'conifer')
-        sz = size * rng.uniform(0.8, 1.15); fa = rng.uniform(0.45, 0.95)
+        sz = size * rng.uniform(0.8, 1.15); fa = rng.uniform(0.72, 1.0)   # fill opacity (raised 2026-12-18 twice: 0.45-0.95 -> 0.58-1.0 -> 0.72-1.0, was too see-through)
         al = max(1, int(a * line_a)); fe = fa * a / al   # thinner-looking pen: pixel width is integer (min 1), so soften the outline alpha and keep the fill alpha as it was
         if kk == 'conifer': conifer(d, px, py, sz, rng, k, al, fe, tiers=2 if sz < 4.2 else 3)
         else: broadleaf(d, px, py, sz, rng, k, al, fe)
     return len(pts)
+
+
+def reeds(d, x, y, s, rng, k, a):
+    """marsh tuft: a few reed strokes over two short water dashes (blue-grey ink)"""
+    col = (92, 112, 118)
+    for dx in (-0.5, 0.0, 0.5):
+        h = s * rng.uniform(0.7, 1.1)
+        d.line([(x + dx * s, y), (x + dx * s + _j(rng, 0.15 * s), y - h)], fill=col + (a,), width=max(1, int(round(0.9 * k))))
+    for dy, ln in ((0.18, 0.9), (0.34, 0.6)):
+        d.line([(x - ln * s, y + dy * s), (x + ln * s, y + dy * s)], fill=col + (int(a * 0.8),), width=max(1, int(round(0.8 * k))))
+
+
+def hachure(d, x, y, ux, uy, ln, k, a):
+    """cliff / steep bank: a short ink stroke running downhill (ux, uy = unit uphill vector)"""
+    d.line([(x, y), (x - ux * ln, y - uy * ln)], fill=INK + (a,), width=max(1, int(round(0.9 * k))))
