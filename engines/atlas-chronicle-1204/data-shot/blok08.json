@@ -37,47 +37,8 @@
      "l"
     ]
    ],
-   "shields": [
-    [
-     "Mourtzouphlos",
-     29.4,
-     41.4,
-     [
-      [
-       122,
-       52,
-       132
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "eagle"
-    ],
-    [
-     "Dandolo",
-     28.3,
-     41.45,
-     [
-      [
-       190,
-       84,
-       44
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "lion"
-    ]
-   ],
    "legend": [
-    "Territory wash = ruler",
-    "Shield = ruler / leader"
+    "Territory wash = ruler"
    ]
   },
   {
@@ -235,24 +196,6 @@
       ]
      ],
      "lion"
-    ],
-    [
-     "Boniface",
-     29.3,
-     41.4,
-     [
-      [
-       120,
-       90,
-       160
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
     ]
    ],
    "legend": [

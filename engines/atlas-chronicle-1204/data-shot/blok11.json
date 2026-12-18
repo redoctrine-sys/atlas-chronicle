@@ -416,42 +416,6 @@
       ]
      ],
      "cross"
-    ],
-    [
-     "Louis of Blois",
-     27.85,
-     41.75,
-     [
-      [
-       34,
-       74,
-       168
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
-    ],
-    [
-     "Dandolo",
-     29.35,
-     40.55,
-     [
-      [
-       190,
-       84,
-       44
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "lion"
     ]
    ]
   },
@@ -486,24 +450,6 @@
    "caption": "Adrianople, 1205 — the Cumans flee",
    "siege": true,
    "shields": [
-    [
-     "Baldwin",
-     26.48,
-     41.6736,
-     [
-      [
-       168,
-       40,
-       40
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
-    ],
     [
      "Kaloyan",
      26.36,
@@ -1063,24 +1009,6 @@
       ]
      ],
      "lion"
-    ],
-    [
-     "Baldwin",
-     26.46,
-     41.6809,
-     [
-      [
-       168,
-       40,
-       40
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
     ]
    ],
    "catatan": "belum pasti: nama polity Cumans tidak ada padanan persis di daftar Cliopatria; posisi blok pertempuran skematis",
@@ -1235,26 +1163,6 @@
       70
      ],
      "r"
-    ]
-   ],
-   "shields": [
-    [
-     "Louis of Blois",
-     26.44,
-     41.71,
-     [
-      [
-       34,
-       74,
-       168
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
     ]
    ],
    "war": {
@@ -1563,26 +1471,6 @@
       40
      ],
      "r"
-    ]
-   ],
-   "shields": [
-    [
-     "Kaloyan",
-     24.6,
-     43.55,
-     [
-      [
-       60,
-       140,
-       70
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "lion"
     ]
    ]
   },

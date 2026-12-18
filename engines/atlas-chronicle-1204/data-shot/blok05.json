@@ -493,26 +493,6 @@
    "hatch": "india-succession",
    "card": "succession-split",
    "caption": "Mahmud in the west; the generals held India",
-   "shields": [
-    [
-     "Mahmud",
-     60.5,
-     36.2,
-     [
-      [
-       150,
-       98,
-       58
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
-    ]
-   ],
    "legend": [
     "Hatching = disputed succession"
    ],

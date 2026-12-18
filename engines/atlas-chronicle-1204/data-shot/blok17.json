@@ -48,26 +48,6 @@
      "l"
     ]
    ],
-   "shields": [
-    [
-     "Genghis Khan",
-     110,
-     48.8,
-     [
-      [
-       140,
-       32,
-       44
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "dragon"
-    ]
-   ],
    "world": true,
    "catatan": "belum pasti: shot transisi dunia Prancis ke China; cam dunia tidak memuat kedua ujung sekaligus, pan mengikuti rencana visual",
    "grey": []
@@ -210,44 +190,6 @@
      "r"
     ]
    ],
-   "shields": [
-    [
-     "Genghis Khan",
-     104,
-     40.5,
-     [
-      [
-       140,
-       32,
-       44
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "dragon"
-    ],
-    [
-     "Tangut emperor",
-     108.5,
-     40.3,
-     [
-      [
-       128,
-       84,
-       140
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "moon"
-    ]
-   ],
    "route": [
     "land",
     [
@@ -303,26 +245,6 @@
       140
      ],
      "l"
-    ]
-   ],
-   "shields": [
-    [
-     "Wanyan Yongji",
-     113.5,
-     41.5,
-     [
-      [
-       176,
-       110,
-       24
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "eagle"
     ]
    ],
    "grey": []
@@ -620,44 +542,6 @@
       24
      ],
      "r"
-    ]
-   ],
-   "shields": [
-    [
-     "Genghis Khan",
-     110,
-     44,
-     [
-      [
-       140,
-       32,
-       44
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "dragon"
-    ],
-    [
-     "Wanyan Yongji",
-     118.5,
-     41.5,
-     [
-      [
-       176,
-       110,
-       24
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "eagle"
     ]
    ],
    "grey": []

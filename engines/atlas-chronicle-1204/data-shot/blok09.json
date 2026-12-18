@@ -105,26 +105,6 @@
      "r"
     ]
    ],
-   "shields": [
-    [
-     "Tamar of Georgia",
-     44.2,
-     42.6,
-     [
-      [
-       164,
-       40,
-       64
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
-    ]
-   ],
    "route": [
     "land",
     [
@@ -256,44 +236,6 @@
      "r"
     ]
    ],
-   "shields": [
-    [
-     "Tamar of Georgia",
-     44.0,
-     42.8,
-     [
-      [
-       164,
-       40,
-       64
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
-    ],
-    [
-     "Alexios III",
-     29.6,
-     42.2,
-     [
-      [
-       122,
-       52,
-       132
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "eagle"
-    ]
-   ],
    "catatan": "belum pasti: rute uang biarawan Tbilisi-Konstantinopel perkiraan koridor Anatolia utara"
   },
   {
@@ -406,26 +348,6 @@
       118
      ],
      "r"
-    ]
-   ],
-   "shields": [
-    [
-     "George IV Lasha",
-     43.9,
-     42.7,
-     [
-      [
-       164,
-       40,
-       64
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
     ]
    ],
    "catatan": "belum pasti: panah masa depan Khwarezm (1225) belum terwakili karena format route tunggal; hanya panah Mongol digambar, berhenti di perbatasan Georgia"

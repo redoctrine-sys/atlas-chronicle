@@ -1,11 +1,12 @@
 {
  "stats": {
-  "total": 378,
-  "dicabut": 214,
+  "total": 164,
+  "dicabut": 83,
   "jadi_negara": 18,
-  "jadi_pasukan": 146,
+  "jadi_pasukan": 63,
   "tetap_pasukan_asli": 0,
-  "dicabut_manual": 1
+  "dicabut_manual": 1,
+  "dicabut_total": 297
  },
  "shots": [
   {
@@ -52,17 +53,18 @@
    "dicabut": [
     "Tatar",
     "Naiman",
-    "Merkit"
+    "Merkit",
+    "Temujin",
+    "Toghrul"
    ],
    "alasan": [
     "negara tanpa ibu kota pasti/di luar bingkai",
     "negara tanpa ibu kota pasti/di luar bingkai",
-    "negara tanpa ibu kota pasti/di luar bingkai"
+    "negara tanpa ibu kota pasti/di luar bingkai",
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
    ],
-   "tersisa": [
-    "Temujin",
-    "Toghrul"
-   ],
+   "tersisa": [],
    "panel": null,
    "still_file": null,
    "vo": "The steppe was not one country. It was tribes, each with its own khan, raiding each other for horses, women, and revenge"
@@ -724,15 +726,15 @@
    "shot": "B9-08",
    "dicabut": [
     "Mongols",
-    "Khwarezmians"
+    "Khwarezmians",
+    "George IV Lasha"
    ],
    "alasan": [
     "negara tanpa ibu kota pasti/di luar bingkai",
-    "negara tanpa ibu kota pasti/di luar bingkai"
+    "negara tanpa ibu kota pasti/di luar bingkai",
+    "tokoh tanpa aksi perang/pasukan"
    ],
-   "tersisa": [
-    "George IV Lasha"
-   ],
+   "tersisa": [],
    "panel": null,
    "still_file": null,
    "vo": "Her son, George the Fourth, called Lasha, succeeded her. Within a generation, Mongol and Khwarezmian armies would break "
@@ -1780,16 +1782,18 @@
   {
    "shot": "B19-06",
    "dicabut": [
-    "Almohads"
-   ],
-   "alasan": [
-    "negara tanpa ibu kota pasti/di luar bingkai"
-   ],
-   "tersisa": [
+    "Almohads",
     "Alfonso VIII",
     "Peter II",
     "Sancho VII"
    ],
+   "alasan": [
+    "negara tanpa ibu kota pasti/di luar bingkai",
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
    "panel": "still",
    "still_file": "still-v3192-baru/still-25-las-navas-v2.png",
    "vo": "On the sixteenth of July 1212, at Las Navas de Tolosa, the three kings broke the Almohad army. Almohad power in Spain ne"
@@ -2120,6 +2124,870 @@
    "panel": null,
    "still_file": "shotplan-still-per-blok-20261214/still-baru-blok08/media-generation-still-b8-06-pendeta-kamp-0-11b16760-64c7-4157-9bab-2c77d38a77c2.png",
    "vo": "Pope Innocent had forbidden attacks on Christians. But the priests in the crusader camp told the soldiers that this war "
+  },
+  {
+   "shot": "B1-06",
+   "dicabut": [
+    "al-Adil"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [
+    "Saladin's sons"
+   ],
+   "panel": null,
+   "still_file": null,
+   "vo": "Saladin was dead. His sons and his brother were fighting over the pieces of his empire."
+  },
+  {
+   "shot": "B2-04",
+   "dicabut": [
+    "Temujin"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "still-v3192-baru/still-03-tatar.png",
+   "vo": "He survived by gathering men who owed him loyalty, not birth. In 1202, he crushed the Tatars who had killed his father. "
+  },
+  {
+   "shot": "B2-08",
+   "dicabut": [
+    "Temujin"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "War followed. In the autumn of 1203, Temujin destroyed the Kereit. Toghrul fled and was killed, and Senggum fled west."
+  },
+  {
+   "shot": "B4-06",
+   "dicabut": [
+    "Yuri"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "Yuri did not accept it. He returned with rebel nobles to seize the throne by force."
+  },
+  {
+   "shot": "B4-08",
+   "dicabut": [
+    "David Soslan"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "The rebels crowned Yuri at Geguti, in western Georgia. Tamar's loyalist army crushed them, and Yuri surrendered."
+  },
+  {
+   "shot": "B4-09",
+   "dicabut": [
+    "Tamar"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "With the throne settled and the army strong under David, Georgia turned toward weakened neighbours. It brought security,"
+  },
+  {
+   "shot": "B4-10",
+   "dicabut": [
+    "Tamar"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [
+    "Suleiman II"
+   ],
+   "panel": null,
+   "still_file": null,
+   "vo": "That expansion brought a stronger enemy. Suleiman II, Seljuk sultan of Rum, had united his realm and marched to stop Geo"
+  },
+  {
+   "shot": "B4-12",
+   "dicabut": [
+    "Suleiman II"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [
+    "Georgia"
+   ],
+   "panel": "still",
+   "still_file": null,
+   "vo": "That insult was a declaration of war. At Basiani, everything was at stake. Georgia's army, gathered in a few days, struc"
+  },
+  {
+   "shot": "B5-09",
+   "dicabut": [
+    "Mahmud"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "Mahmud, Ghiyath's son, succeeded in the west. But in India, Muhammad's slave generals held the cities and armies, and th"
+  },
+  {
+   "shot": "B6-03",
+   "dicabut": [
+    "Alexios"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-baru-blok06/S6-02-B6-03-perahu-tembok.png",
+   "vo": "In June, the fleet arrived. The crusaders rowed Alexios along the walls, and called on the people to welcome their right"
+  },
+  {
+   "shot": "B6-04",
+   "dicabut": [
+    "Dandolo"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [
+    "French crusaders"
+   ],
+   "panel": null,
+   "still_file": null,
+   "vo": "So in July, they attacked. The French by land. The Venetians from the water."
+  },
+  {
+   "shot": "B6-11",
+   "dicabut": [
+    "Alexios IV",
+    "Dandolo"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-baru-blok06/S6-05-B6-11-alexios-ditolak-warga.png",
+   "vo": "But Alexios could not let them leave. The Greeks hated him for bringing a foreign army against their city, and for promi"
+  },
+  {
+   "shot": "B6-16",
+   "dicabut": [
+    "Alexios IV"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-baru-blok06/S6-08-B6-16-alexios-dilema.png",
+   "vo": "Alexios was trapped in a dilemma. He had brought an army to win a throne. But he could not pay that army in full, and ev"
+  },
+  {
+   "shot": "B7-04",
+   "dicabut": [
+    "Arthur",
+    "Philip"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "Philip had a weapon: Arthur, son of John's dead brother. He backed the boy's claim, and went to war."
+  },
+  {
+   "shot": "B7-12",
+   "dicabut": [
+    "Philip"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [
+    "Arthur"
+   ],
+   "panel": null,
+   "still_file": null,
+   "vo": "So Philip declared John's French lands forfeit. Now the law was on his side, and he went back to war, with Arthur beside"
+  },
+  {
+   "shot": "B7-16",
+   "dicabut": [
+    "Roger de Lacy"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [
+    "Philip"
+   ],
+   "panel": null,
+   "still_file": null,
+   "vo": "Richard's great castle, Château Gaillard, guarded the road to Rouen. Late that summer, Philip besieged it."
+  },
+  {
+   "shot": "B7-17",
+   "dicabut": [
+    "Philip",
+    "Roger de Lacy"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "still-v3192-baru/still-09-useless-mouths-v2.png",
+   "vo": "Townspeople had fled inside. The garrison could not feed them, and drove them out: the useless mouths."
+  },
+  {
+   "shot": "B8-01",
+   "dicabut": [
+    "Mourtzouphlos",
+    "Dandolo"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "That same winter, in Constantinople, young Alexios still could not pay the crusaders. In January 1204, one of his own co"
+  },
+  {
+   "shot": "B8-04",
+   "dicabut": [
+    "Boniface"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [
+    "Dandolo"
+   ],
+   "panel": null,
+   "still_file": null,
+   "vo": "In March, the crusade's leaders and Dandolo signed a treaty to conquer the empire, and divide it between Venice and the "
+  },
+  {
+   "shot": "B9-02",
+   "dicabut": [
+    "Tamar of Georgia"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "In April 1204, shortly before Constantinople fell, her troops helped two brothers take Trebizond, a port on the Black Se"
+  },
+  {
+   "shot": "B9-05",
+   "dicabut": [
+    "Tamar of Georgia",
+    "Alexios III"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-baru-blok09/still-b9-05-biarawan-uang-tamar.png",
+   "vo": "The Georgian chronicle says Tamar also had a grudge. She had sent monks off with money, and the emperor who blinded Isaa"
+  },
+  {
+   "shot": "B10-02",
+   "dicabut": [
+    "John",
+    "Philip"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "In August 1203, John had tried to save Château Gaillard, his brother's great castle. By night, he sent soldiers by road,"
+  },
+  {
+   "shot": "B10-03",
+   "dicabut": [
+    "Philip"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [
+    "John"
+   ],
+   "panel": null,
+   "still_file": null,
+   "vo": "The tide held the boats back. So the French beat John's soldiers first, and his boats after."
+  },
+  {
+   "shot": "B10-16",
+   "dicabut": [
+    "John"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "The war to win Normandy back was billed to the men who had refused to sail."
+  },
+  {
+   "shot": "B11-06",
+   "dicabut": [
+    "Louis of Blois",
+    "Dandolo"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [
+    "Baldwin"
+   ],
+   "panel": null,
+   "still_file": null,
+   "vo": "Baldwin marched out to take back Adrianople, the chief city of Thrace. With him went Louis of Blois, and Dandolo, the bl"
+  },
+  {
+   "shot": "B11-07",
+   "dicabut": [
+    "Baldwin"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [
+    "Kaloyan"
+   ],
+   "panel": "still",
+   "still_file": "segmen-06/still/s72-v138-adrianopel-1205.png",
+   "vo": "Kaloyan came to help the city, with Cumans, horsemen from the steppe. The Cumans fled, and the knights chased them reckl"
+  },
+  {
+   "shot": "B11-11",
+   "dicabut": [
+    "Baldwin"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [
+    "Kaloyan"
+   ],
+   "panel": null,
+   "still_file": null,
+   "vo": "On the fourteenth of April, 1205, one year and a day after the crusaders entered Constantinople, Kaloyan broke the new e"
+  },
+  {
+   "shot": "B11-12",
+   "dicabut": [
+    "Louis of Blois"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "Many knights died there. Among them was Louis, who had taken the cross at Écry."
+  },
+  {
+   "shot": "B11-15",
+   "dicabut": [
+    "Kaloyan"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "The man the crusaders had scorned had captured their emperor. In its first year, their empire was crippled, and Nicaea, "
+  },
+  {
+   "shot": "B13-01",
+   "dicabut": [
+    "Ghiyath",
+    "Muhammad"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "Now we go back to the Ghurid brothers, who conquered northern India. Since Ghiyath died in 1203, the younger brother, Su"
+  },
+  {
+   "shot": "B13-05",
+   "dicabut": [
+    "Muhammad",
+    "Uthman"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-baru-blok13/media-generation-still-b13-05-andkhud-0-16b7e623-dac1-4398-8d01-bd0cee833a78.webp",
+   "vo": "At Andkhud, near the Oxus river, the two allies struck the sultan's army and destroyed it."
+  },
+  {
+   "shot": "B13-07",
+   "dicabut": [
+    "Muhammad"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [
+    "Uthman"
+   ],
+   "panel": null,
+   "still_file": null,
+   "vo": "Then Uthman, prince of Samarkand, who was fighting for the winners, saved the sultan's life. The price was a heavy ranso"
+  },
+  {
+   "shot": "B13-09",
+   "dicabut": [
+    "Muhammad"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "Two years later, the sultan was returning home from India. On the fifteenth of March, 1206, he was murdered at Damyak."
+  },
+  {
+   "shot": "B13-13",
+   "dicabut": [
+    "Aibak"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "He held the land the way it had been won. He kept soldiers in Delhi, Ajmer and the cities of the Ganges. His officers we"
+  },
+  {
+   "shot": "B14-05",
+   "dicabut": [
+    "Tayang Khan"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [
+    "Temujin"
+   ],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-baru-blok14/media-generation-still-b14-05-chakirmaut-0-14d8b5e6-cc6b-49e3-9188-4ae23cf67b5f.webp",
+   "vo": "At Chakirmaut, Temujin destroyed their army, and the Naiman khan was killed."
+  },
+  {
+   "shot": "B15-01",
+   "dicabut": [
+    "Genghis Khan"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "South of Genghis Khan's steppe lay China. It was not one empire, but two. And in 1206, the year he took his title, they "
+  },
+  {
+   "shot": "B15-09",
+   "dicabut": [
+    "Han Tuozhou"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "So Han had a cause, the lost north, and what looked like a chance. In 1204, the Song chose war, and began to prepare."
+  },
+  {
+   "shot": "B15-10",
+   "dicabut": [
+    "Han Tuozhou"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "In June 1206, the Song declared war, to take back land lost nearly eighty years before."
+  },
+  {
+   "shot": "B15-13",
+   "dicabut": [
+    "Han Tuozhou",
+    "Jin emperor"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "Now the Song needed peace. The Jin named their price: more silver, more silk, and Han, the man who had started the war."
+  },
+  {
+   "shot": "B16-01",
+   "dicabut": [
+    "Innocent III"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "In 1208, as the two empires of China made peace, a new war was coming in the west. Behind it was Innocent, the pope who "
+  },
+  {
+   "shot": "B16-05",
+   "dicabut": [
+    "Innocent III"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "Now the pope had a heresy to destroy, and a murder to punish. In March, he called a crusade against the south of France."
+  },
+  {
+   "shot": "B16-15",
+   "dicabut": [
+    "Simon de Montfort"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-baru-blok16/media-generation-still-b16-15-montfort-terima-t-0-08e13909-a598-46ac-b5d8-9c560bbe6a8a.webp",
+   "vo": "Trencavel's lands were given to Simon de Montfort, a baron from northern France. The war against heresy had become a war"
+  },
+  {
+   "shot": "B17-01",
+   "dicabut": [
+    "Genghis Khan"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "Montfort had conquered in the pope's name. That same year, far to the east, another conqueror set out who needed no pope"
+  },
+  {
+   "shot": "B17-04",
+   "dicabut": [
+    "Genghis Khan",
+    "Tangut emperor"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "segmen-08/still/s110-v200-pengepungan-zhongxingfu.png",
+   "vo": "In April 1209, the Mongols invaded Western Xia. The Tangut emperor asked the new Jin emperor, Wanyan Yongji, for help."
+  },
+  {
+   "shot": "B17-05",
+   "dicabut": [
+    "Wanyan Yongji"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "Yongji refused. He is said to have answered: when our enemies attack each other, it is to our advantage."
+  },
+  {
+   "shot": "B17-12",
+   "dicabut": [
+    "Genghis Khan",
+    "Wanyan Yongji"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-baru-blok17/media-generation-still-b17-12-jin-utara-dijarah-0-44afd1d7-8fbb-4b6a-a236-11d5485feb80.webp",
+   "vo": "Year after year, the Mongols broke the Jin armies and plundered the north. In 1213, a Jin general murdered Yongji, the e"
+  },
+  {
+   "shot": "B18-01",
+   "dicabut": [
+    "Muhammad of Khwarezm"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": null,
+   "vo": "The shah who had been warned was Muhammad of Khwarezm. Eleven years earlier, at Andkhud, his overlords, the Qara Khitai,"
+  },
+  {
+   "shot": "B18-04",
+   "dicabut": [
+    "Muhammad of Khwarezm"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "In September 1210, near the city of Talas, the shah defeated the Qara Khitai. The rich lands beyond the Oxus river were "
+  },
+  {
+   "shot": "B18-14",
+   "dicabut": [
+    "Inalchuq"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": null,
+   "vo": "Otrar's governor, Inalchuq, was a kinsman of Terken Khatun. With the shah's approval, he seized the merchants' goods and"
+  },
+  {
+   "shot": "B18-18",
+   "dicabut": [
+    "Muhammad of Khwarezm"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-baru-blok18/media-generation-still-b18-18-shah-pelarian-kas-0-eb8289d5-52c9-4891-9dd3-3cd2f3d5d856.webp",
+   "vo": "The shah fled west, with Mongol horsemen on his trail. That December, the man hailed as a second Alexander died a fugiti"
+  },
+  {
+   "shot": "B19-03",
+   "dicabut": [
+    "Alfonso VIII"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "Castile could not beat the Almohads alone. So in 1212, Innocent gave this war the same forgiveness of sins as a crusade "
+  },
+  {
+   "shot": "B19-10",
+   "dicabut": [
+    "Peter II"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [
+    "Innocent III"
+   ],
+   "panel": null,
+   "still_file": null,
+   "vo": "Peter tried the pope first. In January 1213, Innocent ordered Simon's war halted, but by May he had changed his mind."
+  },
+  {
+   "shot": "B19-11",
+   "dicabut": [
+    "Simon de Montfort"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [
+    "Peter II",
+    "Raymond VI"
+   ],
+   "panel": null,
+   "still_file": null,
+   "vo": "So Peter went to war against the crusade, with his brother-in-law, Raymond of Toulouse. In 1209, Raymond had been whippe"
+  },
+  {
+   "shot": "B19-12",
+   "dicabut": [
+    "Peter II",
+    "Simon de Montfort"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": "still",
+   "still_file": "still-paket-a-20261214/still-PB13-peter-tukar-zirah-muret.png",
+   "vo": "On the twelfth of September 1213, the two armies met at Muret, a town near Toulouse. Peter rode out near the front, wear"
+  },
+  {
+   "shot": "B19-16",
+   "dicabut": [
+    "James I",
+    "Innocent III"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "Now the boy was king of Aragon, and a hostage of the man whose army had killed his father. In 1214, Innocent ordered Sim"
+  },
+  {
+   "shot": "B19-18",
+   "dicabut": [
+    "Louis IX"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "Sixteen years after Muret, the Treaty of Paris ended the war. The south of France passed under the French crown."
+  },
+  {
+   "shot": "B20-13",
+   "dicabut": [
+    "John",
+    "Ferrand",
+    "Renaud"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan",
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [
+    "Otto IV"
+   ],
+   "panel": null,
+   "still_file": null,
+   "vo": "In 1214, John tried to win Normandy back from two sides. He would attack Philip from Poitou in the south, while allies h"
+  },
+  {
+   "shot": "B20-15",
+   "dicabut": [
+    "Louis"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [
+    "John"
+   ],
+   "panel": null,
+   "still_file": null,
+   "vo": "In the south, John besieged La Roche-aux-Moines, a castle near Angers. On the second of July, Louis came to relieve it. "
+  },
+  {
+   "shot": "B20-18",
+   "dicabut": [
+    "John"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [],
+   "panel": null,
+   "still_file": null,
+   "vo": "John came home with no Normandy and an empty treasury. His northern barons had already refused to pay shield-money for h"
+  },
+  {
+   "shot": "B20-22",
+   "dicabut": [
+    "John"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [
+    "The twenty-five barons"
+   ],
+   "panel": null,
+   "still_file": null,
+   "vo": "That law bound John as well. If he broke his word, twenty-five barons named in the charter could seize his castles and l"
+  },
+  {
+   "shot": "B21-09",
+   "dicabut": [
+    "Ivan Asen II"
+   ],
+   "alasan": [
+    "tokoh tanpa aksi perang/pasukan"
+   ],
+   "tersisa": [
+    "Nicaea"
+   ],
+   "panel": "still",
+   "still_file": "shotplan-still-per-blok-20261214/still-baru-blok08/media-generation-still-b8-23-laskaris-nicaea-0-62d77362-58c2-42be-9d18-d5940a6abd4f.png",
+   "vo": "Twenty-six years after Constantinople fell, Kaloyan's nephew, now tsar of Bulgaria, crushed Epirus, Nicaea's Greek rival"
   }
  ]
 }

@@ -34,7 +34,7 @@ def main():
             keep = []; gone = []; kinds_kept = set()
             for x in sh:
                 stats['total'] += 1
-                kd = P.classify_shield(x[0], army)
+                kd = P.classify_shield(x[0], txt)
                 if x[0] in (kinds.get('cabut_manual', {}).get(s['kode']) or []): kd = 'cabut-manual'
                 if kd == 'negara':
                     cap = kinds['negara'][x[0]]
@@ -81,9 +81,19 @@ def main():
         for f, d in touched.items():
             with open(f, 'w', encoding='utf-8', newline='\n') as fh:
                 fh.write(json.dumps(d, ensure_ascii=False, indent=1) + '\n')
-        if log and not os.path.exists(os.path.join(P.ENG, 'data', 'shield-removed.json')):   # log pencabutan awal tidak ditimpa (tambahan manual dicatat tangan)
-          with open(os.path.join(P.ENG, 'data', 'shield-removed.json'), 'w', encoding='utf-8', newline='\n') as fh:
-              json.dump(dict(stats=stats, shots=log), fh, ensure_ascii=False, indent=1)
+        if log:   # gabung ke log pencabutan yang ada (per shot), jangan timpa
+            lp = os.path.join(P.ENG, 'data', 'shield-removed.json')
+            cur = P.jload(lp) if os.path.exists(lp) else dict(stats={}, shots=[])
+            byk = {x['shot']: x for x in cur['shots']}
+            for x in log:
+                o = byk.get(x['shot'])
+                if o:
+                    o['dicabut'] += [n for n in x['dicabut'] if n not in o['dicabut']]; o['alasan'] += x['alasan']; o['tersisa'] = x['tersisa']
+                else: byk[x['shot']] = x
+            cur['shots'] = list(byk.values()); cur['stats'].update(stats)
+            cur['stats']['dicabut_total'] = sum(len(x['dicabut']) for x in cur['shots'])
+            with open(lp, 'w', encoding='utf-8', newline='\n') as fh:
+                json.dump(cur, fh, ensure_ascii=False, indent=1)
         print('ditulis:', len(touched), 'file blok')
 
 if __name__ == '__main__':

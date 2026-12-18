@@ -51,29 +51,8 @@
    ],
    "panel": "still",
    "caption": "Andkhud, 1204 — the Qara Khitai help the shah",
-   "shields": [
-    [
-     "Muhammad of Khwarezm",
-     60.5,
-     40.8,
-     [
-      [
-       146,
-       62,
-       118
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
-    ]
-   ],
    "legend": [
     "Territory wash = ruler",
-    "Shield = ruler / leader",
     "City pin = named place"
    ]
   },
@@ -224,26 +203,6 @@
       118
      ],
      "l"
-    ]
-   ],
-   "shields": [
-    [
-     "Muhammad of Khwarezm",
-     69.5,
-     40.2,
-     [
-      [
-       146,
-       62,
-       118
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
     ]
    ]
   },
@@ -621,27 +580,7 @@
     ]
    ],
    "panel": "still",
-   "caption": "Otrar, 1218 — the merchants seized and killed",
-   "shields": [
-    [
-     "Inalchuq",
-     69.2,
-     43.4,
-     [
-      [
-       146,
-       62,
-       118
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
-    ]
-   ]
+   "caption": "Otrar, 1218 — the merchants seized and killed"
   },
   {
    "kode": "B18-15",
@@ -879,26 +818,6 @@
       54.05,
       36.9
      ]
-    ]
-   ],
-   "shields": [
-    [
-     "Muhammad of Khwarezm",
-     55.5,
-     38.2,
-     [
-      [
-       146,
-       62,
-       118
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
     ]
    ],
    "catatan": "belum pasti: pulau Abaskun di Teluk Gorgan perkiraan koordinat; trase pelarian via Merv–Nishapur–Ray–Qazvin skematis",

@@ -59,47 +59,8 @@
      "l"
     ]
    ],
-   "shields": [
-    [
-     "Ghiyath",
-     63.8,
-     35.6,
-     [
-      [
-       38,
-       102,
-       96
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
-    ],
-    [
-     "Muhammad",
-     69.6,
-     34.6,
-     [
-      [
-       38,
-       102,
-       96
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
-    ]
-   ],
    "legend": [
     "Territory wash = ruler",
-    "Shield = ruler / leader",
     "City pin = named place"
    ],
    "catatan": "belum pasti: pin GHOR di Firozkoh perkiraan; lokasi persis ibu kota Ghor diperdebatkan"
@@ -376,44 +337,6 @@
    ],
    "panel": "still",
    "caption": "Andkhud, 1204 — the army destroyed",
-   "shields": [
-    [
-     "Muhammad",
-     64.2,
-     36.2,
-     [
-      [
-       38,
-       102,
-       96
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
-    ],
-    [
-     "Uthman",
-     66.2,
-     38.3,
-     [
-      [
-       180,
-       110,
-       40
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
-    ]
-   ],
    "catatan": "belum pasti: posisi persis medan Andkhud dan benteng tempat sultan berlindung perkiraan di sekitar Andkhud modern"
   },
   {
@@ -502,24 +425,6 @@
        180,
        110,
        40
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
-    ],
-    [
-     "Muhammad",
-     64.0,
-     36.2,
-     [
-      [
-       38,
-       102,
-       96
       ],
       [
        252,
@@ -657,26 +562,6 @@
       73.0,
       32.9
      ]
-    ]
-   ],
-   "shields": [
-    [
-     "Muhammad",
-     72.2,
-     31.6,
-     [
-      [
-       38,
-       102,
-       96
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
     ]
    ],
    "catatan": "belum pasti: koordinat Damyak perkiraan di kawasan Jhelum; lokasi persisnya diperdebatkan",
@@ -885,26 +770,6 @@
       84
      ],
      "l"
-    ]
-   ],
-   "shields": [
-    [
-     "Aibak",
-     75.6,
-     30.4,
-     [
-      [
-       36,
-       124,
-       84
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
     ]
    ]
   },

@@ -97,14 +97,23 @@ def intersects(a, b):
 _KINDS = None
 
 
-def classify_shield(name, army_in_vo):
-    """negara (nama negara/rakyat, data/shield-kinds.json) | pasukan (nama pasukan, atau tokoh + VO ada aksi perang) | tokoh (tidak sah)"""
+def named_action(name, text):
+    """True bila nama tokoh muncul di kalimat VO yang sama dengan kata pasukan/kata kerja perang (Skipper: tokoh tanpa aksi tidak sah)."""
+    toks = [t for t in re.split(r"[^\w']+", name.lower()) if len(t) >= 4 and t not in ('khan', 'king', 'emperor', 'sultan', 'count', 'lord', 'of')] or [name.lower()]
+    for sent in re.split(r'(?<=[.!?])\s+', text):
+        if (ARMY_RE.search(sent) or WAR_VERB_RE.search(sent)) and any(t in sent.lower() for t in toks):
+            return True
+    return False
+
+
+def classify_shield(name, text):
+    """negara (nama negara/rakyat, data/shield-kinds.json) | pasukan (nama pasukan, atau nama tokoh dalam kalimat VO beraksi perang/pasukan) | tokoh-tak-sah"""
     global _KINDS
     if _KINDS is None:
         _KINDS = jload(os.path.join(ENG, 'data', 'shield-kinds.json'))
     if name in _KINDS['negara']:
         return 'negara'
-    if name in _KINDS['pasukan_nama'] or army_in_vo:
+    if name in _KINDS['pasukan_nama'] or named_action(name, text):
         return 'pasukan'
     return 'tokoh-tak-sah'
 
@@ -136,7 +145,7 @@ def run_block(assets, n, deny, over, plan):
         if sh:
             ov = over.get('shield_ok', {}).get(k)
             army = bool(ARMY_RE.search(txt) or WAR_VERB_RE.search(txt))   # kata pasukan ATAU kata kerja serang/perang (Skipper: 'Philip menyerang John')
-            kinds = [classify_shield(x[0], army) for x in sh]
+            kinds = [classify_shield(x[0], txt) for x in sh]
             import math
             def dkm(a, b, c, d):
                 return math.hypot((a - c) * 111.32 * math.cos(math.radians((b + d) / 2)), (b - d) * 110.57)

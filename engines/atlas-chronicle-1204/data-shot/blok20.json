@@ -620,24 +620,6 @@
    "catatan": "belum pasti: struktur route satu polyline, hanya jepitan selatan John Poitou–Angers digambar; panah sekutu utara Flanders–Bouvines belum terwakili",
    "shields": [
     [
-     "John",
-     -0.9,
-     45.9,
-     [
-      [
-       128,
-       32,
-       48
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "lion"
-    ],
-    [
      "Otto IV",
      7.6,
      51.7,
@@ -654,42 +636,6 @@
       ]
      ],
      "eagle"
-    ],
-    [
-     "Ferrand",
-     4.7,
-     51.6,
-     [
-      [
-       70,
-       110,
-       180
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "lion"
-    ],
-    [
-     "Renaud",
-     0.7,
-     51.5,
-     [
-      [
-       150,
-       110,
-       60
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "star"
     ]
    ],
    "legend": [
@@ -801,24 +747,6 @@
       ]
      ],
      "lion"
-    ],
-    [
-     "Louis",
-     0.4,
-     48.0,
-     [
-      [
-       34,
-       74,
-       168
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "fleur"
     ]
    ],
    "legend": [
@@ -1221,27 +1149,7 @@
      ]
     ]
    ],
-   "movement": true,
-   "shields": [
-    [
-     "John",
-     -2.2,
-     51.2,
-     [
-      [
-       128,
-       32,
-       48
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "lion"
-    ]
-   ]
+   "movement": true
   },
   {
    "kode": "B20-19",
@@ -1418,24 +1326,6 @@
       ]
      ],
      "cross"
-    ],
-    [
-     "John",
-     -2.0,
-     52.2,
-     [
-      [
-       128,
-       32,
-       48
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "lion"
     ]
    ],
    "catatan": "belum pasti: pin kastel penegak skematis (London/Windsor/Runnymede), bukan daftar kastel persis piagam"

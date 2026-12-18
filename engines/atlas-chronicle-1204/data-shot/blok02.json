@@ -134,46 +134,7 @@
     ]
    ],
    "caption": "Tribes, each with its own khan",
-   "shields": [
-    [
-     "Temujin",
-     110.5,
-     46.9,
-     [
-      [
-       140,
-       32,
-       44
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "star"
-    ],
-    [
-     "Toghrul",
-     104.0,
-     46.6,
-     [
-      [
-       92,
-       146,
-       88
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
-    ]
-   ],
    "legend": [
-    "Shield = army",
     "Arrow = raid"
    ],
    "catatan": "belum pasti: suku stepa (Mongol/Tatar/Kereit/Naiman/Merkit) tidak ada padanan polity Cliopatria; nama jelas dipakai, batas wilayah suku perkiraan; panah razia skematik antar-suku, bukan rute pasti"
@@ -246,26 +207,6 @@
    ],
    "panel": "still",
    "caption": "Temujin crushes the Tatars, 1202",
-   "shields": [
-    [
-     "Temujin",
-     108.0,
-     46.8,
-     [
-      [
-       140,
-       32,
-       44
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "star"
-    ]
-   ],
    "gather": [
     [
      106.5,
@@ -452,26 +393,6 @@
     ]
    ],
    "caption": "The Kereit destroyed, autumn 1203",
-   "shields": [
-    [
-     "Temujin",
-     110.5,
-     47.2,
-     [
-      [
-       140,
-       32,
-       44
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "star"
-    ]
-   ],
    "routes": [
     [
      "land",

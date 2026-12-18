@@ -267,26 +267,6 @@
     ]
    ],
    "caption": "Yuri returns with rebel nobles, 1191",
-   "shields": [
-    [
-     "Yuri",
-     41.8,
-     43.0,
-     [
-      [
-       90,
-       110,
-       160
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "star"
-    ]
-   ],
    "route": [
     "land",
     [
@@ -401,26 +381,6 @@
     ]
    ],
    "caption": "Rebels crushed; Yuri surrenders, 1191",
-   "shields": [
-    [
-     "David Soslan",
-     44.6,
-     42.4,
-     [
-      [
-       140,
-       52,
-       72
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
-    ]
-   ],
    "route": [
     "land",
     [
@@ -498,26 +458,6 @@
    ],
    "hatch": "emir-tribute-borderlands",
    "caption": "Ani and Shamkor: emirs pay tribute",
-   "shields": [
-    [
-     "Tamar",
-     42.6,
-     42.4,
-     [
-      [
-       164,
-       40,
-       64
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
-    ]
-   ],
    "routes": [
     [
      "tribute",
@@ -627,24 +567,6 @@
       ]
      ],
      "crescent"
-    ],
-    [
-     "Tamar",
-     44.0,
-     42.8,
-     [
-      [
-       164,
-       40,
-       64
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
     ]
    ],
    "route": [
@@ -741,24 +663,6 @@
    "panel": "still",
    "caption": "Basiani: the sultan's banner falls",
    "shields": [
-    [
-     "Suleiman II",
-     40.8,
-     39.6,
-     [
-      [
-       70,
-       130,
-       120
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "crescent"
-    ],
     [
      "Georgia",
      44.79,

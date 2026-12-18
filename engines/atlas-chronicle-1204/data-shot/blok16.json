@@ -60,26 +60,6 @@
      "l"
     ]
    ],
-   "shields": [
-    [
-     "Innocent III",
-     15,
-     43.5,
-     [
-      [
-       214,
-       178,
-       84
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
-    ]
-   ],
    "world": true,
    "catatan": "belum pasti: shot transisi dunia China ke Prancis selatan; cam dunia tidak memuat kedua ujung sekaligus, pan mengikuti rencana visual",
    "grey": []
@@ -221,26 +201,6 @@
       170
      ],
      "r"
-    ]
-   ],
-   "shields": [
-    [
-     "Innocent III",
-     14.5,
-     43.5,
-     [
-      [
-       214,
-       178,
-       84
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "cross"
     ]
    ],
    "legend": [
@@ -674,26 +634,6 @@
       168
      ],
      "r"
-    ]
-   ],
-   "shields": [
-    [
-     "Simon de Montfort",
-     4.6,
-     44.5,
-     [
-      [
-       34,
-       74,
-       168
-      ],
-      [
-       252,
-       242,
-       222
-      ]
-     ],
-     "lion"
     ]
    ],
    "catatan": "belum pasti: nama 'Simon de Montfort' tidak ada di daftar Cliopatria; dipakai nama jelas, mask perlu dibuat/dicek sumbernya",
