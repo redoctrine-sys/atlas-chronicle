@@ -208,7 +208,7 @@
    "file": "bgm-sfx/1204_bgm03_long-note-two.mp3",
    "ss": 200,
    "from": "block:21@-2.0",
-   "to": "block_end:21",
+   "to": "end",
    "volume": 0.14,
    "fade_in": 2.0,
    "fade_out": 4.0,
@@ -244,5 +244,6 @@
   "tp_max": -1.0,
   "av_tol_s": 0.05
  },
- "loop_short_tracks": true
+ "loop_short_tracks": true,
+  "credits_s": 27
 }
