@@ -486,7 +486,7 @@ for si,s in enumerate(SHOTS):
                 for _b_ in _avoid: _in[max(0,int(_b_[1])):max(0,int(_b_[3])),max(0,int(_b_[0])):max(0,int(_b_[2]))]=True
                 _yy,_xx=np.ogrid[:_df.shape[0],:_df.shape[1]]
                 for _px_,_py_ in [_v.proj(_lo_,_la_) for _n_,_lo_,_la_,_c_,_sd_ in s.get('pins',[])]: _in|=((_xx-_px_)**2+(_yy-_py_)**2)<=(13*_fx*_kz)**2
-                TERRAIN_LOG[si]=dict(layer_px=int(_df.sum()),in_avoid_px=int((_df&_in).sum()))
+                TERRAIN_LOG[si]=dict(layer_px=int(_df.sum()),in_avoid_px=int((_df&_in).sum()),sea_px=int((_df&~RR['land']).sum()) if RR.get('land') is not None else 0)   # sea_px: layer pixels on water (background terrain is clipped to the land mask)
         elif shot_level(s)=='tactical':   # locked v17 tactical mockup (build_tactical16.py as a function): beige DEM base, trees, rivers, straight halo labels, dot/star cities
             import mapstyle.tactical_v17 as TV
             _cits=[(n_,lo_,la_,'star' if n_=='Paris' else 'dot') for n_,lo_,la_ in CITIES if n_ not in _pins and not any(not (_v.proj(lo_,la_)[0]+90*_fx*_kz<_a[0] or _a[2]<_v.proj(lo_,la_)[0]-8*_kz or _v.proj(lo_,la_)[1]+14*_kz<_a[1] or _a[3]<_v.proj(lo_,la_)[1]-14*_kz) for _a in _avoid)]
@@ -1185,6 +1185,7 @@ def run_gates():
     for k,v in sorted(TERRAIN_LOG.items()):   # terrain layer (roads/forest/hill labels) must stay off tags, shields, compass and pin rings
         table.setdefault(rows[k]['kode'],{})['terrain_layer']=v
         if v['in_avoid_px']>0: fails.append(f"{rows[k]['kode']}: terrain layer covers tag/pin zone by {v['in_avoid_px']} px")
+        if v.get('sea_px',0)>0: fails.append(f"{rows[k]['kode']}: terrain layer drawn on water by {v['sea_px']} px")
     for k,v in sorted(SEA_LOG.items()):   # deep sea read as land (trees in the Adriatic, B1-16): tolerance 0.02 % of the frame
         if v is None: continue
         table.setdefault(rows[k]['kode'],{})['sea_as_land_frac']=v
