@@ -1,0 +1,142 @@
+"""Hand-inked glyphs for the landscape layer (style.landscape.glyphs = 'sketch'): own procedural drawing, sepia pen on parchment,
+in the manner of old sketched atlases: jittered pen strokes, hatched shadow faces on peaks, scalloped broadleaf crowns,
+zig-zag conifers, grass tufts. Every function draws into an ImageDraw at (x, y) = glyph base, s = glyph size in px,
+k = line-width scale, a = 0..255 alpha, rng = numpy Generator (deterministic per shot).
+"""
+import math
+
+INK = (58, 42, 28)
+
+
+def _j(rng, v):
+    return rng.uniform(-v, v)
+
+
+def _stroke(d, pts, a, w, ink=INK):
+    d.line([(float(p[0]), float(p[1])) for p in pts], fill=ink + (a,), width=max(1, int(round(w))), joint='curve')
+
+
+def _wobbly(rng, p0, p1, n, amp):
+    """a pen line from p0 to p1 with small hand tremor"""
+    out = []
+    for i in range(n + 1):
+        t = i / n
+        out.append((p0[0] + (p1[0] - p0[0]) * t + _j(rng, amp), p0[1] + (p1[1] - p0[1]) * t + _j(rng, amp)))
+    return out
+
+
+def _bez(p0, p1, p2, n=8):
+    return [((1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * p1[0] + t * t * p2[0], (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * p1[1] + t * t * p2[1]) for t in [i / n for i in range(n + 1)]]
+
+
+def peak(d, x, y, s, rng, k, a):
+    """one mountain: jagged outline, ridge line, hatched shadow face (right), foot ticks"""
+    w = 1.25 * k
+    ax, ay = x + _j(rng, 0.12 * s), y - 1.35 * s                       # apex
+    lx, rx = x - s * rng.uniform(0.85, 1.1), x + s * rng.uniform(0.85, 1.1)
+    # left slope: broken line with a shoulder
+    sh = (x - 0.4 * s + _j(rng, 0.18 * s), y - 0.7 * s + _j(rng, 0.15 * s))
+    left = _wobbly(rng, (lx, y), sh, 4, 0.07 * s)[:-1] + _wobbly(rng, sh, (ax, ay), 4, 0.07 * s)
+    sh2 = (x + 0.45 * s + _j(rng, 0.18 * s), y - 0.65 * s + _j(rng, 0.15 * s))
+    right = _wobbly(rng, (ax, ay), sh2, 4, 0.07 * s)[:-1] + _wobbly(rng, sh2, (rx, y), 4, 0.07 * s)
+    _stroke(d, left, a, w); _stroke(d, right, a, w)
+    # ridge: from the apex down to the foot, slightly right of centre; the shadow face lies right of it
+    rg = _wobbly(rng, (ax, ay), (x + 0.12 * s, y), 5, 0.05 * s)
+    _stroke(d, rg, int(a * 0.9), w * 0.9)
+    # hatching on the shadow face: short strokes parallel to the right slope, fading downward
+    n = int(9 + 5 * s / (14 * k))
+    for i in range(n):
+        t = (i + 0.5) / n
+        yy = ay + (y - ay) * t
+        xa = ax + (x + 0.12 * s - ax) * t + 0.06 * s                 # start just right of the ridge
+        # right edge x at this height
+        edge = ax + (rx - ax) * (t if t < 0.5 else 0.5 + (t - 0.5)) * 0.98
+        xb = xa + (edge - xa) * rng.uniform(0.55, 0.92)
+        _stroke(d, [(xa, yy), (xb, yy + 0.18 * s + _j(rng, 0.03 * s))], int(a * 0.75), w * 0.8)
+    # a few cracks on the lit face
+    for _ in range(2):
+        t = rng.uniform(0.3, 0.8); xa = ax + (lx - ax) * t * 0.55; ya = ay + (y - ay) * t
+        _stroke(d, [(xa, ya), (xa - 0.12 * s, ya + 0.16 * s)], int(a * 0.55), w * 0.7)
+    # foot ticks
+    _stroke(d, _wobbly(rng, (lx - 0.3 * s, y + 0.02 * s), (lx, y), 2, 0.02 * s), int(a * 0.6), w * 0.8)
+    _stroke(d, _wobbly(rng, (rx, y), (rx + 0.35 * s, y + 0.02 * s), 2, 0.02 * s), int(a * 0.6), w * 0.8)
+
+
+def range_(d, x, y, s, rng, k, a):
+    """a short chain of 3-4 peaks, back ones first so the front overlaps"""
+    n = int(rng.integers(3, 5))
+    order = sorted(range(n), key=lambda i: -abs(i - (n - 1) / 2))
+    for i in order:
+        off = (i - (n - 1) / 2) * s * 1.15
+        ss = s * rng.uniform(0.65, 1.05) * (1.0 - 0.12 * abs(i - (n - 1) / 2))
+        peak(d, x + off, y - (0.0 if abs(i - (n - 1) / 2) < 0.6 else 0.18 * s), ss, rng, k, a)
+
+
+def hill(d, x, y, s, rng, k, a):
+    """soft hill: two nested domes with a tilt, hatched shade on the right, ground ticks"""
+    w = 1.15 * k
+    tilt = _j(rng, 0.15 * s)
+    for jj, f in enumerate((1.0, 0.6)):
+        r = s * f
+        _stroke(d, _bez((x - r * 1.5, y - jj * 0.04 * s), (x - r * 0.2 + tilt, y - r * 1.5), (x + r * 1.5, y - jj * 0.04 * s), 14), int(a * (0.95 - 0.25 * jj)), w)
+    for i in range(6):
+        t = 0.15 + 0.14 * i
+        xx = x + s * (0.1 + 1.1 * t) ; yy = y - s * 0.9 * (1 - (2 * t - 1) ** 2) * 0.62
+        _stroke(d, [(xx, yy + 0.05 * s), (xx + 0.1 * s, yy + 0.28 * s)], int(a * 0.6), w * 0.8)
+    _stroke(d, _wobbly(rng, (x - 1.7 * s, y), (x - 1.2 * s, y), 2, 0.015 * s), int(a * 0.6), w * 0.8)
+    _stroke(d, _wobbly(rng, (x + 1.2 * s, y), (x + 1.8 * s, y), 2, 0.015 * s), int(a * 0.6), w * 0.8)
+
+
+def conifer(d, x, y, s, rng, k, a):
+    """one pine: leaning trunk, 3-4 ragged tiers, vertical shade strokes on the right"""
+    w = 1.05 * k
+    lean = _j(rng, 0.06 * s); tiers = int(rng.integers(3, 5))
+    _stroke(d, [(x, y), (x + lean, y - 0.5 * s)], a, w)
+    for i in range(tiers):
+        cy = y - s * (0.3 + 0.36 * i); top = cy - s * 0.5; hw = s * (0.44 - 0.07 * i) * rng.uniform(0.9, 1.1); cx = x + lean * (0.4 + 0.2 * i)
+        L = [(cx - hw, cy), (cx - hw * 0.45, cy - 0.12 * s), (cx - hw * 0.5, cy - 0.1 * s), (cx + _j(rng, 0.04 * s), top)]
+        R = [(cx + _j(rng, 0.04 * s), top), (cx + hw * 0.5, cy - 0.1 * s), (cx + hw * 0.45, cy - 0.12 * s), (cx + hw, cy)]
+        _stroke(d, L, a, w); _stroke(d, R, a, w)
+        _stroke(d, [(cx - hw, cy), (cx - hw * 0.3, cy + 0.07 * s), (cx + hw * 0.3, cy + 0.03 * s), (cx + hw, cy)], int(a * 0.8), w * 0.9)
+        for j2 in range(3):
+            xx = cx + hw * (0.15 + 0.25 * j2)
+            _stroke(d, [(xx, cy - 0.05 * s), (xx + 0.05 * s, cy - 0.25 * s * (1 - 0.25 * j2))], int(a * 0.55), w * 0.7)
+
+
+def broadleaf(d, x, y, s, rng, k, a):
+    """one broadleaf tree: smooth scalloped crown, curved shade arcs lower right, trunk with a fork"""
+    w = 1.0 * k
+    _stroke(d, [(x, y), (x + _j(rng, 0.03 * s), y - 0.42 * s)], a, w * 1.1)
+    cx, cy, r = x, y - 0.8 * s, 0.52 * s
+    n = 13
+    pts = [(cx + r * (1.0 + 0.1 * math.sin(i * 2.1)) * math.cos(2 * math.pi * i / n) * 1.1, cy + r * (1.0 + 0.1 * math.sin(i * 2.1)) * math.sin(2 * math.pi * i / n) * 0.9) for i in range(n + 1)]
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        mx, my = (x0 + x1) / 2, (y0 + y1) / 2; vx, vy = mx - cx, my - cy; ln = math.hypot(vx, vy) or 1.0
+        _stroke(d, _bez((x0, y0), (mx + vx / ln * 0.2 * s, my + vy / ln * 0.2 * s), (x1, y1), 5), a, w)
+    for i in range(3):
+        ax0 = cx - r * 0.1 + r * 0.38 * i; ay0 = cy + r * (0.2 + 0.1 * i)
+        _stroke(d, _bez((ax0, ay0), (ax0 + 0.12 * s, ay0 + 0.12 * s), (ax0 + 0.26 * s, ay0 - 0.02 * s), 5), int(a * 0.65), w * 0.8)
+    _stroke(d, [(x, y - 0.4 * s), (x - 0.12 * s, y - 0.55 * s)], int(a * 0.7), w * 0.8)
+
+
+def clump(d, x, y, s, rng, k, a, kind='conifer'):
+    """cluster of 4-8 trees, drawn back to front"""
+    n = int(rng.integers(4, 9))
+    items = [(x + _j(rng, 1.6 * s), y + _j(rng, 0.7 * s), s * rng.uniform(0.6, 1.0)) for _ in range(n)]
+    for tx, ty, ts in sorted(items, key=lambda t: t[1]):
+        (conifer if kind == 'conifer' else broadleaf)(d, tx, ty, ts, rng, k, a)
+
+
+def grass(d, x, y, s, rng, k, a):
+    """grass tuft: 5-7 curved blades fanning out, a few dots and a ground tick"""
+    w = 1.0 * k
+    n = int(rng.integers(5, 8))
+    for i in range(n):
+        fan = (i - (n - 1) / 2) / ((n - 1) / 2)
+        h = s * rng.uniform(0.55, 1.0) * (1 - 0.25 * abs(fan))
+        tip = (x + fan * 0.55 * s + _j(rng, 0.05 * s), y - h)
+        _stroke(d, _bez((x + fan * 0.1 * s, y), (x + fan * 0.12 * s, y - h * 0.65), tip, 6), int(a * 0.9), w)
+    for _ in range(3):
+        px = x + _j(rng, 0.7 * s); py = y + rng.uniform(0.02, 0.18) * s
+        d.ellipse([px - 0.7 * k, py - 0.7 * k, px + 0.7 * k, py + 0.7 * k], fill=INK + (int(a * 0.7),))
+    _stroke(d, _wobbly(rng, (x - 0.7 * s, y + 0.04 * s), (x + 0.7 * s, y + 0.04 * s), 3, 0.02 * s), int(a * 0.5), w * 0.8)

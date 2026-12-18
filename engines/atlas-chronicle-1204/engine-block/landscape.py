@@ -83,6 +83,9 @@ def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0
     mpp = max((v.bbox[2] - v.bbox[0]) * 111320.0 * math.cos(math.radians(clat)) / Wd, 1.0)   # ground metres per render px (View.mpp is per tile px, not usable here)
     slope = np.hypot(gx, gy) / mpp                       # rise/run
     lay = Image.new('RGBA', (Wd, Hd), (0, 0, 0, 0)); dr = ImageDraw.Draw(lay)
+    sk = opt.get('glyphs') == 'sketch'   # hand-inked glyph set (landscape_sketch.py)
+    if sk:
+        import landscape_sketch as SK
     log = dict(peaks=0, hills=0, trees=0, grass=0, river_px=0, in_avoid_px=0)
     sp = int(lv['sp'] * k); g = lv['g'] * k
     am = int(255 * lv['a_m'])
@@ -96,6 +99,9 @@ def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0
             if e >= lv['peak'] and slope[yi, xi] > 0.008 and (slope[yi, xi] > 0.02 or rng.random() < 0.4):
                 s = g * (0.9 + 0.5 * min((e - lv['peak']) / 2200.0, 1.0)) * rng.uniform(0.85, 1.15)
                 if blk[max(0, int(y - s)):int(y + 2), max(0, int(x - s)):int(x + s)].any(): continue
+                if sk:
+                    (SK.range_ if (e > lv['peak'] + 1500 and rng.random() < 0.35) else SK.peak)(dr, x, y, s * 1.15, rng, 0.85 * k, am)
+                    log['peaks'] += 1; continue
                 # peak: ink outline triangle, shaded right face
                 dr.polygon([(x - s, y), (x, y - s * 1.15), (x + s, y)], outline=INK + (am,), fill=(214, 198, 168, int(am * 0.55)))
                 dr.polygon([(x, y - s * 1.15), (x + s, y), (x + s * 0.15, y)], fill=INK_L + (int(am * 0.8),))
@@ -104,7 +110,10 @@ def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0
             elif e >= lv['hill'] and slope[yi, xi] > 0.004 and rng.random() < 0.55:
                 s = g * 0.75 * rng.uniform(0.85, 1.15)
                 if blk[max(0, int(y - s * 0.6)):int(y + 2), max(0, int(x - s)):int(x + s)].any(): continue
-                dr.arc([x - s, y - s * 0.9, x + s, y + s * 0.9], 200, 340, fill=INK + (int(am * 0.8),), width=max(1, int(1.4 * k)))
+                if sk:
+                    SK.hill(dr, x, y, s * 0.9, rng, 0.85 * k, am)
+                else:
+                    dr.arc([x - s, y - s * 0.9, x + s, y + s * 0.9], 200, 340, fill=INK + (int(am * 0.8),), width=max(1, int(1.4 * k)))
                 log['hills'] += 1
     # ---- trees (temperate) / grass (steppe): low-frequency noise picks clumps; never on mountains, sea or blocked zones
     nz = cv2.resize(rng.random((max(3, Hd // 90), max(3, Wd // 90))).astype(np.float32), (Wd, Hd), interpolation=cv2.INTER_CUBIC)
@@ -118,6 +127,8 @@ def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0
             if bio == 'steppe':
                 if nz[yi, xi] < 0.40 or slope[yi, xi] > 0.03: continue
                 a = int(255 * lv['a_g']); n = rng.integers(2, 4)
+                if sk:
+                    SK.grass(dr, x, y, 9 * k, rng, 0.8 * k, int(a * 1.4)); log['grass'] += 1; continue
                 for j in range(n):   # short grass tufts
                     gx0 = x + (j - n / 2) * 4 * k; h = rng.uniform(5, 8) * k
                     dr.line([(gx0, y), (gx0 - 1.5 * k, y - h)], fill=GRASS + (a,), width=max(1, int(1.2 * k)))
@@ -127,6 +138,9 @@ def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0
                 if nz[yi, xi] < 0.52 or slope[yi, xi] > 0.03: continue
                 a = int(255 * lv['a_t']); n = int(rng.integers(3, 6)); r = 5.0 * k
                 if blk[max(0, int(y - 2 * r)):int(y + r), max(0, int(x - 2 * r)):int(x + 2 * r)].any(): continue
+                if sk:
+                    _cl = clat_ if False else (v.bbox[1] + v.bbox[3]) / 2
+                    SK.clump(dr, x, y + r, r * 1.5, rng, 0.8 * k, int(a * 1.5), 'conifer' if (es[yi, xi] > 500 or _cl > 46) else 'broadleaf'); log['trees'] += 1; continue
                 for j in range(n):   # unnamed clump: small ink-outlined round crown on a short trunk
                     cx = x + rng.uniform(-1.8, 1.8) * r; cy = y + rng.uniform(-0.9, 0.9) * r; q = r * 0.62
                     dr.line([(cx, cy + q * 0.9), (cx, cy + q * 1.7)], fill=TREE_D + (a,), width=max(1, int(1.2 * k)))
