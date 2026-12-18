@@ -1,0 +1,49 @@
+---
+name: atlas-chronicle-engine
+description: >-
+  Menjalankan engine blok Atlas Chronicle 1204 (block_engine.py) dari repo saja: rakit pohon aset,
+  render frame + gerbang QA, bandingkan dengan render acuan. Satu perintah per tahap, parameter terkunci.
+  Pakai saat diminta memproduksi atau mengulang sebuah blok (peta region/taktis, legenda, label, still)
+  untuk episode map-timeline 1204. Bukan untuk mengubah gaya peta: aturan ada di dokumen aturan, bukan di skill ini.
+---
+
+# atlas-chronicle-engine
+
+Engine = `engines/atlas-chronicle-1204/engine-block/block_engine.py`, dikendalikan config + data. Skill ini hanya cara MENJALANKANNYA. Aturan visual ada di `engines/atlas-chronicle-1204/docs/aturan-visual-per-blok-1204.md` (bagian 25). Jangan mengubah aturan, config gaya, atau kode engine untuk "membuat lolos"; kalau gagal, laporkan.
+
+## Kunci (jangan diubah)
+- Repo `redoctrine-sys/redoctrine-video-skills`, branch `engine-prolog-config` (pin: commit `a2281eb` atau lebih baru yang diumumkan Code; `6dd8575` menggagalkan gerbang shot taktis di render dingin, sudah diperbaiki; requirements opencv diperbaiki ke `5.0.0.93`). Agent yang sudah punya clone repo: jangan clone ulang (paket RAR membuat clone penuh sangat lambat); pakai `git worktree add <dir> a2281eb` dari clone lokal. Render acuan Blok 1: branch `claude/map-collage-events`, folder `review-image/engine-compare-1204/ref-block01/` (19 PNG + `MANIFEST.json`, commit `3ea1558`).
+- Lingkungan: Python 3.11 atau 3.12 (3.12 diuji Muse di Linux: render jalan; catat versi di laporan), `pip install -r engines/atlas-chronicle-1204/engine-block/requirements.txt`. Setiap perintah dengan `PYTHONUTF8=1 PYTHONHASHSEED=0` (label acak ditentukan seed ini; tanpa itu hasil beda).
+- Jaringan: render pertama mengunduh tile Terrarium (AWS terrain tiles, publik, tanpa kunci) ke `<cache>/terrarium` (cache akhir Blok 1 ±430 MB: tile + cache render). Render kedua memakai cache.
+- Input (bukan engine, tidak perlu di-commit lagi): paket-1204 yang sudah diekstrak dan Cliopatria di disk lokal Muse, dipakai lewat path lokal. Perakit memverifikasi keduanya dan MENOLAK yang beda: Cliopatria harus sha256 `b099e8dd5efb1e7572b3ad59f5b69e2229fcd1688a46aaaefcb45cd99eb6d8d9` (exit bukan 0), berkas Blok 1 paket (5 still, 19 VO, 26 BGM/SFX) dicek sha256 terhadap `engine-block/data/pack_manifest_blok01.json` (exit 3). Jangan pakai `--allow-*`. Salinan identik ada di repo bila perlu: `paket-produksi-1204/*.rar` (380ed20) dan `peta/cliopatria.geojson.zip` (b85ae90), keduanya di branch `engine-prolog-config`.
+
+## Tahap 1 — rakit pohon aset
+```
+cd engines/atlas-chronicle-1204/engine-block
+python tools/build_asset_tree.py --pack <path lokal>/paket-produksi-1204 --clio <path cliopatria.geojson atau .zip> --dest <ASSETS>
+```
+`<ASSETS>` harus kosong. Sukses = `OK: asset tree complete` (exit 0). Exit 2 = daftar berkas hilang; hentikan dan laporkan daftarnya.
+
+## Tahap 2 — render frame + gerbang QA
+```
+PYTHONUTF8=1 PYTHONHASHSEED=0 python block_engine.py configs/blok01.json --assets <ASSETS> --gate --no-video --times 3 --out <OUT> --cache <CACHE>
+```
+Sukses = baris `GATES PASS` (exit 0). `GATES FAIL` mencetak tiap pelanggaran (still menimpa event, perisai kosong, panah non-perjalanan, label jauh dari pin, dst.); exit 2. `<OUT>` berisi `fNNNNN.png` (satu-dua frame per shot) dan `engine_report.json`. Render dingin Blok 1 (cache kosong) makan puluhan menit sampai ±1 jam.
+
+## Tahap 3 — bandingkan dengan acuan
+```
+python tools/compare_frames.py <ref-block01 dir> <OUT>
+```
+Sukses = `RESULT PASS` (selisih rata-rata ≤0,5 dan piksel berbeda >24 level ≤0,2 % per frame). Acuan dibuat di Windows/Python 3.11. Di OS lain (Linux) selisih antialias/font membuat frame lolos visual tapi gagal ambang ketat (Muse, Linux/3.12: rata-rata 0,70–1,67, piksel 0,68–1,76 %). Untuk lingkungan beda jalankan juga `python tools/compare_frames.py <ref> <OUT> --shift-tol 2` (piksel dihitung berbeda hanya bila tidak ada piksel serupa dalam ±2 px; geser antialias lolos, label hilang atau pindah tetap gagal) dan laporkan KEDUA hasil, apa adanya. Jangan menyetel ambang.
+
+## Blok lain (2–21)
+Engine tidak berubah. Per blok: tulis `data-shot/blokNN.json` dan `engine-block/configs/blokNN.json` (salin config Blok 1, ganti nomor, tahun snapshot Cliopatria, rail, kota/pihak); aturan visual per level berlaku sama (region ≥1500 km, taktis 150–1499 km, war <150 km; war belum terpasang di engine). Jalankan tahap 1–2 dengan `configs/blokNN.json`. Acuan baru ditetapkan Code, bukan agent produksi.
+
+## Belum tercakup (jangan diklaim selesai)
+- Tahap video/audio (encode, loudness −16 LUFS, BGM/SFX, prolog + Blok 1 jadi satu video): kode ffmpeg ada di engine tapi belum divalidasi.
+- Level war (`build_war18`): belum dibungkus.
+- Border duchy Prancis masih proksi dari departemen modern (galat 20–30 km), belum dicek ke Droysen. B1-19 memakai peta dunia lama.
+- Skrip perakit sudah diuji dengan paket-1204 asli (dari RAR di repo) dan zip Cliopatria dari repo; render dingin dari cache kosong baru diuji untuk satu shot (B1-15).
+
+## Laporan akhir (satu pesan)
+Commit repo yang dipakai, hasil tiga tahap (PASS/FAIL + baris yang gagal), waktu render dingin, daftar berkas yang hilang, dan semua penyimpangan dari perintah di atas.
