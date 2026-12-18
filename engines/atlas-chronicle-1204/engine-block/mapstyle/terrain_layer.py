@@ -4,8 +4,9 @@ Membaca data-medan-war/blokNN.geojson (jalan/hutan/bukit/jembatan bersumber)
 dan menggambarnya di atas peta perang v18: jalan = garis sepia putus-putus
 berbingkai, hutan = wash hijau + glyph pohon, bukit = label halo di atas DEM,
 jembatan = garis papan melintasi sungai. Fitur ber-certainty tidak pasti
-digambar lebih transparan dan labelnya diberi tanda (?), supaya rekonstruksi
-tidak terbaca sebagai fakta.
+digambar lebih transparan. Sejak keputusan Skipper 2026-12-18: fitur belum pasti
+nonaktif (aktif=False), tanpa tanda (?) di layar, dan hanya fitur yang
+mempengaruhi cerita yang digambar.
 
 Hook di block_engine.py default MATI (style.terrain_layer di config);
 Code menilai dan menyambungnya sesudah render final prolog + Blok 1.
@@ -39,7 +40,8 @@ def _uncertain(props):
     c = (props.get('certainty') or '').lower()
     return 'tidak pasti' in c or 'rekonstruksi' in c  # garis skematis rute pasti bukan tidak pasti
 
-def _label(d, xy, text, fonts_dir, size, color=INK):
+def _label(d, xy, text, fonts_dir, size, color=INK, avoid=(), pins=()):
+    if _in_boxes(xy[0], xy[1], avoid, pad=size) or any((xy[0]-px)**2+(xy[1]-py)**2 < (size*1.6)**2 for px, py in pins or []): return
     f = _font(fonts_dir, size, italic=True)
     d.text(xy, text, font=f, fill=color + (255,), anchor='mm',
            stroke_width=max(1, int(size / 9)), stroke_fill=PAPER + (230,))
@@ -49,9 +51,15 @@ def _tree(d, x, y, r, alpha):
               fill=FOREST + (alpha,), outline=(46, 74, 40, alpha))
     d.line([(x, y + r * 0.6), (x, y + r)], fill=(80, 58, 36, alpha), width=max(1, int(r / 4)))
 
-def draw(img_rgb, proj, features, fonts_dir=None, scale=1.0):
-    """img_rgb: numpy HxWx3 (ukuran kerja engine) atau PIL RGB. proj(lon,lat)->(x,y).
-    Mengembalikan numpy HxWx3 baru; img asal tidak diubah."""
+def _in_boxes(x, y, boxes, pad=0):
+    return any(b[0]-pad <= x <= b[2]+pad and b[1]-pad <= y <= b[3]+pad for b in boxes or [])
+
+def draw(img_rgb, proj, features, fonts_dir=None, scale=1.0, avoid=(), pins=()):
+    """img_rgb: numpy HxWx3 atau PIL RGB. proj(lon,lat)->(x,y).
+    avoid: kotak (x0,y0,x1,y1) tag/pasukan yang tidak boleh ditimpa label/poligon;
+    jalan berhenti di tepi kotak. pins: titik (x,y) pin yang tidak boleh ditimpa.
+    Fitur aktif=False tidak digambar. Tanpa tanda (?) di layar (keputusan Skipper
+    2026-12-18); hanya fitur yang mempengaruhi cerita yang aktif di data."""
     base = Image.fromarray(np.asarray(img_rgb).astype(np.uint8)).convert('RGBA') \
         if not isinstance(img_rgb, Image.Image) else img_rgb.convert('RGBA').copy()
     W, H = base.size; S = scale
@@ -59,6 +67,7 @@ def draw(img_rgb, proj, features, fonts_dir=None, scale=1.0):
     rnd = random.Random(1204)  # deterministik: frame sama tiap render
     for feat in features:
         p = feat.get('properties', {}); g = feat.get('geometry') or {}
+        if p.get('aktif') is False: continue
         jenis = p.get('jenis'); unc = _uncertain(p)
         alpha = 150 if unc else 225
         coords = g.get('coordinates') or []
@@ -74,8 +83,8 @@ def draw(img_rgb, proj, features, fonts_dir=None, scale=1.0):
                     if (lay.getpixel((int(x), int(y)))[3] > 0) if 0 <= x < W and 0 <= y < H else False:
                         _tree(d, x, y, rnd.uniform(7, 12) * S, alpha)
                 _label(d, (sum(xs) / len(xs), sum(ys) / len(ys)),
-                       p.get('nama', '').split('(')[0].strip() + (' (?)' if unc else ''),
-                       fonts_dir, 17 * S)
+                       p.get('label_en') or p.get('nama', '').split('(')[0].strip(),
+                       fonts_dir, 17 * S, avoid=avoid, pins=pins)
         elif g.get('type') in ('LineString', 'MultiLineString'):
             lines = [coords] if g['type'] == 'LineString' else coords
             for line in lines:
@@ -103,8 +112,8 @@ def draw(img_rgb, proj, features, fonts_dir=None, scale=1.0):
                             t += dash
                 mx, my = pts[len(pts) // 2]
                 _label(d, (mx, my - 14 * S),
-                       p.get('nama', '').split('(')[0].strip() + (' (?)' if unc else ''),
-                       fonts_dir, 15 * S)
+                       p.get('label_en') or p.get('nama', '').split('(')[0].strip(),
+                       fonts_dir, 15 * S, avoid=avoid, pins=pins)
         elif g.get('type') == 'Point':
             x, y = proj(coords[0], coords[1])
             if jenis == 'jembatan':  # titik jembatan: papan pendek + label di atasnya
@@ -114,10 +123,18 @@ def draw(img_rgb, proj, features, fonts_dir=None, scale=1.0):
                     d.line([(x + k * 9 * S, y - 6 * S), (x + k * 9 * S, y + 6 * S)],
                            fill=INK + (alpha,), width=max(1, int(1.6 * S)))
                 _label(d, (x, y - 18 * S),
-                       p.get('nama', '').split('(')[0].strip() + (' (?)' if unc else ''),
-                       fonts_dir, 15 * S)
+                       p.get('label_en') or p.get('nama', '').split('(')[0].strip(),
+                       fonts_dir, 15 * S, avoid=avoid, pins=pins)
             else:  # bukit: label saja di atas DEM
-                _label(d, (x, y), p.get('nama', '').split('(')[0].strip() + (' (?)' if unc else ''),
-                       fonts_dir, 17 * S)
+                _label(d, (x, y), p.get('label_en') or p.get('nama', '').split('(')[0].strip(),
+                       fonts_dir, 17 * S, avoid=avoid, pins=pins)
+    if avoid or pins:  # jaminan akhir: tidak menimpa tag/pasukan/pin; jalan terpotong di tepi kotak
+        a = np.asarray(lay.getchannel('A')).copy()
+        for b in avoid or []:
+            a[max(0,int(b[1])):int(b[3])+1, max(0,int(b[0])):int(b[2])+1] = 0
+        yy, xx = np.mgrid[0:H, 0:W]
+        for px, py in pins or []:
+            a[(xx-px)**2 + (yy-py)**2 <= (14*S)**2] = 0
+        lay.putalpha(Image.fromarray(a))
     base.alpha_composite(lay)
     return np.asarray(base.convert('RGB'))
