@@ -69,8 +69,6 @@ def _blocked(avoid, pins, shape, ring):
 
 def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0):
     lv = LV.get(level, LV['region']); opt = (style or {})
-    if level == 'region':   # Skipper 2026-12-18: zoom region = no landscape (tactical + war only)
-        return L.convert('RGBA').copy(), dict(peaks=0, hills=0, trees=0, grass=0, river_px=0, in_avoid_px=0, removed_px=0, skipped='region')
     Wd, Hd = L.size
     k = Wd / scale_ref                                   # glyph scale vs a 1280-px-wide frame
     el = cv2.resize(v.elev, (Wd, Hd), interpolation=cv2.INTER_LINEAR)
@@ -121,7 +119,7 @@ def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0
     nz = cv2.resize(rng.random((max(3, Hd // 90), max(3, Wd // 90))).astype(np.float32), (Wd, Hd), interpolation=cv2.INTER_CUBIC)
     bio = biome(v); arid = arid_at(v, None, None, Wd, Hd)
     tsp = int(((80 if level == 'war' else 43) if sk else lv['tsp']) * k)   # sketch forests (trees +20% 2026-12-18; patch + grid scaled with them so coverage and trees per patch stay): one patch grid on every level (consistent look, Skipper 2026-12-18)
-    for y0 in range(int(tsp * 0.5), Hd - 4, tsp):
+    for y0 in (range(int(tsp * 0.5), Hd - 4, tsp) if level != 'region' else ()):   # Skipper 2026-12-18: zoom region keeps mountains, NO trees / grass
         for x0 in range(int(tsp * 0.5), Wd - 4, tsp):
             x = x0 + rng.uniform(-0.4, 0.4) * tsp; y = y0 + rng.uniform(-0.4, 0.4) * tsp
             xi, yi = int(min(max(x, 0), Wd - 1)), int(min(max(y, 0), Hd - 1))
