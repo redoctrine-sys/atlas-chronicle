@@ -16,6 +16,7 @@
   "vo_dir": "vo"
  },
  "style": {
+  "terrain_layer": true,
   "spec": {
    "Kingdom of France": [
     34,

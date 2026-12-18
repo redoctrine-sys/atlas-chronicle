@@ -512,7 +512,10 @@ for si,s in enumerate(SHOTS):
             return out,col
         if shot_level(s)=='war':   # v18-hybrid war reference as a function (mapstyle/war_v18.py), driven by shot['war']
             import mapstyle.war_v18 as WV
-            RR=WV.render_war(_v,clio_dicts_for(shot_year(si)),s.get('war') or {},seeds=TERR_SEEDS,avoid=_avoid,grey=_grey)
+            _war=dict(s.get('war') or {}); _pn_={str(p_[0]).strip().lower() for p_ in s.get('pins',[])}; _lb0=list(_war.get('labels',[]))
+            _war['labels']=[l_ for l_ in _lb0 if str(l_.get('text','')).strip().lower() not in _pn_]   # a war label that repeats a pin tag of the same shot (SEINE tag + 'Seine' label) is redundant: the tag already names it
+            if len(_war['labels'])!=len(_lb0): print('war label duplicates pin tag, dropped:',[l_.get('text') for l_ in _lb0 if l_ not in _war['labels']],flush=True)
+            RR=WV.render_war(_v,clio_dicts_for(shot_year(si)),_war,seeds=TERR_SEEDS,avoid=_avoid,grey=_grey)
             if CFG.get('style',{}).get('terrain_layer'):   # M5 terrain layer (roads, bridges, hill/forest labels), applied AFTER RR['finish'] so rivers/relief never paint over its labels; default OFF (style.terrain_layer)
                 def _terrain_fn(L_,_v=_v,_avoid=list(_avoid)+[tuple(b_) for b_ in RR.get('block_boxes',[])],_RR=RR,_s=s,_si=si,_fx=_fx,_kz=_kz):
                     import mapstyle.terrain_layer as _TL
