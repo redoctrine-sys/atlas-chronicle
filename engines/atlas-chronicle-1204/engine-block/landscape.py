@@ -110,22 +110,22 @@ def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0
             elif e >= lv['hill'] and slope[yi, xi] > 0.004 and rng.random() < 0.55:
                 s = g * 0.75 * rng.uniform(0.85, 1.15)
                 if blk[max(0, int(y - s * 0.6)):int(y + 2), max(0, int(x - s)):int(x + s)].any(): continue
-                if False:   # Skipper 2026-12-18: sketch style only for mountains and tree clumps; hills keep the default glyph
-                    pass
+                if sk:   # Skipper 2026-12-18: sketch style = mountains + forest only; the old inverted-bowl hill glyph is dropped
+                    continue
                 else:
                     dr.arc([x - s, y - s * 0.9, x + s, y + s * 0.9], 200, 340, fill=INK + (int(am * 0.8),), width=max(1, int(1.4 * k)))
                 log['hills'] += 1
     # ---- trees (temperate) / grass (steppe): low-frequency noise picks clumps; never on mountains, sea or blocked zones
     nz = cv2.resize(rng.random((max(3, Hd // 90), max(3, Wd // 90))).astype(np.float32), (Wd, Hd), interpolation=cv2.INTER_CUBIC)
     bio = biome(v); arid = arid_at(v, None, None, Wd, Hd)
-    tsp = int(lv['tsp'] * k)
+    tsp = int((36 if sk else lv['tsp']) * k)   # sketch forests: one patch grid on every level (consistent look, Skipper 2026-12-18)
     for y0 in range(int(tsp * 0.5), Hd - 4, tsp):
         for x0 in range(int(tsp * 0.5), Wd - 4, tsp):
             x = x0 + rng.uniform(-0.4, 0.4) * tsp; y = y0 + rng.uniform(-0.4, 0.4) * tsp
             xi, yi = int(min(max(x, 0), Wd - 1)), int(min(max(y, 0), Hd - 1))
             if not lnd[yi, xi] or blk[yi, xi] or es[yi, xi] > lv['peak'] or es[yi, xi] < 5 or (arid[yi, xi] and bio != 'steppe'): continue
             if bio == 'steppe':
-                if nz[yi, xi] < 0.40 or slope[yi, xi] > 0.03: continue
+                if sk or nz[yi, xi] < 0.40 or slope[yi, xi] > 0.03: continue   # sketch style: old steppe grass tufts dropped too
                 a = int(255 * lv['a_g']); n = rng.integers(2, 4)
                 for j in range(n):   # short grass tufts
                     gx0 = x + (j - n / 2) * 4 * k; h = rng.uniform(5, 8) * k
@@ -136,9 +136,9 @@ def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0
                 if nz[yi, xi] < (0.44 if sk else 0.52) or slope[yi, xi] > 0.03: continue
                 a = int(255 * lv['a_t']); n = int(rng.integers(3, 6)); r = 5.0 * k
                 if blk[max(0, int(y - 2 * r)):int(y + r), max(0, int(x - 2 * r)):int(x + 2 * r)].any(): continue
-                if sk:
-                    _cl = clat_ if False else (v.bbox[1] + v.bbox[3]) / 2
-                    SK.forest(dr, x, y, tsp * 0.62, tsp * 0.42, rng, 0.55 * k, int(min(255, a * 1.6)), 'conifer' if (es[yi, xi] > 500 or _cl > 46) else 'broadleaf', size=3.6 * k); log['trees'] += 1; continue
+                if sk:   # same patch size, same opacity, same conifer/broadleaf rule on region, tactical and war: no per-level or per-latitude style change
+                    _kind = 'conifer' if es[yi, xi] > 500 else ('conifer' if rng.random() < 0.4 else 'broadleaf')
+                    SK.forest(dr, x, y, 22 * k, 15 * k, rng, 0.55 * k, 190, _kind, size=3.6 * k); log['trees'] += 1; continue
                 for j in range(n):   # unnamed clump: small ink-outlined round crown on a short trunk
                     cx = x + rng.uniform(-1.8, 1.8) * r; cy = y + rng.uniform(-0.9, 0.9) * r; q = r * 0.62
                     dr.line([(cx, cy + q * 0.9), (cx, cy + q * 1.7)], fill=TREE_D + (a,), width=max(1, int(1.2 * k)))
