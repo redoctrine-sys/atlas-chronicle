@@ -7,6 +7,7 @@ tidak menulis ke engine. Semua temuan = PERINGATAN (exit 0) kecuali --strict (ex
 Gate:
   shield_kind     shield bukan negara/ibu kota DAN VO tanpa kata pasukan (aturan Skipper: sah bila negara ATAU pasukan)
   shield_pos      shield negara bukan di ibu kota / shield pasukan jauh dari posisi pasukan (Skipper)
+  fullscreen      shot fullscreen: <6 dtk, tanpa still, ada gerak, atau total >42/episode; fullscreen_kandidat = info shot statis >=6 dtk
   shield_ok       info: jenis tiap shield (negara | pasukan | override)
   shield_non_war  info: shield pasukan di peta non-war
   legend          baris legenda berisi teks data-sheet (debt/utang) atau menyebut shield tanpa shield
@@ -26,6 +27,9 @@ import argparse, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ENG = os.path.normpath(os.path.join(HERE, '..'))
 
+FS_MIN_S = 6.0   # ambang fullscreen (Skipper)
+FS_MAX = 42      # batas fullscreen per episode (Skipper)
+FS_COUNT = [0]
 CITY_KM = 40   # toleransi shield negara dari kota/ibu kota (km)
 ARMY_KM = 30   # toleransi shield pasukan dari blok pasukan (km)
 ARMY_RE = re.compile(
@@ -118,6 +122,17 @@ def classify_shield(name, text):
     return 'tokoh-tak-sah'
 
 
+_LOST = None
+
+
+def _lost_all_shields():
+    global _LOST
+    if _LOST is None:
+        p_ = os.path.join(ENG, 'data', 'shield-removed.json')
+        _LOST = {x['shot'] for x in jload(p_)['shots'] if not x['tersisa']} if os.path.exists(p_) else set()
+    return _LOST
+
+
 def run_block(assets, n, deny, over, plan):
     cfg = jload(os.path.join(ENG, 'configs', 'blok%02d.json' % n))
     ds = jload(os.path.join(assets, cfg['inputs']['data_shot']))
@@ -172,6 +187,17 @@ def run_block(assets, n, deny, over, plan):
                     add(k, 'shield_ok', 'info', 'shield "%s" = %s%s' % (x[0], kd, ' (override)' if ov and kd == 'tokoh-tak-sah' else ''))
             if s.get('level') != 'war' and not over.get('shield_nonwar_ok', {}).get(k) and 'pasukan' in kinds:
                 add(k, 'shield_non_war', 'info', 'shield pasukan di peta %s: %s' % (lvl, ', '.join(x[0] for x in sh)))
+        # fullscreen still (Skipper 2026-12-18): maks 42 per episode, shot >= 6 dtk, ada still, tanpa gerak (war/route)
+        r_ = next((r for r in rows if r['kode'] == k), None)
+        dur_ = ((r_ or {}).get('vo') or {}).get('durasi_dtk') or 0
+        static_ = not (s.get('war') or s.get('route') or s.get('routes') or s.get('world'))
+        if s.get('fullscreen'):
+            FS_COUNT[0] += 1
+            if dur_ < FS_MIN_S: add(k, 'fullscreen', 'warn', 'fullscreen tetapi durasi %.1f dtk < %g dtk' % (dur_, FS_MIN_S))
+            if not static_: add(k, 'fullscreen', 'warn', 'fullscreen tetapi shot punya gerak (war/route/world): peta harus tetap')
+            if not ((r_ or {}).get('still') or {}).get('file'): add(k, 'fullscreen', 'warn', 'fullscreen tanpa file still di shot_plan')
+        elif static_ and dur_ >= FS_MIN_S and k in _lost_all_shields():
+            add(k, 'fullscreen_kandidat', 'info', 'shot statis %.1f dtk, shield tokoh dicabut semua: kandidat still fullscreen (konflik/keputusan tanpa pasukan)' % dur_)
         # legend
         for row in s.get('legend') or []:
             if DATA_LEGEND_RE.search(row):
@@ -250,7 +276,9 @@ def main():
     for f in allf:
         by.setdefault(f['gate'], {}).setdefault(f['severity'], 0)
         by[f['gate']][f['severity']] += 1
-    print('preflight: %d temuan' % len(allf))
+    if FS_COUNT[0] > FS_MAX:
+        allf.append(dict(block=0, shot='*', gate='fullscreen', severity='warn', msg='fullscreen %d shot > batas %d per episode' % (FS_COUNT[0], FS_MAX)))
+    print('preflight: %d temuan (fullscreen: %d)' % (len(allf), FS_COUNT[0]))
     for g, v in sorted(by.items()):
         print('  %-16s %s' % (g, v))
     if a.json:

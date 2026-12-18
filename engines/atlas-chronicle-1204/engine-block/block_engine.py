@@ -1225,16 +1225,16 @@ for i in _times:
         _bg=Image.fromarray(_pad[1250-_dy:1250-_dy+MH,1250-_dx:1250-_dx+MW])
         frame.paste(_bg,(0,0)); d=ImageDraw.Draw(frame,'RGBA')
     if si in stills and not (SLOT_REPORT.get(si,{}).get('war_delay') and lt<still_in(si)):   # war_delay: whole panel waits for the contact X
-        im=stills[si]; pw,ph,px,py=((lambda S:(S['w'],S['h'],S['x'],S['y']))(choose_slot(si)) if FIX.get('panel_slots') else (640,360,24,78))
+        im=stills[si]; pw,ph,px,py=((MW,MH,0,0) if s.get('fullscreen') else (lambda S:(S['w'],S['h'],S['x'],S['y']))(choose_slot(si)) if FIX.get('panel_slots') else (640,360,24,78))   # fullscreen still (Skipper 2026-12-18): fills the whole map area; rail, subtitle band and 'AI generated' badge stay
         u=min(lt/rows[si]['vo']['durasi_dtk'],1); sc=1.03+0.03*u
         key=(si,int(u*20))
         if key not in PANEL_CACHE:
             cw,ch=int(im.width/sc),int(im.height/sc)
             PANEL_CACHE[key]=im.crop(((im.width-cw)//2,(im.height-ch)//2,(im.width+cw)//2,(im.height+ch)//2)).resize((pw,ph),Image.BILINEAR)
         crop=PANEL_CACHE[key].copy()
-        fade=ease_in(lt,still_in(si) if FIX.get('panel_slots') else 1.2,0.6)
+        fade=ease_in(lt,0.3 if s.get('fullscreen') else (still_in(si) if FIX.get('panel_slots') else 1.2),0.6)
         _base=frame.copy() if fade<1 else None   # box (paper mat), image, caption and 'AI generated' fade in together as ONE layer (Ridho 2026-12-18: the box used to appear first, the picture later)
-        d=torn_rect(frame,px-10,py-10,pw+20,ph+20,fill=(246,239,222))  # mat kertas sobek di belakang still
+        if not s.get('fullscreen'): d=torn_rect(frame,px-10,py-10,pw+20,ph+20,fill=(246,239,222))  # mat kertas sobek di belakang still (not for fullscreen)
         frame.paste(crop,(px,py)); d=ImageDraw.Draw(frame,'RGBA')
         cap=s.get('caption','')
         d.rectangle([px,py+ph-38,px+pw,py+ph],fill=(38,30,22,215))
@@ -1388,6 +1388,17 @@ def run_gates():
     for g in gate_region:
         if g.get('shield_blank'): fails.append(f"{g['shot']}: blank shield (no emblem) on {sorted(set(g['shield_blank']))}")
     if FIX.get('legend_in_rail') and not CFG.get('legend',{}).get('symbols',{}).get('enabled'): fails.append('legend: rows must carry a symbol (legend.symbols.enabled)')   # Ridho 2026-12-16
+    _fsm=CFG.get('gates_qa',{}).get('fullscreen_gate','warn'); _fsmin=CFG.get('gates_qa',{}).get('fullscreen_min_s',6.0)   # Skipper 2026-12-18: fullscreen still limited (42 per episode), only on shots >= 6 s, needs a still
+    for _si_,_s_ in enumerate(SHOTS):
+        if not _s_.get('fullscreen'): continue
+        _why_=None
+        if _si_ not in stills: _why_='fullscreen shot has no still'
+        elif rows[_si_]['vo']['durasi_dtk']<_fsmin: _why_=f"fullscreen shot shorter than {_fsmin:g} s ({rows[_si_]['vo']['durasi_dtk']:.1f} s)"
+        elif _s_.get('war') or _s_.get('route') or _s_.get('routes'): _why_='fullscreen shot has movement (war/route): map must stay'
+        if _why_:
+            _msg_=f"{_s_.get('kode')}: {_why_}"
+            if _fsm=='fail': fails.append(_msg_)
+            else: print('FULLSCREEN WARNING',_msg_,flush=True)
     _stm=CFG.get('gates_qa',{}).get('still_subject_gate','warn')   # P0 2026-12-18: the still panel must never cover the subject (pins, shields, troops, contact): slot choice reports overlap_px>0 only in its last-resort pass
     for _k_,_sr_ in sorted(SLOT_REPORT.items()):
         if _sr_.get('overlap_px',0)>0:

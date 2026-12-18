@@ -59,6 +59,7 @@ Mode PERINGATAN (exit 0); `--strict` untuk exit 2. Gate: shield_kind, legend, la
 - **Panah**: arah kepala dari ~26 px panjang busur terakhir; kepala digambar 20 px sebelum ujung agar tidak tertutup pin/shield.
 - **Legend**: baris legenda shield memakai jenis (State shield (capital) / Army shield / State / army shield). Gate legend (`gates_qa.legend_gate`: warn|fail) menolak baris shield/hatching tanpa simbol tergambar dan teks data-sheet.
 - **Still vs subjek**: pemilihan slot menghindari pin, shield, pasukan, kontak; gate `gates_qa.still_subject_gate` (warn|fail) melaporkan slot terakhir yang masih menimpa subjek (`overlap_px`>0).
+- **Fullscreen still** (keputusan Skipper 2026-12-18): terbatas 42 shot per episode, hanya shot statis (tanpa war/route/world) berdurasi >= 6 dtk, wajib ada still; rail, subtitle, dan lencana "AI generated" tetap tampil; palet peta tidak diubah. Data: `"fullscreen": true` pada shot di `data-shot/blokNN.json`. Mesin: still memenuhi area peta; gate `gates_qa.fullscreen_gate` (warn|fail, `fullscreen_min_s`). Preflight menghitung total dan mencantumkan `fullscreen_kandidat`. Generate still P1 + B21-07 oleh Muse; pilihan shot final oleh Muse/Skipper.
 - **Alur uji**: setiap perbaikan diuji dengan contact sheet per pola (`ONLY_SHOTS=<shot> block_engine.py ... --no-video --sheet-frames`) dan file contact sheet dikirim ke Skipper sebelum render video. Preflight (`tools/preflight.py`) berjalan tanpa render.
 
 ## Belum tercakup (jangan diklaim selesai)
