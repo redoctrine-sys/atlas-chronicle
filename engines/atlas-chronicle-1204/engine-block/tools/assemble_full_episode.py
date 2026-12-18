@@ -1,19 +1,26 @@
 """Assemble full episode: prolog + blocks 1-21 silent videos + credits card -> ONE video.
 Generalizes assemble_episode.py (prolog + Block 1 only) to all blocks.
-Audio is mixed per segment (VO + SFX + BGM clipped to the segment) to keep the
-ffmpeg filter graph small, then concatenated and loudnormed once (two-pass).
+Audio is mixed per segment (VO + SFX + BGM) to keep the ffmpeg filter graph small, then concatenated and loudnormed once (two-pass).
+Segments = config "blocks" (0 = prolog, 1..21 = blokNN) + optional credits card. Review fixes (Code, 2026-12-18):
+  - each BGM span is rendered ONCE to its own wav (seek, loop, volume, fades, exact length) and the segment mixes cut slices of it, so loops and
+    track positions stay continuous across blocks (a per-segment `-ss` + aloop restarted the loop at the seek point);
+  - VO/SFX whose tail crosses a segment boundary spill into the next segment's mix (nothing is cut);
+  - segment audio is trimmed to an exact sample count (frames x 1600), so audio and video do not drift;
+  - the credits card (1920x1080 from credits.py) is normalised to the engine's 1280x720 encode; BGM keeps playing under it (config last span `to: end`);
+  - video: stream copy when every segment has identical stream parameters + SPS (--video auto), else one re-encode (crf 17, medium).
     python tools/assemble_full_episode.py --assets <assets-00 tree, has shot_plan/vo/bgm-sfx>
         --render-dir <dir with prolog/ blokNN/ silent mp4s + reports>
         --credits-video <credits-silent.mp4> --credits-manifest <credits-manifest.json>
         --credits-description <description_credits.txt>
         --config configs/episode_audio_1204_full.json --out <dir>
 Exit 0 = QA passed (loudness, true peak, A/V duration, no black at junctions)."""
-import argparse, json, os, re, subprocess, sys
+import argparse, json, os, re, subprocess, sys, wave
 ap = argparse.ArgumentParser()
 ap.add_argument('--assets', required=True); ap.add_argument('--render-dir', required=True)
 ap.add_argument('--out', required=True)
 ap.add_argument('--config', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'configs', 'episode_audio_1204_full.json'))
 ap.add_argument('--credits-video'); ap.add_argument('--credits-description'); ap.add_argument('--credits-manifest')
+ap.add_argument('--video', choices=['auto', 'reencode'], default='auto', help='auto: stream copy when all segments are compatible; reencode: always crf 17 medium')
 a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
 if a.credits_manifest:
     _g = subprocess.run([sys.executable, '-I', '-X', 'utf8', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'credits.py'),
@@ -27,10 +34,16 @@ def frames(v):
     r = run(['ffprobe', '-v', 'error', '-count_packets', '-select_streams', 'v:0',
              '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', v]); return int(r.stdout.strip())
 # segments: (block_no or 'credits', video path)
-segs = [(0, os.path.join(a.render_dir, 'prolog', 'prolog-silent.mp4'))]
-for n in range(1, 22):
-    segs.append((n, os.path.join(a.render_dir, 'blok%02d' % n, 'blok%02d-silent.mp4' % n)))
-if a.credits_video: segs.append(('credits', a.credits_video))
+BLOCKS = sorted(C['blocks'])
+segs = []
+for n in BLOCKS:
+    segs.append((n, os.path.join(a.render_dir, 'prolog', 'prolog-silent.mp4') if n == 0 else os.path.join(a.render_dir, 'blok%02d' % n, 'blok%02d-silent.mp4' % n)))
+if a.credits_video:
+    if not os.path.exists(a.credits_video): sys.exit('missing credits video: ' + a.credits_video)
+    cn = os.path.join(a.out, 'credits-720.mp4')   # same encode as the block engine, so the SPS matches and the concat can be a stream copy
+    r = run(['ffmpeg', '-y', '-i', a.credits_video, '-vf', 'scale=1280:720:flags=lanczos,setsar=1', '-r', str(FPS), '-an', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '17', '-preset', 'veryfast', cn])
+    if r.returncode: sys.exit('credits normalise failed:\n' + r.stderr[-1500:])
+    segs.append(('credits', cn))
 for n, v in segs:
     if not os.path.exists(v): sys.exit('missing segment video: %s' % v)
 starts, durs = {}, {}
@@ -47,17 +60,20 @@ def resolve(spec):
     kind, arg, off = m.group(1), m.group(2), float(m.group(3) or 0)
     if kind == 'start': x = 0.0
     elif kind == 'end': x = DUR
-    elif kind == 'block': x = starts[int(arg)]
-    elif kind == 'block_end': x = starts[int(arg)] + durs[int(arg)]
+    elif kind in ('block', 'block_end'):
+        if int(arg) not in starts: sys.exit('anchor refers to a block that is not a segment of this run: ' + spec)
+        x = starts[int(arg)] + (durs[int(arg)] if kind == 'block_end' else 0.0)
     else:
-        n, loc, s = shot_local[arg]; x = starts[n] + loc
+        n, loc, s = shot_local[arg]
+        if n not in starts: sys.exit('anchor refers to a block that is not a segment of this run: ' + spec)
+        x = starts[n] + loc
         if kind == 'shot_end': x += s['vo']['durasi_dtk'] + (s.get('jeda_sesudah_dtk') or 0)
     return x + off
 # global event lists
 vo = []  # (t, wav)
 for b in plan['blok']:
     n = b['blok_nomor']
-    if n not in C['blocks']: continue
+    if n not in C['blocks']: continue   # (blocks of the config only)
     for s in b['shots']:
         w = os.path.join(a.assets, 'vo', s['kode'] + '.wav')
         if not os.path.exists(w): w = os.path.join(a.assets, s['vo']['file'])
@@ -67,7 +83,7 @@ SF = C['sfx']; sfx = []
 pj = os.path.join(a.render_dir, 'prolog', 'sfx_events.json')
 if os.path.exists(pj): sfx += [(e['t'], e['asset'], e['gain_db']) for e in json.load(open(pj))]
 rules = {r['event']: r for r in SF['block_rules']}
-for n in range(1, 22):
+for n in [x for x in BLOCKS if x]:
     rp = os.path.join(a.render_dir, 'blok%02d' % n, 'engine_report.json')
     for e in json.load(open(rp)).get('audio_events', []):
         r = rules.get(e['event'])
@@ -79,45 +95,62 @@ for b in C['bgm']:
                     t0=max(0.0, resolve(b['from'])), t1=min(DUR, resolve(b['to'])),
                     fi=b['fade_in'], fo=b['fade_out'], id=b['id']))
 print('segments %d  VO %d  sfx %d  bgm %d  duration %.3f s' % (len(segs), len(vo), len(sfx), len(bgm), DUR))
-# per-segment mix -> wav
-seg_wavs = []
+# ---- BGM: render every span ONCE (seek, loop of the whole track from ss, volume, fades, exact length) -> wav; segment mixes only slice these
+def wav_len(path):
+    try:
+        with wave.open(path) as w: return w.getnframes() / w.getframerate()
+    except Exception:
+        r = run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path]); return float(r.stdout.strip())
+_len_cache = {}
+def dur_of(path):
+    if path not in _len_cache: _len_cache[path] = wav_len(path)
+    return _len_cache[path]
+for b in bgm:
+    L = b['t1'] - b['t0']
+    if L <= 0.05: sys.exit('empty BGM span ' + b['id'])
+    tl = float(run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', b['file']]).stdout.strip()) - b['ss']
+    if tl <= 1: sys.exit('BGM %s: ss %s is past the end of the track' % (b['id'], b['ss']))
+    b['loops'] = round(L / tl, 2)
+    if L > tl and not C.get('loop_short_tracks'): sys.exit('BGM %s: span %.1f s longer than the track (%.1f s) and loop_short_tracks is off' % (b['id'], L, tl))
+    ch = 'aresample=48000,' + ('aloop=loop=-1:size=2147483647,' if C.get('loop_short_tracks') else '') + 'volume=%s,atrim=0:%.3f,afade=t=in:st=0:d=%s,afade=t=out:st=%.3f:d=%s' % (b['vol'], L, b['fi'], max(0.0, L - b['fo']), b['fo'])
+    b['wav'] = os.path.join(a.out, 'bgm-%s.wav' % b['id'])
+    r = run(['ffmpeg', '-y', '-ss', '%.3f' % b['ss'], '-i', b['file'], '-af', ch, '-ar', '48000', '-ac', '2', '-t', '%.3f' % L, b['wav']])
+    if r.returncode: sys.exit('BGM %s render failed:\n%s' % (b['id'], r.stderr[-1500:]))
+    print('bgm %-22s %8.1f - %8.1f s  loops %.2fx' % (b['id'], b['t0'], b['t1'], b['loops']))
+# ---- per-segment mix -> wav (VO/SFX that start before the segment but ring into it are included, trimmed at the boundary)
+SPILL_MAX = 60.0
+seg_wavs = []; spilled = 0
 for n, v in segs:
     s0, sd = starts[n], durs[n]; s1 = s0 + sd
+    NS = int(round(sd * FPS)) * (48000 // FPS)   # exact samples: frames x 1600
     inputs, filt, labels = [], [], []
-    def add(path, chain, pre=()):
+    def add(path, chain, pre=(), post=()):
         i = sum(1 for x in inputs if x == '-i')
-        inputs.extend(list(pre) + ['-i', path])
+        inputs.extend(list(pre) + ['-i', path] + list(post))
         filt.append('[%d:a]%s[a%d]' % (i, chain, i)); labels.append('[a%d]' % i)
-    for tt, w in vo:
-        if s0 - 0.01 <= tt < s1:
-            add(w, 'aresample=48000,pan=stereo|c0=c0|c1=c0,adelay=%d:all=1' % int((tt - s0) * 1000))
-    for tt, asset, g in sfx:
-        if s0 - 0.01 <= tt < s1:
-            add(os.path.join(a.assets, SF['dir'], SF['prefix'] + asset + '.wav'),
-                'aresample=48000,pan=stereo|c0=c0|c1=c0,volume=%sdB,adelay=%d:all=1' % (g, int((tt - s0) * 1000)))
+    def place(path, tt, pre_chain, lvl=''):
+        """event of file `path` starting at global tt: into this segment if it starts here, or if it started earlier and is still sounding at s0"""
+        global spilled
+        if s0 - 0.01 <= tt < s1: add(path, 'aresample=48000,pan=stereo|c0=c0|c1=c0,%sadelay=%d:all=1' % (lvl, int(round(max(0.0, tt - s0) * 1000))))
+        elif s0 - SPILL_MAX <= tt < s0 and tt + dur_of(path) > s0 + 0.005:
+            add(path, 'aresample=48000,pan=stereo|c0=c0|c1=c0,atrim=start=%.4f,asetpts=PTS-STARTPTS,%s' % (s0 - tt, lvl.rstrip(',') or 'anull')); spilled += 1
+    for tt, w in vo: place(w, tt, '')
+    for tt, asset, g in sfx: place(os.path.join(a.assets, SF['dir'], SF['prefix'] + asset + '.wav'), tt, '', 'volume=%sdB,' % g)
     for b in bgm:
         lo, hi = max(b['t0'], s0), min(b['t1'], s1)
         if hi - lo < 0.05: continue
-        L = hi - lo; ss = b['ss'] + (lo - b['t0'])
-        fi = b['fi'] if lo <= b['t0'] + 0.01 else 0.0
-        fo = b['fo'] if hi >= b['t1'] - 0.01 else 0.0
-        ch = 'aresample=48000,' + ('aloop=loop=-1:size=2147483647,' if C.get('loop_short_tracks') else '') + \
-             'volume=%s,atrim=0:%.3f' % (b['vol'], L)
-        if fi: ch += ',afade=t=in:st=0:d=%s' % fi
-        if fo: ch += ',afade=t=out:st=%.3f:d=%s' % (max(0.0, L - fo), fo)
-        ch += ',adelay=%d:all=1' % int((lo - s0) * 1000)
-        add(b['file'], ch, pre=['-ss', '%.3f' % ss])
+        add(b['wav'], 'atrim=0:%.3f,asetpts=PTS-STARTPTS,adelay=%d:all=1' % (hi - lo, int(round((lo - s0) * 1000))), pre=['-ss', '%.4f' % (lo - b['t0'])])
     wav = os.path.join(a.out, 'seg-%s.wav' % n)
     if labels:
-        mix = ''.join(labels) + 'amix=inputs=%d:duration=longest:normalize=0,apad,atrim=0:%.3f[a]' % (len(labels), sd)
-        r = run(['ffmpeg', '-y'] + inputs + ['-filter_complex', ';'.join(filt + [mix]), '-map', '[a]',
-                                            '-ar', '48000', '-ac', '2', wav])
+        mix = ''.join(labels) + 'amix=inputs=%d:duration=longest:normalize=0,apad=whole_len=%d,atrim=end_sample=%d[a]' % (len(labels), NS, NS)
+        r = run(['ffmpeg', '-y'] + inputs + ['-filter_complex', ';'.join(filt + [mix]), '-map', '[a]', '-ar', '48000', '-ac', '2', wav])
     else:
-        r = run(['ffmpeg', '-y', '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-t', '%.3f' % sd, wav])
+        r = run(['ffmpeg', '-y', '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-af', 'atrim=end_sample=%d' % NS, wav])
     if r.returncode: sys.exit('segment %s mix failed:\n%s' % (n, r.stderr[-1500:]))
     seg_wavs.append(wav); print('seg %s %.3f s inputs %d' % (n, sd, len(labels)))
+print('events spilled across a segment boundary:', spilled)
 alist = os.path.join(a.out, 'audio-concat.txt')
-open(alist, 'w').write(''.join("file '%s'\n" % os.path.abspath(w) for w in seg_wavs))
+open(alist, 'w').write(''.join("file '%s'\n" % os.path.abspath(w).replace('\\', '/') for w in seg_wavs))
 mixwav = os.path.join(a.out, 'mix.wav')
 r = run(['ffmpeg', '-y', '-f', 'concat', '-safe', '0', '-i', alist, '-c', 'copy', mixwav])
 if r.returncode: sys.exit('audio concat failed:\n' + r.stderr[-1500:])
@@ -133,11 +166,18 @@ ln = ('loudnorm=I=%s:TP=%s:LRA=%s:measured_I=%s:measured_TP=%s:measured_LRA=%s:m
          meas['input_thresh'], meas['target_offset'], C['limiter']))
 vlist = os.path.join(a.out, 'concat.txt')
 open(vlist, 'w').write(''.join("file '%s'\n" % os.path.abspath(v).replace('\\', '/') for _, v in segs))
+def vsig(v):
+    r = run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=codec_name,profile,level,pix_fmt,width,height,r_frame_rate,time_base,extradata', '-show_data', '-of', 'json', v])
+    return json.loads(r.stdout)['streams'][0]
+sigs = {n: vsig(v) for n, v in segs}; ref = sigs[segs[0][0]]
+bad = [str(n) for n, g in sigs.items() if g != ref]
+copy = (a.video == 'auto' and not bad)
+print('video: stream copy' if copy else ('video: re-encode (segments with different stream params/SPS: %s)' % (bad or 'forced')))
+vcodec = ['-c:v', 'copy'] if copy else ['-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-r', str(FPS)]
 final = os.path.join(a.out, 'atlas-1204-episode-penuh.mp4')
 p2 = run(['ffmpeg', '-y', '-f', 'concat', '-safe', '0', '-i', vlist, '-i', mixwav,
-          '-filter_complex', '[1:a]%s[a]' % ln, '-map', '0:v', '-map', '[a]',
-          '-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-r', str(FPS),
-          '-c:a', 'aac', '-b:a', '192k', '-t', '%.3f' % DUR, final])
+          '-filter_complex', '[1:a]%s[a]' % ln, '-map', '0:v', '-map', '[a]'] + vcodec +
+         ['-c:a', 'aac', '-b:a', '192k', '-t', '%.3f' % DUR, final])
 if p2.returncode: sys.exit('mux failed:\n' + p2.stderr[-1500:])
 q = run(['ffmpeg', '-i', final, '-af', 'ebur128=peak=true', '-f', 'null', '-']).stderr
 S = q[q.rindex('Summary:'):]
@@ -149,11 +189,12 @@ dur = lambda s: float(run(['ffprobe', '-v', 'error', '-select_streams', s, '-sho
 dv, da = dur('v:0'), dur('a:0')
 blacks = []
 for n, v in segs[1:]:
+    if n == 'credits': continue   # the card fades in on purpose
     bd = run(['ffmpeg', '-ss', '%.3f' % (starts[n] - 0.5), '-t', '1.0', '-i', final,
               '-vf', 'blackdetect=d=0.04:pix_th=0.10', '-an', '-f', 'null', '-']).stderr
     if 'black_start' in bd: blacks.append(str(n))
 rep = dict(video=final, duration_s=round(DUR, 3), video_dur_s=dv, audio_dur_s=da,
-           integrated_lufs=I, lra=LRA, true_peak_dbtp=TP, junction_black=blacks,
+           integrated_lufs=I, lra=LRA, true_peak_dbtp=TP, junction_black=blacks, video_mode='copy' if copy else 'reencode', bgm_loops={b['id']: b['loops'] for b in bgm}, events_spilled=spilled,
            segment_starts={str(k): round(v, 3) for k, v in starts.items()},
            rows=len(vo), sfx=len(sfx), loudnorm_measured=meas, targets=T)
 fails = []

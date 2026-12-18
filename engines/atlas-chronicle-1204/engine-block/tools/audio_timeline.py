@@ -12,7 +12,7 @@ a = ap.parse_args()
 C = json.load(open(a.config, encoding='utf8')); P = json.load(open(a.plan, encoding='utf8'))
 blk = {b['blok_nomor']: b for b in P['blok']}
 shots = {s['kode']: (b['blok_nomor'], s) for b in P['blok'] for s in b['shots']}
-total = max(b['offset_global_dtk'] + b['durasi_blok_dtk'] for b in P['blok'])
+total = max(b['offset_global_dtk'] + b['durasi_blok_dtk'] for b in P['blok']) + C.get('credits_s', 0)   # 'end' = end of the credits card (BGM keeps playing under it)
 def bstart(n): return blk[n]['offset_global_dtk']
 def bend(n): return blk[n]['offset_global_dtk'] + blk[n]['durasi_blok_dtk']
 def shot_start(k): n, s = shots[k]; return bstart(n) + s['offset_lokal_dtk']
