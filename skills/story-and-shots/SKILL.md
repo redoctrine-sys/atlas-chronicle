@@ -211,3 +211,30 @@ continue the same rule set whose items 1–3 live in video-creator §3,
 - **Aset baru = entri baru saat itu juga.** Menambah trek, still dari sumber
   baru, dataset, font, atau SFX pustaka tanpa entri manifest membuat plan
   belum lengkap, sama seperti beat wilayah tanpa wash.
+
+## Audit monetisasi 1204 (2026-12-17) — still
+
+**WAJIB sebelum render final:**
+- Cek frame kosong/abu-abu untuk SEMUA still sebelum ekspor (kasus: slot still
+  kosong abu-abu war_contact_b10.png). Hitungan episode 1204 terverifikasi:
+  133 still (74 png, 57 webp, 2 jpg) — semuanya lolos cek ini, bukan sampel.
+- Still baris bertema kekerasan: gaya lukisan non-grafis, tanpa darah, mayat,
+  atau kepala terpenggal eksplisit. Baris 1204 yang kena aturan ini: B4-11,
+  B7-19, B8-13, B8-20/21, B11-18, B15-14, B16-11/12, B17-19, B21-05.
+  Tunjukkan akibatnya (kota kosong, gerbang tertutup, asap jauh), bukan lukanya.
+- Badge "AI generated" wajib ada di tiap still AI (transparansi), tapi kecil
+  dan halus di pojok — bukan besar/kontras sampai mengganggu gambar. Ukuran
+  persisnya vonis mata Skipper; belum dites di render final.
+
+**Boleh nanti (catatan untuk Code, bukan skill ini):** typo rail kanan
+"1204 Chateau Gaillard," koma menggantung — teks engine/config.
+
+### Langkah umum semua episode: terima daftar baris kekerasan
+
+Still tidak dibuat sebelum daftar ID baris kekerasan episode itu ada (hasil
+pindai naskah di script-forge: pembunuhan, eksekusi, mutilasi, kelaparan
+ekstrem, kekerasan seksual, pembantaian, dan sejenisnya). Setiap still untuk
+ID di daftar itu: gaya lukisan non-grafis, tanpa darah/mayat/kepala eksplisit,
+tunjukkan akibatnya bukan lukanya. Contoh 1204: B4-11, B7-19, B8-13,
+B8-20/21, B11-18, B15-14, B16-11/12, B17-19, B21-05 — contoh, bukan daftar
+tetap; episode baru memindai naskahnya sendiri.
