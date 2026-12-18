@@ -8,6 +8,12 @@ Legenda tanda:
 - [C] = temuan/tambahan Code (baru, di luar daftar Skipper/Muse).
 Frame yang tidak disebut di tiap blok = bersih menurut sheet. Nama ringkas (t..m..s) mengikuti prefix blok_shot di baris yang sama.
 
+## KOREKSI PASS 2 (re-review Opus, lihat REREVIEW-FRAME-6DETIK-20261218.md)
+Dari 230 item [C] pass 1: 198 CONFIRMED, 21 WRONG, 11 UNSURE. ANGGAP SALAH (abaikan) butir [C] berikut di bawah:
+B03-05 ZARA terpotong; B04-04 t8m21s HUNGARY tertimpa; B10-07 ENGLAND terpotong; B12-05 t29m27s still menutup pesisir; B15-18 t37m15s tanpa tag; B16-02/03 ENGLAND di Aquitaine (historis benar); B16-16 wash Hungaria (kilas balik Zara 1202); B17-10 wash Jin menimpa Xia; B18-05 still menutup Samarkand; B19-07 frame identik; B20-01 saling timpa; B20-13 ENGLAND memudar; B20-19 pin Runnymede tertutup; B21-01 t55m33s still menutup Rouen/Paris; B21-02 ENGLAND tertutup kompas; B21-03 t55m51s tanpa tag Lincoln; B21-05 ENGLAND di Gascony; B21-07 PERUGIA/ROME bertumpuk; B21-12 shield 'Brutmish' (sebenarnya Iltutmish); B21-13 Jalal al-Din salah tempat; B02-08 'kepala panah miring' (dua rute terpisah).
+Catatan metode: label nama file di contact sheet menutup pojok kiri atas, jadi klaim 'terpotong kiri atas' sering artefak sheet. Rail header salah juga di B02 dan B04, bukan hanya B08-B21.
+Temuan baru pass 2 [N] (38 butir) ada di file re-review; prioritas: label anakronis BUDAPEST, MAMLUK/SIND-HABBARI (India), MONGOL EMPIRE di kilas balik 1127 (B15-02), ZENGID DYNASTY salah lokasi, BYZANTINE EMPIRE setelah 1204, LATIN EMPIRE dobel (B06-14/15), NICAEAN EMPIRE April 1204 (B09-02), wash Rum sampai Aegea 1202 (B04-10/11), CHAUHAN menutup Delhi 1206 (B05-11), wash Jin utara 1233 (B21-10), still 'Innocent dead' memakai gambar paus hidup (B21-07).
+
 ## RINGKASAN LINTAS BLOK (temuan C paling berat dulu)
 1. Anakronisme label: 'LATIN EMPIRE'/'NICAEAN EMPIRE' tampil di 1203 (B06) dan Jan-Mar 1204 (B08-01..04); 'MONGOL EMPIRE' tampil sebelum 1206 (B02, B14-02..12).
 2. Wash salah pemilik/tidak tumbuh: Normandia tetap merah setelah jatuh ke Prancis (B10-08..12); wash Mongol sudah menutup Naiman/Merkit/Kereit sebelum penaklukan (B14); Brittany/Anjou ganti warna antar shot (B07); wash Jin/Song hilang/ganti (B17).
