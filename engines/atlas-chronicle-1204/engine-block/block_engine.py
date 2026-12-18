@@ -383,9 +383,12 @@ if TERR:
 if TERR:   # narrow straits the DEM closes. config style.carve_straits = list of preset names from mapstyle/straits.json (or inline {pts [lon,lat], width_km})
     _SP=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','straits.json'),encoding='utf8'))
     TM.E.CARVE_DEFAULT[:]=[(c['pts'],c['width_km']) for c in (_SP[x] if isinstance(x,str) else x for x in CFG.get('style',{}).get('carve_straits',[]))]
-SHIELD_BLANK={}; REGION_WASH_BAD={}; EDGE_AA=[None]; LABEL_LOG={}; PIN_LOG={}
+SYM_LOG={}; SHIELD_BLANK={}; REGION_WASH_BAD={}; EDGE_AA=[None]; LABEL_LOG={}; PIN_LOG={}
 if not TERR: V17=False
 CHARGES={**dict(france='lis',angevin='lions',england='lions',papal='cross',venice='cross',byzantine='bars',jerusalem='cross'),**CFG.get('style',{}).get('shield',{}).get('charge_by_polity',{})}
+VSYM={**dict(enabled=True,names=['VENICE'],width_px=44),**CFG.get('style',{}).get('venice_symbol',{})}   # Venice fleet symbol = variant H (nave latina), Ridho 2026-12-18; set style.venice_symbol.enabled=false to get the old 3 brown cogs back
+if VSYM['enabled']:
+    sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import mapstyle.venice_symbol as VS
 TERR_STYLE=CFG.get('style',{}).get('terrarium_style','v17')   # v17 = locked mockup (Ridho 2026-12-16); v3 = Blok 1 v3 compositing on Terrarium land/relief
 TERR_SEEDS=[(18,34),(34,43),(-9,40),(34,27),(37,46),(5,38),(25,35),(-12,45),(0,60)]
 def terr_relief(v,land):
@@ -964,8 +967,14 @@ for i in _times:
                 gx,gy=screen_xy(lon,lat,cam,shift); u=smoother(min(max((lt-0.4-k*0.35)/1.4,0),1))
                 x=gx+(cx-gx)*u*0.75; y=gy+(cy-gy)*u*0.75
                 d.ellipse([x-6,y-6,x+6,y+6],fill=(150,20,40,255),outline=CREAM+(255,),width=2)
-        if s.get('cogs'):
-            for k,(lon,lat) in enumerate(s.get('cogs_at',[(12.05,45.28),(12.55,45.30),(12.30,45.18)])):
+        _cg=s.get('cogs_at',[(12.05,45.28),(12.55,45.30),(12.30,45.18)])
+        if s.get('cogs') and VSYM['enabled']:   # one symbol for the fleet, at the centroid of the old cogs; shots with a VENICE pin get it beside the pin instead (below)
+            if not any(str(p_[0]).upper() in VSYM['names'] for p_ in s.get('pins',[])):
+                _gx,_gy=screen_xy(sum(c_[0] for c_ in _cg)/len(_cg),sum(c_[1] for c_ in _cg)/len(_cg),cam,shift)
+                if -40<_gx<MW+40 and -40<_gy<MH+20:
+                    _b=VS.badge(VSYM['width_px']); paste_fade(frame,_b,int(_gx-_b.width/2),int(_gy-_b.height/2),ease_in(lt,0,0.35),1.0); d=ImageDraw.Draw(frame,'RGBA')
+        if s.get('cogs') and not VSYM['enabled']:
+            for k,(lon,lat) in enumerate(_cg):
                 x,y=screen_xy(lon,lat,cam,shift)
                 d.polygon([(x-16,y+8),(x+16,y+8),(x+10,y+16),(x-10,y+16)],fill=(110,80,50,255),outline=INK+(255,))
                 d.line([x,y+8,x,y-20],fill=INK+(255,),width=3)
@@ -1039,6 +1048,18 @@ for i in _times:
                 draw_leader(frame,(x,y),(_ex,_ey),_LD.get('width_px',1.6),col,int(255*u))
                 d.ellipse([x-r,y-r,x+r,y+r],outline=(255,240,200,int(255*u)),width=3)
                 d.ellipse([x-5,y-5,x+5,y+5],fill=col+(int(255*u),),outline=CREAM+(int(255*u),),width=2)
+            if VSYM['enabled'] and str(nama).upper() in VSYM['names'] and u>0:   # fleet symbol on the side opposite the tag; tries both sides and a few vertical offsets, keeps clear of tags/shields
+                _b=VS.badge(VSYM['width_px']); _tag_right=(lx+lab.width/2)>x; _bx=None
+                for _sd in (('l','r') if _tag_right else ('r','l')):
+                    for _dy in (-4,-30,22,-56):
+                        _cx=x-(r+10+_b.width/2) if _sd=='l' else x+(r+10+_b.width/2); _bx0=int(_cx-_b.width/2); _by0=int(y+_dy-_b.height/2)
+                        _bb=(_bx0-3,_by0-3,_bx0+_b.width+3,_by0+_b.height+3)
+                        if _bx0<4 or _bx0+_b.width>MW-4 or _by0<4 or _by0+_b.height>MH-4: continue
+                        if any(not (_bb[2]<=q[0] or q[2]<=_bb[0] or _bb[3]<=q[1] or q[3]<=_bb[1]) for q in _obst+_placed): continue
+                        _bx=(_bx0,_by0); break
+                    if _bx: break
+                if _bx: paste_fade(frame,_b,_bx[0],_bx[1],u,0.85+0.15*u); _placed.append((_bx[0]-3,_bx[1]-3,_bx[0]+_b.width+3,_bx[1]+_b.height+3))
+                SYM_LOG.setdefault(si,{})[nama]=bool(_bx)
             paste_fade(frame,lab,lx,ly,u,0.85+0.15*u); d=ImageDraw.Draw(frame,'RGBA')
     # panel still / kartu fakta
     if si in stills and s.get('pins') and not FIX.get('panel_slots'):
