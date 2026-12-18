@@ -40,7 +40,7 @@ TILE_URL = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.
 def fetch_tile(z, x, y):
     import urllib.request
     p = os.path.join(TILES, str(z), str(x), f'{y}.png')
-    if os.path.exists(p) and os.path.getsize(p) > 0: return p
+    if os.path.exists(p) and os.path.getsize(p) > 0 and open(p,'rb').read(8) == b'\x89PNG\r\n\x1a\n': return p  # tile korup diunduh ulang
     os.makedirs(os.path.dirname(p), exist_ok=True)
     for k in range(4):
         try:
@@ -57,6 +57,7 @@ def load_mosaic(z, x0, x1, y0, y1):
     for x in range(x0, x1 + 1):
         for y in range(y0, y1 + 1):
             im = cv2.imread(os.path.join(TILES, str(z), str(x % n), f'{y}.png'), cv2.IMREAD_COLOR)
+            if im is None: os.remove(os.path.join(TILES, str(z), str(x % n), f'{y}.png')); fetch_tile(z, x % n, y); im = cv2.imread(os.path.join(TILES, str(z), str(x % n), f'{y}.png'), cv2.IMREAD_COLOR)
             r, g, b = im[..., 2].astype(np.float32), im[..., 1].astype(np.float32), im[..., 0].astype(np.float32)
             m[(y - y0) * 256:(y - y0 + 1) * 256, (x - x0) * 256:(x - x0 + 1) * 256] = r * 256 + g + b / 256 - 32768
     return m
