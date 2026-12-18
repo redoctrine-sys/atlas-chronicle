@@ -41,9 +41,14 @@ def _uncertain(props):
     c = (props.get('certainty') or '').lower()
     return 'tidak pasti' in c or 'rekonstruksi' in c  # garis skematis rute pasti bukan tidak pasti
 
-def _label(d, xy, text, fonts_dir, size, color=INK, avoid=(), pins=()):
+def _label(d, xy, text, fonts_dir, size, color=INK, avoid=(), pins=(), frame=None):
     if _in_boxes(xy[0], xy[1], avoid, pad=size) or any((xy[0]-px)**2+(xy[1]-py)**2 < (size*1.6)**2 for px, py in pins or []): return
     f = _font(fonts_dir, size, italic=True)
+    if frame:  # jepit label agar utuh di dalam frame (temuan Code B10-03 'Road to Rou')
+        tw = d.textlength(text, font=f); x, y = xy
+        x = min(max(x, tw/2 + 4), frame[0] - tw/2 - 4)
+        y = min(max(y, size*0.7), frame[1] - size*0.7)
+        xy = (x, y)
     d.text(xy, text, font=f, fill=color + (255,), anchor='mm',
            stroke_width=max(1, int(size / 9)), stroke_fill=PAPER + (230,))
 
@@ -85,7 +90,7 @@ def draw(img_rgb, proj, features, fonts_dir=None, scale=1.0, avoid=(), pins=()):
                         _tree(d, x, y, rnd.uniform(7, 12) * S, alpha)
                 _label(d, (sum(xs) / len(xs), sum(ys) / len(ys)),
                        p.get('label_en') or p.get('nama', '').split('(')[0].strip(),
-                       fonts_dir, 17 * S, avoid=avoid, pins=pins)
+                       fonts_dir, 17 * S, avoid=avoid, pins=pins, frame=(W, H))
         elif g.get('type') in ('LineString', 'MultiLineString'):
             lines = [coords] if g['type'] == 'LineString' else coords
             for line in lines:
@@ -114,7 +119,7 @@ def draw(img_rgb, proj, features, fonts_dir=None, scale=1.0, avoid=(), pins=()):
                 mx, my = pts[len(pts) // 2]
                 _label(d, (mx, my - 14 * S),
                        p.get('label_en') or p.get('nama', '').split('(')[0].strip(),
-                       fonts_dir, 15 * S, avoid=avoid, pins=pins)
+                       fonts_dir, 15 * S, avoid=avoid, pins=pins, frame=(W, H))
         elif g.get('type') == 'Point':
             x, y = proj(coords[0], coords[1])
             if jenis == 'jembatan':  # titik jembatan: papan pendek + label di atasnya
@@ -125,10 +130,10 @@ def draw(img_rgb, proj, features, fonts_dir=None, scale=1.0, avoid=(), pins=()):
                            fill=INK + (alpha,), width=max(1, int(1.6 * S)))
                 _label(d, (x, y - 18 * S),
                        p.get('label_en') or p.get('nama', '').split('(')[0].strip(),
-                       fonts_dir, 15 * S, avoid=avoid, pins=pins)
+                       fonts_dir, 15 * S, avoid=avoid, pins=pins, frame=(W, H))
             else:  # bukit: label saja di atas DEM
                 _label(d, (x, y), p.get('label_en') or p.get('nama', '').split('(')[0].strip(),
-                       fonts_dir, 17 * S, avoid=avoid, pins=pins)
+                       fonts_dir, 17 * S, avoid=avoid, pins=pins, frame=(W, H))
     if avoid or pins:  # jaminan akhir: tidak menimpa tag/pasukan/pin; jalan terpotong di tepi kotak
         a = np.asarray(lay.getchannel('A')).copy()
         for b in avoid or []:
