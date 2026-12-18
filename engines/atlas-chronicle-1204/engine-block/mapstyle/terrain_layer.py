@@ -18,6 +18,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 INK = (52, 40, 30); SEPIA = (110, 90, 68); PAPER = (241, 236, 225)
 ROAD = (122, 94, 58); FOREST = (74, 110, 62); BRIDGE = (96, 64, 36)
+MARSH = (86, 128, 110); HILL = (128, 96, 62)
 
 def load_features(path):
     with open(path, encoding='utf-8') as f:
@@ -79,15 +80,21 @@ def draw(img_rgb, proj, features, fonts_dir=None, scale=1.0, avoid=(), pins=()):
         coords = g.get('coordinates') or []
         if g.get('type') == 'Polygon':
             rings = [[proj(lo, la) for lo, la in ring] for ring in coords]
+            warna = MARSH if jenis == 'rawa' else FOREST
             for ring in rings:
-                d.polygon(ring, fill=FOREST + (70 if unc else 95,),
-                          outline=FOREST + (alpha,))
+                d.polygon(ring, fill=warna + (110 if jenis == 'rawa' else (70 if unc else 120),),
+                          outline=warna + (alpha,), width=max(2, int(2 * S)))
             if rings:
                 xs = [q[0] for q in rings[0]]; ys = [q[1] for q in rings[0]]
                 for _ in range(90):  # glyph pohon tersebar di dalam poligon (uji titik kasar bbox)
                     x = rnd.uniform(min(xs), max(xs)); y = rnd.uniform(min(ys), max(ys))
                     if (lay.getpixel((int(x), int(y)))[3] > 0) if 0 <= x < W and 0 <= y < H else False:
-                        _tree(d, x, y, rnd.uniform(7, 12) * S, alpha)
+                        if jenis == 'rawa':  # rumpun gelagah: tiga garis tegak + air
+                            for dx in (-4, 0, 4):
+                                d.line([(x + dx * S, y + 6 * S), (x + dx * S, y - 7 * S)], fill=MARSH + (alpha,), width=max(1, int(1.8 * S)))
+                            d.line([(x - 8 * S, y + 8 * S), (x + 8 * S, y + 8 * S)], fill=(90, 130, 160, alpha), width=max(1, int(1.6 * S)))
+                        else:
+                            _tree(d, x, y, rnd.uniform(9, 15) * S, alpha)
                 _label(d, (sum(xs) / len(xs), sum(ys) / len(ys)),
                        p.get('label_en') or p.get('nama', '').split('(')[0].strip(),
                        fonts_dir, 17 * S, avoid=avoid, pins=pins, frame=(W, H))
@@ -105,6 +112,17 @@ def draw(img_rgb, proj, features, fonts_dir=None, scale=1.0, avoid=(), pins=()):
                             t = k / n; x = x1 + (x2 - x1) * t; y = y1 + (y2 - y1) * t
                             d.line([(x - 5 * S, y), (x + 5 * S, y)], fill=INK + (alpha,),
                                    width=max(1, int(1.6 * S)))
+                elif jenis == 'bukit':  # punggung bukit/tebing: garis punggung + arsir lereng
+                    d.line(pts, fill=HILL + (alpha,), width=max(3, int(4 * S)))
+                    for i in range(len(pts) - 1):
+                        (x1, y1), (x2, y2) = pts[i], pts[i + 1]
+                        seg = math.hypot(x2 - x1, y2 - y1); nx, ny = -(y2 - y1) / seg, (x2 - x1) / seg
+                        t = 6 * S
+                        while t < seg:
+                            x = x1 + (x2 - x1) * t / seg; y = y1 + (y2 - y1) * t / seg
+                            for sgn in (1, -1):
+                                d.line([(x, y), (x + nx * 13 * S * sgn, y + ny * 13 * S * sgn)], fill=HILL + (alpha,), width=max(2, int(2.2 * S)))
+                            t += 13 * S
                 else:  # jalan: bingkai terang + garis sepia putus-putus
                     d.line(pts, fill=PAPER + (170,), width=max(3, int(7 * S)))
                     for i in range(len(pts) - 1):
@@ -131,8 +149,12 @@ def draw(img_rgb, proj, features, fonts_dir=None, scale=1.0, avoid=(), pins=()):
                 _label(d, (x, y - 18 * S),
                        p.get('label_en') or p.get('nama', '').split('(')[0].strip(),
                        fonts_dir, 15 * S, avoid=avoid, pins=pins, frame=(W, H))
-            else:  # bukit: label saja di atas DEM
-                _label(d, (x, y), p.get('label_en') or p.get('nama', '').split('(')[0].strip(),
+            else:  # bukit: gundukan arsir + label (vonis Skipper: label saja = kosong)
+                for r, wdt in ((46, 3), (34, 3), (22, 2)):
+                    d.arc([x - r * S, y - r * 0.55 * S, x + r * S, y + r * 0.55 * S], 180, 360, fill=HILL + (alpha,), width=max(2, int(wdt * S)))
+                for dx in range(-40, 41, 10):
+                    d.line([(x + dx * S, y + 4 * S), (x + dx * 1.25 * S, y + 16 * S)], fill=HILL + (alpha,), width=max(2, int(2 * S)))
+                _label(d, (x, y - 34 * S), p.get('label_en') or p.get('nama', '').split('(')[0].strip(),
                        fonts_dir, 17 * S, avoid=avoid, pins=pins, frame=(W, H))
     if avoid or pins:  # jaminan akhir: tidak menimpa tag/pasukan/pin; jalan terpotong di tepi kotak
         a = np.asarray(lay.getchannel('A')).copy()

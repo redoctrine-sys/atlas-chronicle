@@ -5,10 +5,24 @@
   {
    "type": "Feature",
    "geometry": {
-    "type": "Point",
+    "type": "LineString",
     "coordinates": [
-     1.41,
-     49.24
+     [
+      1.285,
+      49.225
+     ],
+     [
+      1.315,
+      49.238
+     ],
+     [
+      1.345,
+      49.242
+     ],
+     [
+      1.375,
+      49.238
+     ]
     ]
    },
    "properties": {
