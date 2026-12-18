@@ -179,6 +179,29 @@ def screen_xy(lon,lat,cam,shift):
     return ((x-(x0+dx))/(vw*PPD*math.cos(math.radians(40)))*MW,
             (y-(y0+dy))/(vh*PPD)*MH)
 
+def _jac(lon,lat,cam,shift,si):
+    """screen px <-> view px affine at (lon,lat): returns (p0, v0, Jsv 2x2 screen->view, Jsl 2x2 lonlat->screen) or None"""
+    S_=SHOT_SEA.get(si)
+    if not S_: return None
+    proj=S_[1]; e=0.2
+    p0=np.array(screen_xy(lon,lat,cam,shift)); p1=np.array(screen_xy(lon+e,lat,cam,shift))-p0; p2=np.array(screen_xy(lon,lat+e,cam,shift))-p0
+    v0=np.array(proj(lon,lat),float); v1=np.array(proj(lon+e,lat),float)-v0; v2=np.array(proj(lon,lat+e),float)-v0
+    Psl=np.stack([p1,p2],1)/e; Vsl=np.stack([v1,v2],1)/e
+    if abs(np.linalg.det(Psl))<1e-9: return None
+    return p0,v0,Vsl@np.linalg.inv(Psl),Psl
+
+def sea_frac(si,cx,cy,rad,jac):
+    """share of LAND under a disc (screen px) around (cx,cy); 1.0 when unknown-outside"""
+    S_=SHOT_SEA.get(si)
+    if not S_ or jac is None: return 0.0
+    land=S_[0]; p0,v0,Jsv,_=jac; n=0; bad=0
+    for a_ in np.linspace(0,2*math.pi,12,endpoint=False).tolist()+[None]:
+        for r_ in ((rad*0.5,rad) if a_ is not None else (0,)):
+            qx,qy=(cx,cy) if a_ is None else (cx+r_*math.cos(a_),cy+r_*math.sin(a_))
+            vx,vy=v0+Jsv@np.array([qx-p0[0],qy-p0[1]]); ix,iy=int(vx//4),int(vy//4)
+            if 0<=ix<land.shape[1] and 0<=iy<land.shape[0]: n+=1; bad+=bool(land[iy,ix])
+    return bad/max(1,n)
+
 def draw_route(d,pts,cam,shift,prog,color,dashed=False,width=7):
     sp=[screen_xy(lon,lat,cam,shift) for lon,lat in pts]
     # Catmull-Rom halus
@@ -399,7 +422,7 @@ def terr_relief(v,land):
     S_=np.clip(dv/(dv[land].std()+1e-6),-2.5,2.5).astype(np.float32)
     RUG=np.clip((R.fblur(np.abs(S_),4*R.K)-0.4)/1.0,0,1).astype(np.float32)
     return S_,RUG
-TERRAIN_LOG={}; SEA_LOG={}   # gate logs: terrain layer px in tag/pin zones, deep sea read as land (per shot index)
+STILL_EMPTY={}; TERRAIN_LOG={}; SEA_LOG={}; SHOT_SEA={}; SYM_POS={}   # gate logs: terrain layer px in tag/pin zones, deep sea read as land (per shot index)
 FRAMES=[]; variants=[]; gate_region=[]; variants_nl=[]   # variants_nl: same map WITHOUT baked names (names fade under the still)
 import hashlib as _hl
 PAN_P = CFG.get('panel', {}).get('pan_margin', 0.2)
@@ -500,6 +523,8 @@ for si,s in enumerate(SHOTS):
             from scipy import ndimage as _ndi
             SEA_LOG[si]=round(float(TM.E.sea_as_land(RR['land'],_v.elev,TM.E.S).mean()),6) if RR.get('land') is not None else None
         except Exception as _e_: SEA_LOG[si]=None
+        try: SHOT_SEA[si]=(np.asarray(RR['land'])[::4,::4].copy(),_v.proj)   # fleet symbol must sit on water: land mask (1/4 res) + lon/lat -> view px
+        except Exception: SHOT_SEA[si]=None
         REGION_WASH_BAD[si]=[w_['name'] for w_ in RR['wash'] if w_['name'] not in _act and not w_.get('vassal_event') and w_.get('dens',0)>0.001]
         _img=RR['img']; _land=RR['land']; _wash=RR['wash']
         _dg=lambda geom:_info.hatch(_v,geom,_land,spacing=5,width=1.6)
@@ -980,9 +1005,21 @@ for i in _times:
         _cg=s.get('cogs_at',[(12.05,45.28),(12.55,45.30),(12.30,45.18)])
         if s.get('cogs') and VSYM['enabled']:   # one symbol for the fleet, at the centroid of the old cogs; shots with a VENICE pin get it beside the pin instead (below)
             if not any(str(p_[0]).upper() in VSYM['names'] for p_ in s.get('pins',[])):
-                _gx,_gy=screen_xy(sum(c_[0] for c_ in _cg)/len(_cg),sum(c_[1] for c_ in _cg)/len(_cg),cam,shift)
-                if -40<_gx<MW+40 and -40<_gy<MH+20:
-                    _b=VS.badge(VSYM['width_px']); paste_fade(frame,_b,int(_gx-_b.width/2),int(_gy-_b.height/2),ease_in(lt,0,0.35),1.0); d=ImageDraw.Draw(frame,'RGBA')
+                _clo=sum(c_[0] for c_ in _cg)/len(_cg); _cla=sum(c_[1] for c_ in _cg)/len(_cg); _b=VS.badge(VSYM['width_px']); _jc=_jac(_clo,_cla,cam,shift,si)
+                if (si,'_cogs') not in SYM_POS:   # pick the water spot once per shot (lon/lat offset from the cogs centroid)
+                    _g0=np.array(screen_xy(_clo,_cla,cam,shift)); _pick=None
+                    for _rr_ in (0,25,50,80,120,170):
+                        for _ang in ([0] if _rr_==0 else range(0,360,20)):
+                            _ox,_oy=_rr_*math.cos(math.radians(_ang)),_rr_*math.sin(math.radians(_ang))
+                            if sea_frac(si,_g0[0]+_ox,_g0[1]+_oy,_b.width*0.55,_jc)==0.0: _pick=(_ox,_oy); break
+                        if _pick: break
+                    SYM_POS[(si,'_cogs')]=np.linalg.solve(_jc[3],np.array(_pick,float)) if (_pick and _jc is not None) else (np.zeros(2) if _jc is None else None)
+                    SYM_LOG.setdefault(si,{})['(fleet)']='ok' if SYM_POS[(si,'_cogs')] is not None else 'no_water_spot'
+                _o=SYM_POS[(si,'_cogs')]
+                if _o is not None:
+                    _gx,_gy=screen_xy(_clo+_o[0],_cla+_o[1],cam,shift)
+                    if -40<_gx<MW+40 and -40<_gy<MH+20:
+                        paste_fade(frame,_b,int(_gx-_b.width/2),int(_gy-_b.height/2),ease_in(lt,0,0.35),1.0); d=ImageDraw.Draw(frame,'RGBA')
         if s.get('cogs') and not VSYM['enabled']:
             for k,(lon,lat) in enumerate(_cg):
                 x,y=screen_xy(lon,lat,cam,shift)
@@ -1059,17 +1096,31 @@ for i in _times:
                 d.ellipse([x-r,y-r,x+r,y+r],outline=(255,240,200,int(255*u)),width=3)
                 d.ellipse([x-5,y-5,x+5,y+5],fill=col+(int(255*u),),outline=CREAM+(int(255*u),),width=2)
             if VSYM['enabled'] and str(nama).upper() in VSYM['names'] and u>0:   # fleet symbol on the side opposite the tag; tries both sides and a few vertical offsets, keeps clear of tags/shields
-                _b=VS.badge(VSYM['width_px']); _tag_right=(lx+lab.width/2)>x; _bx=None
-                for _sd in (('l','r') if _tag_right else ('r','l')):
-                    for _dy in (-4,-30,22,-56):
-                        _cx=x-(r+10+_b.width/2) if _sd=='l' else x+(r+10+_b.width/2); _bx0=int(_cx-_b.width/2); _by0=int(y+_dy-_b.height/2)
+                _b=VS.badge(VSYM['width_px']); _tag_right=(lx+lab.width/2)>x; _bx=None; _jc=_jac(lon,lat,cam,shift,si); _rad=_b.width*0.55
+                if (si,nama) in SYM_POS and _jc is not None:   # same lon/lat offset every frame of the shot: no jumping while the camera pans
+                    _o=SYM_POS[(si,nama)]
+                    if _o: _c=np.array([lon,lat])+_o; _q=screen_xy(_c[0],_c[1],cam,shift); _bx=(int(_q[0]-_b.width/2),int(_q[1]-_b.height/2))
+                else:
+                    _cands=[]
+                    for _sd in (('l','r') if _tag_right else ('r','l')):
+                        for _dy in (-4,-30,22,-56):
+                            _cands.append(((-1 if _sd=='l' else 1)*(r+10+_b.width/2),_dy))
+                    for _rr_ in (r+10+_b.width/2,r+30+_b.width/2,r+55+_b.width/2,r+85+_b.width/2,r+120+_b.width/2):   # fallback ring: nearest free water spot
+                        for _ang in range(0,360,20): _cands.append((_rr_*math.cos(math.radians(_ang)),_rr_*math.sin(math.radians(_ang))))
+                    _best=None
+                    for _ox,_oy in _cands:
+                        _cx=x+_ox; _bx0=int(_cx-_b.width/2); _by0=int(y+_oy-_b.height/2)
                         _bb=(_bx0-3,_by0-3,_bx0+_b.width+3,_by0+_b.height+3)
                         if _bx0<4 or _bx0+_b.width>MW-4 or _by0<4 or _by0+_b.height>MH-4: continue
                         if any(not (_bb[2]<=q[0] or q[2]<=_bb[0] or _bb[3]<=q[1] or q[3]<=_bb[1]) for q in _obst+_placed): continue
-                        _bx=(_bx0,_by0); break
-                    if _bx: break
+                        if sea_frac(si,_cx,y+_oy,_rad,_jc)>0.0: continue   # any land under the symbol: reject
+                        _best=(_bx0,_by0,_ox,_oy); break
+                    if _best:
+                        _bx=(_best[0],_best[1])
+                        if _jc is not None: SYM_POS[(si,nama)]=np.linalg.solve(_jc[3],np.array([_best[2],_best[3]],float))   # screen offset -> lon/lat offset
+                    elif _jc is not None: SYM_POS[(si,nama)]=None
                 if _bx: paste_fade(frame,_b,_bx[0],_bx[1],u,0.85+0.15*u); _placed.append((_bx[0]-3,_bx[1]-3,_bx[0]+_b.width+3,_bx[1]+_b.height+3))
-                SYM_LOG.setdefault(si,{})[nama]=bool(_bx)
+                SYM_LOG.setdefault(si,{})[nama]=('ok' if _bx else 'no_water_spot')
             paste_fade(frame,lab,lx,ly,u,0.85+0.15*u); d=ImageDraw.Draw(frame,'RGBA')
     # panel still / kartu fakta
     if si in stills and s.get('pins') and not FIX.get('panel_slots'):
@@ -1093,7 +1144,7 @@ for i in _times:
             PANEL_CACHE[key]=im.crop(((im.width-cw)//2,(im.height-ch)//2,(im.width+cw)//2,(im.height+ch)//2)).resize((pw,ph),Image.BILINEAR)
         crop=PANEL_CACHE[key].copy()
         fade=ease_in(lt,still_in(si) if FIX.get('panel_slots') else 1.2,0.6)
-        if fade<1: crop=Image.blend(frame.crop((px,py,px+pw,py+ph)),crop,fade)
+        _base=frame.copy() if fade<1 else None   # box (paper mat), image, caption and 'AI generated' fade in together as ONE layer (Ridho 2026-12-18: the box used to appear first, the picture later)
         d=torn_rect(frame,px-10,py-10,pw+20,ph+20,fill=(246,239,222))  # mat kertas sobek di belakang still
         frame.paste(crop,(px,py)); d=ImageDraw.Draw(frame,'RGBA')
         cap=s.get('caption','')
@@ -1104,6 +1155,12 @@ for i in _times:
         d.text((px+14,py+ph-38+(38-_cs)//2-2),cap,font=font(_cs,True),fill=CREAM+(255,))   # _cs=17: y = py+ph-30, identical to the old fixed position
         d.text((px+12,py+10),'AI generated',font=font(22,True),fill=(255,246,220,255),
                stroke_width=2,stroke_fill=(40,30,20,255))
+        if _base is not None:
+            frame=Image.blend(_base,frame,max(0.0,min(1.0,fade))); d=ImageDraw.Draw(frame,'RGBA')
+        if fade>0.02:   # gate: a visible mat must carry a visible picture (never an empty box)
+            _cx_,_cy_=px+pw//2,py+ph//2-20; _bs=_base if _base is not None else None
+            _vis_img=True if _bs is None else (sum(abs(a_-b_) for a_,b_ in zip(frame.getpixel((_cx_,_cy_)),_bs.getpixel((_cx_,_cy_))))>2 or fade<0.1)
+            if not _vis_img: STILL_EMPTY[si]=STILL_EMPTY.get(si,0)+1
     if s.get('card'):
         _cf=frame.copy(); draw_card(_cf,s['card'],smoother(min(max((lt-0.5)/2.2,0),1)))
         frame.paste(Image.blend(frame,_cf,ease_in(lt,0,0.6)),(0,0)); d=ImageDraw.Draw(frame,'RGBA')
@@ -1203,6 +1260,12 @@ def run_gates():
         _o=int(_ov(_R,[(b[0]+min(0.0,_dx),b[1],b[2]+max(0.0,_dx),b[3]) for b in _fp]))
         table.setdefault(rows[k]['kode'],{})['still_war_overlap_px']=_o
         if _o>0: fails.append(f"{rows[k]['kode']}: still covers troops/contact by {_o} px")
+    for k,n_ in sorted(STILL_EMPTY.items()):   # still box visible without its picture
+        table.setdefault(rows[k]['kode'],{})['still_box_without_image_frames']=n_; fails.append(f"{rows[k]['kode']}: still box shown without picture in {n_} frame(s)")
+    for k,v in sorted(SYM_LOG.items()):   # fleet symbol: every VENICE pin must get a symbol and it must stand on water (never land)
+        for nm_,st_ in v.items():
+            table.setdefault(rows[k]['kode'],{}).setdefault('fleet_symbol',{})[nm_]=st_
+            if st_!='ok': fails.append(f"{rows[k]['kode']}: fleet symbol beside {nm_} has no free water spot ({st_})")
     for k,v in sorted(TERRAIN_LOG.items()):   # terrain layer (roads/forest/hill labels) must stay off tags, shields, compass and pin rings
         table.setdefault(rows[k]['kode'],{})['terrain_layer']=v
         if v['in_avoid_px']>0: fails.append(f"{rows[k]['kode']}: terrain layer covers tag/pin zone by {v['in_avoid_px']} px")
