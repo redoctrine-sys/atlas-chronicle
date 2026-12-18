@@ -122,6 +122,59 @@
     "alasan_keputusan": "DIBUANG keputusan Skipper 2026-12-18: fitur belum pasti (hutan Bouvines).",
     "tingkat_tampilan": "dibuang-belum-pasti"
    }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "b20-rawa-marque",
+    "jenis": "rawa",
+    "nama": "Rawa Marque",
+    "label_en": "Marque marsh",
+    "aktif": true,
+    "tingkat_tampilan": "utama",
+    "certainty": "bersumber",
+    "peran_cerita": "Tanah rawa di sepanjang Marque membatasi gerak dan memaksa pertempuran di dekat jembatan Bouvines (B20-16).",
+    "alasan_keputusan": "UTAMA vonis Skipper 2026-12-18: frame contoh kosong, rawa Marque harus terlihat."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       3.115,
+       50.565
+      ],
+      [
+       3.155,
+       50.572
+      ],
+      [
+       3.195,
+       50.568
+      ],
+      [
+       3.205,
+       50.585
+      ],
+      [
+       3.17,
+       50.598
+      ],
+      [
+       3.125,
+       50.592
+      ],
+      [
+       3.108,
+       50.578
+      ],
+      [
+       3.115,
+       50.565
+      ]
+     ]
+    ]
+   }
   }
  ]
 }
