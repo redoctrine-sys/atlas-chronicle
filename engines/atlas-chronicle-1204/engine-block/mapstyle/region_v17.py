@@ -26,7 +26,7 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
     if tidy: from partition import recolor_background; recolor_background(wash, active)   # background realms: own hues, never an event party's
     for w in wash:
         w['dens'] = 0.55 if w['name'] in active else ((VASSAL_DENS if w.get('vassal_event') else BG_DENS) if tidy else 0.20)     # user: inactive was too faint, active a bit stronger
-        if w['name'] in grey: w['color'] = (120, 118, 112)
+        if w['name'] in grey: w['color'] = (120, 118, 112); w['dens'] = 0.26   # grey = faded but VISIBLE wash (region BG dens 0 made grey realms vanish, B17-17; act+grey capped, B13-10)
     img, land, rel, fac = render_base(v, seeds, wash, gain=GAIN, palette='sage', carve=strait, tint=0.4, sea=(241, 236, 225), contour=500, contour_alpha=0.3, coast_alpha=0.6)
     P = lambda lo, la: tuple(float(a) for a in v.proj(lo, la))
     fl = lambda sz: font(sz * S, bold=True)
@@ -61,7 +61,24 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
         cv2.rectangle(keep, (int(b[0] - m), int(b[1] - m)), (int(b[2] + m), int(b[3] + m)), 1, -1); boxes.append(b)
     lab_boxes = []
     for pth, ln, f, tr in lab_paths:
-        pad = f.size * 0.62; b = (pth[:, 0].min() - pad * 0.3, pth[:, 1].min() - pad, pth[:, 0].max() + pad * 0.3, pth[:, 1].max() + pad); lab_boxes.append(b); kbox(b, 4 * S)
+        pad = f.size * 0.62; b = (pth[:, 0].min() - pad * 0.3, pth[:, 1].min() - pad, pth[:, 0].max() + pad * 0.3, pth[:, 1].max() + pad); lab_boxes.append(b)
+    # dedup + collision on the REAL arc boxes (G5, 2026-12-19): the pre-check box
+    # underestimated arc labels, so KHWAREZMID EMPIRE ran into TIBET (FRAGMENTED)
+    # on B21-12; same text twice is dropped too. Earlier (larger wash) label wins.
+    _grp = {}
+    for b, gid in zip(lab_boxes, lab_gid):
+        o = _grp.get(gid); _grp[gid] = b if o is None else (min(o[0], b[0]), min(o[1], b[1]), max(o[2], b[2]), max(o[3], b[3]))
+    _seen_txt = set(); _kept_boxes = []; _drop_gid = set()
+    for gid in dict.fromkeys(lab_gid):
+        txt = gid.replace('|', ' ').strip().upper()
+        b = _grp[gid]
+        if txt in _seen_txt or any(not (b[2] + 2 * S <= q[0] or q[2] + 2 * S <= b[0] or b[3] + 2 * S <= q[1] or q[3] + 2 * S <= b[1]) for q in _kept_boxes):
+            _drop_gid.add(gid); dropped.append((gid.replace('|', ' '), 'duplicate/overlaps label (arc box)')); continue
+        _seen_txt.add(txt); _kept_boxes.append(b)
+    if _drop_gid:
+        _keep_i = [i for i, gid in enumerate(lab_gid) if gid not in _drop_gid]
+        lab_paths = [lab_paths[i] for i in _keep_i]; lab_boxes = [lab_boxes[i] for i in _keep_i]; lab_gid = [lab_gid[i] for i in _keep_i]
+    for b in lab_boxes: kbox(b, 4 * S)
     grp_pre = {}
     for b, gid in zip(lab_boxes, lab_gid):
         o = grp_pre.get(gid); grp_pre[gid] = b if o is None else (min(o[0], b[0]), min(o[1], b[1]), max(o[2], b[2]), max(o[3], b[3]))

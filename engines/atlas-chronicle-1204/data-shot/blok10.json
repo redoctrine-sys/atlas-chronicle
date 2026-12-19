@@ -660,13 +660,6 @@
     "arcs": [],
     "labels": [
      {
-      "text": "Road to Rouen",
-      "lon": 1.26,
-      "lat": 49.34,
-      "dx_km": -2,
-      "dy_km": 1.2
-     },
-     {
       "text": "Rouen",
       "lon": 1.1,
       "lat": 49.44,

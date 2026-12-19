@@ -276,7 +276,8 @@ _auto_rel=[ (sh.get('caption') or (sh['pins'][0][0].title() if sh.get('pins') el
 REL_NAMES=(list(RAIL['names'])+_auto_rel[len(RAIL['names']):]) if RAIL.get('names') else _auto_rel   # configured rail names cover the first N shots; the rest fall back to caption/pin/year (no IndexError)
 import re as _re_r
 _yr_=lambda t:[int(x_) for x_ in _re_r.findall(r'\d{4}',str(t))]
-_fy_,_ly_,_cur_=_yr_(rows[0]['tahun_layar']),_yr_(rows[-1]['tahun_layar']),_yr_(RAIL.get('title',''))
+_dated=[_yr_(r_['tahun_layar']) for r_ in rows if _yr_(r_['tahun_layar'])]
+_fy_,_ly_=_dated[0],_dated[-1]   # first/last DATED shot: B13 ends on 'TODAY', which used to skip the override and leave config '1198-1203 / THE CRUSADE' on a Ghurid/Khwarezm block (G7)
 if _fy_ and _ly_:   # rail header = the block's own year span (never a fixed '1198-1203' for the whole video: Skipper 2026-12-18); subtitle = BABAK name (data/babak-rail.json)
     RAIL=dict(RAIL); RAIL['title']=('%d\u2013%d'%(_fy_[0],_ly_[-1])) if _fy_[0]!=_ly_[-1] else str(_fy_[0])
     try:
@@ -556,9 +557,9 @@ def _cache_extra():   # engine.py (land mask / sea fix), terrain layer module + 
     if CFG.get('style',{}).get('landscape'):   # landscape layer: module + flag + options invalidate only blocks that turn it on
         b_+=b'LS1'+open(os.path.join(_d,'landscape.py'),'rb').read()+open(os.path.join(_d,'landscape_sketch.py'),'rb').read()+json.dumps(CFG['style']['landscape'],sort_keys=True,default=str).encode()
     return b_
-def _cache_key(si):
+def _cache_key(si):   # palette/short/deny-box in key: config colour/label edits must invalidate cached maps (G4/G7)
     src = open(os.path.join(BASE, IN['regional_module'] if IN.get('regional_module') else 'peta/regional/render_peta_regional_uji90.py'), 'rb').read() if True else b''
-    return _hl.md5(json.dumps([SHOTS[si], shot_year(si), round(shot_year_dec(si),2), R.W, R.H, 'v3', PAN_P if (FIX.get('still_pan') and si in stills) else 0, bool(FIX.get('terrarium')) and not args.legacy_compat, 'terr5', 'v17draw24', LVL_RULE, CFG.get('style',{}).get('label_visibility_rule',{}), CFG.get('style',{}).get('carve_straits',[]),_hl.md5(json.dumps(POLITY_OVERRIDE,sort_keys=True).encode()).hexdigest(), 'lblnear', json.dumps(_NYNB,sort_keys=True), json.dumps(_DENY_LBL,sort_keys=True), _hl.md5(json.dumps(CITIES,default=str).encode()).hexdigest(), CFG.get('style',{}).get('near_year_tol_label',0), CFG.get('style',{}).get('near_year_tol',5)], sort_keys=True, default=str).encode() + src + open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','region_v17.py'),'rb').read()+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','tactical_v17.py'),'rb').read()+(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','war_v18.py'),'rb').read() if (SHOTS[si].get('war') or shot_level(SHOTS[si])=='war') else b'')+_cache_extra()).hexdigest()[:16]
+    return _hl.md5(json.dumps([SHOTS[si], shot_year(si), round(shot_year_dec(si),2), R.W, R.H, 'v3', PAN_P if (FIX.get('still_pan') and si in stills) else 0, bool(FIX.get('terrarium')) and not args.legacy_compat, 'terr5', 'v17draw24', LVL_RULE, CFG.get('style',{}).get('label_visibility_rule',{}), CFG.get('style',{}).get('carve_straits',[]),_hl.md5(json.dumps(POLITY_OVERRIDE,sort_keys=True).encode()).hexdigest(), 'lblnear', json.dumps(_NYNB,sort_keys=True), json.dumps(_DENY_LBL,sort_keys=True), _hl.md5(json.dumps(CITIES,default=str).encode()).hexdigest(), CFG.get('style',{}).get('near_year_tol_label',0), CFG.get('style',{}).get('near_year_tol',5), json.dumps(CFG.get('style',{}).get('realm_palette',{}),sort_keys=True), json.dumps(CFG.get('style',{}).get('short',{}),sort_keys=True,default=str), json.dumps(_DENY_BOX,sort_keys=True,default=str)], sort_keys=True, default=str).encode() + src + open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','region_v17.py'),'rb').read()+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','tactical_v17.py'),'rb').read()+(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','war_v18.py'),'rb').read() if (SHOTS[si].get('war') or shot_level(SHOTS[si])=='war') else b'')+_cache_extra()).hexdigest()[:16]
 def _release_view(fr):
     v=getattr(fr,'v',None)
     if v is not None: v.mos=None; v.elev=None  # proj/p1 need only z/x0/y0/cx/cy/k; mosaic+elev are the RAM hogs
@@ -599,7 +600,9 @@ for si,s in enumerate(SHOTS):
         RV.VIS[:]=[MW/float(W),MH/float(H)]
         RV.CITY_RANK[:]=CFG.get('style',{}).get('city_priority',{}).get('rank',[]); RV.CITY_LITE[:]=CFG.get('style',{}).get('city_priority',{}).get('story_lite',[]); _lvr=CFG.get('style',{}).get('label_visibility_rule',{}); RV.LEADER_CITIES[:]=(_lvr.get('story_labels',[]) if _lvr.get('enabled') and 'leader_line_to_free_spot' in _lvr.get('order',[]) else [])
         from shapely.geometry import Point as _Pt, box as _bx
-        _v=fr.v; _pins={p[0] for p in s.get('pins',[])}; _act=set(s.get('act',[])); _grey=set(s.get('grey',()))
+        _v=fr.v; _pins={p[0] for p in s.get('pins',[])}
+        _alias=lambda ns: set(ns)|({'Kingdom of England','Angevin Empire'} if {'Kingdom of England','Angevin Empire'} & set(ns) else set())   # Cliopatria geometry flips Angevin Empire (-1209) -> Kingdom of England (1210-): act either name lights the wash that exists (B10-12..17 green/tan, B21-02 green, G4)
+        _act=_alias(s.get('act',[])); _grey=_alias(s.get('grey',()))
         _kz=1.0/fr.k; _fx=_W0/1280.0   # render px per working px; engine px per 1280-frame px
         _cxw,_cyw=TW*KS/2,TH*KS/2; _hw,_hh=_W0*KS/2*0.9,_H0*KS/2*0.88; _inside=(_cxw-_hw,_cyw-_hh,_cxw+_hw,_cyw+_hh)   # centre window: baked labels fully in view at the centre camera
         _avoid=[]
@@ -623,7 +626,7 @@ for si,s in enumerate(SHOTS):
             _t=short_name(_w['name'])
             if isinstance(_noauto,(list,tuple)) and _t in _noauto: continue
             _t=(s.get('label_rename') or {}).get(_t,_t)   # composite realm whose visible land is one constituent kingdom (ANGEVIN geometry, label falls on England B10-13): name the land under the label
-            if _t in _pins or SHORT.get(_w['name'],'x') is None or _w['name'] in _NOLBL: continue
+            if _t in _pins or _t in [a[0] for a in _auto] or SHORT.get(_w['name'],'x') is None or _w['name'] in _NOLBL: continue   # dedup (G5): two washes mapping to one short name get one label (largest wash first)
             if any(len(_p_)>=4 and (_p_ in _t.upper() or _t.upper() in _p_) for _p_ in {str(x_).upper() for x_ in _pins}): continue   # doubled label (Muse: KHWAREZMID EMPIRE beside the KHWAREZM tag): a realm whose name contains / is contained in a pin tag of the shot is named by that tag only
             if _w['name'] in _DENY_LBL and not (_DENY_LBL[_w['name']][0]<=shot_year_dec(si) and _yd_in(shot_year_dec(si),_DENY_LBL[_w['name']][0],_DENY_LBL[_w['name']][1])): continue   # verified deny-list (data/label-deny-list.json, status terverifikasi): no label outside the polity's verified years
             if _w['name'] in _NEAR_ONLY.get(shot_year(si),()) and not CFG.get('style',{}).get('near_year_tol_label',0): continue   # P0 2026-12-18: no label for a realm that is not in force in the shot year (wash stays, rule 25.17)
@@ -660,7 +663,11 @@ for si,s in enumerate(SHOTS):
         if shot_level(s)=='war':   # v18-hybrid war reference as a function (mapstyle/war_v18.py), driven by shot['war']
             import mapstyle.war_v18 as WV
             _war=dict(s.get('war') or {}); _pn_={str(p_[0]).strip().lower() for p_ in s.get('pins',[])}; _lb0=list(_war.get('labels',[]))
-            _war['labels']=[l_ for l_ in _lb0 if str(l_.get('text','')).strip().lower() not in _pn_]   # a war label that repeats a pin tag of the same shot (SEINE tag + 'Seine' label) is redundant: the tag already names it
+            _terr_lbl=set(); import re as _re2; _tok=lambda x: frozenset(_re2.findall(r'[a-z]+',str(x).lower()))-{'to','the','of'}
+            _tg=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','data-medan-war','blok%02d.geojson'%BLK)
+            if os.path.exists(_tg):
+                _terr_lbl={_tok(f_['properties'].get('label_en','')) for f_ in json.load(open(_tg,encoding='utf8'))['features'] if s['kode'] in f_['properties'].get('shots',[])}
+            _war['labels']=[l_ for l_ in _lb0 if str(l_.get('text','')).strip().lower() not in _pn_ and _tok(l_.get('text','')) not in _terr_lbl]   # war label repeating a pin tag (SEINE) or the terrain layer's own label ('Toulouse road' under 'Road to Toulouse' B19-12, G5) is redundant
             if len(_war['labels'])!=len(_lb0): print('war label duplicates pin tag, dropped:',[l_.get('text') for l_ in _lb0 if l_ not in _war['labels']],flush=True)
             RR=WV.render_war(_v,clio_dicts_for(shot_year(si),shot_year_dec(si)),_war,seeds=TERR_SEEDS,avoid=_avoid,grey=_grey,inside=_inside)
             if CFG.get('style',{}).get('terrain_layer'):   # M5 terrain layer (roads, bridges, hill/forest labels), applied AFTER RR['finish'] so rivers/relief never paint over its labels; default OFF (style.terrain_layer)
@@ -1243,17 +1250,17 @@ for i in _times:
             _city_names={str(_c_[0]).upper() for _c_ in CITIES}
             _dup_names=(_cur_names & _city_names) - _prev_pins   # e.g. CAIRO: baked city label on the previous map + pin tag on this shot = doubled during the blend
             prev,_=map_crop(si-1); u=smoother(lt/1.6)
-            if _dup_names:   # fade ONLY the duplicated baked name(s) out of the previous map; every other city name stays (review Code 2026-12-19: nl_only dropped them all)
+            _bb=baked_boxes(si-1)
+            if _bb or _dup_names:   # G5 (2026-12-19): during the 1.6 s camera blend BOTH maps' baked realm/city labels show at different places/sizes (ENGLAND ENGLAND, HRE HRE, GREAT JIN GREAT JIN at lt~1.1). Fade every baked label of the previous map out fast (gone by lt 0.9); the current map's labels arrive with the crossfade. Supersedes the dup-city-only mask (CAIRO case included).
                 _nl,_=map_crop(si-1, nl_only=True); _msk=Image.new('L',(MW,MH),0); _dm=ImageDraw.Draw(_msk)
-                _pdx,_pdy=pan_off(si-1,1e9)   # prev crop is taken at end-of-shot pan; settled coords alone missed the label by the pan offset (CAIRO still doubled, frame proof 2026-12-19)
-                for _cn,_clo,_cla in CITIES:
-                    if str(_cn).upper() not in _dup_names: continue
-                    _bx,_by=screen_xy(_clo,_cla,SHOTS[si-1]['cam'],si-1,settled=True); _bx+=_pdx; _by+=_pdy
-                    _near=[b for b in baked_boxes(si-1) if abs((b[0]+b[2])/2+_pdx-_bx)<220 and abs((b[1]+b[3])/2+_pdy-_by)<60]
-                    if _near:   # mask the actual baked label box(es) near the city point
-                        for b in _near: _dm.rectangle([b[0]+_pdx-8,b[1]+_pdy-8,b[2]+_pdx+8,b[3]+_pdy+8],fill=255)
-                    else:
-                        _dm.rectangle([_bx-170,_by-20,_bx+170,_by+20],fill=255)
+                _pdx,_pdy=pan_off(si-1,1e9)   # prev crop is taken at end-of-shot pan; settled coords alone missed the label by the pan offset
+                _fill=int(255*smoother(min(lt/0.9,1)))
+                for b in _bb: _dm.rectangle([b[0]+_pdx-8,b[1]+_pdy-8,b[2]+_pdx+8,b[3]+_pdy+8],fill=_fill)
+                if not _bb:
+                    for _cn,_clo,_cla in CITIES:
+                        if str(_cn).upper() not in _dup_names: continue
+                        _bx,_by=screen_xy(_clo,_cla,SHOTS[si-1]['cam'],si-1,settled=True); _bx+=_pdx; _by+=_pdy
+                        _dm.rectangle([_bx-170,_by-20,_bx+170,_by+20],fill=_fill)
                 prev=Image.composite(_nl,prev,_msk.filter(ImageFilter.GaussianBlur(6)))
             pc,cc=SHOTS[si-1]['cam'],s['cam']
             # skala prev relatif cur + geser pusat (derajat -> px layar cur)

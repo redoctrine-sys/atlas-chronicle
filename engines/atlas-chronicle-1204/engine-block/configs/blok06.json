@@ -128,7 +128,7 @@
    "Second Bulgarian Empire": "BULGARIA",
    "Kingdom of Hungary": "HUNGARY",
    "Kingdom of Jerusalem": "JERUSALEM",
-   "Papal States": "PAPAL STATES",
+   "Papal States": "PATRIMONY OF ST PETER",
    "Sultanate of Rum": "RUM",
    "Kingdom of Sicily": "SICILY",
    "County of Champagne": "CHAMPAGNE",
@@ -143,7 +143,8 @@
    "Counties of Anjou, Maine and Touraine": "ANJOU",
    "County of Poitou": "POITOU",
    "Duchy of Aquitaine": "AQUITAINE",
-   "Duchy of Burgundy": "BURGUNDY"
+   "Duchy of Burgundy": "BURGUNDY",
+   "Mamluk Dynasty": "DELHI SULTANATE"
   },
   "hash_palette": [
    [
@@ -481,7 +482,7 @@
   "background_realms": {
    "dens": 0.26,
    "event_dens": 0.55,
-   "colour": "per lord from BG_PALETTE, >=120 RGB from every event colour",
+   "colour": "own entity colour from realm_palette at lower density; repainted only on collision (<60 RGB from an event colour), deterministically by lord (G4 2026-12-19)",
    "fixed": {
     "Holy Roman Empire": [
      176,
@@ -721,9 +722,9 @@
     100
    ],
    "khwarezm": [
-    160,
-    150,
-    110
+    190,
+    110,
+    170
    ],
    "kipchak": [
     196,
@@ -749,9 +750,99 @@
     170,
     150,
     120
+   ],
+   "england": [
+    176,
+    84,
+    94
+   ],
+   "western xia": [
+    150,
+    110,
+    190
+   ],
+   "great jin": [
+    210,
+    150,
+    70
+   ],
+   "southern song": [
+    110,
+    180,
+    110
+   ],
+   "mongol": [
+    190,
+    80,
+    80
+   ],
+   "naiman": [
+    90,
+    140,
+    190
+   ],
+   "kereit": [
+    110,
+    170,
+    110
+   ],
+   "tatar": [
+    210,
+    130,
+    70
+   ],
+   "merkit": [
+    180,
+    180,
+    90
+   ],
+   "ongud": [
+    200,
+    160,
+    110
+   ],
+   "ghurid": [
+    190,
+    140,
+    100
+   ],
+   "kara-khitans": [
+    200,
+    180,
+    130
+   ],
+   "mamluk": [
+    120,
+    170,
+    140
+   ],
+   "latin empire": [
+    170,
+    190,
+    110
+   ],
+   "nicaean": [
+    140,
+    130,
+    200
+   ],
+   "trebizond": [
+    100,
+    150,
+    190
+   ],
+   "epirus": [
+    190,
+    170,
+    90
+   ],
+   "delhi": [
+    120,
+    170,
+    140
    ]
   },
-  "realm_palette_note": "one palette for all levels (same polity = same colour everywhere); first substring match wins; realms not listed get a stable hash colour. Optional per episode.",
+  "realm_palette_note": "one palette for all levels/blocks (same entity = same colour everywhere, act or background; density separates event from background); first substring match wins; realms not listed get a stable hash colour. England = Angevin red; Khwarezm magenta (was tan-olive). G4 2026-12-19.",
   "carve_straits": [
    "bosphorus",
    "golden_horn"
