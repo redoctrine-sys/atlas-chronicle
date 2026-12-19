@@ -1,5 +1,6 @@
-"""Landscape layer (Skipper 2026-12-18): mountain/hill glyphs from the absolute DEM, unnamed illustrative tree clumps,
-steppe grass, bolder rivers. A SEPARATE layer drawn after RR['finish'] (before names), enabled per block by style.landscape
+"""Landscape layer (Skipper 2026-12-18; pohon per level 2026-12-19): mountain/hill glyphs from the absolute DEM,
+unnamed illustrative tree clumps (WAR only: region + tactical = mountains, NO trees/grass; war = trees + mountains),
+steppe grass (war only), bolder rivers. A SEPARATE layer drawn after RR['finish'] (before names), enabled per block by style.landscape
 (default OFF, so old renders and their cache stay valid). Calm background: low alpha, small glyphs; story elements stay
 the clearest (avoid boxes, pin rings and army blocks are kept clear, gate counts any glyph pixel inside them).
 
@@ -164,7 +165,7 @@ def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0
     # ---- trees (temperate) / grass (steppe): geographic noise picks patches; never on mountains, sea or blocked zones
     bio = biome(v); arid = arid_at(v, None, None, Wd, Hd)
     tsp = int(((80 if level == 'war' else 43) if sk else lv['tsp']) * k)
-    if level != 'region':   # Skipper 2026-12-18: region keeps mountains, NO trees / grass
+    if level == 'war':   # Skipper 2026-12-19: pohon HANYA di war; region + tactical gunung saja, tanpa pohon/rumput
         for x0, y0, lon, lat, ix, iy, slon, _slat in _grid(v, Wd, Hd, tsp):
             rng = _cell_rng('tree', ix, iy)
             x = x0 + rng.uniform(-0.4, 0.4) * tsp; y = y0 + rng.uniform(-0.4, 0.4) * tsp
