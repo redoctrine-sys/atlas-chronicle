@@ -1131,7 +1131,11 @@
    "panel": "still",
    "caption": "James, aged five — already in Simon's hands",
    "fullscreen_start": 6.5,
-   "fullscreen_dur": 4.0
+   "fullscreen_dur": 4.0,
+   "still_focus": [
+    0.5,
+    0.55
+   ]
   },
   {
    "kode": "B19-16",

@@ -159,5 +159,71 @@ class LandscapeSynthetic(unittest.TestCase):
             out_w.convert('RGB').save(os.path.join(d, 'landscape-war-sintetis.jpg'), quality=90)
 
 
+class LegendGate(unittest.TestCase):
+    """Gate legend keras 2026-12-19: fail hanya kategori 0 false-positive
+    (87 baris, 21 blok); baris basi simbol tak digambar = warn."""
+
+    def test_data_word_fails(self):
+        v = VG.legend_violations({'legend': ['Debt owed to Venice']}, 3, 'tactical')
+        self.assertEqual([s for s, _ in v], ['fail'])
+
+    def test_duplicate_kind_fails(self):
+        v = VG.legend_violations({'pins': [[1, 2]], 'legend': ['Pin = place', 'Ring = place']}, 3, 'tactical')
+        self.assertEqual([s for s, _ in v], ['fail'])
+
+    def test_too_many_rows_fails(self):
+        rows = ['Pin = a', 'Shield = b', 'Hatch = c', 'Block = d', 'Route = e']
+        s = {'pins': [[1, 2]], 'shields': [['X']], 'hatch': 1, 'war': 1, 'legend': rows}
+        self.assertIn('fail', [sev for sev, _ in VG.legend_violations(s, 3, 'war')])
+
+    def test_stale_row_warns_not_fails(self):
+        # B2-02 nyata: 'Arrow = raid' tanpa rute; disaring sebelum tampil
+        v = VG.legend_violations({'legend': ['Arrow = raid']}, 3, 'tactical')
+        self.assertEqual([s for s, _ in v], ['warn'])
+        # shot world: semua baris wash basi
+        v = VG.legend_violations({'world': True, 'legend': ['Territory wash = ruler']}, 3, 'region')
+        self.assertEqual([s for s, _ in v], ['warn'])
+
+    def test_clean_rows_pass(self):
+        s = {'pins': [[1, 2]], 'legend': ['City pin = named place']}
+        self.assertEqual(VG.legend_violations(s, 3, 'tactical'), [])
+
+
+class CoverCrop(unittest.TestCase):
+    """Crop panel/fullscreen menjaga aspek (B19-15 1680x1408 -> 1120x623)."""
+
+    def test_portraitish_still_not_squashed(self):
+        x0, y0, x1, y1 = VG.cover_crop_box(1680, 1408, 1120, 623, (0.5, 0.55))
+        self.assertAlmostEqual((x1 - x0) / (y1 - y0), 1120 / 623, places=2)
+        self.assertEqual((x0, x1), (0, 1680))
+        self.assertLessEqual(y0, 560)          # kepala tokoh (y~560) masuk
+        self.assertGreaterEqual(y1, 1200)      # kaki tokoh (y~1200) masuk
+
+    def test_169_still_whole(self):
+        self.assertEqual(VG.cover_crop_box(1792, 1008, 560, 315), (0, 0, 1792, 1008))
+
+    def test_focus_clamped_inside(self):
+        x0, y0, x1, y1 = VG.cover_crop_box(1000, 1000, 560, 315, (0.0, 1.0), zoom=1.06)
+        self.assertGreaterEqual(x0, 0)
+        self.assertLessEqual(y1, 1000)
+
+
+class CardLines(unittest.TestCase):
+    """Kartu fakta tak dikenal tidak boleh panel kosong (2026-12-19)."""
+
+    def test_sentence_card_is_headline(self):
+        h, s = VG.card_lines('200,000 silver marks promised', 'August 1203 — Alexios crowned')
+        self.assertEqual(h, '200,000 silver marks promised')
+        self.assertIn('Alexios', s)
+
+    def test_slug_uses_caption(self):
+        h, s = VG.card_lines('expansion', 'Mountain men from Ghor')
+        self.assertEqual((h, s), ('Mountain men from Ghor', ''))
+
+    def test_slug_without_caption_humanised(self):
+        h, s = VG.card_lines('yellow-river-flood', None)
+        self.assertEqual(h, 'Yellow River Flood')
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

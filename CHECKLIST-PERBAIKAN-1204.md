@@ -38,7 +38,7 @@ Perbaikan Sonnet saja, jangan Opus. Tes contact sheet sebelum render video.
 - [x] Wash Mongol menelan suku sebelum ditaklukkan (data 2026-12-19, bukti geometri di docs/verifikasi-data-wash-still-20261219.md; frame belum dites)
 - [ ] Wash Rum ke Aegean 1202, Jin pegang utara 1233
 - [ ] Warna Brittany/Anjou dan Jin/Song berubah antarshot
-- [ ] Still menutup subjek/kontak, bercak hantu still
+- [ ] Still menutup subjek/kontak, bercak hantu still (panel war kamera bergerak B11-10 terbukti tidak menutup pasukan/kontak; ghost persegi transisi diperbaiki crossfade; vonis sheet Skipper belum)
 - [x] Still Innocent dead B21-07 diganti, bukan paus hidup berkhotbah
 - [ ] Header rail 1198-1203 THE CRUSADE salah sepanjang video
 - [ ] Peta statis 12-24 detik kandidat fullscreen
@@ -52,7 +52,7 @@ Perbaikan Sonnet saja, jangan Opus. Tes contact sheet sebelum render video.
 - [x] Kotak still fade satu layer
 - [x] Teks timeline samping bungkus 2 baris, header ikut rentang blok
 - [x] Label dobel sama tag pin dibuang otomatis
-- [ ] CAIRO dobel transien B1-01
+- [x] CAIRO dobel transien B1-01 (frame bukti B1-02 lt 0,4/0,8/1,2/1,6 di your_files/sisa-engine-20261219/, mask +pan offset; belum vonis mata Skipper)
 
 ## D. P0 murah tanpa render
 - [x] Repo rapi integrasi-main, 20 branch dihapus, tag arsip tetap
@@ -60,7 +60,7 @@ Perbaikan Sonnet saja, jangan Opus. Tes contact sheet sebelum render video.
 - [x] Preflight tanpa render, gate peringatan
 - [x] Toleransi label 0
 - [x] Gate shield negara/pasukan + posisi, hasil nol
-- [ ] Gate legend di engine
+- [x] Gate legend di engine (keras: data-sheet/duplikat/baris berlebih FAIL, 0 false-positive 87 baris 21 blok; 14 baris basi simbol tak digambar tetap WARNING karena disaring sebelum tampil; preflight ERROR exit 2 kategori sama)
 - [x] Deny-list jadi gate keras, verifikasi Muse selesai, Code pasang
 - [x] Wash per tahun polity_override (data 2026-12-19, bukti geometri di docs/verifikasi-data-wash-still-20261219.md; frame belum dites)
 - [x] Daftar still pengganti 151 shot, 91 tanpa still, per blok selesai Muse
@@ -102,3 +102,11 @@ Perbaikan Sonnet saja, jangan Opus. Tes contact sheet sebelum render video.
 - Satu file satu pemilik, branch terpisah, fetch+rebase sebelum push.
 - Serah terima berisi hash dan item checklist yang bergerak.
 - Contact sheet file sampai ke Skipper, bukan hanya laporan lolos.
+
+## Temuan review Code contact sheet 2026-12-19 (jalur sisa-engine)
+- [x] Panel kosong krem ±40 frame: akar = jenis `card` tak dikenal draw_card; kartu teks generik dari card+caption, tidak menumpuk still/fullscreen
+- [x] Still terdaftar file hilang: cari juga still-blokNN (11 shot ketemu), hilang betulan = gate FAIL engine + preflight still_file ERROR
+- [ ] Tag tumpang tindih/terpotong world map + tepi frame (B7-01, B8-17/24, B9-01, B16-01/17, B17-01, B19-01, B12-03/06, B20-13)
+- [ ] War B8-05..08 peta pucat/kosong (terrain+pasukan terlihat di sheet; vonis Skipper)
+- [ ] B6-04 legend Army shield tanpa shield terlihat
+- [x] Crop fullscreen B19-15: cover crop aspek dijaga + still_focus [0.5,0.55] (sebelumnya pipih 34%); pin/tag TOULOUSE tepi atas belum
