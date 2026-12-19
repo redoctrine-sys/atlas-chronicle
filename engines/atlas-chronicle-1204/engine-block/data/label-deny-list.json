@@ -55,7 +55,13 @@
    "kind": "polity",
    "not_before": 1206.3,
    "status": "terverifikasi",
-   "note": "Mamluk Delhi 1206-1290 (Britannica); sumber: Muse 2026-12-18 (PARALEL-MUSE-20261218.md)"
+   "note": "Mamluk Delhi 1206-1290 (Britannica); sumber: Muse 2026-12-18 (PARALEL-MUSE-20261218.md); label_box jalur sisa-wash 2026-12-19: label Mamluk hanya di India utara (Delhi), bukan Ghazni (B18-02/03)",
+   "label_box": [
+    72,
+    20,
+    88,
+    32
+   ]
   },
   {
    "match": "Lohara Dynasty",
@@ -96,6 +102,13 @@
    "not_after": 1100,
    "status": "terverifikasi",
    "note": "Sama Brythons"
+  },
+  {
+   "match": "Kara-Khitans",
+   "kind": "polity",
+   "not_after": 1218,
+   "status": "terverifikasi",
+   "note": "Qara Khitai hancur 1218, Kuchlug dibunuh Mongol; label sesudah 1218 anakronis (review Code 2026-12-19)"
   }
  ]
 }

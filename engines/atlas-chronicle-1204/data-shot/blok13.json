@@ -830,7 +830,8 @@
     ]
    ],
    "panel": "still",
-   "caption": "Delhi today — temple columns, stone bells"
+   "caption": "Delhi today — temple columns, stone bells",
+   "no_auto_labels": true
   }
  ]
 }

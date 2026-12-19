@@ -74,8 +74,8 @@
    ]
   },
   "from": 1198,
-  "to": 1209.9,
-  "_nota": "Rum tidak sampai pesisir Aegea 1202 (Muse). Kotak = strip barat 29.4E, perkiraan; Cliopatria 1202-1205 menjangkau 27.6E. Muse PARALEL-MUSE-20261218.md bagian 4 (Antalya direbut Rum 1207; Rouen 24 Jun 1204; Kaifeng 1233); mekanisme Code"
+  "to": 1300,
+  "_nota": "Rum tidak sampai pesisir Aegea 1202 (Muse). Kotak = strip barat 29.4E, perkiraan; Cliopatria 1202-1205 menjangkau 27.6E. Muse PARALEL-MUSE-20261218.md bagian 4 (Antalya direbut Rum 1207; Rouen 24 Jun 1204; Kaifeng 1233); mekanisme Code Diperpanjang jalur sisa-wash 2026-12-19: strip lama berhenti 1209.9 sehingga wash Rum Cliopatria kembali menyentuh Aegea (bounds barat 27.6E) di snapshot 1210-1215; Rum tidak mengambil pesisir Aegea pada periode ini."
  },
  {
   "name": "Byzantine Empire",
@@ -3170,5 +3170,152 @@
    "coordinates": []
   },
   "_nota": "Dynasty 1195-1201, Empire mulai 1202 tidak tumpang tindih (review Code); near_year_tol menggambar wash Dynasty di snapshot 1202-1206 menimpa Empire. Wash Dynasty dibuang mulai 1202."
+ },
+ {
+  "name": "Sultanate of Rum",
+  "op": "union",
+  "geometry": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      30.2,
+      36.55
+     ],
+     [
+      31.35,
+      36.55
+     ],
+     [
+      31.35,
+      37.35
+     ],
+     [
+      30.2,
+      37.35
+     ],
+     [
+      30.2,
+      36.55
+     ]
+    ]
+   ]
+  },
+  "from": 1207.17,
+  "to": 1300,
+  "_nota": "Antalya direbut Rum 5 Mar 1207; geometri Cliopatria Rum menyisakan takik kosong di titik Antalya walau sesudah 1207 (simulasi titik 2026-12-19). Kotak kecil pesisir Antalya perkiraan, bukan batas persis."
+ },
+ {
+  "name": "Sultanate of Rum",
+  "op": "union",
+  "geometry": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      34.7,
+      41.85
+     ],
+     [
+      35.65,
+      41.85
+     ],
+     [
+      35.65,
+      42.25
+     ],
+     [
+      34.7,
+      42.25
+     ],
+     [
+      34.7,
+      41.85
+     ]
+    ]
+   ]
+  },
+  "from": 1214.85,
+  "to": 1300,
+  "_nota": "Sinop direbut Rum Nov 1214; titik Sinop kosong di Cliopatria+override (simulasi 2026-12-19). Kotak kecil pesisir Sinop perkiraan, bukan batas persis."
+ },
+ {
+  "name": "Angevin Empire",
+  "op": "subtract",
+  "geometry": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      -2.2,
+      46.4
+     ],
+     [
+      3.2,
+      46.4
+     ],
+     [
+      3.2,
+      50.2
+     ],
+     [
+      -2.2,
+      50.2
+     ],
+     [
+      -2.2,
+      46.4
+     ]
+    ]
+   ]
+  },
+  "from": 1204.48,
+  "to": 1300,
+  "_nota": "John kehilangan Normandia/Anjou/Maine/Touraine ke Philip 1204 (Rouen 24 Jun 1204); geometri Angevin Cliopatria tetap menutup Normandia sehingga wash merah menimpa Prancis di B21-01/03 (simulasi titik Rouen 1215: France+Angevin). Kotak utara Loire perkiraan; Aquitaine/Gascony selatan 46.4 tetap Angevin/England."
+ },
+ {
+  "name": "Kara-Khitans",
+  "op": "intersect",
+  "geometry": {
+   "type": "Polygon",
+   "coordinates": []
+  },
+  "from": 1218.8,
+  "to": 1300,
+  "_nota": "Qara Khitai hancur 1218: Kuchlug dibunuh Mongol, wilayahnya diambil Mongol (B18-16/17/19 label 1219-1221 anakronis, review Code 2026-12-19 terverifikasi fakta)."
+ },
+ {
+  "name": "Empire of Trebizond",
+  "op": "subtract",
+  "geometry": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      32.0,
+      43.5
+     ],
+     [
+      42.0,
+      43.5
+     ],
+     [
+      42.0,
+      46.0
+     ],
+     [
+      32.0,
+      46.0
+     ],
+     [
+      32.0,
+      43.5
+     ]
+    ]
+   ]
+  },
+  "from": 1204.3,
+  "to": 1300,
+  "_nota": "Potong klaim Krimea/Perateia (bounds Cliopatria lat s.d. 44.78) dari wash Trebizond; pesisir selatan Laut Hitam s.d. Sinop dipertahankan (Sinop baru direbut Rum dari Trebizond 1214), jadi wash pesisir panjang 1204-1213 historis, bukan dikecilkan ke kota saja."
  }
 ]

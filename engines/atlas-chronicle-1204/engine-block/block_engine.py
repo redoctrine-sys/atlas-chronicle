@@ -597,7 +597,7 @@ for si,s in enumerate(SHOTS):
             _avoid.append((_cxw+(_cb[0]-14-MW/2.0)*_sc,_cyw+(0-MH/2.0)*_sc,_cxw+(_cb[2]+14-MW/2.0)*_sc,_cyw+(_cb[3]+8-MH/2.0)*_sc))
         _w0=_info.build_washes(_v,clio_dicts_for(shot_year(si),shot_year_dec(si)))
         _auto=[]; _auto_src=[]
-        for _w in sorted(_w0,key=lambda w:-w['geom'].area):
+        for _w in ([] if s.get('no_auto_labels') else sorted(_w0,key=lambda w:-w['geom'].area)):   # shot 'today'/modern (B13-15): no medieval polity labels on a present-day frame
             if len(_auto)>=10: break
             _t=short_name(_w['name'])
             if _t in _pins or SHORT.get(_w['name'],'x') is None or _w['name'] in _NOLBL: continue

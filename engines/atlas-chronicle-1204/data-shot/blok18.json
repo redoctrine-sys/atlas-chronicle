@@ -556,7 +556,8 @@
    "legend": [
     "Arrow = caravan route"
    ],
-   "movement": true
+   "movement": true,
+   "year_dec": 1218.5
   },
   {
    "kode": "B18-14",
@@ -583,7 +584,8 @@
     ]
    ],
    "panel": "still",
-   "caption": "Otrar, 1218 — the merchants seized and killed"
+   "caption": "Otrar, 1218 — the merchants seized and killed",
+   "year_dec": 1218.5
   },
   {
    "kode": "B18-15",
@@ -611,7 +613,8 @@
     ]
    ],
    "panel": "still",
-   "caption": "1218 — one envoy killed, two sent back shaved"
+   "caption": "1218 — one envoy killed, two sent back shaved",
+   "year_dec": 1218.5
   },
   {
    "kode": "B18-16",
@@ -690,7 +693,8 @@
      "sun"
     ]
    ],
-   "movement": true
+   "movement": true,
+   "year_dec": 1219.5
   },
   {
    "kode": "B18-17",
@@ -754,7 +758,8 @@
     66.95,
     39.65
    ],
-   "movement": true
+   "movement": true,
+   "year_dec": 1220.5
   },
   {
    "kode": "B18-18",
@@ -824,7 +829,8 @@
     ]
    ],
    "catatan": "belum pasti: pulau Abaskun di Teluk Gorgan perkiraan koordinat; trase pelarian via Merv–Nishapur–Ray–Qazvin skematis",
-   "movement": true
+   "movement": true,
+   "year_dec": 1220.5
   },
   {
    "kode": "B18-19",
@@ -867,7 +873,8 @@
    "siege_at": [
     59.16,
     42.32
-   ]
+   ],
+   "year_dec": 1221.5
   }
  ]
 }
