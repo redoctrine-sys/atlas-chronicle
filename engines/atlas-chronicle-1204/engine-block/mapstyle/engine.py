@@ -42,11 +42,12 @@ def fetch_tile(z, x, y):
     p = os.path.join(TILES, str(z), str(x), f'{y}.png')
     if os.path.exists(p) and os.path.getsize(p) > 0 and open(p,'rb').read(8) == b'\x89PNG\r\n\x1a\n': return p  # tile korup diunduh ulang
     os.makedirs(os.path.dirname(p), exist_ok=True)
-    for k in range(4):
+    for k in range(12):
         try:
             data = urllib.request.urlopen(urllib.request.Request(TILE_URL.format(z=z, x=x, y=y), headers={'User-Agent': 'atlas-engine-tile-fetch'}), timeout=30).read()
             open(p, 'wb').write(data); return p
-        except Exception: pass
+        except Exception:
+            import time; time.sleep(2+k)
     raise RuntimeError(f'tile {z}/{x}/{y} not available')
 def load_mosaic(z, x0, x1, y0, y1):
     from concurrent.futures import ThreadPoolExecutor
