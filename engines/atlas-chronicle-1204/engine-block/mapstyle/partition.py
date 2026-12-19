@@ -42,20 +42,31 @@ def edge_lines(v, wash, active, tol=2e-3, smooth=True):
 BG_FIXED = {'Holy Roman Empire': (176, 138, 72)}
 BG_PALETTE = [(110, 140, 70), (160, 100, 140), (190, 150, 70), (80, 150, 90), (180, 110, 80), (140, 120, 90), (130, 130, 60), (150, 90, 110)]
 NOT_VASSAL = {'Kingdom of Arles'}   # Cliopatria lists Arles under France; historically imperial (HRE) -> treated as a background realm
-def recolor_background(wash, active, min_dist=120, fixed=None, palette=None, not_vassal=None):
-    """Event realms keep their colour. Vassals of an event party (same lord) keep the lord's colour family (flag vassal_event -> lower opacity).
-    Every other realm: one colour per lord from BG_PALETTE, >= min_dist (RGB) from every event colour."""
+def recolor_background(wash, active, min_dist=60, fixed=None, palette=None, not_vassal=None):
+    """One colour per entity, every shot/block (review Code sheet v2 G4, 2026-12-19):
+    a background realm KEEPS its own palette colour (info.pal) at lower density;
+    density, not hue, separates it from the event realms. The old rotation through
+    BG_PALETTE by sorted-lord order repainted England/Western Xia/Great Jin/Rum a
+    different colour whenever the visible lord set or the active set changed.
+    Only a real collision (own colour within min_dist RGB of an event colour) is
+    repainted, deterministically by lord name, so the substitute is stable too.
+    Vassals of an event party keep the lord's colour family (vassal_event)."""
     fixed = fixed or BG_FIXED; palette = palette or BG_PALETTE; not_vassal = NOT_VASSAL if not_vassal is None else not_vassal
     act_cols = [tuple(w['color']) for w in wash if w['name'] in active]
     event_lords = {w['lord'] for w in wash if w['name'] in active}
     dist = lambda a, b: sum((x - y) ** 2 for x, y in zip(a, b)) ** 0.5
-    ok = [c for c in palette if all(dist(c, a) >= min_dist for a in act_cols)] or list(palette)
+    import zlib
     by_lord = {}
     for w in sorted(wash, key=lambda w: w['lord']):
         if w['name'] in active: continue
         if w['lord'] in event_lords and w['name'] not in not_vassal and w['name'] not in fixed: w['vassal_event'] = True; continue
         if w['name'] in fixed: w['color'] = fixed[w['name']]; continue
-        if w['lord'] not in by_lord: by_lord[w['lord']] = ok[len(by_lord) % len(ok)]
+        if all(dist(tuple(w['color']), a) >= min_dist for a in act_cols): continue   # own entity colour, no collision
+        if w['lord'] not in by_lord:
+            start = zlib.crc32(w['lord'].lower().encode('utf8')) % len(palette)
+            by_lord[w['lord']] = next((palette[(start + i) % len(palette)] for i in range(len(palette))
+                                       if all(dist(palette[(start + i) % len(palette)], a) >= min_dist for a in act_cols)),
+                                      tuple(w['color']))
         w['color'] = by_lord[w['lord']]
     return wash
 

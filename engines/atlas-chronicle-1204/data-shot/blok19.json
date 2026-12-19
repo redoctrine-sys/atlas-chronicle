@@ -16,7 +16,7 @@
    "grey": [],
    "pins": [
     [
-     "SPAIN",
+     "IBERIA",
      -3.7,
      40.4,
      [
@@ -828,13 +828,6 @@
       "lat": 43.46,
       "dx_km": 1.5,
       "dy_km": 0.8
-     },
-     {
-      "text": "Toulouse road",
-      "lon": 1.42,
-      "lat": 43.56,
-      "dx_km": 1.5,
-      "dy_km": 1.0
      }
     ],
     "contact": {

@@ -250,4 +250,5 @@ def card_lines(kind, caption):
         return kind, (caption if caption and caption.lower() not in kind.lower() else '')
     if caption:
         return caption, ''
-    return kind.replace('-', ' ').replace('_', ' ').strip().title(), ''
+    s = kind.replace('-', ' ').replace('_', ' ').strip()
+    return (s[:1].upper() + s[1:].lower()) if s else '', ''   # sentence case, not Title Case (G6: 'Price Of Peace'); explicit caption in data wins and carries proper names/apostrophes

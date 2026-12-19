@@ -304,7 +304,8 @@
    ],
    "card": "yellow-river-flood",
    "catatan": "belum pasti: titik jebol Sungai Kuning 1194 dan luas genangan perkiraan di aliran bawah",
-   "grey": []
+   "grey": [],
+   "caption": "Yellow River flood"
   },
   {
    "kode": "B15-08",
@@ -631,7 +632,8 @@
     ]
    ],
    "card": "price-of-peace",
-   "grey": []
+   "grey": [],
+   "caption": "The price of peace"
   },
   {
    "kode": "B15-14",
@@ -736,7 +738,8 @@
     ]
    ],
    "card": "court-kills-again",
-   "grey": []
+   "grey": [],
+   "caption": "The court kills again"
   },
   {
    "kode": "B15-16",
@@ -813,7 +816,8 @@
     ]
    ],
    "card": "senior-uncle",
-   "grey": []
+   "grey": [],
+   "caption": "The senior uncle"
   },
   {
    "kode": "B15-18",

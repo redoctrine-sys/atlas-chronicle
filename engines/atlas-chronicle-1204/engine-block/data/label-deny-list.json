@@ -109,6 +109,18 @@
    "not_after": 1218,
    "status": "terverifikasi",
    "note": "Qara Khitai hancur 1218, Kuchlug dibunuh Mongol; label sesudah 1218 anakronis (review Code 2026-12-19)"
+  },
+  {
+   "match": "Kingdom of England",
+   "kind": "polity",
+   "label_box": [
+    -6,
+    49.5,
+    2,
+    56
+   ],
+   "status": "kode-geometri",
+   "note": "Label ENGLAND hanya di pulau Inggris; geometri England Cliopatria 1210-1215 juga memuat Aquitaine/Gascony sehingga label jatuh melengkung di atas Aquitaine (B19-09/10/11/15/17, B21-05, review Code sheet v2 G7). Wash tidak diubah. Keputusan teknis menunggu vonis Skipper."
   }
  ]
 }

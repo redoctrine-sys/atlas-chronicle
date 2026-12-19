@@ -28,7 +28,7 @@ def render_tactical(v, clio, active, labels=(), cities=(), grey=(), auto_labels=
     if tidy: from partition import recolor_background; recolor_background(wash, active)   # background realms: own hues, never an event party's
     for w in wash:
         w['dens'] = 0.55 if w['name'] in active else ((VASSAL_DENS if w.get('vassal_event') else BG_DENS) if tidy else 0.20)      # same wash rule as region (Ridho 2026-12-15)
-        if w['name'] in grey: w['color'] = (120, 118, 112)
+        if w['name'] in grey: w['color'] = (120, 118, 112); w['dens'] = 0.26   # grey = faded but VISIBLE wash (region BG dens 0 made grey realms vanish, B17-17; act+grey capped, B13-10)
     img, land, rel, fac = render_base(v, seeds or SEEDS_DEFAULT, wash, gain=CAL['gain'], palette='beige', dL=CAL['dL'], cs=CAL['cs'], tint=0.4, sea=(241, 236, 225))
     if tidy:   # each border segment once: active solid (dark tone of the polity), others dashed sepia
         from partition import edge_lines
@@ -60,14 +60,15 @@ def render_tactical(v, clio, active, labels=(), cities=(), grey=(), auto_labels=
     keep = np.zeros((H, W), np.uint8); boxes = {}
     def kb(name, b, m=4 * S):
         cv2.rectangle(keep, (int(b[0] - m), int(b[1] - m)), (int(b[2] + m), int(b[3] + m)), 1, -1); boxes[name] = b
-    placed = []; dropped = []
+    placed = []; dropped = []; _seen_txt = set()
     for t, x, y, sz, tr in items:
+        if t.replace(chr(10), ' ').strip().upper() in _seen_txt: dropped.append((t.replace(chr(10), ' '), 'duplicate label')); continue   # G5 dedup: one realm, one label
         if not (40 < x < W - 40 and 30 < y < H - 30): dropped.append((t.replace(chr(10), ' '), 'outside frame')); continue
         f = font(sz * S, bold=True); ls_ = t.split('\n'); wd_ = max(text_w(f, ln, tr * S) for ln in ls_); ht_ = sz * S * 1.12 * len(ls_)
         b = (x - wd_ / 2, y - ht_ / 2, x + wd_ / 2, y + ht_ / 2)
         if any(not (b[2] + 6 * S <= q[0] or q[2] + 6 * S <= b[0] or b[3] + 4 * S <= q[1] or q[3] + 4 * S <= b[1]) for q in [p[1] for p in placed] + list(avoid)):
             dropped.append((t.replace(chr(10), ' '), 'avoid zone' if any(not (b[2] + 6 * S <= q[0] or q[2] + 6 * S <= b[0] or b[3] + 4 * S <= q[1] or q[3] + 4 * S <= b[1]) for q in avoid) else 'overlaps label')); continue
-        placed.append(((t, x, y, sz, tr), b)); kb(t.replace('\n', ' '), b)
+        placed.append(((t, x, y, sz, tr), b)); _seen_txt.add(t.replace(chr(10), ' ').strip().upper()); kb(t.replace('\n', ' '), b)
     city_geo = []
     _vis = inside if inside else (0, 0, W, H)   # visible window: name cut by the frame edge flips left of its dot, or is not drawn (2026-12-19)
     for n, lo, la, kind in cities:
