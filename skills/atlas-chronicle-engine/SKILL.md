@@ -87,7 +87,7 @@ Commit repo yang dipakai, hasil tiga tahap (PASS/FAIL + baris yang gagal), waktu
 ## Update 2026-12-18 malam (Muse ambil alih engine)
 - Contact sheet full per 6 detik dikerjakan Muse, bukan Code.
 - Still selingan 26 terpasang di engine-block/still-selingan + rujukan fullscreen_still di data-shot; still panel/cadangan/B21-07 di engine-block/still-baru-20261218.
-- Deny-list label anakronis = gate keras: preflight --strict gagal bila label deny tampil (termasuk Khwarezmid Dynasty duplikat, Brythons, Byzantine sesudah Apr 1204).
+- Deny-list: entri terverifikasi disembunyikan engine; preflight --strict gagal hanya untuk entri belum terverifikasi yang tampil. Khwarezmid Dynasty sah 1195-1201, Empire 1202-1222.
 - Cek masa/anti-anakronisme dan still non-grafis tanpa darah wajib tiap still (lihat story-and-shots).
 
-- Tile DEM tidak tersedia: engine memakai tile kosong elevasi 0 + WARN, tidak menggagalkan blok.
+- Tile DEM tidak tersedia: tidak di-cache, mosaic diisi median tetangga valid + WARN, tidak menggagalkan blok.

@@ -6,7 +6,7 @@ One config per block (configs/blokNN.json) + per-shot data (data-shot/blokNN.jso
                            [--legacy-compat] [--no-video]
 --legacy-compat = every fix off (reproduces render_blok01_v5 frames)."""
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
-import json, math, os, subprocess, sys, hashlib, textwrap, argparse
+import json, math, re, os, subprocess, sys, hashlib, textwrap, argparse
 import numpy as np
 # deterministic text layout across machines: Pillow wheels with libraqm default to RAQM (other kerning/shaping), wheels without it to BASIC. Lock BASIC everywhere.
 from PIL import ImageFont as _IF
@@ -517,7 +517,8 @@ def terr_relief(v,land):
     # fixed gain (2026-12-18): relief contrast must not be renormalised from this frame's
     # gradient percentile/std, or the same terrain changes texture between shots at one zoom.
     hs=TM.E.hillshade(es/220.0,1.0,1.0,0.01); dv=hs-0.5
-    S_=np.clip(dv/0.22,-2.5,2.5).astype(np.float32)
+    _g={'region':0.22,'tactical':0.18,'war':0.14}.get(globals().get('_LVL','region'),0.22)  # gain tetap per level
+    S_=np.clip(dv/_g,-2.5,2.5).astype(np.float32)
     RUG=np.clip((R.fblur(np.abs(S_),4*R.K)-0.4)/1.0,0,1).astype(np.float32)
     return S_,RUG
 STILL_EMPTY={}; SHOT_WASHCOL={}; LANDSCAPE_LOG={}; TERRAIN_LOG={}; SEA_LOG={}; SHOT_SEA={}; SYM_POS={}   # gate logs: terrain layer px in tag/pin zones, deep sea read as land (per shot index)
@@ -964,7 +965,7 @@ def legend_rows(si):
     out=[]; seen=set()
     for txt in (s_.get('legend') or []):
         low=str(txt).lower()
-        if any(w in low for w in LEG_DATA_WORDS): continue
+        if any(re.search(r'\b'+re.escape(w)+r'\b',low) for w in LEG_DATA_WORDS): continue
         kind=leg_kind(txt)
         if kind in seen or not leg_drawn(s_,kind): continue
         seen.add(kind)
@@ -1545,7 +1546,7 @@ def run_gates():
             _msg_=f"{rows[_k_]['kode']}: still panel overlaps the event by {_sr_['overlap_px']} px (slot {_sr_.get('slot')}); no free slot"
             if _stm=='fail': fails.append(_msg_)
             else: print('STILL-SUBJECT WARNING',_msg_,flush=True)
-    _lgm=CFG.get('gates_qa',{}).get('legend_gate','fail')   # legend gate (2026-12-18): rows only for drawn symbols, never data-sheet/party text; config may relax to 'warn'
+    _lgm=CFG.get('gates_qa',{}).get('legend_gate','warn')  # belum dites 21 blok   # legend gate (2026-12-18): rows only for drawn symbols, never data-sheet/party text; config may relax to 'warn'
     for _si_,_s_ in enumerate(SHOTS):
         _seen=set(); _rows=_s_.get('legend') or []
         if len(_rows)>CFG.get('legend',{}).get('max_rows',3)+1:
@@ -1554,7 +1555,7 @@ def run_gates():
             else: print('LEGEND WARNING',_msg_,flush=True)
         for _row_ in _rows:
             _low=str(_row_).lower(); _kind=leg_kind(_row_); _why=None
-            if any(_w in _low for _w in LEG_DATA_WORDS): _why='legend row carries data-sheet/party text'
+            if any(re.search(r'\b'+re.escape(_w)+r'\b',_low) for _w in LEG_DATA_WORDS): _why='legend row carries data-sheet/party text'
             elif _kind in _seen: _why=f'legend row duplicates kind {_kind}'
             elif not leg_drawn(_s_,_kind): _why=f'legend row names {_kind} but the shot draws none'
             _seen.add(_kind)

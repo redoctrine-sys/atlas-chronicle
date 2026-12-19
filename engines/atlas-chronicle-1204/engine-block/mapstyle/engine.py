@@ -48,11 +48,9 @@ def fetch_tile(z, x, y):
             open(p, 'wb').write(data); return p
         except Exception:
             import time; time.sleep(2+k)
-    # fallback: tile kosong (elevasi 0) tidak boleh menggagalkan seluruh blok (Skipper 2026-12-19)
-    print(f'WARN tile {z}/{x}/{y} tidak tersedia, pakai tile kosong elevasi 0')
-    import numpy as _np
-    _im=_np.zeros((256,256,3),_np.uint8); _im[...,2]=128
-    cv2.imwrite(p,_im); return p
+    # fallback: JANGAN cache tile kosong (korup permanen + darat jadi laut); mosaic mengisi dari tetangga
+    print(f'WARN tile {z}/{x}/{y} tidak tersedia, diisi dari tetangga, tidak di-cache')
+    return None
 def load_mosaic(z, x0, x1, y0, y1):
     from concurrent.futures import ThreadPoolExecutor
     nx, ny = x1 - x0 + 1, y1 - y0 + 1
@@ -61,10 +59,14 @@ def load_mosaic(z, x0, x1, y0, y1):
     with ThreadPoolExecutor(8) as ex: list(ex.map(lambda t: fetch_tile(z, t[0] % n, t[1]), [(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)]))
     for x in range(x0, x1 + 1):
         for y in range(y0, y1 + 1):
-            im = cv2.imread(os.path.join(TILES, str(z), str(x % n), f'{y}.png'), cv2.IMREAD_COLOR)
-            if im is None: os.remove(os.path.join(TILES, str(z), str(x % n), f'{y}.png')); fetch_tile(z, x % n, y); im = cv2.imread(os.path.join(TILES, str(z), str(x % n), f'{y}.png'), cv2.IMREAD_COLOR)
+            _tp=os.path.join(TILES, str(z), str(x % n), f'{y}.png')
+            im = cv2.imread(_tp, cv2.IMREAD_COLOR) if os.path.exists(_tp) else None
+            if im is None:
+                m[(y - y0) * 256:(y - y0 + 1) * 256, (x - x0) * 256:(x - x0 + 1) * 256] = np.nan; continue
             r, g, b = im[..., 2].astype(np.float32), im[..., 1].astype(np.float32), im[..., 0].astype(np.float32)
             m[(y - y0) * 256:(y - y0 + 1) * 256, (x - x0) * 256:(x - x0 + 1) * 256] = r * 256 + g + b / 256 - 32768
+    if np.isnan(m).any():  # isi tile hilang dari rata-rata tetangga valid (bukan elevasi 0)
+        _v=m[~np.isnan(m)]; m[np.isnan(m)] = float(np.median(_v)) if len(_v) else 0.0
     return m
 
 DEEP_M = 20.0; DEPRESSION_M = 200.0   # QA: water deeper than DEEP_M must never be land; a basin whose floor stays above -DEPRESSION_M and that does not reach the frame edge is a land depression (Qattara -133, Danakil, Turpan), not sea

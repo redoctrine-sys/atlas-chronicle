@@ -83,7 +83,7 @@ _STEPS = (0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1.0, 2.0, 5.0)
 
 def _quant_step(raw):
     """snap a spacing to a fixed geographic step, so shots at the same zoom share the exact same grid"""
-    return min(_STEPS, key=lambda s: abs(math.log(max(raw, 1e-9) / s)))
+    return raw  # gaya terkunci: densitas persis, tanpa snap grid (review Code 2026-12-19)
 
 
 def _grid(v, Wd, Hd, sp_px):
