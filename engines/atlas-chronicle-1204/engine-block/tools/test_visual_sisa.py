@@ -189,6 +189,30 @@ class LegendGate(unittest.TestCase):
         s = {'pins': [[1, 2]], 'legend': ['City pin = named place']}
         self.assertEqual(VG.legend_violations(s, 3, 'tactical'), [])
 
+    def test_cog_and_siege_are_own_kinds(self):
+        # review v2 G8: unknown text fell back to 'wash' -- B8-05 cog and
+        # B16-10 siege rendered as a purple "Realm colour" swatch
+        self.assertEqual(VG.leg_kind('Cog = Venetian fleet carrying crusaders'), 'cog')
+        self.assertEqual(VG.leg_kind('Siege marker = city under attack'), 'siege')
+        self.assertIsNone(VG.leg_kind('Banana = yellow'))
+        s = {'cogs': True, 'legend': ['Cog = Venetian fleet carrying crusaders']}
+        self.assertEqual(VG.legend_violations(s, 3, 'war'), [])
+        s = {'siege': True, 'legend': ['Siege marker = city under attack']}
+        self.assertEqual(VG.legend_violations(s, 3, 'tactical'), [])
+
+    def test_wash_row_on_war_is_stale(self):
+        # war maps draw no realm wash (war_v18 dens=0)
+        v = VG.legend_violations({'legend': ['Territory wash = ruler']}, 3, 'war')
+        self.assertEqual([s for s, _ in v], ['fail'])
+        self.assertFalse(VG.leg_drawn({}, 'wash', 'war'))
+        self.assertTrue(VG.leg_drawn({'act':['X']}, 'wash', 'tactical'))
+        self.assertFalse(VG.leg_drawn({'act':[]}, 'wash', 'region'))  # B13-15 TODAY
+        self.assertTrue(VG.leg_drawn({'act':['X']}, 'event_wash', 'region'))
+
+    def test_unknown_legend_text_fails(self):
+        v = VG.legend_violations({'legend': ['Banana = yellow']}, 3, 'region')
+        self.assertEqual([s for s, _ in v], ['fail'])
+
 
 class PlaceTag(unittest.TestCase):
     """Tag pin world map: sisi data dihormati, tidak tumpang tindih,
@@ -257,6 +281,32 @@ class CardLines(unittest.TestCase):
     def test_slug_without_caption_humanised(self):
         h, s = VG.card_lines('yellow-river-flood', None)
         self.assertEqual(h, 'Yellow River Flood')
+
+
+class FadeAndPanel(unittest.TestCase):
+    """Review v2 G1/G2: ghost fade + panel kosong prolog (2026-12-19)."""
+
+    def _src(self, rel):
+        return open(os.path.join(HERE, '..', rel), encoding='utf-8').read()
+
+    def test_panel_and_card_fade_03(self):
+        s = self._src('block_engine.py')
+        self.assertIn("still_in(si) if FIX.get('panel_slots') else 1.2),0.3)", s)
+        self.assertIn('ease_in(lt,0,0.3)', s)          # card
+        self.assertNotIn("else 1.2),0.6)", s)
+
+    def test_tag_fade_short(self):
+        s = self._src('block_engine.py')
+        self.assertIn("ease_in(lt,0,0.2)*(1-ease_in(lt,rows[si]['vo']['durasi_dtk']-0.15,0.15))", s)
+
+    def test_prolog_panel_one_layer(self):
+        s = self._src(os.path.join('..', 'engine-prolog', 'prolog_engine.py'))
+        self.assertIn('Image.blend(_base, frame', s)
+        self.assertNotIn('fr.putalpha(int(255 * pu))', s)
+
+    def test_shield_caption_after_pins(self):
+        s = self._src('block_engine.py')
+        self.assertLess(s.index('paste_fade(frame,lab'), s.index('_shield_caps:'))
 
 
 if __name__ == '__main__':

@@ -350,9 +350,25 @@ def paste_fade(frame,img,x,y,alpha,scale=1.0):
 def ease_in(lt,delay=0.0,dur=0.6):
     return smoother(min(max((lt-delay)/dur,0),1))
 CARD_KINDS=('noships','contract','arrived','debt')   # hand-drawn fact cards; every other card value is a text card (2026-12-19: unknown kinds drew an EMPTY cream panel on ~40 contact-sheet frames)
-def draw_card(frame,kind,prog,caption=''):
+CARD_XY={}
+def card_xy(si):
+    """Fact-card corner that covers no event subject (pins/tags/shields/routes):
+    the fixed left-top card hid shield Uthman B13-07 and tag CONSTANTINOPLE
+    B6-10/15 (review v2 G3B). Original corner wins when it is free."""
+    if si in CARD_XY: return CARD_XY[si]
+    s_=SHOTS[si]; w=470
+    if s_.get('card') in CARD_KINDS: h=300
+    else:
+        _d=ImageDraw.Draw(Image.new('RGBA',(10,10))); _head,_sub=_vg_card_lines(s_.get('card',''),s_.get('caption',''))
+        h=44+38*len(wrap_rail(_d,_head,font(27,True),w-52,4))+(10+28*len(wrap_rail(_d,_sub,font(19),w-52,3)) if _sub else 0)
+    boxes=event_boxes(si)+baked_boxes(si)+[(8,6,215,60)]+([tuple(COMPASS['box'])] if FIX.get('compass') else [])
+    cands=[(28,118),(MW-w-24,118),(28,MH-h-18),(MW-w-24,MH-h-18)]
+    for x,y in cands:
+        if _ov((x-10,y-10,x+w+10,y+h+10),boxes)==0: CARD_XY[si]=(x,y); return x,y
+    CARD_XY[si]=min(cands,key=lambda c:_ov((c[0]-10,c[1]-10,c[0]+w+10,c[1]+h+10),boxes)); return CARD_XY[si]
+def draw_card(frame,kind,prog,caption='',xy=(28,118)):
     d=ImageDraw.Draw(frame,'RGBA')
-    x,y,w,h=28,118,470,300
+    x,y=xy; w,h=470,300
     tx=x+26; ty=y+22
     def T(s,sz,bold=False,col=INK,dy=34):
         nonlocal ty; d.text((tx,ty),s,font=font(sz,bold),fill=col+(255,)); ty+=dy
@@ -910,7 +926,7 @@ def map_crop(si, nl_only=False):
     out = v.crop([int(round(b)) for b in box]).resize((MW, MH), Image.LANCZOS)
     nl = _var(si, nl=True)
     if nl is not None and si == CUR['si'] and si in SLOT_REPORT and si in stills and FIX.get('panel_slots'):
-        S = SLOT_REPORT[si]; a = ease_in(CUR['lt'], still_in(si), 0.6)
+        S = SLOT_REPORT[si]; a = ease_in(CUR['lt'], still_in(si), 0.3)   # names fade under the still in step with the panel fade (G1)
         if a > 0:
             m_ = PNL['mat'] + 8; R_ = (S['x'] - m_, S['y'] - m_, S['x'] + S['w'] + m_, S['y'] + S['h'] + m_)
             hit = [b for b in baked_boxes(si) if b[2] + dx > R_[0] and b[0] + dx < R_[2] and b[3] + dy > R_[1] and b[1] + dy < R_[3]]
@@ -980,17 +996,22 @@ def leg_symbol(d,frame_,x,y,kind,col):
         for k in range(-10,24,4): _td.line([(k,10),(k+10,0)],fill=hc+(255,),width=1)
         _td.rectangle([0,0,16,10],outline=hc+(255,)); frame_.paste(_t,(x,y-5))
     elif kind=='block': d.rectangle([x+1,y-4,x+15,y+4],fill=col+(255,),outline=INK+(255,))
+    elif kind=='cog':   # nave latina silhouette, same shape language as the map fleet symbol
+        d.polygon([(x+1,y+5),(x+15,y+5),(x+12,y+1),(x+4,y+1)],fill=INK+(255,)); d.line([x+8,y+1,x+8,y-6],fill=INK+(255,),width=1); d.polygon([(x+8,y-6),(x+14,y-1),(x+8,y-1)],fill=INK+(255,))
+    elif kind=='siege':   # siege arc + contact X, as drawn on the map
+        d.arc([x+1,y-6,x+15,y+6],start=95,end=265,fill=(150,20,40,255),width=2); d.line([x+9,y-3,x+15,y+3],fill=(200,25,35,255),width=2); d.line([x+15,y-3,x+9,y+3],fill=(200,25,35,255),width=2)
     elif kind=='route':
         rc=tuple(CFG['route_style']['_default']['color'])
         for k in(0,7): d.line([(x+k,y),(x+k+4,y)],fill=rc+(255,),width=2)
         d.polygon([(x+17,y),(x+12,y-4),(x+12,y+4)],fill=rc+(255,))
     else:   # pin: ring + dot
         d.ellipse([x+3,y-6,x+15,y+6],outline=col+(255,),width=2); d.ellipse([x+7,y-2,x+11,y+2],fill=col+(255,))
-LEG_LABELS={'event_wash':'Event realm','vassal':'Its vassals','other_wash':'Other realms','wash':'Realm colour','hatch':'Disputed land','route':'Route','pin':'Event place','block':'Army block','shield':'City shield'}
+LEG_LABELS={'event_wash':'Event realm','vassal':'Its vassals','other_wash':'Other realms','wash':'Realm colour','hatch':'Disputed land','route':'Route','pin':'Event place','block':'Army block','shield':'City shield','cog':'Venetian fleet','siege':'Siege marker'}
 def leg_drawn(s_,kind): return _vg_leg_drawn(s_,kind,shot_level(s_))
 def legend_rows(si):
     """Sanitised legend [(kind,label)]: no data-sheet text (debt/price/party...), only symbols drawn,
-    no duplicate kinds, shield = state (capital) / army, war shots always carry a wash row."""
+    no duplicate kinds, shield = state (capital) / army. War maps draw NO realm wash
+    (war_v18 dens=0), so a war legend never carries a wash row (review v2 G8)."""
     s_=SHOTS[si]
     if s_.get('world'): return []
     out=[]; seen=set()
@@ -999,18 +1020,17 @@ def legend_rows(si):
         from mapstyle import visual_gate as _VG3
         if _VG3.legend_data_word(txt,LEG_DATA_WORDS): continue
         kind=leg_kind(txt)
-        if kind in seen or not leg_drawn(s_,kind): continue
+        if kind is None or kind in seen or not leg_drawn(s_,kind): continue
         seen.add(kind)
         out.append((kind, shield_leg_label(s_['shields']) if (kind=='shield' and s_.get('shields')) else LEG_LABELS.get(kind,txt)))
     if not out and FIX.get('auto_legend') and not s_.get('world'):
-        if TERR: out+=[('event_wash',LEG_LABELS['event_wash']),('vassal',LEG_LABELS['vassal'])]+([] if (shot_level(s_)=='region' and CFG.get('legend',{}).get('symbols',{}).get('region_drops_other_wash')) else [('other_wash',LEG_LABELS['other_wash'])])
+        if TERR and leg_drawn(s_,'wash') and s_.get('act'): out+=[('event_wash',LEG_LABELS['event_wash']),('vassal',LEG_LABELS['vassal'])]+([] if (shot_level(s_)=='region' and CFG.get('legend',{}).get('symbols',{}).get('region_drops_other_wash')) else [('other_wash',LEG_LABELS['other_wash'])])   # no act = no event wash drawn (B13-15 TODAY: legend explained a teal wash that is not on the map)
         if s_.get('shields'): out.append(('shield',shield_leg_label(s_['shields'])))
         elif s_.get('hatch') or s_.get('zara'): out.append(('hatch',LEG_LABELS['hatch']))
         elif s_.get('routes') or s_.get('route'): out.append(('route',LEG_LABELS['route']))
+        elif s_.get('war'): out.append(('block',LEG_LABELS['block']))   # war auto legend explains the army blocks, not a wash that is not drawn
         elif s_.get('pins'): out.append(('pin',LEG_LABELS['pin']))
-        else: out.append(('wash',LEG_LABELS['wash']))
-    if shot_level(s_)=='war' and out and not any(k in('wash','event_wash') for k,_ in out) and leg_drawn(s_,'wash'):
-        out=[('event_wash',LEG_LABELS['event_wash'])]+out   # war legend must explain the wash too
+        elif leg_drawn(s_,'wash'): out.append(('wash',LEG_LABELS['wash']))
     maxr=CFG.get('legend',{}).get('max_rows',3)
     if len(out)>maxr:
         keep=out[:maxr]
@@ -1307,7 +1327,7 @@ for i in _times:
                 if _o is not None:
                     _gx,_gy=screen_xy(_clo+_o[0],_cla+_o[1],cam,shift)
                     if -40<_gx<MW+40 and -40<_gy<MH+20:
-                        paste_fade(frame,_b,int(_gx-_b.width/2),int(_gy-_b.height/2),ease_in(lt,0,0.35),1.0); d=ImageDraw.Draw(frame,'RGBA')
+                        paste_fade(frame,_b,int(_gx-_b.width/2),int(_gy-_b.height/2),ease_in(lt,0,0.2),1.0); d=ImageDraw.Draw(frame,'RGBA')
         if s.get('cogs') and not VSYM['enabled']:
             for k,(lon,lat) in enumerate(_cg):
                 x,y=screen_xy(lon,lat,cam,shift)
@@ -1330,7 +1350,9 @@ for i in _times:
             if lt>5.5:
                 d.ellipse([rx-20,ry-20,rx+20,ry+20],outline=(200,25,35,255),width=6)
                 d.line([rx-14,ry+14,rx+14,ry-14],fill=(200,25,35,255),width=6)
-        # perisai + nama menempel
+        # perisai + nama menempel (caption drawn AFTER pins/tags below: a pin
+        # ring used to cover the caption -- "Otto IV" B20-13, review v2 G3B)
+        _shield_caps=[]
         for _k,(nama,lon,lat,(c1,c2),emb) in enumerate(s.get('shields',[])):
             x,y=screen_xy(lon,lat,cam,shift); _att=nama in s.get('shield_attach',())
             if _att: y+=SHIELD_DY
@@ -1338,11 +1360,11 @@ for i in _times:
                 d=ImageDraw.Draw(frame,'RGBA'); f=(map_font(14,True) if FIX.get('font_unify') else font(12,True)); tw=d.textlength(nama,font=f)
                 _hw=17 if _att else max(17,tw/2+3)   # measured caption width (len*7 underestimated wide names): shield+caption clamped inside the frame
                 x=min(max(x,_hw+4),MW-_hw-4); y=min(max(y,25),MH-(25 if _att else 46))
-                u=ease_in(lt,0.1*_k,0.35)*(1-ease_in(lt,rows[si]['vo']['durasi_dtk']-0.25,0.25)); sh=shield_img(c1,c2,emb)
+                u=ease_in(lt,0.1*_k,0.2)*(1-ease_in(lt,rows[si]['vo']['durasi_dtk']-0.15,0.15)); sh=shield_img(c1,c2,emb)
                 paste_fade(frame,sh,x-17,y-21,u,0.7+0.3*u)
                 d=ImageDraw.Draw(frame,'RGBA')
                 if u>0 and not _att:
-                    d.text((x-tw/2,y+24),nama,font=f,fill=INK+(int(255*u),),stroke_width=3,stroke_fill=PAPER+(int(235*u),))   # rule 25.13: shield caption = plain text + paper halo, no torn plate (plates only for event tags)
+                    _shield_caps.append((x-tw/2,y+24,nama,f,u))   # rule 25.13: shield caption = plain text + paper halo, no torn plate (plates only for event tags)
         # pin + label sobek di samping pin (tidak menutupi lokasi)
         _obst=[]; _placed=[]
         if FIX.get('label_collision'):
@@ -1355,13 +1377,18 @@ for i in _times:
             _pdx,_pdy=pan_off(si,CUR['lt'] if si==CUR['si'] else 1e9)
             _obst += [(b[0]+_pdx,b[1]+_pdy,b[2]+_pdx,b[3]+_pdy) for b in baked_boxes(si)]   # baked polity/city names are obstacles too: a tag must not sit on them (2026-12-19)
             _obst.append((8,6,215,60))   # year badge top-left (B12-03 VENICE tag hid under it)
+            if FIX.get('compass'): _obst.append(tuple(COMPASS['box']))
+            if s.get('card'):
+                _cxy=card_xy(si); _obst.append((_cxy[0]-12,_cxy[1]-12,_cxy[0]+482,_cxy[1]+(312 if s['card'] in CARD_KINDS else 230)))   # fact card drawn after tags: tag must not hide under it (B6-10/15, B13-07, review v2 G3B)
+            if s.get('route_label'):
+                _rlx,_rly=screen_xy(s['route_label']['lon'],s['route_label']['lat'],cam,shift); _rll=label(s['route_label']['text'],tuple(s['route_label']['color'])); _obst.append((_rlx-4,_rly-3,_rlx+_rll.width+4,_rly+_rll.height+3))
             if si in SLOT_REPORT and si in stills and not s.get('fullscreen'):
                 _S=SLOT_REPORT[si]; _obst.append((_S['x']-12,_S['y']-12,_S['x']+_S['w']+12,_S['y']+_S['h']+12))   # still panel drawn after tags: tag must not hide under it (B21-09 NICAEA)
         for nama,lon,lat,col,side in s.get('pins',[]):
             x,y=screen_xy(lon,lat,cam,shift)
             if not (-60<x<MW+60 and -40<y<MH+40): continue
             x=min(max(x,18),MW-18); y=min(max(y,18),MH-18)   # clamp ring+dot inside the frame (tag clamp below follows this centre)
-            u=ease_in(lt,0,0.35)*(1-ease_in(lt,rows[si]['vo']['durasi_dtk']-0.25,0.25)); r=(11+5*math.sin(min(lt*2.6,math.pi)) if lt<1.4 else 11)*(0.7+0.3*u)
+            u=ease_in(lt,0,0.2)*(1-ease_in(lt,rows[si]['vo']['durasi_dtk']-0.15,0.15)); r=(11+5*math.sin(min(lt*2.6,math.pi)) if lt<1.4 else 11)*(0.7+0.3*u)
             d.ellipse([x-r,y-r,x+r,y+r],outline=(255,240,200,int(255*u)),width=3)
             d.ellipse([x-5,y-5,x+5,y+5],fill=col+(int(255*u),),outline=CREAM+(int(255*u),),width=2)
             lab=label(nama,col)
@@ -1373,15 +1400,19 @@ for i in _times:
                     bx=(lx_-4,ly_-3,lx_+lab.width+4,ly_+lab.height+3)
                     return _ov(bx,_obst)>0 or _ov(bx,_placed)>0
                 if _hit(lx,ly):
-                    _best=None
+                    _best=None; _least=None
+                    _cands=[]
                     for _sd in (side,'l' if side=='r' else 'r'):
-                        for _dy in (0,-26,26,-52,52,-78,78,-104,104,-130,130,-156,156):
-                            for _dx in (0,36,-36,72,-72,108,-108):
-                                _lx=int(x+r+12) if _sd=='r' else int(x-r-12-lab.width); _lx=min(max(_lx+_dx,4),MW-lab.width-4); _ly=int(min(max(y-lab.height/2+_dy,4),MH-lab.height-4))
-                                if not _hit(_lx,_ly): _best=(_lx,_ly); break
-                            if _best: break
-                        if _best: break
+                        for _dy in (0,-26,26,-52,52,-78,78,-104,104,-130,130,-156,156,-182,182):
+                            for _dx in (0,36,-36,72,-72,108,-108,144,-144):
+                                _cands.append((abs(_dy)+abs(_dx)+(0 if _sd==side else 30),_sd,_dy,_dx))   # nearest displacement first: a far sideways jump must not beat a small vertical shift (BOULOGNE/HRE tags swapped sides B20-13)
+                    for _cost,_sd,_dy,_dx in sorted(_cands):
+                        _lx=int(x+r+12) if _sd=='r' else int(x-r-12-lab.width); _lx=min(max(_lx+_dx,4),MW-lab.width-4); _ly=int(min(max(y-lab.height/2+_dy,4),MH-lab.height-4))
+                        _bx=(_lx-4,_ly-3,_lx+lab.width+4,_ly+lab.height+3); _ovv=_ov(_bx,_obst)+_ov(_bx,_placed)
+                        if _least is None or _ovv<_least[0]: _least=(_ovv,_lx,_ly)
+                        if not _hit(_lx,_ly): _best=(_lx,_ly); break
                     if _best: lx,ly=_best; _moved=True
+                    elif _least: lx,ly=_least[1],_least[2]; _moved=True   # no free spot: least overlap wins, never the original spot under the panel (BOUVINES B20-16)
                 _placed.append((lx-4,ly-3,lx+lab.width+4,ly+lab.height+3))
             if u>0.9:
                 _cx_=min(max(x,lx),lx+lab.width); _cy_=min(max(y,ly),ly+lab.height)
@@ -1421,6 +1452,8 @@ for i in _times:
                 if _bx: paste_fade(frame,_b,_bx[0],_bx[1],u,0.85+0.15*u); _placed.append((_bx[0]-3,_bx[1]-3,_bx[0]+_b.width+3,_bx[1]+_b.height+3))
                 SYM_LOG.setdefault(si,{})[nama]=('ok' if _bx else 'no_water_spot')
             paste_fade(frame,lab,lx,ly,u,0.85+0.15*u); d=ImageDraw.Draw(frame,'RGBA')
+        for _cx,_cy,_nm,_f,_u in _shield_caps:   # captions on top of pin rings/tags, halo keeps them readable (Otto IV)
+            d.text((_cx,_cy),_nm,font=_f,fill=INK+(int(255*_u),),stroke_width=3,stroke_fill=PAPER+(int(235*_u),))
     # panel still / kartu fakta
     _fsd=float(s.get('fullscreen_dur') or 0); _fs0=float(s.get('fullscreen_start') or 0); _shd=rows[si]['vo']['durasi_dtk']   # selingan (Skipper 2026-12-18): still fullscreen replaces the map only in [start, start+dur] of the shot
     _fs_on=bool(_fsd) and _fs0<=lt<=_fs0+_fsd
@@ -1444,7 +1477,7 @@ for i in _times:
             _foc=tuple(s.get('still_focus') or (0.5,0.5))   # cover crop (2026-12-19): aspect kept, focus picks the window (B19-15 portrait-ish still was squashed 34%)
             PANEL_CACHE[key]=im.crop(_vg_cover_crop_box(im.width,im.height,pw,ph,_foc,sc)).resize((pw,ph),Image.BILINEAR)
         crop=PANEL_CACHE[key].copy()
-        fade=ease_in(lt,0.3 if s.get('fullscreen') else (still_in(si) if FIX.get('panel_slots') else 1.2),0.6)
+        fade=ease_in(lt,0.3 if s.get('fullscreen') else (still_in(si) if FIX.get('panel_slots') else 1.2),0.3)   # 0.3 s like the locked selingan fade: a 0.6 s panel fade left a translucent ghost rectangle on sampled frames (G1 B6-13/B7-10/B18-11/18)
         if _fsd:   # selingan: 0.3 s fade in (not for a transition at 0.0: the still is already up), 0.3 s fade out unless it ends with the shot (punch at the end: next shot opens on its map)
             fade=1.0 if _fs0<0.05 and lt<0.3 else ease_in(lt,_fs0,0.3)
             if _fs0+_fsd<_shd-0.05: fade=min(fade,1-ease_in(lt,_fs0+_fsd-0.3,0.3))
@@ -1466,10 +1499,10 @@ for i in _times:
             _vis_img=True if _bs is None else (sum(abs(a_-b_) for a_,b_ in zip(frame.getpixel((_cx_,_cy_)),_bs.getpixel((_cx_,_cy_))))>2 or fade<0.1)
             if not _vis_img: STILL_EMPTY[si]=STILL_EMPTY.get(si,0)+1
     if s.get('card') and not (si in stills and (_fs_on or not _fsd)):   # fact card never stacks on a still panel/fullscreen (caption already carries the text); a shot whose still file is missing still gets its card
-        _cf=frame.copy(); draw_card(_cf,s['card'],smoother(min(max((lt-0.5)/2.2,0),1)),s.get('caption',''))
-        frame.paste(Image.blend(frame,_cf,ease_in(lt,0,0.6)),(0,0)); d=ImageDraw.Draw(frame,'RGBA')
+        _cf=frame.copy(); draw_card(_cf,s['card'],smoother(min(max((lt-0.5)/2.2,0),1)),s.get('caption',''),card_xy(si))
+        frame.paste(Image.blend(frame,_cf,ease_in(lt,0,0.3)),(0,0))   # card fade 0.3 s, same ghost reason (G1 B20-10/B6-09); d=ImageDraw.Draw(frame,'RGBA')
     # legenda maks 3, hanya shot kemunculan simbol
-    _leg_rows=legend_rows(si) if (s.get('legend') or (FIX.get('auto_legend') and 1.0<=lt<=6.4)) else []
+    _leg_rows=legend_rows(si) if ((s.get('legend') or (FIX.get('auto_legend') and 1.0<=lt<=6.4)) and not _fs_on and not s.get('fullscreen')) else []   # no legend while a fullscreen still covers the map: it would explain symbols nobody can see (B13-01 selingan, swatch sampled from the still)
     if _leg_rows and not FIX.get('legend_in_rail'):
         lx,ly=(700 if (si in stills and not _fsd) else 18),MH-24-26*len(_leg_rows)
         d=torn_rect(frame,lx-6,ly-6,306,MH-14-(ly-6))
@@ -1508,8 +1541,11 @@ for i in _times:
                     for _n_,_c_,_pp_ in SHOT_WASHCOL.get(si,[]):
                         if _n_ in set(s.get('grey',())) or _n_ in VASAL: continue
                         _sx_,_sy_=screen_xy(_pp_[0],_pp_[1],cam,shift)
+                        if _wc is None: _wc=tuple(_c_)   # stored wash colour as fallback: never the pin colour (B8-05 purple swatch)
                         if 6<_sx_<MW-6 and 6<_sy_<MH-6:
-                            _px_=np.asarray(frame.convert('RGB').crop((int(_sx_)-3,int(_sy_)-3,int(_sx_)+4,int(_sy_)+4))).reshape(-1,3); _wc=tuple(int(min(255,max(0,(v_-246*0.45 if i_==0 else v_-239*0.45 if i_==1 else v_-222*0.45)/0.55))) for i_,v_ in enumerate(np.median(_px_,0))); break   # leg_symbol re-mixes with paper at 0.55: undo it so the swatch equals the seen colour
+                            _px_=np.asarray(frame.convert('RGB').crop((int(_sx_)-3,int(_sy_)-3,int(_sx_)+4,int(_sy_)+4))).reshape(-1,3); _med=np.median(_px_,0)
+                            if min(_med)<232: _wc=tuple(int(min(255,max(0,(v_-246*0.45 if i_==0 else v_-239*0.45 if i_==1 else v_-222*0.45)/0.55))) for i_,v_ in enumerate(_med))   # leg_symbol re-mixes with paper at 0.55: undo it so the swatch equals the seen colour; a paper/sea sample (B15-03 white swatch) keeps the stored wash colour
+                            break
                 leg_symbol(d,frame,MW+10,ly0+6+k*LG.get('row_px',17)+7,_kd,_wc or _ecol);   # wash swatch = colour of the first active realm drawn (B11-01: the swatch was the first pin's red while the wash was green)
                 _tx=MW+10+_sy.get('sym_w_px',22)   # label already canonical from legend_rows (never 'Party shield' / data-sheet text)
             else: _tx=MW+10

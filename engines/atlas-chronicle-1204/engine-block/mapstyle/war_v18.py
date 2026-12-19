@@ -33,7 +33,7 @@ def render_war(v, clio, war, seeds=None, avoid=(), grey=(), inside=None):
     P = lambda lo, la: tuple(float(a) for a in v.proj(lo, la))
     kmpx = 1000.0 / v.mpp                                   # working px per km
     site = war.get('site'); gx, gy = P(site['lon'], site['lat']) if site else (W / 2.0, H / 2.0)   # no site = terrain-only war shot (pins/shields come from the engine)
-    RB = dict(gain=CAL['gain'], palette='beige', dL=CAL['dL'], cs=CAL['cs'], tint=0.4, sea=(241, 236, 225))
+    RB = dict(gain=CAL['gain'], palette='beige', dL=CAL['dL'], cs=CAL['cs'], tint=0.4, sea=(241, 236, 225), coast_alpha=1.0, contour=25, contour_alpha=0.22)   # flat coastal war shots (B8-05..10 Constantinople) read almost blank cream: full-strength coast line + faint 25 m contours give the land texture without changing the locked palette/glyphs (review v2 G8)
     seeds = seeds or [(-1.5, 50.2), (0.0, 50.2), (-3.0, 49.0), (-2, 48.6)]
     img, land, rel, fac = render_base(v, seeds, None, **RB)   # pass 1: land mask for symbol placement
     # ---- rivers (named, valley-snapped)
@@ -54,7 +54,7 @@ def render_war(v, clio, war, seeds=None, avoid=(), grey=(), inside=None):
     hab = es - ndi.minimum_filter(es, size=int(70 * S))
     rdist = cv2.distanceTransform((~rmask).astype(np.uint8), cv2.DIST_L2, 5)
     mead = ((hab < 5) & (tan < 0.05) & (rdist < F(55)) & land).astype(np.float32); mead = cv2.GaussianBlur(mead, (0, 0), F(5))
-    def apply_mead(im): return im * (1 - 0.42 * mead[..., None]) + np.array([176, 192, 130], np.float32) * 0.42 * mead[..., None]
+    def apply_mead(im): return im * (1 - 0.5 * mead[..., None]) + np.array([168, 186, 122], np.float32) * 0.5 * mead[..., None]   # meadow a touch deeper (G8 pale war)
     # ---- layout from data
     dark = lambda c: tuple(int(x * 0.5) for x in c)
     sides = {k: (tuple(s['fill']), tuple(s['edge'])) for k, s in war.get('sides', {}).items()}

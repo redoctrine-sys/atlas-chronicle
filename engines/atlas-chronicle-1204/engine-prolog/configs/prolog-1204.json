@@ -1010,7 +1010,7 @@
    "out_overrides": {
     "3": 11.0
    },
-   "fade": 0.6,
+   "fade": 0.3,
    "kenburns": [
     1.03,
     0.03

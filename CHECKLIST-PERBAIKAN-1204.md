@@ -116,3 +116,12 @@ Perbaikan Sonnet saja, jangan Opus. Tes contact sheet sebelum render video.
 - [x] Label ANGEVIN di atas Inggris B10-13: geometri ANGEVIN tunggal, label jatuh di Inggris — `label_rename` ANGEVIN->ENGLAND di data-shot (act shot Kingdom of England) + aturan umum label komposit dibuang bila label anggotanya menutup >50% geometri; frame bukti menyusul, vonis mata Skipper belum
 - [x] B21-09/B21-11 epilog kilas-maju: year_dec 1230.3 (Epirus hancur, Latin masih ada) + 1227.6 (Xia hancur/Genghis wafat), bukan snapshot 1215
 - [x] 14 baris legend basi dibersihkan dari data-shot; legend gate kategori basi jadi FAIL keras; preflight 21 blok exit 0
+
+## Temuan review Code sheet v2 2026-12-19 (jalur v3-engine: G1/G2/G3/G8/G10 + Otto IV)
+- [x] G2 panel kosong prolog t1:42 Khwarezm: akar = mat opak + gambar fade sendiri di prolog_engine; panel kini fade satu layer (mat+gambar+caption+AI), fade 0,3 dtk
+- [x] G1 ghost patch/tag: fade panel/kartu 0,6->0,3 dtk, tag/shield 0,35/0,25->0,2/0,15 dtk (semua titik ghost = jendela fade tertangkap sampling 6 dtk, terverifikasi timing shot)
+- [x] G8 legend B8: "Cog" tak dikenal fallback wash ungu + auto-legend war wash padahal war tanpa wash; kind cog/siege sendiri, wash hanya region/tactical, legend mati saat fullscreen, swatch fallback warna wash tersimpan; preflight 21 blok 0 temuan legend
+- [x] G8 war B8 pucat: coast_alpha penuh + kontur 25 m samar + meadow lebih dalam (war_v18); vonis mata Skipper belum
+- [x] Otto IV B20-13: caption shield digambar sesudah pin/tag, ring tidak lagi menutup caption
+- [x] G10 BOUVINES B20-16 tertutup panel: tag tanpa tempat bebas kini overlap terkecil + kandidat geser diperluas
+- [ ] G3 sisa tag sesudah place_tag: verifikasi frame ce31c94 per titik (world cluster/panel/chip/baked/crowd) — hasil di laporan jalur v3-engine; vonis mata Skipper belum

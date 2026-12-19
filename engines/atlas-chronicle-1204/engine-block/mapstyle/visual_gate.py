@@ -152,19 +152,25 @@ def place_tag(px, py, w, h, side, mw, mh, obstacles=(), placed=(), r=11):
 # preflight over all 21 blocks must stay clean or the data regressed.
 LEG_KIND = [('other', 'other_wash'), ('vassal', 'vassal'), ('pale', 'vassal'),
             ('strong', 'event_wash'), ('shield', 'shield'), ('hatch', 'hatch'),
-            ('block', 'block'), ('route', 'route'), ('dashed', 'route'),
-            ('arrow', 'route'), ('ring', 'pin'), ('pin', 'pin'),
-            ('wash', 'wash'), ('colour', 'wash'), ('territory', 'wash')]
+            ('block', 'block'), ('cog', 'cog'), ('fleet', 'cog'),
+            ('ship', 'cog'), ('siege', 'siege'), ('route', 'route'),
+            ('dashed', 'route'), ('arrow', 'route'), ('ring', 'pin'),
+            ('pin', 'pin'), ('wash', 'wash'), ('colour', 'wash'),
+            ('territory', 'wash')]
 LEG_DATA_WORDS = ('debt', 'utang', 'hutang', 'owed', 'owing', 'price', 'paid',
                   'marks', 'party shield', 'data sheet', 'datasheet')
 
 
 def leg_kind(text):
+    """Legend kind for a data row, or None when the row names no known
+    symbol. Unknown text must never fall back to 'wash': B8-05 "Cog =
+    Venetian fleet" and B16-10 "Siege marker" both rendered as a purple
+    "Realm colour" swatch for a wash the war map does not draw (G8)."""
     t = str(text).lower()
     for k, v in LEG_KIND:
         if k in t:
             return v
-    return 'wash'
+    return None
 
 
 def leg_drawn(shot, kind, level):
@@ -180,7 +186,16 @@ def leg_drawn(shot, kind, level):
         return bool(shot.get('pins'))
     if kind == 'block':
         return bool(shot.get('war') or shot.get('gather'))
-    return not shot.get('world')   # wash kinds
+    if kind == 'cog':
+        return bool(shot.get('cogs'))
+    if kind == 'siege':
+        return bool(shot.get('siege') or shot.get('contact_x'))
+    # wash kinds: only region/tactical draw a realm wash. War maps are
+    # beige terrain with NO wash (war_v18 dens=0) and world shots draw
+    # none either -- a wash row there explained a colour that is not on
+    # the map (B8-05..10 "Realm colour" purple swatch, review v2 G8).
+    return (level in ('region', 'tactical') and not shot.get('world')
+            and bool(shot.get('act')))
 
 
 def legend_violations(shot, max_rows, level):
@@ -194,7 +209,9 @@ def legend_violations(shot, max_rows, level):
     seen = set()
     for row in rows:
         kind = leg_kind(row)
-        if legend_data_word(row, LEG_DATA_WORDS):
+        if kind is None:
+            out.append(('fail', "legend row names no known symbol: '%s'" % row))
+        elif legend_data_word(row, LEG_DATA_WORDS):
             out.append(('fail', "legend row carries data-sheet/party text: '%s'" % row))
         elif kind in seen:
             out.append(('fail', "legend row duplicates kind %s: '%s'" % (kind, row)))

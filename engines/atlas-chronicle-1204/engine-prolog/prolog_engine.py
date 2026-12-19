@@ -517,16 +517,22 @@ def render_frame(i):
             _u = smoother(clamp01((lt_ - (pin_t_ - 1.2)) / 1.2)); _dx = max(-420, min(420, int(round((979 - _x) * _u)))); _dy = max(-220, min(220, int(round((311 - _y) * _u))))
             _map = np.asarray(frame.crop((0, 0, MW, MH))); _pad = np.pad(_map, ((1250, 1250), (1250, 1250), (0, 0)), mode='constant', constant_values=((238, 238), (229, 229), (208, 208)))
             frame.paste(Image.fromarray(_pad[1250 - _dy:1250 - _dy + MH, 1250 - _dx:1250 - _dx + MW]), (0, 0)); d = ImageDraw.Draw(frame, 'RGBA')
-    # panel still
+    # panel still: mat, picture, caption and 'AI generated' fade as ONE layer
+    # (the mat used to be drawn opaque while only the picture faded, so the
+    # fade-out left an empty cream panel with caption -- prolog t1:42
+    # Khwarezm, review v2 G2; block_engine already blended one layer)
     if li in panels and pu > 0:
         PX0_, PY0_, PW_, PH_ = SLOT[li]['rect'][0], SLOT[li]['rect'][1], SLOT[li]['w'], SLOT[li]['h']; pxx, pyy = PX0_, int(PY0_ + (1 - pu) * TP.get('slide_px', 0))
-        fr = panel_img(li, clamp01((lt - pin_t) / max(pout_t - pin_t, 1)), PW_, PH_).convert('RGBA'); fr.putalpha(int(255 * pu))
+        fr = panel_img(li, clamp01((lt - pin_t) / max(pout_t - pin_t, 1)), PW_, PH_).convert('RGBA')
+        _base = frame.copy() if pu < 1 else None
         d = torn_rect(frame, pxx - 10, pyy - 10, PW_ + 20, PH_ + 20, fill=(246, 239, 222))
         frame.paste(fr, (pxx, pyy), fr); d = ImageDraw.Draw(frame, 'RGBA')
         d.rectangle([pxx, pyy + PH_ - PN['caption_h'], pxx + PW_, pyy + PH_], fill=(43, 36, 29, 210))
         d.text((pxx + 14, pyy + PH_ - PN['caption_h'] + 8), CAPT[li], font=font(17, True), fill=(252, 242, 222, 255))
         tw = d.textlength('AI generated', font=font(22, True))
         d.text((pxx + PW_ - tw - 14, pyy + 10), 'AI generated', font=font(22, True), fill=(255, 246, 220, 255), stroke_width=2, stroke_fill=(40, 30, 20, 255))
+        if _base is not None:
+            frame = Image.blend(_base, frame, max(0.0, min(1.0, pu))); d = ImageDraw.Draw(frame, 'RGBA')
     # year chip
     year = rows[li]['tahun_layar']; bw_ = max(100, int(d.textlength(year, font=font(17, True))) + 28)
     d = torn_rect(frame, 18, 14, bw_, 32, fill=(74, 63, 50)); tw = d.textlength(year, font=font(17, True))
