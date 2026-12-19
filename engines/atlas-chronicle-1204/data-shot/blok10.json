@@ -790,7 +790,10 @@
      "r"
     ]
    ],
-   "hatch": "poitou"
+   "hatch": "poitou",
+   "label_rename": {
+    "ANGEVIN": "ENGLAND"
+   }
   },
   {
    "kode": "B10-08",
@@ -840,7 +843,10 @@
      ],
      "l"
     ]
-   ]
+   ],
+   "label_rename": {
+    "ANGEVIN": "ENGLAND"
+   }
   },
   {
    "kode": "B10-09",
@@ -1096,7 +1102,10 @@
      ],
      "cross"
     ]
-   ]
+   ],
+   "label_rename": {
+    "ANGEVIN": "ENGLAND"
+   }
   },
   {
    "kode": "B10-12",
@@ -1167,7 +1176,10 @@
      ],
      "lion"
     ]
-   ]
+   ],
+   "label_rename": {
+    "ANGEVIN": "ENGLAND"
+   }
   },
   {
    "kode": "B10-13",
@@ -1285,7 +1297,10 @@
      ],
      "r"
     ]
-   ]
+   ],
+   "label_rename": {
+    "ANGEVIN": "ENGLAND"
+   }
   },
   {
    "kode": "B10-15",
@@ -1325,7 +1340,10 @@
    "panel": "still",
    "caption": "Shield-money, eleven times",
    "fullscreen_start": 9.4,
-   "fullscreen_dur": 4.0
+   "fullscreen_dur": 4.0,
+   "label_rename": {
+    "ANGEVIN": "ENGLAND"
+   }
   },
   {
    "kode": "B10-16",
@@ -1373,7 +1391,10 @@
      ],
      "r"
     ]
-   ]
+   ],
+   "label_rename": {
+    "ANGEVIN": "ENGLAND"
+   }
   },
   {
    "kode": "B10-17",
@@ -1431,7 +1452,10 @@
      ],
      "l"
     ]
-   ]
+   ],
+   "label_rename": {
+    "ANGEVIN": "ENGLAND"
+   }
   }
  ]
 }

@@ -762,7 +762,9 @@
      "l"
     ]
    ],
-   "catatan": "belum pasti: ekor 1233-1279 di luar rentang mask 1204; wash Mongol menelan Jin lalu Song bertahap, mask tahun ekor perlu dicek"
+   "catatan": "belum pasti: ekor 1233-1279 di luar rentang mask 1204; wash Mongol menelan Jin lalu Song bertahap, mask tahun ekor perlu dicek",
+   "card": "fallen-realms",
+   "caption": "Grey = fallen realms"
   },
   {
    "kode": "B17-18",
@@ -773,7 +775,8 @@
    ],
    "act": [
     "Khwarezmid Empire",
-    "Mongol Empire"
+    "Mongol Empire",
+    "Great Jin"
    ],
    "pins": [
     [
@@ -827,7 +830,8 @@
    "caption": "A white hill outside the city, made of human bones",
    "act": [
     "Mongol Empire",
-    "Khwarezmid Empire"
+    "Khwarezmid Empire",
+    "Great Jin"
    ],
    "pins": [
     [
@@ -855,7 +859,8 @@
    "caption": "The shah had been warned",
    "act": [
     "Mongol Empire",
-    "Khwarezmid Empire"
+    "Khwarezmid Empire",
+    "Great Jin"
    ],
    "pins": [
     [
