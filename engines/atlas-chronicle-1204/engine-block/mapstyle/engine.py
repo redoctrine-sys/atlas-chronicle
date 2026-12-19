@@ -48,7 +48,11 @@ def fetch_tile(z, x, y):
             open(p, 'wb').write(data); return p
         except Exception:
             import time; time.sleep(2+k)
-    raise RuntimeError(f'tile {z}/{x}/{y} not available')
+    # fallback: tile kosong (elevasi 0) tidak boleh menggagalkan seluruh blok (Skipper 2026-12-19)
+    print(f'WARN tile {z}/{x}/{y} tidak tersedia, pakai tile kosong elevasi 0')
+    import numpy as _np
+    _im=_np.zeros((256,256,3),_np.uint8); _im[...,2]=128
+    cv2.imwrite(p,_im); return p
 def load_mosaic(z, x0, x1, y0, y1):
     from concurrent.futures import ThreadPoolExecutor
     nx, ny = x1 - x0 + 1, y1 - y0 + 1

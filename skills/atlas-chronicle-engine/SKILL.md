@@ -89,3 +89,5 @@ Commit repo yang dipakai, hasil tiga tahap (PASS/FAIL + baris yang gagal), waktu
 - Still selingan 26 terpasang di engine-block/still-selingan + rujukan fullscreen_still di data-shot; still panel/cadangan/B21-07 di engine-block/still-baru-20261218.
 - Deny-list label anakronis = gate keras: preflight --strict gagal bila label deny tampil (termasuk Khwarezmid Dynasty duplikat, Brythons, Byzantine sesudah Apr 1204).
 - Cek masa/anti-anakronisme dan still non-grafis tanpa darah wajib tiap still (lihat story-and-shots).
+
+- Tile DEM tidak tersedia: engine memakai tile kosong elevasi 0 + WARN, tidak menggagalkan blok.
