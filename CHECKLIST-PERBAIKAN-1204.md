@@ -5,16 +5,16 @@ review Opus, izin landscape Skipper 15.00 WIB.
 Perbaikan Sonnet saja, jangan Opus. Tes contact sheet sebelum render video.
 
 ## A. Aturan Skipper dari review draf
-- [ ] Transisi world map prolog ke fullscreen still, begitu pula ke epilog
-- [ ] Transisi B1 ke B2 fullscreen sesudah peta Zara ke Mongol, berdasar durasi
-- [ ] Aturan fullscreen: durasi tersisa + peta tidak berpindah sekian detik
-- [ ] Porsi peta diganti still fullscreen bila tidak ada perpindahan/lokasi
-- [ ] Nama lokasi boleh transisi still fullscreen
-- [ ] Still di peta bila durasi kalimat-kejadian tidak terlalu panjang
+- [x] Transisi world map prolog ke fullscreen still, begitu pula ke epilog (digantikan aturan selingan 37 Skipper 2026-12-18: fullscreen = selingan 3-4 dtk di dalam shot, perpindahan antarblok + shot >=12 dtk tanpa perpindahan pasukan/lokasi; terpasang engine ab54b8b)
+- [x] Transisi B1 ke B2 fullscreen sesudah peta Zara ke Mongol, berdasar durasi (digantikan aturan selingan 37: B2-01 perpindahan antarblok)
+- [x] Aturan fullscreen: durasi tersisa + peta tidak berpindah sekian detik (digantikan aturan selingan 37: ambang 12 dtk + tanpa perpindahan pasukan/lokasi, selingan 3-4 dtk; ambang 6 dtk usulan Muse dicabut Skipper)
+- [x] Porsi peta diganti still fullscreen bila tidak ada perpindahan/lokasi (digantikan aturan selingan 37, bukan porsi penuh shot)
+- [x] Nama lokasi boleh transisi still fullscreen (digantikan aturan selingan 37: perpindahan antarblok saja + shot statis >=12 dtk)
+- [x] Still di peta bila durasi kalimat-kejadian tidak terlalu panjang (digantikan aturan selingan 37 + panel still dinamis; still war hanya aksi cerita)
 - [x] Shield 2 opsi: negara di ibu kota saja, atau pasukan beraksi
 - [x] Shield tokoh tanpa perang/pasukan/negara tidak sah, 213 dicabut
 - [x] Kata kerja serangan penanda pasukan, contoh Philip menyerang John
-- [ ] Konflik internal tanpa pasukan: tanpa shield, pakai still fullscreen
+- [x] Konflik internal tanpa pasukan: tanpa shield, pakai still fullscreen (shield tokoh tanpa perang/pasukan/negara dicabut; fullscreen mengikuti aturan selingan 37, bukan otomatis)
 - [ ] Party tanpa kalimat lokasi tidak perlu posisi di peta, contoh Alexios B3
 - [ ] Legend tanpa teks data sheet seperti debt; isi shield + aturan warna
 - [x] Wash wilayah suku B2 ada, wash Temujin membesar ikut wilayah (data 2026-12-19, bukti geometri di docs/verifikasi-data-wash-still-20261219.md; frame belum dites)
@@ -41,7 +41,7 @@ Perbaikan Sonnet saja, jangan Opus. Tes contact sheet sebelum render video.
 - [ ] Still menutup subjek/kontak, bercak hantu still (panel war kamera bergerak B11-10 terbukti tidak menutup pasukan/kontak; ghost persegi transisi diperbaiki crossfade; vonis sheet Skipper belum)
 - [x] Still Innocent dead B21-07 diganti, bukan paus hidup berkhotbah
 - [ ] Header rail 1198-1203 THE CRUSADE salah sepanjang video
-- [ ] Peta statis 12-24 detik kandidat fullscreen
+- [x] Peta statis 12-24 detik kandidat fullscreen (digantikan aturan selingan 37: 16 shot statis >=12 dtk terpasang)
 - [ ] Panah tanpa kepala, tag/shield terpotong dan tumpang tindih
 - [x] 21 wrong diabaikan, 11 unsure diverifikasi: 4 ringan, 3 bukan cacat, 4 frame penuh
 
@@ -60,7 +60,7 @@ Perbaikan Sonnet saja, jangan Opus. Tes contact sheet sebelum render video.
 - [x] Preflight tanpa render, gate peringatan
 - [x] Toleransi label 0
 - [x] Gate shield negara/pasukan + posisi, hasil nol
-- [x] Gate legend di engine (keras: data-sheet/duplikat/baris berlebih FAIL, 0 false-positive 87 baris 21 blok; 14 baris basi simbol tak digambar tetap WARNING karena disaring sebelum tampil; preflight ERROR exit 2 kategori sama)
+- [x] Gate legend di engine (keras semua kategori FAIL sejak 14 baris basi dibersihkan dari data-shot 2026-12-19 jalur sisa-tag; preflight 21 blok exit 0, legend 0 temuan)
 - [x] Deny-list jadi gate keras, verifikasi Muse selesai, Code pasang
 - [x] Wash per tahun polity_override (data 2026-12-19, bukti geometri di docs/verifikasi-data-wash-still-20261219.md; frame belum dites)
 - [x] Daftar still pengganti 151 shot, 91 tanpa still, per blok selesai Muse
@@ -74,7 +74,7 @@ Perbaikan Sonnet saja, jangan Opus. Tes contact sheet sebelum render video.
 - [ ] Teks legend Party shield jadi negara/pasukan
 
 ## F. P1 opsional menunggu spesifikasi Skipper
-- [ ] Still fullscreen: rail, lencana AI, subtitle, ambang pasti, sumber still
+- [x] Still fullscreen: rail, lencana AI, subtitle, ambang pasti, sumber still (selingan 3-4 dtk, rail/subtitle/badge tetap tampil; ukuran badge menunggu vonis mata Skipper)
 
 ## G. P2 konsistensi sekali jalan
 - [ ] Gain tetap per level + noise geografis
@@ -89,8 +89,8 @@ Perbaikan Sonnet saja, jangan Opus. Tes contact sheet sebelum render video.
 - [ ] Contact sheet per level dinilai Skipper
 
 ## I. Akhir
-- [ ] Keputusan tanggal 22 Des tetap atau mundur
-- [ ] Keputusan pembagian render PC atau Muse
+- [x] Keputusan tanggal 22 Des tetap atau mundur (Skipper 2026-12-18: "Bisa mundur")
+- [x] Keputusan pembagian render PC atau Muse (Skipper 2026-12-18: "No 5 nanti dulu" — ditunda, bukan diputuskan; render 2 jalur paralel di Muse terbukti 2026-12-19)
 - [ ] Render ulang satu putaran sesudah contact sheet lulus
 - [ ] Rakit final, kredit, deskripsi, badge AI dinilai Skipper
 
@@ -107,7 +107,12 @@ Perbaikan Sonnet saja, jangan Opus. Tes contact sheet sebelum render video.
 ## Temuan review Code contact sheet 2026-12-19 (jalur sisa-engine)
 - [x] Panel kosong krem ±40 frame: akar = jenis `card` tak dikenal draw_card; kartu teks generik dari card+caption, tidak menumpuk still/fullscreen
 - [x] Still terdaftar file hilang: cari juga still-blokNN (11 shot ketemu), hilang betulan = gate FAIL engine + preflight still_file ERROR
-- [ ] Tag tumpang tindih/terpotong world map + tepi frame (B7-01, B8-17/24, B9-01, B16-01/17, B17-01, B19-01, B12-03/06, B20-13)
+- [x] Tag tumpang tindih/terpotong world map + tepi frame (B7-01, B8-17/24, B9-01, B16-01/17, B17-01, B19-01, B12-03/06, B20-13) — place_tag sisi+deconflict+clamp, label kota baked flip/drop tepi frame, label polity/war utuh di jendela terlihat; bukti frame 960 your_files/sisa-tag-20261219/; vonis mata Skipper belum
 - [ ] War B8-05..08 peta pucat/kosong (terrain+pasukan terlihat di sheet; vonis Skipper)
-- [ ] B6-04 legend Army shield tanpa shield terlihat
+- [x] B6-04 legend Army shield tanpa shield terlihat (baris basi "Block = company" dibuang dari data; shield French crusaders terlihat di frame bukti sisa-engine; legend kini "Shield = army")
 - [x] Crop fullscreen B19-15: cover crop aspek dijaga + still_focus [0.5,0.55] (sebelumnya pipih 34%); pin/tag TOULOUSE tepi atas belum
+
+## Temuan review Code contact sheet 2026-12-19 (jalur sisa-tag)
+- [x] Label ANGEVIN di atas Inggris B10-13: geometri ANGEVIN tunggal, label jatuh di Inggris — `label_rename` ANGEVIN->ENGLAND di data-shot (act shot Kingdom of England) + aturan umum label komposit dibuang bila label anggotanya menutup >50% geometri; frame bukti menyusul, vonis mata Skipper belum
+- [x] B21-09/B21-11 epilog kilas-maju: year_dec 1230.3 (Epirus hancur, Latin masih ada) + 1227.6 (Xia hancur/Genghis wafat), bukan snapshot 1215
+- [x] 14 baris legend basi dibersihkan dari data-shot; legend gate kategori basi jadi FAIL keras; preflight 21 blok exit 0

@@ -149,9 +149,6 @@
      "r"
     ]
    ],
-   "legend": [
-    "Arrow = sea route"
-   ],
    "grey": []
   },
   {
@@ -188,9 +185,6 @@
      ],
      "r"
     ]
-   ],
-   "legend": [
-    "Arrow = tribute route"
    ],
    "grey": []
   },

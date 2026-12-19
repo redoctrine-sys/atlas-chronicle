@@ -1241,7 +1241,10 @@
    "legend": [
     "Arrow = sea route"
    ],
-   "movement": true
+   "movement": true,
+   "label_rename": {
+    "ANGEVIN": "ENGLAND"
+   }
   },
   {
    "kode": "B10-14",

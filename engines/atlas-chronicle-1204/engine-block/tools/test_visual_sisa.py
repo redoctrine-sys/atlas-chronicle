@@ -176,17 +176,51 @@ class LegendGate(unittest.TestCase):
         s = {'pins': [[1, 2]], 'shields': [['X']], 'hatch': 1, 'war': 1, 'legend': rows}
         self.assertIn('fail', [sev for sev, _ in VG.legend_violations(s, 3, 'war')])
 
-    def test_stale_row_warns_not_fails(self):
-        # B2-02 nyata: 'Arrow = raid' tanpa rute; disaring sebelum tampil
+    def test_stale_row_fails(self):
+        # 14 baris basi dibersihkan dari data-shot 2026-12-19 (jalur
+        # sisa-tag): baris basi sekarang FAIL, data tidak boleh regresi
         v = VG.legend_violations({'legend': ['Arrow = raid']}, 3, 'tactical')
-        self.assertEqual([s for s, _ in v], ['warn'])
+        self.assertEqual([s for s, _ in v], ['fail'])
         # shot world: semua baris wash basi
         v = VG.legend_violations({'world': True, 'legend': ['Territory wash = ruler']}, 3, 'region')
-        self.assertEqual([s for s, _ in v], ['warn'])
+        self.assertEqual([s for s, _ in v], ['fail'])
 
     def test_clean_rows_pass(self):
         s = {'pins': [[1, 2]], 'legend': ['City pin = named place']}
         self.assertEqual(VG.legend_violations(s, 3, 'tactical'), [])
+
+
+class PlaceTag(unittest.TestCase):
+    """Tag pin world map: sisi data dihormati, tidak tumpang tindih,
+    tidak terpotong tepi frame (B7-01/B5-12, 2026-12-19)."""
+
+    def test_side_honoured(self):
+        x, y, moved = VG.place_tag(500, 300, 120, 24, 'l', 1120, 623)
+        self.assertLess(x + 120, 500)
+        self.assertFalse(moved)
+        x, y, moved = VG.place_tag(500, 300, 120, 24, 'r', 1120, 623)
+        self.assertGreater(x, 500)
+        self.assertFalse(moved)
+
+    def test_cluster_deconflicts(self):
+        placed = []
+        for px, py, side in [(500, 300, 'r'), (520, 310, 'r'), (540, 295, 'l')]:
+            x, y, _ = VG.place_tag(px, py, 140, 24, side, 1120, 623,
+                                   obstacles=[(500-11, 300-11, 511, 311)],
+                                   placed=placed, r=7)
+            box = (x - 4, y - 3, x + 144, y + 27)
+            for q in placed:
+                self.assertTrue(box[2] <= q[0] or q[2] <= box[0] or
+                                box[3] <= q[1] or q[3] <= box[1])
+            placed.append(box)
+
+    def test_never_cut_by_frame_edge(self):
+        for px, py, side in [(20, 20, 'l'), (1100, 600, 'r'), (1100, 20, 'r')]:
+            x, y, _ = VG.place_tag(px, py, 180, 24, side, 1120, 623, r=7)
+            self.assertGreaterEqual(x, 4)
+            self.assertLessEqual(x + 180, 1120 - 4)
+            self.assertGreaterEqual(y, 4)
+            self.assertLessEqual(y + 24, 623 - 4)
 
 
 class CoverCrop(unittest.TestCase):

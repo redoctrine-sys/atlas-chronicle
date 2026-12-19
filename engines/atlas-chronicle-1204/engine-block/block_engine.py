@@ -548,7 +548,7 @@ FRAMES=[]; variants=[]; gate_region=[]; variants_nl=[]   # variants_nl: same map
 import hashlib as _hl
 PAN_P = CFG.get('panel', {}).get('pan_margin', 0.2)
 def _cache_extra():   # engine.py (land mask / sea fix), terrain layer module + its block data + on/off flag now invalidate cached shots (2026-12-18: engine fixes used to reuse stale renders)
-    _d=os.path.dirname(os.path.abspath(__file__)); from mapstyle import visual_gate as _VG; b_=_VG.cache_source_bytes(open(os.path.abspath(__file__),'rb').read())+open(os.path.join(_d,'mapstyle','visual_gate.py'),'rb').read()+open(os.path.join(_d,'mapstyle','engine.py'),'rb').read()   # only the map-building slice of block_engine.py (before CUR={): panel/gate/transition edits must not hangus semua cache (review Code 2026-12-19)
+    _d=os.path.dirname(os.path.abspath(__file__)); from mapstyle import visual_gate as _VG; b_=_VG.cache_source_bytes(open(os.path.abspath(__file__),'rb').read())+b''.join(open(os.path.join(_d,'mapstyle',_m),'rb').read() for _m in ('visual_gate.py','engine.py','info.py','kit.py','partition.py','sym16.py'))   # only the map-building slice of block_engine.py (before CUR={) + map-building modules: panel/gate/transition edits must not hangus semua cache, label/wash module edits must (2026-12-19)
     if CFG.get('style',{}).get('terrain_layer'):
         b_+=b'TL1'+open(os.path.join(_d,'mapstyle','terrain_layer.py'),'rb').read()
         _g=os.path.join(_d,'..','data-medan-war','blok%02d.geojson'%BLK)
@@ -616,10 +616,13 @@ for si,s in enumerate(SHOTS):
             _cb=globals().get('COMPASS',{}).get('box',[MW-92,8,MW-10,90]); _sc=(_W0/float(MW))*_kz
             _avoid.append((_cxw+(_cb[0]-14-MW/2.0)*_sc,_cyw+(0-MH/2.0)*_sc,_cxw+(_cb[2]+14-MW/2.0)*_sc,_cyw+(_cb[3]+8-MH/2.0)*_sc))
         _w0=_info.build_washes(_v,clio_dicts_for(shot_year(si),shot_year_dec(si)))
-        _auto=[]; _auto_src=[]
-        for _w in ([] if s.get('no_auto_labels') else sorted(_w0,key=lambda w:-w['geom'].area)):   # shot 'today'/modern (B13-15): no medieval polity labels on a present-day frame
+        _auto=[]; _auto_src=[]; _auto_w=[]
+        _noauto=s.get('no_auto_labels')
+        for _w in ([] if _noauto is True else sorted(_w0,key=lambda w:-w['geom'].area)):   # shot 'today'/modern (B13-15): no medieval polity labels on a present-day frame; a list drops only those names
             if len(_auto)>=10: break
             _t=short_name(_w['name'])
+            if isinstance(_noauto,(list,tuple)) and _t in _noauto: continue
+            _t=(s.get('label_rename') or {}).get(_t,_t)   # composite realm whose visible land is one constituent kingdom (ANGEVIN geometry, label falls on England B10-13): name the land under the label
             if _t in _pins or SHORT.get(_w['name'],'x') is None or _w['name'] in _NOLBL: continue
             if any(len(_p_)>=4 and (_p_ in _t.upper() or _t.upper() in _p_) for _p_ in {str(x_).upper() for x_ in _pins}): continue   # doubled label (Muse: KHWAREZMID EMPIRE beside the KHWAREZM tag): a realm whose name contains / is contained in a pin tag of the shot is named by that tag only
             if _w['name'] in _DENY_LBL and not (_DENY_LBL[_w['name']][0]<=shot_year_dec(si) and _yd_in(shot_year_dec(si),_DENY_LBL[_w['name']][0],_DENY_LBL[_w['name']][1])): continue   # verified deny-list (data/label-deny-list.json, status terverifikasi): no label outside the polity's verified years
@@ -630,7 +633,20 @@ for si,s in enumerate(SHOTS):
                 _lg_=_w['geom'].intersection(_bx_(*_DENY_BOX[_w['name']]))
                 if _lg_.is_empty or _lg_.area<1e-3: continue
             _two=(_t.rsplit(' ',1)[0]+chr(10)+_t.rsplit(' ',1)[1]) if ' ' in _t else None
-            _auto.append((_t,_lg_,_two)); _auto_src.append(_w['name'])
+            _auto.append((_t,_lg_,_two)); _auto_src.append(_w['name']); _auto_w.append(_w)
+        # composite realm label (ANGEVIN over England, B10-13): when member
+        # polities of a composite get their own labels and cover most of its
+        # geometry, the composite label only lands on a member's land and
+        # misleads -- drop it, the member labels name the realm's parts.
+        _drop=set()
+        for _i,_w in enumerate(_auto_w):
+            _mem=[_j for _j,_o in enumerate(_auto_w) if _j!=_i and (_w['name'] in str(_o.get('member','')) or _o.get('lord')==_w['name'])]
+            if _mem and _w['geom'].area>0:
+                from shapely.ops import unary_union as _uu2
+                _cov=_w['geom'].intersection(_uu2([_auto_w[_j]['geom'] for _j in _mem])).area/_w['geom'].area
+                if _cov>0.5: _drop.add(_i); print('composite label dropped',rows[si]['kode'],_auto[_i][0],'covered %.2f by members'%_cov,flush=True)
+        if _drop:
+            _auto=[a for _i,a in enumerate(_auto) if _i not in _drop]; _auto_src=[a for _i,a in enumerate(_auto_src) if _i not in _drop]; _auto_w=[a for _i,a in enumerate(_auto_w) if _i not in _drop]
         def _cityfn(wash):
             out=[]; col={}
             for nama,lon,lat in CITIES:
@@ -646,7 +662,7 @@ for si,s in enumerate(SHOTS):
             _war=dict(s.get('war') or {}); _pn_={str(p_[0]).strip().lower() for p_ in s.get('pins',[])}; _lb0=list(_war.get('labels',[]))
             _war['labels']=[l_ for l_ in _lb0 if str(l_.get('text','')).strip().lower() not in _pn_]   # a war label that repeats a pin tag of the same shot (SEINE tag + 'Seine' label) is redundant: the tag already names it
             if len(_war['labels'])!=len(_lb0): print('war label duplicates pin tag, dropped:',[l_.get('text') for l_ in _lb0 if l_ not in _war['labels']],flush=True)
-            RR=WV.render_war(_v,clio_dicts_for(shot_year(si),shot_year_dec(si)),_war,seeds=TERR_SEEDS,avoid=_avoid,grey=_grey)
+            RR=WV.render_war(_v,clio_dicts_for(shot_year(si),shot_year_dec(si)),_war,seeds=TERR_SEEDS,avoid=_avoid,grey=_grey,inside=_inside)
             if CFG.get('style',{}).get('terrain_layer'):   # M5 terrain layer (roads, bridges, hill/forest labels), applied AFTER RR['finish'] so rivers/relief never paint over its labels; default OFF (style.terrain_layer)
                 def _terrain_fn(L_,_v=_v,_avoid=list(_avoid)+[tuple(b_) for b_ in RR.get('block_boxes',[])],_RR=RR,_s=s,_si=si,_fx=_fx,_kz=_kz):
                     import mapstyle.terrain_layer as _TL
@@ -1030,7 +1046,23 @@ def event_boxes(si, war=True, lt=None):
     interpolation included (review Code 2026-12-19: settled-only boxes let the panel cover
     the subject while the camera was still moving in the opening seconds)."""
     s_ = SHOTS[si]; boxes = []
-    if s_.get('world'): return boxes
+    if s_.get('world'):   # world pin dots + tags are subject too: the still panel must not cover them (B5-12 MONGOLS under the panel)
+        from mapstyle.visual_gate import place_tag as _pt
+        _pts=[]
+        for nama, lon, lat, col, side in s_.get('pins', []):
+            RX=[1,.9986,.9954,.99,.9822,.973,.96,.9427,.9216,.8962,.8679,.835,.7986,.7597,.7186,.6732,.6213,.5722,.5322]
+            RY=[0,.062,.124,.186,.248,.31,.372,.434,.4958,.5571,.6176,.6769,.7346,.7903,.8435,.8936,.9394,.9761,1]
+            a=abs(lat); ii=min(int(a//5),17); f=(a-ii*5)/5
+            rx=RX[ii]*(1-f)+RX[ii+1]*f; ry=RY[ii]*(1-f)+RY[ii+1]*f
+            px=MW/2+0.8487*math.radians(lon)*rx*(MW/(2*0.8487*math.pi))*1.02
+            py=MH/2-1.3523*ry*(MH/(2*1.3523))*0.92
+            _pts.append((nama,px,py,col,side))
+        _obs=[(px-11,py-11,px+11,py+11) for _n,px,py,_c,_s in _pts]+[(8,6,215,60)]; _pl=[]
+        for nama,px,py,col,side in _pts:
+            lab=label(nama,col); lx,ly,_mv=_pt(px,py,lab.width,lab.height,side,MW,MH,obstacles=_obs,placed=_pl,r=7)
+            boxes.append((px-11,py-11,px+11,py+11)); boxes.append((lx,ly,lx+lab.width,ly+lab.height))
+            _pl.append((lx-4,ly-3,lx+lab.width+4,ly+lab.height+3))
+        return boxes
     if lt is None:
         def XY(lo, la): return screen_xy(lo, la, s_['cam'], si, settled=True)
     else:
@@ -1175,6 +1207,8 @@ for i in _times:
             mp=Image.blend(prev,mp,smoother(lt/1.6))
         frame.paste(mp,(0,0)); d=ImageDraw.Draw(frame,'RGBA')
         # Zara berwarna, Mesir gelap: titik + label di posisi Robinson kasar
+        from mapstyle.visual_gate import place_tag as _place_tag
+        _wpts=[]
         for nama,lon,lat,col,side in s['pins']:
             # aproksimasi Robinson dari prolog proj diskala MW/MH
             RX=[1,.9986,.9954,.99,.9822,.973,.96,.9427,.9216,.8962,.8679,.835,.7986,.7597,.7186,.6732,.6213,.5722,.5322]
@@ -1183,8 +1217,19 @@ for i in _times:
             rx=RX[ii]*(1-f)+RX[ii+1]*f; ry=RY[ii]*(1-f)+RY[ii+1]*f
             px=MW/2+0.8487*math.radians(lon)*rx*(MW/(2*0.8487*math.pi))*1.02
             py=MH/2-1.3523*ry*(MH/(2*1.3523))*0.92
+            _wpts.append((nama,px,py,col,side))
+        _wobs=[(px-11,py-11,px+11,py+11) for _n,px,py,_c,_s in _wpts]+[(8,6,215,60)]; _wplaced=[]   # year badge top-left is an obstacle: no tag under it
+        if si in SLOT_REPORT and si in stills and not s.get('fullscreen'):
+            _S=SLOT_REPORT[si]; _wobs.append((_S['x']-12,_S['y']-12,_S['x']+_S['w']+12,_S['y']+_S['h']+12))
+        for nama,px,py,col,side in _wpts:
             d.ellipse([px-7,py-7,px+7,py+7],fill=col+(255,),outline=CREAM+(255,),width=2)
-            lab=label(nama,col); frame.paste(lab,(int(min(max(px+14,4),MW-lab.width-4)),int(min(max(py-11,4),MH-lab.height-4))),lab)
+            lab=label(nama,col)
+            # side from data + deconflict vs other tags/pin dots, fully in frame
+            # (was: always right of the pin, tags piled up B7-01/B5-12, 2026-12-19)
+            lx,ly,_mv=_place_tag(px,py,lab.width,lab.height,side,MW,MH,obstacles=_wobs,placed=_wplaced,r=7)
+            if _mv: draw_leader(frame,(px,py),(lx+lab.width/2,ly+lab.height/2),1.6,col,255)
+            frame.paste(lab,(lx,ly),lab); _wplaced.append((lx-4,ly-3,lx+lab.width+4,ly+lab.height+3))
+            d=ImageDraw.Draw(frame,'RGBA'); d.ellipse([px-7,py-7,px+7,py+7],fill=col+(255,),outline=CREAM+(255,),width=2)
         d=ImageDraw.Draw(frame,'RGBA')
     else:
         mp,shift=map_crop(si)
@@ -1304,9 +1349,14 @@ for i in _times:
             for _nm,_lo,_la,_cc,_em in s.get('shields',[]):
                 _sx,_sy=screen_xy(_lo,_la,cam,shift)
                 if _nm in s.get('shield_attach',()): _sy+=SHIELD_DY; _obst.append((_sx-21,_sy-25,_sx+21,_sy+21)); continue
-                _tw=len(_nm)*7+10; _obst.append((_sx-max(17,_tw/2)-4,_sy-21-4,_sx+max(17,_tw/2)+4,_sy+40+4))
+                _tw=len(_nm)*9+18; _obst.append((_sx-max(17,_tw/2)-4,_sy-21-4,_sx+max(17,_tw/2)+4,_sy+46+4))   # caption measured wide: tag must not cover it (Otto IV B20-13)
             for _nm,_lo,_la,_cc,_sd in s.get('pins',[]):
                 _px,_py=screen_xy(_lo,_la,cam,shift); _obst.append((_px-17,_py-17,_px+17,_py+17))
+            _pdx,_pdy=pan_off(si,CUR['lt'] if si==CUR['si'] else 1e9)
+            _obst += [(b[0]+_pdx,b[1]+_pdy,b[2]+_pdx,b[3]+_pdy) for b in baked_boxes(si)]   # baked polity/city names are obstacles too: a tag must not sit on them (2026-12-19)
+            _obst.append((8,6,215,60))   # year badge top-left (B12-03 VENICE tag hid under it)
+            if si in SLOT_REPORT and si in stills and not s.get('fullscreen'):
+                _S=SLOT_REPORT[si]; _obst.append((_S['x']-12,_S['y']-12,_S['x']+_S['w']+12,_S['y']+_S['h']+12))   # still panel drawn after tags: tag must not hide under it (B21-09 NICAEA)
         for nama,lon,lat,col,side in s.get('pins',[]):
             x,y=screen_xy(lon,lat,cam,shift)
             if not (-60<x<MW+60 and -40<y<MH+40): continue
@@ -1325,9 +1375,11 @@ for i in _times:
                 if _hit(lx,ly):
                     _best=None
                     for _sd in (side,'l' if side=='r' else 'r'):
-                        for _dy in (0,-26,26,-52,52,-78,78):
-                            _lx=int(x+r+12) if _sd=='r' else int(x-r-12-lab.width); _lx=min(max(_lx,4),MW-lab.width-4); _ly=int(min(max(y-lab.height/2+_dy,4),MH-lab.height-4))
-                            if not _hit(_lx,_ly): _best=(_lx,_ly); break
+                        for _dy in (0,-26,26,-52,52,-78,78,-104,104,-130,130,-156,156):
+                            for _dx in (0,36,-36,72,-72,108,-108):
+                                _lx=int(x+r+12) if _sd=='r' else int(x-r-12-lab.width); _lx=min(max(_lx+_dx,4),MW-lab.width-4); _ly=int(min(max(y-lab.height/2+_dy,4),MH-lab.height-4))
+                                if not _hit(_lx,_ly): _best=(_lx,_ly); break
+                            if _best: break
                         if _best: break
                     if _best: lx,ly=_best; _moved=True
                 _placed.append((lx-4,ly-3,lx+lab.width+4,ly+lab.height+3))
@@ -1587,7 +1639,7 @@ def run_gates():
             _msg_=f"{rows[_k_]['kode']}: still panel overlaps the event by {_sr_['overlap_px']} px (slot {_sr_.get('slot')}); no free slot"
             if _stm=='fail': fails.append(_msg_)
             else: print('STILL-SUBJECT WARNING',_msg_,flush=True)
-    _lgm=CFG.get('gates_qa',{}).get('legend_gate','fail')  # legend gate keras 2026-12-19: data-sheet/duplikat/baris berlebih = FAIL (terbukti 0 false-positive, 87 baris 21 blok); baris basi simbol tak digambar = WARNING (disaring legend_rows, penonton tak pernah lihat; 14 baris). Config 'warn' melonggarkan semua.
+    _lgm=CFG.get('gates_qa',{}).get('legend_gate','fail')  # legend gate keras 2026-12-19: data-sheet/duplikat/baris berlebih = FAIL (terbukti 0 false-positive, 87 baris 21 blok); baris basi simbol tak digambar = FAIL juga sejak 14 baris basi dibersihkan dari data-shot (jalur sisa-tag). Config 'warn' melonggarkan semua.
     for _si_,_s_ in enumerate(SHOTS):
         _rows=_s_.get('legend') or []
         for _sev_,_why_ in _vg_legend_violations(_s_,CFG.get('legend',{}).get('max_rows',3),shot_level(_s_)):

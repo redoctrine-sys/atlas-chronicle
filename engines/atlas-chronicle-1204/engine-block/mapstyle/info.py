@@ -35,7 +35,7 @@ def build_washes(view, clio, hide=(), dens_scale=1.0):
         if g.is_empty or g.area < 1e-4: continue
         lord = lord_of(p)
         vassal = lord != p['name'] and not any(p['name'].lower().startswith(x) for x in NOT_VASSAL_PREFIX)
-        out.append(dict(name=p['name'], lord=lord, geom=g, color=pal(lord),
+        out.append(dict(name=p['name'], lord=lord, member=p.get('member', ''), geom=g, color=pal(lord),
                         dens=(DENS['vassal'] if vassal else DENS['lord']) * dens_scale))
     return out
 
@@ -63,29 +63,37 @@ def border_lines(view, washes, land, img, col=(118, 74, 60), dash=(9, 6), width=
     a[:3 * S, :] = 0; a[-3 * S:, :] = 0; a[:, :3 * S] = 0; a[:, -3 * S:] = 0
     return apply_alpha(img, a, col)
 
-def label_fit(view, geom, txt, size, track, land=None, min_size=11, two_line=None):
-    """Return (x,y,size,lines) placing txt inside polygon by pole of inaccessibility, shrinking to fit."""
-    gs = geoms_of(geom.intersection(box(*view.bbox)))
+def label_fit(view, geom, txt, size, track, land=None, min_size=11, two_line=None, inside=None):
+    """Return (x,y,size,lines) placing txt inside polygon by pole of inaccessibility, shrinking to fit.
+
+    Every polygon piece is tried (largest first), not only the largest:
+    a realm whose biggest visible piece sits at the frame edge used to get
+    its label cut there while a smaller inland piece would have held it.
+    With `inside` (visible-window px box) the whole text box must lie in
+    it -- a label cut by the frame edge is not drawn (2026-12-19)."""
+    gs = sorted(geoms_of(geom.intersection(box(*view.bbox))), key=lambda p: -p.area)
     if not gs: return None
-    g = max(gs, key=lambda p: p.area)
-    pt = polylabel(g, tolerance=0.01)
-    # inscribed radius in px
-    r_deg = g.exterior.distance(pt)
-    for ring in g.interiors: r_deg = min(r_deg, ring.distance(pt))
-    x, y = view.proj(pt.x, pt.y)
-    deg_px = view.proj(pt.x + 1, pt.y)[0] - x
-    r = abs(r_deg * deg_px)
-    best = None
-    for lines in ([txt] if not two_line else [txt, two_line]):
-        s = size
-        while s >= min_size:
-            f = font(s * S, bold=True)
-            wd = max(text_w(f, ln, track * S) for ln in lines.split('\n')) / S
-            if wd <= 2.1 * r and s * 1.4 * len(lines.split('\n')) <= 1.8 * r:
-                best = (float(x), float(y), s, lines); break
-            s -= 1
-        if best: break
-    return best
+    for g in gs:
+        pt = polylabel(g, tolerance=0.01)
+        # inscribed radius in px
+        r_deg = g.exterior.distance(pt)
+        for ring in g.interiors: r_deg = min(r_deg, ring.distance(pt))
+        x, y = view.proj(pt.x, pt.y)
+        deg_px = view.proj(pt.x + 1, pt.y)[0] - x
+        r = abs(r_deg * deg_px)
+        for lines in ([txt] if not two_line else [txt, two_line]):
+            s = size
+            while s >= min_size:
+                f = font(s * S, bold=True)
+                wd = max(text_w(f, ln, track * S) for ln in lines.split('\n')) / S
+                ht = s * 1.4 * len(lines.split('\n'))
+                if wd <= 2.1 * r and ht <= 1.8 * r:
+                    if inside and not (x - wd / 2 * S >= inside[0] + 4 * S and x + wd / 2 * S <= inside[2] - 4 * S
+                                       and y - ht / 2 * S >= inside[1] + 4 * S and y + ht / 2 * S <= inside[3] - 4 * S):
+                        s -= 1; continue   # shrink until the whole label is in view, else try next piece
+                    return (float(x), float(y), s, lines)
+                s -= 1
+    return None
 
 def draw_label(d, x, y, txt, size, track, col=INK, halo=PAPERC):
     f = font(size * S, bold=True)
