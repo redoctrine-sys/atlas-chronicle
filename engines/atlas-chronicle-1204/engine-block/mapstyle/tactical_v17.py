@@ -74,13 +74,18 @@ def render_tactical(v, clio, active, labels=(), cities=(), grey=(), auto_labels=
     for n, lo, la, kind in cities:
         x, y = P(lo, la)
         if not (_vis[0] + 10 * S < x < _vis[2] - 10 * S and _vis[1] + 10 * S < y < _vis[3] - 10 * S): continue
-        tw = text_w(fc, n); b = (x + F(10), y - F(11), x + F(12) + tw, y + F(11))
+        tw = text_w(fc, n)
         _hit = lambda bb: any(not (bb[2] + 4 * S <= q[0] or q[2] + 4 * S <= bb[0] or bb[3] + 3 * S <= q[1] or q[3] + 3 * S <= bb[1]) for q in [p[1] for p in placed] + list(avoid) + [g[4] for g in city_geo])
-        if b[2] > _vis[2] - 4 * S or _hit(b):   # name would leave the frame or sit on a polity label (FRANCE/PARIS B7-17): flip to the left of the dot
-            b = (x - F(12) - tw, y - F(11), x - F(10), y + F(11))
-            if b[0] < _vis[0] + 4 * S: dropped.append((n, 'city: name outside frame')); continue
-            if _hit(b):   # both sides collide: dot stays, name is not drawn over another label
-                dropped.append((n, 'city: name overlaps label')); cv2.circle(keep, (int(x), int(y)), int(F(12)), 1, -1); city_geo.append((n, x, y, kind, (x, y, x, y))); continue
+        _in = lambda bb: bb[0] >= _vis[0] + 4 * S and bb[1] >= _vis[1] + 4 * S and bb[2] <= _vis[2] - 4 * S and bb[3] <= _vis[3] - 4 * S
+        # a city name is MOVED, never deleted for a collision (review v3 N2: PARIS/ROUEN B7-17..19):
+        # right, left, above, below, then diagonals, before the dot-only last resort
+        _cands = [(x + F(10), y - F(11), x + F(12) + tw, y + F(11)), (x - F(12) - tw, y - F(11), x - F(10), y + F(11)),
+                  (x - tw / 2, y - F(30), x + tw / 2, y - F(10)), (x - tw / 2, y + F(12), x + tw / 2, y + F(32)),
+                  (x + F(10), y - F(32), x + F(12) + tw, y - F(12)), (x - F(12) - tw, y - F(32), x - F(10), y - F(12)),
+                  (x + F(10), y + F(14), x + F(12) + tw, y + F(34)), (x - F(12) - tw, y + F(14), x - F(10), y + F(34))]
+        b = next((bb for bb in _cands if _in(bb) and not _hit(bb)), None)
+        if b is None:   # every spot collides or leaves the frame: dot stays, name is not drawn over another label
+            dropped.append((n, 'city: name overlaps label')); cv2.circle(keep, (int(x), int(y)), int(F(12)), 1, -1); city_geo.append((n, x, y, kind, (x, y, x, y))); continue
         kb('city:' + n, b, 3 * S); cv2.circle(keep, (int(x), int(y)), int(F(12)), 1, -1); city_geo.append((n, x, y, kind, b))
     rivers = []
     if rivers_on:
@@ -110,7 +115,10 @@ def render_tactical(v, clio, active, labels=(), cities=(), grey=(), auto_labels=
         if kind == 'star': star(d, x, y, F(9), GOLD); d.ellipse([x - F(3.5), y - F(3.5), x + F(3.5), y + F(3.5)], outline=(90, 60, 20, 255), width=S)
         elif kind == 'site': d.ellipse([x - F(9), y - F(9), x + F(9), y + F(9)], fill=MAROON, outline=(255, 255, 255, 255), width=2 * S); d.ellipse([x - F(3), y - F(3), x + F(3), y + F(3)], fill=(255, 255, 255, 255))
         else: d.ellipse([x - F(5), y - F(5), x + F(5), y + F(5)], fill=INK + (255,), outline=PAPERC + (255,), width=S)
-        if b[2] > b[0]: d.text(((b[0]) if b[0] > x else (b[2]), (b[1] + b[3]) / 2), n, font=fc, fill=INK, anchor=('lm' if b[0] > x else 'rm'), stroke_width=2 * S, stroke_fill=PAPERC + (235,))
+        if b[2] > b[0]:   # anchor by where the name ended up: right/left of the dot, or centred above/below it
+            if b[0] > x: d.text((b[0], (b[1] + b[3]) / 2), n, font=fc, fill=INK, anchor='lm', stroke_width=2 * S, stroke_fill=PAPERC + (235,))
+            elif b[2] < x: d.text((b[2], (b[1] + b[3]) / 2), n, font=fc, fill=INK, anchor='rm', stroke_width=2 * S, stroke_fill=PAPERC + (235,))
+            else: d.text(((b[0] + b[2]) / 2, (b[1] + b[3]) / 2), n, font=fc, fill=INK, anchor='mm', stroke_width=2 * S, stroke_fill=PAPERC + (235,))
     names = shadow_pass(lay, blur=4, off=(3, 4), alpha=55)   # already contains the layer itself
     allb = list(boxes.values()); ov = lambda a, b: not (a[2] <= b[0] or b[2] <= a[0] or a[3] <= b[1] or b[3] <= a[1])
     pairs = [(i, j) for i in range(len(allb)) for j in range(i + 1, len(allb)) if ov(allb[i], allb[j])]

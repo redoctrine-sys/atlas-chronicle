@@ -81,6 +81,7 @@ def label_fit(view, geom, txt, size, track, land=None, min_size=11, two_line=Non
         x, y = view.proj(pt.x, pt.y)
         deg_px = view.proj(pt.x + 1, pt.y)[0] - x
         r = abs(r_deg * deg_px)
+        _opts = []
         for lines in ([txt] if not two_line else [txt, two_line]):
             s = size
             while s >= min_size:
@@ -91,8 +92,13 @@ def label_fit(view, geom, txt, size, track, land=None, min_size=11, two_line=Non
                     if inside and not (x - wd / 2 * S >= inside[0] + 4 * S and x + wd / 2 * S <= inside[2] - 4 * S
                                        and y - ht / 2 * S >= inside[1] + 4 * S and y + ht / 2 * S <= inside[3] - 4 * S):
                         s -= 1; continue   # shrink until the whole label is in view, else try next piece
-                    return (float(x), float(y), s, lines)
+                    _opts.append((s, lines)); break
                 s -= 1
+        if _opts:   # two lines only when clearly larger: a long name shrunk to min_size on one line (KHWAREZMID EMPIRE B18-17) reads worse than the same name stacked bigger
+            _one = _opts[0]
+            _two = _opts[1] if len(_opts) > 1 else None
+            s, lines = (_two if (_two and _two[0] >= _one[0] + 4) else _one)
+            return (float(x), float(y), s, lines)
     return None
 
 def draw_label(d, x, y, txt, size, track, col=INK, halo=PAPERC):

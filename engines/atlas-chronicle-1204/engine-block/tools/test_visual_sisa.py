@@ -290,14 +290,38 @@ class FadeAndPanel(unittest.TestCase):
         return open(os.path.join(HERE, '..', rel), encoding='utf-8').read()
 
     def test_panel_and_card_fade_03(self):
+        # review sheet v3 N1: 0.3 s still ghosted on sampled frames -> 0.12 s panel/card,
+        # alpha starts at exactly 0 (ease_in(delay)=0), selingan keeps locked 0.3 s
         s = self._src('block_engine.py')
-        self.assertIn("still_in(si) if FIX.get('panel_slots') else 1.2),0.3)", s)
-        self.assertIn('ease_in(lt,0,0.3)', s)          # card
+        self.assertIn('FADE_PANEL=0.10', s)
+        self.assertIn("still_in(si) if FIX.get('panel_slots') else 1.2),FADE_PANEL)", s)
+        self.assertIn('ease_in(lt,0,FADE_PANEL)', s)          # card
+        self.assertIn('ease_in(lt,_fs0,0.3)', s)              # selingan locked
         self.assertNotIn("else 1.2),0.6)", s)
 
-    def test_tag_fade_short(self):
+    def test_tag_fade_short_no_fadeout(self):
+        # N1/N5: tag/shield fade in 0.10 s from alpha 0 and HOLD to the cut;
+        # fading out at VO end left bare maps in the gap/tail (B8-22, B20-23)
         s = self._src('block_engine.py')
-        self.assertIn("ease_in(lt,0,0.2)*(1-ease_in(lt,rows[si]['vo']['durasi_dtk']-0.15,0.15))", s)
+        self.assertIn('FADE_TAG=0.07', s)
+        self.assertIn('u=ease_in(lt,0,FADE_TAG); r=', s)
+        self.assertNotIn("durasi_dtk']-0.15,0.15", s)
+
+    def test_subject_name_moved_not_deleted(self):
+        # review sheet v3 N2: city name tries moved spots before dot-only;
+        # siege marker gaps over baked names instead of striking through (ROUEN)
+        t = self._src(os.path.join('mapstyle', 'tactical_v17.py'))
+        self.assertIn('_cands = [', t)
+        r = self._src(os.path.join('mapstyle', 'region_v17.py'))
+        self.assertIn('MOVE the name', r)
+        s = self._src('block_engine.py')
+        self.assertIn('_marker_line', s)
+
+    def test_world_settle_zoom(self):
+        # review sheet v3 N5: world map no longer dead still; pins follow the scale
+        s = self._src('block_engine.py')
+        self.assertIn('_wsc=1.035-0.035*_wu', s)
+        self.assertIn('px=MW/2+(px-MW/2)*_wsc', s)
 
     def test_prolog_panel_one_layer(self):
         s = self._src(os.path.join('..', 'engine-prolog', 'prolog_engine.py'))

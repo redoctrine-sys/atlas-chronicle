@@ -349,7 +349,9 @@ def paste_fade(frame,img,x,y,alpha,scale=1.0):
         a=im.getchannel('A').point(lambda v:int(v*alpha)); im.putalpha(a)
     frame.paste(im,(int(x),int(y)),im)
 def ease_in(lt,delay=0.0,dur=0.6):
-    return smoother(min(max((lt-delay)/dur,0),1))
+    return smoother(min(max((lt-delay)/dur,0),1))   # alpha(delay)=0 exactly, alpha(delay+dur)=1
+FADE_PANEL=0.10   # panel still + fact card (review sheet v3 N1, 2026-12-19): 0.3 s left a 30-60% ghost on sampled frames (B19-08/B15-19 lt=still_in+0.10, B20-10/B6-09 card lt~0.2); 0.10 s = 3 frames, still a fade, rarely caught half-done. Selingan fullscreen keeps its locked 0.3 s.
+FADE_TAG=0.07     # pin tag + shield + fleet badge: alpha 0 at lt=0, full by 0.07 s, and NO fade-out at VO end -- the shot runs on to the next offset/tail, so fading out at dur-0.15 left bare maps (B8-22 t3:30, B20-23 t4:48) and half-gone tags (B9-04, B7-19 CHATEAU GAILLARD). The cut is the exit.
 CARD_KINDS=('noships','contract','arrived','debt')   # hand-drawn fact cards; every other card value is a text card (2026-12-19: unknown kinds drew an EMPTY cream panel on ~40 contact-sheet frames)
 CARD_XY={}
 def card_xy(si):
@@ -933,7 +935,7 @@ def map_crop(si, nl_only=False):
     out = v.crop([int(round(b)) for b in box]).resize((MW, MH), Image.LANCZOS)
     nl = _var(si, nl=True)
     if nl is not None and si == CUR['si'] and si in SLOT_REPORT and si in stills and FIX.get('panel_slots'):
-        S = SLOT_REPORT[si]; a = ease_in(CUR['lt'], still_in(si), 0.3)   # names fade under the still in step with the panel fade (G1)
+        S = SLOT_REPORT[si]; a = ease_in(CUR['lt'], still_in(si), FADE_PANEL)   # names fade under the still in step with the panel fade (G1/N1)
         if a > 0:
             m_ = PNL['mat'] + 8; R_ = (S['x'] - m_, S['y'] - m_, S['x'] + S['w'] + m_, S['y'] + S['h'] + m_)
             hit = [b for b in baked_boxes(si) if b[2] + dx > R_[0] and b[0] + dx < R_[2] and b[3] + dy > R_[1] and b[1] + dy < R_[3]]
@@ -1195,6 +1197,7 @@ def choose_slot(si):
             if _ov(Rw, [(b[0] + min(0.0, dx), b[1], b[2] + max(0.0, dx), b[3]) for b in wb]) > 0: continue   # troops must stay clear for every map shift 0..dx (box shows from t=0)
             sh = [(b[0] + dx, b[1], b[2] + dx, b[3]) for b in ev]
             if any(b[0] < 4 or b[2] > MW - 4 for b in sh): continue
+            if any(0 <= b[0] and b[2] <= MW and (b[0] + dx < 0 or b[2] + dx > MW) for b in baked): continue   # pan must not push a baked name off the map edge (MARSEILLE cut to MARSEIL, B16-15 review v3 N6)
             if _ov(Rr, [(b[0] + dx, b[1], b[2] + dx, b[3]) for b in moving]) > 0 or _ov(tuple(fixed[0]) if fixed else (0, 0, 0, 0), sh) > 0: continue
             cands.append((abs(dx), k, nm, x, y, dx))
         if cands:
@@ -1228,10 +1231,13 @@ for i in _times:
     frame=Image.new('RGB',(W,H),(43,36,29))
     if s.get('world'):
         mp=world.resize((MW,MH),Image.LANCZOS); shift=(0,0,1,1)
-        # blend dari taktis Zara ke dunia 2,4 dtk
-        if lt<1.6:
+        # blend dari taktis Zara ke dunia 2,4 dtk (si=0: no previous shot -- map_crop(-1) would blend in the LAST shot)
+        if si>0 and lt<1.6:
             prev,_=map_crop(si-1)
             mp=Image.blend(prev,mp,smoother(lt/1.6))
+        _wu=min(max(lt/max(rows[si]['vo']['durasi_dtk'],1),0),1); _wsc=1.035-0.035*_wu   # world shots sat dead still 12-18 s (review v3 N5): a 3.5% settle-zoom over the whole shot, no pan/arc zoom (Skipper zoom economy); pins below follow the same scale
+        if _wsc>1.001:
+            _ww,_wh=int(MW*_wsc),int(MH*_wsc); mp=mp.resize((_ww,_wh),Image.BILINEAR).crop(((_ww-MW)//2,(_wh-MH)//2,(_ww+MW)//2,(_wh+MH)//2))
         frame.paste(mp,(0,0)); d=ImageDraw.Draw(frame,'RGBA')
         # Zara berwarna, Mesir gelap: titik + label di posisi Robinson kasar
         from mapstyle.visual_gate import place_tag as _place_tag
@@ -1244,6 +1250,7 @@ for i in _times:
             rx=RX[ii]*(1-f)+RX[ii+1]*f; ry=RY[ii]*(1-f)+RY[ii+1]*f
             px=MW/2+0.8487*math.radians(lon)*rx*(MW/(2*0.8487*math.pi))*1.02
             py=MH/2-1.3523*ry*(MH/(2*1.3523))*0.92
+            px=MW/2+(px-MW/2)*_wsc; py=MH/2+(py-MH/2)*_wsc   # follow the settle-zoom
             _wpts.append((nama,px,py,col,side))
         _wobs=[(px-11,py-11,px+11,py+11) for _n,px,py,_c,_s in _wpts]+[(8,6,215,60)]; _wplaced=[]   # year badge top-left is an obstacle: no tag under it
         if si in SLOT_REPORT and si in stills and not s.get('fullscreen'):
@@ -1274,7 +1281,7 @@ for i in _times:
             if _bb or _dup_names:   # G5 (2026-12-19): during the 1.6 s camera blend BOTH maps' baked realm/city labels show at different places/sizes (ENGLAND ENGLAND, HRE HRE, GREAT JIN GREAT JIN at lt~1.1). Fade every baked label of the previous map out fast (gone by lt 0.9); the current map's labels arrive with the crossfade. Supersedes the dup-city-only mask (CAIRO case included).
                 _nl,_=map_crop(si-1, nl_only=True); _msk=Image.new('L',(MW,MH),0); _dm=ImageDraw.Draw(_msk)
                 _pdx,_pdy=pan_off(si-1,1e9)   # prev crop is taken at end-of-shot pan; settled coords alone missed the label by the pan offset
-                _fill=int(255*smoother(min(lt/0.9,1)))
+                _fill=int(255*smoother(min(lt/0.5,1)))   # prev baked names gone by lt 0.5 (was 0.9: GEORGIA ghost under the TBILISI tag at lt 0.35, B9-08 review v3 N6)
                 for b in _bb: _dm.rectangle([b[0]+_pdx-8,b[1]+_pdy-8,b[2]+_pdx+8,b[3]+_pdy+8],fill=_fill)
                 if not _bb:
                     for _cn,_clo,_cla in CITIES:
@@ -1291,9 +1298,9 @@ for i in _times:
             _aff=(a,0,cx0-a*(cx0+dx),0,a,cy0-a*(cy0+dy))
             warped=prev.transform((MW,MH),Image.AFFINE,_aff,resample=Image.BILINEAR,fillcolor=(238,229,208))
             # camera jump far enough that the previous map leaves the screen: where it is gone, show the new map (soft edge), never an empty paper frame (Kowalski M8: blank ~0.5 s at the 1199->1200 jump)
-            _cov=Image.new('L',(MW,MH),255).transform((MW,MH),Image.AFFINE,_aff,resample=Image.BILINEAR,fillcolor=0).filter(ImageFilter.GaussianBlur(max(18,int(36*QC_SCALE)))).point(lambda v:max(0,v-110)*255//145)   # erode: prev map fades out before its own edge, no coverage seam
+            _cov=Image.new('L',(MW,MH),255).transform((MW,MH),Image.AFFINE,_aff,resample=Image.BILINEAR,fillcolor=0).filter(ImageFilter.GaussianBlur(max(24,int(54*QC_SCALE)))).point(lambda v:max(0,v-90)*255//165)   # erode: prev map fades out before its own edge, no coverage seam
             warped=Image.composite(warped,mp,_cov)
-            mp=Image.blend(warped,mp,smoother(min(max((lt-0.55)/1.05,0),1)))   # crossfade through the whole move: holding the warped prev map until 1.2 s left its coverage rectangle visible as a bright ghost patch (B3-04 etc., 2026-12-19)
+            mp=Image.blend(warped,mp,smoother(min(max(lt/1.6,0),1)))   # crossfade from lt=0 through the whole move (review v3: a delayed start left the prev map owning the frame at lt 0.55 -- vertical coverage seam B21-12, baked label at ghost strength B18-08); holding the warped prev map left its coverage rectangle visible as a bright ghost patch (B3-04 etc., 2026-12-19)
         frame.paste(mp,(0,0)); d=ImageDraw.Draw(frame,'RGBA')
         # rute (one or several arrows; style/timing per kind from config route_style, per-shot override route_timing)
         for _ri,(kind,pts) in enumerate(([s['route']] if s.get('route') else [])+list(s.get('routes',[]))):
@@ -1334,24 +1341,31 @@ for i in _times:
                 if _o is not None:
                     _gx,_gy=screen_xy(_clo+_o[0],_cla+_o[1],cam,shift)
                     if -40<_gx<MW+40 and -40<_gy<MH+20:
-                        paste_fade(frame,_b,int(_gx-_b.width/2),int(_gy-_b.height/2),ease_in(lt,0,0.2),1.0); d=ImageDraw.Draw(frame,'RGBA')
+                        paste_fade(frame,_b,int(_gx-_b.width/2),int(_gy-_b.height/2),ease_in(lt,0,FADE_TAG),1.0); d=ImageDraw.Draw(frame,'RGBA')
         if s.get('cogs') and not VSYM['enabled']:
             for k,(lon,lat) in enumerate(_cg):
                 x,y=screen_xy(lon,lat,cam,shift)
                 d.polygon([(x-16,y+8),(x+16,y+8),(x+10,y+16),(x-10,y+16)],fill=(110,80,50,255),outline=INK+(255,))
                 d.line([x,y+8,x,y-20],fill=INK+(255,),width=3)
                 d.polygon([(x,y-20),(x+15,y-8),(x,y-2)],fill=CREAM+(255,),outline=INK+(255,))
+        def _marker_line(p0,p1,fill,width):   # siege/contact marker never strikes through a baked city/realm name (ROUEN crossed by the arc, B7-17..19 review v3 N2): segments inside a baked label box are skipped, the name stays readable, the marker reads around it
+            _bb=[(b[0]+pan_off(si,lt)[0]-6,b[1]-6,b[2]+pan_off(si,lt)[0]+6,b[3]+6) for b in baked_boxes(si)]
+            _n=max(2,int(math.hypot(p1[0]-p0[0],p1[1]-p0[1])//4))
+            for _k in range(_n):
+                _a=(p0[0]+(p1[0]-p0[0])*_k/_n,p0[1]+(p1[1]-p0[1])*_k/_n); _b=(p0[0]+(p1[0]-p0[0])*(_k+1)/_n,p0[1]+(p1[1]-p0[1])*(_k+1)/_n)
+                _m=((_a[0]+_b[0])/2,(_a[1]+_b[1])/2)
+                if any(q[0]<=_m[0]<=q[2] and q[1]<=_m[1]<=q[3] for q in _bb): continue
+                d.line([_a,_b],fill=fill,width=width)
         if s.get('siege'):
             zx,zy=screen_xy(*s.get('siege_at',ZARA),cam,shift)
-            if lt>1.8:  # kepungan setengah lingkar dari laut (barat)
-                d.arc([zx-58,zy-58,zx+58,zy+58],start=95,end=265,fill=(150,20,40,255),width=7)
+            if lt>1.8:  # kepungan setengah lingkar dari laut (barat), segmented so it can gap over baked names
+                _pts=[(zx+58*math.cos(math.radians(a)),zy+58*math.sin(math.radians(a))) for a in range(95,266,3)]
+                for _a,_b in zip(_pts,_pts[1:]): _marker_line(_a,_b,(150,20,40,255),7)
             if lt>3.4:  # X kontak saat fell
-                r=17; d.line([zx-r,zy-r,zx+r,zy+r],fill=(200,25,35,255),width=8)
-                d.line([zx-r,zy+r,zx+r,zy-r],fill=(200,25,35,255),width=8)
+                r=17; _marker_line((zx-r,zy-r),(zx+r,zy+r),(200,25,35,255),8); _marker_line((zx-r,zy+r),(zx+r,zy-r),(200,25,35,255),8)
         if s.get('contact_x') and lt>3.4:   # same X as the siege contact: tactical battle shot with no animated army (shot plan simbol_x)
             cx_,cy_=screen_xy(*s['contact_x'],cam,shift); r=17
-            d.line([cx_-r,cy_-r,cx_+r,cy_+r],fill=(200,25,35,255),width=8)
-            d.line([cx_-r,cy_+r,cx_+r,cy_-r],fill=(200,25,35,255),width=8)
+            _marker_line((cx_-r,cy_-r),(cx_+r,cy_+r),(200,25,35,255),8); _marker_line((cx_-r,cy_+r),(cx_+r,cy_-r),(200,25,35,255),8)
         if s.get('forbid'):
             rx,ry=screen_xy(*s.get('forbid_at',(12.49,41.89)),cam,shift)
             if lt>5.5:
@@ -1367,7 +1381,7 @@ for i in _times:
                 d=ImageDraw.Draw(frame,'RGBA'); f=(map_font(14,True) if FIX.get('font_unify') else font(12,True)); tw=d.textlength(nama,font=f)
                 _hw=17 if _att else max(17,tw/2+3)   # measured caption width (len*7 underestimated wide names): shield+caption clamped inside the frame
                 x=min(max(x,_hw+4),MW-_hw-4); y=min(max(y,25),MH-(25 if _att else 46))
-                u=ease_in(lt,0.1*_k,0.2)*(1-ease_in(lt,rows[si]['vo']['durasi_dtk']-0.15,0.15)); sh=shield_img(c1,c2,emb)
+                u=ease_in(lt,0.05*_k,FADE_TAG); sh=shield_img(c1,c2,emb)   # no fade-out: hold to the cut (N1/N5)
                 paste_fade(frame,sh,x-17,y-21,u,0.7+0.3*u)
                 d=ImageDraw.Draw(frame,'RGBA')
                 if u>0 and not _att:
@@ -1395,12 +1409,12 @@ for i in _times:
             x,y=screen_xy(lon,lat,cam,shift)
             if not (-60<x<MW+60 and -40<y<MH+40): continue
             x=min(max(x,18),MW-18); y=min(max(y,18),MH-18)   # clamp ring+dot inside the frame (tag clamp below follows this centre)
-            u=ease_in(lt,0,0.2)*(1-ease_in(lt,rows[si]['vo']['durasi_dtk']-0.15,0.15)); r=(11+5*math.sin(min(lt*2.6,math.pi)) if lt<1.4 else 11)*(0.7+0.3*u)
+            u=ease_in(lt,0,FADE_TAG); r=(11+5*math.sin(min(lt*2.6,math.pi)) if lt<1.4 else 11)*(0.7+0.3*u)
             d.ellipse([x-r,y-r,x+r,y+r],outline=(255,240,200,int(255*u)),width=3)
             d.ellipse([x-5,y-5,x+5,y+5],fill=col+(int(255*u),),outline=CREAM+(int(255*u),),width=2)
             lab=label(nama,col)
             lx=int(x+r+12) if side=='r' else int(x-r-12-lab.width)
-            lx=min(max(lx,4),MW-lab.width-4); ly=int(min(max(y-lab.height/2,4),MH-lab.height-4))
+            lx=min(max(lx,8),MW-lab.width-8); ly=int(min(max(y-lab.height/2,12),MH-lab.height-12))   # 8 px margin: torn edge must not clip at the frame top (RUS' B4-04)
             _moved=False
             if FIX.get('label_collision'):
                 def _hit(lx_,ly_):
@@ -1410,11 +1424,11 @@ for i in _times:
                     _best=None; _least=None
                     _cands=[]
                     for _sd in (side,'l' if side=='r' else 'r'):
-                        for _dy in (0,-26,26,-52,52,-78,78,-104,104,-130,130,-156,156,-182,182):
-                            for _dx in (0,36,-36,72,-72,108,-108,144,-144):
+                        for _dy in (0,-26,26,-52,52,-78,78,-104,104,-130,130,-156,156,-182,182,-208,208,-234,234):   # wider search before least-overlap: TBILISI tag still covered GEORGIA at +-182 (B9-08 review v3 N6); a moved tag gets a leader, a covered name is unreadable
+                            for _dx in (0,36,-36,72,-72,108,-108,144,-144,180,-180,216,-216):
                                 _cands.append((abs(_dy)+abs(_dx)+(0 if _sd==side else 30),_sd,_dy,_dx))   # nearest displacement first: a far sideways jump must not beat a small vertical shift (BOULOGNE/HRE tags swapped sides B20-13)
                     for _cost,_sd,_dy,_dx in sorted(_cands):
-                        _lx=int(x+r+12) if _sd=='r' else int(x-r-12-lab.width); _lx=min(max(_lx+_dx,4),MW-lab.width-4); _ly=int(min(max(y-lab.height/2+_dy,4),MH-lab.height-4))
+                        _lx=int(x+r+12) if _sd=='r' else int(x-r-12-lab.width); _lx=min(max(_lx+_dx,8),MW-lab.width-8); _ly=int(min(max(y-lab.height/2+_dy,12),MH-lab.height-12))
                         _bx=(_lx-4,_ly-3,_lx+lab.width+4,_ly+lab.height+3); _ovv=_ov(_bx,_obst)+_ov(_bx,_placed)
                         if _least is None or _ovv<_least[0]: _least=(_ovv,_lx,_ly)
                         if not _hit(_lx,_ly): _best=(_lx,_ly); break
@@ -1484,7 +1498,7 @@ for i in _times:
             _foc=tuple(s.get('still_focus') or (0.5,0.5))   # cover crop (2026-12-19): aspect kept, focus picks the window (B19-15 portrait-ish still was squashed 34%)
             PANEL_CACHE[key]=im.crop(_vg_cover_crop_box(im.width,im.height,pw,ph,_foc,sc)).resize((pw,ph),Image.BILINEAR)
         crop=PANEL_CACHE[key].copy()
-        fade=ease_in(lt,0.3 if s.get('fullscreen') else (still_in(si) if FIX.get('panel_slots') else 1.2),0.3)   # 0.3 s like the locked selingan fade: a 0.6 s panel fade left a translucent ghost rectangle on sampled frames (G1 B6-13/B7-10/B18-11/18)
+        fade=ease_in(lt,0.3 if s.get('fullscreen') else (still_in(si) if FIX.get('panel_slots') else 1.2),FADE_PANEL)   # 0.10 s (N1): 0.3 s still left a translucent ghost rectangle on sampled frames (B19-08/B15-19); selingan fullscreen below keeps the locked 0.3 s
         if _fsd:   # selingan: 0.3 s fade in (not for a transition at 0.0: the still is already up), 0.3 s fade out unless it ends with the shot (punch at the end: next shot opens on its map)
             fade=1.0 if _fs0<0.05 and lt<0.3 else ease_in(lt,_fs0,0.3)
             if _fs0+_fsd<_shd-0.05: fade=min(fade,1-ease_in(lt,_fs0+_fsd-0.3,0.3))
@@ -1507,7 +1521,7 @@ for i in _times:
             if not _vis_img: STILL_EMPTY[si]=STILL_EMPTY.get(si,0)+1
     if s.get('card') and not (si in stills and (_fs_on or not _fsd)):   # fact card never stacks on a still panel/fullscreen (caption already carries the text); a shot whose still file is missing still gets its card
         _cf=frame.copy(); draw_card(_cf,s['card'],smoother(min(max((lt-0.5)/2.2,0),1)),s.get('caption',''),card_xy(si))
-        frame.paste(Image.blend(frame,_cf,ease_in(lt,0,0.3)),(0,0))   # card fade 0.3 s, same ghost reason (G1 B20-10/B6-09); d=ImageDraw.Draw(frame,'RGBA')
+        frame.paste(Image.blend(frame,_cf,ease_in(lt,0,FADE_PANEL)),(0,0))   # card fade 0.10 s, same ghost reason (N1 B20-10/B6-09/B5-02); d=ImageDraw.Draw(frame,'RGBA')
     # legenda maks 3, hanya shot kemunculan simbol
     _leg_rows=legend_rows(si) if ((s.get('legend') or (FIX.get('auto_legend') and 1.0<=lt<=6.4)) and not _fs_on and not s.get('fullscreen')) else []   # no legend while a fullscreen still covers the map: it would explain symbols nobody can see (B13-01 selingan, swatch sampled from the still)
     if _leg_rows and not FIX.get('legend_in_rail'):

@@ -98,6 +98,13 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
         kept = []; kb_ = []; pend_leader = []
         rk = {n_.lower(): i for i, n_ in enumerate(CITY_RANK)}; lite = {n_.lower() for n_ in CITY_LITE}
         for g_ in sorted(city_geo, key=lambda g: (rk.get(g[0].lower(), 999), city_geo.index(g))):   # importance first, then data order
+            if any(ovb(g_[5], z) for z in avoid + kb_) and not any(ovb(g_[4], z) for z in avoid):   # name collides but shield/dot is free: MOVE the name (left/above/below the dot), never delete it for a collision (review v3 N2)
+                _tw = g_[5][2] - g_[5][0]
+                for _alt in [(g_[1] - 10 * S - _tw, g_[2] - 10 * S, g_[1] - 8 * S, g_[2] + 10 * S),
+                             (g_[1] - _tw / 2, g_[2] - 32 * S, g_[1] + _tw / 2, g_[2] - 12 * S),
+                             (g_[1] - _tw / 2, g_[2] + 14 * S, g_[1] + _tw / 2, g_[2] + 34 * S)]:
+                    if _alt[0] >= _vis[0] + 4 * S and _alt[1] >= _vis[1] + 4 * S and _alt[2] <= _vis[2] - 4 * S and _alt[3] <= _vis[3] - 4 * S and not any(ovb(_alt, z) for z in avoid + kb_ + list(grp_pre.values())) and not any(ovb(g_[4], z) for z in grp_pre.values()):   # a moved city name (or its newly-kept shield) must not kill a realm label (PARIS/FRANCE B20-10, GEORGIA B9-08)
+                        g_ = (g_[0], g_[1], g_[2], g_[3], g_[4], _alt); break
             if any(ovb(g_[4], z) or ovb(g_[5], z) for z in avoid):
                 if g_[0].lower() in {n_.lower() for n_ in LEADER_CITIES}: pend_leader.append(g_)
                 else: dropped.append((g_[0], 'city: event zone'))
@@ -193,7 +200,9 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
     for n, x, y, ch, b_sh, b_tx in city_geo:
         d.ellipse([x - 3 * S, y - 3 * S, x + 3 * S, y + 3 * S], fill=GOLD, outline=(90, 60, 20, 255), width=S)
         if b_sh is not None: sx, sy = (b_sh[0] + b_sh[2]) / 2, (b_sh[1] + b_sh[3]) / 2; shield(d, sx, sy, 13 * S, 17 * S, tuple(int(c * 0.7) for c in city_col[n]), ch)
-        d.text(((b_tx[0] + 1 * S) if b_tx[0] > x else (b_tx[2] - 1 * S), y), n, font=fc, fill=INK, anchor=('lm' if b_tx[0] > x else 'rm'), stroke_width=3 * S // 2, stroke_fill=PAPERC + (235,))
+        if b_tx[0] > x: d.text((b_tx[0] + 1 * S, (b_tx[1] + b_tx[3]) / 2), n, font=fc, fill=INK, anchor='lm', stroke_width=3 * S // 2, stroke_fill=PAPERC + (235,))
+        elif b_tx[2] < x: d.text((b_tx[2] - 1 * S, (b_tx[1] + b_tx[3]) / 2), n, font=fc, fill=INK, anchor='rm', stroke_width=3 * S // 2, stroke_fill=PAPERC + (235,))
+        else: d.text(((b_tx[0] + b_tx[2]) / 2, (b_tx[1] + b_tx[3]) / 2), n, font=fc, fill=INK, anchor='mm', stroke_width=3 * S // 2, stroke_fill=PAPERC + (235,))   # name moved above/below the dot (N2)
     for n, x, y, bx, cx_, cy_ in leaders:   # leader line (under dot + name), then dot, then the name on its own paper-halo
         hw = (bx[2] - bx[0]) / 2; hh = (bx[3] - bx[1]) / 2; t_ = min(hw / max(abs(cx_ - x), 1e-6), hh / max(abs(cy_ - y), 1e-6), 1.0)
         ex, ey = cx_ - (cx_ - x) * t_ * 0.0, cy_   # ends inside the label (centre) as the engine's other leader lines
