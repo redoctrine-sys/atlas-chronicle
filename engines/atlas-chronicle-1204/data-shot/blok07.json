@@ -78,7 +78,8 @@
    ],
    "world": true,
    "fullscreen_start": 0.0,
-   "fullscreen_dur": 4.0
+   "fullscreen_dur": 4.0,
+   "fullscreen_still": "still-selingan/B7-01.webp"
   },
   {
    "kode": "B7-02",

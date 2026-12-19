@@ -17,8 +17,8 @@ Perbaikan Sonnet saja, jangan Opus. Tes contact sheet sebelum render video.
 - [ ] Konflik internal tanpa pasukan: tanpa shield, pakai still fullscreen
 - [ ] Party tanpa kalimat lokasi tidak perlu posisi di peta, contoh Alexios B3
 - [ ] Legend tanpa teks data sheet seperti debt; isi shield + aturan warna
-- [ ] Wash wilayah suku B2 ada, wash Temujin membesar ikut wilayah
-- [ ] Wash Byzantium sempurna, tidak terpotong/berlubang
+- [x] Wash wilayah suku B2 ada, wash Temujin membesar ikut wilayah (data 2026-12-19, bukti geometri di docs/verifikasi-data-wash-still-20261219.md; frame belum dites)
+- [x] Wash Byzantium sempurna, tidak terpotong/berlubang (data 2026-12-19, bukti geometri di docs/verifikasi-data-wash-still-20261219.md; frame belum dites)
 - [ ] Panah tidak berkedip, kepala searah rute, contoh Ani-Shamkor-Tbilisi
 - [ ] Tekstur peta konsisten zoom sama, contoh B4-12
 - [ ] Pohon dan simbol tidak berubah antarshot zoom sama
@@ -31,11 +31,11 @@ Perbaikan Sonnet saja, jangan Opus. Tes contact sheet sebelum render video.
 - [x] MONGOL EMPIRE sebelum 1206 dan flashback 1127 B15-02
 - [x] BUDAPEST diganti BUDA
 - [x] MAMLUK DYNASTY 1203, SIND-HABBARI, deny-list diverifikasi Muse
-- [ ] Label salah pemilik: ZENGID di Armenia/Azerbaijan
+- [x] Label salah pemilik: ZENGID di Armenia/Azerbaijan (data 2026-12-19, bukti geometri di docs/verifikasi-data-wash-still-20261219.md; frame belum dites)
 - [x] BYZANTINE EMPIRE di Thrace/Greece sesudah 1204
 - [x] LOHARA di Pamir, KHWAREZMID dobel
-- [ ] Wash salah: Normandia merah sesudah Jun 1204
-- [ ] Wash Mongol menelan suku sebelum ditaklukkan
+- [x] Wash salah: Normandia merah sesudah Jun 1204 (data 2026-12-19, bukti geometri di docs/verifikasi-data-wash-still-20261219.md; frame belum dites)
+- [x] Wash Mongol menelan suku sebelum ditaklukkan (data 2026-12-19, bukti geometri di docs/verifikasi-data-wash-still-20261219.md; frame belum dites)
 - [ ] Wash Rum ke Aegean 1202, Jin pegang utara 1233
 - [ ] Warna Brittany/Anjou dan Jin/Song berubah antarshot
 - [ ] Still menutup subjek/kontak, bercak hantu still
@@ -62,7 +62,7 @@ Perbaikan Sonnet saja, jangan Opus. Tes contact sheet sebelum render video.
 - [x] Gate shield negara/pasukan + posisi, hasil nol
 - [ ] Gate legend di engine
 - [x] Deny-list jadi gate keras, verifikasi Muse selesai, Code pasang
-- [ ] Wash per tahun polity_override
+- [x] Wash per tahun polity_override (data 2026-12-19, bukti geometri di docs/verifikasi-data-wash-still-20261219.md; frame belum dites)
 - [x] Daftar still pengganti 151 shot, 91 tanpa still, per blok selesai Muse
 - [x] Still pengganti dibuat/dipasang per daftar
 

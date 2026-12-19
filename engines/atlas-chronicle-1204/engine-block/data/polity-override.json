@@ -1,36 +1,13 @@
 [
  {
   "name": "Sind-Habbari Dynasty",
-  "op": "subtract",
+  "op": "intersect",
   "geometry": {
    "type": "Polygon",
-   "coordinates": [
-    [
-     [
-      -180,
-      -90
-     ],
-     [
-      180,
-      -90
-     ],
-     [
-      180,
-      90
-     ],
-     [
-      -180,
-      90
-     ],
-     [
-      -180,
-      -90
-     ]
-    ]
-   ]
+   "coordinates": []
   },
   "from": 1026,
-  "_nota": "Habbari Emirate (Mansura) berakhir c.1011-1025 (Wikipedia Habbari Emirate; UNESCO Silk Road vol IVa: 1025, Mahmud dari Ghazna). Cliopatria memuatnya sampai 1201 -> wash dibuang mulai 1026. Diverifikasi 2026-12-18."
+  "_nota": "Habbari Emirate (Mansura) berakhir c.1011-1025 (Wikipedia Habbari Emirate; UNESCO Silk Road vol IVa: 1025, Mahmud dari Ghazna). Cliopatria memuatnya sampai 1201 -> wash dibuang mulai 1026. Diverifikasi 2026-12-18. Op intersect geometri kosong (jalur data 2026-12-19): subtract dunia saat polity absen justru ditambahkan engine sebagai wash; intersect kosong menghapus wash bila ada dan dilewati bila absen."
  },
  {
   "name": "Sultanate of Rum",
@@ -102,37 +79,14 @@
  },
  {
   "name": "Byzantine Empire",
-  "op": "subtract",
+  "op": "intersect",
   "geometry": {
    "type": "Polygon",
-   "coordinates": [
-    [
-     [
-      -180,
-      -90
-     ],
-     [
-      180,
-      -90
-     ],
-     [
-      180,
-      90
-     ],
-     [
-      -180,
-      90
-     ],
-     [
-      -180,
-      -90
-     ]
-    ]
-   ]
+   "coordinates": []
   },
-  "from": 1204.3,
-  "to": 1205.99,
-  "_nota": "Konstantinopel jatuh April 1204: tidak ada lagi polity 'Byzantine Empire'; penerus: Latin (Thrace/Konstantinopel), Nicaea 1205, Epirus, Trebizond. Muse PARALEL-MUSE-20261218.md bagian 4 (Antalya direbut Rum 1207; Rouen 24 Jun 1204; Kaifeng 1233); mekanisme Code"
+  "from": 1204.28,
+  "to": 1300,
+  "_nota": "Konstantinopel jatuh April 1204: tidak ada lagi polity 'Byzantine Empire'; penerus: Latin (Thrace/Konstantinopel), Nicaea 1205, Epirus, Trebizond. Muse PARALEL-MUSE-20261218.md bagian 4 (Antalya direbut Rum 1207; Rouen 24 Jun 1204; Kaifeng 1233); mekanisme Code Diperluas jalur data 2026-12-19: jendela lama berhenti 1205.99 sehingga wash Byzantium Cliopatria kembali di snapshot >=1206; sesudah Apr 1204 tidak ada polity Byzantine Empire (penerus: Latin/Nicaea/Epirus/Trebizond terpisah). Op intersect geometri kosong (jalur data 2026-12-19): subtract dunia saat polity absen justru ditambahkan engine sebagai wash; intersect kosong menghapus wash bila ada dan dilewati bila absen."
  },
  {
   "name": "Latin Empire",
@@ -152,61 +106,38 @@
  },
  {
   "name": "Great Jin",
-  "op": "subtract",
+  "op": "intersect",
   "geometry": {
    "type": "Polygon",
-   "coordinates": [
-    [
-     [
-      -180,
-      -90
-     ],
-     [
-      180,
-      -90
-     ],
-     [
-      180,
-      90
-     ],
-     [
-      -180,
-      90
-     ],
-     [
-      -180,
-      -90
-     ]
-    ]
-   ]
+   "coordinates": []
   },
   "from": 1233.4,
   "to": 1240,
-  "_nota": "Kaifeng jatuh 29 Mei 1233, Jin berakhir 1234 (Britannica/Muse). Muse PARALEL-MUSE-20261218.md bagian 4 (Antalya direbut Rum 1207; Rouen 24 Jun 1204; Kaifeng 1233); mekanisme Code"
+  "_nota": "Kaifeng jatuh 29 Mei 1233, Jin berakhir 1234 (Britannica/Muse). Muse PARALEL-MUSE-20261218.md bagian 4 (Antalya direbut Rum 1207; Rouen 24 Jun 1204; Kaifeng 1233); mekanisme Code Op intersect geometri kosong (jalur data 2026-12-19): subtract dunia saat polity absen justru ditambahkan engine sebagai wash; intersect kosong menghapus wash bila ada dan dilewati bila absen."
  },
  {
   "name": "Angevin Empire",
   "op": "subtract",
   "file": "data/override-geom/normandy-1204.json",
   "from": 1204.48,
-  "to": 1205.99,
-  "_nota": "Rouen menyerah 24 Jun 1204 (Muse PARALEL-MUSE-20261218.md): Normandia merah (Angevin) hanya sebelum itu; sesudahnya wash Prancis. Poligon Normandia kasar (garis luar duchy), dipotong garis pantai oleh land mask."
+  "to": 1300,
+  "_nota": "Rouen menyerah 24 Jun 1204 (Muse PARALEL-MUSE-20261218.md): Normandia merah (Angevin) hanya sebelum itu; sesudahnya wash Prancis. Poligon Normandia kasar (garis luar duchy), dipotong garis pantai oleh land mask. Diperluas jalur data 2026-12-19 melewati 1205.99: Normandia tetap Prancis sesudah Rouen 24 Jun 1204."
  },
  {
   "name": "Kingdom of France",
   "op": "union",
   "file": "data/override-geom/normandy-1204.json",
   "from": 1204.48,
-  "to": 1205.99,
-  "_nota": "Rouen menyerah 24 Jun 1204 (Muse PARALEL-MUSE-20261218.md): Normandia merah (Angevin) hanya sebelum itu; sesudahnya wash Prancis. Poligon Normandia kasar (garis luar duchy), dipotong garis pantai oleh land mask."
+  "to": 1300,
+  "_nota": "Rouen menyerah 24 Jun 1204 (Muse PARALEL-MUSE-20261218.md): Normandia merah (Angevin) hanya sebelum itu; sesudahnya wash Prancis. Poligon Normandia kasar (garis luar duchy), dipotong garis pantai oleh land mask. Diperluas jalur data 2026-12-19 melewati 1205.99: Normandia tetap Prancis sesudah Rouen 24 Jun 1204."
  },
  {
   "name": "(Kingdom of France)",
   "op": "union",
   "file": "data/override-geom/normandy-1204.json",
   "from": 1204.48,
-  "to": 1205.99,
-  "_nota": "Rouen menyerah 24 Jun 1204 (Muse PARALEL-MUSE-20261218.md): Normandia merah (Angevin) hanya sebelum itu; sesudahnya wash Prancis. Poligon Normandia kasar (garis luar duchy), dipotong garis pantai oleh land mask."
+  "to": 1300,
+  "_nota": "Rouen menyerah 24 Jun 1204 (Muse PARALEL-MUSE-20261218.md): Normandia merah (Angevin) hanya sebelum itu; sesudahnya wash Prancis. Poligon Normandia kasar (garis luar duchy), dipotong garis pantai oleh land mask. Diperluas jalur data 2026-12-19 melewati 1205.99: Normandia tetap Prancis sesudah Rouen 24 Jun 1204."
  },
  {
   "name": "Mongol tribes (Temujin)",
@@ -3161,5 +3092,83 @@
   "to": 1205.99,
   "_nota": "Wash suku stepa (Muse: wash suku B2 ada, Temujin membesar; Mongol tidak menelan suku sebelum ditaklukkan, Tayang di luar wash). Elips perkiraan wilayah suku; tanggal: Tatar kalah 1202 akhir, Kereit hancur musim gugur 1203, Naiman musim gugur 1204 (Chakirmaut).",
   "nolabel": true
+ },
+ {
+  "name": "Lohara Dynasty",
+  "op": "intersect",
+  "from": 1172,
+  "to": 1300,
+  "geometry": {
+   "type": "Polygon",
+   "coordinates": []
+  },
+  "_nota": "Dinasti Lohara Kashmir berakhir c.1171 (deny-list terverifikasi Muse 2026-12-18); Cliopatria meneruskan wash-nya sampai jauh sesudah 1200 termasuk Pamir. Wash dibuang, label sudah ditolak deny-list. Pengganti Kashmir tidak dikarang: wilayah netral sampai data penerus bersumber. Op intersect geometri kosong (jalur data 2026-12-19): subtract dunia saat polity absen justru ditambahkan engine sebagai wash; intersect kosong menghapus wash bila ada dan dilewati bila absen."
+ },
+ {
+  "name": "Gahadavala Dynasty",
+  "op": "intersect",
+  "from": 1198,
+  "to": 1300,
+  "geometry": {
+   "type": "Polygon",
+   "coordinates": []
+  },
+  "_nota": "Jayachandra kalah Chandawar 1194, sisa Gahadavala sampai 1197 (deny-list terverifikasi); Cliopatria 1169-1201 + near_year_tol menggambar wash-nya di snapshot 1202-1206. Wash dibuang mulai 1198. Op intersect geometri kosong (jalur data 2026-12-19): subtract dunia saat polity absen justru ditambahkan engine sebagai wash; intersect kosong menghapus wash bila ada dan dilewati bila absen."
+ },
+ {
+  "name": "Zengid Dynasty",
+  "op": "intersect",
+  "from": 1198,
+  "to": 1300,
+  "geometry": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     [
+      35.5,
+      32.5
+     ],
+     [
+      46.0,
+      32.5
+     ],
+     [
+      46.0,
+      38.5
+     ],
+     [
+      35.5,
+      38.5
+     ],
+     [
+      35.5,
+      32.5
+     ]
+    ]
+   ]
+  },
+  "_nota": "Wash Zengid Cliopatria meluber ke Armenia/Azerbaijan (bounds sampai 49.2E/41.1N, tumpang tindih Georgia/Shirvan). Dipotong ke kotak yang sama dengan label_box deny-list: Mosul/Aleppo/Jazira lon35.5-46 lat32.5-38.5 (jalur data 2026-12-19)."
+ },
+ {
+  "name": "Brythons",
+  "op": "intersect",
+  "from": 1101,
+  "to": 1300,
+  "geometry": {
+   "type": "Polygon",
+   "coordinates": []
+  },
+  "_nota": "Label Brythons ditolak deny-list sesudah 1100; wash-nya (Wales tengah+Galloway) juga anakronis 1198-1215. Kingdom of Gwynedd sudah polity Cliopatria terpisah, jadi wash Brythons dibuang, bukan diganti nama."
+ },
+ {
+  "name": "Khwarezmid Dynasty",
+  "op": "intersect",
+  "from": 1202,
+  "to": 1300,
+  "geometry": {
+   "type": "Polygon",
+   "coordinates": []
+  },
+  "_nota": "Dynasty 1195-1201, Empire mulai 1202 tidak tumpang tindih (review Code); near_year_tol menggambar wash Dynasty di snapshot 1202-1206 menimpa Empire. Wash Dynasty dibuang mulai 1202."
  }
 ]
