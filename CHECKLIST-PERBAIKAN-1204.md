@@ -36,8 +36,8 @@ Perbaikan Sonnet saja, jangan Opus. Tes contact sheet sebelum render video.
 - [x] LOHARA di Pamir, KHWAREZMID dobel
 - [x] Wash salah: Normandia merah sesudah Jun 1204 (data 2026-12-19, bukti geometri di docs/verifikasi-data-wash-still-20261219.md; frame belum dites)
 - [x] Wash Mongol menelan suku sebelum ditaklukkan (data 2026-12-19, bukti geometri di docs/verifikasi-data-wash-still-20261219.md; frame belum dites)
-- [ ] Wash Rum ke Aegean 1202, Jin pegang utara 1233
-- [ ] Warna Brittany/Anjou dan Jin/Song berubah antarshot
+- [x] Wash Rum ke Aegean 1202, Jin pegang utara 1233 (data 2026-12-19 jalur sisa-wash: strip Aegea diperpanjang s.d. 1300, union Antalya 1207 + Sinop 1214, B21-10 year_dec 1233.6; bukti geometri + frame 960 di docs/verifikasi-sisa-wash-20261219.md; vonis mata Skipper belum)
+- [x] Warna Brittany/Anjou dan Jin/Song berubah antarshot (data 2026-12-19 jalur sisa-wash: tabrakan warna hash Angevin/Jin/Mongol biru sama; warna spec tetap di 21 config; bukti frame 960 di docs/verifikasi-sisa-wash-20261219.md; vonis mata Skipper belum)
 - [ ] Still menutup subjek/kontak, bercak hantu still
 - [x] Still Innocent dead B21-07 diganti, bukan paus hidup berkhotbah
 - [ ] Header rail 1198-1203 THE CRUSADE salah sepanjang video
@@ -102,3 +102,5 @@ Perbaikan Sonnet saja, jangan Opus. Tes contact sheet sebelum render video.
 - Satu file satu pemilik, branch terpisah, fetch+rebase sebelum push.
 - Serah terima berisi hash dan item checklist yang bergerak.
 - Contact sheet file sampai ke Skipper, bukan hanya laporan lolos.
+
+- [x] Temuan review Code contact sheet 2026-12-19 (wash/label/warna): B13-15 today tanpa label dinasti, Kara-Khitans sesudah 1218 dihapus, label Mamluk dibatasi India utara, Angevin dipotong dari Normandia sesudah 1204, warna spec England/Khwarezm/Toulouse/Trebizond, pin ZARA B2-01 dicabut, shield Innocent B20-04 ke Roma (data jalur sisa-wash; bukti geometri + frame 960 di docs/verifikasi-sisa-wash-20261219.md; vonis mata Skipper belum; B1-02 label RUM + B19-19 Almohad laut menunggu vonis frame)
