@@ -148,7 +148,8 @@ def cues_for(text,dur):
         out.append((t,t+d,lines)); t+=d
     CUES_CACHE[text]=out; return out
 
-W,H,FPS=1280,720,30; MW,MH=1120,623
+QC_SCALE=float(os.environ.get('QC_SCALE','1'))  # mode QC resmi: 0.75 = frame 960x540 contact sheet
+W,H,FPS=int(1280*QC_SCALE),int(720*QC_SCALE),30; MW,MH=int(1120*QC_SCALE),int(623*QC_SCALE)
 def smoother(u): u=min(max(u,0),1); return u*u*u*(u*(u*6-15)+10)
 def cam_at(i,t):
     """dua fase: pan dulu (0-40% transisi), lalu zoom berjangkar (40-100%)."""
@@ -378,7 +379,7 @@ def draw_card(frame,kind,prog):
 sys.path.insert(0,f'{BASE}/peta/regional')
 import render_peta_regional_uji90 as R
 from scipy import ndimage as _ndi
-R.W,R.H=1680,945
+R.W,R.H=int(1680*QC_SCALE),int(945*QC_SCALE)
 SHORT=dict(ST['short'])   # None = no label (polity not labelled on the map)
 def short_name(n):
     if n in SHORT: return SHORT[n]

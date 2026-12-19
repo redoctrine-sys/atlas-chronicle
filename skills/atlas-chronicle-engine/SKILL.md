@@ -100,3 +100,5 @@ Commit repo yang dipakai, hasil tiga tahap (PASS/FAIL + baris yang gagal), waktu
 - **Deny-list post-render**: label yang benar-benar tergambar dicatat per shot (`rendered_labels`, ikut meta cache) dan dicek di `run_gates` terhadap entri `terverifikasi` di luar tahun sahnya = FAIL. Cache lama tanpa `rendered_labels` = DENY NOTE (belum terbukti), bukan PASS diam-diam. Preflight tetap peringatan data, bukan bukti label tampil/tidak.
 - **Legend**: kata data-sheet dicek per kata utuh (`legend_data_word`): "owed" tidak cocok "flowed", "marks" tidak cocok "landmarks". Preflight 21 blok 2026-12-19: 0 temuan legend.
 - **Landscape densitas**: grid tanpa snap langkah geografis (`_quant_step` = raw), densitas glyph persis gaya terkunci; dibuktikan tes grid + frame sintetis war/region di `tools/test_visual_sisa.py`. Bukti frame medan asli tetap contact sheet.
+
+- Mode QC contact sheet: QC_SCALE=0.75 -> frame 960x540 proporsional (layout/label/subtitle/still/badge ikut skala); blok 1-5 resolusi penuh, blok 6+ QC 960 (2026-12-19).
