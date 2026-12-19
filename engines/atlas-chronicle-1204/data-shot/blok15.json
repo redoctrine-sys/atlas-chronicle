@@ -52,7 +52,8 @@
    "grey": [],
    "fullscreen_start": 0.0,
    "fullscreen_dur": 3.6,
-   "fullscreen_still": "still-selingan/B15-01.webp"
+   "fullscreen_still": "still-selingan/B15-01.webp",
+   "panel": "still"
   },
   {
    "kode": "B15-02",

@@ -142,7 +142,8 @@
    "movement": true,
    "fullscreen_start": 0.0,
    "fullscreen_dur": 3.4,
-   "fullscreen_still": "still-selingan/B6-01.webp"
+   "fullscreen_still": "still-selingan/B6-01.webp",
+   "panel": "still"
   },
   {
    "kode": "B6-02",

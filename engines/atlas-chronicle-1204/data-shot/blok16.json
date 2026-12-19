@@ -65,7 +65,8 @@
    "grey": [],
    "fullscreen_start": 0.0,
    "fullscreen_dur": 4.0,
-   "fullscreen_still": "still-selingan/B16-01.webp"
+   "fullscreen_still": "still-selingan/B16-01.webp",
+   "panel": "still"
   },
   {
    "kode": "B16-02",

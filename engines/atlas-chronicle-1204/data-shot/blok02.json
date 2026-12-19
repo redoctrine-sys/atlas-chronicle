@@ -50,7 +50,8 @@
    "catatan": "belum pasti: suku stepa (Mongol/Tatar/Kereit/Naiman/Merkit) tidak ada padanan polity Cliopatria; nama jelas dipakai, batas wilayah suku perkiraan",
    "fullscreen_start": 0.0,
    "fullscreen_dur": 3.0,
-   "fullscreen_still": "still-selingan/B2-01.webp"
+   "fullscreen_still": "still-selingan/B2-01.webp",
+   "panel": "still"
   },
   {
    "kode": "B2-02",
@@ -297,7 +298,8 @@
    "catatan": "belum pasti: suku stepa (Mongol/Tatar/Kereit/Naiman/Merkit) tidak ada padanan polity Cliopatria; nama jelas dipakai, batas wilayah suku perkiraan",
    "fullscreen_start": 9.6,
    "fullscreen_dur": 4.0,
-   "fullscreen_still": "still-selingan/B2-05.webp"
+   "fullscreen_still": "still-selingan/B2-05.webp",
+   "panel": "still"
   },
   {
    "kode": "B2-06",

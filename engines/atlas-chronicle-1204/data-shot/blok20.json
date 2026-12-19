@@ -56,7 +56,8 @@
    "catatan": "belum pasti: act Inggris memakai Angevin Empire (wash wine) untuk kontinuitas; padanan Kingdom of England juga ada di daftar",
    "fullscreen_start": 0.0,
    "fullscreen_dur": 4.0,
-   "fullscreen_still": "still-selingan/B20-01.webp"
+   "fullscreen_still": "still-selingan/B20-01.webp",
+   "panel": "still"
   },
   {
    "kode": "B20-02",
@@ -1374,7 +1375,8 @@
    ],
    "fullscreen_start": 10.0,
    "fullscreen_dur": 4.0,
-   "fullscreen_still": "still-selingan/B20-23.webp"
+   "fullscreen_still": "still-selingan/B20-23.webp",
+   "panel": "still"
   }
  ]
 }
