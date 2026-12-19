@@ -35,7 +35,7 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
     for txt, geom, two in auto_labels:   # shot-specific: placed by pole of inaccessibility, shrunk to fit (info.label_fit), same arc/halo drawing as the mockup labels
         if inside: from partition import geom_inside_box; geom = geom_inside_box(v, geom, inside)
         if avoid: from partition import geom_minus_boxes; geom = geom_minus_boxes(v, geom, avoid)   # free spot of the polygon, away from tag/shield zones
-        r_ = label_fit(v, geom, txt, 20, 5, min_size=10, two_line=two)
+        r_ = label_fit(v, geom, txt, 20, 5, min_size=10, two_line=two, inside=inside)
         if r_: x_, y_, sz_, ln_ = r_; px_labels.append((ln_.replace(chr(10), '|'), x_, y_, sz_, max(2, round(sz_ * 0.27))))
     if city_fn: cities, city_col = city_fn(wash)
     dropped = []
@@ -66,11 +66,15 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
     for b, gid in zip(lab_boxes, lab_gid):
         o = grp_pre.get(gid); grp_pre[gid] = b if o is None else (min(o[0], b[0]), min(o[1], b[1]), max(o[2], b[2]), max(o[3], b[3]))
     city_geo = []
+    _vis = inside if inside else (0, 0, W * VIS[0], H * VIS[1])   # visible window: a city name cut by the frame edge is flipped left of its dot, or not drawn (B12-06 DAMASCUS clipped, 2026-12-19)
     for n, lo, la, ch in cities:
         x, y = P(lo, la)
-        if not (10 < x < W - 10 and 10 < y < H - 10): continue
+        if not (_vis[0] + 10 * S < x < _vis[2] - 10 * S and _vis[1] + 10 * S < y < _vis[3] - 10 * S): continue
         tw = text_w(fc, n); sx, sy = x - 9 * S, y - 12 * S           # shield up-left of the dot
         b_sh = (sx - 8 * S, sy - 10 * S, sx + 8 * S, sy + 10 * S); b_tx = (x + 8 * S, y - 10 * S, x + 10 * S + tw, y + 10 * S)
+        if b_tx[2] > _vis[2] - 4 * S:   # name would run off the right edge: put it left of the dot instead
+            b_tx = (x - 10 * S - tw, y - 10 * S, x - 8 * S, y + 10 * S)
+            if b_tx[0] < _vis[0] + 4 * S: dropped.append((n, 'city: name outside frame')); continue
         city_geo.append((n, x, y, ch, b_sh, b_tx))
     if tidy:   # rule 25.13 priority: tag/shield zone > city > region label. Cities in conflict with a zone or an earlier city are not drawn; labels crossing a kept city are not drawn.
         ovb = lambda a, b: not (a[2] + 2 * S <= b[0] or b[2] + 2 * S <= a[0] or a[3] + 2 * S <= b[1] or b[3] + 2 * S <= a[1])
@@ -172,7 +176,7 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
     for n, x, y, ch, b_sh, b_tx in city_geo:
         d.ellipse([x - 3 * S, y - 3 * S, x + 3 * S, y + 3 * S], fill=GOLD, outline=(90, 60, 20, 255), width=S)
         if b_sh is not None: sx, sy = (b_sh[0] + b_sh[2]) / 2, (b_sh[1] + b_sh[3]) / 2; shield(d, sx, sy, 13 * S, 17 * S, tuple(int(c * 0.7) for c in city_col[n]), ch)
-        d.text((x + 9 * S, y), n, font=fc, fill=INK, anchor='lm', stroke_width=3 * S // 2, stroke_fill=PAPERC + (235,))
+        d.text(((b_tx[0] + 1 * S) if b_tx[0] > x else (b_tx[2] - 1 * S), y), n, font=fc, fill=INK, anchor=('lm' if b_tx[0] > x else 'rm'), stroke_width=3 * S // 2, stroke_fill=PAPERC + (235,))
     for n, x, y, bx, cx_, cy_ in leaders:   # leader line (under dot + name), then dot, then the name on its own paper-halo
         hw = (bx[2] - bx[0]) / 2; hh = (bx[3] - bx[1]) / 2; t_ = min(hw / max(abs(cx_ - x), 1e-6), hh / max(abs(cy_ - y), 1e-6), 1.0)
         ex, ey = cx_ - (cx_ - x) * t_ * 0.0, cy_   # ends inside the label (centre) as the engine's other leader lines

@@ -229,7 +229,7 @@ def run_block(assets, n, deny, over, plan):
             if not hit:
                 add(k, 'still_file', 'error', 'still terdaftar (panel=%s fullscreen_dur=%s) tetapi file tidak ketemu (fullscreen_still=%s plan=%s still_from=%s)'
                     % (s.get('panel'), s.get('fullscreen_dur'), fs, plan_still.get(k), s.get('still_from')))
-        # legend: gate keras untuk kategori fail (sama persis dengan engine), warn untuk baris basi
+        # legend: gate keras semua kategori (sama persis dengan engine; baris basi = FAIL sejak data dibersihkan 2026-12-19)
         for sev, why in _legend_violations(s, cfg.get('legend', {}).get('max_rows', 3), _shot_level(s, cfg)):
             add(k, 'legend', 'error' if sev == 'fail' else 'warn', why)
         # label_near / label_deny (hanya polity yang menyentuh bbox pandang)

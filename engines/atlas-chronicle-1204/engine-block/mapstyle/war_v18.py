@@ -28,7 +28,7 @@ def _calib():
     if _CAL is None: _CAL = json.load(open(os.path.join(HERE, 'calib_war.json')))
     return _CAL
 
-def render_war(v, clio, war, seeds=None, avoid=(), grey=()):
+def render_war(v, clio, war, seeds=None, avoid=(), grey=(), inside=None):
     CAL = _calib(); F = lambda t: t * S
     P = lambda lo, la: tuple(float(a) for a in v.proj(lo, la))
     kmpx = 1000.0 / v.mpp                                   # working px per km
@@ -92,7 +92,13 @@ def render_war(v, clio, war, seeds=None, avoid=(), grey=()):
         bx_ = lbl_box(x, y, lb['text'], sz, tr, bold)
         if site and not (bx_[2] < gx - F(36) or bx_[0] > gx + F(36) or bx_[3] < gy - F(36) or bx_[1] > gy + F(36)):   # label must not sit under the castle icon: slide it clear of the icon (below, or above if it was above)
             hh = bx_[3] - bx_[1]; y = gy + F(38) + hh / 2 if y >= gy else gy - F(38) - hh / 2; bx_ = lbl_box(x, y, lb['text'], sz, tr, bold)
-        if not (20 < x < W - 20 and 20 < y < H - 20): dropped.append((lb['text'], 'outside frame')); continue
+        _vis = inside if inside else (0, 0, W, H)   # label box fully in the visible window, never cut by the frame edge (2026-12-19)
+        _in = lambda bb: bb[0] >= _vis[0] + 4 * S and bb[1] >= _vis[1] + 4 * S and bb[2] <= _vis[2] - 4 * S and bb[3] <= _vis[3] - 4 * S
+        if not _in(bx_):
+            x = min(max(x, _vis[0] + (bx_[2] - bx_[0]) / 2 + 4 * S), _vis[2] - (bx_[2] - bx_[0]) / 2 - 4 * S)
+            y = min(max(y, _vis[1] + (bx_[3] - bx_[1]) / 2 + 4 * S), _vis[3] - (bx_[3] - bx_[1]) / 2 - 4 * S)
+            bx_ = lbl_box(x, y, lb['text'], sz, tr, bold)
+            if not _in(bx_): dropped.append((lb['text'], 'outside frame')); continue
         hit = lambda bb: any(not (bb[2] + 4 * S <= q[0] or q[2] + 4 * S <= bb[0] or bb[3] + 3 * S <= q[1] or q[3] + 3 * S <= bb[1]) for q in list(avoid) + placed_b + block_boxes)
         ax0, ay0 = x, y
         if hit(bx_):   # collision: slide the label outward (8 directions, growing radius) and tie it to its anchor with a leader line
@@ -100,7 +106,7 @@ def render_war(v, clio, war, seeds=None, avoid=(), grey=()):
             for rr in (F(34), F(58), F(86), F(120)):
                 for ang in range(0, 360, 45):
                     cx_, cy_ = ax0 + rr * math.cos(math.radians(ang)), ay0 + rr * math.sin(math.radians(ang)); bb = lbl_box(cx_, cy_, lb['text'], sz, tr, bold)
-                    if 20 < cx_ < W - 20 and 20 < cy_ < H - 20 and not hit(bb): found = (cx_, cy_, bb); break
+                    if _in(bb) and not hit(bb): found = (cx_, cy_, bb); break
                 if found: break
             if not found: dropped.append((lb['text'], 'avoid zone / overlaps label')); continue
             x, y, bx_ = found; leaders.append((ax0, ay0, x, y, bx_))

@@ -33,7 +33,6 @@
    "world": true,
    "caption": "Far to the east, an old debt is paid, 1202",
    "legend": [
-    "Territory wash = ruler",
     "City pin = named place"
    ],
    "catatan": "belum pasti: suku stepa (Mongol/Tatar/Kereit/Naiman/Merkit) tidak ada padanan polity Cliopatria; nama jelas dipakai, batas wilayah suku perkiraan",
@@ -129,9 +128,6 @@
     ]
    ],
    "caption": "Tribes, each with its own khan",
-   "legend": [
-    "Arrow = raid"
-   ],
    "catatan": "belum pasti: suku stepa (Mongol/Tatar/Kereit/Naiman/Merkit) tidak ada padanan polity Cliopatria; nama jelas dipakai, batas wilayah suku perkiraan; panah razia skematik antar-suku, bukan rute pasti"
   },
   {

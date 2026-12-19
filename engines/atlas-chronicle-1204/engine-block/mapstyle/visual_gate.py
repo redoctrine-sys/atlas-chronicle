@@ -97,15 +97,59 @@ def legend_data_word(text, words):
     return any(re.search(r'\b' + re.escape(w) + r'\b', low) for w in words)
 
 
-# ---- legend gate (2026-12-19, jalur sisa-engine) ----
+def _box_hit(a, boxes, gap=4):
+    return any(not (a[2] + gap <= b[0] or b[2] + gap <= a[0] or
+                    a[3] + gap <= b[1] or b[3] + gap <= a[1]) for b in boxes)
+
+
+def place_tag(px, py, w, h, side, mw, mh, obstacles=(), placed=(), r=11):
+    """Place a pin tag (w x h) beside its pin at (px, py), inside mw x mh.
+
+    The data-shot `side` ('l'/'r') is honoured first -- the world-map
+    drawer used to ignore it and always draw right, piling tags up where
+    pins cluster (B7-01 CHALUS/ROME/JERUSALEM, B5-12 MONGOLS/DELHI).
+    Candidates: preferred side, other side, each with vertical offsets;
+    the first that is fully inside the frame and hits no obstacle/placed
+    tag wins. Returns (x, y, moved); moved=True when the tag had to leave
+    its preferred spot (caller draws a leader line). If nothing is free,
+    the least-overlapping in-frame candidate is used -- a tag is never
+    drawn cut by the frame edge."""
+    obs = list(obstacles) + list(placed)
+    cands = []
+    for sd in (side, 'l' if side == 'r' else 'r'):
+        for dx in (0, 48, 96, 144):
+            for dy in (0, -28, 28, -56, 56, -84, 84, -112, 112):
+                x = px + r + 12 + dx if sd == 'r' else px - r - 12 - dx - w
+                y = py - h / 2 + dy
+                # nearest first: a sideways step beats a long vertical jump,
+                # the other side costs extra so the data side wins ties
+                cost = abs(dy) + dx * 0.6 + (0 if sd == side else 30)
+                cands.append((cost, sd, dy, dx, x, y))
+    cands.sort(key=lambda c: c[0])
+    cands = [(sd, dy, dx, x, y) for _cost, sd, dy, dx, x, y in cands]
+    best = None
+    for sd, dy, dx, x, y in cands:
+        cx = min(max(x, 4), mw - w - 4)
+        cy = min(max(y, 4), mh - h - 4)
+        box = (cx - 4, cy - 3, cx + w + 4, cy + h + 3)
+        moved = not (sd == side and dy == 0 and dx == 0 and cx == x and cy == y)
+        if not _box_hit(box, obs):
+            return int(round(cx)), int(round(cy)), moved
+        ov = sum(max(0, min(box[2], b[2]) - max(box[0], b[0])) *
+                 max(0, min(box[3], b[3]) - max(box[1], b[1])) for b in obs)
+        if best is None or ov < best[0]:
+            best = (ov, int(round(cx)), int(round(cy)), True)
+    return best[1], best[2], best[3]
+
+
+# ---- legend gate (2026-12-19, jalur sisa-engine + sisa-tag) ----
 # Raw data-shot legend rows are sanitised by legend_rows() before drawing:
 # rows naming a symbol the shot does not draw (incl. every row on a world
 # shot) never reach the viewer. Measured over all 21 blocks 2026-12-19:
 # 87 raw rows, 14 such stale rows, 0 data-sheet words, 0 duplicates,
-# 0 over the row cap. So the hard (fail) categories are the ones with zero
-# false positives -- data-sheet text, duplicate kind, too many rows --
-# while a stale not-drawn row stays a warning: it is data hygiene, not a
-# viewer-facing defect, and forcing it would fail 14 good shots.
+# 0 over the row cap. The 14 stale rows were removed from data-shot the
+# same day (jalur sisa-tag), so a stale row is now a hard FAIL too:
+# preflight over all 21 blocks must stay clean or the data regressed.
 LEG_KIND = [('other', 'other_wash'), ('vassal', 'vassal'), ('pale', 'vassal'),
             ('strong', 'event_wash'), ('shield', 'shield'), ('hatch', 'hatch'),
             ('block', 'block'), ('route', 'route'), ('dashed', 'route'),
@@ -141,7 +185,8 @@ def leg_drawn(shot, kind, level):
 
 def legend_violations(shot, max_rows, level):
     """[(severity, message)] for one shot's raw legend rows.
-    severity 'fail' = hard gate, 'warn' = stale row the sanitiser drops."""
+    Every category is 'fail' since the 14 stale rows were cleaned out of
+    data-shot (2026-12-19); a stale row now means the data regressed."""
     out = []
     rows = shot.get('legend') or []
     if len(rows) > max_rows + 1:
@@ -154,8 +199,8 @@ def legend_violations(shot, max_rows, level):
         elif kind in seen:
             out.append(('fail', "legend row duplicates kind %s: '%s'" % (kind, row)))
         elif not leg_drawn(shot, kind, level):
-            out.append(('warn', "legend row names %s but the shot draws none "
-                        "(dropped before drawing): '%s'" % (kind, row)))
+            out.append(('fail', "legend row names %s but the shot draws none "
+                        "(stale data row): '%s'" % (kind, row)))
         seen.add(kind)
     return out
 

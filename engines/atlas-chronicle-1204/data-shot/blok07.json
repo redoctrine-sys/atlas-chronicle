@@ -72,7 +72,6 @@
     ]
    ],
    "legend": [
-    "Territory wash = ruler",
     "Shield = ruler / leader",
     "City pin = named place"
    ],
@@ -688,7 +687,6 @@
     ]
    ],
    "legend": [
-    "Block = company",
     "Shield = army"
    ],
    "siege": true,
