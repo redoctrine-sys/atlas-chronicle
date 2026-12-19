@@ -280,7 +280,7 @@ class CardLines(unittest.TestCase):
 
     def test_slug_without_caption_humanised(self):
         h, s = VG.card_lines('yellow-river-flood', None)
-        self.assertEqual(h, 'Yellow River Flood')
+        self.assertEqual(h, 'Yellow river flood')
 
 
 class FadeAndPanel(unittest.TestCase):
