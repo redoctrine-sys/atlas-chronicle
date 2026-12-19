@@ -95,3 +95,97 @@ def legend_data_word(text, words):
     'flowed', 'marks' must not match 'landmarks'."""
     low = str(text).lower()
     return any(re.search(r'\b' + re.escape(w) + r'\b', low) for w in words)
+
+
+# ---- legend gate (2026-12-19, jalur sisa-engine) ----
+# Raw data-shot legend rows are sanitised by legend_rows() before drawing:
+# rows naming a symbol the shot does not draw (incl. every row on a world
+# shot) never reach the viewer. Measured over all 21 blocks 2026-12-19:
+# 87 raw rows, 14 such stale rows, 0 data-sheet words, 0 duplicates,
+# 0 over the row cap. So the hard (fail) categories are the ones with zero
+# false positives -- data-sheet text, duplicate kind, too many rows --
+# while a stale not-drawn row stays a warning: it is data hygiene, not a
+# viewer-facing defect, and forcing it would fail 14 good shots.
+LEG_KIND = [('other', 'other_wash'), ('vassal', 'vassal'), ('pale', 'vassal'),
+            ('strong', 'event_wash'), ('shield', 'shield'), ('hatch', 'hatch'),
+            ('block', 'block'), ('route', 'route'), ('dashed', 'route'),
+            ('arrow', 'route'), ('ring', 'pin'), ('pin', 'pin'),
+            ('wash', 'wash'), ('colour', 'wash'), ('territory', 'wash')]
+LEG_DATA_WORDS = ('debt', 'utang', 'hutang', 'owed', 'owing', 'price', 'paid',
+                  'marks', 'party shield', 'data sheet', 'datasheet')
+
+
+def leg_kind(text):
+    t = str(text).lower()
+    for k, v in LEG_KIND:
+        if k in t:
+            return v
+    return 'wash'
+
+
+def leg_drawn(shot, kind, level):
+    """Is this legend symbol actually drawn on the shot? (region city
+    shields count as shields; level = engine shot_level result.)"""
+    if kind == 'shield':
+        return bool(shot.get('shields')) or level == 'region'
+    if kind == 'hatch':
+        return bool(shot.get('hatch') or shot.get('zara'))
+    if kind == 'route':
+        return bool(shot.get('route') or shot.get('routes') or shot.get('war'))
+    if kind == 'pin':
+        return bool(shot.get('pins'))
+    if kind == 'block':
+        return bool(shot.get('war') or shot.get('gather'))
+    return not shot.get('world')   # wash kinds
+
+
+def legend_violations(shot, max_rows, level):
+    """[(severity, message)] for one shot's raw legend rows.
+    severity 'fail' = hard gate, 'warn' = stale row the sanitiser drops."""
+    out = []
+    rows = shot.get('legend') or []
+    if len(rows) > max_rows + 1:
+        out.append(('fail', 'legend has %d rows (max %d)' % (len(rows), max_rows)))
+    seen = set()
+    for row in rows:
+        kind = leg_kind(row)
+        if legend_data_word(row, LEG_DATA_WORDS):
+            out.append(('fail', "legend row carries data-sheet/party text: '%s'" % row))
+        elif kind in seen:
+            out.append(('fail', "legend row duplicates kind %s: '%s'" % (kind, row)))
+        elif not leg_drawn(shot, kind, level):
+            out.append(('warn', "legend row names %s but the shot draws none "
+                        "(dropped before drawing): '%s'" % (kind, row)))
+        seen.add(kind)
+    return out
+
+
+def cover_crop_box(src_w, src_h, dst_w, dst_h, focus=(0.5, 0.5), zoom=1.0):
+    """Largest box of dst aspect inside the source, centred on focus
+    (fractions of the source), shrunk by zoom>=1 for the slow push-in.
+    Replaces the old centre-crop-then-resize, which squashed any still
+    whose aspect differed from the panel/fullscreen box (B19-15:
+    1680x1408 into 1120x623 = 34% vertical squash)."""
+    scale = max(dst_w / float(src_w), dst_h / float(src_h)) * zoom
+    cw = min(src_w, int(round(dst_w / scale)))
+    ch = min(src_h, int(round(dst_h / scale)))
+    fx, fy = focus
+    x0 = int(round(fx * src_w - cw / 2.0))
+    y0 = int(round(fy * src_h - ch / 2.0))
+    x0 = max(0, min(src_w - cw, x0))
+    y0 = max(0, min(src_h - ch, y0))
+    return (x0, y0, x0 + cw, y0 + ch)
+
+
+def card_lines(kind, caption):
+    """(headline, subline) for a fact card, from existing data only.
+    Sentence-like card values are the headline; slug kinds use the caption
+    as headline, or the humanised slug when there is no caption. Unknown
+    card kinds must never draw an empty cream panel (2026-12-19)."""
+    kind = str(kind or '').strip()
+    caption = str(caption or '').strip()
+    if ' ' in kind:
+        return kind, (caption if caption and caption.lower() not in kind.lower() else '')
+    if caption:
+        return caption, ''
+    return kind.replace('-', ' ').replace('_', ' ').strip().title(), ''

@@ -301,19 +301,28 @@ def wrap_rail(d,text,f,maxw,maxlines=2):
         while len(ln)>1 and d.textlength(ln,font=f)>maxw: ln=ln[:-2].rstrip()+'\u2026'
         out.append(ln)
     return out
-stills={}; PANEL_CACHE={}; WAR_ANIM={}
+stills={}; PANEL_CACHE={}; WAR_ANIM={}; MISSING_STILLS=[]   # panel/fullscreen still registered in data but no file resolved: gate FAIL (2026-12-19, empty cream panels on the contact sheet)
 for i,r in enumerate(rows):
     if SHOTS[i].get('panel')=='still' and SHOTS[i].get('fullscreen_still') and os.path.exists(f"{BASE}/{SHOTS[i]['fullscreen_still']}"):   # selingan still chosen by Skipper (replaces the shot's own still); path relative to the asset root
         stills[i]=Image.open(f"{BASE}/{SHOTS[i]['fullscreen_still']}").convert('RGB'); continue
-    if SHOTS[i].get('panel')=='still' and (r['still'].get('file') or SHOTS[i].get('still_from')):
+    if SHOTS[i].get('panel')=='still':   # always try still/<kode>.* + still-blokNN/<kode>.* even without a plan entry (B5-12 etc. were registered panel=still with no plan file and never loaded)
         import glob as _g
         _src=SHOTS[i].get('still_from') or r['kode']   # still_from: shot has no still of its own, it re-uses (a crop of) another shot's still, e.g. B20-20 = detail of the Magna Carta still B20-19
-        _hit=sorted(_g.glob(f"{BASE}/{IN.get('still_dir','still')}/{_src}.*")) or ([f"{BASE}/{r['still']['file']}"] if r['still'].get('file') else [])
-        if not _hit: raise SystemExit(f"{r['kode']}: still_from {_src} but no still file in {IN.get('still_dir','still')}")
+        _hit=sorted(_g.glob(f"{BASE}/{IN.get('still_dir','still')}/{_src}.*")) or sorted(_g.glob(f"{BASE}/still-blok*/{_src}.*")) or sorted(_g.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)),'still-blok*',_src+'.*'))) or ([f"{BASE}/{r['still']['file']}"] if r['still'].get('file') else [])   # repo still-blokNN/ counts: asset-root still/ sync lag must not empty a panel (11 shots, 2026-12-19)
+        _hit=[_h for _h in _hit if os.path.exists(_h)]
+        if not _hit:
+            MISSING_STILLS.append((r['kode'],f"still file not found (still_from={_src}, plan={r['still'].get('file')})")); continue
         stills[i]=Image.open(_hit[0]).convert('RGB')
         _cr=SHOTS[i].get('still_crop')   # [x0,y0,x1,y1] as fractions of the source still (detail crop)
         if _cr:
             _w,_h=stills[i].size; stills[i]=stills[i].crop((int(_cr[0]*_w),int(_cr[1]*_h),int(_cr[2]*_w),int(_cr[3]*_h)))
+for i,r in enumerate(rows):   # registered still, nothing resolved: never draw an empty box, gate fails instead
+    if i in stills: continue
+    if SHOTS[i].get('panel')=='still' and not any(k==r['kode'] for k,_ in MISSING_STILLS):
+        MISSING_STILLS.append((r['kode'],'panel=still but no still file (no fullscreen_still, no plan file, no still_from)'))
+    elif float(SHOTS[i].get('fullscreen_dur') or 0) and not any(k==r['kode'] for k,_ in MISSING_STILLS):
+        MISSING_STILLS.append((r['kode'],'fullscreen selingan but no still file'))
+if MISSING_STILLS: print('MISSING STILLS',MISSING_STILLS,flush=True)
 
 BORDER_PAPER=(110,92,72); PAPER_FILL=(246,239,222)
 def torn_rect(frame,x,y,w,h,fill=PAPER_FILL,width=2):  # border kertas satu gaya 2px sudut~6
@@ -340,13 +349,24 @@ def paste_fade(frame,img,x,y,alpha,scale=1.0):
     frame.paste(im,(int(x),int(y)),im)
 def ease_in(lt,delay=0.0,dur=0.6):
     return smoother(min(max((lt-delay)/dur,0),1))
-def draw_card(frame,kind,prog):
+CARD_KINDS=('noships','contract','arrived','debt')   # hand-drawn fact cards; every other card value is a text card (2026-12-19: unknown kinds drew an EMPTY cream panel on ~40 contact-sheet frames)
+def draw_card(frame,kind,prog,caption=''):
     d=ImageDraw.Draw(frame,'RGBA')
     x,y,w,h=28,118,470,300
-    d=torn_rect(frame,x,y,w,h)
     tx=x+26; ty=y+22
     def T(s,sz,bold=False,col=INK,dy=34):
         nonlocal ty; d.text((tx,ty),s,font=font(sz,bold),fill=col+(255,)); ty+=dy
+    if kind not in CARD_KINDS:   # text card: wrapped headline + optional subline, never an empty box; height fits the text (a one-line card must not cover half the map)
+        head,sub=_vg_card_lines(kind,caption)
+        _hl=wrap_rail(d,head,font(27,True),w-52,4); _sl=wrap_rail(d,sub,font(19),w-52,3) if sub else []
+        _h=44+38*len(_hl)+(10+28*len(_sl) if _sl else 0)
+        d=torn_rect(frame,x,y,w,_h); ty=y+22
+        for ln in _hl: T(ln,27,True,INK,38)
+        if _sl:
+            ty+=10
+            for ln in _sl: T(ln,19,False,INK,28)
+        return
+    d=torn_rect(frame,x,y,w,h); ty=y+22
     if kind=='noships':
         T('The crusade, 1200–1201',20,True); T('Ships:  none',30,True,(150,20,40),44); T('Money to hire them:  none',24,False,INK,40)
         T('An army with a target —',19); T('and no way to reach it.',19)
@@ -919,7 +939,7 @@ PNL = {**dict(w=560, h=315, x=24, margin_bottom=18, min_w=440, step_w=40, war_mi
               slots=['left-bottom', 'right-bottom', 'left-top', 'right-top'], pan_start_s=2.4, pan_max_frac_mw=0.10, pan_max_shift_px=220, pan_min_T_s=1.0, still_in_pan_frac=0.5, still_in_s=2.4), **PNL}
 SLOT_REPORT = {}
 COMPASS = {**dict(box=[MW - 92, 8, MW - 10, 90], r=30, margin_top=0), **CFG.get('compass', {})}
-LEG_KIND=[('other','other_wash'),('vassal','vassal'),('pale','vassal'),('strong','event_wash'),('shield','shield'),('hatch','hatch'),('block','block'),('route','route'),('dashed','route'),('arrow','route'),('ring','pin'),('pin','pin'),('wash','wash'),('colour','wash'),('territory','wash')]
+from mapstyle.visual_gate import LEG_KIND, LEG_DATA_WORDS, leg_kind as _vg_leg_kind, leg_drawn as _vg_leg_drawn, legend_violations as _vg_legend_violations, cover_crop_box as _vg_cover_crop_box, card_lines as _vg_card_lines
 _SHK=None
 def shield_leg_label(shields):
     """legend text per shield kind (Skipper 2026-12-18): state shield sits on a capital, army shield follows an army; data/shield-kinds.json"""
@@ -929,11 +949,7 @@ def shield_leg_label(shields):
         _SHK=set(json.load(open(_p,encoding='utf-8'))['negara']) if os.path.exists(_p) else set()
     _k={('state' if x[0] in _SHK else 'army') for x in shields}
     return 'State shield (capital)' if _k=={'state'} else 'Army shield' if _k=={'army'} else 'State / army shield'
-def leg_kind(txt):
-    t=txt.lower()
-    for k,v in LEG_KIND:
-        if k in t: return v
-    return 'wash'
+def leg_kind(txt): return _vg_leg_kind(txt)
 def leg_symbol(d,frame_,x,y,kind,col):
     """small legend symbol at (x,y)=left/centre of the row; real colour and opacity of what the map draws"""
     cream=(246,239,222); mix=lambda c,a:tuple(int(cream[i]*(1-a)+c[i]*a) for i in range(3))
@@ -955,15 +971,7 @@ def leg_symbol(d,frame_,x,y,kind,col):
     else:   # pin: ring + dot
         d.ellipse([x+3,y-6,x+15,y+6],outline=col+(255,),width=2); d.ellipse([x+7,y-2,x+11,y+2],fill=col+(255,))
 LEG_LABELS={'event_wash':'Event realm','vassal':'Its vassals','other_wash':'Other realms','wash':'Realm colour','hatch':'Disputed land','route':'Route','pin':'Event place','block':'Army block','shield':'City shield'}
-LEG_DATA_WORDS=('debt','utang','hutang','owed','owing','price','paid','marks','party shield','data sheet','datasheet')
-def leg_drawn(s_,kind):
-    """is this legend symbol actually drawn on the shot? (region city shields count as shields)"""
-    if kind=='shield': return bool(s_.get('shields')) or shot_level(s_)=='region'
-    if kind=='hatch': return bool(s_.get('hatch') or s_.get('zara'))
-    if kind=='route': return bool(s_.get('route') or s_.get('routes') or s_.get('war'))
-    if kind=='pin': return bool(s_.get('pins'))
-    if kind=='block': return bool(s_.get('war') or s_.get('gather'))
-    return not s_.get('world')   # wash kinds
+def leg_drawn(s_,kind): return _vg_leg_drawn(s_,kind,shot_level(s_))
 def legend_rows(si):
     """Sanitised legend [(kind,label)]: no data-sheet text (debt/price/party...), only symbols drawn,
     no duplicate kinds, shield = state (capital) / army, war shots always carry a wash row."""
@@ -1192,10 +1200,15 @@ for i in _times:
             prev,_=map_crop(si-1); u=smoother(lt/1.6)
             if _dup_names:   # fade ONLY the duplicated baked name(s) out of the previous map; every other city name stays (review Code 2026-12-19: nl_only dropped them all)
                 _nl,_=map_crop(si-1, nl_only=True); _msk=Image.new('L',(MW,MH),0); _dm=ImageDraw.Draw(_msk)
+                _pdx,_pdy=pan_off(si-1,1e9)   # prev crop is taken at end-of-shot pan; settled coords alone missed the label by the pan offset (CAIRO still doubled, frame proof 2026-12-19)
                 for _cn,_clo,_cla in CITIES:
                     if str(_cn).upper() not in _dup_names: continue
-                    _bx,_by=screen_xy(_clo,_cla,SHOTS[si-1]['cam'],si-1,settled=True)
-                    _dm.rectangle([_bx-14,_by-16,_bx+150,_by+16],fill=255)
+                    _bx,_by=screen_xy(_clo,_cla,SHOTS[si-1]['cam'],si-1,settled=True); _bx+=_pdx; _by+=_pdy
+                    _near=[b for b in baked_boxes(si-1) if abs((b[0]+b[2])/2+_pdx-_bx)<220 and abs((b[1]+b[3])/2+_pdy-_by)<60]
+                    if _near:   # mask the actual baked label box(es) near the city point
+                        for b in _near: _dm.rectangle([b[0]+_pdx-8,b[1]+_pdy-8,b[2]+_pdx+8,b[3]+_pdy+8],fill=255)
+                    else:
+                        _dm.rectangle([_bx-170,_by-20,_bx+170,_by+20],fill=255)
                 prev=Image.composite(_nl,prev,_msk.filter(ImageFilter.GaussianBlur(6)))
             pc,cc=SHOTS[si-1]['cam'],s['cam']
             # skala prev relatif cur + geser pusat (derajat -> px layar cur)
@@ -1206,9 +1219,9 @@ for i in _times:
             _aff=(a,0,cx0-a*(cx0+dx),0,a,cy0-a*(cy0+dy))
             warped=prev.transform((MW,MH),Image.AFFINE,_aff,resample=Image.BILINEAR,fillcolor=(238,229,208))
             # camera jump far enough that the previous map leaves the screen: where it is gone, show the new map (soft edge), never an empty paper frame (Kowalski M8: blank ~0.5 s at the 1199->1200 jump)
-            _cov=Image.new('L',(MW,MH),255).transform((MW,MH),Image.AFFINE,_aff,resample=Image.BILINEAR,fillcolor=0).filter(ImageFilter.GaussianBlur(18))
+            _cov=Image.new('L',(MW,MH),255).transform((MW,MH),Image.AFFINE,_aff,resample=Image.BILINEAR,fillcolor=0).filter(ImageFilter.GaussianBlur(max(18,int(36*QC_SCALE)))).point(lambda v:max(0,v-110)*255//145)   # erode: prev map fades out before its own edge, no coverage seam
             warped=Image.composite(warped,mp,_cov)
-            mp=Image.blend(warped,mp,smoother(min(max((lt-1.2)/0.4,0),1)))
+            mp=Image.blend(warped,mp,smoother(min(max((lt-0.55)/1.05,0),1)))   # crossfade through the whole move: holding the warped prev map until 1.2 s left its coverage rectangle visible as a bright ghost patch (B3-04 etc., 2026-12-19)
         frame.paste(mp,(0,0)); d=ImageDraw.Draw(frame,'RGBA')
         # rute (one or several arrows; style/timing per kind from config route_style, per-shot override route_timing)
         for _ri,(kind,pts) in enumerate(([s['route']] if s.get('route') else [])+list(s.get('routes',[]))):
@@ -1376,8 +1389,8 @@ for i in _times:
         u=min(((lt-_fs0)/_fsd) if _fsd else lt/rows[si]['vo']['durasi_dtk'],1); u=max(u,0); sc=1.03+0.03*u
         key=(si,int(u*20),pw,ph)   # size in the key: panel and fullscreen crops of one shot must not reuse each other
         if key not in PANEL_CACHE:
-            cw,ch=int(im.width/sc),int(im.height/sc)
-            PANEL_CACHE[key]=im.crop(((im.width-cw)//2,(im.height-ch)//2,(im.width+cw)//2,(im.height+ch)//2)).resize((pw,ph),Image.BILINEAR)
+            _foc=tuple(s.get('still_focus') or (0.5,0.5))   # cover crop (2026-12-19): aspect kept, focus picks the window (B19-15 portrait-ish still was squashed 34%)
+            PANEL_CACHE[key]=im.crop(_vg_cover_crop_box(im.width,im.height,pw,ph,_foc,sc)).resize((pw,ph),Image.BILINEAR)
         crop=PANEL_CACHE[key].copy()
         fade=ease_in(lt,0.3 if s.get('fullscreen') else (still_in(si) if FIX.get('panel_slots') else 1.2),0.6)
         if _fsd:   # selingan: 0.3 s fade in (not for a transition at 0.0: the still is already up), 0.3 s fade out unless it ends with the shot (punch at the end: next shot opens on its map)
@@ -1400,8 +1413,8 @@ for i in _times:
             _cx_,_cy_=px+pw//2,py+ph//2-20; _bs=_base if _base is not None else None
             _vis_img=True if _bs is None else (sum(abs(a_-b_) for a_,b_ in zip(frame.getpixel((_cx_,_cy_)),_bs.getpixel((_cx_,_cy_))))>2 or fade<0.1)
             if not _vis_img: STILL_EMPTY[si]=STILL_EMPTY.get(si,0)+1
-    if s.get('card'):
-        _cf=frame.copy(); draw_card(_cf,s['card'],smoother(min(max((lt-0.5)/2.2,0),1)))
+    if s.get('card') and not (si in stills and (_fs_on or not _fsd)):   # fact card never stacks on a still panel/fullscreen (caption already carries the text); a shot whose still file is missing still gets its card
+        _cf=frame.copy(); draw_card(_cf,s['card'],smoother(min(max((lt-0.5)/2.2,0),1)),s.get('caption',''))
         frame.paste(Image.blend(frame,_cf,ease_in(lt,0,0.6)),(0,0)); d=ImageDraw.Draw(frame,'RGBA')
     # legenda maks 3, hanya shot kemunculan simbol
     _leg_rows=legend_rows(si) if (s.get('legend') or (FIX.get('auto_legend') and 1.0<=lt<=6.4)) else []
@@ -1507,6 +1520,7 @@ def run_gates():
         _o=int(_ov(_R,[(b[0]+min(0.0,_dx),b[1],b[2]+max(0.0,_dx),b[3]) for b in _fp]))
         table.setdefault(rows[k]['kode'],{})['still_war_overlap_px']=_o
         if _o>0: fails.append(f"{rows[k]['kode']}: still covers troops/contact by {_o} px")
+    for _kode,_why in MISSING_STILLS: fails.append(f"{_kode}: {_why}")
     for k,n_ in sorted(STILL_EMPTY.items()):   # still box visible without its picture
         table.setdefault(rows[k]['kode'],{})['still_box_without_image_frames']=n_; fails.append(f"{rows[k]['kode']}: still box shown without picture in {n_} frame(s)")
     for k,v in sorted(SYM_LOG.items()):   # fleet symbol: every VENICE pin must get a symbol and it must stand on water (never land)
@@ -1573,23 +1587,13 @@ def run_gates():
             _msg_=f"{rows[_k_]['kode']}: still panel overlaps the event by {_sr_['overlap_px']} px (slot {_sr_.get('slot')}); no free slot"
             if _stm=='fail': fails.append(_msg_)
             else: print('STILL-SUBJECT WARNING',_msg_,flush=True)
-    _lgm=CFG.get('gates_qa',{}).get('legend_gate','warn')  # belum dites 21 blok   # legend gate (2026-12-18): rows only for drawn symbols, never data-sheet/party text; config may relax to 'warn'
+    _lgm=CFG.get('gates_qa',{}).get('legend_gate','fail')  # legend gate keras 2026-12-19: data-sheet/duplikat/baris berlebih = FAIL (terbukti 0 false-positive, 87 baris 21 blok); baris basi simbol tak digambar = WARNING (disaring legend_rows, penonton tak pernah lihat; 14 baris). Config 'warn' melonggarkan semua.
     for _si_,_s_ in enumerate(SHOTS):
-        _seen=set(); _rows=_s_.get('legend') or []
-        if len(_rows)>CFG.get('legend',{}).get('max_rows',3)+1:
-            _msg_=f"{_s_.get('kode')}: legend has {len(_rows)} rows (max {CFG.get('legend',{}).get('max_rows',3)})"
-            if _lgm=='fail': fails.append(_msg_)
+        _rows=_s_.get('legend') or []
+        for _sev_,_why_ in _vg_legend_violations(_s_,CFG.get('legend',{}).get('max_rows',3),shot_level(_s_)):
+            _msg_=f"{_s_.get('kode')}: {_why_}"
+            if _sev_=='fail' and _lgm=='fail': fails.append(_msg_)
             else: print('LEGEND WARNING',_msg_,flush=True)
-        for _row_ in _rows:
-            _low=str(_row_).lower(); _kind=leg_kind(_row_); _why=None
-            if _VG2.legend_data_word(_row_,LEG_DATA_WORDS): _why='legend row carries data-sheet/party text'
-            elif _kind in _seen: _why=f'legend row duplicates kind {_kind}'
-            elif not leg_drawn(_s_,_kind): _why=f'legend row names {_kind} but the shot draws none'
-            _seen.add(_kind)
-            if _why:
-                _msg_=f"{_s_.get('kode')}: {_why}: '{_row_}'"
-                if _lgm=='fail': fails.append(_msg_)
-                else: print('LEGEND WARNING',_msg_,flush=True)
         if shot_level(_s_)=='war' and _rows and not any(leg_kind(_r) in('wash','event_wash') for _r in _rows):
             print('LEGEND NOTE',f"{_s_.get('kode')}: war legend lacks a wash row in data; engine adds one at draw time",flush=True)
     for _k_,_s_ in enumerate(SHOTS):   # deny-list post-render (review Code 2026-12-19): a verified forbidden label that actually got drawn fails, whatever preflight said

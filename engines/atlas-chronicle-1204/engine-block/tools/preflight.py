@@ -10,7 +10,11 @@ Gate:
   fullscreen      shot fullscreen: <6 dtk, tanpa still, ada gerak, atau total >42/episode; fullscreen_kandidat = info shot statis >=6 dtk
   shield_ok       info: jenis tiap shield (negara | pasukan | override)
   shield_non_war  info: shield pasukan di peta non-war
-  legend          baris legenda berisi teks data-sheet (debt/utang) atau menyebut shield tanpa shield
+  still_file      panel=still / selingan fullscreen terdaftar tetapi file still tidak ketemu = ERROR
+                  (exit 2; panel kosong krem di contact sheet 2026-12-19)
+  legend          baris legenda: teks data-sheet/duplikat/baris berlebih = ERROR (exit 2, gate keras
+                  2026-12-19, terbukti 0 false-positive di 21 blok); baris basi simbol tak digambar = warn
+                  (disaring engine sebelum tampil, 14 baris)
   label_near      polity digambar hanya lewat toleransi +-near_year_tol (belum/tidak berlaku di tahun shot):
                   label disembunyikan engine (style.near_year_tol_label=0); wash tetap digambar
   label_deny      label polity/kota ada di daftar deny (data/label-deny-list.json); status verifikasi dicatat
@@ -41,7 +45,17 @@ WAR_VERB_RE = re.compile(
     r"fought|fight(?:s|ing)?|battle[sd]?|defeat(?:s|ed|ing)?|war|crush(?:es|ed|ing)?|"
     r"seiz(?:e|es|ed|ing)|assault(?:s|ed|ing)?|retreat(?:s|ed|ing)?|"
     r"menyerang|serang(?:an)?|mengepung|kepung|menaklukkan|perang|bertempur|merebut)\b", re.I)
-DATA_LEGEND_RE = re.compile(r"\b(debt|utang|hutang|owed?|marks? owed)\b", re.I)
+sys.path.insert(0, ENG)
+from mapstyle.visual_gate import legend_violations as _legend_violations
+
+
+def _shot_level(s, cfg):
+    if s.get('level'):
+        return s['level']
+    import math
+    r = {**dict(region_min_km=1500, war_max_km=150), **cfg.get('style', {}).get('level_rule', {})}
+    w = s['cam'][2] * 111.32 * math.cos(math.radians(s['cam'][1]))
+    return 'region' if w >= r['region_min_km'] else ('war' if w < r['war_max_km'] else 'tactical')
 
 
 def jload(p):
@@ -141,6 +155,7 @@ def run_block(assets, n, deny, over, plan):
     tol_label = cfg['style'].get('near_year_tol_label', 0)
     pin = cfg['block'].get('snapshot_year')
     rows = [r for r in plan['baris'] if r['kode'].startswith('B%d-' % n)]
+    plan_still = {r['kode']: (r.get('still') or {}).get('file') for r in rows}
     textof = {r['kode']: r.get('teks', '') for r in rows}
     clio = load_clio(assets, cfg)
     cities = {c[0] for c in cfg['style'].get('cities', [])}
@@ -201,12 +216,22 @@ def run_block(assets, n, deny, over, plan):
             if not ((r_ or {}).get('still') or {}).get('file'): add(k, 'fullscreen', 'info', 'selingan menunggu still (belum ada file di shot_plan)')
         elif static_ and dur_ >= FS_MIN_S and k in _lost_all_shields():
             add(k, 'fullscreen_kandidat', 'info', 'shot statis %.1f dtk, shield tokoh dicabut semua: kandidat selingan' % dur_)
-        # legend
-        for row in s.get('legend') or []:
-            if DATA_LEGEND_RE.search(row):
-                add(k, 'legend', 'warn', 'legenda berisi teks data-sheet: "%s"' % row)
-            if re.search(r'shield', row, re.I) and not sh:
-                add(k, 'legend', 'warn', 'legenda menyebut shield tetapi shot tanpa shield: "%s"' % row)
+        # still_file: still terdaftar wajib ada filenya (fullscreen_still / still/<kode>.* / plan / still_from)
+        if s.get('panel') == 'still' or float(s.get('fullscreen_dur') or 0):
+            import glob as _g
+            fs = s.get('fullscreen_still')
+            src_ = s.get('still_from') or k
+            hit = (fs and os.path.exists(os.path.join(assets, fs))) or \
+                _g.glob(os.path.join(assets, cfg['inputs'].get('still_dir', 'still'), src_ + '.*')) or \
+                _g.glob(os.path.join(assets, 'still-blok*', src_ + '.*')) or \
+                _g.glob(os.path.join(ENG, 'still-blok*', src_ + '.*')) or \
+                (plan_still.get(k) and os.path.exists(os.path.join(assets, plan_still[k])))
+            if not hit:
+                add(k, 'still_file', 'error', 'still terdaftar (panel=%s fullscreen_dur=%s) tetapi file tidak ketemu (fullscreen_still=%s plan=%s still_from=%s)'
+                    % (s.get('panel'), s.get('fullscreen_dur'), fs, plan_still.get(k), s.get('still_from')))
+        # legend: gate keras untuk kategori fail (sama persis dengan engine), warn untuk baris basi
+        for sev, why in _legend_violations(s, cfg.get('legend', {}).get('max_rows', 3), _shot_level(s, cfg)):
+            add(k, 'legend', 'error' if sev == 'fail' else 'warn', why)
         # label_near / label_deny (hanya polity yang menyentuh bbox pandang)
         if s.get('cam'):
             vb = view_box(s['cam'])
@@ -303,6 +328,10 @@ def main():
         with open(a.md, 'w', encoding='utf-8') as f:
             f.write('\n'.join(L))
     warns = sum(1 for f in allf if f['severity'] == 'warn')
+    errors = sum(1 for f in allf if f['severity'] == 'error')
+    if errors:
+        print('preflight: %d ERROR (gate keras)' % errors)
+        sys.exit(2)
     if a.strict and warns:
         sys.exit(2)
 
