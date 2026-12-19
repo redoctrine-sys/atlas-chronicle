@@ -434,10 +434,11 @@ def clio_dicts_for(year,yd=None):
     _CLIO_DICTS[(year,round(yd,3))]=out; return out
 _CLIO_DICTS={}
 _NEAR_ONLY={}
-_DENY_LBL={}; _DENY_BOX={}
+_DENY_LBL={}; _DENY_BOX={}; _DENY_ENTRIES=[]; RENDERED_LABELS={}   # si -> labels actually drawn on the finished map (post-render deny gate); None = old cache, unproven
 _dlp=os.path.join(os.path.dirname(os.path.abspath(__file__)),'data','label-deny-list.json')
 if os.path.exists(_dlp):
-    for _e in json.load(open(_dlp,encoding='utf-8')).get('entries',[]):
+    _DENY_ENTRIES=json.load(open(_dlp,encoding='utf-8')).get('entries',[])
+    for _e in _DENY_ENTRIES:
         if _e.get('kind')=='polity' and _e.get('status')=='terverifikasi': _DENY_LBL[_e['match']]=(_e.get('not_before',-9999),_e.get('not_after',9999))
         if _e.get('kind')=='polity' and _e.get('label_box') and _e.get('status') in ('terverifikasi','kode-geometri'): _DENY_BOX[_e['match']]=tuple(_e['label_box'])   # label only inside this lon/lat box (wrong-owner label, e.g. ZENGID drawn in Armenia/Azerbaijan); wash untouched
 _NYNB=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'data','near-year-not-before.json'),encoding='utf-8')) if os.path.exists(os.path.join(os.path.dirname(os.path.abspath(__file__)),'data','near-year-not-before.json')) else {}
@@ -526,7 +527,7 @@ FRAMES=[]; variants=[]; gate_region=[]; variants_nl=[]   # variants_nl: same map
 import hashlib as _hl
 PAN_P = CFG.get('panel', {}).get('pan_margin', 0.2)
 def _cache_extra():   # engine.py (land mask / sea fix), terrain layer module + its block data + on/off flag now invalidate cached shots (2026-12-18: engine fixes used to reuse stale renders)
-    _d=os.path.dirname(os.path.abspath(__file__)); b_=open(os.path.abspath(__file__),'rb').read()+open(os.path.join(_d,'mapstyle','engine.py'),'rb').read()   # + block_engine.py itself: city/label/relief fixes live here and must invalidate the map cache
+    _d=os.path.dirname(os.path.abspath(__file__)); from mapstyle import visual_gate as _VG; b_=_VG.cache_source_bytes(open(os.path.abspath(__file__),'rb').read())+open(os.path.join(_d,'mapstyle','visual_gate.py'),'rb').read()+open(os.path.join(_d,'mapstyle','engine.py'),'rb').read()   # only the map-building slice of block_engine.py (before CUR={): panel/gate/transition edits must not hangus semua cache (review Code 2026-12-19)
     if CFG.get('style',{}).get('terrain_layer'):
         b_+=b'TL1'+open(os.path.join(_d,'mapstyle','terrain_layer.py'),'rb').read()
         _g=os.path.join(_d,'..','data-medan-war','blok%02d.geojson'%BLK)
@@ -547,7 +548,7 @@ for si,s in enumerate(SHOTS):
     if args.cache and not s.get('world'):
         _cp = os.path.join(args.cache, 'blok%02d_%02d_%s' % (BLK, si, _cache_key(si)))
         if os.path.exists(_cp + '.png'):
-            variants.append(_cp + '.png'); variants_nl.append(_cp + '.nl.png' if os.path.exists(_cp + '.nl.png') else None); gate_region.append(json.load(open(_cp + '.json'))); SHOT_WASHCOL[si]=[(n_,tuple(c_),tuple(p_)) for n_,c_,p_ in (gate_region[-1].get('washcol') or [])]; FRAMES.append(None); print('cache hit', rows[si]['kode'], flush=True)  # path only: map loaded lazily in map_crop (RAM flat per block)
+            variants.append(_cp + '.png'); variants_nl.append(_cp + '.nl.png' if os.path.exists(_cp + '.nl.png') else None); gate_region.append(json.load(open(_cp + '.json'))); SHOT_WASHCOL[si]=[(n_,tuple(c_),tuple(p_)) for n_,c_,p_ in (gate_region[-1].get('washcol') or [])]; FRAMES.append(None); RENDERED_LABELS[si]=gate_region[-1].get('rendered_labels'); print('cache hit', rows[si]['kode'], flush=True)  # path only: map loaded lazily in map_crop (RAM flat per block)
             clon, clat, vwdeg = s['cam']; _g = gate_region[-1]; _wd = _g.get('wide'); _W0, _H0 = R.W, R.H
             if TERR:
                 R.W, R.H = TW, TH; FRAMES[-1] = TM.TFrame(TM.make_view(s['cam'], PAN_P, shot_level(s)), (TW, TH, PAN_P), 1.0 / KS)
@@ -594,7 +595,7 @@ for si,s in enumerate(SHOTS):
             _cb=globals().get('COMPASS',{}).get('box',[MW-92,8,MW-10,90]); _sc=(_W0/float(MW))*_kz
             _avoid.append((_cxw+(_cb[0]-14-MW/2.0)*_sc,_cyw+(0-MH/2.0)*_sc,_cxw+(_cb[2]+14-MW/2.0)*_sc,_cyw+(_cb[3]+8-MH/2.0)*_sc))
         _w0=_info.build_washes(_v,clio_dicts_for(shot_year(si),shot_year_dec(si)))
-        _auto=[]
+        _auto=[]; _auto_src=[]
         for _w in sorted(_w0,key=lambda w:-w['geom'].area):
             if len(_auto)>=10: break
             _t=short_name(_w['name'])
@@ -608,7 +609,7 @@ for si,s in enumerate(SHOTS):
                 _lg_=_w['geom'].intersection(_bx_(*_DENY_BOX[_w['name']]))
                 if _lg_.is_empty or _lg_.area<1e-3: continue
             _two=(_t.rsplit(' ',1)[0]+chr(10)+_t.rsplit(' ',1)[1]) if ' ' in _t else None
-            _auto.append((_t,_lg_,_two))
+            _auto.append((_t,_lg_,_two)); _auto_src.append(_w['name'])
         def _cityfn(wash):
             out=[]; col={}
             for nama,lon,lat in CITIES:
@@ -689,6 +690,10 @@ for si,s in enumerate(SHOTS):
         if args.cache:
             gate_region[-1]['dropped']=[list(x) for x in RR.get('dropped',[])]; gate_region[-1]['shield_blank']=SHIELD_BLANK.get(si,[]); gate_region[-1]['wash_bad']=REGION_WASH_BAD.get(si,[])
             os.makedirs(args.cache, exist_ok=True); variants[-1].save(_cp + '.png'); NOLAB.save(_cp + '.nl.png'); gate_region[-1]['washcol']=SHOT_WASHCOL.get(si); json.dump(gate_region[-1], open(_cp + '.json', 'w')); variants[-1]=_cp + '.png'; variants_nl[-1]=_cp + '.nl.png'  # release map from RAM; map_crop reloads from cache
+        _drp={str(d_[0]).upper().replace('|',' ') for d_ in RR.get('dropped',[])}
+        RENDERED_LABELS[si]=[{'name':_nm,'text':_a[0]} for _a,_nm in zip(_auto,_auto_src) if _a[0].upper().replace(chr(10),' ') not in _drp]+[{'name':_cn,'text':_cn} for _cn,_clo,_cla in CITIES if _cn.upper() not in _drp and _v.bbox[0]<=_clo<=_v.bbox[2] and _v.bbox[1]<=_cla<=_v.bbox[3]]
+        gate_region[-1]['rendered_labels']=RENDERED_LABELS[si]
+        if args.cache: json.dump(gate_region[-1], open(_cp + '.json', 'w'))   # rendered labels into the cache meta too (post-render deny gate on cache hits)
         print('auto labels',[a[0] for a in _auto],flush=True)
         print('labels dropped',rows[si]['kode'],RR.get('dropped'),flush=True)
         print('region v17',rows[si]['kode'],'lebar_km',round(width_km),'polity',len(_wash),'labels',len(_auto),'overlap',len(RR['overlaps']),'cakupan',round(cov,1),flush=True)
@@ -808,7 +813,7 @@ for si,s in enumerate(SHOTS):
         if len(pts)>=3: d.line([tuple(p) for p in pts]+[tuple(pts[0])],fill=R.COAST+(215,),width=2,joint='curve')
     # label wilayah (terbesar dulu, maks 10) serif renggang halo
     NOLAB=img.convert('RGB')
-    placed=[]; BAKED_NOW=[]
+    placed=[]; BAKED_NOW=[]; _placed_names=[]
     for name,m in sorted(masks.items(),key=lambda kv:-kv[1].sum())[:14]:
         if len(placed)>=10: break
         ys,xs=np.nonzero(m)
@@ -821,7 +826,7 @@ for si,s in enumerate(SHOTS):
         px=30  # =20px layar, seragam
         f=R.font(px,'serif-bold')
         R.spaced_text(d,cx,cy,txt,f,(52,40,28,205),2)
-        placed.append((cx,cy)); _tw=f.getlength(txt)+2*len(txt); BAKED_NOW.append((cx-_tw/2-4,cy-px*0.6,cx+_tw/2+4,cy+px*0.6))
+        placed.append((cx,cy)); _placed_names.append({'name':name,'text':txt}); _tw=f.getlength(txt)+2*len(txt); BAKED_NOW.append((cx-_tw/2-4,cy-px*0.6,cx+_tw/2+4,cy+px*0.6))
     # kota penting dalam frame
     for nama,lon,lat in CITIES:
         if nama in {p[0] for p in s.get('pins',[])}: continue  # label dasar sembunyi saat tag muncul
@@ -829,12 +834,13 @@ for si,s in enumerate(SHOTS):
         if 30<x<R.W-120 and 30<y<R.H-30:
             d.ellipse([x-6,y-6,x+6,y+6],fill=(246,238,218,255),outline=(52,40,28,255),width=2)
             f=R.font(22,'serif-bold')  # 14,625px layar
-            d.text((x+11,y-13),nama,font=f,fill=(52,40,28,225),stroke_width=3,stroke_fill=(244,236,216,220)); BAKED_NOW.append((x-8,y-14,x+11+f.getlength(nama)+4,y+14))
+            d.text((x+11,y-13),nama,font=f,fill=(52,40,28,225),stroke_width=3,stroke_fill=(244,236,216,220)); BAKED_NOW.append((x-8,y-14,x+11+f.getlength(nama)+4,y+14)); _placed_names.append({'name':nama,'text':nama})
+    RENDERED_LABELS[si]=_placed_names
     variants.append(img.convert('RGB')); variants_nl.append(NOLAB)
     R.W,R.H=_W0,_H0
     gate_region.append({'terrarium':({'zoom':fr.v.tile_zoom,'density_ratio':round(fr.v.density_ratio,2),'edge_aa':EDGE_AA[0]} if TERR else None),'shot':rows[si]['kode'],'lebar_km':round(width_km),'polity':len(masks),
                         'cakupan_darat_pct':round(cov,1),'sisa_netral_pct':round(100-cov,1),
-                        'label_wilayah':len(placed),'arsir':hatch_names,'baked':[[round(v,1) for v in b] for b in BAKED_NOW],'wide':list(fr.wide) if fr.wide else None})
+                        'label_wilayah':len(placed),'rendered_labels':_placed_names,'arsir':hatch_names,'baked':[[round(v,1) for v in b] for b in BAKED_NOW],'wide':list(fr.wide) if fr.wide else None})
     if args.cache:
         os.makedirs(args.cache, exist_ok=True); variants[-1].save(_cp + '.png'); NOLAB.save(_cp + '.nl.png'); gate_region[-1]['washcol']=SHOT_WASHCOL.get(si); json.dump(gate_region[-1], open(_cp + '.json', 'w')); variants[-1]=_cp + '.png'; variants_nl[-1]=_cp + '.nl.png'  # release map from RAM; map_crop reloads from cache
     print('region terkunci',rows[si]['kode'],'lebar_km',round(width_km),'polity',len(masks),'cakupan',round(cov,1),flush=True)
@@ -965,7 +971,8 @@ def legend_rows(si):
     out=[]; seen=set()
     for txt in (s_.get('legend') or []):
         low=str(txt).lower()
-        if any(re.search(r'\b'+re.escape(w)+r'\b',low) for w in LEG_DATA_WORDS): continue
+        from mapstyle import visual_gate as _VG3
+        if _VG3.legend_data_word(txt,LEG_DATA_WORDS): continue
         kind=leg_kind(txt)
         if kind in seen or not leg_drawn(s_,kind): continue
         seen.add(kind)
@@ -1007,12 +1014,21 @@ def war_spec(si):
     if not _WA.has_anim(s_): return None
     if si not in WAR_ANIM: WAR_ANIM[si]=_WA.spec(s_['war'])
     return WAR_ANIM[si]
-def event_boxes(si, war=True):
-    """screen-space rects (x0,y0,x1,y1) of everything the shot draws on the map, settled camera,
-    with the same edge clamps the drawing code applies (so still-slot avoidance matches the frame)."""
+def event_boxes(si, war=True, lt=None):
+    """screen-space rects (x0,y0,x1,y1) of everything the shot draws on the map, with the same
+    edge clamps the drawing code applies (so still-slot avoidance matches the frame).
+    lt=None: settled camera. lt=<seconds>: camera at that moment of the shot, transition
+    interpolation included (review Code 2026-12-19: settled-only boxes let the panel cover
+    the subject while the camera was still moving in the opening seconds)."""
     s_ = SHOTS[si]; boxes = []
     if s_.get('world'): return boxes
-    def XY(lo, la): return screen_xy(lo, la, s_['cam'], si, settled=True)
+    if lt is None:
+        def XY(lo, la): return screen_xy(lo, la, s_['cam'], si, settled=True)
+    else:
+        def XY(lo, la, _lt=lt):
+            _c=(CUR['si'],CUR['lt']); CUR['si']=si; CUR['lt']=_lt
+            try: return screen_xy(lo, la, s_['cam'], si)
+            finally: CUR['si'],CUR['lt']=_c
     for nama, lon, lat, col, side in s_.get('pins', []):
         x, y = XY(lon, lat); x = min(max(x, 18), MW - 18); y = min(max(y, 18), MH - 18)
         lab = label(nama, col); r = 16
@@ -1074,14 +1090,15 @@ def _ov(R_, boxes):
     return sum(max(0, min(R_[2], b[2]) - max(R_[0], b[0])) * max(0, min(R_[3], b[3]) - max(R_[1], b[1])) for b in boxes)
 def choose_slot(si):
     if si in SLOT_REPORT: return SLOT_REPORT[si]
+    from mapstyle import visual_gate as _VG
     PAN_ON[0] = False
-    try: ev = event_boxes(si)
+    try: ev = event_boxes(si) + [b for _lt in (0.0, 0.8, 1.6) for b in event_boxes(si, lt=_lt)]   # subject while the camera still moves, not only settled
     finally: PAN_ON[0] = True
     fixed = ([tuple(COMPASS['box'])] if FIX.get('compass') else []) + [(12, 10, 230, 56)]   # year plate top-left is drawn over the map too
     if SHOTS[si].get('data_sheet'): fixed.append(tuple(CFG.get('data_sheet', {}).get('box', [24, 72, 464, 332])))
     ev = [b for b in ev if b not in fixed]
     PAN_ON[0] = False
-    try: evnw = [b for b in event_boxes(si, war=False) if b not in fixed]
+    try: evnw = [b for b in event_boxes(si, war=False) + [b for _lt in (0.0, 0.8, 1.6) for b in event_boxes(si, war=False, lt=_lt)] if b not in fixed]
     finally: PAN_ON[0] = True
     warb = [b for b in ev if b not in evnw]   # platoons / arrows / contact X: the still box is on screen from t=0, so it must clear them over the whole pan sweep
     baked = baked_boxes(si) if FIX.get('still_pan') else []
@@ -1094,9 +1111,9 @@ def choose_slot(si):
     if warb: _passes += [(evnw + [b for b in baked if b[2] > 0 and b[0] < MW], False, evnw, True, []), (evnw, True, evnw, True, [])]   # no free slot: the whole still panel enters after the contact X (war_delay), last resort only
     for moving, relaxed, ev, delay, wb in _passes:   # strict over every size first (names must stay readable), only then relaxed at full size
      w = PNL['w']
-     while w >= min(PNL['war_min_w'], PNL['min_w']):   # shrink to the war floor for any shot rather than cover the subject/contact
+     while w >= _VG.panel_floor(shot_level(SHOTS[si]), PNL):   # 560 default, shrink stepwise; floor 440 ordinary / 320 war only (review Code 2026-12-19)
         h = int(round(w * 9 / 16)); cands = []
-        for k, nm in enumerate(list(PNL['slots']) + [x_ for x_ in ('left-middle', 'right-middle', 'centre-bottom', 'centre-top') if x_ not in PNL['slots']]):   # edge-centre fallbacks before shrinking/overlapping the subject
+        for k, nm in enumerate(_VG.slot_names(PNL)):   # edge fallbacks before shrinking; centre slots never (panel would cover the map centre)
             x, y = slot_rect(nm, w, h); Rr = (x - mat - m, y - mat - m, x + w + mat + m, y + h + mat + m)
             if _ov(Rr, fixed): continue
             _wm = PNL['war_margin_px'] - m; Rw = (Rr[0] - _wm, Rr[1] - _wm, Rr[2] + _wm, Rr[3] + _wm)   # troops get their own (smaller) safety margin
@@ -1121,8 +1138,8 @@ def choose_slot(si):
         w -= PNL['step_w']
      if best: break
     if not best:
-        w = min(PNL['war_min_w'], PNL['min_w']); h = int(round(w * 9 / 16)); cand = []
-        for nm in list(PNL['slots']) + ['left-middle', 'right-middle', 'centre-bottom', 'centre-top']:
+        w = _VG.panel_floor(shot_level(SHOTS[si]), PNL); h = int(round(w * 9 / 16)); cand = []
+        for nm in _VG.slot_names(PNL):
             x, y = slot_rect(nm, w, h); ov = _ov((x - mat, y - mat, x + w + mat, y + h + mat), moving + fixed + warb); cand.append((ov, nm, x, y))
         ov, nm, x, y = min(cand); best = dict(slot=nm, w=w, h=h, x=x, y=y, overlap_px=int(ov), pan_dx=0.0)
     if best['pan_dx']:
@@ -1170,8 +1187,15 @@ for i in _times:
             _cur_names={str(_p_[0]).upper() for _p_ in s.get('pins',[])}|{str(_p_[0]).upper() for _p_ in s.get('shields',[])}
             _prev_pins={str(_p_[0]).upper() for _p_ in SHOTS[si-1].get('pins',[])}
             _city_names={str(_c_[0]).upper() for _c_ in CITIES}
-            _dup=bool((_cur_names & _city_names) - _prev_pins)   # e.g. CAIRO: baked city label on the previous map + pin tag on this shot = doubled during the blend
-            prev,_=map_crop(si-1, nl_only=_dup); u=smoother(lt/1.6)
+            _dup_names=(_cur_names & _city_names) - _prev_pins   # e.g. CAIRO: baked city label on the previous map + pin tag on this shot = doubled during the blend
+            prev,_=map_crop(si-1); u=smoother(lt/1.6)
+            if _dup_names:   # fade ONLY the duplicated baked name(s) out of the previous map; every other city name stays (review Code 2026-12-19: nl_only dropped them all)
+                _nl,_=map_crop(si-1, nl_only=True); _msk=Image.new('L',(MW,MH),0); _dm=ImageDraw.Draw(_msk)
+                for _cn,_clo,_cla in CITIES:
+                    if str(_cn).upper() not in _dup_names: continue
+                    _bx,_by=screen_xy(_clo,_cla,SHOTS[si-1]['cam'],si-1,settled=True)
+                    _dm.rectangle([_bx-14,_by-16,_bx+150,_by+16],fill=255)
+                prev=Image.composite(_nl,prev,_msk.filter(ImageFilter.GaussianBlur(6)))
             pc,cc=SHOTS[si-1]['cam'],s['cam']
             # skala prev relatif cur + geser pusat (derajat -> px layar cur)
             k=(pc[2]/cc[2])**u  # >1 bila zoom masuk: prev membesar menuju cur
@@ -1461,6 +1485,7 @@ if sheet:
     sh.save(os.path.join(OUT,'lembar.jpg'),quality=90)
 GT={**dict(label_pin_max_px=60,label_moved_max_px=130,pin_still_min_px=60,edge_aa_min=0.8,density_ratio_min=1.5),**CFG.get('gates_qa',{})}
 def run_gates():
+    from mapstyle import visual_gate as _VG2
     fails=[]; table={}
     for k,v in sorted(SLOT_REPORT.items()):
         kode=rows[k]['kode']; t=table.setdefault(kode,{})
@@ -1476,6 +1501,7 @@ def run_gates():
         PAN_ON[0]=False
         try: _fp=(_WA.footprint(_sp,lambda lo,la: screen_xy(lo,la,_c,k,settled=True),_t0,_t1) if _sp else [])+_WA.static_boxes(SHOTS[k]['war'],lambda lo,la: screen_xy(lo,la,_c,k,settled=True))
         finally: PAN_ON[0]=True
+        _fp+= [b for _lt in (0.0,0.8,1.6) for b in event_boxes(k,lt=_lt)]   # troops/contact while the camera still moves into the shot, not only settled
         _R=(v['x']-_mt,v['y']-_mt,v['x']+v['w']+_mt,v['y']+v['h']+_mt)
         _o=int(_ov(_R,[(b[0]+min(0.0,_dx),b[1],b[2]+max(0.0,_dx),b[3]) for b in _fp]))
         table.setdefault(rows[k]['kode'],{})['still_war_overlap_px']=_o
@@ -1555,7 +1581,7 @@ def run_gates():
             else: print('LEGEND WARNING',_msg_,flush=True)
         for _row_ in _rows:
             _low=str(_row_).lower(); _kind=leg_kind(_row_); _why=None
-            if any(re.search(r'\b'+re.escape(_w)+r'\b',_low) for _w in LEG_DATA_WORDS): _why='legend row carries data-sheet/party text'
+            if _VG2.legend_data_word(_row_,LEG_DATA_WORDS): _why='legend row carries data-sheet/party text'
             elif _kind in _seen: _why=f'legend row duplicates kind {_kind}'
             elif not leg_drawn(_s_,_kind): _why=f'legend row names {_kind} but the shot draws none'
             _seen.add(_kind)
@@ -1565,6 +1591,13 @@ def run_gates():
                 else: print('LEGEND WARNING',_msg_,flush=True)
         if shot_level(_s_)=='war' and _rows and not any(leg_kind(_r) in('wash','event_wash') for _r in _rows):
             print('LEGEND NOTE',f"{_s_.get('kode')}: war legend lacks a wash row in data; engine adds one at draw time",flush=True)
+    for _k_,_s_ in enumerate(SHOTS):   # deny-list post-render (review Code 2026-12-19): a verified forbidden label that actually got drawn fails, whatever preflight said
+        _rend=RENDERED_LABELS.get(_k_)
+        _frame_labels=[{'name':_p[0],'text':_p[0]} for _p in _s_.get('pins',[])]+[{'name':_p[0],'text':_p[0]} for _p in _s_.get('shields',[])]+([{'name':_s_['route_label']['text'],'text':_s_['route_label']['text']}] if _s_.get('route_label') else [])+[{'name':_l.get('text',''),'text':_l.get('text','')} for _l in (_s_.get('war') or {}).get('labels',[])]
+        if _rend is None and not _s_.get('world'):
+            print('DENY NOTE',f"{rows[_k_]['kode']}: rendered labels unknown (old cache); post-render deny check unproven for this shot",flush=True)
+        for _v_ in _VG2.deny_violations((_rend or [])+_frame_labels,_DENY_ENTRIES,shot_year_dec(_k_)):
+            fails.append(f"{rows[_k_]['kode']}: deny-list label drawn: {_v_}")
     for k,lg in sorted(LABEL_LOG.items()):
         kode=rows[k]['kode']; t=table.setdefault(kode,{})
         for nm,d_ in lg.items():

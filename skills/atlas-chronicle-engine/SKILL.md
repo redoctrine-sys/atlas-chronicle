@@ -91,3 +91,12 @@ Commit repo yang dipakai, hasil tiga tahap (PASS/FAIL + baris yang gagal), waktu
 - Cek masa/anti-anakronisme dan still non-grafis tanpa darah wajib tiap still (lihat story-and-shots).
 
 - Tile DEM tidak tersedia: tidak di-cache, mosaic diisi median tetangga valid + WARN, tidak menggagalkan blok.
+
+## Update 2026-12-19 (jalur visual-sisa, review Code)
+- **Panel still**: 560x315 posisi dinamis; menyusut bertahap hanya sampai 440 px di shot biasa, 320 px hanya di shot war. Slot tengah (centre-*) tidak pernah ditawarkan — panel tidak menutupi pusat peta. Helper murni `mapstyle/visual_gate.py` (`panel_floor`, `slot_names`), tes `tools/test_visual_sisa.py`.
+- **Still vs subjek saat kamera bergerak**: kotak subjek untuk pemilihan slot dan gate war adalah gabungan kamera settled + sampel transisi lt 0/0,8/1,6 dtk (`event_boxes(si, lt=...)`), bukan settled saja.
+- **Transisi label dobel (CAIRO)**: hanya nama kota baked yang dobel dengan tag shot berikutnya yang di-fade dari peta sebelumnya; nama kota lain tetap tampil selama blend 1,6 dtk.
+- **Cache peta**: kunci hash hanya irisan sumber pembangun peta `block_engine.py` sebelum marker `CUR={` (+ modul mapstyle terkait); edit panel/gate/transisi tidak menghanguskan semua cache.
+- **Deny-list post-render**: label yang benar-benar tergambar dicatat per shot (`rendered_labels`, ikut meta cache) dan dicek di `run_gates` terhadap entri `terverifikasi` di luar tahun sahnya = FAIL. Cache lama tanpa `rendered_labels` = DENY NOTE (belum terbukti), bukan PASS diam-diam. Preflight tetap peringatan data, bukan bukti label tampil/tidak.
+- **Legend**: kata data-sheet dicek per kata utuh (`legend_data_word`): "owed" tidak cocok "flowed", "marks" tidak cocok "landmarks". Preflight 21 blok 2026-12-19: 0 temuan legend.
+- **Landscape densitas**: grid tanpa snap langkah geografis (`_quant_step` = raw), densitas glyph persis gaya terkunci; dibuktikan tes grid + frame sintetis war/region di `tools/test_visual_sisa.py`. Bukti frame medan asli tetap contact sheet.
