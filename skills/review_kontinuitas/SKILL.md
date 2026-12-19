@@ -67,7 +67,23 @@ Periksa frame hasil rakitan episode map-timeline terhadap peta v4 dan layout v6.
 - **Label peta vs rel.** Tidak ada label kota/faksi di dalam atau menempel ke zona rel kanan (lebar dari format episode), terutama saat pull-back (cacat v4 "Adrianople") = GAGAL bila ada.
 - **Legenda jujur.** Tidak ada entri legenda untuk simbol yang tidak digambar. Legenda 3 baris (Capital/City/Battle); entri "Approx. border" DIHAPUS (#10). Batas perkiraan dibaca dari label di peta (M1 tinta putus-putus; M2 "approximate zones"), bukan dari legenda.
 - **Rel tidak sepi.** Rel memuat 10–20 event **setelah terisi (±4 mnt)**; kurang dari itu = GAGAL. Rel mulai dari 1 baris dan terisi bertahap (event masa depan disembunyikan — diputuskan Opus 2026-12-08) — rel sepi di menit-menit awal BUKAN cacat.
-- **Anakronisme still panel (L7).** Bandingkan pakaian, zirah, heraldik, kapal, dan arsitektur still AI dengan lembar fakta untuk periode/wilayah event (pilot: 1198–1210). Anakronisme yang tidak dilabeli = GAGAL, walaupun gayanya sudah Delacroix.
+- **Cek masa / anakronisme still (L7, aturan Skipper 2026-12-08).** Berlaku
+  untuk semua still — panel, selingan fullscreen, peta perang; generate baru
+  maupun pakai ulang. Buka still pada ukuran penuh, bandingkan tiap kategori
+  profil zaman episode untuk tiap pihak yang tampil (pakaian sipil dan
+  rohaniwan, zirah dan senjata, pasukan berkuda, armada/kapal,
+  bangunan/kastil/kota, heraldik, benda sehari-hari) dengan periode/wilayah
+  event menurut profil zaman dan lembar acuan visual still itu — bukan
+  rentang tetap di skill ini, dan bukan tebakan pemeriksa. Termasuk
+  anakronisme gaya: busana Orientalis abad ke-19 dari anchor Delacroix tetap
+  GAGAL walaupun sapuannya benar (gaya ≠ isi). Still generate yang memuat
+  benda anakronistik = GAGAL dibuat ulang, bukan catatan, dan tidak bisa
+  diselamatkan label; label tanggal hanya untuk lukisan/potret asli (L6).
+  Batch still dicek semuanya, bukan sampel: contact sheet berlabel kode shot
+  untuk vonis mata Skipper plus cek ukuran penuh per still; tiap still punya
+  putusan tercatat sebelum batch serah terima. Aturan lengkapnya:
+  `story-and-shots` subbagian "Cek masa / anti-anakronisme still",
+  `nano-banana-artwork` profil zaman + checklist QC per still.
 - **Baris kredit panel.** Lukisan asli memuat pelukis + tahun di baris kredit panel (mis. "Eugène Delacroix, 1840"), yang sekaligus menjadi label anakronisme (L6). Still generate memuat "AI generated". Baris kredit hilang = GAGAL.
 - **Acuan.** `proyek-pilot/peta/tes-90-detik-v4.mp4` BUKAN peta v4 / layout v6.4 yang dikunci — jangan dipakai sebagai acuan.
 - **Marker lampau dan posisi panel (DIPUTUSKAN #3/#7, disetujui Skipper 2026-12-09; diselaraskan dengan lapisan kolase L14):** aktif 22 px; lampau 14 px; titik 5 px sesudah **6** event atau ganti bab; cincin denyut sekali per event; kilasan 0,6 dtk DITOLAK. Pelanggaran = GAGAL. **Posisi panel:** panel still **560×315 bawah kiri** (x 24–584, y 308–623; keputusan Skipper 2026-12-15), dan lokasi event dijaga tetap terlihat lewat kamera: marker aktif tampil di (979,311) di jalur sisa kanan panel. Yang digerbang: **lokasi event tidak tertutup panel/lembar fakta selama panel tampil** = GAGAL bila tertutup. "x=16 atau x=210" adalah posisi panel CK 830×467 v6.4 [DIGANTIKAN: 560×315 bawah kiri], bukan gerbang.
