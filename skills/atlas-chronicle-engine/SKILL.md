@@ -102,3 +102,5 @@ Commit repo yang dipakai, hasil tiga tahap (PASS/FAIL + baris yang gagal), waktu
 - **Landscape densitas**: grid tanpa snap langkah geografis (`_quant_step` = raw), densitas glyph persis gaya terkunci; dibuktikan tes grid + frame sintetis war/region di `tools/test_visual_sisa.py`. Bukti frame medan asli tetap contact sheet.
 
 - Mode QC contact sheet: QC_SCALE=0.75 -> frame 960x540 proporsional (layout/label/subtitle/still/badge ikut skala); blok 1-5 resolusi penuh, blok 6+ QC 960 (2026-12-19).
+
+- Aturan resolusi (Skipper 2026-12-19): fase tes/QC awal (contact sheet, frame bukti, uji pola) pakai resolusi kecil 960x540 (QC_SCALE=0.75); 1280x720 hanya render layak produk/final atau vonis detail terakhir. Pengecualian: cek detail penuh terpilih (label kecil final, badge AI) boleh frame penuh.
