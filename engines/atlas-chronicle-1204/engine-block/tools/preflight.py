@@ -168,7 +168,7 @@ def run_block(assets, n, deny, over, plan):
     for s in ds['shots']:
         k = s['kode']
         txt = textof.get(k, '')
-        yr = shot_years(rows, k, pin) if rows else (pin or 1200)
+        yr = int(float(s['year_dec'])) if s.get('year_dec') else (shot_years(rows, k, pin) if rows else (pin or 1200))
         lvl = s.get('level') or 'region/tactical'
         sh = s.get('shields') or []
         # shield: sah bila mewakili NEGARA/ibu kota ATAU PASUKAN (kata pasukan di kalimat VO)
@@ -262,12 +262,18 @@ def run_block(assets, n, deny, over, plan):
                 if present and bad:
                     add(k, 'label_deny', 'info' if d['status'] == 'terverifikasi' else 'warn', '%s (%s) tahun %d: %s [status: %s]%s' % (
                         nm, d['kind'], yr, d['note'], d['status'], ' -> label disembunyikan engine' if d['status'] == 'terverifikasi' else ''))
-        # snapshot_pin: blok dengan snapshot_year terkunci tetapi chip tahun shot jauh berbeda (kilas balik)
+        # snapshot_pin: chip tahun shot jauh dari tahun peta efektif (kilas balik/kilas maju).
+        # year_dec per shot menang atas snapshot blok (B11-03: layar c.1187-1189, snapshot 1205
+        # membuat Thrakia Latin + Nicaea terpisah padahal masih Bizantium — review Opus 2026-12-20).
+        # Tanpa year_dec: warn; caption kilas balik eksplisit ("years before") tanpa year_dec: ERROR.
         if pin:
             r_ = next((r for r in rows if r['kode'] == k), None)
             m_ = re.search(r'\d{4}', (r_ or {}).get('tahun_layar', '') or '')
-            if m_ and abs(int(m_.group(0)) - pin) > tol:
-                add(k, 'snapshot_pin', 'info', 'chip tahun %s tetapi wash/label memakai snapshot %d (kilas balik)' % (m_.group(0), pin))
+            if m_ and abs(int(m_.group(0)) - yr) > tol:
+                flash = bool(re.search(r'years before|kilas balik', (s.get('caption') or '') + ' ' + txt, re.I))
+                add(k, 'snapshot_pin', 'error' if flash and not s.get('year_dec') else 'warn',
+                    'chip tahun %s tetapi wash/label memakai tahun peta %d%s — isi year_dec per shot' % (
+                        m_.group(0), yr, ' (snapshot blok %d)' % pin if not s.get('year_dec') else ''))
     rt = (cfg.get('rail', {}).get('title') or '')
     ym = re.findall(r'\d{4}', rt)
     if ym and rows:
