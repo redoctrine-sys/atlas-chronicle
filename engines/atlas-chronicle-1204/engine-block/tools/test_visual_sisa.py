@@ -11,6 +11,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ENG = os.path.normpath(os.path.join(HERE, '..'))
 sys.path.insert(0, ENG)
 from mapstyle import visual_gate as VG
+from mapstyle import panel_gate as PG
 
 PNL = dict(w=560, h=315, min_w=440, war_min_w=320,
            slots=['left-bottom', 'right-bottom', 'left-top', 'right-top'])
@@ -331,6 +332,76 @@ class FadeAndPanel(unittest.TestCase):
     def test_shield_caption_after_pins(self):
         s = self._src('block_engine.py')
         self.assertLess(s.index('paste_fade(frame,lab'), s.index('_shield_caps:'))
+
+
+class RailName(unittest.TestCase):
+    """F1 (review Code separuh-1 2026-12-20): pin-derived rail names must
+    keep Roman numerals all-caps, possessive 's and function words lower."""
+
+    def test_roman_possessive(self):
+        self.assertEqual(PG.rail_name("ALEXIOS III'S CAMP"), "Alexios III's Camp")
+        self.assertEqual(PG.rail_name("DANDOLO'S FLEET"), "Dandolo's Fleet")
+
+    def test_function_words(self):
+        self.assertEqual(PG.rail_name('EMPIRE OF TREBIZOND'), 'Empire of Trebizond')
+        self.assertEqual(PG.rail_name('LA ROCHE-AUX-MOINES'), 'La Roche-aux-Moines')
+        self.assertEqual(PG.rail_name('LAS NAVAS DE TOLOSA'), 'Las Navas de Tolosa')
+        self.assertEqual(PG.rail_name('LE GOULET'), 'Le Goulet')
+
+    def test_plain_and_apostrophe(self):
+        self.assertEqual(PG.rail_name('CONSTANTINOPLE'), 'Constantinople')
+        self.assertEqual(PG.rail_name('CHÂTEAU GAILLARD'), 'Château Gaillard')
+        self.assertEqual(PG.rail_name("RUS'"), "Rus'")
+
+    def test_episode_rail_entries(self):
+        # every pin-derived rail entry in Blok 1-21: exactly the three known
+        # title() casualties change, nothing else moves
+        import glob
+        changed = []
+        for n in range(1, 22):
+            d = json.load(open(os.path.join(ENG, '..', 'data-shot', 'blok%02d.json' % n), encoding='utf-8'))
+            cfg = json.load(open(os.path.join(ENG, 'configs', 'blok%02d.json' % n), encoding='utf-8'))
+            nn = len(cfg.get('rail', {}).get('names') or [])
+            for i, sh in enumerate(d['shots']):
+                if i < nn or sh.get('caption') or not sh.get('pins'):
+                    continue
+                pin = sh['pins'][0][0]
+                if PG.rail_name(pin) != pin.title():
+                    changed.append((sh['kode'], PG.rail_name(pin)))
+        self.assertEqual(changed, [('B8-20', "Alexios III's Camp"),
+                                   ('B9-06', 'Empire of Trebizond'),
+                                   ('B20-15', 'La Roche-aux-Moines')])
+
+
+class HardSubject(unittest.TestCase):
+    """T1: hard kinds are the subject the still panel must never cover."""
+
+    def test_hard_kinds(self):
+        for k in ('pin', 'shield', 'route', 'route_head', 'siege', 'contact', 'war_anim'):
+            self.assertIn(k, PG.HARD_KINDS)
+        for k in ('pin_label', 'route_label', 'compass', 'data_sheet'):
+            self.assertNotIn(k, PG.HARD_KINDS)
+
+    def test_split_and_overlap(self):
+        tagged = [('pin', (100, 100, 132, 132)), ('pin_label', (144, 100, 260, 123)),
+                  ('contact', (200, 200, 248, 248))]
+        self.assertEqual(len(PG.hard_boxes(tagged)), 2)
+        self.assertEqual(len(PG.soft_boxes(tagged)), 1)
+        # panel rect over the pin only: hard overlap > 0, soft = 0
+        self.assertGreater(PG.overlap_area((24, 60, 464, 308), PG.hard_boxes(tagged)), 0)
+        # panel rect clear of hard, over the label: hard = 0 (allowed, label relocates)
+        self.assertEqual(PG.overlap_area((140, 90, 280, 140), PG.hard_boxes(tagged)), 0)
+
+    def test_engine_hard_pass_and_gate_wired(self):
+        s = open(os.path.join(ENG, 'block_engine.py'), encoding='utf-8').read()
+        self.assertIn("slot_pass=_pass", s)
+        self.assertIn("'hard_shrink'", s)
+        self.assertIn('hard_overlap_px', s)
+        self.assertIn('still panel covers hard subject', s)
+        self.assertIn('rail_name as _rail_name', s)
+        # F1/T1 edits stay after the CUR marker: map cache must not invalidate
+        self.assertLess(s.index('\nCUR={'), s.index('rail_name as _rail_name'))
+        self.assertLess(s.index('\nCUR={'), s.index('def event_boxes'))
 
 
 if __name__ == '__main__':

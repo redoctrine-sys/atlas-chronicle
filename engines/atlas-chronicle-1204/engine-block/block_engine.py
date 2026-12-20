@@ -979,6 +979,18 @@ PNL = dict(CFG.get('panel', {}))
 PNL = {**dict(w=560, h=315, x=24, margin_bottom=18, min_w=440, step_w=40, war_min_w=320, war_margin_px=12, slot_margin_px=24, top_y=58, right_margin=24, mat=10,
               slots=['left-bottom', 'right-bottom', 'left-top', 'right-top'], pan_start_s=2.4, pan_max_frac_mw=0.10, pan_max_shift_px=220, pan_min_T_s=1.0, still_in_pan_frac=0.5, still_in_s=2.4), **PNL}
 SLOT_REPORT = {}
+# F1 (review Code separuh-1 2026-12-20): rail names derived from a pin name went
+# through str.title() above (line ~275), turning "ALEXIOS III'S CAMP" into
+# "Alexios Iii'S Camp" and "EMPIRE OF TREBIZOND" into "Empire Of Trebizond".
+# Recompute pin-derived entries with panel_gate.rail_name (Roman numerals
+# all-caps, possessive 's and function words lower-case). Caption/config rail
+# names are authored text and stay verbatim. Done here, after the CUR={}
+# marker, so the map-variant cache key (source slice before CUR) is unchanged.
+from mapstyle.panel_gate import rail_name as _rail_name
+_cfg_names = len(CFG.get('rail', {}).get('names') or [])
+for _i, _sh in enumerate(SHOTS):
+    if _i >= _cfg_names and not _sh.get('caption') and _sh.get('pins'):
+        REL_NAMES[_i] = _rail_name(_sh['pins'][0][0])
 COMPASS = {**dict(box=[MW - 92, 8, MW - 10, 90], r=30, margin_top=0), **CFG.get('compass', {})}
 from mapstyle.visual_gate import LEG_KIND, LEG_DATA_WORDS, leg_kind as _vg_leg_kind, leg_drawn as _vg_leg_drawn, legend_violations as _vg_legend_violations, cover_crop_box as _vg_cover_crop_box, card_lines as _vg_card_lines
 _SHK=None
@@ -1068,12 +1080,19 @@ def war_spec(si):
     if not _WA.has_anim(s_): return None
     if si not in WAR_ANIM: WAR_ANIM[si]=_WA.spec(s_['war'])
     return WAR_ANIM[si]
-def event_boxes(si, war=True, lt=None):
+def event_boxes(si, war=True, lt=None, tagged=False):
     """screen-space rects (x0,y0,x1,y1) of everything the shot draws on the map, with the same
     edge clamps the drawing code applies (so still-slot avoidance matches the frame).
     lt=None: settled camera. lt=<seconds>: camera at that moment of the shot, transition
     interpolation included (review Code 2026-12-19: settled-only boxes let the panel cover
-    the subject while the camera was still moving in the opening seconds)."""
+    the subject while the camera was still moving in the opening seconds).
+    tagged=True: [(kind, rect)] for the T1 hard/soft split (mapstyle/panel_gate.py):
+    pin/shield/route/route_head/gather/siege/contact/forbid/war_* are HARD (the still
+    panel must never cover them); pin_label/route_label/compass/data_sheet are SOFT.
+    Untagged output is byte-identical to before the split, so the existing slot
+    passes choose exactly as they did; only the siege box is precise when tagged
+    (arc polyline + contact X instead of the +-62 square, whose empty corners
+    forced needless panel shrink)."""
     s_ = SHOTS[si]; boxes = []
     if s_.get('world'):   # world pin dots + tags are subject too: the still panel must not cover them (B5-12 MONGOLS under the panel)
         from mapstyle.visual_gate import place_tag as _pt
@@ -1089,9 +1108,9 @@ def event_boxes(si, war=True, lt=None):
         _obs=[(px-11,py-11,px+11,py+11) for _n,px,py,_c,_s in _pts]+[(8,6,215,60)]; _pl=[]
         for nama,px,py,col,side in _pts:
             lab=label(nama,col); lx,ly,_mv=_pt(px,py,lab.width,lab.height,side,MW,MH,obstacles=_obs,placed=_pl,r=7)
-            boxes.append((px-11,py-11,px+11,py+11)); boxes.append((lx,ly,lx+lab.width,ly+lab.height))
+            boxes.append(('pin',(px-11,py-11,px+11,py+11))); boxes.append(('pin_label',(lx,ly,lx+lab.width,ly+lab.height)))
             _pl.append((lx-4,ly-3,lx+lab.width+4,ly+lab.height+3))
-        return boxes
+        return boxes if tagged else [b for _k,b in boxes]
     if lt is None:
         def XY(lo, la): return screen_xy(lo, la, s_['cam'], si, settled=True)
     else:
@@ -1102,44 +1121,51 @@ def event_boxes(si, war=True, lt=None):
     for nama, lon, lat, col, side in s_.get('pins', []):
         x, y = XY(lon, lat); x = min(max(x, 18), MW - 18); y = min(max(y, 18), MH - 18)
         lab = label(nama, col); r = 16
-        boxes.append((x - r, y - r, x + r, y + r))
+        boxes.append(('pin',(x - r, y - r, x + r, y + r)))
         lx = int(x + r + 12) if side == 'r' else int(x - r - 12 - lab.width)
         lx = min(max(lx, 4), MW - lab.width - 4); ly = int(min(max(y - lab.height / 2, 4), MH - lab.height - 4))
-        boxes.append((lx, ly, lx + lab.width, ly + lab.height))
+        boxes.append(('pin_label',(lx, ly, lx + lab.width, ly + lab.height)))
     for nama, lon, lat, (c1, c2), emb in s_.get('shields', []):
         x, y = XY(lon, lat)
         if nama in s_.get('shield_attach', ()):
             y += SHIELD_DY; x = min(max(x, 21), MW - 21); y = min(max(y, 25), MH - 25)
-            boxes.append((x - 17, y - 21, x + 17, y + 21)); continue
+            boxes.append(('shield',(x - 17, y - 21, x + 17, y + 21))); continue
         tw = len(nama) * 8 + 10
         x = min(max(x, max(17, tw / 2) + 4), MW - max(17, tw / 2) - 4); y = min(max(y, 25), MH - 46)
-        boxes.append((x - max(17, tw / 2), y - 21, x + max(17, tw / 2), y + 40))
+        boxes.append(('shield',(x - max(17, tw / 2), y - 21, x + max(17, tw / 2), y + 40)))
     for kind, pts in ([s_['route']] if s_.get('route') else []) + list(s_.get('routes', [])):
-        sp = [XY(lo, la) for lo, la in pts]
-        for x, y in _seg_pts(sp): boxes.append((x - 16, y - 16, x + 16, y + 16))   # 16 px: covers the arrow head, not just the dashed line
+        sp = [XY(lo, la) for lo, la in pts]; _seg=_seg_pts(sp)
+        for _i,(x, y) in enumerate(_seg): boxes.append((('route_head' if _i==len(_seg)-1 else 'route'),(x - 16, y - 16, x + 16, y + 16)))   # 16 px: covers the arrow head, not just the dashed line; head tagged apart so the gate can name it
     for lo, la in s_.get('gather', []):
-        x, y = XY(lo, la); boxes.append((x - 10, y - 10, x + 10, y + 10))
+        x, y = XY(lo, la); boxes.append(('gather',(x - 10, y - 10, x + 10, y + 10)))
     if s_.get('siege'):
-        x, y = XY(*s_.get('siege_at', ZARA)); boxes.append((x - 62, y - 62, x + 62, y + 62))
+        x, y = XY(*s_.get('siege_at', ZARA))
+        if tagged:   # precise: west arc (r=58, 95..265 deg, as drawn) + contact X (r=17); the +-62 square's corners are empty map
+            for _a in range(95,266,10):
+                _x,_y=x+58*math.cos(math.radians(_a)),y+58*math.sin(math.radians(_a)); boxes.append(('siege',(_x-10,_y-10,_x+10,_y+10)))
+            boxes.append(('contact',(x-24,y-24,x+24,y+24)))
+        else:
+            boxes.append(('siege',(x - 62, y - 62, x + 62, y + 62)))
     if s_.get('contact_x'):
-        x, y = XY(*s_['contact_x']); boxes.append((x - 24, y - 24, x + 24, y + 24))
+        x, y = XY(*s_['contact_x']); boxes.append(('contact',(x - 24, y - 24, x + 24, y + 24)))
     if s_.get('forbid'):
-        x, y = XY(*s_.get('forbid_at', (12.49, 41.89))); boxes.append((x - 24, y - 24, x + 24, y + 24))
+        x, y = XY(*s_.get('forbid_at', (12.49, 41.89))); boxes.append(('forbid',(x - 24, y - 24, x + 24, y + 24)))
     if s_.get('route_label'):
         x, y = XY(s_['route_label']['lon'], s_['route_label']['lat'])
         lab = label(s_['route_label']['text'], tuple(s_['route_label']['color']))
         x = min(max(x, 4), MW - lab.width - 4); y = min(max(y, 4), MH - lab.height - 4)
-        boxes.append((x, y, x + lab.width, y + lab.height))
+        boxes.append(('route_label',(x, y, x + lab.width, y + lab.height)))
     if war and shot_level(s_) == 'war' and s_.get('war'):
         import mapstyle.war_anim as _WA
-        boxes += _WA.static_boxes(s_['war'], lambda lo, la: XY(lo, la))
+        boxes += [('war_static',b) for b in _WA.static_boxes(s_['war'], lambda lo, la: XY(lo, la))]
     _sp = war_spec(si) if war else None
     if _sp:   # platoons (whole path), war arrows and contact X: a still never covers the troops/contact
         import mapstyle.war_anim as _WA
-        boxes += _WA.footprint(_sp, lambda lo, la: XY(lo, la))
-    if FIX.get('compass'): boxes.append(tuple(COMPASS['box']))
-    if s_.get('data_sheet'): boxes.append(tuple(CFG.get('data_sheet', {}).get('box', [24, 72, 464, 332])))
-    return [b for b in boxes if b[2] > 0 and b[0] < MW and b[3] > 0 and b[1] < MH]
+        boxes += [('war_anim',b) for b in _WA.footprint(_sp, lambda lo, la: XY(lo, la))]
+    if FIX.get('compass'): boxes.append(('compass',tuple(COMPASS['box'])))
+    if s_.get('data_sheet'): boxes.append(('data_sheet',tuple(CFG.get('data_sheet', {}).get('box', [24, 72, 464, 332]))))
+    boxes=[(k,b) for k,b in boxes if b[2] > 0 and b[0] < MW and b[3] > 0 and b[1] < MH]
+    return boxes if tagged else [b for _k,b in boxes]
 def slot_rect(name, w, h):
     if name.startswith('left'): x = PNL['x']
     elif name.startswith('right'): x = MW - PNL['right_margin'] - w
@@ -1208,11 +1234,84 @@ def choose_slot(si):
         if best: break
         w -= PNL['step_w']
      if best: break
+    # T1 (review Code separuh-1 2026-12-20, B7-13 Mirebeau): no slot cleared EVERY
+    # obstacle, so the old last resort minimised TOTAL overlap and parked the panel
+    # on the pin/siege contact/arrow head. Hard subject (pin, contact, arrow+head,
+    # shields/troops -- mapstyle/panel_gate.HARD_KINDS, settled camera: the panel
+    # fades in at still_in>=2.4 s, after the 1.6 s transition) must clear first;
+    # soft boxes (pin label, baked names) may be covered -- labels relocate and
+    # baked names fade under the panel. Margin shrinks to mat+8. The panel
+    # shrinks below the ordinary floor (to the war floor 320) ONLY when every
+    # floor-size slot would cover hard subject -- covering soft labels/names
+    # at 440 (they relocate/fade) beats a needlessly small panel. When hard
+    # cover at the floor is unavoidable, Skipper's no-cover rule outranks
+    # the panel-size floor.
+    from mapstyle import panel_gate as _PG
+    PAN_ON[0] = False
+    try: _tagged = event_boxes(si, tagged=True)
+    finally: PAN_ON[0] = True
+    _hard = _PG.hard_boxes(_tagged); _soft = _PG.soft_boxes(_tagged) + [b for b in baked if b[2] > 0 and b[0] < MW]
+    _floor = _VG.panel_floor(shot_level(SHOTS[si]), PNL)
     if not best:
-        w = _VG.panel_floor(shot_level(SHOTS[si]), PNL); h = int(round(w * 9 / 16)); cand = []
-        for nm in _VG.slot_names(PNL):
-            x, y = slot_rect(nm, w, h); ov = _ov((x - mat, y - mat, x + w + mat, y + h + mat), moving + fixed + warb); cand.append((ov, nm, x, y))
-        ov, nm, x, y = min(cand); best = dict(slot=nm, w=w, h=h, x=x, y=y, overlap_px=int(ov), pan_dx=0.0)
+        for _w_from, _w_to, _pass in ((PNL['w'], _floor, 'hard'), (_floor - PNL['step_w'], 320, 'hard_shrink')):
+            if _pass == 'hard_shrink' and not best:
+                # floor-size slot that already clears hard (panel+mat, no extra
+                # margin): keep the 440 panel, soft cover only -- do not shrink
+                _h = int(round(_floor * 9 / 16)); _cand = []
+                for _k, _nm in enumerate(_VG.slot_names(PNL)):
+                    _x, _y = slot_rect(_nm, _floor, _h); _Rr = (_x - mat, _y - mat, _x + _floor + mat, _y + _h + mat)
+                    if _ov(_Rr, fixed) or _ov(_Rr, _hard): continue
+                    _cand.append((_ov(_Rr, _soft), _k, _nm, _x, _y))
+                if _cand:
+                    _sov, _k, _nm, _x, _y = min(_cand)
+                    best = dict(slot=_nm, w=_floor, h=_h, x=_x, y=_y, overlap_px=0, pan_dx=0.0, names_faded=0, war_delay=False, slot_pass='hard_floor')
+                    break
+            w = _w_from
+            while w >= _w_to and not best:
+                h = int(round(w * 9 / 16)); cands = []
+                for k, nm in enumerate(_VG.slot_names(PNL)):
+                    x, y = slot_rect(nm, w, h); Rr = (x - mat - 8, y - mat - 8, x + w + mat + 8, y + h + mat + 8)
+                    if _ov(Rr, fixed): continue
+                    if _ov(Rr, _hard) == 0:
+                        cands.append((0, _ov(Rr, _soft), 0.0, k, nm, x, y, 0.0)); continue
+                    if not can_pan: continue
+                    band = [b for b in _hard if b[3] > Rr[1] and b[1] < Rr[3] and b[2] > 0 and b[0] < MW]
+                    if not band: continue
+                    dx = max(0.0, Rr[2] - min(b[0] for b in band)) if nm.startswith('left') else min(0.0, Rr[0] - max(b[2] for b in band))
+                    if not dx or abs(dx) > maxdx: continue
+                    # hard must clear at full pan AND at half pan (panel fades in mid-pan, still_in_pan_frac=0.5)
+                    if _ov(Rr, [(b[0] + dx, b[1], b[2] + dx, b[3]) for b in _hard]) > 0: continue
+                    if _ov(Rr, [(b[0] + dx / 2, b[1], b[2] + dx / 2, b[3]) for b in _hard]) > 0: continue
+                    sh = [(b[0] + dx, b[1], b[2] + dx, b[3]) for b in _hard]
+                    if any(b[0] < 4 or b[2] > MW - 4 for b in sh): continue
+                    if any(0 <= b[0] and b[2] <= MW and (b[0] + dx < 0 or b[2] + dx > MW) for b in baked): continue   # pan must not push a baked name off the map edge (MARSEILLE)
+                    if _ov(tuple(fixed[0]) if fixed else (0, 0, 0, 0), sh) > 0: continue
+                    cands.append((1, _ov(Rr, [(b[0] + dx, b[1], b[2] + dx, b[3]) for b in _soft]), abs(dx), k, nm, x, y, dx))
+                if cands:
+                    _pan, _sov, _adx, _k, nm, x, y, dx = min(cands)
+                    _Rr = (x - mat - 8, y - mat - 8, x + w + mat + 8, y + h + mat + 8)
+                    _fade = [b for b in baked if b[2] + dx > _Rr[0] and b[0] + dx < _Rr[2] and b[3] > _Rr[1] and b[1] < _Rr[3] and b[2] > 0 and b[0] < MW]
+                    best = dict(slot=nm, w=w, h=h, x=x, y=y, overlap_px=0, pan_dx=round(dx, 1), names_faded=len(_fade), war_delay=False, slot_pass=_pass)
+                w -= PNL['step_w']
+            if best: break
+    if not best:
+        # last resort: smallest panel, HARD overlap minimised first (never trade a
+        # covered contact/pin/arrow-head for a smaller total), then soft.
+        w = 320; h = int(round(w * 9 / 16)); cand = []
+        for k, nm in enumerate(_VG.slot_names(PNL)):
+            x, y = slot_rect(nm, w, h); Rr = (x - mat, y - mat, x + w + mat, y + h + mat)
+            cand.append((_ov(Rr, _hard) + _ov(Rr, fixed) * 10, _ov(Rr, _soft), k, nm, x, y))
+        _hov, _sov, _k, nm, x, y = min(cand)
+        best = dict(slot=nm, w=w, h=h, x=x, y=y, overlap_px=int(_hov), pan_dx=0.0, war_delay=False, slot_pass='last_resort')
+    if 'slot_pass' not in best: best['slot_pass'] = 'war_delay' if best.get('war_delay') else 'strict'
+    _dx = best.get('pan_dx', 0.0); _Rp = (best['x'] - mat, best['y'] - mat, best['x'] + best['w'] + mat, best['y'] + best['h'] + mat)
+    _hk = [b for _kind, b in _tagged if _kind in _PG.HARD_KINDS and not (best.get('war_delay') and _kind in ('war_anim', 'war_static', 'contact'))]
+    best['hard_overlap_px'] = int(_ov(_Rp, [(b[0] + _dx, b[1], b[2] + _dx, b[3]) for b in _hk]))
+    best['soft_overlap_px'] = int(_ov(_Rp, [(b[0] + _dx, b[1], b[2] + _dx, b[3]) for b in _soft]))
+    if best['slot_pass'] in ('hard', 'hard_floor', 'hard_shrink', 'last_resort'):
+        print('STILL-SLOT', rows[si]['kode'], best['slot_pass'], best['slot'], best['w'], 'pan', _dx, 'hard_ov', best['hard_overlap_px'], 'soft_ov', best['soft_overlap_px'], flush=True)
+    if best['hard_overlap_px'] > 0 and not best.get('war_delay') and not SHOTS[si].get('fullscreen_dur') and not SHOTS[si].get('fullscreen'):   # selingan/fullscreen shots never draw the slot panel
+        print('STILL-HARD FAIL', rows[si]['kode'], 'panel covers hard subject by', best['hard_overlap_px'], 'px (slot', best['slot'], best['w'], ')', flush=True)
     if best['pan_dx']:
         T = max(PNL['pan_min_T_s'], (math.pi / 2) * abs(best['pan_dx']) / (PNL['pan_max_frac_mw'] * MW))
         PAN_LT[si] = dict(dx=best['pan_dx'], T=T); best['pan_T_s'] = round(T, 2); best['pan_peak_px_s'] = round((math.pi / 2) * abs(best['pan_dx']) / T, 1)
@@ -1690,10 +1789,12 @@ def run_gates():
             _msg_=f"{_s_.get('kode')}: {_why_}"
             if _fsm=='fail' and 'no still yet' not in _why_: fails.append(_msg_)
             else: print('FULLSCREEN WARNING',_msg_,flush=True)
-    _stm=CFG.get('gates_qa',{}).get('still_subject_gate','warn')   # P0 2026-12-18: the still panel must never cover the subject (pins, shields, troops, contact): slot choice reports overlap_px>0 only in its last-resort pass
+    _stm=CFG.get('gates_qa',{}).get('still_subject_gate','warn')   # P0 2026-12-18 + T1 2026-12-20: panel covering HARD subject (pin/contact/arrow+head/shields/troops, panel_gate.HARD_KINDS) is a hard FAIL -- choose_slot's hard pass + shrink-to-320 exists so this should never fire; soft overlap (pin label/baked names, relocated/faded) stays warn unless config says fail. war_delay panels enter after the contact X, so war/contact overlap there is not a failure.
     for _k_,_sr_ in sorted(SLOT_REPORT.items()):
-        if _sr_.get('overlap_px',0)>0:
-            _msg_=f"{rows[_k_]['kode']}: still panel overlaps the event by {_sr_['overlap_px']} px (slot {_sr_.get('slot')}); no free slot"
+        if _sr_.get('hard_overlap_px',0)>0 and not _sr_.get('war_delay') and not SHOTS[_k_].get('fullscreen_dur') and not SHOTS[_k_].get('fullscreen'):
+            fails.append(f"{rows[_k_]['kode']}: still panel covers hard subject (pin/contact/arrow/troops) by {_sr_['hard_overlap_px']} px (slot {_sr_.get('slot')} w={_sr_.get('w')} pass={_sr_.get('slot_pass')})")
+        elif _sr_.get('soft_overlap_px',0)>0 and _sr_.get('slot_pass') in ('hard','hard_floor','hard_shrink','last_resort'):
+            _msg_=f"{rows[_k_]['kode']}: still panel covers soft labels/names by {_sr_['soft_overlap_px']} px (slot {_sr_.get('slot')} w={_sr_.get('w')} pass={_sr_.get('slot_pass')}); hard subject clear"
             if _stm=='fail': fails.append(_msg_)
             else: print('STILL-SUBJECT WARNING',_msg_,flush=True)
     _lgm=CFG.get('gates_qa',{}).get('legend_gate','fail')  # legend gate keras 2026-12-19: data-sheet/duplikat/baris berlebih = FAIL (terbukti 0 false-positive, 87 baris 21 blok); baris basi simbol tak digambar = FAIL juga sejak 14 baris basi dibersihkan dari data-shot (jalur sisa-tag). Config 'warn' melonggarkan semua.
