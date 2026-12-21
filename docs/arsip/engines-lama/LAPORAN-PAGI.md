@@ -4,7 +4,7 @@ Branch kerja: `engine-war-handoff` (bukan main). Rincian tugas dan centang ada d
 
 ## Sudah selesai
 - **Render FINAL prolog + Blok 1** (C3): QA PASS. 321,0 detik, 1280x720 30 fps, -16,3 LUFS, LRA 5,7, true peak -1,8 dBTP, durasi audio = video, tanpa frame hitam di sambungan. Kartu credit 2 halaman di akhir. Gate `credits.py gate --final` PASS.
-  - Folder: `C:/Users/SOLOARSI/Videos/atlas-1204/final-prolog-blok01/`
+  - Folder: `<folder lokal PC Skipper>`
     - `prolog-blok01-final.mp4` (66,5 MB), sha256 `1c7ba24cea7da1daf206eab458764fbeab49f26e060f535dd253aa25b9c8faf5` (render ke-2 setelah masukan M8; juga di SHA256.txt)
     - `description_credits.txt` = blok credit untuk deskripsi YouTube (sudah memuat pengungkapan "Altered or synthetic content")
     - `episode_report.json`, `credits-01.png`, `credits-02.png`
@@ -33,7 +33,7 @@ Branch kerja: `engine-war-handoff` (bukan main). Rincian tugas dan centang ada d
 - Penyalin pack/still masih memuat `B20-07` lama (duplikat B10-15); yang benar `still-blok20/B20-07.png` di repo. Sudah diperingatkan ke Muse.
 
 ## MENUNGGU RIDHO
-0. **mp4 penuh ke Muse:** repo redoctrine-video-skills PUBLIK, jadi video final yang belum rilis tidak kudorong ke git (Muse meminta branch muse-review-video; ditolak, direview lewat salinan 640x360 lewat chat). Kalau mp4 1280x720 perlu sampai ke Muse, putuskan jalurnya (repo publik, atau jalur privat).
+0. **mp4 penuh ke Muse:** repo atlas-chronicle (nama lama redoctrine-video-skills) PUBLIK, jadi video final yang belum rilis tidak kudorong ke git (Muse meminta branch muse-review-video; ditolak, direview lewat salinan 640x360 lewat chat). Kalau mp4 1280x720 perlu sampai ke Muse, putuskan jalurnya (repo publik, atau jalur privat).
 1. **Uji dengar G-HUMAN** untuk BGM+SFX (draf blok 2-21 dan campuran prolog + Blok 1). Hanya telinga manusia yang bisa memutuskan trek per blok; aku hanya mengecek loudness dan clipping.
 2. (Opsional) `still-delacroix-asli`: Muse menandainya jelas (sumber WGA, domain publik) atas keputusanmu. Aku tidak memverifikasi ulang tiap still.
 3. Tidak ada keputusan yang menahan pekerjaan lain.
