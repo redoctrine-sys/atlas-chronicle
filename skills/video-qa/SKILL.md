@@ -119,18 +119,16 @@ note, when it misses.
   reference teardown only if used).
 - **Panel–timeline–narration sync.** Panel/card text = the fact card from the shot plan (map-timeline §4; `kutipan` mode for sourced quotes with on-screen attribution; invented quotes = FAIL); the rail's active slot and the narration show the same event at the same time.
 - **Frame and rail.** Check against map-timeline L18/L33(0) + the episode's `format/v<version>.json`; numbers are not copied here. Rail on the RIGHT and **full during arcs** (v1.1.4; a year-only rail mid-arc is a FAIL) — one prominent date per frame. No future events, subtitle band burned in, active-place label follows the narration. Fullscreen is a FAIL **except** a 3–4 s interlude inside a shot at a block transition or in a static shot ≥12 s without troop/location movement, ep2+ some story-action war shots after contact ends max 3 s, and act curtains; timeline-left is a FAIL.
-- **Map v4 (world canvas only).** Base map shows NO polity borders (borders only for the active
-  polity + its direct neighbors); colour is **per party** (L19, no fixed colour count); M1/M2 hidden by default; sea = uncolored paper; no piano-key
-  frame, no globe edge line. Regional/tactical/battle canvases follow the L33(0) matrix instead (regional: all territories washed 0.20 background / 0.55 event, only the territory under discussion lit full 0.55 until its window ends — passing mention = label+border only — party border solid, province/vassal dashed; battle ±60–100 km: NO wash, dashed borders, volume blocks, arrows allowed max 2 per side fading at ✕; world/prolog: NO arrows) — applying world-canvas border/wash/rail rules to them is a QC error.
 - **Panel images.** Style/per-event/face/glyph verdicts belong to
   review_kontinuitas (before final render); here only verify the
   "AI generated" label is visible in final frames at ≥14 px apparent
   height and the review verdict list is attached.
 - **Panel text vs footer.** Panel text must not overlap the footer/subtitle
-  band. Event colors need NO legend entry (decided by Skipper 2026-12-08):
-  colors clarify borders, not a country legend; each colored region must
-  carry its small polity-name label directly on the map (map-timeline §4) —
-  a colored region without its name label = FAIL.
+  band. Map rules themselves (base borders, party colour + polity label,
+  wash per canvas, map state over time, rail full 10–20 once filled, no
+  future events) live in `map-timeline` §0/§4 +
+  `map-creator/references/data-peta.md` — not restated here; a final frame
+  violating them = FAIL, name the rule broken.
 - **Markers.** Event marker stays at its location after the panel fades;
   marker fill colors match the legend.
 - **Sync sampling plan (mandatory).** For every event change, pull 4
@@ -146,11 +144,6 @@ note, when it misses.
   ±0,5 dtk = peringatan. Panel masuk pada `onset_s + offset_s − 0,20
   dtk`, crossfade 400 ms, ditahan menurut amandemen 7c (12 dtk bila event berikutnya ≥16 dtk; selain itu min 6 dtk). Report the measured offset
   in seconds and do not round it to a pass.
-- **Map state over time (world canvas).** Active region full colour; past regions diluted
-  (k = 0.45); future-event regions NOT coloured (plain land). Borders only
-  for the active polity + direct neighbours, and gone once the event is
-  past. Regional/tactical: every territory in frame washed + labelled (0.20 background / 0.55 event, only the territory under discussion lit full 0.55 until its window ends, passing mention = label+border only, hatching only on disputed land, vassals same lord colour lowered opacity without hatching); battle: no wash at all.
-- **Rail content — rail is always full.** Rail shows 10–20 events once filled, full during arcs and curtains alike; no future events (future events hidden, decided by Opus 2026-12-08). An absent/sparse/year-only rail mid-arc is a FAIL.
 - **Legend honesty.** No legend entry for a symbol that is not drawn; max 3 entries, first appearance only, inside the safe zone y 24–607 (never in the subtitle band). "Approx. border" was removed (#10).
 - **Labels vs rail/safe zone.** No map label inside or touching the rail zone when the rail shows (width from the episode format), and no information element outside the L33(0) safe zone (y 24–607), especially at pull-backs.
 - **Panel credit line (final frame only).** Painter+year / "AI generated"

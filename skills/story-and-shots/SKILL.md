@@ -85,7 +85,7 @@ Bila produksi memakai skill `map-timeline`, angka tampilan, layout, gerak, kamer
   - Medan baru yang diputuskan skill lain (mis. `jeda_alasan` S7, tahun cerita rel, mode rel v6.5) ditambahkan ke daftar ini dalam perubahan yang sama. `rel.warna_wilayah` DILARANG (L15).
 - **Teks rel, panel, ticker, dan tag dimiliki skill ini** (Opus 2026-12-08). Isi panel = kartu fakta (map-timeline §4; Opus 5–9 #1). Batas panjang dibaca dari `format/v<versi>.json` (blok `teks`/`rel`); jangan disalin ke sini dan jangan dikarang. `klaim_narasi` tetap klaim shot untuk uji klaim, bukan teks panel.
 - **Kartu basi dikosongkan di shot montase/putar (aturan kartu basi; DIPUTUSKAN Skipper 2026-12-11 08:33; aturan hidupnya di akhir skill ini; asal arsip `docs/arsip/map-collage-events/` §7).** Berlaku segmen 2 ke atas; segmen 1 v4 tidak diubah retroaktif (residu 5 pelanggaran `cek_rel` tetap sebagai cacat yang diketahui). Plan segmen 2 sudah dicek — aturan tidak terpicu (tidak ada shot montase/putar; 12/12 kartu terisi).
-- **Gerbang plan.** `rencana_cek.py lint` (termasuk cek polity/mask map-timeline) + `audit_teks_layar.py` (alat arsip: `docs/arsip/map-collage-events/scripts/audit_teks_layar.py` — bukan skill aktif; kelengkapan + hash; pencocokan klaim oleh agen/manusia) + cek mata objek `mt` di G3. Cakupan wash-yatim plan segmen = opsi (b) (hanya polity ber-wash yang `polity_pihak` event di plan itu; sisanya `[wash-yatim-luar-cakupan]`) + fallback peta/direktori ke `<plan>/..` dengan pelanggaran bila tak ditemukan di bawah `produksi-1204` (akar T3, butir 13, 2026-12-11; aturan lengkap di `map-timeline/references/data-peta.md`). Cek lint map-timeline yang BELUM ADA (S9 `label_ai`, `kilas_balik`, `pendamping_dari`, wash pertama/S7, `tanggal_sumber`, pointer wilayah) dilaporkan TIDAK TERUKUR, bukan LOLOS. Wash pertama di TENGAH event (shot lanjutan tanpa panel sendiri, `event` null + `rel.aktif` event berpanel sebelumnya; vonis Opus 2026-12-12 V035/V068a/V070): lint `s7-panel` tidak menuntut panel — diperiksa hanya durasi sapuan 0,8–1,0 dtk + `mulai_s >= t_mulai_s` (`[s7-tengah-event]`); shot pembawa event yang panelnya hilang tetap GAGAL `s7-panel`.
+- **Gerbang plan.** `rencana_cek.py lint` (termasuk cek polity/mask map-timeline) + `audit_teks_layar.py` (alat arsip: `docs/arsip/map-collage-events/scripts/audit_teks_layar.py` — bukan skill aktif; kelengkapan + hash; pencocokan klaim oleh agen/manusia) + cek mata objek `mt` di G3. Cakupan wash-yatim plan segmen = opsi (b) (hanya polity ber-wash yang `polity_pihak` event di plan itu; sisanya `[wash-yatim-luar-cakupan]`) + fallback peta/direktori ke `<plan>/..` dengan pelanggaran bila tak ditemukan di bawah `produksi-1204` (akar T3, butir 13, 2026-12-11; aturan lengkap di `map-creator/references/data-peta.md`). Cek lint map-timeline yang BELUM ADA (S9 `label_ai`, `kilas_balik`, `pendamping_dari`, wash pertama/S7, `tanggal_sumber`, pointer wilayah) dilaporkan TIDAK TERUKUR, bukan LOLOS. Wash pertama di TENGAH event (shot lanjutan tanpa panel sendiri, `event` null + `rel.aktif` event berpanel sebelumnya; vonis Opus 2026-12-12 V035/V068a/V070): lint `s7-panel` tidak menuntut panel — diperiksa hanya durasi sapuan 0,8–1,0 dtk + `mulai_s >= t_mulai_s` (`[s7-tengah-event]`); shot pembawa event yang panelnya hilang tetap GAGAL `s7-panel`.
 - **Brief still:** tiap slot generate mendaftar tokoh BERNAMA di adegan (untuk `qc_wajah_bernama`, map-timeline §5) dan membawa negatif glif (bagian Generate still/artwork di bawah). **Wajah tokoh bernama disembunyikan** (dari belakang, jauh, atau siluet — bukan wajah terlihat); figuran anonim boleh menghadap kamera.
 - **Metode peta:** semua shot PETA memakai `metode: PETA-V4`, `pengeksekusi: skrip-renderer`. `PETA-VEKTOR`/`PETA-GERAK`/`PETA-SATELIT` tidak dipakai.
 - **Anggaran waktu tanpa narasi milik shot plan:** `durasi_episode` = bicara + jeda pra-VO + sapuan/napas/transisi, dicatat di tingkat atas.
@@ -265,7 +265,7 @@ Aturan ini berlaku untuk **semua still** dalam proses ini — panel di peta,
 selingan fullscreen, dan still di peta perang — baik still generate baru
 maupun still pakai ulang. Ia bukan hanya aturan prompt: shot plan dan brief
 per shot wajib membawanya sejak still direncanakan, bukan baru dicek sesudah
-gambar jadi. Sumber aturan yang sama: `footage-finder` §14 (brief generate),
+gambar jadi. Satu rumah aturan ini skill ini (§Rute gambar panel + §Generate still/artwork); `footage-finder` menunjuk ke sini,
 bagian Generate still/artwork skill ini (prompt + profil zaman + checklist QC per still),
 `video-prompt-craft` (brief per shot; skill custom-skills Muse, bukan repo ini — pemilik brief repo: skill ini), `review_kontinuitas` dan `video-qa`
 (gerbang QC). Bila ada perbedaan redaksi, aturan Skipper yang menang.
@@ -406,6 +406,48 @@ di riwayat git. Aturan di bawah berlaku untuk alat generate apa pun.
   `ai.label_layar: "AI generated"`. Still tanpa entri ledger AI = belum
   serah terima; label tidak hilang saat still dipakai ulang. Saat upload
   periksa pengungkapan konten sintetis platform pada hari upload.
+
+### Rute gambar panel: asli / generate / kartu (merge footage-finder §14, Skipper 2026-12-21)
+
+Keputusan rute per slot panel dicatat di shot plan/ledger; pengeksekusi
+generate tidak memutuskan sendiri still mana yang digenerate. Urutan
+pencarian gambar panel, tidak boleh dilompati:
+
+1. **Gambar sejarah asli yang gayanya cocok** — domain publik, asal-usul
+   terverifikasi, hanya yang cocok dengan satu gaya episode. Lukisan
+   Delacroix asli hanya untuk event yang memang digambarkannya (pilot:
+   *Entry of the Crusaders in Constantinople*, 1840, flat scan — bukan
+   foto dinding museum). Lukisan bersubjek lain bukan "suasana" event:
+   anakronisme tanpa label. Gambar asli beda gaya (miniatur, ukiran
+   abad ke-19) bukan gambar panel: tampil sebagai artefak data
+   (DATA-ARTIFACT) atau referensi visual still AI.
+2. **Foto lokasi/artefak masa kini** — hanya bila tidak merusak satu
+   gaya; untuk gaya Delacroix foto modern dianggap merusak kecuali
+   Skipper menyatakan lain per berkas. Foto yang merusak gugur dengan
+   kode penolakan `GAYA` (bukan `RES`/`ERA`), dicatat di laporan celah.
+   Mengubah foto jadi "lukisan" lewat filter/style-transfer tidak
+   meloloskannya: hasilnya still AI berlabel "AI generated".
+3. **Generate** — hanya bila 1–2 tidak ada yang layak, mengikuti
+   §Generate still/artwork di atas, dengan brief tertulis (event,
+   periode, wilayah, fakta lembar acuan, tokoh bernama per still,
+   negatif glif, larangan anakronisme eksplisit) masuk dokumen keluaran
+   per shot. Pencarian gambar asli berjalan paralel dengan verifikasi
+   tanggal, bukan sesudahnya.
+4. **Fallback terakhir:** peta + kartu teks tanpa gambar — dicatat
+   sebagai celah, bukan kegagalan produksi.
+
+- **Satu gambar per event, tanpa pakai ulang** untuk dua event (lebih
+  ketat dari anggaran tampil umum; crop/detail berbeda tidak cukup).
+- **Lantai resolusi panel:** lebar file ≥1.280 px DAN area crop yang
+  dipakai ≥ ukuran slot panel format episode dalam piksel asli;
+  di bawah itu = `RES` dengan keputusan terlihat.
+- **Label anakronisme gambar asli:** lukisan/potret asli anakronistik
+  yang tampil wajib label tanggal sebenarnya di layar (mis. "1840").
+- **Gerbang G0:** gambar panel tidak dieksekusi final sebelum daftar
+  event/arc disetujui Skipper; pencarian boleh paralel, penetapan
+  final menunggu persetujuan.
+- Lisensi gambar asli diverifikasi footage-finder (penjaga lisensi);
+  skema manifestnya satu rumah di §Credit dan manifest sumber skill ini.
 
 ### Still di peta perang (aturan Skipper 2026-12-17)
 

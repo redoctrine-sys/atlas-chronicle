@@ -32,7 +32,7 @@ Referensi untuk fase 1 skill `map-timeline` (verifikasi tanggal + lembar fakta).
 | V4 | **Enam tanggal jendela** — konfirmasi ulang 2 sumber independen tiap fakta untuk lembar fakta | Terverifikasi awal (uji 2026-12-07) | Lengkapi sumber kedua tiap fakta; jangan jadikan tabel §1 pengganti. |
 | V5 | **Maimonides 12 vs 13 Des** — konflik tercatat | Terverifikasi + konflik diselesaikan (tulis "Des 1204") | Verifikasi bahwa konfliknya memang hanya soal tanggal, bukan soal tahun/tempat. |
 | V6 | **Event Song/Jin + Angkor 1200–1206** (kepadatan dunia; 4 dari 6 jendela kini Eropa/Mediterania) | **BELUM DICARI** — nice-to-have, **BUKAN blocker** | Pencarian terarah; bila tidak ada yang layak, catat sebagai kesenjangan (jangan dikarang). |
-| V7 | **Cliopatria:** Delhi Sultanate dengan nama lain? Baris Prancis/Inggris untuk Normandia 1204? | **BELUM DICEK** (di fase mesin) | File GeoJSON Cliopatria (`references/data-peta.md` §1). |
+| V7 | **Cliopatria:** Delhi Sultanate dengan nama lain? Baris Prancis/Inggris untuk Normandia 1204? | **BELUM DICEK** (di fase mesin) | File GeoJSON Cliopatria (`map-creator/references/data-peta.md` §1). |
 
 ## 3. Aturan penulisan tanggal di naskah
 

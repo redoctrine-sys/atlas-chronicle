@@ -188,3 +188,9 @@ Mengacu **region map terkunci v17** (`review-image/map-regen-1204-v17/`; styling
 - `map-timeline` — episode utuh: konsep, naskah, shot plan, level zoom per shot, VO, rakit, QC episode. Aturan level/trigger/gerakan ada di sana; aturan **pembuatan petanya** ada di sini. Bila bertentangan soal peta dasar/DEM/mask/styling, skill ini yang berlaku; soal cerita/shot/gerakan, `map-timeline`.
 - `video-qa` — gate QC frame/episode; gate peta di §6 dicerminkan ke sana.
 - `story-and-shots` — spesifikasi visual per shot yang memesan peta dari skill ini.
+
+## Referensi
+
+- `references/data-peta.md` — data peta: sumber Cliopatria, palet/wash,
+  label polity, mask event (pindah dari map-timeline 2026-12-21, satu
+  rumah di skill pemilik peta dasar ini; skill lain menunjuk ke sini).

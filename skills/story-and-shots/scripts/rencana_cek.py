@@ -142,7 +142,7 @@ def _di_bawah_produksi_1204(plan_path):
 
 def cek_polity_mask(plan_path, shots, salah, catatan, peta_arg=None):
     """Cek polity/mask map-timeline (aturan baru 2026-12-09, review Opus revisi
-    Song v2; L16 + data-peta.md §2/§3/§5).
+    Song v2; L16 + map-creator/references/data-peta.md §2/§3/§5).
 
     Sumber (berkas, bukan kamus tangan):
     - daftar EVENTS + EVENT_COL: <peta>/render_peta_dunia_1204_v4.py

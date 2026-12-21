@@ -93,9 +93,13 @@ sebagai cek baru di video-qa.
 
 Periksa frame hasil rakitan episode map-timeline terhadap peta v4 dan layout v6.4 yang terkunci (map-timeline §0 L12/L13, §4). Tiap butir yang gagal = GAGAL, bukan catatan.
 
-- **Peta dasar tanpa border.** Peta dasar TIDAK menampilkan garis batas polity — hanya garis pantai. Border yang tampil harus milik polity event AKTIF + tetangga langsungnya saja; border polity lain yang ikut tampil = GAGAL.
-- **Warna event.** Tiap wilayah ber-event memakai SATU warna bold yang berbeda dari wilayah event lain (8 warna pada pilot 1204, termasuk Southern Song; map-timeline §4); dua wilayah event beda warna yang sama, atau warna event yang tenggelam di darat hijau (tidak kontras), = GAGAL. Warna event TIDAK butuh entri legenda (diputuskan Skipper 2026-12-08): warna memperjelas border, bukan legenda negara. Tiap wilayah berwarna wajib memuat label nama polity kecil langsung di peta (ala CK3); wilayah berwarna tanpa label nama = GAGAL.
-- **M1/M2 sembunyi default.** Partisi Bizantium (M1) dan zona Kerait/Naiman (M2) TIDAK tampil kecuali pada segmennya (M1 saat event Bizantium, M2 hanya segmen Temujin/Mongol); tampil di luar segmennya = GAGAL.
+- **Aturan peta (satu rumah, jangan disalin di sini):** peta dasar tanpa
+  border polity, warna event per pihak + label nama polity di peta,
+  M1/M2 sembunyi default, keadaan/border wilayah menurut waktu
+  (aktif penuh, lampau k = 0,45, masa depan tidak berwarna) — rumusan
+  berlaku di `map-timeline` §0/§4 dan `map-creator/references/data-peta.md`.
+  Di review ini cukup vonisnya: frame rencana yang melanggar salah satu
+  aturan itu = GAGAL, sebut butir yang dilanggar.
 - **Kewajaran peta vs fakta.** Warna event menutupi wilayah yang benar menurut lembar fakta (bukan wilayah tetangga); label kota/faksi di posisi yang benar; garis batas perkiraan wajib garis putus-putus + label — batas tegas tanpa sumber = GAGAL.
 - **Bingkai dan rel (rencana, sebelum render).** Rel di KANAN, event aktif sama dengan event panel/kartu yang direncanakan, event masa depan tidak tampil. Sinkron ter-render panel↔rel↔ticker dan offset visual↔suara di file akhir milik video-qa, bukan dicek dobel di sini.
 - **Panel vs lokasi.** Garis dot menghubungkan panel ke lokasi event yang benar di peta; marker event tetap di lokasi sesudah panel memudar; panel yang menunjuk lokasi yang salah = GAGAL.
