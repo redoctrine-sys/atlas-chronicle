@@ -7,15 +7,24 @@ description: "Stitch AI clips into a finished video: ffmpeg concat, transitions,
 
 > Rumah kanonik: repo atlas-chronicle `skills/assembly-and-delivery`. Keputusan & pertimbangan: `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md`; serah terima: `docs/CHECKLIST-SERAH-TERIMA.md`; upload sesudah delivery: `docs/CHECKLIST-UPLOAD.md` (general, semua episode — aturan thumbnail acuannya story-and-shots §"Pohon produksi, judul, thumbnail").
 
-**Versi: v1.1.3 (2026-12-14)** — builder wajib baca `format/v6.5.json` + font Alegreya dari `peta/fonts/`, gate gagal bila font/layout menyimpang (Skipper, sesudah 30 detik pertama DejaVu). Sebelumnya v1.1.2 — pembuka tanpa VO tidak boleh nyaris senyap: ukur level intro tiap trek musik; trek yang intro-nya senyap (bgm02 detik 0–4 mean −81..−50 dB) dimulai sesudah intro senyapnya (offset per trek terukur di `rakit_babak.py`) dengan fade-in 1,2 dtk, dibuktikan level per detik berkas rakitan (sampel putaran 5: pembuka mean −30,6..−31,6 dB, sebelumnya −76,7/−50,6/−49,3). Sebelumnya v1.1.1 — review Opus 02:50 §9/§16: fullscreen hanya selingan di bawah, gate pra-rakit membaca nilai medan layout (bukan kata bebas), musik per babak, satu gain episode + limiter, acuan layout lama ditandai riwayat.
+**Versi: v1.1.3 (2026-12-14).** Riwayat versi: `references/riwayat.md`
+(arsip, bukan aturan). Aturan hidup dari changelog itu: builder wajib
+baca `format/v6.5.json` + font Alegreya dari `peta/fonts/` (gate di
+bawah); pembuka tanpa VO tidak boleh nyaris senyap — ukur level intro
+tiap trek musik, trek berintro senyap dimulai sesudah intro senyapnya
+(offset per trek terukur) dengan fade-in 1,2 dtk, dibuktikan level
+per detik berkas rakitan.
 
 Assembly Atlas Chronicle: segmen blok hasil engine dirakit assembler
-episode menjadi master 1280×720 dengan subtitle burn-in, kredit akhir,
+episode menjadi master (ep1 1280×720; ep2+ render asli 1920×1080,
+butir master di bawah) dengan subtitle burn-in, kredit akhir,
 dan gate loudness — aturan berlaku di bagian Map-timeline di bawah.
 Workflow generik klip AI (concat/transisi/ekspor platform) diarsipkan
 ke `references/arsip/` (2026-12-21) dan tidak berlaku untuk Atlas:
-tidak ada turunan 9:16/1:1, watermark, atau transcode 1920×1080
-tanpa keputusan Skipper.
+tidak ada turunan 9:16/1:1 atau watermark tanpa keputusan Skipper;
+upscale/transcode master 1280×720 menjadi 1920×1080 dilarang —
+1920×1080 ep2+ adalah render asli di resolusi itu (butir master di
+bawah), bukan hasil transcode naik.
 
 ## Map-timeline (World When) — target & layout terkunci
 
@@ -40,7 +49,7 @@ Assembly for a map-timeline episode follows map-timeline §0 L1/L12/L13 and
   platform) dan bukan −18 (format lain).
 - **Frame layout:** from map-timeline §0 L13/§4 + the episode's `format/v<version>.json`; the event layer from the episode engine (skill aktif `atlas-chronicle-engine`; `map-collage-events` sudah diarsipkan ke `docs/arsip/map-collage-events/`, bukan pemilik aktif). Numbers are not copied here.
 - **Subtitle map-timeline (diputuskan Opus 2026-12-08):** burn-in, maks 42 karakter/baris, 2 baris/cue, ≤20 karakter/detik, durasi cue 1,0–7 dtk, jeda antar-cue 2 frame; pecah di batas kalimat/klausa, nama tidak dipotong, baris bawah lebih panjang; timing cue dari kata_ts bila ada, bila tidak estimasi proporsional karakter dalam rentang suara baris. Panel masuk pada onset_s + offset_s − 0,20 dtk (crossfade 400 ms), ditahan menurut amandemen 7c (12 dtk bila event berikutnya ≥16 dtk lagi; selain itu min 6 dtk); panel↔rel↔ticker 0 frame.
-- **Fullscreen = selingan 3–4 dtk di dalam shot** (Skipper 2026-12-18; mulai episode 2+ dilonggarkan 2026-12-21 untuk sebagian shot war beraksi cerita sesudah kontak, maks 3 dtk): perpindahan antarblok, shot ≥12 dtk tanpa perpindahan pasukan/lokasi, atau (ep2+) war beraksi cerita sesudah kontak. **Timeline-left is WRONG** (rel kanan).
+- **Fullscreen = selingan 3–4 dtk di dalam shot** (Skipper 2026-12-18; mulai episode 2+ dilonggarkan 2026-12-21 untuk sebagian shot war beraksi cerita sesudah kontak, maks 3 dtk): perpindahan antarblok, shot ≥12 dtk tanpa perpindahan pasukan/lokasi, atau (ep2+) war beraksi cerita sesudah kontak. Aturan still/selingan lengkap satu rumah di `story-and-shots` §"Aturan still episode 2+" (termasuk panel: ep1 560×315, ep2+ uji panel besar 1080p, war boleh di bawah lantai 440); di sini hanya syarat rakitnya. **Timeline-left is WRONG** (rel kanan).
 - **Map v4 (KANVAS DUNIA saja):** base 3840×2160, olive watercolor wash + SR_50M relief, sea =
   uncolored paper, no piano-key frame, no globe edge line; polity borders
   do NOT appear on the base map (active polity + its direct neighbors only);
@@ -49,13 +58,24 @@ Assembly for a map-timeline episode follows map-timeline §0 L1/L12/L13 and
 - Do not re-lay-out the frame: the rail, panel, subtitle band, ticker, and
   legend positions are locked.
 - **Who assembles.** One-pass frame + audio render by the **episode builder** reading only the shot plan (pilot 1204: engine blok `engines/atlas-chronicle-1204/engine-block/block_engine.py`, dijalankan lewat skill aktif `atlas-chronicle-engine`; `anim_3menit.py`/folder map-collage = riwayat, bukan builder berlaku). It places each VO WAV at `t_mulai_s + jeda_pra_vo_dtk` and builds the SRT from the same times (map-timeline §4 S7 sync gate), then mixes and normalises (see next bullet). **Code status [RIWAYAT 2026-12-10]:** saat itu builder pilot hanya menulis trek VO dan mixing/loudnorm final belum ada di kode. Status berlaku: `scripts/mix_final.py` sudah dibangun + diperbaiki 2026-12-12 (butir berikutnya); jangan kutip status 2026-12-10 sebagai keadaan kini. `peta/render_90s_v4.py` + `build_audio_v4.py` are the OLD 90-second test renderer (timeline left, thumbnails) — never use them. Segment renders are joined by the episode assembler (codec/size/fps/pix_fmt must match). `render-video` is NOT used (stub). k9_tools/`render.py` is NOT used.
-- **Final audio mix (map-timeline; owner = episode builder; tool BUILT + fixed 2026-12-12: `scripts/mix_final.py`).** Inputs: the placed VO track (S7 sync), the music placements from `pencipta-bgm-sfx` §12 (**musik per babak L25** — arah 7 trek/10 penempatan lama digantikan; bed 18–22 LU under VO, **no ducking**), and an SFX cue list `sfx_cues.json` **hand-written for key moments only** (decision 2026-12-12: builder-generated per-slap cues deferred together with per-shot rendering; level SFX arsip `docs/arsip/map-collage-events/` §6 sebagai riwayat, aturan hidup SFX kolase di `story-and-shots`; identical cues < 3 frames merged, A6), each cue pointing to a licensed file from the pencipta ledger. Room tone under the whole cut. **Satu gain untuk seluruh episode + limiter (review Opus 02:50 §16):** master gain = `-16 - vo_ref_lufs`, SATU nilai untuk seluruh episode, identik di tiap segmen/babak (gain per babak/segmen DILARANG — VO melompat antarbabak; bukan loudnorm per potongan; VO ceiling `C = -1.5 - gain - 0.3` likewise frozen). Peak excess = `input_tp + gain - (-1.5)` (never loudnorm `target_offset`); on excess, retry limits the SFX stem first, then the premaster mix (alimiter), max 3 retries; premaster stems are saved before mastering so they survive a FAIL. Stereo BGM is preserved channel-for-channel (only mono is duplicated). SFX cue safe-gain spec **−18…−14 dB** (outside = manifest warning; limiter still protects peaks); per-cue variation via `gain_db` + `pitch_semitones` (−2…+2, rubberband, duration preserved) so repeated slap/tick assets do not sound identical. Encode, re-measure with `ebur128=peak=true`. **Gate:** I = −16 ±0.5 LUFS, TP ≤ −1.0 dBTP (map-timeline §3.10); **asset gate — FINAL only if every BGM + SFX asset has a verified license ledger (sumber, url, lisensi, sha256 matching the file; atribusi recorded when the license requires it) and is not placeholder in any form (flag, status, synthetic-kit hash, name/note marker); otherwise ANIMATIC** (synthetic room tone accepted, listening test still owed). Verified 2026-12-12 on S1+S2 placeholder: combined −16.2 LUFS / TP −1.6, VO lag 0, loud-SFX (−6 dB) retry now passes, fake-FINAL now rejected (report: `produksi-1204/uji-mix-s1s2-20261212/perbaikan-20261212/laporan-perbaikan-mix-final-20261212.md`).
-- **Babak tanpa kartu babak (definisi Skipper 2026-12-21).** Babak adalah
-  struktur naskah tanpa kartu/tulisan babak di layar dan tanpa shot
-  babak tersendiri; penanda penonton = selingan fullscreen pembuka blok
-  (+ tulisan singkat/quote ep2+) dan header rail berisi judul babak
-  (penanda sah di rail, bukan kartu babak).
-- **Konsolidasi pilot 1204 (Skipper 2026-12-14 02:34; map-timeline v0.3.19 L33) — pre-assembly visual gate.** Before joining segments, sample frames per event must show: (a) the correct one of the **4 zoom levels** for that event; (b) **regional** — coloured party arrows whose head is **one continuous silhouette** with the shaft (thin outline, no separate head polygon), troops as **ONE flat platoon block** per commander with the leader's name under the block and no shield; (c) **battle** — **no arrows/direction lines and no territory wash**, flat volume blocks (1 block = 1 relative company) moving directly, red battle **✕ without border/white halo** appearing only at contact; (d) **single palette** — every segment/clip coloured and graded from the episode's one palette module (`palet_peta.py` pilot 1204), so frames and clips cannot drift apart in colouring. Any miss = return the segment for re-render; assembly never patches these by overlay.
+- **Final audio mix (map-timeline; owner = episode builder; tool BUILT + fixed 2026-12-12: `scripts/mix_final.py`).** Inputs: the placed VO track (S7 sync), the music placements from `pencipta-bgm-sfx` §12 (**musik per babak L25** — arah 7 trek/10 penempatan lama digantikan; bed 18–22 LU under VO, **no ducking**), and an SFX cue list `sfx_cues.json` **hand-written for key moments only** (decision 2026-12-12: builder-generated per-slap cues deferred together with per-shot rendering; level SFX arsip `docs/arsip/map-collage-events/` §6 sebagai riwayat, aturan hidup SFX kolase di `story-and-shots`; identical cues < 3 frames merged, A6), each cue pointing to a licensed file from the pencipta ledger. Room tone under the whole cut. **Satu gain untuk seluruh episode + limiter (review Opus 02:50 §16):** master gain = `-16 - vo_ref_lufs`, SATU nilai untuk seluruh episode, identik di tiap segmen/babak (gain per babak/segmen DILARANG — VO melompat antarbabak; bukan loudnorm per potongan; VO ceiling `C = -1.5 - gain - 0.3` likewise frozen). Peak excess = `input_tp + gain - (-1.5)` (never loudnorm `target_offset`); on excess, retry limits the SFX stem first, then the premaster mix (alimiter), max 3 retries; premaster stems are saved before mastering so they survive a FAIL. Stereo BGM is preserved channel-for-channel (only mono is duplicated). SFX cue safe-gain spec **−18…−14 dB** (outside = manifest warning; limiter still protects peaks); per-cue variation via `gain_db` + `pitch_semitones` (−2…+2, rubberband, duration preserved) so repeated slap/tick assets do not sound identical. Encode, re-measure with `ebur128=peak=true`. **Gate:** I = −16 ±0.5 LUFS, TP ≤ −1.0 dBTP (map-timeline §3.10); **asset gate — FINAL only if every BGM + SFX asset has a verified license ledger (sumber, url, lisensi, sha256 matching the file; atribusi recorded when the license requires it) and is not placeholder in any form (flag, status, synthetic-kit hash, name/note marker); otherwise ANIMATIC** (synthetic room tone accepted, listening test still owed). Verified 2026-12-12 on S1+S2 placeholder: combined −16.2 LUFS / TP −1.6, VO lag 0, loud-SFX (−6 dB) retry now passes, fake-FINAL now rejected.
+- **Babak — penunjuk.** Definisi pohon produksi (Episode → Babak →
+  Blok → Shot → Baris VO) satu rumah di `story-and-shots` §"Pohon
+  produksi, judul, thumbnail": babak = struktur naskah, tanpa kartu
+  babak tersendiri; ep1 tanpa tulisan babak di layar, ep2+ judul
+  babak tampil menempel di selingan fullscreen jeda napas
+  antar-babak/antar-blok bersama quote; header rail berisi judul
+  babak adalah penanda sah di rail. Assembly tidak membuat shot/
+  kartu babak sendiri.
+- **Gate visual pra-rakit — penunjuk (konsolidasi pilot 2026-12-14
+  superseded, jangan dipakai: rincian lamanya — blok peleton regional
+  tanpa shield, battle tanpa panah — digantikan L33).** Aturan berlaku
+  satu rumah di map-timeline L33 (level zoom, shield dua opsi, panah
+  battle maks 2/pihak, ✕ kontak, palet tunggal episode) dan gate
+  per-shot di `video-qa` §"Pilot 1204 gates" + review_kontinuitas
+  sebelum render final. Assembly hanya menolak menggabung segmen yang
+  gate-nya gagal dan mengembalikannya untuk render ulang; tidak
+  menambal visual dengan overlay, tidak menyalin rincian gate di sini.
 - **Delivery package (map-timeline).** Subtitles are **mandatory burned-in** (sidecar SRT/VTT accompanies, never replaces), loudness **−16 LUFS integrated** (gate above), closing **credit card mandatory** from the ledger. **Skipper is the final reviewer:** deliver one consolidated **morning package** (final + SRT/VTT + chapters + draft description + review sheet + log) and stop at SIAP TINJAU — no "finished", no upload, until Skipper watches it through with sound and approves explicitly.
 - **G-AUTO consequence.** The `video-creator` checks (skill di `~/workspace/custom-skills/video-creator/`, bukan skill repo ini dan bukan pemilik tahap Atlas) that need `project.json`
   (`qc_all --project`, `k9_tools coverage`, `qc_aset_ulang.py`) have no
@@ -69,7 +89,7 @@ Assembly for a map-timeline episode follows map-timeline §0 L1/L12/L13 and
      mulai episode 2+ sebagian shot war beraksi cerita sesudah kontak
      maks 3 dtk (vonis Skipper 2026-12-21); fullscreen di luar syarat
      selingan itu = tolak. Medan posisi rel/timeline bukan kiri; tidak
-     ada medan thumbnail (map-timeline §8(i), L33(0)). Pelanggaran medan
+     ada medan thumbnail (map-timeline L33(0)). Pelanggaran medan
      = plan basi, stop dan kembalikan ke story-and-shots.
   2. Every event shot has its panel image approved (review_kontinuitas,
      one Delacroix style, different per event, "AI generated" label on
@@ -82,8 +102,10 @@ Assembly for a map-timeline episode follows map-timeline §0 L1/L12/L13 and
   as a layout or map reference.
 - **Exports.** For map-timeline the YouTube master carries burned-in
   subtitles; the `.srt`/`.vtt` is a companion file, not the delivery
-  method (generic exports archived in `references/arsip/exports.md`). Never transcode to 1920×1080
-  (generic stitching archived in `references/arsip/stitching.md`). No 9:16 / 1:1 derivatives and no
+  method (generic exports archived in `references/arsip/exports.md`). Never upscale/transcode a 1280×720 master to 1920×1080 — that fakes
+  resolution (generic stitching archived in
+  `references/arsip/stitching.md`). Episode 2+ 1920×1080 is a native
+  render at that resolution (master bullet above), not a transcode. No 9:16 / 1:1 derivatives and no
   watermark until Skipper decides (see open questions): a centre crop
   cuts the rail/year marker, and every corner is occupied in the locked layout (`format/v<versi>.json`).
 

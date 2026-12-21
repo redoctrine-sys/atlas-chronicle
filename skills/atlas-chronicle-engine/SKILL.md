@@ -83,14 +83,6 @@ Keadaan gate sekarang (2026-12-21, sesudah lane A): gate ep2+ keras — ERROR/ex
 ## Laporan akhir (satu pesan)
 Commit repo yang dipakai, hasil tiga tahap (PASS/FAIL + baris yang gagal), waktu render dingin, daftar berkas yang hilang, dan semua penyimpangan dari perintah di atas.
 
-### Tree opacity + war-level terrain + wrong-owner labels (2026-12-18)
-- Opasitas isi pohon terkunci 0.72–1.0 per pohon, outline alpha 235 — satu-satunya nilai berlaku (kode `landscape_sketch.py` `forest()`); jangan diturunkan tanpa perintah Skipper.
-- War level (sketch): sparse forest (grid 80, threshold 0.58), steep slope -> cliff hachures (`SK.hachure`), low flat ground -> marsh reeds (`SK.reeds`). Log counters `cliff`, `marsh`.
-- `data/label-deny-list.json` entry with `label_box` [lon0,lat0,lon1,lat1] limits a polity LABEL to that box (wash untouched). First user: Zengid Dynasty (Mosul/Aleppo/Jazira). Status `kode-geometri` = Code mechanism, Muse confirms the box.
-- Zoom `region` + `tactical` level: mountains only, NO trees / grass (region: Skipper 2026-12-18 "gunungnya masih ada, pohonnya hilangkan"; tactical: Skipper 2026-12-19 pohon dihapus, gunung tetap). War keeps trees + mountains.
-- Header rail: judul = rentang tahun blok itu sendiri (engine, selalu), subjudul = judul BABAK dari `data/babak-rail.json` (I DEBTS AND CRACKED THRONES 1-7, II THE MAP BREAKS 8-14, III WARS COME HOME 15-18, IV LAW ANSWERS KINGS 19-21); subjudul panjang menyusut muat rail 160 px. Config `rail.title/subtitle` hanya fallback. **Judul babak di header rail adalah penanda penonton yang sah (keadaan ep1), bukan kartu/tulisan babak di layar** — tidak melanggar aturan babak tanpa kartu: tidak ada shot/kartu babak tersendiri, babak hanya pengelompokan rentang tahun.
-- Route direction: `tools/audit_routes.py <asset_root>` lists FROM->TO per route; `data/route-direction-verified.json` holds the checked pairs. Army goes TO the captured place, tribute goes TO the overlord.
-
 ## Riwayat update — arsip
 
 Log update 2026-12-18 s.d. 2026-12-21 diarsipkan ke
@@ -103,12 +95,28 @@ override hanya `snapshot_pin_ok` beralasan; uji negatif wajib sesudah
 mengubah gate); panel fade 0,10 dtk; fade-in alpha mulai 0; nama subjek
 event tidak dihapus dedup tabrakan; wash abu = wilayah jatuh + kartu
 penanda; pohon dihapus dari tactical (gunung tetap), war pohon+gunung.
+Aturan hidup dari update 2026-12-18 (diarsipkan utuh ke
+`references/riwayat.md`): opasitas isi pohon terkunci 0.72–1.0 per
+pohon, outline alpha 235 (`landscape_sketch.py` `forest()`), jangan
+diturunkan tanpa perintah Skipper; war sketch = hutan jarang (grid
+80, threshold 0.58), lereng curam → cliff hachures, dataran rendah →
+marsh reeds; `label_box` di `data/label-deny-list.json` membatasi
+LABEL polity ke kotak itu (wash utuh); region+tactical gunung saja
+tanpa pohon/rumput, war pohon+gunung; header rail ep1: judul =
+rentang tahun blok, subjudul = judul babak dari
+`data/babak-rail.json` (config `rail.title/subtitle` hanya fallback),
+ep2+ judul babak juga tampil menempel di selingan jeda napas
+(story-and-shots), tetap bukan kartu babak tersendiri; arah rute
+dicek `tools/audit_routes.py`, pasangan terverifikasi di
+`data/route-direction-verified.json` (pasukan KE tempat yang
+direbut, upeti KE tuan).
 
 ## Aturan still episode 2+ — penunjuk
 
 Satu rumah aturan still episode 2+ ada di `story-and-shots`
-§"Aturan still episode 2+" (panel terikat kata kunci VO, panel tetap
-560×315 dinamis, selingan fullscreen + tulisan singkat/quote
+§"Aturan still episode 2+" (panel terikat kata kunci VO; ep1 panel
+560×315 dinamis, ep2+ uji panel besar di 1080p dan di war boleh
+di bawah lantai 440; selingan fullscreen + tulisan singkat/quote
 `teks_selingan` sebagai jeda napas antarblok (summary + transisi +
 hening, field `jeda_napas_dtk`; pembeda jeda napas = quote +
 judul babak tampil, Skipper 2026-12-21 14:41), ambang diagnosis,

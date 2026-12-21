@@ -67,3 +67,12 @@ bila ada perbedaan, badan skill + checklist yang menang.
 - **Gate `snapshot_pin` membaca semua tahun chip**: tahun peta efektif cukup cocok (dalam `near_year_tol`) dengan salah satu ujung chip rentang; bila tidak ada ujung yang cocok dan kilas balik eksplisit tanpa `year_dec` = ERROR. Uji negatif wajib sesudah mengubah gate: lepas `year_dec` sementara → preflight ERROR, lalu pulihkan.
 - **Chip rentang lebar + kilas balik eksplisit tanpa `year_dec` = ERROR** walau snapshot cocok dengan satu ujung chip, karena ambigu ujung mana yang digambar (uji negatif B3-02/B16-01: year_dec dilepas → 2 ERROR). Pengecualian hanya lewat override beralasan `snapshot_pin_ok` di `data/preflight-overrides.json` (B17-16: kilas hanya sebutan, snapshot 1211 disengaja).
 
+## Arsip update 2026-12-18 (dipindah dari badan SKILL.md 2026-12-21)
+
+### Tree opacity + war-level terrain + wrong-owner labels (2026-12-18)
+- Opasitas isi pohon terkunci 0.72–1.0 per pohon, outline alpha 235 — satu-satunya nilai berlaku (kode `landscape_sketch.py` `forest()`); jangan diturunkan tanpa perintah Skipper.
+- War level (sketch): sparse forest (grid 80, threshold 0.58), steep slope -> cliff hachures (`SK.hachure`), low flat ground -> marsh reeds (`SK.reeds`). Log counters `cliff`, `marsh`.
+- `data/label-deny-list.json` entry with `label_box` [lon0,lat0,lon1,lat1] limits a polity LABEL to that box (wash untouched). First user: Zengid Dynasty (Mosul/Aleppo/Jazira). Status `kode-geometri` = Code mechanism, Muse confirms the box.
+- Zoom `region` + `tactical` level: mountains only, NO trees / grass (region: Skipper 2026-12-18 "gunungnya masih ada, pohonnya hilangkan"; tactical: Skipper 2026-12-19 pohon dihapus, gunung tetap). War keeps trees + mountains.
+- Header rail: judul = rentang tahun blok itu sendiri (engine, selalu), subjudul = judul BABAK dari `data/babak-rail.json` (I DEBTS AND CRACKED THRONES 1-7, II THE MAP BREAKS 8-14, III WARS COME HOME 15-18, IV LAW ANSWERS KINGS 19-21); subjudul panjang menyusut muat rail 160 px. Config `rail.title/subtitle` hanya fallback. **Judul babak di header rail adalah penanda penonton yang sah (keadaan ep1), bukan kartu/tulisan babak di layar** — tidak melanggar aturan babak tanpa kartu: tidak ada shot/kartu babak tersendiri, babak hanya pengelompokan rentang tahun.
+- Route direction: `tools/audit_routes.py <asset_root>` lists FROM->TO per route; `data/route-direction-verified.json` holds the checked pairs. Army goes TO the captured place, tribute goes TO the overlord.

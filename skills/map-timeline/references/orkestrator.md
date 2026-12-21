@@ -77,7 +77,7 @@ Skill ini ada di custom-skills Muse, bukan repo atlas-chronicle; pemilik brief d
 
 Memilih suara per tokoh (satu tokoh = satu suara sepanjang seri). Pilot tidak berdialog — skill ini tidak dipakai di pilot; dicatat di sini supaya episode berdialog di masa depan tidak memilih suara ad hoc.
 
-### character-consistency — tidak dipakai di pilot
+### character-consistency (custom-skills Muse, bukan repo ini) — tidak dipakai di pilot
 
 Doktrin konsistensi karakter (sheet terkunci → still adegan disetujui → I2V) **tidak berlaku di pilot** karena pilot tidak mendesain karakter (L6: token peta + naskah sezaman). Bila episode mendatang memakai tokoh yang didesain, doktrin ini masuk sebagai fase tersendiri sebelum frame — jangan mengimprovisasinya di tengah produksi.
 

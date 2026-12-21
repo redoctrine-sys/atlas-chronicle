@@ -10,21 +10,13 @@ description: "Review AI-generated clips like a QC department: per-shot checklist
 
 
 
-## Boundary with review_kontinuitas (sharpened 2026-12-21, Skipper verdict)
+## Boundary with review_kontinuitas — pointer
 
-One check, one owner; no identical double obligation in both skills.
-
-| | review_kontinuitas | video-qa (this skill) |
-|---|---|---|
-| When | **Before final render** — assets, contact sheets, per-block sample frames | **After render/assembly** — final episode/block files |
-| Owns | Cross-shot/cross-block continuity: story plausibility, wash/labels vs fact and period, cek masa / still anachronism, still style/face/glyph, planned transitions | Final result: periodic frame QC, loudness/true peak, subtitles, block joins (black frames/ghost), credits gate `--final`, on-screen claim vs VO, rendered panel–rail–narration sync |
-| Does not own | Loudness, burned subtitles, assembled joins, credits gate | Re-running cek masa/face/glyph/still-style verdicts already made by review_kontinuitas — here only verify credit/AI labels are visible in final frames and the review verdict list is attached |
-
-**Handoff:** review_kontinuitas hands its per-shot/still verdict list
-(PASS/FIX/FAIL + defects Skipper accepted as a decision, not a pass)
-to this skill before final render. Content defects first found here in
-the final file go back to review_kontinuitas as continuity findings
-(fixed in data/assets + skill), not re-judged as a new check here.
+One check, one owner. The full boundary table and handoff rule live
+in one home: `review_kontinuitas` §"Batas dengan video-qa"
+(sharpened 2026-12-21, Skipper verdict) — review_kontinuitas owns
+pre-final-render continuity; this skill owns the rendered/assembled
+final file. Not restated here; read it there before judging.
 
 Every AI clip gets reviewed before it ships. Not watched, but reviewed: against
 its brief, frame by frame where it matters, with a written verdict. The
@@ -38,7 +30,7 @@ shots survive into the final cut.
    doesn't. Everything else is secondary. Name failures from the taxonomy
    (`references/failure-taxonomy.md`) so each defect maps to its fix. For
    map-timeline (World When), the brief is `shot_plan.json` + map-timeline
-   §0/§4 (layout v6.4, peta v4). Where a shot-plan row conflicts with
+   §0/§4 (layout v6.5, peta v4). Where a shot-plan row conflicts with
    §0/§4 (e.g. "full-screen", timeline left, thumbnails), §0/§4 wins and
    the row is reported as a stale-plan defect. Do not pass a shot because
    it matches a stale row.
@@ -82,7 +74,7 @@ shots survive into the final cut.
 Gate gagal render: bantalan <1.250 px, marker panel di luar x 914–1104 atau tertutup still, tes negatif tidak tertangkap, laju kamera puncak >700 px/dtk atau zoom >0,8 ln/dtk, crossfade tak sejajar (>2 px)/label ganda, pop counter >12 (kecuali cut terencana kartu judul), elemen masuk-keluar <0,25 dtk, font di luar Alegreya SC/Sans daftar §21.5 (kecuali tertulis: tanggal panel 13/kredit 11, kartu judul 108/38/24/20/16, rel v6.5 Special Elite 14 + Sans Medium 12), border kertas bukan konstanta tunggal (2 px (92,74,52) sudut 6), garis titik di luar keluarga §21.4, bendera/simbol/✕ opacity >0,15/frame atau lompat >2 px (✕ masuk 0,35 dtk ease-out-back), VO <6 LU di atas BGM saat VO bicara, panah di world/prolog, bendera prolog, blok pasukan region/taktis, rel menyusut, label pin ≠14,625 px atau menutup pin, label AI tinggi tampak <14 px, arsir bukan sengketa, vasal warna sendiri, label beda wash, region bukan basis-v4 terkunci, still absen pada MANUSIA pemicu, fullscreen di luar selingan 3–4 dtk antarblok/shot statis ≥12 dtk (+war beraksi maks 3 dtk ep2+ sesudah kontak), legenda >3 baris atau simbol tak tergambar, keterangan pasukan tak bersumber, SFX dalam ±0,15 dtk kata pukulan, mix di luar −16±0,5 LUFS/TP>−1,0. PERINGATAN [T] (bukan GAGAL, v1.1.5): fullscreen >1/blok, SFX >6/menit, celah VO–SFX <12 LU / jendela 3 dtk VO <15 LU di atas suara lain, tahan taktis <30 dtk, ✕ <2 dtk, legenda di luar 4–6 dtk, keterangan pasukan <4 dtk, jeda antar-panel >45 dtk (peringatan; >90 dtk wajib `alasan_jeda_still`, kosong = GAGAL ep2+). Uji keyakinan ambang: vo-manifest asli, ukur referensi YouTube, render dua varian ambang, uji ponsel label terbaca 2 dtk, ukur audio FFmpeg, retensi sesudah terbit.
 
 Per-shot checklist on top of the workflow above, for map-timeline episodes
-(map-timeline §3.11 G4; layout v6.4, peta v4). Each item is a FAIL, not a
+(map-timeline §3.11 G4; layout v6.5, peta v4). Each item is a FAIL, not a
 note, when it misses.
 
 - **Claim test (per shot).** One claim sentence per shot, from narration +
@@ -130,7 +122,7 @@ note, when it misses.
   credit is visible and unclipped in the rendered frame; whether the
   credit is correct was judged by review_kontinuitas.
 - **Reference warning.** `proyek-pilot/peta/tes-90-detik-v4.mp4` is NOT the
-  locked map v4 / layout v6.4. Never compare against it.
+  locked map v4 / layout v6.5. Never compare against it.
 - Verdict per shot: ship / fix (one variable) / cut — same as above.
 - The past-marker rule (22/14/5 px, threshold 6 events, reset per chapter) was DECIDED (#3, 2026-12-09) and IS a gate. Panel position itself is a **warning**, not a gate (review Opus 02:50 §9): the gate is "active location / battle ✕ / contact terrain stays visible while the panel shows" — schedule the panel before/after contact or shift the camera. Fixed coordinates such as (979,311) or "x=16/210" (retired v6.4 CK panel) are NOT gates.
 
