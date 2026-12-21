@@ -172,13 +172,13 @@ def main():
         rc == 0 and 'tanpa_peta' in gates(t, 'warn') and not gates(t),
         'rc=%s %s' % (rc, gates(t, 'warn')))
 
-    # 0a4. prinsip inti Skipper 14:45: peta diam >15 dtk = warn peta_diam
+    # 0a4. prinsip inti Skipper 14:45 + ambang 14:47: peta diam >3 dtk warn, >6 dtk wajib alasan
     rc, t, out = run_preflight(
         [shot_pembuka()],
         [pembuka(),
          baris('B1-02', 'The map waits.', offset=10, visual_utama='peta'),
          baris('B1-03', 'Still waiting.', offset=30, visual_utama='still')])
-    cek('peta diam >15 dtk tanpa alasan = warn peta_diam, exit 0',
+    cek('peta diam >6 dtk tanpa alasan = warn peta_diam, exit 0',
         rc == 0 and 'peta_diam' in gates(t, 'warn') and not gates(t),
         'rc=%s %s' % (rc, gates(t, 'warn')))
     # positif: peta dengan aksi_peta tidak diperingatkan
@@ -191,7 +191,7 @@ def main():
     cek('POSITIF peta beraksi_peta = tanpa warn peta_diam',
         rc == 0 and 'peta_diam' not in gates(t, 'warn') and not gates(t),
         'rc=%s %s' % (rc, gates(t, 'warn')))
-    # positif: peta diam >15 dtk beralasan tercatat = info, bukan warn
+    # positif: peta diam >6 dtk beralasan tercatat = info, bukan warn
     rc, t, out = run_preflight(
         [shot_pembuka()],
         [pembuka(),
@@ -199,6 +199,24 @@ def main():
                alasan_peta_diam='orientasi wilayah baru (fixture)'),
          baris('B1-03', 'Still waiting.', offset=30, visual_utama='still')])
     cek('POSITIF peta diam beralasan_peta_diam = tanpa warn peta_diam',
+        rc == 0 and 'peta_diam' not in gates(t, 'warn') and not gates(t),
+        'rc=%s %s' % (rc, gates(t, 'warn')))
+    # ambang baru 3 dtk: peta diam 4 dtk sudah warn
+    rc, t, out = run_preflight(
+        [shot_pembuka()],
+        [pembuka(),
+         baris('B1-02', 'The map waits.', offset=10, visual_utama='peta'),
+         baris('B1-03', 'Still waiting.', offset=14, visual_utama='still')])
+    cek('peta diam 4 dtk (>3) = warn peta_diam, exit 0',
+        rc == 0 and 'peta_diam' in gates(t, 'warn') and not gates(t),
+        'rc=%s %s' % (rc, gates(t, 'warn')))
+    # positif: peta diam 2 dtk di bawah ambang = bersih
+    rc, t, out = run_preflight(
+        [shot_pembuka()],
+        [pembuka(),
+         baris('B1-02', 'The map waits.', offset=10, visual_utama='peta'),
+         baris('B1-03', 'Still waiting.', offset=12, visual_utama='still')])
+    cek('POSITIF peta diam 2 dtk (<=3) = tanpa warn peta_diam',
         rc == 0 and 'peta_diam' not in gates(t, 'warn') and not gates(t),
         'rc=%s %s' % (rc, gates(t, 'warn')))
 

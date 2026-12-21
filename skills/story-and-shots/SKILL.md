@@ -572,7 +572,7 @@ skema engine episode itu, isinya tidak boleh hilang):
 | `mode_peta` | Mode/level peta shot: world / region / tactical / war (+ kanvas + alasan level) |
 | `still` | `panel` / `selingan` (fullscreen) / `tidak ada`; still war wajib `aksi_cerita` (tembok-jebol, kota-jatuh, pemimpin-tewas-tertangkap, pasukan-kabur, perjanjian-menyerah) — gerak rutin tanpa still |
 | `visual_utama` | Ep2+ hibrida still/keymap: `peta` / `still` — visual dominan shot itu (panel besar/fullscreen still = `still`; peta bekerja/keymap orientasi = `peta`); dipakai diagnosis %layar per mode + peringatan >90 dtk tanpa peta (aturan hibrida di §Aturan still episode 2+) |
-| `aksi_peta` + `alasan_peta_diam` | Ep2+ prinsip inti Skipper 14:45 WIB (peta kosong tanpa action tidak boleh lama): `aksi_peta` mencatat aksi visual peta shot itu (gerak pasukan/rute/perubahan wilayah/zoom bermakna); rentang `visual_utama=peta` tanpa `aksi_cerita`/`aksi_peta` dan tanpa still >±8–10 dtk = warn `peta_diam`, >15 dtk wajib `alasan_peta_diam` tertulis atau ganti visual (angka usulan Kowalski, §Aturan still episode 2+) |
+| `aksi_peta` + `alasan_peta_diam` | Ep2+ prinsip inti Skipper 14:45 WIB (peta kosong tanpa action tidak boleh lama): `aksi_peta` mencatat aksi visual peta shot itu (gerak pasukan/rute/perubahan wilayah/zoom bermakna); rentang `visual_utama=peta` tanpa `aksi_cerita`/`aksi_peta` dan tanpa still >3 dtk = warn `peta_diam`, >6 dtk wajib `alasan_peta_diam` tertulis atau ganti visual (vonis Skipper 14:47 WIB "Jangan 8s lebih singkat", condong 3 detik, disetujui Kowalski; §Aturan still episode 2+) |
 | `tahun_chip` | Tahun yang tampil di layar/rail shot itu ([TAHUN: …], tidak dibaca VO) |
 | `teks_selingan` + `quote` + `sumber_quote` + `judul_babak` | Wajib ep2+ untuk selingan fullscreen pembuka blok (jeda napas antar-babak/antar-blok, termasuk blok pertama tiap babak): `teks_selingan` = penanda singkat ringkasan+transisi (ringkasan penuhnya baris naskah yang diucapkan VO di batas blok/babak, koreksi Skipper 14:42 WIB; tidak wajib teks layar penuh); `judul_babak` = judul babak yang tampil di selingan itu; `quote` = quote terverifikasi yang tampil, `sumber_quote` = sumber/atribusinya (wajib bila quote ada; alias lama `teks_selingan_sumber` tetap diterima gate). Tanpa quote layak: `quote` kosong + alasan tercatat di shot plan. Quote+judul babak inilah pembeda selingan jeda napas dari fullscreen/still lain (Skipper 2026-12-21 14:41 WIB; aturan jeda napas di §Aturan still episode 2+) |
 | `jeda_napas_dtk` | Ep2+ di baris pembuka blok: durasi hening singkat sesudah baris ringkasan VO jeda napas (urutan usulan Kowalski, belum dikunci); kosong/nol = peringatan preflight (aturan di §Aturan still episode 2+) |
@@ -856,10 +856,12 @@ ulang still episode 1.
   still manusia/tempat, atau peta diberi aksi bermakna; bukan peta
   diam menemani VO panjang. Ini mempertegas prinsip hibrida di
   atas ("peta tampil saat peta sedang bekerja"), bukan aturan
-  terpisah yang menggantikannya. **Diagnosis usulan Kowalski,
-  bukan aturan Skipper** — menunggu vonis mata Skipper di contact
-  sheet Baghdad: rentang peta tanpa aksi visual **>±8–10 dtk
-  diperingatkan**, **>15 dtk wajib alasan tertulis**
+  terpisah yang menggantikannya. **Ambang pilihan Skipper**
+  (2026-12-21 14:47 WIB: "Jangan 8s lebih singkat", condong 3
+  detik; Kowalski menyetujui 3 detik) — tetap diagnosis/warn,
+  bukan FAIL mutlak, vonis akhir contact sheet Baghdad: rentang
+  peta tanpa aksi visual **>3 dtk diperingatkan**, **>6 dtk wajib
+  alasan tertulis**
   (`alasan_peta_diam` di shot plan) **atau ganti visual** (still
   manusia/tempat, atau aksi peta bermakna dicatat di field
   `aksi_peta`). Preflight ep2+ memperingatkan `peta_diam` dari
