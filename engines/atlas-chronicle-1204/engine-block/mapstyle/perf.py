@@ -14,9 +14,9 @@ tahap 1-3 tersambung di titik komposit V17 ``block_engine`` di belakang
 flag opt-in ``style.perf_layers``, default mati; flag mati = jalur lama
 persis. Flag menyala: BaseCache meng-cache lapisan base selesai
 (``RR['finish']``: parchment+wash+border, sebelum glyph) dengan kunci
-sidik isi img+land+wash+konfig+kode, jadi shot sekamera/setahun/
-seaktif yang pin-nya beda berbagi base (base pra-glyph tidak bergantung
-pin/avoid); LayerStack mengomposit base/glyph/label urut engine lama;
+sidik isi img+land+wash+konfig+kode + s['war']+avoid+pin (finish
+war membakar pasukan/simbol, review Sonnet), jadi base tidak dibagi
+antar shot yang war/pin-nya beda; LayerStack mengomposit base/glyph/label urut engine lama;
 VectorMask menggantikan ``poly_mask`` untuk cakupan darat gate
 (terklip daratan, wash tidak tumpah ke laut). Wash sendiri tetap
 dibakar ``render_base`` (edge pooling + shade sesudah wash tidak bisa

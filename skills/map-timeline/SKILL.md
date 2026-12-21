@@ -613,10 +613,11 @@ uji `tools/test_perf.py` PASS, gate `tools/test_gate_ep2.py` PASS.
 1. **Cache base map per snapshot+zoom** (`BaseCache`): lapisan
    base selesai (parchment+wash+border, sebelum glyph) disimpan
    per snapshot tahun + kamera/zoom + sidik isi img/land/wash/
-   konfig/kode, dipakai berkali-kali (cache memori LRU + disk
-   terbatas, tulis atomik). Modulnya mendukung pin/avoid/DEM di
-   kunci; sambungan `perf_layers` tidak memasukkan pin/avoid
-   karena base pra-glyph tidak bergantung padanya.
+   konfig/kode + `s['war']`/avoid/pin, dipakai berkali-kali
+   (cache memori LRU + disk terbatas, tulis atomik). War/pin masuk
+   kunci karena `finish` war membakar pasukan/simbol (review
+   Sonnet sambungan), jadi base tidak dibagi antar shot beda
+   war/pin.
 2. **Vector masking wilayah** (`VectorMask`): mask dari poligon
    vektor terklip daratan + antialias + MultiPolygon, bisa
    menggambar wash/outline dari mask. Di jalur render sekarang
@@ -643,9 +644,9 @@ di titik komposit V17 `block_engine` di belakang flag opt-in
 menyalakannya; flag mati = jalur lama persis. Flag menyala:
 BaseCache meng-cache lapisan base selesai (`RR['finish']`:
 parchment+wash+border, sebelum glyph) dengan kunci sidik isi
-img+land+wash+konfig+kode — shot sekamera/setahun/seaktif yang
-pin-nya beda berbagi base karena base pra-glyph tidak bergantung
-pin/avoid, dan `render_region/tactical/war` tetap jalan (cache ini
+img+land+wash+konfig+kode+`s['war']`/avoid/pin (finish war
+membakar pasukan/simbol), dan `render_region/tactical/war` tetap
+jalan (cache ini
 tidak melewati render base/wash); LayerStack mengomposit
 base/glyph/label urut engine lama; VectorMask menggantikan
 `poly_mask` untuk cakupan darat gate, terklip daratan. Wash tetap

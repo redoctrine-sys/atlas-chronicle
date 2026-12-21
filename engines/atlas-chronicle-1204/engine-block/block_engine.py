@@ -793,8 +793,9 @@ for si,s in enumerate(SHOTS):
                 _PERF_BASE_CACHE[0]=_BC(_cd)
             _land_id=_hl.md5(np.asarray(_land).tobytes()).hexdigest()[:20]
             _img_id=_hl.md5(np.clip(_img,0,255).astype(np.uint8).tobytes()).hexdigest()[:20]
-            _style_fp=_BC.fingerprint(parts=[_img_id,_land_id,_wash_fp(_wash),shot_level(s),sorted(_act),sorted(_grey),RV.BG_DENS,CFG.get('style',{}).get('background_realms',{})],
-                                      files=[os.path.join(_d,'mapstyle',_m) for _m in ('perf.py','kit.py','info.py','partition.py','region_v17.py','tactical_v17.py','war_v18.py')])
+            _style_fp=_BC.fingerprint(parts=[_img_id,_land_id,_wash_fp(_wash),shot_level(s),sorted(_act),sorted(_grey),RV.BG_DENS,CFG.get('style',{}).get('background_realms',{}),
+                                             s.get('war'),[[round(float(_x),2) for _x in _b] for _b in _avoid],[[_p[0],round(float(_p[1]),4),round(float(_p[2]),4)] for _p in s.get('pins',[])]],
+                                      files=[os.path.join(_d,'mapstyle',_m) for _m in ('perf.py','kit.py','info.py','partition.py','sym16.py','engine.py','region_v17.py','tactical_v17.py','war_v18.py')])   # war finish membakar pasukan/simbol dari s['war']+avoid (review Sonnet): ketiganya masuk kunci, base tidak dibagi antar shot beda war/pin
             _miss=[False]
             def _render_base_layer(_img=_img,_RR=RR):
                 _miss[0]=True; return _RR['finish'](_img)
