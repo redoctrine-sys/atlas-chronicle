@@ -1,23 +1,22 @@
 #!/usr/bin/env python3
-"""test_gate_ep2.py - uji negatif gate ep2+ preflight + cek_qc_log (2026-12-21).
+"""test_gate_ep2.py - kontrol positif + uji negatif gate ep2+ preflight + cek_qc_log.
 
-Membangun assets sintetis minimal (shot_plan + data-shot blok01 + cliopatria
-kosong) lalu menjalankan preflight --episode 2: kasus melanggar harus ERROR
-(exit 2), kasus sah harus lolos (exit 0). Config blok01 asli dipakai apa
-adanya; data-shot sintetis menggantikan lewat salinan assets sementara dan
-config tidak diubah (inputs.data_shot menunjuk data-shot/blok01.json).
+Membangun assets sintetis minimal (shot_plan + data-shot + cliopatria kosong)
+DAN namespace episode sintetis (engine-block/configs + data sendiri, bukan
+config ep1), lalu menjalankan preflight --episode 2 --episode-dir <sintetis>:
+plan ep2 sah penuh harus exit 0; tiap pelanggaran celah review Code
+2026-12-21 harus ERROR exit 2.
 
 Jalankan: python tools/test_gate_ep2.py
 """
 import json, os, shutil, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ENG = os.path.normpath(os.path.join(HERE, '..'))
 
 
 def shot(kode, **kw):
     s = dict(kode=kode, cam=[30.0, 40.0, 20.0], level='region', pins=[],
-             shields=[], caption='')
+             shields=[], caption='', year_dec=1258.0)
     s.update(kw)
     return s
 
@@ -25,28 +24,95 @@ def shot(kode, **kw):
 def baris(kode, teks, offset=0.0, dur=10.0, **kw):
     r = dict(kode=kode, teks=teks, tahun_layar='1258', offset_global_dtk=offset,
              vo=dict(durasi_dtk=dur), episode=2, babak='BABAK I 1251-1257',
-             blok=1, still=dict(jenis='tidak-ada', file=None))
+             blok=int(kode.split('-')[0][1:]),
+             still=dict(jenis='tidak-ada', file=None))
     r.update(kw)
     return r
 
 
-def run_preflight(shots, rows, episode=2):
+def pembuka(kode='B1-01', teks='Baghdad falls.', **kw):
+    """Baris pembuka blok yang sah: selingan + teks_selingan."""
+    kw.setdefault('still', dict(jenis='selingan', file='still/%s.jpg' % kode))
+    kw.setdefault('teks_selingan', 'Baghdad, 1258')
+    return baris(kode, teks, **kw)
+
+
+def shot_pembuka(kode='B1-01', **kw):
+    kw.setdefault('fullscreen_dur', 3.5)
+    kw.setdefault('fullscreen_start', 0)
+    kw.setdefault('fullscreen_still', 'still/%s.jpg' % kode)
+    return shot(kode, **kw)
+
+
+def config_blok(n):
+    return dict(
+        block=dict(number=n, expected_shots=0, snapshot_year=1258, tail_s=1.2),
+        inputs=dict(format='format/v6.5.json', shot_plan='shot_plan.json',
+                    data_shot='data-shot/blok%02d.json' % n,
+                    fonts_dir='peta/fonts', world_map='peta/world.png',
+                    cliopatria='peta/cliopatria.geojson',
+                    still_dir='still', vo_dir='vo'),
+        style=dict(short={}, cities=[], landscape=dict(on=True)),
+        rail=dict(title='1251-1264', subtitle='', names=[]),
+        legend=dict(max_rows=3),
+        gates_qa=dict(landscape_gate='fail', fullscreen_gate='fail',
+                      subtitle_gate='fail'))
+
+
+def run_preflight(shots, rows, episode=2, blocks='1', config_blocks=(1,),
+                  still_files=('still/B1-01.jpg',), rusak_data_shot=False,
+                  plan_blok=None):
     d = tempfile.mkdtemp(prefix='gate-ep2-')
     try:
-        os.makedirs(os.path.join(d, 'data-shot'))
-        os.makedirs(os.path.join(d, 'peta'))
-        os.makedirs(os.path.join(d, 'still-blok01'))
-        json.dump(dict(shots=shots), open(os.path.join(d, 'data-shot', 'blok01.json'), 'w'))
+        assets = os.path.join(d, 'assets')
+        epdir = os.path.join(d, 'episode')
+        for sub in ('data-shot', 'peta', 'still'):
+            os.makedirs(os.path.join(assets, sub))
+        os.makedirs(os.path.join(epdir, 'engine-block', 'configs'))
+        os.makedirs(os.path.join(epdir, 'engine-block', 'data'))
+        # data-shot per blok dari shots
+        per_blok = {}
+        for s in shots:
+            per_blok.setdefault(int(s['kode'].split('-')[0][1:]), []).append(s)
+        for n, ss in per_blok.items():
+            p = os.path.join(assets, 'data-shot', 'blok%02d.json' % n)
+            if rusak_data_shot:
+                open(p, 'w').write('{bukan json')
+            else:
+                json.dump(dict(shots=ss), open(p, 'w'))
         json.dump(dict(type='FeatureCollection', features=[]),
-                  open(os.path.join(d, 'peta', 'cliopatria.geojson'), 'w'))
-        json.dump(dict(proyek='The World When Baghdad Fell (1251-1264)', blok=[
-            dict(blok_nomor=1, babak='BABAK I')], baris=rows),
-            open(os.path.join(d, 'shot_plan.json'), 'w'))
-        p = subprocess.run([sys.executable, os.path.join(HERE, 'preflight.py'),
-                            '--assets', d, '--blocks', '1', '--episode', str(episode),
-                            '--json', os.path.join(d, 'out.json')],
-                           capture_output=True, text=True)
-        temuan = json.load(open(os.path.join(d, 'out.json'))) if os.path.exists(os.path.join(d, 'out.json')) else []
+                  open(os.path.join(assets, 'peta', 'cliopatria.geojson'), 'w'))
+        for f in still_files:
+            p = os.path.join(assets, f)
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            open(p, 'wb').write(b'\xff\xd8\xff\xd9')  # isi tidak dibaca preflight
+        for n in config_blocks:
+            json.dump(config_blok(n), open(os.path.join(
+                epdir, 'engine-block', 'configs', 'blok%02d.json' % n), 'w'))
+        json.dump(dict(entries=[dict(match='Yuan Dynasty', kind='polity',
+                                     not_before=1271, status='terverifikasi',
+                                     note='Yuan baru 1271')]),
+                  open(os.path.join(epdir, 'engine-block', 'data',
+                                    'label-deny-list.json'), 'w'))
+        json.dump(dict(negara={}, pasukan_nama=[]),
+                  open(os.path.join(epdir, 'engine-block', 'data',
+                                    'shield-kinds.json'), 'w'))
+        if plan_blok is None:
+            plan_blok = [dict(blok_nomor=n, babak='BABAK I')
+                         for n in sorted({r['blok'] for r in rows})] or \
+                        [dict(blok_nomor=1, babak='BABAK I')]
+        json.dump(dict(proyek='The World When Baghdad Fell (1251-1264)',
+                       blok=plan_blok, baris=rows),
+                  open(os.path.join(assets, 'shot_plan.json'), 'w'))
+        cmd = [sys.executable, os.path.join(HERE, 'preflight.py'),
+               '--assets', assets, '--episode', str(episode),
+               '--episode-dir', epdir,
+               '--json', os.path.join(d, 'out.json')]
+        if blocks:
+            cmd += ['--blocks', blocks]
+        p = subprocess.run(cmd, capture_output=True, text=True)
+        temuan = json.load(open(os.path.join(d, 'out.json'))) \
+            if os.path.exists(os.path.join(d, 'out.json')) else []
         return p.returncode, temuan, p.stdout + p.stderr
     finally:
         shutil.rmtree(d, ignore_errors=True)
@@ -64,85 +130,218 @@ def main():
         if not kond:
             gagal.append(nama)
 
-    # 1. kasus sah ep2: selingan pembuka blok 3.5 dtk + teks_selingan
-    rc, t, out = run_preflight(
-        [shot('B1-01', fullscreen_dur=3.5, fullscreen_start=0,
-              fullscreen_still='still-blok01/B1-01.jpg')],
-        [baris('B1-01', 'Baghdad falls.', still=dict(jenis='selingan', file=None),
-               teks_selingan='Baghdad, 1258')])
-    # still file tidak ada -> still_file ERROR memang diharapkan; buat file-nya di kasus 2
-    cek('selingan sah tanpa file still = still_file ERROR', 'still_file' in gates(t), out[-400:])
+    # 0. KONTROL POSITIF: plan ep2 sah penuh = exit 0, tanpa ERROR
+    rc, t, out = run_preflight([shot_pembuka()], [pembuka()])
+    cek('POSITIF plan ep2 sah penuh exit 0', rc == 0 and not gates(t),
+        'rc=%s %s %s' % (rc, gates(t), out[-400:]))
 
-    # 2. selingan war aksi cerita 2.5 dtk sesudah kontak = sah (tanpa error fullscreen)
+    # 0b. positif panel terikat kata kunci tepat waktu
+    rc, t, out = run_preflight(
+        [shot_pembuka(),
+         shot('B1-02', panel='still', panel_kata_kunci='Rum',
+              panel_start_dtk=2.0, panel_kata_kunci_dtk=2.5)],
+        [pembuka(), baris('B1-02', 'The Rum sultan waits.', offset=10,
+                          still=dict(jenis='panel', file='still/B1-01.jpg'))])
+    cek('POSITIF panel kata utuh + jeda 0,5 dtk exit 0',
+        rc == 0 and not gates(t), 'rc=%s %s' % (rc, gates(t)))
+
+    # 1. selingan sah tanpa file still = still_file ERROR
+    rc, t, out = run_preflight([shot_pembuka()], [pembuka()], still_files=())
+    cek('selingan tanpa file still = still_file ERROR',
+        rc == 2 and 'still_file' in gates(t), str(gates(t)))
+
+    # 2. selingan war aksi cerita 2.5 dtk sesudah kontak = sah
     rc, t, out = run_preflight(
         [shot('B1-01', level='war', war=dict(blocks=[]), aksi_cerita='kota-jatuh',
               fullscreen_dur=2.5, fullscreen_start=5.0, kontak_selesai_dtk=4.0,
               panel='still', panel_kata_kunci='Baghdad', panel_start_dtk=1.0,
-              fullscreen_still='x.jpg')],
-        [baris('B1-01', 'Baghdad falls.', dur=10.0,
-               still=dict(jenis='selingan', file=None), teks_selingan='Baghdad, 1258')])
+              panel_kata_kunci_dtk=1.0, fullscreen_still='still/B1-01.jpg')],
+        [pembuka()])
     cek('selingan war aksi <=3dtk sesudah kontak tidak error fullscreen',
-        'fullscreen' not in gates(t) and 'aksi_cerita' not in gates(t), str(gates(t)))
+        'fullscreen' not in gates(t) and 'aksi_cerita' not in gates(t),
+        str(gates(t)))
 
-    # 3. selingan war 3.5 dtk = ERROR; war tanpa aksi_cerita = ERROR
+    # 2b. selingan war mulai sebelum kontak selesai = ERROR
+    rc, t, out = run_preflight(
+        [shot('B1-01', level='war', war=dict(blocks=[]), aksi_cerita='kota-jatuh',
+              fullscreen_dur=2.5, fullscreen_start=2.0, kontak_selesai_dtk=4.0,
+              fullscreen_still='still/B1-01.jpg')],
+        [pembuka()])
+    cek('selingan war sebelum kontak selesai = ERROR fullscreen',
+        rc == 2 and 'fullscreen' in gates(t), str(gates(t)))
+
+    # 3. selingan war 3.5 dtk + tanpa aksi_cerita = ERROR
     rc, t, out = run_preflight(
         [shot('B1-01', level='war', war=dict(blocks=[]), fullscreen_dur=3.5,
-              fullscreen_start=5.0)],
-        [baris('B1-01', 'Baghdad falls.', still=dict(jenis='selingan', file=None),
-               teks_selingan='Baghdad, 1258')])
+              fullscreen_start=5.0, fullscreen_still='still/B1-01.jpg')],
+        [pembuka()])
     cek('selingan war >3dtk/tanpa aksi = ERROR fullscreen+aksi_cerita',
-        rc == 2 and 'fullscreen' in gates(t) and 'aksi_cerita' in gates(t), str(gates(t)))
+        rc == 2 and 'fullscreen' in gates(t) and 'aksi_cerita' in gates(t),
+        str(gates(t)))
 
     # 4. shield tokoh tanpa aksi = ERROR shield_kind
     rc, t, out = run_preflight(
-        [shot('B1-01', shields=[['Hulagu', 44.0, 33.0]])],
-        [baris('B1-01', 'Hulagu waits in the camp.')])
+        [shot_pembuka(shields=[['Hulagu', 44.0, 33.0]])],
+        [pembuka(teks='Hulagu waits in the camp.')])
     cek('shield tokoh tanpa aksi = ERROR', 'shield_kind' in gates(t), str(gates(t)))
 
     # 5. landscape war dimatikan = ERROR
     rc, t, out = run_preflight(
-        [shot('B1-01', level='war', war=dict(blocks=[]), no_landscape=True)],
-        [baris('B1-01', 'The armies meet.')])
+        [shot_pembuka(level='war', war=dict(blocks=[]), no_landscape=True)],
+        [pembuka(teks='The armies meet.')])
     cek('war tanpa landscape = ERROR', 'landscape' in gates(t), str(gates(t)))
 
     # 6. skema: tanpa episode/babak/still enum + teks_selingan kosong = ERROR
-    r = baris('B1-01', 'Baghdad falls.', still=dict(jenis='selingan', file=None))
-    del r['episode'], r['babak']
-    rc, t, out = run_preflight([shot('B1-01')], [r])
+    r = pembuka()
+    del r['episode'], r['babak'], r['teks_selingan']
+    r['still'] = dict(jenis='aneh', file=None)
+    rc, t, out = run_preflight([shot_pembuka()], [r])
     cek('skema shot plan + teks_selingan = ERROR',
-        'shotplan_skema' in gates(t) and 'teks_selingan' in gates(t), str(gates(t)))
+        'shotplan_skema' in gates(t) and 'teks_selingan' in gates(t),
+        str(gates(t)))
 
     # 7. label periode anakronis terverifikasi di caption = ERROR
     rc, t, out = run_preflight(
-        [shot('B1-01', caption='Yuan Dynasty', year_dec=1258.0)],
-        [baris('B1-01', 'The khan orders the campaign.')])
-    cek('label Yuan 1258 = ERROR label_periode', 'label_periode' in gates(t), str(gates(t)))
+        [shot_pembuka(caption='Yuan Dynasty')],
+        [pembuka(teks='The khan orders the campaign.')])
+    cek('label Yuan 1258 = ERROR label_periode',
+        'label_periode' in gates(t), str(gates(t)))
 
     # 8. jeda still >90 dtk tanpa alasan = ERROR; dengan alasan = info
-    rows = [baris('B1-01', 'One.', offset=0, still=dict(jenis='panel', file=None)),
+    rows = [pembuka(),
             baris('B1-02', 'Two.', offset=200, alasan_jeda_still='napas-sengaja',
-                  still=dict(jenis='panel', file=None))]
-    shots = [shot('B1-01', panel='still', panel_kata_kunci='One', panel_start_dtk=0.5),
-             shot('B1-02', panel='still', panel_kata_kunci='Two', panel_start_dtk=0.5)]
+                  still=dict(jenis='panel', file='still/B1-01.jpg'))]
+    shots = [shot_pembuka(),
+             shot('B1-02', panel='still', panel_kata_kunci='Two',
+                  panel_start_dtk=0.5, panel_kata_kunci_dtk=0.5)]
     rc, t, out = run_preflight(shots, rows)
     cek('jeda >90dtk beralasan = info, bukan error',
-        'jeda_still' not in gates(t) and 'jeda_still' in gates(t, 'info'), str(gates(t)))
-    rows[1] = baris('B1-02', 'Two.', offset=200, still=dict(jenis='panel', file=None))
+        'jeda_still' not in gates(t) and 'jeda_still' in gates(t, 'info'),
+        str(gates(t)))
+    rows[1] = baris('B1-02', 'Two.', offset=200,
+                    still=dict(jenis='panel', file='still/B1-01.jpg'))
     rc, t, out = run_preflight(shots, rows)
     cek('jeda >90dtk tanpa alasan = ERROR', 'jeda_still' in gates(t), str(gates(t)))
 
+    # 8b. jeda 55 dtk = warn (>45), bukan diam, bukan error
+    rows = [pembuka(),
+            baris('B1-02', 'Two.', offset=55,
+                  still=dict(jenis='panel', file='still/B1-01.jpg'))]
+    rc, t, out = run_preflight(shots, rows)
+    cek('jeda 55dtk = warn jeda_still (>45)',
+        'jeda_still' in gates(t, 'warn') and 'jeda_still' not in gates(t),
+        str([(x['gate'], x['severity']) for x in t]))
+
     # 9. panel kata kunci tidak ada di VO = ERROR; belum diikat = warn
     rc, t, out = run_preflight(
-        [shot('B1-01', panel='still', panel_kata_kunci='Samarkand', panel_start_dtk=1.0)],
-        [baris('B1-01', 'Baghdad falls.', still=dict(jenis='panel', file=None))])
-    cek('kata kunci panel tidak di VO = ERROR', 'panel_kata_kunci' in gates(t), str(gates(t)))
+        [shot_pembuka(),
+         shot('B1-02', panel='still', panel_kata_kunci='Samarkand',
+              panel_start_dtk=1.0, panel_kata_kunci_dtk=1.0)],
+        [pembuka(), baris('B1-02', 'Baghdad falls.', offset=10,
+                          still=dict(jenis='panel', file='still/B1-01.jpg'))])
+    cek('kata kunci panel tidak di VO = ERROR',
+        'panel_kata_kunci' in gates(t), str(gates(t)))
     rc, t, out = run_preflight(
-        [shot('B1-01', panel='still')],
-        [baris('B1-01', 'Baghdad falls.', still=dict(jenis='panel', file=None))])
+        [shot_pembuka(), shot('B1-02', panel='still')],
+        [pembuka(), baris('B1-02', 'Baghdad falls.', offset=10,
+                          still=dict(jenis='panel', file='still/B1-01.jpg'))])
     cek('panel belum terikat kata kunci = warn',
-        'panel_kata_kunci' in gates(t, 'warn') and 'panel_kata_kunci' not in gates(t), str(gates(t)))
+        'panel_kata_kunci' in gates(t, 'warn')
+        and 'panel_kata_kunci' not in gates(t), str(gates(t)))
 
-    # 10. cek_qc_log: GAGAL + log hilang --final = exit 2; sah = exit 0
+    # 9b. kata kunci substring saja (Rum di forum) = ERROR kata utuh
+    rc, t, out = run_preflight(
+        [shot_pembuka(),
+         shot('B1-02', panel='still', panel_kata_kunci='Rum',
+              panel_start_dtk=1.0, panel_kata_kunci_dtk=1.0)],
+        [pembuka(), baris('B1-02', 'They gather in the forum.', offset=10,
+                          still=dict(jenis='panel', file='still/B1-01.jpg'))])
+    cek('kata kunci substring Rum/forum = ERROR',
+        'panel_kata_kunci' in gates(t), str(gates(t)))
+
+    # 9c. panel tiba 9,5 dtk sesudah kata kunci = ERROR jeda >1
+    rc, t, out = run_preflight(
+        [shot_pembuka(),
+         shot('B1-02', panel='still', panel_kata_kunci='Baghdad',
+              panel_start_dtk=10.5, panel_kata_kunci_dtk=1.0)],
+        [pembuka(), baris('B1-02', 'Baghdad falls.', offset=10, dur=20,
+                          still=dict(jenis='panel', file='still/B1-01.jpg'))])
+    cek('panel jeda 9,5dtk dari kata kunci = ERROR',
+        'panel_kata_kunci' in gates(t), str(gates(t)))
+
+    # 9d. kata kunci ada, panel_kata_kunci_dtk hilang = ERROR
+    rc, t, out = run_preflight(
+        [shot_pembuka(),
+         shot('B1-02', panel='still', panel_kata_kunci='Baghdad',
+              panel_start_dtk=1.0)],
+        [pembuka(), baris('B1-02', 'Baghdad falls.', offset=10,
+                          still=dict(jenis='panel', file='still/B1-01.jpg'))])
+    cek('panel_kata_kunci_dtk hilang = ERROR',
+        'panel_kata_kunci' in gates(t), str(gates(t)))
+
+    # 9e. field panel_* hanya di plan = ERROR (sumber tunggal data-shot)
+    rc, t, out = run_preflight(
+        [shot_pembuka(), shot('B1-02', panel='still')],
+        [pembuka(), baris('B1-02', 'Baghdad falls.', offset=10,
+                          panel_kata_kunci='Baghdad', panel_start_dtk=1.0,
+                          panel_kata_kunci_dtk=1.0,
+                          still=dict(jenis='panel', file='still/B1-01.jpg'))])
+    cek('panel_* hanya di plan = ERROR',
+        'panel_kata_kunci' in gates(t), str(gates(t)))
+
+    # 10. exception gate tidak ditelan: data-shot rusak ep2 = ERROR exit 2
+    rc, t, out = run_preflight([shot_pembuka()], [pembuka()],
+                               rusak_data_shot=True)
+    cek('exception gate ep2 = ERROR preflight_error exit 2',
+        rc == 2 and 'preflight_error' in gates(t), 'rc=%s %s' % (rc, gates(t)))
+    # ep1 legacy: exception = warn tercatat, bukan error gate itu
+    rc, t, out = run_preflight([shot_pembuka()], [pembuka()], episode=1,
+                               rusak_data_shot=True)
+    cek('exception gate ep1 = warn tercatat',
+        'preflight_error' in gates(t, 'warn')
+        and 'preflight_error' not in gates(t), str(gates(t)))
+
+    # 11. blok tanpa config (termasuk >21) = ERROR, juga tanpa --blocks
+    rc, t, out = run_preflight(
+        [shot_pembuka('B22-01')], [pembuka('B22-01')],
+        blocks='', config_blocks=(1,), still_files=('still/B22-01.jpg',))
+    cek('blok 22 tanpa config = ERROR config_hilang',
+        rc == 2 and 'config_hilang' in gates(t), 'rc=%s %s' % (rc, gates(t)))
+
+    # 12. shot pertama blok tanpa selingan = ERROR
+    rc, t, out = run_preflight(
+        [shot('B1-01')],
+        [baris('B1-01', 'Baghdad falls.', teks_selingan='Baghdad, 1258')])
+    cek('pembuka blok tanpa selingan = ERROR teks_selingan',
+        rc == 2 and 'teks_selingan' in gates(t), str(gates(t)))
+
+    # 13. quote segala bentuk kutip tanpa sumber = ERROR
+    for q in ('"We came."', '“We came.”', "'We came.'", '‘We came.’',
+              '«We came.»'):
+        rc, t, out = run_preflight(
+            [shot_pembuka()], [pembuka(teks_selingan=q)])
+        cek('quote %s tanpa sumber = ERROR' % q[:1],
+            'teks_selingan' in gates(t), str(gates(t)))
+    rc, t, out = run_preflight(
+        [shot_pembuka()],
+        [pembuka(teks_selingan='‘We came.’',
+                 teks_selingan_sumber='sumber terverifikasi (fixture)')])
+    cek('POSITIF quote bersumber exit 0', rc == 0 and not gates(t),
+        'rc=%s %s' % (rc, gates(t)))
+
+    # 14. plan kosong = ERROR
+    rc, t, out = run_preflight([], [], blocks='')
+    cek('plan kosong = ERROR plan_kosong exit 2',
+        rc == 2 and 'plan_kosong' in gates(t), 'rc=%s %s' % (rc, gates(t)))
+
+    # 15. offset_global_dtk hilang = ERROR
+    r = pembuka()
+    del r['offset_global_dtk']
+    rc, t, out = run_preflight([shot_pembuka()], [r])
+    cek('offset_global_dtk hilang = ERROR',
+        rc == 2 and 'shotplan_skema' in gates(t), str(gates(t)))
+
+    # 16. cek_qc_log: GAGAL + log hilang --final = exit 2; sah = exit 0
     d = tempfile.mkdtemp(prefix='qc-log-')
     try:
         json.dump([dict(still='a.jpg', qc_glif='GAGAL', qc_wajah_bernama='LOLOS',
