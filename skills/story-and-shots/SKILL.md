@@ -3,7 +3,9 @@ name: story-and-shots
 description: "Plan video like a production: beats, shot lists, storyboards, review gates, and a fast-track for simple jobs. Two modes: AI-generation planning, and a documentary mode that locks each shot's visual source class (archive still, data artifact, map, schema, generated illustration) from a locked script before footage search begins. Use when a video needs more than one shot, or when generations keep drifting off-story."
 ---
 
-# Story and Shots (v1.1.5)
+# Story and Shots (v1.2.0)
+
+> Rumah kanonik: repo atlas-chronicle `skills/story-and-shots` (gabungan dua arah repo+custom, 2026-12-21: kredit/monetisasi/cek-masa repo + audit arc/durasi/diagnosis custom + aturan still ep2).
 
 > **SUPERSEDED 2026-12-21 (pembersihan sampah skill, vonis Skipper):**
 > doktrin seleksi lama di bawah — target durasi, bobot D×I×V, kuota arc/
@@ -19,7 +21,7 @@ description: "Plan video like a production: beats, shot lists, storyboards, revi
 
 > Keputusan & pertimbangan produksi (alasan di balik aturan, vonis Skipper, reproduksi render): `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md`. Serah terima: `docs/CHECKLIST-SERAH-TERIMA.md`.
 
-v1.1.5 (2026-12-15, sisa review Duet 132362e): panel still kanonik **560×315 posisi dinamis per shot** (keputusan Skipper, menggantikan 830×467 di v1.1.4); catatan ukuran lama di bawah bertanda digantikan.
+v1.1.5 (2026-12-15, sisa review Duet 132362e): panel still kanonik **560×315 posisi dinamis per shot** (keputusan Skipper 2026-12-20, menggantikan bawah-kiri/830×467 lama); catatan ukuran lama di bawah bertanda digantikan.
 
 v1.1.4 (2026-12-15, review Duet e5d2897 + aturan v4): prioritas keputusan Skipper 15 Des > matriks map-timeline L33(0) > teks lama. Region/taktis tanpa blok pasukan, perisai berlogo pihak event; blok hanya battle; panah boleh region/taktis/pertempuran maks 2/pihak di battle, dilarang world/prolog; rel penuh; arsir hanya sengketa, vasal sewarna tuan redup; panel kanonik 830×467 [DIGANTIKAN v1.1.5: 560×315 posisi dinamis per shot]; label pin 14,625 px, label AI minimal 14 px tampak; detik = kata ÷ 2,4 sebelum VO ada; trigger taktis/perang ≥2 baris berurutan; gerakan level termasuk pan. Ambang [T] ikut map-timeline v0.3.47.
 

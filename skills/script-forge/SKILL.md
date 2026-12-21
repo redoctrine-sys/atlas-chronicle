@@ -1,12 +1,14 @@
 ---
 name: script-forge
-description: Menulis naskah narasi YouTube (voice-over / TTS, kanal faceless) dalam Bahasa Indonesia atau Inggris, dari riset sampai naskah bersih siap TTS. Memutuskan tiga sumbu di depan — JENIS (fakta, fiksi murni, fiksi berbasis nyata), MODE TUTUR untuk fakta (dokumenter vs dramatis, berbeda secara struktur, bukan cuma gaya bahasa), dan REGISTER (formal, semi-santai, santai) — lalu membangun lembar fakta atau story bible, menulis hook, bab, dan baris, dan mengunci lewat gerbang terukur. Mengkonsumsi clip-on style seri Video Creator Clip-On Style bila terpasang (§1.5): target struktur dan angka clip-on menjadi target penulisan, dengan aturan konflik yang tegas. Gunakan saat diminta menulis script YouTube, narasi, voice over, dokumenter, storytelling, kisah nyata, cerita horor/fiksi, naskah Shorts, atau memperbaiki/mengubah gaya naskah yang sudah ada.
+description: Menulis naskah narasi YouTube (voice-over / TTS, kanal faceless) dalam Bahasa Indonesia atau Inggris, dari riset sampai naskah bersih siap TTS. Memutuskan tiga sumbu di depan — JENIS (fakta, fiksi murni, fiksi berbasis nyata), MODE TUTUR untuk fakta (dokumenter vs dramatis, berbeda secara struktur, bukan cuma gaya bahasa), dan REGISTER (formal, semi-santai, santai) — lalu membangun lembar fakta atau story bible, menulis hook, bab, dan baris, dan mengunci lewat gerbang terukur. Mengkonsumsi clip-on style seri Video Creator Clip-On Style bila terpasang (§1.5): target struktur dan angka clip-on menjadi target penulisan, dengan aturan konflik yang tegas. Gunakan saat diminta menulis script YouTube, narasi, voice over, dokumenter, storytelling, kisah nyata, cerita horor/fiksi, naskah Shorts, episode Atlas Chronicles / "The World When", atau memperbaiki/mengubah gaya naskah yang sudah ada.
 ---
 
-# Script Forge (v2.4.0)
+# Script Forge (v3.0.0)
+
+> Rumah kanonik: repo atlas-chronicle `skills/script-forge` (gabungan custom v2.9.0 + repo v2.4.0, 2026-12-21). Keputusan & pertimbangan: `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md`.
 
 > **SUPERSEDED 2026-12-21 (pembersihan sampah skill, vonis Skipper):**
-> doktrin seleksi lama di bawah — target durasi, bobot D×I×V, kuota arc/
+> doktrin seleksi lama di bawah — target durasi, bobot D×I×V [SUPERSEDED untuk Atlas 2026-12-21: audit arc + signifikansi/ironi, durasi mengikuti cerita], kuota arc/
 > persen VO kaku, benang Mongol/Konstantinopel sebagai doktrin, fullscreen
 > 12 adegan besar, panel bawah-kiri, wash 0,16/0,38 — TIDAK berlaku untuk
 > Atlas. Yang berlaku: audit kelengkapan arc wilayah-per-wilayah,
@@ -17,11 +19,19 @@ description: Menulis naskah narasi YouTube (voice-over / TTS, kanal faceless) da
 > Label wilayah memakai nama zaman shot (mis. IBERIA, LANGUEDOC,
 > PATRIMONY OF ST PETER, DELHI SULTANATE), bukan nama modern.
 
-> Keputusan & pertimbangan produksi (alasan di balik aturan, vonis Skipper, reproduksi render): `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md`. Serah terima: `docs/CHECKLIST-SERAH-TERIMA.md`.
+
 
 Skill ini membentuk **naskah**: dokumen terkunci berisi header keputusan, peta beat, tabel baris, dan **naskah bersih untuk TTS**. Ia tidak memproduksi suara, gambar, atau video — keluarannya menjadi masukan skill produksi (§9). Skill ini **mandiri**: tidak membutuhkan skill atau berkas lain untuk dijalankan; rujukan ke skill lain di §9 bersifat opsional.
 
-Doktrin dasar (aturan keras fakta, register sebelum diksi, gerbang humanize, emosi campuran dominan/bocor, ritme terukur, gerbang persetujuan user) diwarisi dari v1.0.0, yang asalnya tahap naskah sebuah skill produksi stickman. Penambahan v2: tiga sumbu, prosedur riset, mode tutur yang berbeda struktur, jalur fiksi, etika/kebijakan, anggaran panjang, naskah bersih TTS, dukungan Inggris, dan skrip ukur (`scripts/naskah_cek.py`). Penambahan v2.1.0 (2026-12-02): sumbu tempel **CLIP-ON STYLE** (§1.5) — skill ini mengkonsumsi target struktur dan angka dari clip-on seri Video Creator Clip-On Style yang terpasang, di bawah aturan konflik yang tegas. Perapian v2.1.1 (2026-12-02): berkas `VERSION` dan riwayat README diselaraskan dengan versi skill (pada rilis v2.1.0 keduanya tertinggal di 2.0.0). Penambahan v2.2.0 (2026-12-02): **standar lintas skill kanonik** (`references/standar-lintas-skill.md` — peta loudness, dua arti "42 karakter", peta gerbang, glosarium tabrakan istilah), **titik masuk laporan analisis** di §9 + kolom header `Referensi analisis:` (§1.4), dan **contoh naskah lengkap** (`examples/naskah-lentera-terakhir.md`) yang lolos gerbang dan terbaca konverter clipper. Perbaikan v2.3.0 (2026-12-03, review Opus + kritik gabungan tiga kacamata): ruang nama konflik `KF<nn>` + larangan ID internal di teks penonton + lint `bocor-internal` (C1); hook hasil-dulu DOKUMENTER, re-hook ±90 dtk + metrik `jarak_loop_maks`, fragmen penekan FORMAL, visual bergerak sebagai tujuan (C2); tag Niat visual `[beat=…; bunyi=…]` (C4); tempo tertambat pada vo-manifest `produksi-vo` + butir §7.1 `tempo-asumsi` (C5); `rancangan-router-kasus.md` dipindah ke `riset-naskah/` (C9/EC-2). Rincian: `perbaikan-skill-opus-20261203.md`. Penambahan v2.3.1 (2026-12-05, adopsi Owner atas review pola naskah Peraliya `review-pola-naskah-peraliya-20261204.md` Bagian B): 13 aturan pola ditanam — H-1 uji pembeda, H-2 pertanyaan terucap + ukur dari teks, H-3 apa–di mana–kapan, H-4 kepadatan komposisi pembuka (§4.1–§4.3, §6.6); F-1 kekuatan atribusi, F-2 kesetiaan parafrase, F-3 hitungan rumusan berjarak (§6.3, §7.1); A-1 pita & posisi atribusi (§6.3 + `references/mode-tutur.md` §4), A-2 larangan atribusi hampa (§6.3); S-1 kalimat poros (§5.1, §7.1), S-2 penempatan penjelas (§5.2), S-3 angka sama rujukan berbeda (§6.2), S-4 pembayaran janji ruang lingkup (§4.3) — dengan cermin cek singkat di script-analyzer lapis (1)/(3)/(4)/(6). Perbaikan v2.3.2 (2026-12-08, alignment map-timeline v4/v6.4): §3.1a (durasi based on event, pace Peraliya 1,994, kombinasi terkunci map-timeline, what-if 60–90 dtk, G0), format `episode` di §1.4/§3.1, tempo EN terukur di §3.1 (2,503 speed 100; Peraliya 1,994); perbaikan lanjutan atas review Opus pipeline-depan (F1–F7: kontrak format §10 mengikat map-timeline, bahasa/register per episode, tempo EN speed ~80 belum terukur, hook ±30 kata, durasi narasi vs episode, audit baris SPEKULASI, Niat visual tidak memilih gambar panel, teks layar non-narasi di naskah, `Est. dtk = kata ÷ tempo`). Perbaikan v2.3.3 (2026-12-10, perintah Skipper 05:56 "perbaiki script forge"; pendamping skill atas vonis Opus "menarik?" pilot 1204, keputusan B3-b(4), dan keputusan #9 SH010): H-5 tokoh pembawa ≤60/180 dtk (§4.1, header), H-6 taruhan per segmen di 180 dtk pertama + batas prosedural (§4.5), H-7 pembuka lompat-maju (§4.2; `putar` §6.6 diperluas), S-5 disiplin durasi + ambang +20% (§3.4, header), J-1 pola judul terlarang dan V-1 kartu cocok gambar (§10 butir 7), F-4 presisi tanggal tidak sirkular (§2, §7.1); cek §7.1 dan larangan §11 butir 15–17 ditambah. Rincian: `konsultasi-opus-revisi-script-forge-20261210.md`. Perbaikan v2.4.0 (2026-12-10, keputusan Skipper 12:39 atas konsultasi kejelasan naskah v3.4.2 pilot 1204): S-5e pengecualian kejelasan (§3.4 butir 5 + cek §7.1); plafon +20% tetap. Rincian: `konsultasi-opus-kejelasan-narasi-v342-20261210.md`. Penambahan v2.4.0 (2026-12-10, vonis "menarik?" pilot 1204 + konsultasi kejelasan): H-5 tokoh pembawa, H-6 taruhan per segmen 180 dtk, H-7 lompat-maju, H-8 premis tiap pergantian (§4.6), S-5 disiplin durasi + S-5e pengecualian kejelasan (§3.4), F-4 presisi tanggal tidak sirkular (§2), J-1 pola judul, V-1 kartu cocok gambar (§10), butir §7.1 dan §11 butir 15–18 terkait.
+**Pilih jalur dulu:**
+
+| Naskah | Yang dibaca | Format | Alat cek |
+|---|---|---|---|
+| **Atlas Chronicles / map-timeline bergaya blok** | `references/atlas-chronicles.md` **utuh**, lalu `atlas-templat.md`, `atlas-contoh-emas.md`, `atlas-rak-sumber.md`, `map-timeline-kontrak.md` | stage (§10.2) | `scripts/naskah_stage.py` |
+| Video panjang, mid-form, fiksi, map-timeline bentuk tabel | SKILL ini + `references/hook-dan-premis.md` + berkas mode/jenisnya | tabel (§10.1) | `scripts/naskah_cek.py` |
+| Shorts dan segmen | §3.3 | tabel ringkas (§10.1) | `scripts/naskah_cek.py` |
+
+Riwayat versi: `references/riwayat.md` (tidak perlu dibaca untuk menulis).
 
 Empat prinsip yang mengikat seluruh skill:
 
@@ -38,6 +48,8 @@ Empat prinsip yang mengikat seluruh skill:
 4. **Cek panjang vs fakta** (§3.2), lalu **header keputusan** (§1.4).
 5. **Peta beat** → **hook** → **tabel baris** → **naskah bersih TTS** (§4–§6, §10).
 6. **Gerbang** (§7): `python3 scripts/naskah_cek.py lint|ukur|kontras <berkas>`; uji baca-keras; persetujuan user.
+
+**Atlas Chronicles memakai delapan stasiun:** kerangka disetujui → kartu fakta → satu draf penuh → cek mesin GAGAL 0 → satu review penuh → tambal + review diff → baca keras dan kunci Skipper → sinkron satu kali. Paling banyak tiga versi naskah. Rincian: `references/atlas-chronicles.md` bagian B.
 
 Untuk Shorts ≤60 dtk dan segmen kecil, pakai jalur ringan §3.3 (lembar fakta 3 kolom, tanpa peta beat bertabel).
 
@@ -86,6 +98,8 @@ Register diputuskan **sebelum** diksi, dan tidak menentukan jenis atau mode: DOK
 
 ### 1.4 Header keputusan (wajib; dicatat sebelum menulis)
 
+Untuk format stage, keputusan ini dicatat di kepala `kerangka-<slug>.md` (`references/atlas-templat.md` §1), bukan diulang di naskah.
+
 ```
 # Naskah: <judul>
 JENIS: FAKTA | FIKSI-MURNI | FIKSI-BERBASIS-NYATA
@@ -112,17 +126,7 @@ Mengubah keputusan di tengah penulisan hanya dengan mencatat alasannya di header
 
 ### 1.5 Sumbu tempel: CLIP-ON STYLE (opsional)
 
-Selain tiga sumbu, sebuah produksi boleh memasang **satu clip-on style** dari seri Video Creator Clip-On Style (skill `video-creator-clip-on-style` + satu folder `video-creator-clip-on-<nama>` per gaya; tersedia: fern, johnny-harris, kurzgesagt, vox). Clip-on dipilih oleh user/produksi dan dicatat di header (§1.4, baris `Clip-On:`). Tanpa clip-on, skill ini berjalan persis seperti sebelumnya — clip-on adalah tempelan, bukan syarat.
-
-**Yang dikonsumsi skill ini dari clip-on** (sisi naskah saja; sisi visual/pacing/thumbnail adalah urusan video-creator):
-
-- **Mode terpilih + target angka** dari spektrum mode clip-on: WPM sasaran menjadi masukan tempo di header (dicatat asalnya: "tempo dari clip-on <nama>"); CPM/porsi beat menjadi sasaran kepadatan adegan dan pembagian bab di peta beat (§5).
-- **Target struktur**: urutan beat, pola hook, dan aturan tutup clip-on menjadi batasan peta beat dan varian hook — dipilih **di antara pola yang sah menurut §4**; doktrin hook §4 tetap berlaku penuh, clip-on tidak menciptakan pengecualian.
-- **Rumus judul** clip-on (bila ada) dipakai di §10 butir 7 (Label dan deskripsi).
-
-**Kelas bukti mengatur apa yang boleh menjadi target** (kelas dinyatakan di tiap clip-on): **TERUKUR / CAMPURAN** — angka boleh menjadi target penulisan dan dibandingkan di `## Hasil gerbang` (deviasi dicatat dengan alasan). **KESAN** — hanya pola kualitatif (struktur, teknik, tells) yang boleh dipakai; **angka kanal KESAN dilarang menjadi target**, dan slot `[BELUM TERUKUR]` pada clip-on tetap kosong di naskah ini — jangan diisi dari kesan.
-
-**Aturan konflik (urutan menang):** aturan fakta (§1.1, §2) → gerbang persetujuan user (§7.4) → keputusan JENIS/MODE TUTUR/REGISTER skill ini (§1.1–1.3) → clip-on. Clip-on **tidak pernah** mengubah fakta, menambah bahan, atau memutuskan mode/register menggantikan §1; bila sebuah clip-on menyiratkan mode atau register tertentu, catat sebagai **usulan** di header — keputusan tetap lewat proses §1. Bila clip-on menuntut WPM yang berbeda dari pace suara, keputusannya adalah mengubah `speed` TTS di `produksi-vo`, bukan menambah/mengurangi kata (perbaikan C5/A7, 2026-12-03). Target clip-on berstatus **[T]** sampai sebuah produksi yang memakainya lolos gerbang dan angkanya dibandingkan.
+Produksi boleh memasang **satu** clip-on (`video-creator-clip-on-<nama>`), dicatat di header. Tanpa clip-on, skill berjalan seperti biasa. Bila dipasang, baca `references/clip-on.md`. Yang mengikat: clip-on menyuplai mode, target struktur, dan target angka; hanya kelas **TERUKUR/CAMPURAN** yang boleh menjadi target angka, **KESAN** kualitatif saja; urutan menang = fakta → persetujuan user → JENIS/MODE/REGISTER → clip-on.
 
 ## 2. Gerbang masuk: lembar fakta (FAKTA) atau story bible (FIKSI)
 
@@ -133,19 +137,20 @@ Naskah **tidak mulai** sebelum bahan lolos gerbangnya. Prosedur riset lengkap, t
 - **Konflik** (angka **dan peristiwa**: siapa, kapan, urutan, penyebab): jangan pilih diam-diam. Pilihan berurutan: kisaran/kualitatif → atribusi per sumber ("sumber A menyebut…, sumber B…") → buang dari naskah. Konflik dicatat di tabel konflik.
 - **SATU SUMBER** hanya masuk dengan rumusan berjarak; kerapatan dibatasi (§6.3).
 - **Presisi tanggal tidak sirkular (F-4, ditanam 2026-12-10 dari keputusan B3-b(4)).** Setiap tanggal berpresisi hari di naskah (angka hari + bulan + tahun, atau frasa yang menurunkan hari seperti "keesokan harinya") wajib menunjuk, lewat kolom Sumber, entri direktori (`direktori#N`) atau lembar fakta (`lf:<bagian>#N`) yang memuat hari-bulan-tahun yang SAMA. Naskah tidak pernah menjadi bukti presisi, baik bagi dirinya sendiri maupun bagi tahap hilir: rujukan `naskah:`/`warisan:` (baris naskah lain, versi naskah lama, atau tahun "dari konteks bab") bukan bukti hari maupun tahun — paling jauh menjadi catatan tambahan di samping rujukan entri. Presisi teks mengikuti presisi entri: entri yang hanya mencatat bulan → naskah menulis bulan saja. Tanggal tanpa entri ber-hari diturunkan presisinya atau dibuang. FAIL (kelas fakta). **Kasus kanonik:** ev_024 "1 Aug 1203 · Mirebeau" bersumber `naskah:S058 (tahun dari konteks bab)`, padahal lembar fakta dan direktori #15 mencatat 1 Agu 1202.
+- **Siapa melakukan apa ke kronik asli (F-5, ditanam 2026-12-14 dari review Opus §11).** Untuk adegan tokoh/pertempuran/diplomasi, audit per baris wajib memecah klaim menjadi subjek–tindakan–objek–urutan dan mencocokkannya dengan kronik atau sumber asli/terdekat yang tersedia, bukan hanya ringkasan sekunder. Ringkasan boleh menunjuk jalan, tidak boleh menjadi satu-satunya bukti arah tindakan: siapa mengejar/menolak/menyembunyikan/menyerahkan apa kepada siapa, dan mana yang terjadi lebih dulu. Bila kronik dan ringkasan bertentangan, kronik menang atau klaim diturunkan jadi atribusi/berjarak/dibuang. Catat di lembar fakta nama kronik + bagian/halaman bila ada. FAIL (kelas fakta) bila subjek dan objek tertukar, sebab-akibat dibalik, atau tindakan kolektif dipersempit jadi satu tokoh tanpa dasar. **Kasus kanonik Adrianople 1205:** usulan lama membalik Louis/Baldwin — Villehardouin mencatat Louis yang terluka menolak meninggalkan kaisar, bukan Baldwin mengejar demi Louis; dan “John never came” ke Gaillard salah karena John mengirim serangan malam darat+sungai yang dikalahkan terpisah.
 - **Palet sensorik & zona rekonstruksi** (untuk DRAMATIS): detail indra yang **dilaporkan tokoh sendiri** dicatat sebagai fakta bersumber; detail plausibel lain ditandai **BUKAN FAKTA** dan dipakai konsisten.
 - **Fiksi:** story bible, bukan lembar fakta (`references/fiksi.md`): aturan dunia, tokoh, kronologi, aturan konsistensi, larangan.
 - **Mode ringan** (naskah <10 mnt atau Shorts): tabel 3 kolom `# | Fakta | Sumber(×2) | Status` + tabel konflik; templat lengkap hanya untuk ≥10 mnt.
 
 Gerbang masuk lolos bila: setiap fakta ≥2 sumber independen atau bertanda SATU SUMBER; konflik tertulis; data visual (bila tokoh nyata digambar) bertanda BUKAN FAKTA untuk yang tak disebut sumber; cek §8 selesai. Satu butir gagal → perbaiki bahan dulu. Menulis di atas bahan yang belum lolos = dilarang (§10).
 
-**Produksi map-timeline — gerbang G0.** Selain lembar fakta di atas, naskah map-timeline tidak mulai sebelum **direktori event disetujui Skipper (gerbang G0 map-timeline §3.1)** — daftar event per negara beserta bobot D×I×V ditunjukkan dan disetujui dulu; naskah/VO tidak dieksekusi sebelum daftar disetujui. Naskah hanya memakai event yang lolos seleksi L5 map-timeline ("tidak ada perubahan yang terlihat di peta, berarti tidak masuk").
+**Produksi map-timeline — gerbang G0.** Selain lembar fakta di atas, naskah map-timeline tidak mulai sebelum **direktori event disetujui Skipper (gerbang G0 map-timeline §3.1)** — daftar event per negara beserta bobot D×I×V [SUPERSEDED untuk Atlas 2026-12-21: audit arc + signifikansi/ironi, durasi mengikuti cerita] ditunjukkan dan disetujui dulu; naskah/VO tidak dieksekusi sebelum daftar disetujui. Naskah hanya memakai event yang lolos seleksi L5 map-timeline (S3–S5: saringan signifikansi, kilasan dosis kecil, durasi mengikuti seleksi) dan bertanda arc atau KILASAN (S6).
 
 ## 3. Format dan anggaran panjang
 
 ### 3.1 Anggaran kata
 
-`kata = durasi_dtk × tempo × (1 − jeda)`; **Tempo = pace terukur suara narator terkunci** (dari vo-manifest produksi sebelumnya, ≥20 unit; skill `produksi-vo`); 2,3 hanya bila suara belum pernah diukur, dan gerbang §7.1 menandainya `tempo-asumsi` (perbaikan C5/A7, 2026-12-03). Tempo acuan **ID 2,3 kata/dtk** (terukur pada satu narator TTS di proyek sebelumnya: 0,431 dtk/kata) dan **EN (Helio `avocado_v2:MAI_03`): speed 100 terukur 2,503; speed 82 terukur 2,002; speed 92 terukur 2,241 kata/dtk (355 baris pilot 1204, teks_tts = teks_kanon)**. Untuk produksi map-timeline, tempo header = `laju_naskah_agregat` manifest speed 92 terbaru (lihat §3.1a).; jeda dirancang +10–15% (`[HENING]`, napas antar bab). Suara lain: **ukur** dari rekaman jadi (Σ durasi bicara ÷ Σ kata, ≥20 baris) dan hitung ulang; sebelum rekaman, pakai acuan dan catat asalnya di header. Suara TTS yang dilambatkan (−5%) memotong kata ±5%.
+`kata = durasi_dtk × tempo × (1 − jeda)`; **Tempo = pace terukur suara narator terkunci** (dari vo-manifest produksi sebelumnya, ≥20 unit; skill `produksi-vo`); 2,3 hanya bila suara belum pernah diukur, dan gerbang §7.1 menandainya `tempo-asumsi` (perbaikan C5/A7, 2026-12-03). Tempo acuan **ID 2,3 kata/dtk** (terukur pada satu narator TTS di proyek sebelumnya: 0,431 dtk/kata) dan **EN (Helio `avocado_v2:MAI_03`): speed 100 terukur 2,503; speed 82 terukur 2,002; speed 92 terukur 2,241 kata/dtk (355 baris pilot 1204, teks_tts = teks_kanon)**. Untuk produksi map-timeline, tempo header = `laju_naskah_agregat` manifest speed 92 terbaru (lihat §3.1a); jeda dirancang +10–15% (`[HENING]`, napas antar bab). Suara lain: **ukur** dari rekaman jadi (Σ durasi bicara ÷ Σ kata, ≥20 baris) dan hitung ulang; sebelum rekaman, pakai acuan dan catat asalnya di header. Suara TTS yang dilambatkan (−5%) memotong kata ±5%.
 
 | Format | Durasi | Kata ID / EN (jeda 12%) | Struktur | Fakta berumus minimum* |
 |---|---|---|---|---|
@@ -153,24 +158,20 @@ Gerbang masuk lolos bila: setiap fakta ≥2 sumber independen atau bertanda SATU
 | **Segmen** | 1–5 mnt | 280–560 / 300–600 | 1–2 bab; hook + 1–2 beat + penutup | 14–28 |
 | **Mid-form** | 5–10 mnt | 600–1.200 / 650–1.300 | 3–5 bab ±1,5–2 mnt | 30–60 |
 | **Panjang** | 10–20 mnt | 1.200–2.400 / 1.300–2.600 | 5–8 bab ±2–4 mnt (±300–550 kata) | 60–120 |
-| **Episode (map-timeline)** | mengikuti event (§3.1a) | kata = durasi NARASI (dari bobot D×I×V event yang dinarasikan) × tempo header × (1 − jeda) | 6 jendela + event yang G0 tetapkan untuk DINARASIKAN; event inventaris lain hanya entri daftar timeline (ditulis story-and-shots di shot_plan.json, bukan jadi baris narasi); tanpa patokan menit | semua event yang G0 tetapkan untuk dinarasikan |
+| **Episode (map-timeline)** | mengikuti event (§3.1a) | kata = durasi NARASI (dari bobot D×I×V [SUPERSEDED untuk Atlas 2026-12-21: audit arc + signifikansi/ironi, durasi mengikuti cerita] event yang dinarasikan) × tempo header × (1 − jeda) | arc terkait (S1, maks 5) + kilasan (S4) dari event yang G0 tetapkan untuk DINARASIKAN; event inventaris lain hanya entri daftar timeline (ditulis story-and-shots di shot_plan.json, bukan jadi baris narasi); tanpa patokan menit | semua event yang G0 tetapkan untuk dinarasikan |
 
 \*Heuristik **[T]**: ±20 kata per fakta berumus (DOKUMENTER dengan segmen konteks: ±18). Perkiraan, bukan kuota.
 
-### 3.1a Anggaran kata untuk produksi map-timeline ("World When") — MENGIKAT
+### 3.1a Produksi map-timeline ("World When") — MENGIKAT
 
-Untuk episode map-timeline, **durasi BUKAN patokan tetap** — durasi mengikuti event (map-timeline §6, keputusan Skipper 2026-12-07): bobot tiap event = kedalaman × pentingnya × validitas; durasi tiap jendela sebanding dengan bobotnya; total durasi = jumlahnya. **Patokan ±12 menit MATI** — jangan pernah menulis naskah map-timeline menuju target 12 menit, dan jangan memakai baris "Panjang (10–20 mnt)" tabel §3.1 sebagai batas atas episode (pilot 1204: ±40 menit).
+Teks penuh: **`references/map-timeline-kontrak.md`**, wajib dibaca sebelum naskah map-timeline ditulis. Ringkasnya:
 
-- **Tempo:** tempo header map-timeline = `laju_naskah_agregat` dari vo-manifest terkunci suara narator (produksi-vo §12: Helio EN speed 92, target pace 2,20 basis teks_tts, DIPUTUSKAN Skipper 2026-12-09; pilot terukur 2,24). Header mencatat `tempo 2,24 [asal: vo-manifest pilot 1204 speed 92, 355 baris]`. Pace disesuaikan lewat `speed` di produksi-vo, BUKAN dengan menambah atau mengurangi kata (§1.5). Angka 1,994 (Peraliya, ID) dan 2,503 (EN speed 100) adalah riwayat dan bukan tempo map-timeline. Anggaran kata = durasi narasi × tempo header × (1 − jeda). Ukur dengan `--tempo 2.24` (bawaan skrip 2,3 TIDAK berlaku); ukur ulang bila `speed` berubah.
-- **Kombinasi map-timeline:** JENIS FAKTA dan MODE DOKUMENTER (map-timeline §3.4); narator Helio (dikunci per seri, map-timeline L2). **Bahasa dan register TIDAK dikunci format** — diputuskan per episode di P0 sebelum naskah ditulis dan dicatat di header (map-timeline L2: EN/ID setara). Pilot 1204: EN, formal (Skipper 2026-12-07). Mode DRAMATIS (termasuk tiga lapis dramatisasi bertanda §1.2 dan tag `rekon=`) **tidak dipakai** untuk map-timeline — doktrin fakta map-timeline L6 melarang dialog karangan dan sifat tokoh tanpa atribusi.
-- **What-if:** hanya segmen penutup **60–90 detik, berlabel jelas sebagai spekulasi, di luar narasi faktual** (map-timeline L4) — tidak pernah seri sendiri selama mode faktual belum lolos aturan stop. Segmen what-if ditulis sebagai bab penutup terpisah. Baris yang mengucapkan labelnya bertag `[jenis=DISCLAIMER; ...]`; baris isi what-if bertag sesuai fungsinya (EKSPOSISI/JEMBATAN) dengan kolom Sumber `SPEKULASI — premis: <ID fakta>`. Audit fakta §7.1 memeriksa baris SPEKULASI dengan dua syarat: (a) premisnya menunjuk ID lembar fakta; (b) kalimatnya berbentuk pengandaian (EN: would / might / could have; ID: seandainya / mungkin) — tidak ada kalimat indikatif yang menyatakan kejadian rekaan sebagai fakta, dan tidak ada ID fakta yang ditempel pada kalimat rekaan. Durasi what-if dihitung terpisah dari narasi faktual dan harus jatuh di 60–90 dtk pada tempo header. Label layarnya dicatat di §10 butir 7.
-- **Seleksi event (L5):** hanya event yang lolos "tidak ada perubahan yang terlihat di peta, berarti tidak masuk" yang masuk peta beat (§5.1) — event yang tidak menghasilkan perubahan batas atau panah/jejak tidak ditulis menjadi bab.
-- **§3.2 untuk map-timeline:** bila fakta tidak menopang durasi, langkah 3 ("pendekkan target") diganti **seleksi event di gerbang G0** — durasi mengikuti event yang disetujui, bukan target menit yang dipotong.
-- **Kontrak format §10 berlaku penuh — map-timeline tidak punya format naskah sendiri.** Setiap naskah map-timeline, termasuk naskah perluasan/perdalaman atas naskah yang sudah disetujui, memakai header §1.4 dan susunan §10 apa adanya: judul bagian persis (`## Peta beat`, `## Tabel baris`, `## Tabel setup → payoff`, `## Naskah bersih untuk TTS`, `## Daftar pelafalan`, `## Label dan deskripsi`, `## Hasil gerbang` — tanpa nomor di depan, tanpa keterangan di belakang), kolom tabel baris persis `ID | Bab | Narasi / Dialog | Catatan sutradara | Niat visual | Sumber | Kata | Est. dtk`, ID menurut pola §10 butir 3 (`^[SDNV]\d{2,3}[a-z]?$`), dan tag hanya dari kosakata §6.6 (hook ditandai di peta beat, bukan dengan tag `jenis=HOOK`). Perluasan atas naskah terkunci adalah pengulangan §7 penuh (§9), bukan dokumen lepas. `naskah_cek.py lint` dan `ukur` WAJIB dijalankan dan keluarannya ditulis di `## Hasil gerbang`; lint/ukur yang membaca 0 baris berarti format salah, BUKAN lolos.
-- **Nama gerbang mengikuti map-timeline §3.1** (P0, G0 inventaris, G1 lembar fakta, G2 naskah, G3 shot list, G-ENGINE, G-VO, G4 rough cut, G5 final). Naskah tidak menomori ulang gerbang; status gerbang di `## Hasil gerbang` memakai nama-nama itu.
-- **Naskah menganggarkan durasi NARASI saja (bicara + jeda tertulis).** Waktu tanpa narasi — sapuan tahun 10–20 dtk antarjendela, momen napas peta, transisi panel → peta — dianggarkan story-and-shots dan dijumlahkan di shot list menjadi durasi episode. Bila target menit dari Skipper tidak menyebut apakah ia durasi narasi atau durasi episode, TANYAKAN sebelum menulis — jangan pilih diam-diam.
-- **Niat visual dan kartu layar TIDAK memilih gambar panel.** Gambar panel map-timeline diputuskan di story-and-shots menurut map-timeline §4–§5 (satu gaya: lukisan asli Delacroix + still AI ala Delacroix). Kolom Niat visual hanya menulis `[beat=…; bunyi=…]` + apa yang harus terlihat (wilayah, panah/jejak, marker, benda) — tanpa menamai lukisan, foto, atau manuskrip tertentu. Label layar untuk gambar di §10 butir 7 disusun SESUDAH shot list G3, dari gambar yang benar-benar dipakai; sebelum itu bagian itu hanya memuat label non-gambar (garis perkiraan, catatan data peta, label what-if). Kecocokan kartu dengan gambar yang akhirnya dipilih: V-1 (§10 butir 7).
-- **Teks layar non-narasi BUKAN ditulis di naskah — pemiliknya story-and-shots** (diputuskan Opus 2026-12-08 atas delegasi Skipper; **PEMBALIKAN** perbaikan 19:36 yang menambahkan sub-bagian `### Entri daftar timeline` dan `### Teks panel` ke `## Label dan deskripsi` — kedua sub-bagian itu **DIHAPUS** dari kontrak naskah map-timeline). Naskah hanya memuat kata-kata yang diucapkan. Teks rel/panel ditulis story-and-shots di shot_plan.json pada entri baris tempat event masuk (`event.rel.tanggal/teks`, `event.ticker`, `event.panel.judul/teks`, `event.sumber_baris` wajib) dan diperiksa gerbang G-teks sebelum render (otomatis: `sumber_baris` ada; nama polity cocok daftar 134 polity peta v4; tanggal ticker cocok tanggal rel; panjang teks rel/panel dalam batas `format/v<versi>.json` episode (blok `teks`/`rel`); kelengkapan + hash audit diperiksa `audit_teks_layar.py` (map-collage-events/scripts). Dibaca agen: tidak ada fakta di teks layar yang tidak ada di lembar fakta/baris sumber naskah terkunci. Isi panel = **kartu fakta** (map-timeline §4; Opus 5–9 #1, disetujui Skipper 2026-12-09), bukan salinan baris narasi. Kredit gambar dan label "AI generated" diisi story-and-shots sesudah gambar dipilih. Panjang maksimum label rel dan judul panel dibaca dari `format/v<versi>.json` episode — jangan disalin ke skill ini dan jangan dikarang.
+- **Durasi mengikuti event** (bobot D×I×V [SUPERSEDED untuk Atlas 2026-12-21: audit arc + signifikansi/ironi, durasi mengikuti cerita] dari G0), bukan target menit. Patokan ±12 menit mati.
+- **Tempo** = `laju_naskah_agregat` vo-manifest terkunci; pace diubah lewat `speed` TTS, bukan jumlah kata.
+- JENIS FAKTA, MODE DOKUMENTER; bahasa dan register diputuskan per episode. DRAMATIS dan `rekon=` tidak dipakai. What-if dicabut.
+- **Format:** stage (§10.2) untuk Atlas Chronicles, tabel (§10.1) untuk yang lain. Alat yang membaca 0 baris = format salah, bukan lolos.
+- Naskah menganggarkan narasi saja, tidak memilih gambar panel, dan tidak menulis teks layar rel/panel (milik story-and-shots).
+- **Signifikansi (keputusan Skipper 2026-12-14):** S3(c) "mengubah hidup orang banyak" **tetap penting dan dipertahankan**, selaras §5.3: event lolos bila mengubah keputusan/takhta/nasib family lain **atau** mengubah hidup orang banyak dengan akibat yang menyambung ke family/kondisi dunia episode. Bencana/biografi setahun tanpa akibat/sambungan tetap buang — bukan karena hidup orang banyak tidak penting, tetapi karena tidak mengubah cerita.
 
 ### 3.2 Aturan panjang vs fakta (tidak ada padding)
 
@@ -199,87 +200,29 @@ Lembar fakta 3 kolom; header ringkas (jenis, mode, register, bahasa, durasi, hoo
 
 ## 4. Doktrin hook (satu doktrin untuk semua mode)
 
+Teks penuh, pengecualian, dan kasus kanonik: **`references/hook-dan-premis.md`** (nomor §4.x sama). Baca saat menulis pembuka dan saat menilai FAIL yang diperdebatkan. Batasnya:
+
 ### 4.1 Prinsip
-
-Hook = **15 detik pertama** (≈ 15 × tempo header kata: ±35 pada 2,3; ±38 pada 2,5; **±34 pada tempo map-timeline 2,24**) memuat (a) subjek dan (b) taruhan/pertanyaan yang belum terjawab; (c) **janji** yang akan dibayar menyusul paling lambat di 30 detik pertama. Tidak ada: sapaan panjang, ucapan terima kasih, "di video ini kita akan…", ajakan subscribe, biografi datar ("Di [kota], lahir seorang…"). Satu kalimat sapaan boleh hanya bila register santai dan disusul taruhan dalam kalimat berikut. **"Hook tidak boleh turun"** diukur: tidak ada baris dalam 30 detik pertama yang lebih datar (tanpa taruhan/gambar/pertanyaan) daripada baris pertama.
-
-**Kepadatan komposisi pembuka (H-4, ditanam 2026-12-05 dari review pola Peraliya).** Kepadatan hook diukur pada komposisi, bukan jumlah kata: (i) tiap baris dalam 30 detik pertama menambah DIMENSI baru — peristiwa, skala, sebab, akibat, atau pertanyaan; baris yang menyatakan ulang dimensi baris sebelumnya dari sisi komplementernya (mis. "1.700 di atasnya" → "150 selamat") dihitung pengulangan dimensi, bukan fakta baru; (ii) NOL baris meta di 3 baris pertama — baris yang isinya metode, daftar jenis sumber, atau janji ruang lingkup tanpa objek bukti ("dari catatan resmi, laporan penyelidikan, dan penuturan…") dilarang di posisi itu; janji ruang lingkup ditulis sebagai daftar OBJEK BUKTI yang akan dilihat penonton; (iii) angka taruhan atau faktor pembeda tidak ditaruh di ekor kalimat sesudah klausa sebab + frasa tempat kabur — ia membuka baris pertama atau paruh pertamanya. Penegakan: (ii) FAIL; (i) dan (iii) masing-masing WARN, keduanya terlanggar = FAIL. Kasus kanonik: baris janji Peraliya lama memakai 30% katanya untuk daftar jenis sumber tanpa satu pun fakta peristiwa.
-
-**Tokoh pembawa hadir di pembuka (H-5, ditanam 2026-12-10 dari vonis "menarik?" pilot 1204).** Peta beat menuliskan baris `Tokoh pembawa: <1–3 nama>` — orang (atau, hanya bila sumber tidak mencatat orangnya, satu agen kolektif bernama) yang keputusannya membawa alur episode, diambil dari lembar fakta. Gerbang: (i) tokoh pembawa utama DISEBUT NAMANYA dalam teks terucap ≤60 dtk narasi pertama (Shorts: ≤15 dtk); (ii) format panjang dan episode dengan ≥2 tokoh pembawa: SEMUANYA disebut namanya ≤180 dtk narasi pertama; (iii) penyebutan sah hanya bila nama itu memegang kata kerja tindakan, keinginan, atau harga di kalimat yang sama — nama dalam daftar hadir, julukan tanpa nama ("a chief", "seorang raja"), atau latar/tanggal saja ("a single year", "1204") tidak dihitung. Menahan nama sebagai misteri hanya sah lewat aturan penahanan H-3 (satu unsur, tertanda di peta beat, dibayar ≤180 dtk). Waktu dibaca dari `Est. dtk` kumulatif tabel baris; bila shot list menambah waktu tanpa narasi sebelum baris itu, story-and-shots memeriksa ulang di G3 pada waktu episode. (i) atau (ii) gagal = FAIL; (iii) gagal pada salah satu tokoh = WARN. **Kasus kanonik gagal:** naskah 1204 v3.3 S001 "How did a single year remake the map of three continents?" — pertanyaan tanpa orang; Dandolo baru muncul di S063 (±9:40), Temujin hanya "a chief" (S010) dan baru dinamai di S079 (±10:43). **Bentuk acuan:** S008 "A crusade meant for Egypt took Constantinople instead" — agen + tindakan + ironi dalam satu baris; bentuk ini lolos uji spesifisitas, tetapi BELUM memenuhi (i) karena agennya kolektif sementara episode punya tokoh bernama. Bentuk yang lolos penuh memasang nama tokoh pembawa pada kalimat sebentuk S008 (faktanya tetap dari lembar fakta dan diaudit F-2).
+- **Hook = 15 dtk pertama:** subjek + taruhan yang belum terjawab; janji menyusul ≤30 dtk. Tanpa sapaan panjang, "di video ini", ajakan subscribe, atau biografi datar. Tidak ada baris di 30 dtk pertama yang lebih datar daripada baris pertama.
+- **H-4 kepadatan:** tiap baris di 30 dtk pertama menambah dimensi baru (WARN); nol baris meta di 3 baris pertama (FAIL); angka taruhan tidak di ekor kalimat (WARN; dua WARN = FAIL).
+- **H-5 tokoh pembawa:** disebut namanya sambil bertindak, berkeinginan, atau menanggung harga ≤60 dtk (Shorts ≤15 dtk); semua tokoh pembawa ≤180 dtk. FAIL. **Pengecualian prolog "kamu" Atlas (keputusan Skipper 2026-12-14):** prolog orang kedua yang menempatkan penonton di zaman itu boleh melewati batas tokoh bernama 60 dtk; tokoh bernama pertama wajib muncul sesudah prolog tanpa jeda katalog, dan pengecualian dicatat di kerangka.
 
 ### 4.2 Hook per mode
-
-- **DOKUMENTER → pertanyaan/taruhan, atau hasil-dulu.** Satu fakta anomali konkret (angka+tempat+waktu) → pertanyaan yang belum dijawab → janji ruang lingkup. Hasil-dulu: 1–3 baris hasil/akibat terdokumentasi dalam kala lampau, lalu pertanyaan "bagaimana". Tanpa adegan kala kini rekaan (itu cold open) (perbaikan C2/A1-A3, 2026-12-03). Contoh bentuk: *"Dari sembilan puluh dua orang di pesawat itu, satu yang hidup. Bagaimana?"*
-  - **Apa–di mana–kapan lengkap (H-3, ditanam 2026-12-05 dari review pola Peraliya).** Dalam 30 detik pertama, teks terucap wajib menjawab tiga soal: APA — peristiwa beserta agennya dinamai (kata "tsunami", bukan "laut datang mengambilnya"); DI MANA — nama tempat spesifik subjek (bukan frasa umum "di tepi laut"); KAPAN — tanggal/tahun, atau penanda era yang tidak ambigu. Menahan satu unsur hanya sah sebagai misteri yang DITANDAI: satu unsur ditahan, dua lainnya tertambat, dan penahanannya dicatat di peta beat. Menahan ketiganya sekaligus adalah cacat, bukan misteri. FAIL di §7.1. Kasus kanonik: pembuka Peraliya lama menahan semuanya — subjek anonim "sebuah kereta", tanggal baru di baris ke-4, nama Peraliya baru di baris ke-8.
-  - **Pertanyaan terucap: pengamin & pengait (H-2, ditanam 2026-12-05 dari review pola Peraliya).** Pembuka DOKUMENTER memuat ≥1 pertanyaan TERUCAP — pengamin (anggapan lazim/aman yang penonton amini, lalu teks mematahkannya) atau pengait (pertanyaan poros yang jawabannya adalah isi film). Di luar pembuka, tiap bab diakhiri atau dibuka dengan ≥1 pertanyaan terucap atau ketegangan terbuka yang bernama; pertanyaan tidak ditanam menempel sesudah kalimat simpulan kutipan tokoh (beri hening), dan pertanyaan di dekat korban tidak boleh terdengar menyalahkan korban. Cara ukurnya di §6.6; penegakannya di §7.1. Kasus kanonik: naskah Peraliya lama memuat 6 tag `kait=PERTANYAAN` tetapi 0 kalimat tanya terucap dalam 44 baris.
-  - **Pembuka lompat-maju / flash-forward (H-7, ditanam 2026-12-10 dari vonis "menarik?" pilot 1204).** Varian hasil-dulu yang sah untuk DOKUMENTER (termasuk map-timeline): pembuka menampilkan keadaan pada titik klimaks (mis. peta 12 April 1204) sebelum kembali ke awal kronologi (1198). Semua syarat wajib: (a) **kala lampau dan bersumber** — keadaan yang ditampilkan adalah fakta lembar fakta, bukan adegan kala kini rekaan (itu cold open DRAMATIS, tetap dilarang untuk DOKUMENTER dan map-timeline); (b) **penanda waktu eksplisit dua kali** — tanggal klimaks terucap di baris lompat-maju, dan baris kembali menyebut titik kembalinya ("Six years earlier…" / "To see how, go back to 1198"), bertag `putar=ya`; tanggal berpresisi hari tunduk F-4; (c) **pendek dan menahan "bagaimana"** — ≤20 dtk narasi / ≤3 baris, memuat ≥1 pertanyaan terucap (H-2), tidak membeberkan sebab atau urutan yang menjadi isi episode; (d) **kembali ke kronologi** sesudahnya, tanpa lompat-maju kedua sebelum klimaks itu tercapai di kronologi; (e) **dibayar** — tabel setup → payoff memuat pasangan baris lompat-maju → baris klimaks, dan baris klimaks memanggil balik tanggal/gambar pembuka. **Tidak boleh dipakai bila klimaksnya lemah:** titik yang ditampilkan wajib event berbobot tertinggi episode (D×I×V di G0 untuk map-timeline) atau titik bayar kalimat poros S-1, dan lebih kuat daripada apa pun di 180 dtk pertama kronologi. Bila klimaks episode berupa akumulasi tanpa satu titik (tren, proses panjang), pakai hook pertanyaan/hasil-dulu biasa. Tidak boleh juga bila lompat-maju membuka nasib yang justru menjadi teka-teki pusat episode. Niat visual baris lompat-maju menulis apa yang harus terlihat (`[beat=DATA; bunyi=—] keadaan peta <tanggal>`), tanpa memilih gambar (§3.1a). Lompat-maju dihitung sebagai salah satu dari 3 pembuka §4.3. K3 tidak berubah: K3 menghitung 3 baris pertama ADEGAN+PRESEN, jadi lompat-maju lampau tidak terhitung cold open.
-- **DRAMATIS → cold open.** 2–5 baris adegan puncak, kala kini, langsung ke aksi/indra; dipotong tepat sebelum jawaban; lalu **putar balik** (penanda eksplisit: judul/kartu + satu kalimat "sehari sebelumnya"/"Untuk memahami…") dan baris janji.
-- **FIKSI:** pengakuan + identitas minimal + anomali pertama (orang pertama), atau cold open adegan (orang ketiga). Disclaimer FIKSI-BERBASIS-NYATA di 15 dtk pertama (§1.1) — pendek, tidak mengubah tensi.
-- **"Bayangkan…" / "Imagine…"** (orang kedua imersif) adalah **satu pilihan** untuk mode apa pun, bukan kewajiban dan **bukan** default; pakai sekali per video; jangan untuk korban yang masih hidup bila terdengar menjadikan penderitaan hiburan.
+- **DOKUMENTER:** pertanyaan/taruhan atau hasil-dulu berkala lampau. **H-3:** apa–di mana–kapan lengkap ≤30 dtk; hanya satu unsur boleh ditahan, dan ditandai (FAIL). **H-2:** ≥1 pertanyaan terucap di pembuka, dan tiap bab punya pertanyaan atau ketegangan bernama.
+- **H-7 lompat-maju:** lampau dan bersumber; penanda waktu dua kali; ≤20 dtk / ≤3 baris; tidak membuka sebab; dibayar di klimaks; hanya untuk event berbobot tertinggi.
+- **DRAMATIS:** cold open 2–5 baris kala kini → putar balik. **FIKSI:** pengakuan + anomali, atau cold open; disclaimer FIKSI-BERBASIS-NYATA ≤15 dtk. "Bayangkan/Imagine" maksimal sekali per video.
 
 ### 4.3 Tiga pembuka
-
-Tulis **3 pembuka berbeda** (format berbeda) dan catat dua yang tak terpilih di bawah naskah sebagai varian; pilih yang paling kuat lewat **uji taruhan** (bila subjek bisa diam saja tanpa akibat, taruhannya lemah — cari lain dari fakta). Tulis payoff dulu, hook sesudahnya: janji hook = apa yang dibayar di akhir. Clickbait (janji lebih besar dari isi) dilarang.
-
-**Uji pembeda (H-1, ditanam 2026-12-05 dari review pola Peraliya).** Sebelum memilih pembuka, tuliskan satu kalimat dari lembar fakta — "yang membuat peristiwa ini berbeda dari peristiwa sekelasnya" (superlatif terdokumentasi, anomali yang tidak dimiliki peristiwa sejenis, atau kontras terdokumentasi). Pembuka terpilih wajib memuat faktor pembeda itu, atau turunannya yang konkret, di dalam 15 detik pertama. Bila faktor pembeda berupa klaim berperingkat ("paling … dalam sejarah"), rumusan berjaraknya dari lembar fakta ikut serta ("disebut sebagai …"). Pembuka yang bisa dipindahkan ke peristiwa sekelas lain tanpa berubah satu kata pun gugur pada uji ini. FAIL di §7.1. Kasus kanonik: superlatif Peraliya ("disebut sebagai bencana kereta api paling mematikan dalam sejarah") muncul 0 kali dalam 44 baris naskah lamanya.
-
-**Janji ruang lingkup dibayar tepat waktu dan utuh (S-4, ditanam 2026-12-05 dari review pola Peraliya).** Setiap unsur yang disebut dalam janji ruang lingkup (suara manusia, dokumen, tempat) wajib pertama kali dibayar pada ≤50% durasi naskah [T], dalam bentuk dan jumlah yang dijanjikan. Janji tidak boleh lebih besar dari bahannya: satu suara terdokumentasi dijanjikan sebagai satu suara, bukan "penuturan orang-orang yang selamat". WARN di gerbang; FAIL bila unsur janji tidak dibayar sama sekali. Kasus kanonik: janji "penuturan orang-orang yang selamat" (jamak) di Peraliya lama baru dibayar pada 80,8% kata naskah, oleh satu suara yang separuhnya diparafrase narator.
+Tulis 3 pembuka berbeda, pilih lewat uji taruhan. **H-1 uji pembeda:** faktor pembeda ada di 15 dtk pertama; pembuka yang bisa dipindah ke peristiwa sekelas = FAIL. **S-4:** tiap unsur janji dibayar ≤50% durasi, dalam jumlah yang dijanjikan (WARN; tidak dibayar = FAIL). Clickbait dilarang.
 
 ### 4.4 Konsistensi dengan skill lain (K2 vs K9)
+Doktrin ini rujukan hook video panjang. Shorts ≤60 dtk: kalimat pertama = subjek + taruhan, tanpa sapaan.
 
-Doktrin ini adalah **rujukan hook video panjang** (mid-form/panjang, mode apa pun). Skill clipper-ultimate untuk klip pendek statis (K2) memiliki larangan sendiri atas pembuka sapaan (lock #34) — cakupannya **hanya** klip K2. Skill ini mengikuti larangan itu pada **Shorts ≤60 dtk**: kalimat pertama = subjek + taruhan, tanpa sapaan. Untuk video panjang, sapaan tidak dilarang tetapi tidak dianjurkan; kalau dipakai, maks satu kalimat.
+### 4.5 Tiga menit pertama: taruhan per segmen (H-6)
+180 dtk pertama dibagi segmen 60–90 dtk; tiap segmen ≥1 baris taruhan. Batas: ≤2 baris prosedural berurutan; celah tanpa taruhan ≤20 dtk; ≤1 tanggal berpresisi hari dan ≤3 nama orang baru per segmen (FAIL). Nama yang baru berperan >10 mnt kemudian diberi penambat (WARN).
 
-### 4.5 Tiga menit pertama: taruhan per segmen (H-6, ditanam 2026-12-10 dari vonis "menarik?" pilot 1204)
-
-Berlaku untuk mid-form, panjang, dan episode. Bagi 180 dtk narasi pertama menjadi segmen berurutan 60–90 dtk (batas segmen = batas bab/sub-bab bila jatuh di pita itu; bila tidak, potong di baris terdekat). Peta beat menulis kolom `Taruhan segmen` berisi ID baris pembawa taruhan untuk tiap segmen.
-
-1. **Taruhan wajib.** Tiap segmen memuat ≥1 baris taruhan — pertanyaan terucap (H-2), harga/ancaman/konflik yang belum selesai, atau akibat yang menggantung — yang menyangkut janji hook atau tokoh pembawa (H-5). Urutan peristiwa saja bukan taruhan. Segmen tanpa baris taruhan = FAIL.
-2. **Batas prosedural.** Baris prosedural = baris yang isinya hanya tanggal administratif, upacara, jabatan, pengangkatan, atau daftar hadir, tanpa konflik, keinginan, harga, atau akibat. Dalam 180 dtk pertama: (a) ≤2 baris prosedural berurutan; (b) rentang tanpa baris taruhan ≤20 dtk narasi (±40 kata pada 1,994; ±46 pada 2,3); (c) ≤1 tanggal berpresisi hari per segmen, kecuali tanggal itu sendiri taruhannya (tenggat, hari serangan); (d) ≤3 nama orang BARU per segmen, dan tiap nama baru memegang tindakan/keinginan/harga di kalimatnya (H-5 iii); (e) nama yang diperkenalkan di 180 dtk pertama tetapi baru berperan lagi >10 mnt kemudian diberi satu kalimat penambat, atau perkenalannya ditunda ke dekat perannya. (a)–(d) FAIL; (e) WARN.
-3. **Perbaikan.** Padatkan (gabungkan tanggal ke satu baris, gabungkan daftar nama menjadi satu baris berperan) atau pindahkan blok prosedural ke SESUDAH taruhan pertama terbayar. Jangan ditambal dengan sisipan pertanyaan kosong — pertanyaan yang tidak dibayar adalah clickbait (§4.3).
-
-**Putusan G2 v3.4 (ditempel 2026-12-10 atas perintah Skipper "Tempel keduanya", 07:52 WIB — sebelumnya TERTUNDA menunggu persetujuan Skipper):**
-
-(a) **Janji ruang lingkup dan tagline prolog sebagai taruhan (H-6 butir 1; jam celah 2b).** Janji ruang lingkup dan tagline prolog dihitung sebagai taruhan hanya bila baris itu sendiri membawa taruhan H-6 butir 1 yang terkait dengan hook atau tokoh pembawa. Ada tiga bentuk: akibat menggantung, hasil ironis yang sebabnya ditahan, atau harga.
-- **Tidak dihitung, dan tidak mereset jam celah:** janji tanpa objek, tagline yang mengulang taruhan sebelumnya, baris putar, dan baris keadaan awal tanpa harga.
-- **Dihitung:** V005, V008, V009, V010.
-- **Tidak dihitung:** V004, V006, V007, V012, V013.
-- Akibatnya peleburan S011 memang perlu.
-
-(b) **Nama korban sebagai pemegang harga (H-6(d)).** H-6(d) berlaku untuk nama korban yang memegang harga, dengan dua syarat: kerugiannya dinyatakan di kalimat yang sama, dan kerugian itu bermakna bagi alur.
-- **Tidak sah:** nama yang hanya muncul sebagai pemilik, silsilah, penanda tempat, atau anggota daftar.
-- **al-Mansur lolos; WARN penulis dicabut.** Harganya dibayar di V018. Ia ada di **V017**, bukan V018.
-
-**Kasus kanonik:** v3.3 I.1 (S013–S025, ±90 dtk; 1:07–2:29 waktu episode) — tiga tanggal berpresisi hari di S014–S016 (±24 dtk), lima nama di Écry S017–S023 (Theobald, Louis, Fulk, Villehardouin, Innocent) tanpa konflik, ±80 dtk tanpa baris taruhan; titik pergi penonton diperkirakan 1:20–1:45; Louis of Blois baru berperan lagi di S267 (±22 mnt kemudian). Kontras yang lolos: I.2 S026–S033 (sasaran perang salib berganti penguasa → "It never reached Egypt at all").
-
-### 4.6 Premis di setiap pergantian keluarga dan adegan (H-8, ditanam 2026-12-10 atas perintah Skipper 07:52)
-
-Keputusan terbuka Opus (izin sentuh seksi UTUH I.2/III.4; P1 boleh dipenuhi polity/lembaga; penempatan §4.6) DISETUJUI Skipper 2026-12-10 08:20.
-
-Berlaku untuk seluruh badan naskah, sesudah blok hook (H-3/H-7). H-5 dan H-6 hanya mengatur 180 dtk pertama; H-8 mengatur setiap pergantian sesudahnya. **Pergantian** = (i) pergantian keluarga (huruf `kel` di peta struktur berganti), atau (ii) pergantian setting adegan di dalam satu seksi, yaitu tempat berganti ke wilayah yang tidak tercakup adegan sebelumnya, atau waktu melompat mundur, atau waktu melompat maju melewati rentang cerita.
-
-**Baris premis** = baris PERTAMA adegan baru. Baris ini wajib membawa keempat unsur berikut:
-- **P1 Tempat bernama.** Kota, wilayah, atau negeri yang bisa dipin di peta. Polity atau lembaga bernama yang punya satu pin peta (kepausan, the Ghurids, the Mongol Empire) juga memenuhi P1. Penanda arah ("in the east", "far to the east") adalah pengantar, bukan tempat.
-- **P2 Waktu.** Tahun, atau musim/bulan + tahun. Waktu relatif sah hanya bila jangkarnya peristiwa bernama yang tahunnya sudah terucap ("Three years after the kurultai", "Four years after Constantinople fell"), dengan satu langkah hitung.
-- **P3 Subjek bernama.** Orang, polity, atau agen kolektif yang sudah mapan di episode ("the crusade", "the Khmer"). Subjek itu memegang kata kerja utama baris. Julukan tanpa nama ("a scholar", "a kingdom", "another empire", "a new pope" tanpa nama) tidak dihitung. Nama TIDAK boleh menunggu baris kedua. Untuk bencana alam, subjeknya adalah peristiwa itu + tempat bernama.
-- **P4 Pengantar.** Wajib bila pergantian juga bergerak dalam tempat atau waktu. Bentuknya: keterangan di depan kalimat (tempat/waktu/arah: "On the steppe, in 1204, …", "Far to the east, …"), atau klausa jembatan ke subjek adegan sebelumnya ("The crusade's target was Egypt — …"). Lompatan **mundur** wajib memakai penanda mundur eksplisit ("Back in …", "Step back to …", "… before the city fell"). **"Meanwhile" / "At the same time"** hanya sah bila waktu adegan baru tumpang-tindih dengan waktu terakhir adegan sebelumnya. "Meanwhile" yang palsu = FAIL (kasus G2 S4, V025). Lompatan maju keluar rentang cerita wajib memakai penanda maju terucap ("Look ahead: …", "Fifty-seven years later, …").
-
-**(a) Bukan taruhan otomatis.** Baris premis mereset orientasi, bukan jam taruhan. Ia tidak dihitung sebagai baris taruhan H-6 dan tidak mereset jam celah §4.5 butir 2(b), kecuali bila baris itu sendiri membawa taruhan H-6 butir 1 (akibat menggantung, hasil ironis yang sebabnya ditahan, atau harga). Di dalam 180 dtk pertama, baris premis tetap dinilai dengan batas prosedural §4.5 butir 2 menurut isinya. Premis yang isinya hanya pengangkatan atau tanggal administratif adalah baris prosedural.
-
-**(b) Pengecualian sah (tertutup, dicatat di peta beat):**
-- **E1 Waktu/tempat diwarisi.** P2 boleh tidak diucapkan bila tahun yang sama sudah terucap ≤60 dtk narasi sebelumnya tanpa tahun lain di antaranya, dan adegan baru jatuh di tahun itu. P1 boleh diwarisi bila tempatnya sama dengan adegan sebelumnya. Bulan/hari tanpa tahun ("On the ninth of May") hanya sah lewat E1.
-- **E2 Kelanjutan benang.** Tokoh, tempat, dan arah waktu yang sama bergerak maju dalam satu benang (Zara → Konstantinopel). Ini bukan pergantian. Baris lompatan tempat tetap membawa waktu bila tahun atau bulannya berganti.
-- **E3 Bingkai.** Prolog, baris putar, dan blok WHAT-IF berlabel bukan adegan setting. WHAT-IF wajib membuka dengan label spekulasi + subjek bernama + keputusan yang dibalik. Waktu boleh tersirat dari keputusan itu.
-- **E4 Penahanan.** Satu unsur (P1 atau P2, tidak pernah P3) boleh ditahan sebagai reveal bila ditandai di peta beat dan dibayar ≤3 baris. Bila baris sesudahnya membocorkan unsur itu lebih dulu, penahanan tidak sah.
-
-**(c) Kilas balik dan lompat-maju.**
-- Baris premis yang melompat mundur = entri rel `kilas_balik=true`, sehingga penanda kilas balik rel muncul (teks penanda: map-timeline §4 butir "Penanda kilas balik"; jangan disalin ke skill ini). Penanda mundur terucap dan tag rel wajib sejalan. Bila salah satu ada tanpa yang lain = FAIL di G3.
-- Lompat-maju tidak mendapat tag rel, jadi penanda maju terucap wajib ada.
-- Di dalam blok koda lompat-maju yang sudah dideklarasikan, tahun eksplisit di depan kalimat cukup untuk tiap baris, walau urutannya tidak monoton.
-- Kembali ke masa kini adegan sesudah sisipan kilas balik atau prolepsis (mis. tahun 1174 di tengah adegan 1204) wajib menyebut ulang tahun masa kini di baris kembali.
-- K3 (cold open: 3 baris pertama ADEGAN+PRESEN) tidak terpengaruh, karena baris premis berkala LAMPAU.
-- Lompat-maju pembuka tetap diatur H-7, bukan H-8.
-
-**Penegakan:** P3 hilang atau P4 mundur/"Meanwhile" palsu = FAIL. P1 atau P2 hilang tanpa E1–E4 = FAIL. Kata kerja P3 lemah (nama hanya hiasan) = WARN. **Kasus kanonik gagal:** v3.4 V053 "In Fustat, in the Egypt of al-Adil, lived a scholar and physician." Baris ini mundur tanpa penanda, tanpa tahun, dan nama Maimonides baru muncul di V054. **Bentuk acuan:** V073 "On the steppe, in the autumn of 1203, Temujin destroyed the Kereit."
+### 4.6 Premis di setiap pergantian keluarga dan adegan (H-8)
+Baris **pertama** adegan baru memuat **P1** tempat bernama, **P2** waktu, **P3** subjek bernama yang memegang kata kerja utama, **P4** pengantar bila berpindah tempat/waktu. Lompatan mundur memakai penanda mundur terucap dan `kilas_balik=true` di rel; "Meanwhile" hanya bila waktunya tumpang-tindih; sesudah sisipan kilas balik, sebut lagi tahun masa kini. FAIL, kecuali pengecualian E1 (diwarisi ≤60 dtk), E2 (benang yang sama), E3 (bingkai), atau E4 (penahanan ≤3 baris, tidak pernah P3), yang dicatat di peta beat/kerangka.
 
 ## 5. Struktur
 
@@ -302,17 +245,34 @@ Satu baris per bab/segmen:
 - **Teknik suasana** (pilih, catat): ironi dramatis · beat bantal · lembah tensi · teror→horor→jijik · subteks · suara dulu · klimaks di luar panggung · engsel waktu · jejak lingkungan · callback · memadatkan lalu melompat · masuk telat/keluar cepat · fakta kunci diisolasi · kalimat putaran · penutup paralel. **Audit generik:** bila suasana bisa diganti "kabut + cahaya lembut + ruangan sunyi" tanpa kehilangan, belum spesifik. Fabrikasi demi "kebenaran puitis" ditolak untuk FAKTA.
 - **Mesin survival untuk biografi** (diangkat dari v1): pinjam meteran, engsel waktu, keputusan nyata, harga terukur, penutup paralel **hanya** dengan bahan lembar fakta; orang kedua tak boleh menyatakan isi batin tokoh nyata.
 
-### 5.3 Tulang punggung sebab-akibat untuk episode peristiwa jangkar (ditanam 2026-12-12, konsultasi Opus + keputusan Skipper 11:31)
+### 5.3 Konsep Atlas Chronicles / map-timeline: dunia chaos circa range tahun
 
-Episode map-timeline ("World When") dan episode satu peristiwa jangkar lain **bukan survei dunia**: judul menjual keluasan dunia, tetapi yang menahan penonton adalah **satu pertanyaan sebab-akibat** yang hidup dari pembuka sampai penutup — bentuk kanoniknya: *berapa harga kemenangan/peristiwa itu bagi pembuatnya, dan siapa yang datang berikutnya?* (pilot 1204 v3.5: pertanyaan ditanam tepat sesudah peristiwa jangkar, dijawab paruh kedua; jembatan menandai peralihan harga → berikutnya).
+Teks penuh yang mengikat: **`references/atlas-chronicles.md` bagian C**. Perubahan konsep hanya dari Skipper. Intinya:
 
-- **Risiko katalog (kegagalan kanonik):** paruh kedua berubah menjadi daftar "apa yang terjadi di tempat lain" tanpa pertanyaan terbuka — penonton yang datang untuk peristiwa jangkar tidak punya alasan menunggu. Pertanyaan terbuka wajib masih hidup **melewati titik tengah** episode; tirai fase/bab adalah penunjuk arah, bukan pengganti tensi ("POST FALL" bisa terbaca izin pergi).
-- **Jendela dunia sejajar hanya bila menyentuh tulang punggung atau ironi benang.** Event sejaman yang tidak menyentuh sebab, harga, berikutnya, atau benang lintas jendela dipotong dari narasi (boleh tetap entri timeline tanpa narasi) — kekayaan tahun bukan alasan masuk. Uji sementara-itu (map-timeline §3.4) tetap berlaku; jendela yang lolos uji itu tetapi tidak menyentuh tulang punggung tetap gugur di sini.
-- **Tahun jangkar disaring kekuatan pertanyaan harga/berikutnya**, bukan kekayaan event-nya: tahun tanpa harga yang terasa dan tanpa "siapa berikutnya" yang jelas tidak jadi episode, sepadat apa pun direktorinya.
-- **Cek klaim rawan bantah penonton:** klaim ringkas yang mudah dibantah dari naskah sendiri (mis. "semua berubah dalam satu tahun" padahal naskah menaruh beat di 1202/1206; "orang-orang yang tak pernah bertemu" padahal dua di antaranya berunding) diperbaiki sebelum kunci — penonton sejarah menangkapnya dan komentar bantahan merusak kepercayaan. FAIL di §7.1 kelas fakta.
-- **Klimaks diumumkan ≠ dirasakan:** narator tidak memberi tahu penonton bahwa ini klimaks ("Now, 1206 — the climax" dibuang di v3.5); bobot klimaks dibangun dari pertanyaan yang dijawab, bukan label.
+1. Episode = **kondisi dunia pada satu potongan linimasa**. Peristiwa judul adalah penanda waktu, bukan pusat.
+2. **Family utuh** pre–event–post: siapa, kenapa penting, apa efeknya, dan **ironi yang bisa diucapkan satu kalimat**. Tidak bisa → belum layak masuk.
+3. **Signifikansi:** yang mengubah keputusan, takhta, atau nasib family lain, **atau mengubah hidup orang banyak (S3(c), dipertahankan keputusan Skipper 2026-12-14)** dengan akibat yang menyambung ke family/kondisi dunia. Bencana atau biografi sekadar setahun tanpa akibat/sambungan = buang.
+4. Pendalaman mencakup perang, perjalanan, pernikahan, dan diplomasi, sesuai penggerak family.
+5. **Blok per babak**, maks 3 kunjungan per family (tulang babak 4, dinyatakan). Baris pertama blok = jembatan kontras. Kronologi boleh longgar bila dijaga label tahun dan penanda mundur.
+6. **Prolog** membuka dengan kekacauan dunia, lalu satu ironi terang untuk tiap family, ringkas, tanpa membocorkan hasil (`references/atlas-chronicles.md` §A). **Penutup** keras, tanpa baris VO sesudah pukulan terakhir.
+7. Adegan orang biasa: satu orang/tempat, satu tindakan, satu benda, lalu berhenti.
+8. **Pace 110–120 kata/menit termasuk jeda**; napas 2,5 dtk, jeda pindah blok 1,2 dtk, lima hening besar 4 dtk. Durasi boleh naik karena napas/isi, tercatat; tidak pernah karena padding.
+9. Skor diukur dari parameter konsep, bukan kelengkapan daftar. Look-ahead hanya penutup family.
+10. **Pola bahasa Skipper mengikat:** prolog *Imagine* + satu wilayah satu ironi, jembatan lewat hal yang sudah dikenal, nama bersama peran/asal/hubungan, keterangan eksplisit (armada/pasukan disebut asal + muatannya), niat → tindakan → akibat, casus belli berurutan, kata sehari-hari 1–2 kalimat per baris, detail tapi jangan bertele-tele. Teks penuh: `references/atlas-chronicles.md` §F butir 1–18.
 
 Rincian struktur per mode (bab, contoh peta beat, rewind, cliff): `references/mode-tutur.md`.
+
+### 5.4 Kedalaman sejak kerangka (menggantikan pendalaman belakangan v2.8.0)
+
+Teks penuh: **`references/atlas-chronicles.md` bagian D**. Gerbangnya tidak berubah; tempatnya pindah dari naskah jadi ke kerangka dan kartu.
+
+1. Prolog dan **tiap blok** diaudit; blok kuat dibiarkan beralasan, blok tipis diperdalam.
+2. Kartu *utama* dan *cadangan* (dulu Paket A/B) dipisah sebelum prosa.
+3. Tiga syarat sekaligus: signifikansi (keputusan/takhta/nasib family lain atau hidup orang banyak S3(c) yang menyambung), ironi satu kalimat, menyambung.
+4. **F-5** ke kronik yang dibuka + dua sumber independen; situs turunan Wikipedia bukan sumber. **Tidak ada kartu LOLOS, tidak ada baris.**
+5. Tiap baris baru, dipindah, dipecah, atau dibuang dibaca bersama **dua baris sebelum dan sesudahnya**; cek juga posisi terakhir tokoh.
+6. **Napas:** tidak ada rentang VO >140 dtk tanpa [NAPAS]; tiap 5 baris sisipan menambah ≥1 [NAPAS].
+7. Urutan blok, prolog terkunci, dan penutup tidak dibuka tanpa keputusan Skipper.
 
 ## 6. Penulisan baris
 
@@ -353,12 +313,16 @@ Baris membawa catatan sutradara dengan kosakata tetap: `emosi-batin · suasana �
 Format: `[jenis=…; kala=…; kait=…; putar=ya; rekon=…; jelaskan=ya; jeda=…]`.
 `jenis`: ADEGAN · EKSPOSISI · ATRIBUSI · KUTIPAN · JEMBATAN · DISCLAIMER; `kala`: PRESEN · LAMPAU · NETRAL; `kait`: CLIFF · PERTANYAAN · — (DOKUMENTER: kait ulang `PERTANYAAN` minimal tiap ±90 dtk waktu ucap [T], boleh di tengah bab (perbaikan C2/A1-A3, 2026-12-03)); `putar`: ya pada baris yang memutar balik sesudah cold open atau sesudah pembuka lompat-maju H-7; `rekon`: LINGKUNGAN · TINDAKAN (lapis 1–2, tak bersumber) · BATIN-SENDIRI (lapis 3, bersumber) — hanya DRAMATIS, dan hanya untuk detail yang **bukan** fakta bersumber (fakta bersumber tidak diberi `rekon`); `jelaskan`: ya (baris yang menjelaskan mekanisme/sebab); `jeda`: detik sesudah baris. Tag dihitung `scripts/naskah_cek.py ukur`. Tag adalah penilaian penulis dan bisa ditinjau user; metrik bebas-tag (atribusi, sensorik, tumpang-tindih 5-gram, jumlah baris D) dilaporkan berdampingan agar tag tidak menjadi satu-satunya bukti. **Ukur pertanyaan dari teks, bukan dari tag (H-2, ditanam 2026-12-05 dari review pola Peraliya):** tag `kait=PERTANYAAN` hanya sah bila baris itu sendiri memuat kalimat tanya, atau baris sisipan yang menempel padanya memuatnya; tag PERTANYAAN tanpa teks tanya dalam baris yang sama = temuan lint. `jarak_loop_maks` dilaporkan dalam dua angka — berbasis tag dan berbasis teks terucap; angka yang mengikat gerbang §7.1 adalah yang berbasis teks.
 
+### 6.7 Baris baru wajib dibaca bersama baris sesudahnya (ditanam 2026-12-12, review Opus naskah v3.6)
+
+Setiap baris yang **baru, dipindah, atau dipotong** wajib dibaca bersama baris sebelum **dan sesudahnya** sebelum rekam — jangan menilai baris sendiri-sendiri. Periksa rujukan yang menggantung ke baris tetangga: kata ganti ("he", "it"), penunjuk waktu ("that year", "in June", "one year"), "still", dan "another" — tahun/nama terakhir yang disebut baris baru adalah yang akan ditangkap rujukan baris sesudahnya. Pola ini berulang empat kali di v3.6 (V045a→V046 "He died" terdengar Philip; V070→V071 "That year" terdengar 1177; V134a→V135 "One year" kabur; V186→V186a "In June" tanpa tahun). Uji dengar konteks (baris sebelum + baru + sesudah disambung) adalah bukti gerbangnya sebelum baris baru dinyatakan lolos.
+
 ## 7. Gerbang kualitas
 
 ### 7.1 Daftar cek (semua lolos, hasil dicatat di akhir dokumen)
 
 - [ ] **Header lengkap** (§1.4): jenis, mode, register, bahasa, format, diksi, hook, narator.
-- [ ] **Audit fakta per baris**: tiap baris FAKTA menunjuk ID lembar fakta; 0 fakta di luar lembar; SATU SUMBER berjarak (dihitung sebagai n dari m baris berjarak, dari cek script-analyzer lapis (6) — F-3, ditanam 2026-12-05); tak ada klaim totalitas/negasi di luar lembar. **Kesetiaan parafrase (F-2, ditanam 2026-12-05 dari review pola Peraliya)** — audit per baris memeriksa empat hal: (a) cakupan ID; (b) RUJUKAN — kata ganti dan frasa penunjuk menunjuk objek yang sama dengan fakta sumbernya; (c) CAKUPAN — tempat, kuantifier, dan syarat di baris tidak lebih luas dari fakta sumbernya; (d) PENANDA — penanda perkiraan/turunan pada fakta ("±", "sekitar", "perkiraan", turunan aritmetika) tidak gugur di baris, dan angka turunan tidak ditulis sebagai angka terukur. **Kekuatan atribusi (F-1)**: label atribusi di teks tidak melebihi tingkat/status sumbernya di lembar fakta (§6.3). **Presisi tanggal (F-4)**: tiap tanggal berpresisi hari menunjuk entri `direktori#`/`lf:` dengan hari yang sama; 0 tanggal bersumber `naskah:`/`warisan:`. FIKSI: tiap baris konsisten dengan story bible; FIKSI-BERBASIS-NYATA: cek anonimisasi + disclaimer ada.
+- [ ] **Audit fakta per baris**: tiap baris FAKTA menunjuk ID lembar fakta; 0 fakta di luar lembar; SATU SUMBER berjarak (dihitung sebagai n dari m baris berjarak, dari cek script-analyzer lapis (6) — F-3, ditanam 2026-12-05); tak ada klaim totalitas/negasi di luar lembar. **Kesetiaan parafrase (F-2, ditanam 2026-12-05 dari review pola Peraliya)** — audit per baris memeriksa empat hal: (a) cakupan ID; (b) RUJUKAN — kata ganti dan frasa penunjuk menunjuk objek yang sama dengan fakta sumbernya; (c) CAKUPAN — tempat, kuantifier, dan syarat di baris tidak lebih luas dari fakta sumbernya; (d) PENANDA — penanda perkiraan/turunan pada fakta ("±", "sekitar", "perkiraan", turunan aritmetika) tidak gugur di baris, dan angka turunan tidak ditulis sebagai angka terukur. **Kekuatan atribusi (F-1)**: label atribusi di teks tidak melebihi tingkat/status sumbernya di lembar fakta (§6.3). **Siapa-melakukan-apa (F-5)**: adegan tokoh/pertempuran/diplomasi dicocokkan subjek–tindakan–objek–urutan ke kronik/sumber asli; 0 arah tindakan hanya dari ringkasan, 0 subjek-objek tertukar, 0 tindakan kolektif dipersempit tanpa dasar. **Presisi tanggal (F-4)**: tiap tanggal berpresisi hari menunjuk entri `direktori#`/`lf:` dengan hari yang sama; 0 tanggal bersumber `naskah:`/`warisan:`. FIKSI: tiap baris konsisten dengan story bible; FIKSI-BERBASIS-NYATA: cek anonimisasi + disclaimer ada.
 - [ ] **Hook** memenuhi §4 untuk modenya; 3 pembuka ditulis; janji hook dibayar di akhir; **uji pembeda H-1** lolos (faktor pembeda hadir di 15 dtk pertama); **apa–di mana–kapan H-3** lengkap di 30 dtk pertama (atau penahanan satu unsur tertanda di peta beat); DOKUMENTER: ≥1 **pertanyaan terucap H-2** di pembuka dan `jarak_loop_maks` berbasis teks ≤ ±90 dtk [T]; **nol baris meta H-4** di 3 baris pertama.
 - [ ] **Pembuka (H-5/H-6/H-7)**: tokoh pembawa dinamai ≤60 dtk (panjang/episode: semua ≤180 dtk) sambil memegang tindakan; tiap segmen 60–90 dtk dalam 180 dtk pertama punya baris taruhan (kolom `Taruhan segmen` terisi) dan batas prosedural §4.5 dipenuhi; bila lompat-maju dipakai, syarat (a)–(e) dan uji klimaks H-7 lolos.
 - [ ] **Premis adegan (H-8)**: peta struktur memuat kolom `Premis` (ID baris pertama tiap pergantian + P1/P2/P3/P4 + pengecualian E1–E4 yang dipakai). Tiap baris pertama adegan memuat tempat + waktu + subjek bernama; 0 nama yang menunggu baris kedua.
@@ -377,6 +341,9 @@ Format: `[jenis=…; kala=…; kait=…; putar=ya; rekon=…; jelaskan=ya; jeda=
 - [ ] **Nuansa terisi** untuk baris puncak; 0 kalimat menamai emosi sebagai kesimpulan.
 - [ ] **Etika/kebijakan** (§8): label AI/rekonstruksi/fiksi/disclaimer ada; 0 detail grafis; 0 pembacaan verbatim.
 - [ ] **Naskah bersih TTS** ada, identik dengan kolom narasi, tanpa arahan panggung; daftar pelafalan terpisah.
+- [ ] **Atlas Chronicles / map-timeline (§5.3)**: tabel kerangka terisi penuh dan disetujui; 0 family yatim; tiap event lolos signifikansi §5.3 butir 3 (termasuk S3(c) yang menyambung); maks 3 kunjungan (tulang babak 4, dinyatakan); tiap blok dibuka jembatan kontras; prolog tidak membocorkan hasil dan janjinya dibayar; tidak ada baris sesudah pukulan terakhir; pace 110–120 termasuk jeda, lima hening besar; 0 what-if; kenaikan durasi beralasan dan tercatat.
+- [ ] **Kedalaman dan mesin (§5.4, §10.2)**: `naskah_stage.py sumber` GAGAL 0; `cek` GAGAL 0 (revisi: dengan `--lama`) dan tiap BACA dijawab; baris berubah dibaca bersama dua tetangga di tiap sisi.
+- [ ] **Review (§7.5)**: satu review penuh + review diff dengan 0 WAJIB tersisa; sesudah kunci, `sinkron` GAGAL 0 sebelum rakit.
 - [ ] **Clip-On** (bila terpasang, §1.5): nama + mode + kelas bukti tercatat di header; target angka kelas TERUKUR/CAMPURAN dibandingkan di `## Hasil gerbang` dengan deviasi beralasan; 0 target angka berasal dari clip-on kelas KESAN; 0 fakta/mode/register diubah oleh clip-on.
 
 ### 7.2 Humanize dan lint
@@ -389,6 +356,17 @@ python3 scripts/naskah_cek.py ukur naskah-<slug>.md --bahasa id|en --tempo <temp
 python3 scripts/naskah_cek.py kontras naskah-A.md naskah-B.md --bahasa id
 ```
 
+**Lint pembuka klise (disetujui Skipper 2026-12-15; gagasan daftar
+Grow With Kaz, ditulis ulang).** Baris pembuka yang memakai formula
+klise ditandai lint untuk keputusan manusia: EN "In today's video",
+"Have you ever wondered", "What if I told you", "Welcome back to the
+channel", "Before we begin"; ID "Di video kali ini", "Pernahkah kamu
+bertanya-tanya", "Bagaimana jika kukatakan", "Selamat datang kembali",
+"Sebelum kita mulai". Pembuka wajib memenuhi doktrin hook §4 (taruhan/
+pertanyaan spesifik peristiwa), bukan formula kanal. Kategori ini
+dicatat sebagai aturan lint; penegakan di `naskah_cek.py` menyusul saat
+skrip diperluas — sampai itu ada, diperiksa manual di gerbang §7.1.
+
 Daftar kata ID dan EN ada di skrip (`--tampilkan-daftar`) dan dirangkum di `references/profil-register.md`. Kata penilaian, klaim totalitas ("selalu", "semua", "satu-satunya", "pertama kali"; EN: "always", "never", "everyone", "first ever") wajib cocok dengan lembar fakta; "rumah sakit" tidak lagi ditandai "sakit".
 
 ### 7.3 Uji kontras mode (bila ada dua versi atas fakta yang sama, atau untuk memeriksa satu naskah)
@@ -398,6 +376,17 @@ Metrik terukur, pita, dan ambang kontras ada di `references/mode-tutur.md` §4 (
 ### 7.4 Gerbang persetujuan user (kunci terakhir)
 
 Tunjukkan: naskah + header + tabel setup→payoff + audit fakta + hasil lint + hasil ukur/kontras + label etika. Status **TERKUNCI** hanya dengan persetujuan yang jelas. Verdict user mengalahkan metrik. **Maks 2 ronde revisi** per gerbang; sesudahnya beri pilihan (sederhanakan, potong, ubah rute), bukan ronde ketiga diam-diam. Sesi tanpa user: berhenti sebelum gerbang ini, status **BELUM**, laporkan butir yang menggantung.
+
+### 7.5 Review, kunci, sinkron
+
+Berlaku untuk naskah stage; rincian di `references/atlas-chronicles.md` bagian E, brief siap salin di `references/atlas-templat.md` §4–§5.
+
+1. **Cek mesin dulu.** Naskah dengan GAGAL >0 tidak dikirim ke reviewer.
+2. **Review penuh satu kali.** Skor per aspek §5.3, lalu WAJIB dan SARAN terpisah. Reviewer membuka sumber baris berisiko dan tidak mengubah naskah.
+3. **Tambal semua WAJIB dalam satu versi baru**; versi lama tidak ditimpa. Rumusan reviewer adalah draf: cek kartunya dan dua baris tetangganya.
+4. **Putaran berikutnya hanya paket diff** (`naskah_stage.py paket`). Ulangi sampai **0 WAJIB**: nol fakta salah, nol urutan rusak, napas lolos. Skor dan SARAN tidak memicu putaran; gerbang juga tidak lolos hanya karena putarannya habis.
+5. **Uji baca keras teks**, lalu **kunci oleh Skipper** (§7.4). Uji teks bukan pengganti telinga Skipper atau uji lafal suara.
+6. **Sinkron shot plan dan subtitle satu kali, dari teks terkunci**, lalu cue dibuat ulang dari VO terukur sebelum rakit. Gerbang: `naskah_stage.py sinkron` GAGAL 0. VO direkam hanya dari teks terkunci.
 
 ## 8. Etika dan kebijakan (ringkas; rincian di `references/etika-kebijakan.md`)
 
@@ -418,6 +407,10 @@ Keluaran (§10) menjadi masukan: **clipper-ultimate** (jalur K9 video panjang me
 
 ## 10. Format keluaran: `naskah-<slug>.md`
 
+Dua bentuk sah. Jangan dicampur.
+
+### 10.1 Format tabel (semua naskah lain)
+
 Susunan berkas (urutan dan judul bagian). Contoh lengkap yang lolos gerbang dan terbaca konverter clipper: **`examples/naskah-lentera-terakhir.md`** (fiksi murni, 13 baris, jeda tertulis 4,0 dtk).
 
 1. **Header** (§1.4) + status.
@@ -428,7 +421,7 @@ Susunan berkas (urutan dan judul bagian). Contoh lengkap yang lolos gerbang dan 
 |---|---|---|---|---|---|---|---|
 | S01 | 1 | "Dua puluh jam sesudah langit…" | [jenis=ADEGAN; kala=PRESEN; kait=—; jeda=1] dominan: tenang-berat | foto arsip dermaga, zoom pelan | F1 | 9 | 3,9 |
 
-   ID narasi `S<nnn>`, dialog `D<nnn>`. Versi naskah berikutnya boleh memakai awalan versi `V<nnn>` (urutan baru) atau `N<nn>` (baris tambahan), dengan sufiks huruf untuk sisipan (`V015a`). Pola tunggal: `^[SDNV]\d{2,3}[a-z]?$`. Skema ID dicatat di header (baris `Skema ID:`), dan tabel padanan ID lama → baru dicatat di `## Hasil gerbang`. Satu ID tidak pernah dipakai untuk dua baris berbeda dalam satu versi; ID dipakai semua tahap hilir. **Bentuk tetap tabel §10:** naskah berbentuk daftar (`- **V001** …`) tanpa `## Tabel baris` dan `## Naskah bersih untuk TTS` = format salah (alat membacanya 0 baris, §3.1a). **Alat sudah mengikuti (2026-12-10):** `ID_RE` + regex naskah bersih `naskah_cek.py:22/:130`, `BOCOR_KODE` `:68` (+ N/V/sufiks), dan `ID_BARIS` `produksi-vo/scripts/vo_manifest.py:34` memakai pola di atas. `Est. dtk = kata ÷ tempo` (tempo dalam kata/dtk; contoh: 9 ÷ 2,3 = 3,9) (jeda tertulis dan napas antar bab ±1,5 dtk dihitung terpisah di kaki tabel: total kata, total dtk, +jeda, deviasi dari target). Niat visual wajib untuk dokumenter/faceless; untuk FIKSI boleh ringkas. **Tag opsional di awal sel Niat visual** (perbaikan C4/A6, 2026-12-03; usulan SF-6): `[beat=LOKASI|PERJALANAN|DATA|RANGKAIAN|ADEGAN|TOKOH|DOKUMEN; bunyi=<peristiwa bunyi konkret atau —>] <deskripsi>`. `bunyi=` dibaca pencipta-bgm-sfx sebagai kandidat cue, sehingga peristiwa bunyi naskah tidak hilang. `beat=` adalah usulan jenis beat untuk story-and-shots, sedangkan planner tetap yang memutuskan. Nama kolom tidak berubah, jadi konverter tidak terdampak.
+   ID narasi `S<nnn>`, dialog `D<nnn>`. Versi naskah berikutnya boleh memakai awalan versi `V<nnn>` (urutan baru) atau `N<nn>` (baris tambahan), dengan sufiks huruf untuk sisipan (`V015a`). Pola tunggal: `^[SDNV]\d{2,3}[a-z]?$`. Skema ID dicatat di header (baris `Skema ID:`), dan tabel padanan ID lama → baru dicatat di `## Hasil gerbang`. Satu ID tidak pernah dipakai untuk dua baris berbeda dalam satu versi; ID dipakai semua tahap hilir. **Bentuk tetap tabel §10:** naskah berbentuk daftar (`- **V001** …`) tanpa `## Tabel baris` dan `## Naskah bersih untuk TTS` = format salah untuk bentuk tabel (alat membacanya 0 baris, §3.1a); naskah blok memakai §10.2. **Alat sudah mengikuti (2026-12-10):** `ID_RE` + regex naskah bersih `naskah_cek.py:22/:130`, `BOCOR_KODE` `:68` (+ N/V/sufiks), dan `ID_BARIS` `produksi-vo/scripts/vo_manifest.py:34` memakai pola di atas. `Est. dtk = kata ÷ tempo` (tempo dalam kata/dtk; contoh: 9 ÷ 2,3 = 3,9) (jeda tertulis dan napas antar bab ±1,5 dtk dihitung terpisah di kaki tabel: total kata, total dtk, +jeda, deviasi dari target). Niat visual wajib untuk dokumenter/faceless; untuk FIKSI boleh ringkas. **Tag opsional di awal sel Niat visual** (perbaikan C4/A6, 2026-12-03; usulan SF-6): `[beat=LOKASI|PERJALANAN|DATA|RANGKAIAN|ADEGAN|TOKOH|DOKUMEN; bunyi=<peristiwa bunyi konkret atau —>] <deskripsi>`. `bunyi=` dibaca pencipta-bgm-sfx sebagai kandidat cue, sehingga peristiwa bunyi naskah tidak hilang. `beat=` adalah usulan jenis beat untuk story-and-shots, sedangkan planner tetap yang memutuskan. Nama kolom tidak berubah, jadi konverter tidak terdampak.
 4. `## Tabel setup → payoff`; `## Tabel momen dialog` (bila berdialog; `references/dialog-subtitle-kartu.md`).
 5. **`## Naskah bersih untuk TTS`** — **wajib**, satu baris per ID, format `S01 | teks persis kolom narasi`. Tanpa arahan panggung, tanpa `[HENING]`, tanpa tanda kurung penonton; judul bab sebagai baris `### Bab n` (diabaikan pembaca ID). Jeda hidup di tag `jeda=` pada tabel. Teks **identik** dengan kolom narasi.
 6. `## Daftar pelafalan` — terpisah: nama, angka, istilah asing, singkatan → ejaan-ucap + bahasa asal (hanya untuk input TTS; naskah dan subtitle tetap ejaan benar).
@@ -439,6 +432,18 @@ Susunan berkas (urutan dan judul bagian). Contoh lengkap yang lolos gerbang dan 
 **Kartu cocok dengan gambarnya (V-1, ditanam 2026-12-10 dari keputusan #9 SH010).** Teks kartu, panel, atau label layar wajib cocok dengan apa yang terlihat di gambar (still/panel) yang tampil bersamanya — fakta yang benar saja tidak cukup. Tiap tempat, tokoh, atau benda yang disebut kartu harus (a) terlihat di still itu, atau (b) terlihat di peta pada frame yang sama (marker, wash, jejak) DAN klausanya membawa penanda tempat eksplisit yang memindahkan mata penonton ("far to the east, …" — aturan "kartu dua tempat" map-timeline). Bila tidak cocok, ubah kartu ATAU still sebelum gerbang lolos; ketidakcocokan tidak diterima dengan catatan. **Pemeriksa:** gerbang otomatis `audit_teks_layar` (map-collage-events: fakta, sumber baris, hash) DITAMBAH **mata** — agen atau manusia membuka frame bukti tiap shot berkartu dan mencatat cocok/tidak per klausa. `audit_teks_layar` lolos tanpa cek mata = belum lolos. Untuk map-timeline, teks panel dimiliki story-and-shots (§3.1a); naskah ikut bertanggung jawab lewat Niat visual: baris yang menyebut dua tempat menulis tempat mana yang harus terlihat di gambar dan mana di peta. FAIL bila tidak cocok. **Kasus kanonik:** SH010 — kartu "Liber Abaci carried Arab numerals into Europe; one chief united the steppe." di atas still yang hanya menampilkan Pisa; fakta lolos audit, visual tidak cocok; diperbaiki menjadi "…; far to the east, one chief united the steppe."
 
 8. `## Hasil gerbang` — tanggal, cek §7.1, metrik `ukur`, deviasi beralasan, 2 varian hook tak terpilih, status.
+
+### 10.2 Format stage (Atlas Chronicles)
+
+Templat persis: `references/atlas-templat.md` §3. `## PROLOG`, `## BABAK …`, `### Blok n — …`, lalu `- **KODE** [TAHUN: …] — teks VO` (**penanda tahun layar wajib tiap baris VO prolog + semua blok**, tampil subtitle/timeline, bukan VO/TTS/subtitle; rincian + gerbang hitung di `references/atlas-chronicles.md` §F butir 9) dan penanda `[NAPAS]`, `[NAPAS — hening besar …]`, `[TIRAI]`, `[ADEGAN BESAR n/12 — …]`, `[Layar gelap …]`. Badan berhenti di `## Lampiran`. Sumber hidup di berkas kartu, riwayat di berkas catatan versi, dan Lampiran A dicetak skrip. Pola judul J-1 dan kecocokan kartu V-1 (§10.1 butir 7) tetap berlaku.
+
+```
+python3 -I scripts/naskah_stage.py cek naskah.md [--lama lama.md] [--bahasa en|id]   # GAGAL 0 sebelum review
+python3 -I scripts/naskah_stage.py sumber naskah.md kartu.md                         # tiap baris punya kartu LOLOS
+python3 -I scripts/naskah_stage.py tokoh | lampiran naskah.md
+python3 -I scripts/naskah_stage.py paket baru.md lama.md                             # isi review diff
+python3 -I scripts/naskah_stage.py sinkron naskah.md shot_plan.json                  # sesudah kunci
+```
 
 ## 11. Yang dilarang
 
@@ -460,6 +465,19 @@ Susunan berkas (urutan dan judul bagian). Contoh lengkap yang lolos gerbang dan 
 16. Mengisi atau menaikkan durasi target sesudah draf tanpa persetujuan tercatat; meloloskan draf >+20% di atas target (§3.4).
 17. Judul berpola terlarang J-1; kartu yang tidak cocok dengan gambarnya (V-1); tanggal berpresisi hari yang bersumber `naskah:`/`warisan:` (F-4).
 18. Pergantian keluarga atau adegan yang baris pertamanya tanpa tempat, waktu, atau subjek bernama (H-8); nama tokoh yang ditunda ke baris kedua; "Meanwhile" untuk peristiwa yang tidak bersamaan; lompatan mundur tanpa penanda mundur terucap.
+19. Atlas/map-timeline: menambah family, jendela, orang biasa, atau bencana demi skor/durasi; family yatim; peristiwa judul menjadi pusat; what-if atau look-ahead selain penutup family (§5.3).
+20. Menilai atau menaikkan skor dengan kelengkapan daftar periksa, bukan sambungan, signifikansi, dan ironi (§5.3).
+21. Kunjungan family ke-4 tanpa dinyatakan tulang babak; prolog yang membocorkan hasil; baris sesudah pukulan penutup; kronologi longgar tanpa label tahun/penanda mundur (§5.3).
+22. Mereduksi family menjadi perang padahal penggeraknya perjalanan, pernikahan, atau diplomasi; memadatkan napas demi menit; menaikkan durasi tanpa alasan tercatat (§5.3).
+23. Menulis adegan tokoh/pertempuran/diplomasi tanpa mencocokkan siapa melakukan apa, kepada siapa, dan urutannya ke kronik/sumber asli (F-5); mempersempit tindakan kolektif jadi satu tokoh tanpa dasar.
+24. Menyisipkan atau mengubah baris tanpa membaca dua baris sebelum dan sesudahnya (§5.4 butir 5).
+25. Menghitung situs turunan Wikipedia sebagai sumber kedua; sumber kedua wajib teks/buku lain yang dibuka, dengan URL/halaman.
+26. Mengunci tanpa audit tiap blok, atau memperdalam blok yang sudah kuat demi keseragaman (§5.4 butir 1).
+27. Menaikkan kartu cadangan yang signifikansinya rendah, sumbernya belum tertutup, atau ironinya tak bisa satu kalimat (§5.4 butir 2–3).
+28. Menambah baris tanpa napas sebanding, atau memadatkan jeda demi menahan durasi (§5.4 butir 6).
+29. Mengunci sebelum reviewer menyatakan 0 WAJIB, atau menimpa versi lama saat menambal (§7.5).
+30. Merekam dari teks yang belum terkunci, atau merakit dengan shot plan/subtitle yang tidak identik dengan naskah terkunci (§7.5 butir 6).
+31. Menulis prosa Atlas sebelum kerangka disetujui, atau menulis baris dulu dan mencari sumbernya belakangan (§5.4).
 
 ## Audit monetisasi 1204 (2026-12-17) — naskah
 
