@@ -1085,7 +1085,18 @@ sebelum hal-hal itu diperiksa.
   menggantikan gerbang lama "kunci naskah 1258 sesudah retensi pilot
   terbaca" di §-§ sebelumnya. Retensi/views episode 1 tetap dipantau
   terhadap ambang pilot 20.833 views/video sebagai data, bukan gerbang.
-  Kunci naskah Baghdad tetap vonis Skipper.
+- **Naskah Baghdad TERKUNCI v1.0 pada 2026-12-21 15:47 WIB** atas
+  vonis Skipper ("Itu kunci tidak apa"), sesudah perbaikan naskah,
+  konsultasi Code Sonnet, dan tiga putaran review Opus (cek singkat
+  terakhir menilai siap kunci). File:
+  `naskah-draft-revisi-1258-baghdad-20261221.md` di your_files,
+  423 baris VO termasuk prolog, epilog, dan baris jeda napas
+  (±7.566 kata, perkiraan ±63–68 menit VO). Kata terkunci tidak
+  diubah tanpa izin Skipper. Quote layar yang belum terverifikasi
+  (Sa'di, Alan Qo'a, Ibn al-Athir) tetap JANGAN TAMPILKAN sampai
+  terjemahan/edisi terverifikasi dibuka; hanya quote Juwayni yang
+  sudah terverifikasi kata per kata. Tahap berikutnya shot plan +
+  VO; render belum dimulai.
 - Keputusan episode 2+ hari ini, rumahnya di skill masing-masing:
   panel still lebih banyak + panel war boleh <440; jeda napas
   summary+transisi+hening; ring encircled pengepungan; onset VO
