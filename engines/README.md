@@ -18,6 +18,15 @@ war `review-image/map-regen-1204-v18-hybrid/` (branch aktif sejak
 `map-timeline`, `atlas-chronicle-engine`; keputusan di
 `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md`.
 
+## Legacy / arsip di dalam folder episode (jangan dipakai produksi baru)
+
+- `atlas-chronicle-1204/tirai-fase/` — **legacy/arsip**: skrip tirai
+  babak lama, sudah dibatalkan (babak tanpa kartu/tulisan di layar,
+  2026-12-21). Folder dipertahankan sebagai riwayat ep1; jangan
+  dihapus tanpa perintah Skipper, jangan dipakai untuk episode baru.
+- `atlas-chronicle-1258/` — scaffold episode 2 (24 config gate fail,
+  data kosong, naskah Baghdad belum terkunci).
+
 ## Riwayat
 
 Renderer/builder/gate lama 10–17 Des 2026 (`segmen-*`, `uji-*`,

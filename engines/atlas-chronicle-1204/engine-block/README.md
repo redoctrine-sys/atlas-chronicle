@@ -1,6 +1,6 @@
 # engine-block — config-driven block renderer (Atlas Chronicle 1204)
 
-Refactor of `../perakitan-akhir/render_blok01_v5_20261215.py`. Logic in `block_engine.py`; everything episode/block-specific is data:
+Renderer blok config-driven episode 1204 (riwayat refactor di `docs/arsip/`). Logic in `block_engine.py`; everything episode/block-specific is data:
 * `configs/blokNN.json` — block number, snapshot year, style (polity colours, short names, vasals, cities, hash palette), rail texts, cinematography limits, fixes.
 * `../data-shot/blokNN.json` — per-shot data (cam, act/grey polities, pins, shields, routes, hatch, card, legend, still caption). Blocks 2-21 + prolog written by Muse; `blok01.json` exported from the v5 `SHOTS`.
 
@@ -38,29 +38,23 @@ Status: implemented — landscape sketch layer (`landscape.py`, `landscape_sketc
 * Legend (`fixes.legend_in_rail`): drawn in the right rail below the timeline entries (history cut to `legend.rail_history_max` 6 while a legend shows), above the active slot; never over a still.
 * Known gap: baked place/polity names of the region map (from the regional renderer) are not in the event boxes, so a still can cover or cut one (e.g. GENOA/ARLES in B1-03/B1-09 sample). Fix planned: export label boxes from the regional renderer and add them as obstacles.
 
-## Decisions (Ridho 2026-12-16) — sebagian DIGANTIKAN
+## Decisions yang masih berlaku (penunjuk aturan hidup)
 
-> Aturan fullscreen/selingan dan pohon di bawah adalah keadaan 2026-12-16.
-> Yang berlaku sekarang: selingan fullscreen 3–4 dtk (21 antarblok + 16 shot
-> statis ep1; ep2+ boleh di war beraksi maks 3 dtk) dan aturan pohon
-> 2026-12-19 di atas — lihat skill `story-and-shots` §pohon produksi dan
-> `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md`. Bila bertentangan, dokumen itu menang.
-* Region: no terrain symbols. Tactical + war: symbols (v18 modules). World: locked v4.
-* Fullscreen: 6-10 s per scene (overrides 8-16 s in visual rules 3.3); max 12/episode, 0 in prolog, max 1/block, none in two consecutive blocks, ~3/act, grows from the pin in 0.8 s and returns to the pin/map, rail + subtitle stay visible; quota spent -> still panel. Still panel duration stays 8-16 s. Config `cinematography.fullscreen` (+ gate in QA).
-* Fullscreen has two kinds (Ridho 2026-12-16): (1) **major event**, quota 12/episode (max 1/block, 0 prolog, not in consecutive blocks); (2) **phase break** (pause between phases / year-period change), counted SEPARATELY, not in the 12, also 6-10 s. Act curtains (max 4, 4 s) remain a third, separate item. QA gate must count the kinds separately. Phase-break count is unlimited (Ridho); position set by the shot plan at the boundaries between year ranges.
-* Fullscreen/still vs war map (Ridho 2026-12-16): (1) no fullscreen and no still while a war map runs, from first stage to contact; (2) a battle shown on the war map gets fullscreen only for its consequence (city falls, sack, casualties) after contact ends, never for the battle itself; (3) major event without war map: fullscreen on its peak row; (4) phase breaks only at block/period boundaries, never inside a war sequence. Config `cinematography.fullscreen.war_rules` + `cinematography.gates` (QA gates specified, built with the war level).
-* Region wash alpha: 0.20 inactive / 0.55 active (v17/v18), replaces 0.10/0.45 of the brief. Config `style.region.wash_alpha`.
-* Level use (Ridho): world = block opener or jump > 2500 km; region = base, first row of each block always region; tactical = >= 2 named places within ~800 km; war = sourced battle with 3 stages (start, contact, end). Camera: pan <= 10 % screen width/s, 1-1.5 big moves/min, camera still 1.5 s before labels.
-* Compass (Ridho: used): drawn top-right of the map area (config `compass`, fix `compass`), reserved as obstacle for still slots (right-top slot therefore unused unless shrunk clear of it).
-* Rail/legend (Ridho approved): legend in the right rail under the timeline list; rail moves up; when full the topmost entry hides.
-* Locked references (Ridho 2026-12-16, final): region + tactical = review-image/map-regen-1204-v17/ (region_1204.jpg, tactical_1204.jpg); war = review-image/map-regen-1204-v18-hybrid/war_hybrid_still.png; legend in the rail under the timeline. (A brief v16 choice was cancelled.)
+Aturan fullscreen/selingan, pohon/landscape, wash, level, kompas, dan
+rail/legenda satu rumah di skill `story-and-shots` (§pohon produksi +
+§aturan still episode 2+), `map-timeline` §0/§4, dan
+`docs/KEPUTUSAN-DAN-PERTIMBANGAN.md` — README ini tidak menyalinnya.
+Ringkas keadaan kini: selingan fullscreen 3–4 dtk (antarblok + shot
+statis ≥12 dtk; ep1 total 37, ep2+ war beraksi maks 3 dtk sesudah
+kontak), babak tanpa kartu/tulisan babak di layar (judul babak hanya
+di header rail), region gunung saja / tactical gunung saja / war
+pohon+gunung, wash region 0.20 latar / 0.55 aktif, legenda di rail
+kanan di bawah timeline. Blok keputusan 2026-12-16 lama sudah dihapus dari README ini
+2026-12-21 — jangan dipakai.
 
 ## War data sheet (Kowalski 5ed521d, skills/map-timeline 23) - engine review 2026-12-16
 Adopted: war level only, <=1 per battle, 2 states (A pre-contact, gone at contact X; B post-contact only if the script names casualties/result), numbers only from script (`-` otherwise, `sumber_baris` required), fixed box x24-464 y72-~332, min 4 s, config `data_sheet`; the box is an obstacle for still slots.
 Deviations/open (reported to Ridho): (1) examples 01/03 show a still before contact - contradicts Ridho's war rule (no still from first stage to contact); engine: still only after contact. (2) examples draw the legend strip at the top of the map, decision is rail (right, under timeline list). (3) no compass in examples; compass vs war date card top-right: open. (4) when both sides' strength is `-`, state A carries only names - suggest hiding the Strength row (or skipping the sheet) instead of showing two dashes. (5) entering on the first number/commander word needs word timestamps (`kata_ts`); block VO has none yet.
-
-## Work list (Ridho via relay, 2026-12-16) - status
-1 commit pending config (war compass box, skip state-A sheet): done. 2 map pans away from still (centre = transition, then pan): code in, render check running. 3 map style per level v17/v18/Terrarium: not started. 4 QA gates fullscreen: specified, not coded (no fullscreen/war scenes in Block 1 yet). 5 rail+legend full-rail test: not done. 6 label collisions (shield name vs label, baked names vs still): baked names now obstacles/pan; shield-name overlap open. 7 leader lines, camera stations, cinematography gates, data sheet render, kata_ts, loudnorm, full Block 1 render: open. 8 visual-rules doc: waiting for the file.
 
 ## War army animation (Pillow, no Node/resvg)
 `mapstyle/war_anim.py` draws moving platoons per frame on top of the baked war map (Windows/Linux pixel parity: Pillow only).
