@@ -812,7 +812,8 @@ for si,s in enumerate(SHOTS):
                 import landscape as _LS
                 _pn=[_v.proj(_lo_,_la_) for _n_,_lo_,_la_,_c_,_sd_ in _s.get('pins',[])]
                 _sx=L_.width/_v.elev.shape[1]; _pn=[(float(_a_)*_sx,float(_b_)*_sx) for _a_,_b_ in _pn]
-                _o,_lg=_LS.draw(L_,_v,_lvl,_s.get('kode',str(_si)),_av,_pn,_RR.get('land'),_lsc if isinstance(_lsc,dict) else {},os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','data') if False else TM.E.DATA)
+                _keep=[tuple(float(_c) for _c in _b) for _b in _RR.get('boxes',[])] if (_lvl=='region' and isinstance(_lsc,dict) and _lsc.get('gunung_layer')=='atas-wash') else []   # gunung layering nomor 2 TERKUNCI 19:40: keep-out kotak label negara/kota (RR boxes); banner/peristiwa/shield/kompas sudah di _av
+                _o,_lg=_LS.draw(L_,_v,_lvl,_s.get('kode',str(_si)),_av,_pn,_RR.get('land'),_lsc if isinstance(_lsc,dict) else {},os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','data') if False else TM.E.DATA,keepout=_keep)
                 LANDSCAPE_LOG[_si]=_lg; return _o
             RR['terrain_fn']=_land_fn
         try:   # gate "sea read as land" (C2, 2026-12-18): deep water that the land mask calls land gets trees / land wash

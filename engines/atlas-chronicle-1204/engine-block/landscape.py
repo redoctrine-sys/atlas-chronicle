@@ -148,10 +148,11 @@ def _sprite_pool(variants):
     return _SPRITE_POOLS[variants]
 
 
-def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0):
+def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0, keepout=None):
     lv = dict(LV.get(level, LV['region'])); opt = (style or {})
     _rapat = opt.get('kerapatan_gunung') == 'rapat-ep2' and level == 'region'
-    _gunung = opt.get('gunung') == 'single-085-outline20' and level == 'region'   # ep2+ region TERKUNCI (Skipper 2026-12-21 18:55 "No 2"): gunung single opsi 1 volume 0,85x outline -20% (landscape_sketch.peak_outline20/range_outline20), kerapatan rapat tetap; tactical/war/world/ep1 tidak diubah
+    _gunung = opt.get('gunung') == 'single-085-outline20' and level == 'region'
+    _layer = opt.get('gunung_layer') == 'atas-wash' and level == 'region'   # ep2+ region TERKUNCI layering nomor 2 (Skipper 2026-12-21 19:35 "posisi gunung di region map ini sebagai layering mode", 19:40 atas contact-sheet-gunung-layering "2"): gunung layer terpisah di atas wash gradasi, di bawah sungai/label kota/banner/shield, keep-out kotak label negara/kota/banner/peristiwa; visual region terkunci final tetap, tactical/war/world/ep1 tidak diubah   # ep2+ region TERKUNCI (Skipper 2026-12-21 18:55 "No 2"): gunung single opsi 1 volume 0,85x outline -20% (landscape_sketch.peak_outline20/range_outline20), kerapatan rapat tetap; tactical/war/world/ep1 tidak diubah
     if _rapat:   # ep2+ region (Skipper 2026-12-21 18:23 "Pegununan dan gunung. Cek kerapatannya. Sekarang jedanya jarang jarang sekali"): model gunung versi sebelumnya tetap, ambang DEM diturunkan + grid dirapatkan supaya membentuk pegunungan seperti reference, bukan glyph jarang; tactical/war/ep1 tidak diubah
         lv.update(peak=1000, sp=22, g=10)
     Wd, Hd = L.size
@@ -161,6 +162,7 @@ def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0
     # Geographic anchoring (2026-12-18): no per-shot seed, no screen-space grid/noise, no per-frame
     # percentile/gain. Same zoom -> same cells, same jitter, same forest; `seed` kept only for API compat.
     blk = _blocked(avoid, pins, (Hd, Wd), 30 * k)
+    blk_m = _blocked(list(avoid) + list(keepout or []), pins, (Hd, Wd), 30 * k) if _layer else blk   # keep-out gunung saja: sungai tidak ikut terpotong kotak label
     es = cv2.GaussianBlur(el, (0, 0), 2.0 * k)   # smooth only for classification; thresholds are absolute metres
     gy, gx = np.gradient(cv2.GaussianBlur(el, (0, 0), 3.0 * k))
     clat = (v.bbox[1] + v.bbox[3]) / 2
@@ -181,11 +183,11 @@ def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0
         rng = _cell_rng('peak', ix, iy)
         x = x0 + rng.uniform(-0.35, 0.35) * sp; y = y0 + rng.uniform(-0.35, 0.35) * sp
         xi, yi = int(min(max(x, 0), Wd - 1)), int(min(max(y, 0), Hd - 1))
-        if not lnd[yi, xi] or blk[yi, xi]: continue
+        if not lnd[yi, xi] or blk_m[yi, xi]: continue
         e = es[yi, xi]
         if e >= lv['peak'] and slope[yi, xi] > (0.010 if _rapat else 0.008) and (slope[yi, xi] > 0.02 or _hash01('peakacc', ix, iy) < (0.60 if _rapat else 0.4)):
             s_ = g * (0.9 + 0.5 * min((e - lv['peak']) / 2200.0, 1.0)) * (0.85 + 0.3 * _hash01('peaksz', ix, iy))
-            if blk[max(0, int(y - s_)):int(y + 2), max(0, int(x - s_)):int(x + s_)].any(): continue
+            if blk_m[max(0, int(y - s_)):int(y + 2), max(0, int(x - s_)):int(x + s_)].any(): continue
             if sk:
                 _is_range = (e > lv['peak'] + (500 if _rapat else 1500) and _hash01('range', ix, iy) < (0.45 if _rapat else 0.35))
                 _gs = s_ * 1.15 * (0.85 if _gunung else 1.0)   # volume gunung terkunci 0,85x region ep2+
@@ -294,5 +296,15 @@ def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0
     log['removed_px'] = int(bad.sum())   # glyph pixels cut for sea / story zones
     log['in_avoid_px'] = int(((np.asarray(lay)[..., 3] > 0) & blk).sum())   # must be 0 (gate)
     log['river_px'] = int((np.asarray(lay)[..., 2] > 140).sum() // 8)
-    out = L.convert('RGBA').copy(); out.alpha_composite(lay)
+    out = L.convert('RGBA').copy()
+    if _layer:   # layering mode: gunung layer sendiri di atas wash (L sudah finish/wash), sungai di atas gunung, label/kota/banner/shield digambar pemanggil sesudahnya di atas semua
+        arr = np.asarray(lay).copy()
+        river_m = (arr[..., 2].astype(int) > arr[..., 0].astype(int) + 25) & (arr[..., 3] > 0)
+        mount_arr = arr.copy(); mount_arr[river_m] = 0
+        mount_arr[blk_m & ~blk] = 0   # piksel gunung di kotak keep-out label/kota dibuang, sungai tetap
+        river_arr = np.zeros_like(arr); river_arr[river_m] = arr[river_m]
+        out.alpha_composite(Image.fromarray(mount_arr)); out.alpha_composite(Image.fromarray(river_arr))
+        log['gunung_layer'] = 'atas-wash'; log['keepout_boxes'] = len(keepout or [])
+    else:
+        out.alpha_composite(lay)
     return out, log

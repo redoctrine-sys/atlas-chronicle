@@ -729,6 +729,21 @@ dengan acuan ini:
 - Gunung region single opsi 1 volume 0,85x outline -20%
   (1,25k->1,00k, ridge ikut -20%), kerapatan rapat
   `rapat-ep2` membentuk pegunungan; bukan bertumpuk.
+- Gunung region **layering mode nomor 2** (Skipper
+  2026-12-21 19:35 WIB "Aku ingin posisi gunung di region
+  map ini sebagai layering mode", 19:40 atas
+  contact-sheet-gunung-layering memilih "2"): gunung layer
+  terpisah **di atas wash gradasi**, di bawah sungai,
+  label negara/kota, banner, dan shield; keep-out kotak
+  label negara/kota/banner/peristiwa (kotak label/kota
+  dari RR boxes, banner/peristiwa/shield/kompas dari avoid
+  shot), sungai tidak ikut terpotong kotak label.
+  Konfigurasi `style.landscape.gunung_layer: "atas-wash"`
+  region episode 2+ saja; tanpa itu jalur lama persis,
+  tactical/war/world/episode 1 tidak diubah. Visual region
+  terkunci final tetap — panel nomor 2 nyaris sama piksel
+  dengan visual final (beda hanya glyph yang terpotong
+  keep-out), acuan gambar final tidak diganti.
 - Hierarki label skala region 0,75x: wilayah renggang sepia
   maks 3, kota penting kastil lingkaran merah penuh + serif
   besar tanpa shield di castle, shield faksi di atas nama

@@ -24,7 +24,8 @@ style:   # gaya episode 2+ terkunci; rumah aturan map-timeline
   landscape:   # vonis Skipper 2026-12-21 17:35 WIB pohon varian 4 pewarnaan 2
     pohon: "miniatur-olive-pudar"
     kerapatan_gunung: "rapat-ep2"
-    gunung: "single-085-outline20"   # Skipper 2026-12-21 18:55 "No 2": gunung region single opsi 1 volume 0,85x outline ditipiskan 20% (1,25k->1,00k ridge ikut -20%), tinta/arsir/retakan/foot ticks/geometri wobbly tetap, kerapatan rapat tetap; region saja, tactical/war/world tidak diubah   # Skipper 2026-12-21 18:23 "Pegununan dan gunung. Cek kerapatannya. Sekarang jedanya jarang jarang sekali": region gunung versi sebelumnya dirapatkan membentuk pegunungan; tactical/war tidak diubah   # siluet miniatur tegak ber-bayangan, olive pudar, tanpa rumput stepa; war saja
+    gunung: "single-085-outline20"
+    gunung_layer: "atas-wash"   # Skipper 2026-12-21 19:35 "posisi gunung di region map ini sebagai layering mode", 19:40 atas contact-sheet-gunung-layering "2": gunung region layer terpisah di atas wash gradasi, di bawah sungai/label kota/banner/shield, keep-out kotak label negara/kota/banner/peristiwa; visual region terkunci final tetap; region saja, tactical/war/world tidak diubah   # Skipper 2026-12-21 18:55 "No 2": gunung region single opsi 1 volume 0,85x outline ditipiskan 20% (1,25k->1,00k ridge ikut -20%), tinta/arsir/retakan/foot ticks/geometri wobbly tetap, kerapatan rapat tetap; region saja, tactical/war/world tidak diubah   # Skipper 2026-12-21 18:23 "Pegununan dan gunung. Cek kerapatannya. Sekarang jedanya jarang jarang sekali": region gunung versi sebelumnya dirapatkan membentuk pegunungan; tactical/war tidak diubah   # siluet miniatur tegak ber-bayangan, olive pudar, tanpa rumput stepa; war saja
   perf_layers:   # tahap 1-3 performa tersambung, bukti lintas blok/level 2026-12-21
     on: true     # hanya template ep2; ep1 flag mati jalur lama
 
