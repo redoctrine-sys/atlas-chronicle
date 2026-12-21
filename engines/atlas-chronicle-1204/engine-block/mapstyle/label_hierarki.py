@@ -1,0 +1,207 @@
+"""Hierarki label ep2+ TERKUNCI (vonis Skipper 2026-12-21 18:04
+"1. A 2. Aku suka A. Tapi logo kastilmu carikan opsi lain 3. B 4. B
+5. C tapi dengan garis garis seperti D 6. A 7. Opsi lain. Aku suka
+saranmu, namun aku takut dia rentan tertutup still"; 18:08 kastil logo
+lingkaran tengah reference warnanya disesuaikan; 18:09 "Untuk laut.
+Tadi aku suka opsi D aja"; 18:09 "Kastil pakai ini aja. Yang merah";
+koreksi 18:11 "Untuk peristiwa. Pakai opsi C ini"; koreksi laut
+18:12 memilih nomor 3 contact sheet laut sejajar ombak).
+
+Paket terkunci, aktif hanya lewat style.label_hierarki="terkunci-ep2"
+(template ep2 1258 menyala); tanpa konfigurasi itu jalur ep1 persis
+(tag sobek, shield+titik emas kota, label wilayah lama). World tidak
+diubah. Digambar di sumbernya di lapisan label engine, bukan inpaint.
+
+1. Wilayah A: renggang sepia searah sumbu, maks 3/frame region,
+   dikurangi tactical, tidak ada di war.
+2. Kota penting A: logo kastil lingkaran tengah MERAH untuk semua
+   kota penting (lingkaran garis merah, kastil merah, ombak biru
+   pucat di bawah) + shield kecil faksi + serif besar.
+3. Kota biasa B: titik merah + italic kecil, hanya kota cerita.
+4. Pasukan B: label kecil warna faksi di bawah banner varian 3.
+5. Laut nomor 3: italic renggang miring pucat sejajar garis
+   ombak (menggantikan D atas koreksi Skipper 18:12).
+6. Sungai A: italic biru mengikuti alur, sungai cerita.
+7. Peristiwa opsi C iterasi2: label langsung di titik peristiwa,
+   didaftarkan subjek keras keep-out (panel_gate.HARD_KINDS
+   "label_peristiwa") supaya slot panel still dilarang menutupnya.
+   Tag sobek pensiun episode 2+.
+"""
+import math
+
+from PIL import Image, ImageDraw
+
+INK = (74, 58, 40)
+PAPER = (246, 239, 222)
+SEPIA = (120, 95, 60)
+RED = (168, 52, 38)          # merah kota: kastil lingkaran + titik kota biasa
+GOLD = (201, 162, 39)
+WAVE = (105, 148, 175)       # biru pucat ombak di dalam logo kastil
+SEA = (96, 124, 140)         # label laut renggang miring pucat
+RIVER = (70, 110, 140)       # label sungai italic biru
+
+
+def enabled(cfg):
+    """style.label_hierarki -> True hanya untuk paket terkunci ep2+."""
+    if cfg == "terkunci-ep2":
+        return True
+    if isinstance(cfg, dict):
+        return cfg.get("on") is True and cfg.get("paket", "terkunci-ep2") == "terkunci-ep2"
+    return False
+
+
+def _tracked_layer(text, fnt, track, fill, halo_alpha=170):
+    d0 = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
+    ws = [d0.textlength(c, font=fnt) for c in text]
+    w = int(sum(ws) + track * max(0, len(text) - 1)) + 8
+    asc, desc = fnt.getmetrics()
+    h = asc + desc + 8
+    lay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    if halo_alpha:
+        for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+            x = 4
+            for c, cw in zip(text, ws):
+                d.text((x + dx, 4 + dy), c, font=fnt, fill=PAPER + (halo_alpha,))
+                x += cw + track
+    x = 4
+    for c, cw in zip(text, ws):
+        d.text((x, 4), c, font=fnt, fill=fill)
+        x += cw + track
+    return lay
+
+
+def _put(layer, lay, cx, cy, angle=0):
+    if angle:
+        lay = lay.rotate(angle, expand=True, resample=Image.BICUBIC)
+    layer.alpha_composite(lay, (int(cx - lay.width / 2), int(cy - lay.height / 2)))
+    return (cx - lay.width / 2, cy - lay.height / 2,
+            cx + lay.width / 2, cy + lay.height / 2)
+
+
+def draw_kastil_lingkaran_merah(d, cx, cy, r, alpha=255):
+    """Logo kota penting: lingkaran garis merah, kastil merah siluet di
+    paruh atas, tiga garis ombak biru pucat di bawah (lingkaran tengah
+    reference Skipper 18:08, merah tetap semua kota penting 18:09).
+    Digambar dari kode supersample 4x; mengembalikan kotak glyph."""
+    SS = 4
+    size = int((r * 2 + 8) * SS)
+    lay = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    dd = ImageDraw.Draw(lay)
+    c = size / 2
+    R = r * SS
+    X = lambda u: c + u * R
+    Y = lambda v: c + v * R
+    dd.ellipse([c - R, c - R, c + R, c + R], outline=RED + (255,),
+               width=max(2, int(0.085 * R)))
+    base = 0.10
+    for x0, x1, top in ((-0.70, -0.24, -0.24), (-0.24, 0.24, -0.54),
+                        (0.24, 0.70, -0.24)):
+        dd.rectangle([X(x0), Y(top), X(x1), Y(base)], fill=RED + (255,))
+        w = x1 - x0
+        for i in range(3):   # crenellation
+            dd.rectangle([X(x0 + i * w / 3 + w * 0.05), Y(top - 0.12),
+                          X(x0 + (i + 1) * w / 3 - w * 0.05), Y(top)],
+                         fill=RED + (255,))
+    dd.pieslice([X(-0.13), Y(-0.16), X(0.13), Y(0.02)], 180, 360,
+                fill=PAPER + (255,))
+    dd.rectangle([X(-0.13), Y(-0.07), X(0.13), Y(base)], fill=PAPER + (255,))
+    for wx in (-0.47, 0.47):
+        dd.rectangle([X(wx - 0.04), Y(-0.12), X(wx + 0.04), Y(0.02)],
+                     fill=PAPER + (255,))
+    for j, yv in enumerate((0.30, 0.50, 0.69)):
+        half = math.sqrt(max(0.0, 1 - yv * yv)) - 0.10
+        pts = []
+        for i in range(91):
+            u = -half + 2 * half * i / 90
+            v = yv + 0.055 * math.sin((u + half) / (2 * half) * math.pi * 3.2
+                                      + j * 0.35)
+            pts.append((X(u), Y(v)))
+        dd.line(pts, fill=WAVE + (255,), width=max(2, int(0.065 * R)),
+                joint="curve")
+    lay = lay.resize((size // SS, size // SS), Image.LANCZOS)
+    if alpha < 255:
+        lay.putalpha(lay.getchannel("A").point(lambda v: int(v * alpha / 255)))
+    # d adalah ImageDraw di atas layer RGBA tujuan; tempel lewat layer-nya
+    d._image.alpha_composite(lay, (int(cx - lay.width / 2),
+                                   int(cy - lay.height / 2)))
+    return (cx - r - 4, cy - r - 4, cx + r + 4, cy + r + 4)
+
+
+def draw_titik_kota_merah(d, cx, cy, r, alpha=255):
+    """Kota biasa/kota cerita B: titik merah berlis kertas."""
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=RED + (alpha,),
+              outline=PAPER + (alpha,), width=max(1, int(r * 0.45)))
+    return (cx - r, cy - r, cx + r, cy + r)
+
+
+def draw_shield_kecil(d, cx, cy, w, h, col, alpha=255):
+    """Shield kecil faksi di samping logo kastil kota penting."""
+    pts = [(cx - w / 2, cy - h / 2), (cx + w / 2, cy - h / 2),
+           (cx + w / 2, cy + h * 0.1), (cx, cy + h / 2),
+           (cx - w / 2, cy + h * 0.1)]
+    d.polygon(pts, fill=PAPER + (alpha,), outline=GOLD + (alpha,),
+              width=max(1, int(w * 0.08)))
+    col = tuple(col[:3])
+    d.line([cx, cy - h / 2 + h * 0.12, cx, cy + h / 2 - h * 0.18],
+           fill=col + (alpha,), width=max(1, int(w * 0.16)))
+    d.line([cx - w / 2 + w * 0.16, cy - h * 0.1, cx + w / 2 - w * 0.16,
+            cy - h * 0.1], fill=col + (alpha,), width=max(1, int(w * 0.16)))
+    return (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
+
+
+def draw_label_laut(layer, cx, cy, text, fnt, track, angle=5, alpha=200):
+    """Laut nomor 3 (koreksi Skipper 18:12): italic renggang miring
+    pucat sejajar dua garis ombak di bawahnya (font italic dari
+    pemanggil, kemiringan teks = kemiringan ombak)."""
+    lay = _tracked_layer(text.upper(), fnt, track, SEA + (alpha,))
+    box = _put(layer, lay, cx, cy, angle=angle)
+    d = ImageDraw.Draw(layer)
+    span = max(lay.width * 0.9, 60)
+    slope = math.tan(math.radians(-angle))
+    for row in range(2):
+        yy = cy + lay.height * 0.62 + row * max(8, lay.height * 0.42)
+        pts = []
+        for i in range(61):
+            x = cx - span / 2 + span * i / 60
+            pts.append((x, yy + (x - cx) * slope
+                        + 3 * math.sin(i / 4.5 + row * 1.3)))
+        d.line(pts, fill=SEA + (min(alpha, 150),), width=2, joint="curve")
+    return (box[0], box[1], box[2], cy + lay.height * 0.62
+            + max(8, lay.height * 0.42) + 6)
+
+
+def draw_label_sungai(layer, pts, text, fnt, track=1):
+    """Sungai A: italic biru mengikuti alur (sudut segmen tengah)."""
+    if not pts or len(pts) < 2:
+        return None
+    mid = pts[len(pts) // 2]
+    a = pts[max(0, len(pts) // 2 - 4)]
+    b = pts[min(len(pts) - 1, len(pts) // 2 + 4)]
+    ang = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))
+    if ang > 90:
+        ang -= 180
+    elif ang < -90:
+        ang += 180
+    lay = _tracked_layer(text, fnt, track, RIVER + (245,))
+    # offset tegak lurus alur supaya huruf tidak menimpa garis sungai
+    rad = math.radians(ang)
+    ox, oy = -math.sin(rad) * lay.height * 0.55, math.cos(rad) * lay.height * 0.55
+    return _put(layer, lay, mid[0] + ox, mid[1] + oy, angle=-ang)
+
+
+def label_peristiwa_box(cx, cy, text, fnt, track=0):
+    """Kotak keep-out label peristiwa opsi C (label langsung di titik)."""
+    d0 = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
+    w = d0.textlength(text, font=fnt) + track * max(0, len(text) - 1) + 16
+    asc, desc = fnt.getmetrics()
+    h = asc + desc + 14
+    return (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
+
+
+def draw_label_peristiwa(layer, cx, cy, text, fnt, col, alpha=255):
+    """Peristiwa opsi C: label langsung di titik, serif warna faksi,
+    halo kertas; tanpa tag sobek. Kotaknya subjek keras keep-out."""
+    lay = _tracked_layer(text, fnt, 0, tuple(col[:3]) + (alpha,),
+                         halo_alpha=int(220 * alpha / 255))
+    return _put(layer, lay, cx, cy)

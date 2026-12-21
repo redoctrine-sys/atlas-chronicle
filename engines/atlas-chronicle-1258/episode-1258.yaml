@@ -12,6 +12,7 @@ episode:
   blok: 24
 
 style:   # gaya episode 2+ terkunci; rumah aturan map-timeline
+  label_hierarki: "terkunci-ep2"   # vonis Skipper 2026-12-21 18:04-18:11: wilayah A, kota penting kastil lingkaran merah, kota cerita titik merah, pasukan bawah banner, laut italic sejajar ombak, sungai italic alur, peristiwa label langsung keep-out keras; tag sobek pensiun
   pasukan: "banner-shield"   # vonis Skipper 2026-12-21 17:47 WIB "Aki suka no 3": banner tegak + shield kecil di kain, power tetap logo sekarang
   border_gradasi:   # vonis Skipper 2026-12-21 17:15 WIB "Oke kunci"
     on: true

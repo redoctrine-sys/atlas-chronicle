@@ -534,6 +534,13 @@ Gaya terkunci episode 2+:
   terkunci vonis Skipper 17:47 WIB (sub-bagian "Ikon pasukan
   banner TERKUNCI" di bawah); blok kotak pasukan tidak dipakai
   episode 2+, **power tetap logo sekarang**.
+- **Hierarki label terkunci** — vonis Skipper 18:04–18:11 WIB
+  (sub-bagian "Hierarki label TERKUNCI" di bawah): wilayah
+  renggang sepia, kota penting kastil lingkaran merah, kota
+  cerita titik merah italic, pasukan label bawah banner, laut
+  italic renggang miring sejajar ombak, sungai italic alur,
+  peristiwa label langsung di titik keep-out keras; **tag
+  sobek pensiun episode 2+**.
 - Aturan lanskap per mode yang sudah terkunci tetap berlaku di
   dalam gaya ini (tactical gunung saja; war pohon+gunung; region
   tanpa pohon) — gaya B mengubah cara menggambarnya, bukan
@@ -683,6 +690,76 @@ Yang terkunci:
   konfigurasi + glyph masuk hash cache shot. Acuan visual:
   `~/workspace/your_files/contact-sheet-pasukan-banner-20261221.png`
   (panel 3 banner + lambang), shot war asli B8-06.
+
+### Hierarki label TERKUNCI (vonis Skipper 2026-12-21 sore)
+
+Kata Skipper persis: 18:04 WIB atas contact sheet variasi label
+(7 jenis × 4 variasi): "1. A 2. Aku suka A. Tapi logo kastilmu
+carikan opsi lain 3. B 4. B 5. C tapi dengan garis garis seperti
+D 6. A 7. Opsi lain. Aku suka saranmu, namun aku takut dia
+rentan tertutup still". 18:08 WIB mengirim reference logo
+kastil (`~/workspace/user/files/1000066583_7_x02a.jpg`):
+"Kastil logo gunakan yang ada di dalam lingkaran itu. Warnanya
+sesuaikan", dikoreksi "Bukan lingkaran yang ini" lalu "Di
+tengah itu" — lingkaran garis baris ketiga kolom kedua, kastil
+siluet di paruh atas, garis ombak di bawahnya. 18:09 WIB:
+"Untuk laut. Tadi aku suka opsi D aja" dan atas contact sheet
+kastil lingkaran tengah: "Kastil pakai ini aja. Yang merah".
+18:11 WIB koreksi peristiwa atas contact sheet label iterasi2:
+"Untuk peristiwa. Pakai opsi C ini" — label langsung di titik
+dengan keep-out subjek keras, bukan kartus sudut aman. 18:12
+WIB koreksi laut: memilih nomor 3 contact sheet laut sejajar
+ombak — italic renggang miring sejajar ombak, menggantikan
+opsi D 18:09.
+
+Yang terkunci, satu paket:
+
+1. **Wilayah A** — label renggang sepia searah sumbu mengikuti
+   bentangan wilayah, **maksimal 3 per frame region** (wilayah
+   aktif didahulukan), dikurangi dan diperkecil di tactical
+   (maksimal 2), **tidak ada label wilayah di war**.
+2. **Kota penting A** — logo **kastil lingkaran tengah merah
+   untuk semua kota penting** (lingkaran garis merah, kastil
+   merah, ombak biru pucat di bawahnya; merah tetap, bukan
+   warna faksi) + shield kecil faksi + label serif besar.
+   Kota penting dinyatakan data episode
+   (`style.city_priority.penting`, cadangan `rank`).
+3. **Kota biasa B** — **titik merah + italic kecil**, hanya
+   kota cerita (`style.city_priority.story_lite`); kota di
+   luar penting/cerita tidak digambar di mode ini.
+4. **Pasukan B** — label kecil **warna faksi di bawah banner**
+   varian 3 terkunci (label war ber-`side`); label rute juga
+   teks kecil warna faksi, tanpa tag sobek.
+5. **Laut nomor 3** — label **italic renggang miring pucat
+   sejajar garis ombak** di bawahnya (koreksi Skipper 18:12,
+   menggantikan D), dari data-shot `label_laut`
+   (`{text, lon, lat, angle}`), tidak dikarang engine.
+6. **Sungai A** — **italic biru mengikuti alur**, sungai
+   cerita: region dari data-shot `label_sungai`
+   (`{text, pts}`), tactical dari `sungai_cerita` (nama
+   sungai; tanpa daftar hanya sungai besar, maksimal 2), war
+   dari `war.rivers`.
+7. **Peristiwa opsi C** — **label langsung di titik
+   peristiwa** (serif warna faksi di bawah titik pin, halo
+   kertas), didaftarkan **subjek keras keep-out**
+   (`label_peristiwa` di `panel_gate.HARD_KINDS`) supaya slot
+   panel still dilarang menutupnya — menjawab takut Skipper
+   18:04 secara aturan, bukan keberuntungan posisi. **Tag
+   sobek pensiun episode 2+** (pin, label rute); world tidak
+   diubah dan tetap tag lamanya.
+
+Engine: konfigurasi gaya episode
+`style.label_hierarki: "terkunci-ep2"` (template ep2 1258 +
+24 config blok menyala), glyph dan helper di
+`mapstyle/label_hierarki.py` digambar di sumbernya di lapisan
+label `region_v17`/`tactical_v17`/`war_v18` dan pin
+`block_engine.py` (bukan inpaint frame); tanpa konfigurasi
+itu jalur ep1 persis; konfigurasi + modul masuk hash cache
+shot. Acuan visual:
+`~/workspace/your_files/contact-sheet-variasi-label-20261221.png`,
+`contact-sheet-label-iterasi2-20261221.png` (peristiwa opsi C),
+dan `contact-sheet-kastil-lingkaran-tengah-20261221.png`
+(panel 3 garis merah kota).
 
 Hubungan dengan kunci lama: L12 (gaya peta v4 wash cat air) dan
 aturan wash penuh §4 tetap berlaku **episode 1 apa adanya** —

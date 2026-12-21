@@ -13,7 +13,9 @@ function words (of, the, de, aux, ...) kept lower-case unless first.
 
 T1: the still panel must never cover the hard subject -- event pin, contact
 point (siege arc/X, contact X, forbid ring), route arrow incl. its head,
-shields/troops, war platoons/arrows/contact. Those boxes are HARD obstacles
+shields/troops, war platoons/arrows/contact, and the ep2+ event label
+(label_peristiwa, Skipper 2026-12-21 18:11 opsi C: label langsung di
+titik peristiwa, keep-out subjek keras). Those boxes are HARD obstacles
 in choose_slot; pin labels, baked realm/city names and camera-transition
 positions are SOFT (labels relocate/fade under the panel, and the panel is
 not on screen during the 1.6 s camera transition -- it fades in at
@@ -38,7 +40,7 @@ ROMAN = frozenset(
 # event_boxes kinds that the still panel must never cover (T1).
 HARD_KINDS = frozenset(
     'pin shield route route_head gather siege contact forbid '
-    'war_static war_anim'.split())
+    'war_static war_anim label_peristiwa'.split())
 
 
 def _word(w, first):

@@ -114,6 +114,18 @@ LABELS={}
 def label(nama,col):
     if (nama,col) not in LABELS: LABELS[(nama,col)]=buat_label(nama,col)
     return LABELS[(nama,col)]
+def _label_hierarki_on():
+    # Hierarki label ep2+ TERKUNCI (Skipper 2026-12-21 18:04-18:11):
+    # tag sobek pensiun, peristiwa label langsung di titik keep-out keras.
+    # Tanpa style.label_hierarki jalur ep1 persis; world tidak diubah.
+    from mapstyle.label_hierarki import enabled as _lh_enabled
+    return _lh_enabled(CFG.get('style',{}).get('label_hierarki'))
+def _peristiwa_box(x,y,nama):
+    from mapstyle.label_hierarki import label_peristiwa_box
+    return label_peristiwa_box(x,y+27,nama,map_font(20,True))   # label langsung di bawah titik peristiwa (opsi C iterasi2)
+def _route_label_box(x,y,teks):
+    _d=ImageDraw.Draw(Image.new('RGBA',(10,10))); _tw=_d.textlength(teks,font=map_font(17,True))
+    return (x,y,x+_tw+8,y+26)
 SHIELD_CACHE={}
 def shield_img(c1,c2,emblem):
     if (c1,c2,emblem) in SHIELD_CACHE: return SHIELD_CACHE[(c1,c2,emblem)]
@@ -624,6 +636,8 @@ def _cache_extra():   # engine.py (land mask / sea fix), terrain layer module + 
         b_+=b'BANNER1'+open(os.path.join(_d,'mapstyle','symbols.py'),'rb').read()+open(os.path.join(_d,'mapstyle','war_anim.py'),'rb').read()+json.dumps(CFG['style']['pasukan'],sort_keys=True,default=str).encode()
     if CFG.get('style',{}).get('border_gradasi'):   # border gradasi ep2+ terkunci (Skipper 2026-12-21 "Oke kunci"): konfigurasi gaya masuk hash, cache ep1 tidak dipakai
         b_+=b'GRADASI1'+json.dumps(CFG['style']['border_gradasi'],sort_keys=True,default=str).encode()
+    if CFG.get('style',{}).get('label_hierarki'):   # hierarki label ep2+ terkunci (Skipper 2026-12-21 18:04-18:11): modul + konfigurasi masuk hash, cache ep1 tidak dipakai
+        b_+=b'LABELH1'+open(os.path.join(_d,'mapstyle','label_hierarki.py'),'rb').read()+json.dumps(CFG['style']['label_hierarki'],sort_keys=True,default=str).encode()
     return b_
 def _cache_key(si):   # palette/short/deny-box in key: config colour/label edits must invalidate cached maps (G4/G7)
     src = open(os.path.join(BASE, IN['regional_module'] if IN.get('regional_module') else 'peta/regional/render_peta_regional_uji90.py'), 'rb').read() if True else b''
@@ -666,7 +680,7 @@ for si,s in enumerate(SHOTS):
         RV.BG_DENS=CFG.get('style',{}).get('background_realms',{}).get('region_wash_dens',RV.BG_DENS)   # Ridho 2026-12-16: region map, realms without event = no wash, borders+labels stay
         _rr=CFG.get('style',{}).get('realm_rules',{}); _info.LORD_MERGE_PREFIX.clear(); _info.LORD_MERGE_PREFIX.update(_rr.get('lord_merge_prefix',{})); _info.NOT_VASSAL_PREFIX[:]=[x.lower() for x in _rr.get('not_vassal_prefix',[])]; _info.PAL.clear(); _info.PAL.update(CFG.get('style',{}).get('realm_palette',{}))   # realm names live in the episode config, not in the code
         RV.VIS[:]=[MW/float(W),MH/float(H)]
-        RV.CITY_RANK[:]=CFG.get('style',{}).get('city_priority',{}).get('rank',[]); RV.CITY_LITE[:]=CFG.get('style',{}).get('city_priority',{}).get('story_lite',[]); _lvr=CFG.get('style',{}).get('label_visibility_rule',{}); RV.LEADER_CITIES[:]=(_lvr.get('story_labels',[]) if _lvr.get('enabled') and 'leader_line_to_free_spot' in _lvr.get('order',[]) else [])
+        RV.CITY_RANK[:]=CFG.get('style',{}).get('city_priority',{}).get('rank',[]); RV.CITY_LITE[:]=CFG.get('style',{}).get('city_priority',{}).get('story_lite',[]); RV.CITY_PENTING[:]=CFG.get('style',{}).get('city_priority',{}).get('penting',RV.CITY_RANK); RV.CITY_CERITA[:]=RV.CITY_LITE;   # hierarki ep2+: penting=kastil merah, cerita=titik merah _lvr=CFG.get('style',{}).get('label_visibility_rule',{}); RV.LEADER_CITIES[:]=(_lvr.get('story_labels',[]) if _lvr.get('enabled') and 'leader_line_to_free_spot' in _lvr.get('order',[]) else [])
         from shapely.geometry import Point as _Pt, box as _bx
         _v=fr.v; _pins={p[0] for p in s.get('pins',[])}
         _alias=lambda ns: set(ns)|({'Kingdom of England','Angevin Empire'} if {'Kingdom of England','Angevin Empire'} & set(ns) else set())   # Cliopatria geometry flips Angevin Empire (-1209) -> Kingdom of England (1210-): act either name lights the wash that exists (B10-12..17 green/tan, B21-02 green, G4)
@@ -676,6 +690,8 @@ for si,s in enumerate(SHOTS):
         _avoid=[]
         for _n_,_lo_,_la_,_c_,_sd_ in s.get('pins',[]):   # event tag zone: tag width from name, on its side + 36 px the other side; baked labels keep out
             _px,_py=fr.p1(_lo_,_la_); _tw=(len(_n_)*10+48)*_fx
+            if _label_hierarki_on():   # peristiwa opsi C: zona titik + label langsung di bawahnya, baked label menjauh
+                _pb=_peristiwa_box(_px,_py,_n_); _avoid.append((min(_px-18*_fx,_pb[0]*_fx)*_kz,(_py-18*_fx)*_kz,max(_px+18*_fx,_pb[2]*_fx)*_kz,(_pb[3]*_fx)*_kz)); continue
             _x0,_x1=(_px-36*_fx,_px+_tw) if _sd_=='r' else (_px-_tw,_px+36*_fx)
             _avoid.append((_x0*_kz,(_py-34*_fx)*_kz,_x1*_kz,(_py+30*_fx)*_kz))
         for _n_,_lo_,_la_,_c_,_e_ in s.get('shields',[]):   # shield + its caption
@@ -689,7 +705,7 @@ for si,s in enumerate(SHOTS):
         _w0=_info.build_washes(_v,clio_dicts_for(shot_year(si),shot_year_dec(si)))
         _auto=[]; _auto_src=[]; _auto_w=[]
         _noauto=s.get('no_auto_labels')
-        for _w in ([] if _noauto is True else sorted(_w0,key=lambda w:-w['geom'].area)):   # shot 'today'/modern (B13-15): no medieval polity labels on a present-day frame; a list drops only those names
+        for _w in ([] if _noauto is True else sorted(_w0,key=lambda w:((w['name'] not in _act) if _label_hierarki_on() else False,-w['geom'].area))):   # hierarki ep2+: wilayah aktif dulu, cap 3 di region   # shot 'today'/modern (B13-15): no medieval polity labels on a present-day frame; a list drops only those names
             if len(_auto)>=10: break
             _t=short_name(_w['name'])
             if isinstance(_noauto,(list,tuple)) and _t in _noauto: continue
@@ -737,7 +753,7 @@ for si,s in enumerate(SHOTS):
                 _terr_lbl={_tok(f_['properties'].get('label_en','')) for f_ in json.load(open(_tg,encoding='utf8'))['features'] if s['kode'] in f_['properties'].get('shots',[])}
             _war['labels']=[l_ for l_ in _lb0 if str(l_.get('text','')).strip().lower() not in _pn_ and _tok(l_.get('text','')) not in _terr_lbl]   # war label repeating a pin tag (SEINE) or the terrain layer's own label ('Toulouse road' under 'Road to Toulouse' B19-12, G5) is redundant
             if len(_war['labels'])!=len(_lb0): print('war label duplicates pin tag, dropped:',[l_.get('text') for l_ in _lb0 if l_ not in _war['labels']],flush=True)
-            RR=WV.render_war(_v,clio_dicts_for(shot_year(si),shot_year_dec(si)),_war,seeds=TERR_SEEDS,avoid=_avoid,grey=_grey,inside=_inside,pasukan=CFG.get('style',{}).get('pasukan'))   # banner pasukan ep2+ dari konfigurasi gaya; tanpa itu blok ep1 persis, logo power tidak diganti
+            RR=WV.render_war(_v,clio_dicts_for(shot_year(si),shot_year_dec(si)),_war,seeds=TERR_SEEDS,avoid=_avoid,grey=_grey,inside=_inside,pasukan=CFG.get('style',{}).get('pasukan'),label_hierarki=_label_hierarki_on())   # banner pasukan + hierarki label ep2+ dari konfigurasi gaya; tanpa itu blok ep1 persis, logo power tidak diganti
             if CFG.get('style',{}).get('terrain_layer'):   # M5 terrain layer (roads, bridges, hill/forest labels), applied AFTER RR['finish'] so rivers/relief never paint over its labels; default OFF (style.terrain_layer)
                 def _terrain_fn(L_,_v=_v,_avoid=list(_avoid)+[tuple(b_) for b_ in RR.get('block_boxes',[])],_RR=RR,_s=s,_si=si,_fx=_fx,_kz=_kz):
                     import mapstyle.terrain_layer as _TL
@@ -752,12 +768,12 @@ for si,s in enumerate(SHOTS):
                 RR['terrain_fn']=_terrain_fn
         elif shot_level(s)=='tactical':   # locked v17 tactical mockup (build_tactical16.py as a function): beige DEM base, trees, rivers, straight halo labels, dot/star cities
             import mapstyle.tactical_v17 as TV
-            _cits=[(n_,lo_,la_,'star' if n_=='Paris' else 'dot') for n_,lo_,la_ in CITIES if n_ not in _pins and not any(not (_v.proj(lo_,la_)[0]+90*_fx*_kz<_a[0] or _a[2]<_v.proj(lo_,la_)[0]-8*_kz or _v.proj(lo_,la_)[1]+14*_kz<_a[1] or _a[3]<_v.proj(lo_,la_)[1]-14*_kz) for _a in _avoid)]
+            _cits=[(n_,lo_,la_,'star' if (n_ in RV.CITY_PENTING if _label_hierarki_on() else n_=='Paris') else 'dot') for n_,lo_,la_ in CITIES if n_ not in _pins and not any(not (_v.proj(lo_,la_)[0]+90*_fx*_kz<_a[0] or _a[2]<_v.proj(lo_,la_)[0]-8*_kz or _v.proj(lo_,la_)[1]+14*_kz<_a[1] or _a[3]<_v.proj(lo_,la_)[1]-14*_kz) for _a in _avoid)]
             from mapstyle.kit import gradasi_cfg as _gradasi_cfg
-            RR=TV.render_tactical(_v,clio_dicts_for(shot_year(si),shot_year_dec(si)),_act,auto_labels=_auto,cities=_cits,grey=_grey,seeds=TERR_SEEDS,avoid=_avoid,inside=_inside,trees_on=False,gradasi=_gradasi_cfg(CFG.get('style',{}).get('border_gradasi')))   # Skipper 2026-12-19: tactical TANPA pohon; gradasi ep2+ dari konfigurasi gaya episode, tanpa itu jalur ep1
+            RR=TV.render_tactical(_v,clio_dicts_for(shot_year(si),shot_year_dec(si)),_act,auto_labels=_auto,cities=_cits,grey=_grey,seeds=TERR_SEEDS,avoid=_avoid,inside=_inside,trees_on=False,gradasi=_gradasi_cfg(CFG.get('style',{}).get('border_gradasi')),label_hierarki=_label_hierarki_on(),label_laut=s.get('label_laut',()),sungai_cerita=s.get('sungai_cerita',()))   # Skipper 2026-12-19: tactical TANPA pohon; gradasi + hierarki label ep2+ dari konfigurasi gaya, tanpa itu jalur ep1
         else:
             from mapstyle.kit import gradasi_cfg as _gradasi_cfg
-            RR=RV.render_region(_v,clio_dicts_for(shot_year(si),shot_year_dec(si)),_act,TERR_SEEDS+[(28.0,40.75)],[],[],{},strait=(RV.STRAIT_1204 if shot_level(s)=='region' else None),grey=_grey,auto_labels=_auto,city_fn=_cityfn,avoid=_avoid,inside=_inside,gradasi=_gradasi_cfg(CFG.get('style',{}).get('border_gradasi')))   # gradasi ep2+ terkunci dari konfigurasi gaya episode; war/world tidak lewat sini
+            RR=RV.render_region(_v,clio_dicts_for(shot_year(si),shot_year_dec(si)),_act,TERR_SEEDS+[(28.0,40.75)],[],[],{},strait=(RV.STRAIT_1204 if shot_level(s)=='region' else None),grey=_grey,auto_labels=_auto,city_fn=_cityfn,avoid=_avoid,inside=_inside,gradasi=_gradasi_cfg(CFG.get('style',{}).get('border_gradasi')),label_hierarki=_label_hierarki_on(),label_laut=s.get('label_laut',()),label_sungai=s.get('label_sungai',()))   # gradasi + hierarki label ep2+ terkunci dari konfigurasi gaya; war/world tidak lewat sini
         _lsc=CFG.get('style',{}).get('landscape')
         if _lsc and not (isinstance(_lsc,dict) and _lsc.get('off')) and not s.get('no_landscape'):   # Skipper 2026-12-18: landscape on every map level, separate layer, default OFF (style.landscape)
             _prev_fn=RR.get('terrain_fn')
@@ -1201,8 +1217,11 @@ def event_boxes(si, war=True, lt=None, tagged=False):
             finally: CUR['si'],CUR['lt']=_c
     for nama, lon, lat, col, side in s_.get('pins', []):
         x, y = XY(lon, lat); x = min(max(x, 18), MW - 18); y = min(max(y, 18), MH - 18)
-        lab = label(nama, col); r = 16
+        r = 16
         boxes.append(('pin',(x - r, y - r, x + r, y + r)))
+        if _label_hierarki_on():   # peristiwa opsi C: label langsung di titik = subjek keras keep-out panel still
+            boxes.append(('label_peristiwa',_peristiwa_box(x,y,nama))); continue
+        lab = label(nama, col)
         lx = int(x + r + 12) if side == 'r' else int(x - r - 12 - lab.width)
         lx = min(max(lx, 4), MW - lab.width - 4); ly = int(min(max(y - lab.height / 2, 4), MH - lab.height - 4))
         boxes.append(('pin_label',(lx, ly, lx + lab.width, ly + lab.height)))
@@ -1233,9 +1252,13 @@ def event_boxes(si, war=True, lt=None, tagged=False):
         x, y = XY(*s_.get('forbid_at', (12.49, 41.89))); boxes.append(('forbid',(x - 24, y - 24, x + 24, y + 24)))
     if s_.get('route_label'):
         x, y = XY(s_['route_label']['lon'], s_['route_label']['lat'])
-        lab = label(s_['route_label']['text'], tuple(s_['route_label']['color']))
-        x = min(max(x, 4), MW - lab.width - 4); y = min(max(y, 4), MH - lab.height - 4)
-        boxes.append(('route_label',(x, y, x + lab.width, y + lab.height)))
+        if _label_hierarki_on():
+            _rb=_route_label_box(x,y,s_['route_label']['text']); _rb=(min(max(_rb[0],4),MW-(_rb[2]-_rb[0])-4),min(max(_rb[1],4),MH-(_rb[3]-_rb[1])-4),0,0); _rb=(_rb[0],_rb[1],_rb[0]+(_route_label_box(0,0,s_['route_label']['text'])[2]),_rb[1]+26)
+            boxes.append(('route_label',_rb))
+        else:
+            lab = label(s_['route_label']['text'], tuple(s_['route_label']['color']))
+            x = min(max(x, 4), MW - lab.width - 4); y = min(max(y, 4), MH - lab.height - 4)
+            boxes.append(('route_label',(x, y, x + lab.width, y + lab.height)))
     if war and shot_level(s_) == 'war' and s_.get('war'):
         import mapstyle.war_anim as _WA
         boxes += [('war_static',b) for b in _WA.static_boxes(s_['war'], lambda lo, la: XY(lo, la), pasukan=CFG.get('style',{}).get('pasukan'))]
@@ -1503,9 +1526,14 @@ for i in _times:
                 _reg=frame.crop((0,0,MW,MH)); frame.paste(_WA.draw(_reg,WAR_ANIM[si],lt,lambda lo,la: ((lambda p:(MW/2+(p[0]-MW/2)*_sc, MH/2+(p[1]-MH/2)*_sc))(screen_xy(lo,la,cam,si)))),(0,0))   # units follow the same slow drift/zoom (_sc) as the map crop; d=ImageDraw.Draw(frame,'RGBA')
         if s.get('route_label'):
             RL=s['route_label']; ex,ey=screen_xy(RL['lon'],RL['lat'],cam,shift)
-            lab=label(RL['text'],tuple(RL['color']))
-            ex=min(max(ex,4),MW-lab.width-4); ey=min(max(ey,4),MH-lab.height-4)   # clamp: route label never cut by the frame edge
-            frame.paste(lab,(int(ex),int(ey)),lab); d=ImageDraw.Draw(frame,'RGBA')
+            if _label_hierarki_on():   # label rute/pasukan ep2+: teks kecil warna faksi, tanpa tag sobek
+                _rb=_route_label_box(ex,ey,RL['text']); ex=min(max(ex,4),MW-(_rb[2]-_rb[0])-4); ey=min(max(ey,4),MH-30)
+                d.text((ex+4,ey+13),RL['text'],font=map_font(17,True),fill=tuple(RL['color'])+(255,),anchor='lm',stroke_width=3,stroke_fill=PAPER+(235,))
+            else:
+                lab=label(RL['text'],tuple(RL['color']))
+                ex=min(max(ex,4),MW-lab.width-4); ey=min(max(ey,4),MH-lab.height-4)   # clamp: route label never cut by the frame edge
+                frame.paste(lab,(int(ex),int(ey)),lab)
+            d=ImageDraw.Draw(frame,'RGBA')
         if s.get('gather'):
             cx,cy=screen_xy(*s.get('gather_to',(4.3,48.7)),cam,shift)
             for k,(lon,lat) in enumerate(s['gather']):
@@ -1590,7 +1618,9 @@ for i in _times:
             if s.get('card'):
                 _cxy=card_xy(si); _obst.append((_cxy[0]-12,_cxy[1]-12,_cxy[0]+482,_cxy[1]+(312 if s['card'] in CARD_KINDS else 230)))   # fact card drawn after tags: tag must not hide under it (B6-10/15, B13-07, review v2 G3B)
             if s.get('route_label'):
-                _rlx,_rly=screen_xy(s['route_label']['lon'],s['route_label']['lat'],cam,shift); _rll=label(s['route_label']['text'],tuple(s['route_label']['color'])); _obst.append((_rlx-4,_rly-3,_rlx+_rll.width+4,_rly+_rll.height+3))
+                _rlx,_rly=screen_xy(s['route_label']['lon'],s['route_label']['lat'],cam,shift)
+                if _label_hierarki_on(): _obst.append(_route_label_box(_rlx-4,_rly-3,s['route_label']['text']))
+                else: _rll=label(s['route_label']['text'],tuple(s['route_label']['color'])); _obst.append((_rlx-4,_rly-3,_rlx+_rll.width+4,_rly+_rll.height+3))
             if si in SLOT_REPORT and si in stills and not s.get('fullscreen'):
                 _S=SLOT_REPORT[si]; _obst.append((_S['x']-12,_S['y']-12,_S['x']+_S['w']+12,_S['y']+_S['h']+12))   # still panel drawn after tags: tag must not hide under it (B21-09 NICAEA)
         for nama,lon,lat,col,side in s.get('pins',[]):
@@ -1600,11 +1630,21 @@ for i in _times:
             u=ease_in(lt,0,FADE_TAG); r=(11+5*math.sin(min(lt*2.6,math.pi)) if lt<1.4 else 11)*(0.7+0.3*u)
             d.ellipse([x-r,y-r,x+r,y+r],outline=(255,240,200,int(255*u)),width=3)
             d.ellipse([x-5,y-5,x+5,y+5],fill=col+(int(255*u),),outline=CREAM+(int(255*u),),width=2)
-            lab=label(nama,col)
-            lx=int(x+r+12) if side=='r' else int(x-r-12-lab.width)
-            lx=min(max(lx,8),MW-lab.width-8); ly=int(min(max(y-lab.height/2,12),MH-lab.height-12))   # 8 px margin: torn edge must not clip at the frame top (RUS' B4-04)
-            _moved=False
-            if FIX.get('label_collision'):
+            if _label_hierarki_on():   # peristiwa opsi C: label langsung di titik, keep-out keras; tag sobek pensiun ep2+
+                from mapstyle.label_hierarki import draw_label_peristiwa
+                _pb=_peristiwa_box(x,y,nama)
+                if u>0: draw_label_peristiwa(frame,x,y+27,nama,map_font(20,True),col,alpha=int(255*u)); d=ImageDraw.Draw(frame,'RGBA')
+                d.ellipse([x-r,y-r,x+r,y+r],outline=(255,240,200,int(255*u)),width=3)
+                d.ellipse([x-5,y-5,x+5,y+5],fill=col+(int(255*u),),outline=CREAM+(int(255*u),),width=2)
+                lab=Image.new('RGBA',(max(1,int(_pb[2]-_pb[0])),max(1,int(_pb[3]-_pb[1])))); lx,ly=int(_pb[0]),int(_pb[1]); _moved=False
+                if u>0.9: LABEL_LOG.setdefault(si,{})[nama]=dict(dist_px=0.0,moved=False,leader=False)
+            else:
+                lab=label(nama,col)
+            if not _label_hierarki_on():
+                lx=int(x+r+12) if side=='r' else int(x-r-12-lab.width)
+                lx=min(max(lx,8),MW-lab.width-8); ly=int(min(max(y-lab.height/2,12),MH-lab.height-12))   # 8 px margin: torn edge must not clip at the frame top (RUS' B4-04)
+                _moved=False
+            if FIX.get('label_collision') and not _label_hierarki_on():
                 def _hit(lx_,ly_):
                     bx=(lx_-4,ly_-3,lx_+lab.width+4,ly_+lab.height+3)
                     return _ov(bx,_obst)>0 or _ov(bx,_placed)>0
@@ -1623,7 +1663,7 @@ for i in _times:
                     if _best: lx,ly=_best; _moved=True
                     elif _least: lx,ly=_least[1],_least[2]; _moved=True   # no free spot: least overlap wins, never the original spot under the panel (BOUVINES B20-16)
                 _placed.append((lx-4,ly-3,lx+lab.width+4,ly+lab.height+3))
-            if u>0.9:
+            if u>0.9 and not _label_hierarki_on():
                 _cx_=min(max(x,lx),lx+lab.width); _cy_=min(max(y,ly),ly+lab.height)
                 LABEL_LOG.setdefault(si,{})[nama]=dict(dist_px=round(math.hypot(x-_cx_,y-_cy_),1),moved=bool(_moved),leader=bool(_moved))
                 if si in SLOT_REPORT and si in stills and FIX.get('panel_slots') and lt>=still_in(si)+0.6:
@@ -1660,7 +1700,8 @@ for i in _times:
                     elif _jc is not None: SYM_POS[(si,nama)]=None
                 if _bx: paste_fade(frame,_b,_bx[0],_bx[1],u,0.85+0.15*u); _placed.append((_bx[0]-3,_bx[1]-3,_bx[0]+_b.width+3,_bx[1]+_b.height+3))
                 SYM_LOG.setdefault(si,{})[nama]=('ok' if _bx else 'no_water_spot')
-            paste_fade(frame,lab,lx,ly,u,0.85+0.15*u); d=ImageDraw.Draw(frame,'RGBA')
+            if not _label_hierarki_on(): paste_fade(frame,lab,lx,ly,u,0.85+0.15*u)
+            d=ImageDraw.Draw(frame,'RGBA')
         for _cx,_cy,_nm,_f,_u in _shield_caps:   # captions on top of pin rings/tags, halo keeps them readable (Otto IV)
             d.text((_cx,_cy),_nm,font=_f,fill=INK+(int(255*_u),),stroke_width=3,stroke_fill=PAPER+(int(235*_u),))
     # panel still / kartu fakta

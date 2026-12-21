@@ -28,7 +28,7 @@ def _calib():
     if _CAL is None: _CAL = json.load(open(os.path.join(HERE, 'calib_war.json')))
     return _CAL
 
-def render_war(v, clio, war, seeds=None, avoid=(), grey=(), inside=None, pasukan=None):   # pasukan='banner-shield' ep2+ terkunci: glyph blok pasukan jadi banner varian 3 di sumbernya
+def render_war(v, clio, war, seeds=None, avoid=(), grey=(), inside=None, pasukan=None, label_hierarki=False):   # pasukan='banner-shield' + label_hierarki ep2+ terkunci (Skipper 2026-12-21 17:47/18:04-18:11)
     CAL = _calib(); F = lambda t: t * S
     P = lambda lo, la: tuple(float(a) for a in v.proj(lo, la))
     kmpx = 1000.0 / v.mpp                                   # working px per km
@@ -37,7 +37,7 @@ def render_war(v, clio, war, seeds=None, avoid=(), grey=(), inside=None, pasukan
     seeds = seeds or [(-1.5, 50.2), (0.0, 50.2), (-3.0, 49.0), (-2, 48.6)]
     img, land, rel, fac = render_base(v, seeds, None, **RB)   # pass 1: land mask for symbol placement
     # ---- rivers (named, valley-snapped)
-    river = []
+    river = []   # [(nama, pts)] nama untuk label sungai cerita hierarki ep2+
     bb = box(*v.bbox)
     from tactical_v17 import load_rivers_all
     _riv = load_rivers(tuple(war['rivers'])) if war.get('rivers') else load_rivers_all()   # no list in the data = every Natural Earth river crossing the view
@@ -45,9 +45,9 @@ def render_war(v, clio, war, seeds=None, avoid=(), grey=(), inside=None, pasukan
         gi = g.intersection(bb)
         for ls in (gi.geoms if hasattr(gi, 'geoms') else [gi]):
             if ls.is_empty or ls.geom_type != 'LineString' or ls.length < (0.01 if war.get('rivers') else 0.06): continue
-            c = np.array(ls.coords); x, y = v.proj(c[:, 0], c[:, 1]); river.append(valley_path(v, np.stack([x, y], 1)))
+            c = np.array(ls.coords); x, y = v.proj(c[:, 0], c[:, 1]); river.append((n_, valley_path(v, np.stack([x, y], 1))))
     rmask = Image.new('L', (W, H), 0); rd = ImageDraw.Draw(rmask)
-    for vp in river: rd.line([tuple(p) for p in vp], fill=255, width=int(F(10)))
+    for _rn, vp in river: rd.line([tuple(p) for p in vp], fill=255, width=int(F(10)))
     rmask = np.asarray(rmask) > 0
     es = cv2.GaussianBlur(v.elev.astype(np.float32), (0, 0), 2 * S)
     gy_, gx_ = np.gradient(es, v.mpp); tan = np.hypot(gx_, gy_)
@@ -93,6 +93,12 @@ def render_war(v, clio, war, seeds=None, avoid=(), grey=(), inside=None, pasukan
     if site: block_boxes.append((gx - F(36), gy - F(36), gx + F(36), gy + F(36)))
     for lb in war.get('labels', []):
         x, y = (P(lb['lon'], lb['lat']) if 'lon' in lb else (gx, gy)); x += lb.get('dx_km', 0) * kmpx; y += lb.get('dy_km', 0) * kmpx
+        if label_hierarki and lb.get('side') in sides:   # pasukan B: label kecil warna faksi di bawah klaster banner sisinya
+            _bb = [banner_box(b) for b in blocks if b[9] == lb['side'] and not b[10]]
+            if _bb:
+                x = sum((b[0] + b[2]) / 2 for b in _bb) / len(_bb)
+                y = max(b[3] for b in _bb) + lb.get('size', 14) * S * 0.9
+                lb = dict(lb, size=min(lb.get('size', 14), 14), italic=False, bold=True)
         if 'italic' not in lb: lb = dict(lb, italic=not lb['text'].isupper())
         sz, tr, bold = lb.get('size', 17), lb.get('track', 0), lb.get('bold', not lb.get('italic', False))
         bx_ = lbl_box(x, y, lb['text'], sz, tr, bold)
@@ -128,7 +134,7 @@ def render_war(v, clio, war, seeds=None, avoid=(), grey=(), inside=None, pasukan
     # ---- terrain symbols (same order/constants as the reference)
     ter = Image.new('RGBA', (W, H), (0, 0, 0, 0)); td = ImageDraw.Draw(ter)
     sym = Image.new('RGBA', (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(sym); rng = np.random.default_rng(11)
-    for vp in river:
+    for _rn, vp in river:
         river_ribbon(td, vp, F(8))
         t_ = np.gradient(vp, axis=0); t_ /= np.hypot(t_[:, 0], t_[:, 1])[:, None] + 1e-9; nr = np.stack([-t_[:, 1], t_[:, 0]], 1)
         seg = np.hypot(*np.diff(vp, axis=0).T); cum = np.r_[0, np.cumsum(seg)]
@@ -220,6 +226,15 @@ def render_war(v, clio, war, seeds=None, avoid=(), grey=(), inside=None, pasukan
     ter.alpha_composite(lay)
     # ---- names (halo text; italic = descriptive, bold tracked caps = regions)
     nm = Image.new('RGBA', (W, H), (0, 0, 0, 0)); nd = ImageDraw.Draw(nm)
+    _river_boxes = []
+    if label_hierarki and war.get('rivers'):   # sungai A: nama sungai cerita war.rivers italic biru mengikuti alur
+        from label_hierarki import draw_label_sungai
+        _done = set()
+        for rn, vp in river:
+            if not rn or rn in _done or rn not in war['rivers']: continue
+            _b = draw_label_sungai(nm, [tuple(q) for q in vp], rn, font(14 * S, italic=True), track=S)
+            if _b: _river_boxes.append(_b); _done.add(rn)
+        nd = ImageDraw.Draw(nm)
     for lb, x, y, sz, tr, bold in labels:
         col = sides[lb['side']][1] if lb.get('side') in sides else (70, 60, 50) if lb.get('italic') else INK
         f = font(sz * S, bold=bold, italic=bool(lb.get('italic')))
@@ -229,6 +244,6 @@ def render_war(v, clio, war, seeds=None, avoid=(), grey=(), inside=None, pasukan
     names = shadow_pass(nm, blur=4, off=(3, 4), alpha=55)
     def finish(img_rgb):
         L = to_rgba(img_rgb); L.alpha_composite(ter); return L
-    allb = placed_b; ov = lambda a, b: not (a[2] <= b[0] or b[2] <= a[0] or a[3] <= b[1] or b[3] <= a[1])
+    allb = placed_b + _river_boxes; ov = lambda a, b: not (a[2] <= b[0] or b[2] <= a[0] or a[3] <= b[1] or b[3] <= a[1])
     pairs = [(i, j) for i in range(len(allb)) for j in range(i + 1, len(allb)) if ov(allb[i], allb[j])]
     return dict(img=img, land=land, rel=rel, wash=wash, finish=finish, names=names, boxes=allb, overlaps=pairs, trees=len(trees), dropped=dropped, hills=(n_mtn, n_hill), block_boxes=list(block_boxes))

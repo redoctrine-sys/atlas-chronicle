@@ -19,7 +19,7 @@ def _calib():
         CALIB = json.load(open(os.path.join(HERE, 'calib.json')))['tactical']
     return CALIB
 
-def render_tactical(v, clio, active, labels=(), cities=(), grey=(), auto_labels=(), city_col=None, hatch_geom=None, rivers_on=True, trees_on=True, seeds=None, avoid=(), inside=None, tidy=True, gradasi=None):
+def render_tactical(v, clio, active, labels=(), cities=(), grey=(), auto_labels=(), city_col=None, hatch_geom=None, rivers_on=True, trees_on=True, seeds=None, avoid=(), inside=None, tidy=True, gradasi=None, label_hierarki=False, label_laut=(), sungai_cerita=()):   # label_hierarki ep2+ terkunci (Skipper 2026-12-21 18:04-18:11); sungai_cerita = nama sungai cerita dari data-shot
     """labels: [(text, lon, lat, size, track)] fixed; auto_labels: [(text, geom, two_line)] placed by pole of inaccessibility (info.label_fit);
     cities: [(name, lon, lat, kind)] kind 'star' (capital) / 'dot'; hatch_geom: disputed land (shapely) drawn with the mockup hatch."""
     CAL = _calib()
@@ -60,6 +60,8 @@ def render_tactical(v, clio, active, labels=(), cities=(), grey=(), auto_labels=
         r_ = label_fit(v, geom, txt, 20, 5, min_size=10, two_line=two, inside=inside)
         if r_: x_, y_, sz_, ln_ = r_; items.append((ln_, x_, y_, sz_, max(2, round(sz_ * 0.27))))
     fc = font(15 * S, bold=True)
+    fc_penting = font(19 * S, bold=True); fc_biasa = font(13 * S, italic=True)   # hierarki ep2+: serif besar kota penting, italic kecil kota cerita
+    if label_hierarki: items = items[:2]   # wilayah A dikurangi di tactical: maks 2 label wilayah
     keep = np.zeros((H, W), np.uint8); boxes = {}
     def kb(name, b, m=4 * S):
         cv2.rectangle(keep, (int(b[0] - m), int(b[1] - m)), (int(b[2] + m), int(b[3] + m)), 1, -1); boxes[name] = b
@@ -77,7 +79,7 @@ def render_tactical(v, clio, active, labels=(), cities=(), grey=(), auto_labels=
     for n, lo, la, kind in cities:
         x, y = P(lo, la)
         if not (_vis[0] + 10 * S < x < _vis[2] - 10 * S and _vis[1] + 10 * S < y < _vis[3] - 10 * S): continue
-        tw = text_w(fc, n)
+        tw = text_w(fc_penting if (label_hierarki and kind == 'star') else (fc_biasa if label_hierarki else fc), n)
         _hit = lambda bb: any(not (bb[2] + 4 * S <= q[0] or q[2] + 4 * S <= bb[0] or bb[3] + 3 * S <= q[1] or q[3] + 3 * S <= bb[1]) for q in [p[1] for p in placed] + list(avoid) + [g[4] for g in city_geo])
         _in = lambda bb: bb[0] >= _vis[0] + 4 * S and bb[1] >= _vis[1] + 4 * S and bb[2] <= _vis[2] - 4 * S and bb[3] <= _vis[3] - 4 * S
         # a city name is MOVED, never deleted for a collision (review v3 N2: PARIS/ROUEN B7-17..19):
@@ -99,9 +101,9 @@ def render_tactical(v, clio, active, labels=(), cities=(), grey=(), auto_labels=
                 if ls.is_empty or ls.geom_type != 'LineString' or ls.length < RIVER_MIN_DEG: continue
                 c = np.array(ls.coords); x, y = v.proj(c[:, 0], c[:, 1]); pts = np.stack([x, y], 1)
                 big = ls.length > RIVER_BIG_DEG
-                rivers.append((big, snap_to_valley(v, pts, search=18 * S) if big else chaikin(pts, 2)))
+                rivers.append((big, snap_to_valley(v, pts, search=18 * S) if big else chaikin(pts, 2), n_))
     rm = np.zeros((H, W), np.uint8)
-    for big, pp in rivers: cv2.polylines(rm, [pp.astype(np.int32)], False, 1, int(F(9)))
+    for big, pp, _rn in rivers: cv2.polylines(rm, [pp.astype(np.int32)], False, 1, int(F(9)))
     keep |= rm
     # ---- tree icons (ink): wooded patches + steeper slopes (mockup experiment, kept)
     nt = 0; lay_t = Image.new('RGBA', (W, H), (0, 0, 0, 0)); td = ImageDraw.Draw(lay_t)
@@ -112,18 +114,44 @@ def render_tactical(v, clio, active, labels=(), cities=(), grey=(), auto_labels=
     def finish(img_rgb):
         L = to_rgba(img_rgb); L.alpha_composite(lay_t); return L
     lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
-    for big, pp in rivers: river_ribbon(d, pp, (3.4 if big else 2.2) * S, under=(210, 196, 166), fill=(150, 176, 188), edge=(70, 84, 92))
-    for (t, x, y, sz, tr), b in placed: draw_label(d, x, y, t, sz, tr)
+    for big, pp, _rn in rivers: river_ribbon(d, pp, (3.4 if big else 2.2) * S, under=(210, 196, 166), fill=(150, 176, 188), edge=(70, 84, 92))
+    _extra_boxes = []
+    if label_hierarki:
+        from label_hierarki import draw_label_laut, draw_label_sungai
+        _story = {str(x).lower() for x in (sungai_cerita or ())}
+        _done_river = set()
+        for big, pp, rn in rivers:   # sungai A: italic biru mengikuti alur, sungai cerita (nama dari data-shot; tanpa daftar: sungai besar saja, maks 2)
+            if not rn or rn.lower() in _done_river: continue
+            if _story and rn.lower() not in _story: continue
+            if not _story and not big: continue
+            if len(_done_river) >= 2: break
+            _b = draw_label_sungai(lay, [tuple(q) for q in pp], rn, font(14 * S, italic=True), track=S)
+            if _b: _extra_boxes.append(_b); _done_river.add(rn.lower())
+        for lb in label_laut or ():   # laut italic sejajar ombak dari data-shot
+            _lx, _ly = P(lb['lon'], lb['lat'])
+            _extra_boxes.append(draw_label_laut(lay, _lx, _ly, lb['text'], font(16 * S, italic=True), 7 * S, angle=lb.get('angle', 5)))
+        d = ImageDraw.Draw(lay)
+    for (t, x, y, sz, tr), b in placed:
+        if label_hierarki: draw_label(d, x, y, t, min(sz, 16), tr, col=(120, 95, 60))   # wilayah A renggang sepia, diperkecil di tactical
+        else: draw_label(d, x, y, t, sz, tr)
     for n, x, y, kind, b in city_geo:
-        if kind == 'star': star(d, x, y, F(9), GOLD); d.ellipse([x - F(3.5), y - F(3.5), x + F(3.5), y + F(3.5)], outline=(90, 60, 20, 255), width=S)
+        _fc = fc_penting if (label_hierarki and kind == 'star') else (fc_biasa if label_hierarki else fc)
+        if label_hierarki and kind == 'star':
+            from label_hierarki import draw_kastil_lingkaran_merah, draw_shield_kecil
+            draw_kastil_lingkaran_merah(d, x, y, 17 * S)
+            draw_shield_kecil(d, x + 20 * S, y - 15 * S, 13 * S, 16 * S, (city_col or {}).get(n, (150, 130, 100)))
+        elif label_hierarki:
+            from label_hierarki import draw_titik_kota_merah
+            draw_titik_kota_merah(d, x, y, 4 * S)
+        elif kind == 'star': star(d, x, y, F(9), GOLD); d.ellipse([x - F(3.5), y - F(3.5), x + F(3.5), y + F(3.5)], outline=(90, 60, 20, 255), width=S)
         elif kind == 'site': d.ellipse([x - F(9), y - F(9), x + F(9), y + F(9)], fill=MAROON, outline=(255, 255, 255, 255), width=2 * S); d.ellipse([x - F(3), y - F(3), x + F(3), y + F(3)], fill=(255, 255, 255, 255))
         else: d.ellipse([x - F(5), y - F(5), x + F(5), y + F(5)], fill=INK + (255,), outline=PAPERC + (255,), width=S)
         if b[2] > b[0]:   # anchor by where the name ended up: right/left of the dot, or centred above/below it
-            if b[0] > x: d.text((b[0], (b[1] + b[3]) / 2), n, font=fc, fill=INK, anchor='lm', stroke_width=2 * S, stroke_fill=PAPERC + (235,))
-            elif b[2] < x: d.text((b[2], (b[1] + b[3]) / 2), n, font=fc, fill=INK, anchor='rm', stroke_width=2 * S, stroke_fill=PAPERC + (235,))
-            else: d.text(((b[0] + b[2]) / 2, (b[1] + b[3]) / 2), n, font=fc, fill=INK, anchor='mm', stroke_width=2 * S, stroke_fill=PAPERC + (235,))
+            if b[0] > x: d.text((b[0], (b[1] + b[3]) / 2), n, font=_fc, fill=INK, anchor='lm', stroke_width=2 * S, stroke_fill=PAPERC + (235,))
+            elif b[2] < x: d.text((b[2], (b[1] + b[3]) / 2), n, font=_fc, fill=INK, anchor='rm', stroke_width=2 * S, stroke_fill=PAPERC + (235,))
+            else: d.text(((b[0] + b[2]) / 2, (b[1] + b[3]) / 2), n, font=_fc, fill=INK, anchor='mm', stroke_width=2 * S, stroke_fill=PAPERC + (235,))
     names = shadow_pass(lay, blur=4, off=(3, 4), alpha=55)   # already contains the layer itself
-    allb = list(boxes.values()); ov = lambda a, b: not (a[2] <= b[0] or b[2] <= a[0] or a[3] <= b[1] or b[3] <= a[1])
+    allb = list(boxes.values()) + _extra_boxes; ov = lambda a, b: not (a[2] <= b[0] or b[2] <= a[0] or a[3] <= b[1] or b[3] <= a[1])
     pairs = [(i, j) for i in range(len(allb)) for j in range(i + 1, len(allb)) if ov(allb[i], allb[j])]
     return dict(img=img, land=land, rel=rel, wash=wash, finish=finish, names=names, boxes=allb, overlaps=pairs, trees=nt, dropped=dropped)
 
