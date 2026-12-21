@@ -22,7 +22,16 @@ tanpa keputusan Skipper.
 Assembly for a map-timeline episode follows map-timeline §0 L1/L12/L13 and
 §4 (format episode `format/v<version>.json`, peta v4), not the generic defaults above:
 
-- **Master: 1280×720, 16:9, 30 fps (diputuskan Skipper 2026-12-08), subtitles burned in.**
+- **Master/resolusi — satu rumah aturan ini.** Episode 1: 1280×720,
+  16:9, 30 fps (diputuskan Skipper 2026-12-08), subtitles burned in,
+  apa adanya, tidak render ulang. **Episode 2+: render final/produk
+  1920×1080** — vonis Skipper 2026-12-21 14:18 WIB "720p kurang
+  tajam", lalu atas usulan 1080p final episode 2 ia menjawab "Oke
+  boleh kunci". Tes/QC awal tetap 960×540. Pekerjaan engine sebelum
+  render episode 2 (antrean, belum dikerjakan): skala layout
+  1280×720→1920×1080 (rail, panel, font, subtitle), uji contact
+  sheet 1080 sebelum render penuh, perkiraan waktu render diukur
+  dari satu blok tes.
 - **Loudness — satu pemilik angka: skill ini.** Target final Atlas:
   **−16 LUFS ±0,5 terintegrasi, true peak ≤ −1,0 dBTP** pada berkas
   final ter-encode (target sebelum encode TP −1,5). Skill lain

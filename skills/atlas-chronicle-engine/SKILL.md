@@ -75,6 +75,7 @@ Keadaan gate sekarang (2026-12-21, sesudah lane A): gate ep2+ keras — ERROR/ex
 
 ## Belum tercakup (jangan diklaim selesai)
 - Tahap video/audio sudah tervalidasi di ep1: episode penuh terakit final 1280×720 (59:52, −16,1 LUFS, QA PASS 2026-12-21; Blok 3+16 dirender ulang atas cacat fakta lalu dirakit ulang). Yang belum = vonis mata/telinga Skipper + publikasi, bukan validasi encode/audio.
+- Resolusi final ep2+ = 1920×1080 (Skipper 2026-12-21 "720p kurang tajam" / "Oke boleh kunci"); tes/QC 960×540; ep1 1280×720 apa adanya. Rumah aturan assembly-and-delivery; antrean engine: skala layout 1080, contact sheet 1080, ukur waktu blok tes.
 - Level war (`build_war18`): sudah terpasang dan 21 blok sudah dirender; gate ep2+ sudah dikeraskan (lihat §gate di bawah, uji 33/33).
 - Border duchy Prancis masih proksi dari departemen modern (galat 20–30 km), belum dicek ke Droysen. B1-19 memakai peta dunia lama.
 - Skrip perakit sudah diuji dengan paket produksi 1204 lokal (keluar dari repo 2026-12-21, aman di backup) dan zip Cliopatria dari repo; render dingin dari cache kosong baru diuji untuk satu shot (B1-15).

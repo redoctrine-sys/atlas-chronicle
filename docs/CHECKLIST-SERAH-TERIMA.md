@@ -90,7 +90,10 @@ dokumen ini hanya soal penyerahannya antar-agent.
 ## D. Lingkungan render (reproduksi identik)
 
 - [ ] Venv Pillow 12.2.0 (jangan Pillow sistem 10.2.0); ffmpeg/ffprobe.
-- [ ] Final 1280×720 30 fps tanpa QC_SCALE; tes/QC 960×540.
+- [ ] Final ep1 1280×720, ep2+ 1920×1080 (Skipper 2026-12-21
+      "720p kurang tajam" / "Oke boleh kunci"), 30 fps tanpa
+      QC_SCALE; tes/QC 960×540. Sebelum render ep2: skala layout
+      1080 + contact sheet 1080 + ukur waktu satu blok tes.
 - [ ] Cache wajib; kunci cache mencakup engine/layer/data/palette.
 - [ ] Serial satu lane di RAM 8 GB (dua lane 1280 OOM exit 137);
       blok OOM di-retry dengan cache dipertahankan; blok selesai

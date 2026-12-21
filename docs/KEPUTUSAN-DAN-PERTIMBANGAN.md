@@ -459,7 +459,7 @@ Klasifikasikan setiap temuan sebelum memutuskan; kelas menentukan tindakan.
 
 ## 4. Keputusan produksi dan proses
 
-### 4.1 Resolusi: tes 960×540, final 1280×720
+### 4.1 Resolusi: tes 960×540, final ep1 1280×720, final ep2+ 1920×1080
 - Keputusan (Skipper 2026-12-19): fase tes/QC sebelum layak produk memakai
   960×540; 640×360 ditolak karena label tak terbaca. Resolusi penuh
   1280×720 hanya untuk render layak produk/final atau cek detail terakhir
@@ -469,6 +469,14 @@ Klasifikasikan setiap temuan sebelum memutuskan; kelas menentukan tindakan.
 - Alasan: render engine menggambar tiap frame dari nol (±10× durasi video);
   resolusi tes menghemat jam tanpa kehilangan keterbacaan label.
 - Audit monetisasi tidak membahas resolusi — jangan mengutipnya untuk itu.
+- Episode 2+ (Skipper 2026-12-21 14:18 WIB): vonis atas episode 1
+  "720p kurang tajam"; atas usulan render final 1080p episode 2 ia
+  menjawab "Oke boleh kunci". Jadi final/produk episode 2+ =
+  1920×1080, tes/QC awal tetap 960×540, episode 1 tetap 1280×720
+  apa adanya tanpa render ulang. Antrean engine sebelum render ep2:
+  skala layout 1280×720→1920×1080 (rail, panel, font, subtitle),
+  uji contact sheet 1080 sebelum render penuh, perkiraan waktu
+  render diukur dari satu blok tes. Rumah aturan: assembly-and-delivery.
 - Status: terkunci.
 
 ### 4.2 Contact sheet sebelum render
