@@ -7,7 +7,7 @@ import tempfile
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from PIL import Image
-from mapstyle.perf import BaseCache, VectorMask, LayerStack
+from mapstyle.perf import BaseCache, VectorMask, LayerStack, SpriteStamp
 
 gagal = []
 
@@ -51,6 +51,20 @@ cek('layer stack: komposit urut base<wilayah<pasukan',
     comp.getpixel((30, 17))[:3] == (40, 40, 120) and comp.getpixel((2, 2))[:3] == (238, 229, 208))
 ls.set('efek', Image.new('RGBA', (64, 36), (0, 0, 0, 0)))
 cek('layer stack: ganti lapisan tidak menyentuh base', ls.composite().getpixel((2, 2))[:3] == (238, 229, 208))
+
+ss = SpriteStamp(variants=4)
+gambar = []
+
+
+def glyph(d, cx, cy, s):
+    gambar.append(1)
+    d.polygon([(cx - s, cy), (cx, cy - s), (cx + s, cy)], fill=(58, 42, 28, 255))
+
+
+lay = Image.new('RGBA', (128, 72), (0, 0, 0, 0))
+for i in range(6):
+    ss.stamp(lay, 'peak', 16 + i * 18, 60, 10, i % 4, glyph)
+cek('sprite stamp: digambar sekali per varian, di-stamp berulang', len(gambar) == 4 and lay.getpixel((16, 55))[3] == 255)
 
 print('test_perf:', 'PASS' if not gagal else 'FAIL %s' % gagal)
 sys.exit(1 if gagal else 0)

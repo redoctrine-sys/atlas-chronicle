@@ -136,6 +136,10 @@ def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0
     sk = opt.get('glyphs', 'sketch') == 'sketch'   # LOCKED by Skipper 2026-12-18: sketch is the default glyph set
     if sk:
         import landscape_sketch as SK
+    stamp = None
+    if sk and opt.get('sprite_stamp'):   # bekal perf tahap 4 (opt-in): glyph sprite pool, jalur lama tetap bawaan
+        from mapstyle.perf import SpriteStamp
+        stamp = SpriteStamp(variants=int(opt.get('sprite_variants', 8)))
     log = dict(peaks=0, hills=0, trees=0, grass=0, river_px=0, in_avoid_px=0)
     sp = int(lv['sp'] * k); g = lv['g'] * k
     am = int(255 * lv['a_m'])   # fixed gain per level (LV), never normalised from this frame
@@ -150,7 +154,13 @@ def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0
             s_ = g * (0.9 + 0.5 * min((e - lv['peak']) / 2200.0, 1.0)) * (0.85 + 0.3 * _hash01('peaksz', ix, iy))
             if blk[max(0, int(y - s_)):int(y + 2), max(0, int(x - s_)):int(x + s_)].any(): continue
             if sk:
-                (SK.range_ if (e > lv['peak'] + 1500 and _hash01('range', ix, iy) < 0.35) else SK.peak)(dr, x, y, s_ * 1.15, rng, 0.85 * k, am)
+                if stamp is not None:
+                    _rng_kind = 'range' if (e > lv['peak'] + 1500 and _hash01('range', ix, iy) < 0.35) else 'peak'
+                    _var = int(_hash01('sprite', ix, iy) * stamp.variants)
+                    stamp.stamp(lay, _rng_kind, x, y, s_ * 1.15, _var,
+                                lambda d_, cx, cy, ss, _k=_rng_kind, _v=_var: getattr(SK, _k)(d_, cx, cy, ss, _cell_rng('sprite-' + _k, _v, int(ss)), 0.85 * k, am))
+                else:
+                    (SK.range_ if (e > lv['peak'] + 1500 and _hash01('range', ix, iy) < 0.35) else SK.peak)(dr, x, y, s_ * 1.15, rng, 0.85 * k, am)
                 log['peaks'] += 1; continue
             dr.polygon([(x - s_, y), (x, y - s_ * 1.15), (x + s_, y)], outline=INK + (am,), fill=(214, 198, 168, int(am * 0.55)))
             dr.polygon([(x, y - s_ * 1.15), (x + s_, y), (x + s_ * 0.15, y)], fill=INK_L + (int(am * 0.8),))
@@ -186,7 +196,12 @@ def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0
                 if blk[max(0, int(y - 2 * r)):int(y + r), max(0, int(x - 2 * r)):int(x + 2 * r)].any(): continue
                 if sk:   # locked patch size/opacity/kind rule; rng is the geographic cell's, so the patch is identical shot to shot
                     _kind = 'conifer' if es[yi, xi] > 500 else ('conifer' if _hash01('treekind', ix, iy) < 0.4 else 'broadleaf')
-                    SK.forest(dr, x, y, 26.4 * k, 18 * k, rng, 1.5 * k, 235, _kind, size=4.32 * k, line_a=0.6)
+                    if stamp is not None:
+                        _var = int(_hash01('sprite', ix, iy) * stamp.variants)
+                        stamp.stamp(lay, 'forest-' + _kind, x, y, 26.4 * k, _var,
+                                    lambda d_, cx, cy, ss, _kd=_kind, _v=_var: SK.forest(d_, cx, cy, ss, ss * 18 / 26.4, _cell_rng('sprite-forest', _v, int(ss)), 1.5 * k, 235, _kd, size=4.32 * k, line_a=0.6))
+                    else:
+                        SK.forest(dr, x, y, 26.4 * k, 18 * k, rng, 1.5 * k, 235, _kind, size=4.32 * k, line_a=0.6)
                     log['trees'] += 1; continue
                 n = int(rng.integers(3, 6))
                 for j in range(n):

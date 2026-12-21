@@ -149,3 +149,32 @@ class LayerStack:
             if name in self.layers:
                 out.alpha_composite(self.layers[name])
         return out
+
+
+class SpriteStamp:
+    """Glyph gunung/pohon sebagai sprite: digambar sekali per
+    (jenis, ukuran terkuantisasi, varian), lalu di-stamp berulang.
+
+    draw_fn(draw, cx, cy, size) menggambar glyph berpusat alas di (cx, cy)
+    pada kanvas sprite; varian dibatasi (pool kecil) supaya glyph tidak
+    seragam persis tapi tetap bisa dipakai ulang. Sprite disimpan dengan
+    jangkar alas-tengah, stamp menempelkannya di (x, y) alas glyph.
+    """
+
+    def __init__(self, variants=8):
+        self.variants = max(1, int(variants))
+        self._sprites = {}
+
+    def sprite(self, kind, size, variant, draw_fn):
+        s = max(2, int(round(size)))
+        key = (kind, s, int(variant) % self.variants)
+        if key not in self._sprites:
+            pad = s
+            img = Image.new('RGBA', (4 * s, 3 * s), (0, 0, 0, 0))
+            draw_fn(ImageDraw.Draw(img), 2 * s, 3 * s - pad // 2, s)
+            self._sprites[key] = (img, 2 * s, 3 * s - pad // 2)
+        return self._sprites[key]
+
+    def stamp(self, layer, kind, x, y, size, variant, draw_fn):
+        img, ax, ay = self.sprite(kind, size, variant, draw_fn)
+        layer.alpha_composite(img, (int(round(x - ax)), int(round(y - ay))))
