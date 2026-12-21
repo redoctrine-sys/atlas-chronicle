@@ -1,7 +1,10 @@
 # Checklist Serah Terima Atlas Chronicle
 
-Ditulis 2026-12-20 atas perintah Skipper. Sumber: dokumen
-`keputusan-pertimbangan-atlas-1204-20261220.md` Bagian 8–9.
+Ditulis 2026-12-20 atas perintah Skipper; status diperbarui
+2026-12-21 (lane B). Sumber: `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md`
+Bagian 8–9. **Cara membaca:** [x] = sudah selesai dengan bukti di
+repo/keadaan kini; [ ] = belum selesai / menunggu serah terima,
+vonis, atau perintah Skipper.
 Tujuan: agent lain bisa (a) merender ulang episode 1204 identik dan
 (b) melanjutkan episode berikutnya dengan pertimbangan yang sama.
 Centang hanya dengan bukti, bukan klaim.
@@ -11,18 +14,20 @@ dokumen ini hanya soal penyerahannya antar-agent.
 
 ## A. Repo
 
-- [ ] Repo di-rename `redoctrine-video-skills` → `atlas-chronicle`
+- [x] Repo di-rename `redoctrine-video-skills` → `atlas-chronicle`
       (sesudah render final selesai; backup disegarkan dulu).
-- [ ] Remote semua worktree/clone/backup diperbarui ke nama baru;
-      rujukan nama lama di dokumen disesuaikan.
-- [ ] Branch tepat 3 di remote (main, muse-engine-lanjut-20261218,
+- [x] Remote repo bernama `atlas-chronicle` (rename selesai
+      2026-12-21; backup `atlas-chronicles-backup` di-refresh
+      terverifikasi); rujukan nama lama di dokumen aktif disesuaikan
+      (nama lama hanya di riwayat/arsip).
+- [x] Branch tepat 3 di remote (main, muse-engine-lanjut-20261218,
       claude/map-collage-events); tag arsip tetap sampai pilot terbit.
-- [ ] Basis render tercatat: Blok 1–10 `facc109`, Blok 11–21
+- [x] Basis render tercatat: Blok 1–10 `facc109`, Blok 11–21
       `285d65e`, prolog pakai ulang 1280 (alasan di dokumen Bagian 8).
-- [ ] Dokumen keputusan & pertimbangan masuk repo sebagai
+- [x] Dokumen keputusan & pertimbangan masuk repo sebagai
       `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md`, dirujuk dari skill
       atlas-chronicle-engine, story-and-shots, script-forge, checklist.
-- [ ] Skill repo tinggal 10 inti + 1 pendukung Atlas
+- [x] Skill repo tinggal 10 inti + 1 pendukung Atlas
       (footage-finder pendukung sejak 2026-12-21: penjaga lisensi +
       cek masa gambar asli, footage tidak wajib format Atlas):
       6 skill keluar dari repo
@@ -37,16 +42,17 @@ dokumen ini hanya soal penyerahannya antar-agent.
       war+region 4 seed piksel-identik; render final tanpa seed sah,
       skill dikoreksi; gate FAIL PYTHONHASHSEED dicabut, tinggal
       assert opsional determinisme (lihat §G).
-- [ ] Tidak ada mp4 belum rilis di repo publik; tidak ada kredensial
+- [x] Tidak ada mp4 belum rilis di repo publik; tidak ada kredensial
       di repo/file/chat.
 
 ## B. Paket aset terpisah (di luar repo)
 
 - [ ] Pohon aset terakit render acuan `contact-sheet-1204/assets`
-      (±206 MB) diserahkan, ATAU rar di repo terbukti identik byte
-      per byte (belum terverifikasi) — TANPA still penuh (keputusan
-      Skipper 2026-12-21: still tiap episode berbeda); cukup contoh
-      still sebagai acuan gaya.
+      (±206 MB) diserahkan — TANPA still penuh (keputusan Skipper
+      2026-12-21: still tiap episode berbeda); cukup contoh still
+      sebagai acuan gaya. Paket produksi/rar sudah keluar dari repo
+      2026-12-21 (aman di backup + riwayat git); jangan mengandalkan
+      rar di repo.
 - [ ] Data peta base (base map, DEM/Terrarium, gaya dasar) boleh
       dilampirkan sebagai fondasi bersama antar-episode.
 - [ ] Source map data wilayah negara/sejenisnya (batas, wash, label
@@ -69,11 +75,11 @@ dokumen ini hanya soal penyerahannya antar-agent.
 
 - [ ] Laporan review asli Code/Opus (sheet v2–v4, video separuh,
       Opus separuh) + contact sheet v4 diserahkan.
-- [ ] Checklist perbaikan versi terakhir ikut (di repo).
+- [x] Checklist perbaikan versi terakhir ikut (di repo).
 - [ ] Ingatan percakapan terpilih hanya atas izin Skipper
       (MEMORY.md, memory/topics/pilot-1204-*, catatan harian);
       minimal dokumen pertimbangan + checklist + skill.
-- [ ] Kanonik per skill dinyatakan: 10 inti + 1 pendukung
+- [x] Kanonik per skill dinyatakan: 10 inti + 1 pendukung
       (footage-finder) di repo; 6 skill keluar
       (5 skill umum di custom-skills, sudah disinkronkan 2026-12-20,
       + duplikat atlas-chronicle-engine-muse dihapus);
@@ -130,7 +136,8 @@ dokumen ini hanya soal penyerahannya antar-agent.
 Daftar kanonik antrean engine: `CHECKLIST-PERBAIKAN-1204.md` bagian
 akhir ("Pembersihan sampah skill + aturan still ep2"). Semua antrean
 engine di bawah SELESAI 2026-12-21 sesudah rakit final ep1
-(uji negatif tools/test_gate_ep2.py 13/13 PASS, preflight ep1 exit 0),
+(uji tools/test_gate_ep2.py 33/33 PASS sesudah lane A penutup celah
+lolos-diam-diam, preflight ep1 legacy warn),
 sebelum shot plan episode 2, dengan uji negatif wajib per gate (kasus
 sengaja melanggar harus FAIL, kasus sah harus lolos).
 
@@ -140,12 +147,20 @@ sengaja melanggar harus FAIL, kasus sah harus lolos).
       3–4 dtk.
 - [x] Tutup lubang "still belum ada selalu warn": selingan tanpa still
       tidak boleh lolos sebagai warn saat gerbang selingan dikeraskan.
-- [x] Lint alasan jeda >90 dtk: field alasan wajib di shot plan
-      (`war-gerak-rutin` / `napas-sengaja`), FAIL hanya bila alasan
-      kosong; jeda tanpa still >60 dtk = peringatan.
-- [x] Panel terikat kata kunci VO: implementasikan dulu ikatan panel ke
-      kata kunci VO (panel tiba saat benda/tempat/tokoh disebut, jeda
-      ≤1 dtk), lalu peringatan bila jeda lewat — bukan FAIL angka.
+- [x] Lint alasan jeda antar-panel >90 dtk: field
+      `alasan_jeda_still` wajib (`war-gerak-rutin` / `napas-sengaja`),
+      FAIL ep2+ hanya bila alasan kosong; jeda antar-panel >45 dtk
+      = peringatan (ambang 45, bukan 60).
+- [x] Aturan panel still 860bd74 (vonis Skipper 2026-12-21 13:40:
+      panel ep1 kurang banyak, ep2+ lebih banyak): panel terikat kata
+      kunci VO (lag kata kunci ≤1 dtk), panel 560×315 dinamis,
+      selingan war beraksi sesudah kontak maks 3 dtk, diagnosis
+      frekuensi/%layar satu rumah di story-and-shots §"Aturan still
+      episode 2+" (angka target usulan Kowalski, bukan gerbang);
+      gate terkait dikeraskan lane A (33/33).
+- [x] Panel terikat kata kunci VO: `panel_kata_kunci` +
+      `panel_start_dtk` + `panel_kata_kunci_dtk` di data-shot;
+      lag kata kunci >1 dtk = ERROR ep2+, belum terikat = peringatan.
 - [x] Shield negara/pasukan FAIL (shield tokoh tanpa aksi perang/
       pasukan dan tidak melambangkan negara tidak sah).
 - [x] Landscape war: cek keberadaan landscape + overlap pin/blok FAIL,
@@ -165,7 +180,7 @@ sengaja melanggar harus FAIL, kasus sah harus lolos).
 
 ## Belum terverifikasi (jangan diklaim beres)
 
-- [ ] Rar di repo identik pohon aset terakit.
+- [x] Rar/paket produksi keluar dari repo 2026-12-21 (backup aman terverifikasi); kesamaan rar vs pohon aset tidak lagi relevan sebagai jalur serah terima.
 - [ ] Naskah repo identik naskah stage.
 - [ ] Lisensi per aset VO/BGM/SFX satu per satu.
 - [ ] Render ulang semua blok satu basis `285d65e`.

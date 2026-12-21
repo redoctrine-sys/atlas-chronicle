@@ -227,8 +227,8 @@ Klasifikasikan setiap temuan sebelum memutuskan; kelas menentukan tindakan.
   (war beraksi maks 3 dtk). Babak tetap tanpa kartu tersendiri —
   tulisan menempel pada selingan pembuka, bukan shot baru. Ep1 apa
   adanya tanpa tulisan ini, tidak render ulang. Field `teks_selingan`
-  wajib ep2+, lint engine antre sesudah render Blok 3/16 sebelum shot
-  plan ep2.
+  wajib ep2+; gate + renderer `teks_selingan` sudah ada 2026-12-21
+  (lane A, uji 33/33).
 - Satu kebenaran rinci: story-and-shots §"Pohon produksi, judul,
   thumbnail" + §"Aturan still episode 2+"; map-timeline merujuk.
 - Status: terkunci.
@@ -334,31 +334,24 @@ Klasifikasikan setiap temuan sebelum memutuskan; kelas menentukan tindakan.
 - Panel terikat kata kunci VO (episode 2): panel tiba saat
   benda/tempat/tokohnya disebut, jeda ≤1 dtk dari kata kunci VO,
   peringatan bila lewat — bukan angka tetap menunggu ±2,4 dtk sesudah
-  shot mulai. Implementasi engine-nya antre di daftar gate tunda
-  (`CHECKLIST-PERBAIKAN-1204.md` bagian akhir, dirujuk
-  `docs/CHECKLIST-SERAH-TERIMA.md` §G): implementasikan dulu, lalu
-  peringatan.
+  shot mulai. Implementasi engine sudah ada 2026-12-21 (lane A):
+  `panel_kata_kunci`/`panel_start_dtk`/`panel_kata_kunci_dtk` di
+  data-shot, lag kata kunci >1 dtk ERROR ep2+, belum terikat
+  peringatan; nama field satu rumah di skill atlas-chronicle-engine.
 - Vonis Skipper 2026-12-21 13:40 WIB: "untuk still, ketika bukan
   full screen still, menurutku masih kurang banyak stillnya" — panel
-  still episode 1 (155/335 shot, ±30% layar, 2,59/menit) terasa
-  kurang banyak; episode 2+ panel harus lebih banyak dari episode 1.
-  Episode 1 apa adanya, tidak render ulang.
-- Ambang diagnosis still episode 2 — **diagnosis, bukan gerbang angka
-  dan bukan kuota**; angka dinaikkan 2026-12-21 sebagai **usulan
-  Kowalski menunggu vonis mata contact sheet ep2, bukan aturan
-  Skipper**: panel di mayoritas shot yang menyebut tempat/orang/
-  benda konkret; 3,0–3,8 kemunculan panel/menit per episode;
-  35–45% waktu layar panel+selingan per episode; per blok ≥20%
-  kecuali blok ditandai `napas` dengan alasan (napas sesudah puncak,
-  bukan di puncaknya); jeda tanpa panel >45 dtk = peringatan
-  (usulan, dari >60 dtk), >90 dtk wajib field alasan
-  di shot plan (`war-gerak-rutin`/`napas-sengaja`) — lint FAIL hanya
-  bila alasan kosong (lint-nya sendiri antre di daftar gate tunda);
-  jarak antar-fullscreen ±45 dtk–5 menit. Diagnosis ini menilai rasa
-  "still jarang"; ia tidak menggagalkan episode dan tidak memaksa
-  still ditambah demi angka. Variasi tempat/peristiwa ikut dinilai,
-  bukan hanya jumlah (pelajaran Blok 18: panel kota yang sama
-  beruntun terasa miskin still).
+  still episode 1 terasa kurang banyak; episode 2+ panel harus lebih
+  banyak dari episode 1. Episode 1 apa adanya, tidak render ulang.
+- Patokan ep1 dan ambang diagnosis ep2+ (frekuensi panel, %layar
+  panel+selingan, jeda antar-panel, per blok, variasi tempat) **satu
+  rumah di story-and-shots §"Aturan still episode 2+"** — dokumen ini
+  tidak mencetak ulang angka targetnya. Di sana denominator patokan
+  dijelaskan (155 panel dari 335 shot Blok 1–21; total episode 347
+  termasuk 12 prolog) dan %layar dibedakan panel saja vs
+  panel+selingan. Angka diagnosis adalah usulan Kowalski menunggu
+  vonis mata contact sheet ep2, bukan aturan Skipper dan bukan
+  gerbang angka/kuota; lint jeda antar-panel sudah ditegakkan gate
+  ep2+ (lane A).
 - Status: terkunci; pelonggaran + diagnosis episode 2 di atas vonis
   Skipper 2026-12-21.
 
@@ -534,9 +527,11 @@ Klasifikasikan setiap temuan sebelum memutuskan; kelas menentukan tindakan.
   bergerak, tag = penanda pemulihan tetap. Merge ke main adalah keputusan
   Skipper. Penghapusan branch/file hanya atas persetujuan eksplisit per
   kelas sesudah audit — backup saja tidak mengizinkan menghapus aslinya.
-  Rar paket produksi + zip Cliopatria baru dihapus sesudah backup aman dan
-  salinan zip Code terverifikasi (belum), tulis ulang riwayat sesudah
-  M14/M15.
+  Keadaan kini (2026-12-21): paket produksi/rar sudah keluar dari
+  repo (salinan aman terverifikasi di backup; riwayat git masih
+  memuatnya, tulis ulang riwayat hanya sesudah pilot terbit atas
+  perintah Skipper); zip Cliopatria tetap di repo sebagai sumber
+  wash aktif.
 - Publikasi hanya atas perintah eksplisit Skipper. Paket upload ditunda
   ("Nanti saja, fokus engine dan vonis Blok 1 dulu") — jangan ditawarkan lagi
   sampai Skipper membukanya.
@@ -637,7 +632,7 @@ Menunggu mata/telinga Skipper (jangan diputuskan agent):
   Timurid); B10-08 pantai Normandia.
 - BGM/SFX keseluruhan dan uji lafal VO 347 baris (G-HUMAN); pengucapan nama
   sulit dibantu subtitle dinilai aman, tapi uji dengar penuh belum.
-- Merge ke main; penghapusan rar/zip + tulis ulang riwayat; 1215 vs 1219
+- Merge ke main; tulis ulang riwayat git (rar/mp4 lama di riwayat) sesudah pilot terbit; 1215 vs 1219
   untuk urutan seri; penyempitan aturan sapuan batas bab.
 
 Sengaja dibiarkan untuk episode 2 (stop rule §1.3, jangan dibuka tanpa
@@ -665,14 +660,11 @@ perintah Skipper atau cacat fakta baru):
 - Setiap keputusan baru Skipper yang mengubah pertimbangan ditambahkan ke
   dokumen ini dengan tanggal dan statusnya, pada revisi yang sama dengan
   perubahan engine/skill-nya.
-- Usulan penempatan di repo (integrasi sesudah render final selesai, jangan
-  menggeser HEAD worktree render yang sedang jalan):
-  `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md` di branch kerja
-  `muse-engine-lanjut-20261218`, dirujuk dari `skills/atlas-chronicle-engine/SKILL.md`
-  (bagian kunci), `skills/story-and-shots/SKILL.md` (selingan still, cek
-  masa), `skills/script-forge/` (tata bahasa + signifikansi), dan
-  `CHECKLIST-PERBAIKAN-1204.md` (kelas temuan §1.4). Merge ke main tetap
-  keputusan Skipper.
+- Penempatan di repo **sudah dilakukan** (2026-12-21): dokumen ini di
+  `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md` branch kerja
+  `muse-engine-lanjut-20261218`, dirujuk dari skill
+  atlas-chronicle-engine, story-and-shots, script-forge, dan
+  checklist. Merge ke main tetap keputusan Skipper.
 
 Sumber dokumen ini: MEMORY.md, memory/topics/pilot-1204-detail.md,
 memory/topics/pilot-1204-history-20261208-19.md, memory/2026-12-20.md,
@@ -717,15 +709,14 @@ terukur.
   engines/atlas-chronicle-1204/engine-block/requirements.txt`.
 - Env render final (dari skrip lane, terverifikasi di proses berjalan):
   `MAP_OUT=<folder>/mapoutA`, `LANDSCAPE=1`, `PYTHONUTF8=1`,
-  `QC_SCALE` TIDAK diset. Perhatian: skill engine mewajibkan
-  `PYTHONHASHSEED=0` ("label acak ditentukan seed ini; tanpa itu hasil
-  beda"), tetapi skrip lane render final TIDAK menyetelnya dan proses
-  Blok 11 yang berjalan tidak memuatnya. Artinya render acuan ini jalan
-  tanpa PYTHONHASHSEED. Agent reproduksi harus meniru keadaan acuan
-  (tanpa seed) untuk identik dengan episode ini, dan mencatat
-  ketidaksesuaian skill-vs-praktik ini sebagai temuan — jangan diam-diam
-  "memperbaiki" di tengah reproduksi. Apakah label benar-benar berbeda
-  tanpa seed pada data final: **belum terverifikasi**.
+  `QC_SCALE` TIDAK diset, dan render acuan jalan tanpa
+  `PYTHONHASHSEED`. Keadaan kini (2026-12-21): uji Blok 10
+  war+region dengan 4 seed berbeda terbukti piksel-identik, skill
+  engine dikoreksi, gate FAIL PYTHONHASHSEED dicabut — render tanpa
+  seed sah dan tidak diulang; seed hanya wajib untuk QA legacy
+  `--seed-mode python_hash`. (Dulu skill mewajibkan
+  `PYTHONHASHSEED=0` dan ketidaksesuaian skill-vs-praktik itu dicatat
+  sebagai temuan; temuan itu sudah tertutup uji di atas.)
 - Resolusi final 1280x720 30fps tanpa QC_SCALE. Tes/QC 960x540 memakai
   `QC_SCALE=0.75`. Jangan campur: blok final yang terlanjur QC_SCALE
   harus dirender ulang.
@@ -798,7 +789,7 @@ Identik karena: engine Pillow menggambar tiap frame dari data yang sama
 data shot + config + still + VO terkunci, snapshot tahun per blok
 terkunci, aset terakit sama. Yang bisa membuat beda: versi Pillow,
 QC_SCALE tertinggal, LANDSCAPE mati, cache peta basi dari kode lama,
-PYTHONHASHSEED (lihat 8.2), aset still/VO versi lain.
+aset still/VO versi lain. (PYTHONHASHSEED terbukti tidak mengubah piksel, lihat 8.2.)
 
 Agent baru TIDAK boleh mengubah tanpa perintah Skipper: naskah terkunci
 v3.19.11, snapshot per blok, `year_dec` shot kilas balik, aturan panel
@@ -858,12 +849,12 @@ Sudah di repo (branch kerja, terverifikasi daftar file):
   `peta/fonts/`).
 - `peta/cliopatria.geojson.zip` (data batas wilayah; sha256 yang
   dituntut perakit tercatat di skill engine).
-- `paket-produksi-1204/paket-1204.part*.rar` — paket produksi di dalam
-  repo publik; inilah yang membuat repo ±922 MB. Isi persis rar
-  terhadap pohon aset terakit saat ini: **belum terverifikasi** byte
-  per byte; jangan klaim rar = aset final tanpa membandingkannya.
+- Paket produksi/rar **sudah keluar dari repo** 2026-12-21 (salinan
+  aman terverifikasi di backup `atlas-chronicles-backup`; riwayat
+  git masih memuatnya). Jangan mengandalkan rar di repo sebagai
+  jalur serah terima.
 - Manifest kredit (`credits-manifest.json`) + `tools/credits.py`;
-  checklist, skill 19 (13 inti sesudah perapian yang diputuskan),
+  checklist, skill 10 inti + 1 pendukung (keadaan sesudah perapian 2026-12-21),
   dokumen review frame, serah terima engine.
 - 259 file gambar/audio/font ter-track di repo (still sebagian,
   referensi peta terkunci v17/v18-hybrid di branch
@@ -873,8 +864,8 @@ Di luar repo (workspace Muse, harus diserahkan terpisah):
 - Pohon aset terakit yang benar-benar dipakai render:
   `~/workspace/contact-sheet-1204/assets` (±206 MB; still per blok,
   bgm-sfx, data-shot, format, peta, shot_plan). Ini input `--assets`
-  render acuan. Tanpa ini (atau rar yang terbukti identik) agent lain
-  tidak bisa merender identik.
+  render acuan. Tanpa pohon aset ini agent lain tidak bisa
+  merender identik (paket produksi di backup adalah sumbernya).
 - VO final per baris/blok dan BGM/SFX final beserta lisensinya:
   tersebar di `~/workspace/produksi-1204/` (vo*, audio, audio-final)
   dan pohon aset. Manifest 18 aset jelas + gate credits PASS tercatat,
@@ -898,19 +889,17 @@ Di luar repo (workspace Muse, harus diserahkan terpisah):
   v1-v4, frame QC — semua di workspace, tidak di repo (dan mp4 memang
   tidak boleh masuk repo publik).
 
-Kesimpulan aset: repo + rar di dalamnya mungkin cukup untuk membangun
-ulang aset, tetapi yang terbukti dipakai render acuan adalah pohon aset
-di workspace. Paket serah terima yang aman = repo + pohon aset terakit
-(atau bukti rar identik) + thumbnail + deskripsi/kredit — dengan
-penajaman keputusan Skipper 2026-12-21 di §9.6: still penuh tidak ikut,
-data peta base boleh ikut, source map wilayah dibuat baru per episode.
+Kesimpulan aset: yang terbukti dipakai render acuan adalah pohon aset
+di workspace; rar/paket produksi sudah keluar dari repo (backup).
+Paket serah terima yang aman = repo + pohon aset terakit
++ thumbnail + deskripsi/kredit — dengan penajaman keputusan Skipper
+2026-12-21 di §9.6: still penuh tidak ikut, data peta base boleh
+ikut, source map wilayah dibuat baru per episode.
 
 ### 9.2 Pengetahuan di luar repo
 
-- Dokumen keputusan & pertimbangan ini sendiri: saat ditulis masih di
-  `your_files/`, belum di repo; integrasi ke
-  `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md` sesudah render selesai (§7).
-  Tanpa dokumen ini agent lain hanya punya aturan, bukan pertimbangan.
+- Dokumen keputusan & pertimbangan ini sendiri: **sudah di repo**
+  (`docs/KEPUTUSAN-DAN-PERTIMBANGAN.md`, 2026-12-21).
 - Ingatan percakapan: `~/MEMORY.md`, `~/memory/topics/pilot-1204-*.md`,
   catatan harian `~/memory/2026-12-*.md`, sintesis alignment. Ini
   memuat vonis, koreksi, dan konteks yang belum semua masuk skill.
@@ -980,12 +969,12 @@ Untuk melanjutkan episode berikutnya:
 
 Belum ada di repo, harus diserahkan terpisah (atau dimasukkan atas
 keputusan Skipper):
-1. Pohon aset terakit render acuan (atau bukti rar repo identik),
+1. Pohon aset terakit render acuan (dari paket produksi di backup),
    tanpa still penuh — cukup contoh still acuan gaya (§9.6).
 2. Thumbnail terkunci E v7.
 3. Deskripsi + kredit upload final.
-4. Dokumen keputusan & pertimbangan ini (integrasi terjadwal sesudah
-   render; sampai itu terjadi, ini celah nomor satu pertimbangan).
+4. (Selesai 2026-12-21: dokumen keputusan & pertimbangan sudah di
+   repo `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md`.)
 5. Laporan review Code/Opus asli + contact sheet v4 (bukti vonis).
 6. VO/BGM/SFX final + bukti lisensi per aset di luar manifest.
 7. Ingatan percakapan terpilih (hanya atas izin Skipper).
@@ -998,11 +987,10 @@ Cliopatria zip, manifest kredit + gate, checklist, skill inti,
 referensi peta terkunci (branch terpisah), riwayat commit/tag untuk
 memulihkan yang terhapus.
 
-Belum terverifikasi dalam audit ini: kesamaan rar vs pohon aset,
-kesamaan naskah repo vs stage, lisensi per aset VO/BGM/SFX, versi
+Belum terverifikasi dalam audit ini: kesamaan naskah repo vs stage, lisensi per aset VO/BGM/SFX, versi
 script-forge repo vs custom-skills, dan render ulang satu basis
 `285d65e` untuk semua blok. Jangan klaim paket serah terima lengkap
-sebelum lima hal itu diperiksa.
+sebelum hal-hal itu diperiksa.
 
 
 ### 9.6 Keputusan paket serah terima (Skipper, 2026-12-21 10:46 WIB)

@@ -158,11 +158,12 @@ Perbaikan Sonnet saja, jangan Opus. Tes contact sheet sebelum render video.
 
 ## Pembersihan sampah skill + aturan still ep2 (2026-12-21, vonis Skipper)
 - [x] Aturan still ep2 masuk story-and-shots/map-timeline/atlas-chronicle-engine; ep1 apa adanya, tidak render ulang still.
+- [x] Aturan panel still 860bd74 (vonis Skipper 2026-12-21 13:40 panel ep1 kurang banyak): diagnosis frekuensi/%layar + jeda antar-panel >45 dtk peringatan / >90 dtk wajib alasan satu rumah di story-and-shots §"Aturan still episode 2+"; lag kata kunci ≤1 dtk; angka target usulan Kowalski menunggu vonis mata contact sheet ep2.
 - [x] Rumah kanonik repo: script-forge v3.0.0, story-and-shots v1.2.0; map-collage-events diarsipkan ke docs/arsip/ sesudah aturan hidup diangkat.
-- [x] Gate FAIL dikeraskan di engine — SELESAI 2026-12-21 sesudah rakit final ep1 (preflight --episode N, ep1 legacy warn, ep2+ ERROR; uji negatif tools/test_gate_ep2.py 13/13 PASS; preflight ep1 exit 0):
+- [x] Gate FAIL dikeraskan di engine — SELESAI 2026-12-21 sesudah rakit final ep1 (preflight --episode N, ep1 legacy warn, ep2+ ERROR; uji tools/test_gate_ep2.py 33/33 PASS sesudah lane A; preflight ep1 exit 0):
   - [x] Selingan: war aksi_cerita <=3 dtk sesudah kontak diizinkan, antarblok/statis 3-4 dtk, pelanggaran ERROR.
   - [x] Lubang "still belum ada selalu warn" ditutup: still terdaftar tanpa file = still_file ERROR (preflight + shot_plan ep2+).
-  - [x] Lint alasan jeda >90 dtk: alasan_jeda_still enum wajib ep2+, >60 dtk warn.
+  - [x] Lint alasan jeda antar-panel >90 dtk: alasan_jeda_still enum wajib ep2+, jeda antar-panel >45 dtk warn (ambang 45, bukan 60).
   - [x] Panel terikat kata kunci VO: panel_kata_kunci+panel_start_dtk, engine still_in memakainya, belum terikat = warn, kata kunci tidak di VO = ERROR.
   - [x] Shield negara/pasukan FAIL: shield_kind/shield_pos ERROR.
   - [x] Landscape war: keberadaan wajib (preflight), overlap pin/blok/tag FAIL default engine (config ep1 landscape_gate warn eksplisit agar reproduksi ep1 tidak berubah).

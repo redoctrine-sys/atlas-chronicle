@@ -12,7 +12,7 @@ episode:
 
 panel_still:
   ukuran_px: [560, 315]        # TERKUNCI Skipper 2026-12-15 (bukan 640x360 / 830x467)
-  posisi: "bawah-kiri"
+  posisi: "dinamis per shot"   # slot dipilih menghindari subjek keras; menyusut 560x315 -> 440x248 (bukan bawah-kiri terkunci)
   area_peta_px: [1120, 623]
   rel_timeline_px: 160
   label_tempat_px: 14.625      # @1280, vonis mata Skipper
@@ -36,7 +36,7 @@ audio:
       - "vo-perbaikan36-20261215"
   bgm:
     penempatan: "audio-final/bgm-penempatan-episode.json"
-    sfx_cues: "audio-final/sfx_cues.json"
+    sfx_cues: null   # TIDAK ADA di repo: sfx_cues.json ada di paket produksi lokal/backup (manifest paket Blok 1), bukan audio-final/ repo; jangan rujuk sebagai path repo
 
 peta:
   pemilik: "map-creator"       # base map/DEM/mask/styling; cerita/shot/gerak: map-timeline
