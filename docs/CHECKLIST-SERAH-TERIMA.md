@@ -5,6 +5,9 @@ Ditulis 2026-12-20 atas perintah Skipper. Sumber: dokumen
 Tujuan: agent lain bisa (a) merender ulang episode 1204 identik dan
 (b) melanjutkan episode berikutnya dengan pertimbangan yang sama.
 Centang hanya dengan bukti, bukan klaim.
+Isi paket per episode (wajib ada / perlu dicari / dibuat baru, cara
+mencari dan mengolahnya) ada di `docs/CHECKLIST-DOKUMEN-PAKET.md`;
+dokumen ini hanya soal penyerahannya antar-agent.
 
 ## A. Repo
 

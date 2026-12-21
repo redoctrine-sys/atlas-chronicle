@@ -9,7 +9,7 @@ description: >-
 
 # atlas-chronicle-engine
 
-> Keputusan & pertimbangan produksi (alasan di balik aturan, vonis Skipper, reproduksi render): `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md`. Serah terima: `docs/CHECKLIST-SERAH-TERIMA.md`.
+> Keputusan & pertimbangan produksi (alasan di balik aturan, vonis Skipper, reproduksi render): `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md`. Serah terima: `docs/CHECKLIST-SERAH-TERIMA.md`. Paket per episode (wajib ada/perlu dicari/dibuat baru): `docs/CHECKLIST-DOKUMEN-PAKET.md`.
 
 Engine = `engines/atlas-chronicle-1204/engine-block/block_engine.py`, dikendalikan config + data. Skill ini hanya cara MENJALANKANNYA. Aturan visual ada di `engines/atlas-chronicle-1204/docs/aturan-visual-per-blok-1204.md` (bagian 25). Jangan mengubah aturan, config gaya, atau kode engine untuk "membuat lolos"; kalau gagal, laporkan.
 

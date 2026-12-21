@@ -19,7 +19,7 @@ description: "Plan video like a production: beats, shot lists, storyboards, revi
 > Label wilayah memakai nama zaman shot (mis. IBERIA, LANGUEDOC,
 > PATRIMONY OF ST PETER, DELHI SULTANATE), bukan nama modern.
 
-> Keputusan & pertimbangan produksi (alasan di balik aturan, vonis Skipper, reproduksi render): `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md`. Serah terima: `docs/CHECKLIST-SERAH-TERIMA.md`.
+> Keputusan & pertimbangan produksi (alasan di balik aturan, vonis Skipper, reproduksi render): `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md`. Serah terima: `docs/CHECKLIST-SERAH-TERIMA.md`. Paket per episode (wajib ada/perlu dicari/dibuat baru): `docs/CHECKLIST-DOKUMEN-PAKET.md`.
 
 v1.1.5 (2026-12-15, sisa review Duet 132362e): panel still kanonik **560×315 posisi dinamis per shot** (keputusan Skipper 2026-12-20, menggantikan bawah-kiri/830×467 lama); catatan ukuran lama di bawah bertanda digantikan.
 
