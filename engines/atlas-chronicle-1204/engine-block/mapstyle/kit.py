@@ -35,8 +35,32 @@ def measure_relief(fac, land, patch=32):
 
 PAPER_LAND = np.array([238, 229, 208], np.float32)
 
+# Border GRADASI ep2+ TERKUNCI (vonis Skipper 2026-12-21 16:47 "gradasi lebar
+# ini oke... opasitasnya dinaikkan dikit, untuk yang tengahnya bukan untuk yang
+# border gradasinya", 17:14 "Oke cocok saran kowalski", 17:15 "Oke kunci"):
+# warna wilayah rembes dari tepi, paling pekat di garis batas, memudar
+# eksponensial ke interior; fill tengah = lantai opasitas interior +0.06.
+# Berlaku region+tactical lewat konfigurasi gaya episode
+# style.border_gradasi; tanpa konfigurasi itu jalur ep1 tidak berubah.
+# lebar_px dalam px skala frame final (dist/S); skala 1080p diturunkan
+# proporsional dari lebar area peta dan diverifikasi contact sheet Baghdad.
+GRADASI_EP2 = dict(lebar_px=16.0, fill_tengah=0.06,
+                   peak=dict(act=0.62, bg=0.42, vas=0.50, grey=0.34))
+
+def gradasi_cfg(cfg):
+    """style.border_gradasi episode -> dict gradasi atau None (ep1/lama).
+    True/{"on": true} = angka terkunci; dict boleh menimpa lebar_px/
+    fill_tengah (mis. skala 1080p); False/None/{"on": false} = jalur lama."""
+    if not cfg: return None
+    if cfg is True: return dict(GRADASI_EP2)
+    if isinstance(cfg, dict):
+        if cfg.get('on') is False: return None
+        g = dict(GRADASI_EP2); g.update({k: cfg[k] for k in ('lebar_px', 'fill_tengah') if k in cfg})
+        return g
+    return None
+
 def render_base(view, seeds, washes=None, gain=0.30, sigma=1.4, palette='sage', dL=0.0, cs=1.0, carve=None,
-                tint=1.0, flat=None, contour=None, contour_alpha=0.3, coast_alpha=0.75, wash_k=1.0, sea=None):
+                tint=1.0, flat=None, contour=None, contour_alpha=0.3, coast_alpha=0.75, wash_k=1.0, sea=None, gradasi=None):
     """ONE pipeline for region/tactical/war. Per-level: gain (relief) and palette (sage region / beige taktis+war).
     washes = information layer. Returns (img, land, relief_metric, fac)."""
     land = view.land_mask(seeds, carve)
@@ -60,12 +84,19 @@ def render_base(view, seeds, washes=None, gain=0.30, sigma=1.4, palette='sage', 
     for w in sorted(washes or [], key=lambda w: w['dens']):
         m = poly_mask(view, w['geom']) * land
         if m.max() <= 0: continue
-        bl = cv2.GaussianBlur(m, (0, 0), 7 * S)
-        edge = np.clip(m - bl, 0, 1)                       # pigment pooling on the inner edge
-        a = np.clip(w['dens'] * (m * wash_k + 1.5 * edge) * mott, 0, 0.92)[..., None]
+        if gradasi:   # ep2+ terkunci: a = max(dens*grad, fill*mask) * mott; tepi gradasi tidak diperkuat fill
+            dist = cv2.distanceTransform((m > 0.5).astype(np.uint8), cv2.DIST_L2, 5) / S
+            grad = np.exp(-np.maximum(dist - 0.5, 0) / float(gradasi['lebar_px'])) * (m > 0.5)
+            grad = cv2.GaussianBlur(grad.astype(np.float32), (0, 0), 0.8 * S)
+            a = np.clip(np.maximum(w['dens'] * grad, float(gradasi['fill_tengah']) * (m > 0.5)) * mott, 0, 0.92)[..., None]
+        else:
+            bl = cv2.GaussianBlur(m, (0, 0), 7 * S)
+            edge = np.clip(m - bl, 0, 1)                   # pigment pooling on the inner edge
+            a = np.clip(w['dens'] * (m * wash_k + 1.5 * edge) * mott, 0, 0.92)[..., None]
         core = (cv2.erode(m, np.ones((int(30 * S) | 1, int(30 * S) | 1), np.uint8)) > 0.99) & land   # interior only (no edge pooling)
         if core.sum() > 200: w['alpha_meas'] = float(np.median(a[..., 0][core]))
-        col = col * (1 - a) + np.array(w['color'], np.float32) * a
+        _wc = (0.82 * np.array(w['color'], np.float32) + 0.18 * PAPER_LAND) if gradasi else np.array(w['color'], np.float32)   # gradasi: warna dilembutkan ke kertas (muted Aquilan)
+        col = col * (1 - a) + _wc * a
     # shade multiplies with a warm sepia tone (profiles tinted, not grey-black); highlights stay paper-warm
     sh = np.clip(1 - fac, 0, None)[..., None]; hl = np.clip(fac - 1, 0, None)[..., None]
     col = col * (1 - sh * np.array([0.55, 0.78, 1.0])) + hl * 40

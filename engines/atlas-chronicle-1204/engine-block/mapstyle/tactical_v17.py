@@ -19,18 +19,21 @@ def _calib():
         CALIB = json.load(open(os.path.join(HERE, 'calib.json')))['tactical']
     return CALIB
 
-def render_tactical(v, clio, active, labels=(), cities=(), grey=(), auto_labels=(), city_col=None, hatch_geom=None, rivers_on=True, trees_on=True, seeds=None, avoid=(), inside=None, tidy=True):
+def render_tactical(v, clio, active, labels=(), cities=(), grey=(), auto_labels=(), city_col=None, hatch_geom=None, rivers_on=True, trees_on=True, seeds=None, avoid=(), inside=None, tidy=True, gradasi=None):
     """labels: [(text, lon, lat, size, track)] fixed; auto_labels: [(text, geom, two_line)] placed by pole of inaccessibility (info.label_fit);
     cities: [(name, lon, lat, kind)] kind 'star' (capital) / 'dot'; hatch_geom: disputed land (shapely) drawn with the mockup hatch."""
     CAL = _calib()
     wash = build_washes(v, clio)
     if tidy: from partition import tidy_washes; wash = tidy_washes(wash, smooth=SMOOTH_DEG)
     if tidy: from partition import recolor_background; recolor_background(wash, active)   # background realms: own hues, never an event party's
+    _pk = gradasi['peak'] if gradasi else None   # gradasi ep2+: dens = PEAK di garis batas
     for w in wash:
-        w['dens'] = 0.55 if w['name'] in active else ((VASSAL_DENS if w.get('vassal_event') else BG_DENS) if tidy else 0.20)      # same wash rule as region (Ridho 2026-12-15)
-        if w['name'] in grey: w['color'] = (120, 118, 112); w['dens'] = 0.26   # grey = faded but VISIBLE wash (region BG dens 0 made grey realms vanish, B17-17; act+grey capped, B13-10)
-    img, land, rel, fac = render_base(v, seeds or SEEDS_DEFAULT, wash, gain=CAL['gain'], palette='beige', dL=CAL['dL'], cs=CAL['cs'], tint=0.4, sea=(241, 236, 225))
-    if tidy:   # each border segment once: active solid (dark tone of the polity), others dashed sepia
+        w['dens'] = (_pk['act'] if w['name'] in active else ((_pk['vas'] if w.get('vassal_event') else _pk['bg']) if tidy else _pk['bg'])) if gradasi else (0.55 if w['name'] in active else ((VASSAL_DENS if w.get('vassal_event') else BG_DENS) if tidy else 0.20))      # same wash rule as region (Ridho 2026-12-15)
+        if w['name'] in grey: w['color'] = (120, 118, 112); w['dens'] = _pk['grey'] if gradasi else 0.26   # grey = faded but VISIBLE wash (region BG dens 0 made grey realms vanish, B17-17; act+grey capped, B13-10)
+    img, land, rel, fac = render_base(v, seeds or SEEDS_DEFAULT, wash, gain=CAL['gain'], palette='beige', dL=CAL['dL'], cs=CAL['cs'], tint=0.4, sea=(241, 236, 225), gradasi=gradasi)
+    if gradasi:
+        pass   # gradasi ep2+ terkunci: tanpa outline dashed/solid/border_lines
+    elif tidy:   # each border segment once: active solid (dark tone of the polity), others dashed sepia
         from partition import edge_lines
         act_l, ina_l = edge_lines(v, wash, active)
         bl = Image.new('RGBA', (W, H), (0, 0, 0, 0)); bd = ImageDraw.Draw(bl)

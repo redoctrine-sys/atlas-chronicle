@@ -18,16 +18,17 @@ VIS = [1.0, 1.0]   # visible share of the map canvas (engine: rail on the right,
 VASSAL_DENS = 0.35   # vassal of an event party: same colour family, below the event realm's 0.55   # background (non-event) realms: coloured, clearly below the event realms' 0.55 (Ridho 2026-12-16)
 GAIN = 0.34
 
-def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, strait=None, grey=(), hide_names=(), auto_labels=(), city_fn=None, avoid=(), inside=None, tidy=True):
+def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, strait=None, grey=(), hide_names=(), auto_labels=(), city_fn=None, avoid=(), inside=None, tidy=True, gradasi=None):
     """v: mapstyle View. clio: list of dict(name, member, geom). labels: [(text 'A|B', lon, lat, size, track)].
     cities: [(name, lon, lat, charge)]. city_col: {name: rgb}. Returns dict(base=RGBA, names=RGBA, boxes=..., land=bool, wash=..., metrics)."""
     wash = build_washes(v, clio)
     if tidy: from partition import tidy_washes; wash = tidy_washes(wash, smooth=SMOOTH_DEG)
     if tidy: from partition import recolor_background; recolor_background(wash, active)   # background realms: own hues, never an event party's
+    _pk = gradasi['peak'] if gradasi else None   # gradasi ep2+: dens = PEAK di garis batas, bukan wash interior
     for w in wash:
-        w['dens'] = 0.55 if w['name'] in active else ((VASSAL_DENS if w.get('vassal_event') else BG_DENS) if tidy else 0.20)     # user: inactive was too faint, active a bit stronger
-        if w['name'] in grey: w['color'] = (120, 118, 112); w['dens'] = 0.26   # grey = faded but VISIBLE wash (region BG dens 0 made grey realms vanish, B17-17; act+grey capped, B13-10)
-    img, land, rel, fac = render_base(v, seeds, wash, gain=GAIN, palette='sage', carve=strait, tint=0.4, sea=(241, 236, 225), contour=500, contour_alpha=0.3, coast_alpha=0.6)
+        w['dens'] = (_pk['act'] if w['name'] in active else ((_pk['vas'] if w.get('vassal_event') else _pk['bg']) if tidy else _pk['bg'])) if gradasi else (0.55 if w['name'] in active else ((VASSAL_DENS if w.get('vassal_event') else BG_DENS) if tidy else 0.20))     # user: inactive was too faint, active a bit stronger
+        if w['name'] in grey: w['color'] = (120, 118, 112); w['dens'] = _pk['grey'] if gradasi else 0.26   # grey = faded but VISIBLE wash (region BG dens 0 made grey realms vanish, B17-17; act+grey capped, B13-10)
+    img, land, rel, fac = render_base(v, seeds, wash, gain=GAIN, palette='sage', carve=strait, tint=0.4, sea=(241, 236, 225), contour=500, contour_alpha=0.3, coast_alpha=0.6, gradasi=gradasi)
     P = lambda lo, la: tuple(float(a) for a in v.proj(lo, la))
     fl = lambda sz: font(sz * S, bold=True)
     lab_paths = []; lab_gid = []
@@ -192,7 +193,9 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
     base_rgb = img   # caller may add its own hatches before base is built: see finish()
     def finish(img_rgb):
         L = to_rgba(img_rgb)
-        L.alpha_composite(rip); L.alpha_composite(with_opacity(bl_in, (0.85 if BG_DENS <= 0 else 0.55) if tidy else 0.35)); L.alpha_composite(with_opacity(bl_ac, 0.7))
+        L.alpha_composite(rip)
+        if not gradasi:   # gradasi ep2+ terkunci: tanpa outline dashed/solid, rembesan gradasi yang membawa batas
+            L.alpha_composite(with_opacity(bl_in, (0.85 if BG_DENS <= 0 else 0.55) if tidy else 0.35)); L.alpha_composite(with_opacity(bl_ac, 0.7))
         return L
     # ---- names layer (labels, cities, route) with the mockup's soft shadow
     lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)

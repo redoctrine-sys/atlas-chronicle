@@ -779,9 +779,12 @@ ulang still episode 1.
   map-timeline §"Inset keymap region di war/tactical"; skill
   ini tidak menyalinnya. Episode 1 apa adanya.
 - **Gaya peta ep2+ terkunci varian B "Aquilan" (vonis Skipper
-  2026-12-21 15:28 WIB, "Better no 2 sih"):** parchment tua,
-  outline wilayah warna lembut pudar + wash sangat tipis (bukan
-  wash penuh ep1, bukan outline tebal berpendar), label huruf
+  2026-12-21 15:28 WIB, "Better no 2 sih"; border dikunci
+  17:15 WIB "Oke kunci"):** parchment tua,
+  border wilayah gradasi rembes lebar ±16 px skala uji + fill
+  tengah +0,06 di region/tactical (bukan wash penuh ep1, bukan
+  outline tebal berpendar, bukan outline mentah; war tidak
+  terpengaruh, world tidak diubah), label huruf
   renggang mengikuti wilayah, ikon kota kecil, kompas, laut
   parchment bukan biru, gunung arsir halus dipertahankan, pohon
   kecil arsir sepia tanpa isi hijau realistis; wilayah yang

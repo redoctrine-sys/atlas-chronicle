@@ -11,6 +11,13 @@ episode:
   format: "format/v6.5.json"    # TODO salin/taut format bersama saat produksi
   blok: 24
 
+style:   # gaya episode 2+ terkunci; rumah aturan map-timeline
+  border_gradasi:   # vonis Skipper 2026-12-21 17:15 WIB "Oke kunci"
+    on: true
+    lebar_px: 16        # gradasi lebar, skala uji; 1080p proporsional
+    fill_tengah: 0.06   # lantai opasitas interior; border gradasi tidak diperkuat
+    berlaku: [region, tactical]   # war tidak terpengaruh, world tidak diubah
+
 panel_still:
   ukuran_px: [560, 315]
   menyusut_sampai_px: [440, 248]   # 16:9, nilai engine min_w

@@ -511,11 +511,14 @@ gayanya, bukan geometrinya.
 Gaya terkunci episode 2+:
 
 - **Parchment tua** sebagai kanvas; **laut parchment, bukan biru**.
-- Wilayah = **outline warna lembut pudar + wash sangat tipis** di
-  interior. **Bukan wash penuh** (gaya ep1/L12, panel A) dan
+- Wilayah = **border gradasi rembes + fill tengah tipis** di
+  interior (koreksi vonis di bawah; wording lama "outline warna
+  lembut pudar + wash sangat tipis" digantikan — bordernya bukan
+  garis outline). **Bukan wash penuh** (gaya ep1/L12, panel A),
   **bukan outline tebal berpendar** (referensi pertama, panel C —
-  terasa modern/game). Identitas wilayah terbaca dari warna
-  outline-nya; interior parchment membiarkan arsir lanskap hidup.
+  terasa modern/game), dan **bukan outline mentah** garis keras.
+  Identitas wilayah terbaca dari rembesan warna di tepinya;
+  interior parchment membiarkan arsir lanskap hidup.
 - **Label wilayah huruf renggang mengikuti bentuk wilayah**
   (letter-spaced mengikuti bentangan polity), bukan label padat
   satu titik.
@@ -533,24 +536,69 @@ Gaya terkunci episode 2+:
 
 Syarat Kowalski yang ikut terkunci bersama vonis ini (diusulkan
 Kowalski saat contact sheet diserahkan, bukan kata Skipper):
-**wilayah yang sedang dibahas ditegaskan sesaat** — outline-nya
-sedikit menebal dan/atau wash-nya naik tipis — agar terbaca di
+**wilayah yang sedang dibahas ditegaskan sesaat** — rembesan
+gradasinya dan/atau fill-nya naik tipis — agar terbaca di
 layar kecil saat penonton harus tahu wilayah mana yang berubah;
 di luar momen itu gaya halus B berlaku penuh. Penegasan ini
 menggantikan cara ep1 "wilayah dibahas menyala penuh" untuk
-episode 2+; sebutan sambil lalu tetap cukup label + outline biasa.
+episode 2+; sebutan sambil lalu tetap cukup label + gradasi biasa.
+
+### Border gradasi TERKUNCI (vonis Skipper 2026-12-21 sore)
+
+Kata Skipper persis: 16:24 WIB "bagian border itu bukan outline
+mentah gitu, tapi dia gradasi gitu ini aku ga cocok semua" —
+menolak varian outline mentah. 16:47 WIB atas contact sheet
+gradasi: "Oke untuk hasil yang kamu mencoba gradasi itu
+sepertinya si nomor gradasi lebar ini oke. Tapi mungkin warna
+filternya opasitinya dinaikkan dikit. Untuk yang tengahnya bukan
+untuk yang border gradasinya." 17:14 WIB atas contact sheet
+fill: "Oke cocok saran kowalski". 17:15 WIB: "Oke kunci".
+
+Yang terkunci:
+
+- Border wilayah = **gradasi warna rembes dari tepi**: paling
+  pekat di garis batas, memudar eksponensial ke interior
+  parchment/ivory. Tanpa garis outline keras (dashed sepia /
+  solid gelap tidak digambar di region/tactical mode ini).
+- **Lebar gradasi ±16 px pada skala uji 960×540** (varian lebar;
+  varian sempit ±6 px tidak dipilih). Angka terkunci pada skala
+  uji itu; skala 1080p diturunkan proporsional dari lebar area
+  peta dan diverifikasi contact sheet Baghdad sebelum render
+  episode.
+- **Fill tengah lantai opasitas +0,06**: interior jauh dari
+  batas naik ke lantai 0,06, bukan bidang warna penuh. Rumus
+  engine `a = max(dens*grad, fill*mask) * mott` — di tepi
+  gradasi di atas lantai fill, jadi **border gradasi tidak
+  diperkuat** oleh fill. Angka +0,06 usulan Kowalski yang
+  disetujui Skipper ("Oke cocok saran kowalski" lalu "Oke
+  kunci"), terkunci sebagai angka.
+- Berlaku **region dan tactical**. **War tidak terpengaruh**
+  (wash wilayah tidak masuk frame war sempit; panel war identik
+  di semua varian fill). **World tidak diubah** (Skipper
+  15:30 WIB: "World menurutku dah oke").
+- Engine: konfigurasi gaya episode `style.border_gradasi`
+  (`{on, lebar_px, fill_tengah}`; template ep2 1258 menyala
+  16/0,06), diteruskan `block_engine.py` ke
+  `render_region`/`render_tactical` → `kit.render_base`
+  (`GRADASI_EP2`, dens = peak di garis batas: aktif 0,62,
+  latar 0,42, vasal 0,50, grey 0,34; warna dilembutkan ke
+  kertas). Tanpa konfigurasi itu jalur ep1 tidak berubah;
+  konfigurasi masuk hash cache shot.
+- Acuan visual: `~/workspace/your_files/contact-sheet-border-gradasi-fill-20261221.png`
+  (kolom +0,06) dan `contact-sheet-border-gradasi-20261221.png`
+  (panel lebar), shot asli B8-03 + war B8-06.
 
 Hubungan dengan kunci lama: L12 (gaya peta v4 wash cat air) dan
 aturan wash penuh §4 tetap berlaku **episode 1 apa adanya** —
 tidak ada render ulang ep1 untuk gaya ini. Untuk episode 2+,
 bagian ini yang berlaku bila bertentangan dengan L12/§4 soal
-wash/outline/pohon/laut; aturan lain L12 (proyeksi, border hanya
+wash/border/pohon/laut; aturan lain L12 (proyeksi, border hanya
 polity event aktif + tetangga, dsb.) tidak diubah bagian ini.
-Angka persis (ketebalan outline, kadar wash tipis, ukuran ikon/
-kompas di 1080p) disetel di render tes Baghdad dan vonis mata
-Skipper, bukan dikunci angka di sini. Cek visual contact sheet
-wajib sebelum render episode: frame harus terbaca sebagai gaya B,
-bukan A atau C.
+Angka border gradasi terkunci di sub-bagian di atas (±16 px
+skala uji, fill +0,06); angka lain (ukuran ikon/kompas di 1080p)
+disetel di render tes Baghdad dan vonis mata Skipper. Cek visual
+contact sheet wajib sebelum render episode: frame harus terbaca
+sebagai gaya B gradasi, bukan A, C, atau outline mentah.
 
 ## Bekal performa map generation — 4 tahap (Skipper 2026-12-21)
 
@@ -568,8 +616,8 @@ uji `tools/test_perf.py` PASS, gate `tools/test_gate_ep2.py` PASS.
    dipakai berkali-kali (cache memori LRU + disk terbatas, tulis
    atomik). Shot yang pin/avoid-nya beda tidak berbagi base.
 2. **Vector masking wilayah** (`VectorMask`): mask dari poligon
-   vektor, wash/outline digambar dari mask. Ganti gaya border/wash
-   (termasuk outline lembut + wash sangat tipis gaya B ep2+ dan
+   vektor, wash/border digambar dari mask. Ganti gaya border/wash
+   (termasuk border gradasi rembes + fill tengah gaya B ep2+ dan
    penegasan wilayah dibahas) murah, tanpa render ulang base.
 3. **Lapisan terpisah** (`LayerStack`): base/wilayah/glyph/label/
    pasukan/efek dikomposit per shot urut itu (urutan engine lama:
