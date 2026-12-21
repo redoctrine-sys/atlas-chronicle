@@ -427,9 +427,11 @@ def composite_layers(base, glyph, names):
 
 def coverage_from_washes(washes, proj, size, land_mask):
     """Cakupan darat wash lewat VectorMask terklip daratan.
-    Mengembalikan (fraksi_darat_tertutup, piksel_wash_di_laut).
-    land_mask: PIL 'L' seukuran size (255 = darat). Piksel di laut
-    harus 0 karena mask diklip daratan sebelum diunion."""
+    Mengembalikan (fraksi_darat_tertutup, piksel_wash_di_darat,
+    piksel_wash_di_tepi_pantai). Bukti wash visual yang sah adalah
+    piksel wash di darat + di tepi pantai (wash mencapai pantai tapi
+    terklip), bukan "wash di laut 0" yang pasti 0 karena mask diklip.
+    land_mask: PIL 'L' seukuran size (255 = darat)."""
     land = land_mask.convert('L')
     union = Image.new('L', tuple(size), 0)
     for vm, _color, _dens in VectorMask.from_washes(washes, proj, size,
@@ -439,4 +441,29 @@ def coverage_from_washes(washes, proj, size, land_mask):
     u = np.asarray(union) > 127
     lnd = np.asarray(land) > 0
     cov = float((u & lnd).sum() / max(int(lnd.sum()), 1))
-    return cov, int((u & ~lnd).sum())
+    sea = ~lnd
+    coast = np.zeros_like(lnd)          # darat yang berbatasan laut
+    coast[1:, :] |= sea[:-1, :]; coast[:-1, :] |= sea[1:, :]
+    coast[:, 1:] |= sea[:, :-1]; coast[:, :-1] |= sea[:, 1:]
+    coast &= lnd
+    return cov, int((u & lnd).sum()), int((u & coast).sum())
+
+
+def geom_edge_aa(geom, proj, size):
+    """EDGE_AA dari VectorMask: pangsa piksel batas poligon terbesar
+    yang bernilai antara (antialias), rumus sama jalur poly_mask lama.
+    Menggantikan poly_mask di jalur perf_layers."""
+    import numpy as np
+    vm = VectorMask.from_lonlat(geom, proj, size)
+    mm = np.asarray(vm.mask()).astype(np.float32) / 255.0
+    bb = mm > 0.5
+    er = bb.copy()                      # erosi 4-arah tanpa scipy
+    er[1:, :] &= bb[:-1, :]; er[:-1, :] &= bb[1:, :]
+    er[:, 1:] &= bb[:, :-1]; er[:, :-1] &= bb[:, 1:]
+    eg = bb ^ er
+    eg[:3, :] = eg[-3:, :] = False; eg[:, :3] = eg[:, -3:] = False
+    dil = eg.copy()                     # dilasi 4-arah
+    dil[1:, :] |= eg[:-1, :]; dil[:-1, :] |= eg[1:, :]
+    dil[:, 1:] |= eg[:, :-1]; dil[:, :-1] |= eg[:, 1:]
+    return round(float(((mm > 0.02) & (mm < 0.98) & dil).sum()
+                       / max(int(eg.sum()), 1)), 2)

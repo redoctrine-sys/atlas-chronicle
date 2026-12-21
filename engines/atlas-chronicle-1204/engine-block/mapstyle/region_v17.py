@@ -20,7 +20,7 @@ VIS = [1.0, 1.0]   # visible share of the map canvas (engine: rail on the right,
 VASSAL_DENS = 0.35   # vassal of an event party: same colour family, below the event realm's 0.55   # background (non-event) realms: coloured, clearly below the event realms' 0.55 (Ridho 2026-12-16)
 GAIN = 0.34
 
-def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, strait=None, grey=(), hide_names=(), auto_labels=(), city_fn=None, avoid=(), inside=None, tidy=True, gradasi=None, label_hierarki=False, label_laut=(), label_sungai=()):   # label_hierarki ep2+ terkunci (Skipper 2026-12-21 18:04-18:11); label_laut/label_sungai dari data-shot, tidak dikarang
+def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, strait=None, grey=(), hide_names=(), auto_labels=(), city_fn=None, avoid=(), inside=None, tidy=True, gradasi=None, label_hierarki=False, label_laut=(), label_sungai=()):   # label_hierarki ep2+ terkunci (Skipper 2026-12-21 18:04-18:11), skala region opsi A 0,75x (18:18); label_laut/label_sungai dari data-shot, tidak dikarang
     """v: mapstyle View. clio: list of dict(name, member, geom). labels: [(text 'A|B', lon, lat, size, track)].
     cities: [(name, lon, lat, charge)]. city_col: {name: rgb}. Returns dict(base=RGBA, names=RGBA, boxes=..., land=bool, wash=..., metrics)."""
     wash = build_washes(v, clio)
@@ -32,17 +32,18 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
         if w['name'] in grey: w['color'] = (120, 118, 112); w['dens'] = _pk['grey'] if gradasi else 0.26   # grey = faded but VISIBLE wash (region BG dens 0 made grey realms vanish, B17-17; act+grey capped, B13-10)
     img, land, rel, fac = render_base(v, seeds, wash, gain=GAIN, palette='sage', carve=strait, tint=0.4, sea=(241, 236, 225), contour=500, contour_alpha=0.3, coast_alpha=0.6, gradasi=gradasi)
     P = lambda lo, la: tuple(float(a) for a in v.proj(lo, la))
+    _sk = 0.75 if label_hierarki else 1.0   # skala region opsi A terkunci (Skipper 2026-12-21 18:18); tanpa hierarki ep1 persis
     fl = lambda sz: font(sz * S, bold=True)
     lab_paths = []; lab_gid = []
     px_labels = []
     for txt, geom, two in auto_labels:   # shot-specific: placed by pole of inaccessibility, shrunk to fit (info.label_fit), same arc/halo drawing as the mockup labels
         if inside: from partition import geom_inside_box; geom = geom_inside_box(v, geom, inside)
         if avoid: from partition import geom_minus_boxes; geom = geom_minus_boxes(v, geom, avoid)   # free spot of the polygon, away from tag/shield zones
-        r_ = label_fit(v, geom, txt, 20, 5, min_size=10, two_line=two, inside=inside)
+        r_ = label_fit(v, geom, txt, 20 * _sk, 5 * _sk, min_size=10 * _sk, two_line=two, inside=inside)   # wilayah A region 0,75x
         if r_: x_, y_, sz_, ln_ = r_; px_labels.append((ln_.replace(chr(10), '|'), x_, y_, sz_, max(2, round(sz_ * 0.27))))
     if city_fn: cities, city_col = city_fn(wash)
     dropped = []
-    items = [(t, *P(lo, la), sz, tr, False) for t, lo, la, sz, tr in labels] + [(*p_, True) for p_ in px_labels]
+    items = [(t, *P(lo, la), sz * _sk, tr * _sk, False) for t, lo, la, sz, tr in labels] + [(*p_, True) for p_ in px_labels]   # label eksplisit ikut skala region opsi A; auto sudah diskalakan di label_fit
     taken = []
     for t, x, y, sz, tr, auto in items:
         if not (40 < x < W - 40 and 30 < y < H - 30):
@@ -59,8 +60,8 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
             L_ = text_w(f, ln, tr * S); yy = y + (i - (len(lines) - 1) / 2) * sz * S * 1.15
             lab_paths.append((arc_through(x, yy, L_, 0.10 * L_), ln, f, tr * S)); lab_gid.append(t)
     fc = font(14.625 * S)
-    fc_penting = font(19 * S, bold=True)   # serif besar kota penting hierarki ep2+
-    fc_biasa = font(13 * S, italic=True)   # italic kecil kota cerita hierarki ep2+
+    fc_penting = font(19 * _sk * S, bold=True)   # serif besar kota penting hierarki ep2+, region 0,75x
+    fc_biasa = font(13 * _sk * S, italic=True)   # italic kecil kota cerita hierarki ep2+, region 0,75x
     _penting = {n_.lower() for n_ in CITY_PENTING}; _cerita = {n_.lower() for n_ in CITY_CERITA}
     city_kind = {}
     keep = np.zeros((H, W), np.uint8); boxes = []
@@ -107,10 +108,10 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
             city_kind[n] = kind
             if kind == 'penting':   # kastil lingkaran merah di titik kota + shield kecil faksi kanan-atas glyph
                 tw = text_w(fc_penting, n)
-                b_sh = (x - 21 * S, y - 21 * S, x + 27 * S, y + 21 * S); b_tx = (x + 31 * S, y - 13 * S, x + 33 * S + tw, y + 13 * S)
+                b_sh = (x - 21 * _sk * S, y - 21 * _sk * S, x + 27 * _sk * S, y + 21 * _sk * S); b_tx = (x + 31 * _sk * S, y - 13 * _sk * S, x + 33 * _sk * S + tw, y + 13 * _sk * S)
             else:   # titik merah kota cerita
                 tw = text_w(fc_biasa, n)
-                b_sh = (x - 5 * S, y - 5 * S, x + 5 * S, y + 5 * S); b_tx = (x + 9 * S, y - 9 * S, x + 11 * S + tw, y + 9 * S)
+                b_sh = (x - 5 * _sk * S, y - 5 * _sk * S, x + 5 * _sk * S, y + 5 * _sk * S); b_tx = (x + 9 * _sk * S, y - 9 * _sk * S, x + 11 * _sk * S + tw, y + 9 * _sk * S)
             if b_tx[2] > _vis[2] - 4 * S:
                 b_tx = (b_sh[0] - 4 * S - tw, b_tx[1], b_sh[0] - 2 * S, b_tx[3])
                 if b_tx[0] < _vis[0] + 4 * S: dropped.append((n, 'city: name outside frame')); continue
@@ -232,10 +233,10 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
         from label_hierarki import draw_label_laut, draw_label_sungai
         for lb in label_laut or ():   # laut italic sejajar ombak dari data-shot: {text, lon, lat, angle}
             _lx, _ly = P(lb['lon'], lb['lat'])
-            _extra_boxes.append(draw_label_laut(lay, _lx, _ly, lb['text'], font(16 * S, italic=True), 7 * S, angle=lb.get('angle', 5)))
+            _extra_boxes.append(draw_label_laut(lay, _lx, _ly, lb['text'], font(16 * _sk * S, italic=True), 7 * _sk * S, angle=lb.get('angle', 5)))   # laut region 0,75x
         for lb in label_sungai or ():   # sungai A dari data-shot: {text, pts:[[lon,lat],...]}
             _pts = [P(lo_, la_) for lo_, la_ in lb.get('pts', [])]
-            _b = draw_label_sungai(lay, _pts, lb['text'], font(14 * S, italic=True), track=S)
+            _b = draw_label_sungai(lay, _pts, lb['text'], font(14 * _sk * S, italic=True), track=S * _sk)   # sungai region 0,75x
             if _b: _extra_boxes.append(_b)
         d = ImageDraw.Draw(lay)
     for n, x, y, ch, b_sh, b_tx in city_geo:
@@ -243,11 +244,11 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
         _fc = fc_penting if _kind == 'penting' else (fc_biasa if _kind == 'biasa' else fc)
         if _kind == 'penting':
             from label_hierarki import draw_kastil_lingkaran_merah, draw_shield_kecil
-            draw_kastil_lingkaran_merah(d, x, y, 17 * S)
-            draw_shield_kecil(d, x + 20 * S, y - 15 * S, 13 * S, 16 * S, city_col[n])
+            draw_kastil_lingkaran_merah(d, x, y, 17 * _sk * S)
+            draw_shield_kecil(d, x + 20 * _sk * S, y - 15 * _sk * S, 13 * _sk * S, 16 * _sk * S, city_col[n])
         elif _kind == 'biasa':
             from label_hierarki import draw_titik_kota_merah
-            draw_titik_kota_merah(d, x, y, 4 * S)
+            draw_titik_kota_merah(d, x, y, 4 * _sk * S)
         else:
             d.ellipse([x - 3 * S, y - 3 * S, x + 3 * S, y + 3 * S], fill=GOLD, outline=(90, 60, 20, 255), width=S)
             if b_sh is not None: sx, sy = (b_sh[0] + b_sh[2]) / 2, (b_sh[1] + b_sh[3]) / 2; shield(d, sx, sy, 13 * S, 17 * S, tuple(int(c * 0.7) for c in city_col[n]), ch)

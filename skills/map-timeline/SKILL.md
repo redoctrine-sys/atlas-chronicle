@@ -712,7 +712,11 @@ penuh kastil parchment
 dengan keep-out subjek keras, bukan kartus sudut aman. 18:12
 WIB koreksi laut: memilih nomor 3 contact sheet laut sejajar
 ombak — italic renggang miring sejajar ombak, menggantikan
-opsi D 18:09.
+opsi D 18:09. 18:18 WIB atas contact sheet skala label:
+"Region map dulu. War map nanti. Region map opsi A" — skala
+elemen label/ikon **region opsi A = 0,75× lebih kecil**;
+**tactical dan war tetap 1,0×** sampai vonis terpisah, skala
+war ditunda Skipper ("War map nanti"), jangan ubah skala war.
 
 Yang terkunci, satu paket:
 
@@ -758,7 +762,11 @@ Engine: konfigurasi gaya episode
 label `region_v17`/`tactical_v17`/`war_v18` dan pin
 `block_engine.py` (bukan inpaint frame); tanpa konfigurasi
 itu jalur ep1 persis; konfigurasi + modul masuk hash cache
-shot. Acuan visual:
+shot. Skala per level di `label_hierarki.SKALA_LEVEL`
+(region 0,75× opsi A vonis 18:18, tactical/war 1,0×):
+`region_v17` menskalakan wilayah/kota penting/kota biasa/
+laut/sungai, `block_engine` menskalakan label peristiwa dan
+label rute hanya pada shot region (world tidak diubah). Acuan visual:
 `~/workspace/your_files/contact-sheet-variasi-label-20261221.png`,
 `contact-sheet-label-iterasi2-20261221.png` (peristiwa opsi C),
 dan `contact-sheet-kastil-lingkaran-20261221-merah-kota.png`
@@ -816,8 +824,8 @@ Status sambungan (tujuh perbaikan wajib atas perintah Skipper
 lakukan" 17:12 WIB): tahap 4 opt-in
 `style.landscape.sprite_stamp`, default mati. Tahap 1-3 tersambung
 di titik komposit V17 `block_engine` di belakang flag opt-in
-`style.perf_layers`, default mati, tidak ada config yang
-menyalakannya; flag mati = jalur lama persis. Flag menyala:
+`style.perf_layers`, default mati di engine; template episode 2
+1258 menyalakannya, episode 1 tidak; flag mati = jalur lama persis. Flag menyala:
 BaseCache meng-cache lapisan base selesai (`RR['finish']`:
 parchment+wash+border, sebelum glyph) dengan kunci sidik isi
 img+land+wash+konfig+kode+`s['war']`/avoid/pin (finish war
@@ -825,12 +833,17 @@ membakar pasukan/simbol), dan `render_region/tactical/war` tetap
 jalan (cache ini
 tidak melewati render base/wash); LayerStack mengomposit
 base/glyph/label urut engine lama; VectorMask menggantikan
-`poly_mask` untuk cakupan darat gate, terklip daratan. Wash tetap
+`poly_mask` untuk cakupan darat gate dan EDGE_AA, terklip daratan. Wash tetap
 dibakar `render_base` (edge pooling + shade sesudah wash tidak
 bisa dipisah tanpa mengubah piksel); VectorMask tidak menggambar
-ulang wash. Bukti render tes shot asli B8-03 + war B8-06
-2026-12-21: frame flag mati = flag menyala = hit kedua identik
-md5, varian cache identik, wash di laut 0 px, cakupan gate sama.
+ulang wash. Bukti render tes shot asli lintas blok/level 2026-12-21
+(`tools/bukti_perf_layers.py`: B1-05 hatch syria region, B1-14
+zara tactical, B8-03 tactical, B8-06 war, B8-17 region,
+B10-05 war, B18-07 tactical, B18-16 region; landscape menyala):
+frame flag mati = flag menyala = hit kedua identik md5,
+cakupan VectorMask vs poly_mask region/tactical selisih <=0,2 poin
+(war B10-05 metrik gate beda, frame identik), wash terbukti
+piksel di darat + tepi pantai (bukan wash laut 0).
 `tools/test_gate_ep2.py` PASS tidak menguji
 jalur stamp; jalur stamp diuji `tools/test_perf.py` (clipping
 `range_` 200 seed + kesetaraan piksel peak/range/forest vs gambar

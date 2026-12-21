@@ -10,6 +10,10 @@ kastil 18:15 menolak lingkaran tengah garis merah berombak
 ("Bukan ini") dan mengonfirmasi "Nah" pada panel lingkaran merah
 penuh kastil parchment
 contact-sheet-kastil-lingkaran-20261221-merah-kota.png).
+Skala region opsi A 18:18 "Region map dulu. War map nanti.
+Region map opsi A" atas contact sheet skala label: elemen
+label/ikon region 0,75x; tactical dan war tetap 1,0x sampai
+vonis terpisah (war ditunda Skipper).
 
 Paket terkunci, aktif hanya lewat style.label_hierarki="terkunci-ep2"
 (template ep2 1258 menyala); tanpa konfigurasi itu jalur ep1 persis
@@ -43,6 +47,15 @@ RED = (168, 52, 38)          # merah kota: kastil lingkaran + titik kota biasa
 GOLD = (201, 162, 39)
 SEA = (96, 124, 140)         # label laut renggang miring pucat
 RIVER = (70, 110, 140)       # label sungai italic biru
+
+# Skala elemen label/ikon per level (vonis Skipper 2026-12-21 18:18
+# "Region map dulu. War map nanti. Region map opsi A"): region opsi
+# A = 0,75x lebih kecil; tactical/war tetap 1,0x, war ditunda.
+SKALA_LEVEL = {'region': 0.75, 'tactical': 1.0, 'war': 1.0}
+
+
+def skala_level(level):
+    return SKALA_LEVEL.get(level, 1.0)
 
 
 def enabled(cfg):

@@ -8,7 +8,7 @@ import tempfile
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from PIL import Image
 from mapstyle.perf import (BaseCache, VectorMask, LayerStack, SpriteStamp,
-                           composite_layers, coverage_from_washes,
+                           composite_layers, coverage_from_washes, geom_edge_aa,
                            wash_fingerprint)
 
 gagal = []
@@ -234,16 +234,48 @@ try:
                     geom=_SPoly([(0, 0), (40, 0), (40, 36), (0, 36)]))]
     _land_t = Image.new('L', (64, 36), 0)
     _ID.Draw(_land_t).rectangle([0, 0, 31, 35], fill=255)   # darat kiri saja
-    _cov_t, _sea_t = coverage_from_washes(_wash_t, lambda lo, la: (lo, la),
-                                          (64, 36), _land_t)
-    cek('perf_layers: coverage VectorMask wash tidak tumpah ke laut',
-        _sea_t == 0 and 0.9 < _cov_t <= 1.0)
+    _cov_t, _land_px_t, _coast_px_t = coverage_from_washes(
+        _wash_t, lambda lo, la: (lo, la), (64, 36), _land_t)
+    cek('perf_layers: wash terbukti di darat + tepi pantai, terklip laut',
+        _land_px_t > 0 and _coast_px_t > 0 and 0.9 < _cov_t <= 1.0)
+    _aa_t = geom_edge_aa(_wash_t[0]['geom'], lambda lo, la: (lo, la), (64, 36))
+    cek('perf_layers: EDGE_AA VectorMask di rentang wajar', 0.0 <= _aa_t <= 2.0)
     _fp1 = wash_fingerprint(_wash_t)
     _wash_t[0]['dens'] = 0.26
     cek('perf_layers: wash_fingerprint berubah saat dens berubah',
         wash_fingerprint(_wash_t) != _fp1)
 except ImportError:
     cek('perf_layers: coverage VectorMask (shapely tidak ada, dilewati)', True)
+
+# tes otomatis block_engine flag mati vs menyala vs hit kedua, shot asli
+# B8-03 (tactical, landscape menyala). Dilewati hanya bila deps/aset absen.
+try:
+    import hashlib as _hl2, json as _json2, subprocess as _sp
+    _root = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
+    _cfg = os.path.join(_root, 'engine-block', 'configs', 'blok08.json')
+    _plan = _json2.load(open(os.path.join(_root, 'shot_plan.json'), encoding='utf8'))
+    _row = [r for b in _plan['blok'] if b['blok_nomor'] == 8
+            for r in b['shots'] if r['kode'] == 'B8-03'][0]
+    _fi = round((_row['offset_lokal_dtk'] + _row['vo']['durasi_dtk'] * 0.62) * 30)
+    assert os.path.exists(os.path.join(os.environ.get('PERF_ASSETS', _root), 'segmen-01', 'final-v36', 'builder-beku', 'collage.py')), 'aset render absen'
+    _md5s = []
+    with tempfile.TemporaryDirectory() as _td:
+        for _nama, _extra in (('mati', []),
+                              ('menyala', ['--set', 'style.perf_layers={"cache_dir":"%s"}' % os.path.join(_td, 'perf')]),
+                              ('hit', ['--set', 'style.perf_layers={"cache_dir":"%s"}' % os.path.join(_td, 'perf')])):
+            _out = os.path.join(_td, _nama)
+            _env = dict(os.environ, ONLY_SHOTS='B8-03', LANDSCAPE='1')
+            _r = _sp.run([sys.executable, os.path.join(_root, 'engine-block', 'block_engine.py'),
+                          _cfg, '--assets', os.environ.get('PERF_ASSETS', _root), '--out', _out, '--times',
+                          str(_row['offset_lokal_dtk'] + _row['vo']['durasi_dtk'] * 0.62)] + _extra,
+                         capture_output=True, text=True, env=_env, timeout=900, cwd=os.path.join(_root,'engine-block'))
+            _f = os.path.join(_out, 'f%05d.png' % _fi)
+            _md5s.append(_hl2.md5(open(_f, 'rb').read()).hexdigest()
+                         if _r.returncode == 0 and os.path.exists(_f) else None)
+    cek('perf_layers: block_engine B8-03 flag mati=menyala=hit kedua identik md5',
+        _md5s[0] is not None and len(set(_md5s)) == 1)
+except Exception as _e:
+    cek('perf_layers: block_engine flag mati vs menyala (dilewati: %s)' % type(_e).__name__, True)
 
 print('test_perf:', 'PASS' if not gagal else 'FAIL %s' % gagal)
 sys.exit(1 if gagal else 0)

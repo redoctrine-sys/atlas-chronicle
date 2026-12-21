@@ -120,12 +120,19 @@ def _label_hierarki_on():
     # Tanpa style.label_hierarki jalur ep1 persis; world tidak diubah.
     from mapstyle.label_hierarki import enabled as _lh_enabled
     return _lh_enabled(CFG.get('style',{}).get('label_hierarki'))
-def _peristiwa_box(x,y,nama):
+def _label_skala(s):
+    # Skala label/ikon per level terkunci (Skipper 2026-12-21 18:18
+    # "Region map dulu. War map nanti. Region map opsi A"): region
+    # 0,75x; tactical/war 1,0x (war ditunda); world tidak diubah.
+    if not _label_hierarki_on() or s.get('world'): return 1.0
+    from mapstyle.label_hierarki import skala_level
+    return skala_level(shot_level(s))
+def _peristiwa_box(x,y,nama,sk=1.0):
     from mapstyle.label_hierarki import label_peristiwa_box
-    return label_peristiwa_box(x,y+27,nama,map_font(20,True))   # label langsung di bawah titik peristiwa (opsi C iterasi2)
-def _route_label_box(x,y,teks):
-    _d=ImageDraw.Draw(Image.new('RGBA',(10,10))); _tw=_d.textlength(teks,font=map_font(17,True))
-    return (x,y,x+_tw+8,y+26)
+    return label_peristiwa_box(x,y+27*sk,nama,map_font(20*sk,True))   # label langsung di bawah titik peristiwa (opsi C iterasi2), region 0,75x
+def _route_label_box(x,y,teks,sk=1.0):
+    _d=ImageDraw.Draw(Image.new('RGBA',(10,10))); _tw=_d.textlength(teks,font=map_font(17*sk,True))
+    return (x,y,x+_tw+8*sk,y+26*sk)
 SHIELD_CACHE={}
 def shield_img(c1,c2,emblem):
     if (c1,c2,emblem) in SHIELD_CACHE: return SHIELD_CACHE[(c1,c2,emblem)]
@@ -691,7 +698,7 @@ for si,s in enumerate(SHOTS):
         for _n_,_lo_,_la_,_c_,_sd_ in s.get('pins',[]):   # event tag zone: tag width from name, on its side + 36 px the other side; baked labels keep out
             _px,_py=fr.p1(_lo_,_la_); _tw=(len(_n_)*10+48)*_fx
             if _label_hierarki_on():   # peristiwa opsi C: zona titik + label langsung di bawahnya, baked label menjauh
-                _pb=_peristiwa_box(_px,_py,_n_); _avoid.append((min(_px-18*_fx,_pb[0]*_fx)*_kz,(_py-18*_fx)*_kz,max(_px+18*_fx,_pb[2]*_fx)*_kz,(_pb[3]*_fx)*_kz)); continue
+                _pb=_peristiwa_box(_px,_py,_n_,_label_skala(s)); _avoid.append((min(_px-18*_fx,_pb[0]*_fx)*_kz,(_py-18*_fx)*_kz,max(_px+18*_fx,_pb[2]*_fx)*_kz,(_pb[3]*_fx)*_kz)); continue
             _x0,_x1=(_px-36*_fx,_px+_tw) if _sd_=='r' else (_px-_tw,_px+36*_fx)
             _avoid.append((_x0*_kz,(_py-34*_fx)*_kz,_x1*_kz,(_py+30*_fx)*_kz))
         for _n_,_lo_,_la_,_c_,_e_ in s.get('shields',[]):   # shield + its caption
@@ -822,22 +829,25 @@ for si,s in enumerate(SHOTS):
             _glyph=RR['terrain_fn'](_finished.copy()) if RR.get('terrain_fn') else None
             _base,_full=_comp_layers(_finished,_glyph,RR['names'])
             PERF_LOG[si]=dict(base_cache='miss' if _miss[0] else 'hit')
-            print('perf_layers',rows[si]['kode'],'base cache',PERF_LOG[si]['base_cache'],flush=True)
+            print('perf_layers',rows[si]['kode'],'base cache',PERF_LOG[si]['base_cache'],'fp',_style_fp[:12],'img',_img_id[:8],'land',_land_id[:8],'wash',_wash_fp(_wash)[:8],'avoid',_hl.md5(json.dumps([[round(float(_x),2) for _x in _b] for _b in _avoid]).encode()).hexdigest()[:8],flush=True)
         else:
             _L=RR['finish'](_img)
             if RR.get('terrain_fn'): _L=RR['terrain_fn'](_L)
             _base=_L.convert('RGB'); _L.alpha_composite(RR['names']); _full=_L.convert('RGB')
         NOLAB=_base.resize((TW,TH),Image.LANCZOS); _fullr=_full.resize((TW,TH),Image.LANCZOS)
         _big=max(_wash,key=lambda w:w['geom'].area) if _wash else None
-        if _big is not None:
+        if _big is not None and _perf:   # EDGE_AA dari VectorMask, poly_mask tidak dipakai di jalur perf (review Sonnet)
+            from mapstyle.perf import geom_edge_aa as _edge_aa
+            EDGE_AA[0]=_edge_aa(_big['geom'],_v.proj,(np.asarray(_land).shape[1],np.asarray(_land).shape[0]))
+        elif _big is not None:
             _mm=TM.E.poly_mask(_v,_big['geom']); _bb=_mm>0.5; _eg=_bb^_ndi.binary_erosion(_bb,border_value=1); _eg[:3,:]=_eg[-3:,:]=False; _eg[:,:3]=_eg[:,-3:]=False
             EDGE_AA[0]=round(float(((_mm>0.02)&(_mm<0.98)&_ndi.binary_dilation(_eg)).sum()/max(_eg.sum(),1)),2)
-        if _perf:   # VectorMask terklip daratan menggantikan poly_mask untuk cakupan gate; wash di laut harus 0 px
+        if _perf:   # VectorMask terklip daratan menggantikan poly_mask untuk cakupan gate; bukti wash = piksel di darat + tepi pantai (bukan wash laut 0 yang pasti 0)
             from mapstyle.perf import coverage_from_washes as _cov_washes
             _land_img=Image.fromarray((np.asarray(_land)>0).astype(np.uint8)*255,'L')
-            _covf,_sea_px=_cov_washes(_wash,_v.proj,_land_img.size,_land_img)
-            cov=float(_covf*100); PERF_LOG.setdefault(si,{})['wash_sea_px']=_sea_px
-            print('perf_layers',rows[si]['kode'],'wash sea px',_sea_px,flush=True)
+            _covf,_land_px,_coast_px=_cov_washes(_wash,_v.proj,_land_img.size,_land_img)
+            cov=float(_covf*100); PERF_LOG.setdefault(si,{})['wash_land_px']=_land_px; PERF_LOG[si]['wash_coast_px']=_coast_px
+            print('perf_layers',rows[si]['kode'],'wash land px',_land_px,'coast px',_coast_px,flush=True)
         else:
             _cov=np.zeros(_land.shape,bool)
             for _w in _wash: _cov|=TM.E.poly_mask(_v,_w['geom'])>0.5
@@ -883,7 +893,10 @@ for si,s in enumerate(SHOTS):
         arr,land,_rel,_fac=TM.K.render_base(fr.v,TERR_SEEDS,_wash,gain=TERR_GAIN.get(shot_level(s),0.34),palette='sage',tint=0.4,sea=(241,236,225),contour=500,contour_alpha=0.3,coast_alpha=0.6)
         arr=arr.astype(np.float32); print('terrarium v17 relief',round(_rel,2),flush=True)
         _big=max(_wash,key=lambda w:w['geom'].area) if _wash else None
-        if _big is not None:
+        if _big is not None and _perf:   # EDGE_AA dari VectorMask, poly_mask tidak dipakai di jalur perf (review Sonnet)
+            from mapstyle.perf import geom_edge_aa as _edge_aa
+            EDGE_AA[0]=_edge_aa(_big['geom'],_v.proj,(np.asarray(_land).shape[1],np.asarray(_land).shape[0]))
+        elif _big is not None:
             _mm=TM.E.poly_mask(fr.v,_big['geom']); _bb=_mm>0.5; _eg=_bb^_ndi.binary_erosion(_bb,border_value=1); _eg[:3,:]=_eg[-3:,:]=False; _eg[:,:3]=_eg[:,-3:]=False
             EDGE_AA[0]=round(float(((_mm>0.02)&(_mm<0.98)&_ndi.binary_dilation(_eg)).sum()/max(_eg.sum(),1)),2)
         cov=float(np.mean([land[m].mean() for m in masks.values()])*100) if masks else 0.0
@@ -1220,7 +1233,7 @@ def event_boxes(si, war=True, lt=None, tagged=False):
         r = 16
         boxes.append(('pin',(x - r, y - r, x + r, y + r)))
         if _label_hierarki_on():   # peristiwa opsi C: label langsung di titik = subjek keras keep-out panel still
-            boxes.append(('label_peristiwa',_peristiwa_box(x,y,nama))); continue
+            boxes.append(('label_peristiwa',_peristiwa_box(x,y,nama,_label_skala(s_)))); continue
         lab = label(nama, col)
         lx = int(x + r + 12) if side == 'r' else int(x - r - 12 - lab.width)
         lx = min(max(lx, 4), MW - lab.width - 4); ly = int(min(max(y - lab.height / 2, 4), MH - lab.height - 4))
@@ -1253,7 +1266,7 @@ def event_boxes(si, war=True, lt=None, tagged=False):
     if s_.get('route_label'):
         x, y = XY(s_['route_label']['lon'], s_['route_label']['lat'])
         if _label_hierarki_on():
-            _rb=_route_label_box(x,y,s_['route_label']['text']); _rb=(min(max(_rb[0],4),MW-(_rb[2]-_rb[0])-4),min(max(_rb[1],4),MH-(_rb[3]-_rb[1])-4),0,0); _rb=(_rb[0],_rb[1],_rb[0]+(_route_label_box(0,0,s_['route_label']['text'])[2]),_rb[1]+26)
+            _sk=_label_skala(s_); _rb=_route_label_box(x,y,s_['route_label']['text'],_sk); _rb=(min(max(_rb[0],4),MW-(_rb[2]-_rb[0])-4),min(max(_rb[1],4),MH-(_rb[3]-_rb[1])-4),0,0); _rb=(_rb[0],_rb[1],_rb[0]+(_route_label_box(0,0,s_['route_label']['text'],_sk)[2]),_rb[1]+26*_sk)
             boxes.append(('route_label',_rb))
         else:
             lab = label(s_['route_label']['text'], tuple(s_['route_label']['color']))
@@ -1527,8 +1540,8 @@ for i in _times:
         if s.get('route_label'):
             RL=s['route_label']; ex,ey=screen_xy(RL['lon'],RL['lat'],cam,shift)
             if _label_hierarki_on():   # label rute/pasukan ep2+: teks kecil warna faksi, tanpa tag sobek
-                _rb=_route_label_box(ex,ey,RL['text']); ex=min(max(ex,4),MW-(_rb[2]-_rb[0])-4); ey=min(max(ey,4),MH-30)
-                d.text((ex+4,ey+13),RL['text'],font=map_font(17,True),fill=tuple(RL['color'])+(255,),anchor='lm',stroke_width=3,stroke_fill=PAPER+(235,))
+                _sk=_label_skala(s); _rb=_route_label_box(ex,ey,RL['text'],_sk); ex=min(max(ex,4),MW-(_rb[2]-_rb[0])-4); ey=min(max(ey,4),MH-30*_sk)
+                d.text((ex+4*_sk,ey+13*_sk),RL['text'],font=map_font(17*_sk,True),fill=tuple(RL['color'])+(255,),anchor='lm',stroke_width=max(1,round(3*_sk)),stroke_fill=PAPER+(235,))   # label rute/pasukan region 0,75x, tactical/war 1,0x
             else:
                 lab=label(RL['text'],tuple(RL['color']))
                 ex=min(max(ex,4),MW-lab.width-4); ey=min(max(ey,4),MH-lab.height-4)   # clamp: route label never cut by the frame edge
@@ -1619,7 +1632,7 @@ for i in _times:
                 _cxy=card_xy(si); _obst.append((_cxy[0]-12,_cxy[1]-12,_cxy[0]+482,_cxy[1]+(312 if s['card'] in CARD_KINDS else 230)))   # fact card drawn after tags: tag must not hide under it (B6-10/15, B13-07, review v2 G3B)
             if s.get('route_label'):
                 _rlx,_rly=screen_xy(s['route_label']['lon'],s['route_label']['lat'],cam,shift)
-                if _label_hierarki_on(): _obst.append(_route_label_box(_rlx-4,_rly-3,s['route_label']['text']))
+                if _label_hierarki_on(): _obst.append(_route_label_box(_rlx-4,_rly-3,s['route_label']['text'],_label_skala(s)))
                 else: _rll=label(s['route_label']['text'],tuple(s['route_label']['color'])); _obst.append((_rlx-4,_rly-3,_rlx+_rll.width+4,_rly+_rll.height+3))
             if si in SLOT_REPORT and si in stills and not s.get('fullscreen'):
                 _S=SLOT_REPORT[si]; _obst.append((_S['x']-12,_S['y']-12,_S['x']+_S['w']+12,_S['y']+_S['h']+12))   # still panel drawn after tags: tag must not hide under it (B21-09 NICAEA)
@@ -1632,8 +1645,8 @@ for i in _times:
             d.ellipse([x-5,y-5,x+5,y+5],fill=col+(int(255*u),),outline=CREAM+(int(255*u),),width=2)
             if _label_hierarki_on():   # peristiwa opsi C: label langsung di titik, keep-out keras; tag sobek pensiun ep2+
                 from mapstyle.label_hierarki import draw_label_peristiwa
-                _pb=_peristiwa_box(x,y,nama)
-                if u>0: draw_label_peristiwa(frame,x,y+27,nama,map_font(20,True),col,alpha=int(255*u)); d=ImageDraw.Draw(frame,'RGBA')
+                _sk=_label_skala(s); _pb=_peristiwa_box(x,y,nama,_sk)
+                if u>0: draw_label_peristiwa(frame,x,y+27*_sk,nama,map_font(20*_sk,True),col,alpha=int(255*u)); d=ImageDraw.Draw(frame,'RGBA')   # peristiwa region 0,75x, tactical/war 1,0x
                 d.ellipse([x-r,y-r,x+r,y+r],outline=(255,240,200,int(255*u)),width=3)
                 d.ellipse([x-5,y-5,x+5,y+5],fill=col+(int(255*u),),outline=CREAM+(int(255*u),),width=2)
                 lab=Image.new('RGBA',(max(1,int(_pb[2]-_pb[0])),max(1,int(_pb[3]-_pb[1])))); lx,ly=int(_pb[0]),int(_pb[1]); _moved=False
