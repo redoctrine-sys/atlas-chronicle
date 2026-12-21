@@ -4,6 +4,8 @@ Referensi untuk cek struktur episode (QC fase 9) skill `map-timeline`. **Status 
 
 **Kaitan:** retensi adalah risiko #1 format ini menurut Opus ronde 1 (cerita terfragmentasi) — framework ini dipakai sebagai lensa QC untuk struktur episode, bukan sebagai bukti pasar.
 
+**Status pemakaian Atlas: lensa lama, opsional dan TIDAK mengikat.** Subjek episode = kondisi chaos di beberapa tempat pada satu potongan linimasa (arc terkait = tulang + kilasan tak terkait dosis kecil), bukan benang tunggal/klimaks tunggal; pemetaan §2 dan cek §3 di bawah adalah catatan lama 1204, bukan doktrin seleksi/struktur dan bukan syarat laporan QC. Lapis 1–6 boleh dipakai sebagai pertanyaan diagnosis retensi sejauh tidak memaksa benang/klimaks.
+
 ## 1. Enam lapis (diperiksa berurutan)
 
 ### Lapis 1 — Tiga level video
@@ -36,16 +38,16 @@ Peak-end rule dan bias kognitif lain, supaya penonton cenderung puas dengan peng
 
 | Lapis Joos | Jawaban format ini |
 |---|---|
-| Level naratif | **Benang Mongol** (ironi dramatis). Cross-window thread adalah jawaban atas level ini; uji sementara-itu adalah tesnya (transisi harus tersambung fakta, bukan "sementara itu"). |
+| Level naratif | [Lensa lama, tidak mengikat: **benang Mongol**] Jawaban format kini: kondisi chaos beberapa tempat — arc terkait berbagi orang/perang/uang/agama dan kilasan tak terkait dosis kecil; keterbacaan antarjendela dijaga kartu arc + penanda transisi, bukan benang tunggal. |
 | Adegan non-progresif | Aturan **"tidak ada perubahan peta, tidak masuk"**. Inilah alasan Zhu Xi dicoret dari pilot 1204 — kematiannya tidak mengubah peta. |
 | Wide appeal | **Arah de-gaming.** Jargon/lapisan CK mengasingkan penonton non-gamer; chrome game dikurangi ke arah dokumenter. |
-| Peak-end rule | **Klimaks 1206 + fast-forward 1241/1258.** Kurultai Temujin + Delhi sebagai peak, lompatan ke Polandia/Hongaria 1241 dan Baghdad 1258 sebagai penutup yang membayar ironi. |
+| Peak-end rule | [Lensa lama 1204, tidak mengikat: klimaks 1206 + fast-forward 1241/1258] Penutup mengikuti penyelesaian arc tulang + epilog per arc di dalam rentang; peak-end hanya pertanyaan diagnosis rasa akhir, bukan kewajiban klimaks/fast-forward di luar rentang. |
 | Experiential | **Tiap jendela event harus beda rasa** (pertempuran, kematian, penemuan, penobatan) — bukan enam gerakan peta yang sama. |
 | Mekanis | Counter tahun + sapuan tahun antarjendela sebagai mesin progresi (tidak ada adegan yang tidak bergerak maju); ticker mengikuti jendela aktif. |
 
 ## 3. Cara memakai lensa ini di QC
 
-- Jalankan lapis 1–6 **berurutan** atas naskah terkunci (sebelum produksi) dan atas v1 (sesudah rakitan). Satu lapis yang gagal = temuan QC, bukan catatan pinggir.
-- **Adegan non-progresif adalah FAIL, bukan WARN:** jendela yang tidak mengubah keadaan peta atau keadaan cerita (sebelum = sesudah) dipotong atau digabung — aturan seleksi §0 L5 adalah versi format dari lapis ini.
-- **Dua momen yang terasa sama = pemborosan:** dua jendela dengan rasa, gerakan peta, dan muatan yang sama harus dibedakan (sudut, skala, emosi, jenis perubahan) atau salah satunya dipotong.
-- **Peak-end dicek di ujung:** 60–90 detik terakhir episode harus memuat peak (klimaks 1206) dan end (fast-forward yang membayar benang) — bila penonton berhenti sebelum itu, struktur gagal di lapis 6.
+- Bila lensa ini dipakai (opsional), jalankan lapis 1–6 sebagai diagnosis atas naskah terkunci dan/atau v1. Temuan dicatat sebagai diagnosis retensi, bukan FAIL gerbang dan bukan alasan memaksa benang tunggal/klimaks.
+- **Adegan non-progresif adalah sinyal diagnosis:** jendela yang tidak mengubah keadaan peta/cerita/hidup orang biasa dipertanyakan signifikansi+ironinya (audit arc), bukan otomatis FAIL/potong — hidup orang biasa, penyakit, dan cuaca sah walau peta tidak berubah.
+- **Dua momen yang terasa sama = sinyal pemborosan:** dua jendela dengan rasa, gerakan peta, dan muatan yang sama dipertanyakan/dibedakan (sudut, skala, emosi, jenis perubahan) sebagai diagnosis, bukan gerbang potong otomatis.
+- **Peak-end sebagai pertanyaan diagnosis di ujung (lensa lama, tidak mengikat):** apakah akhir episode terasa membayar arc-arc tulang di dalam rentang (epilog per arc)? Tidak ada kewajiban peak klimaks tunggal atau fast-forward pembayar benang; akhir yang datar adalah temuan diagnosis, bukan FAIL struktur.

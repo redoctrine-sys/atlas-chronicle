@@ -6,7 +6,7 @@ Referensi untuk peran tiap skill dalam pipeline `map-timeline`. Skill ini **meng
 
 | Fase (SKILL.md §3) | Skill pemilik | Keluaran fase | Gerbang |
 |---|---|---|---|
-| 0 Inventaris event per negara | `script-forge` §2 (prosedur riset) | Inventaris per negara + skor kedalaman × pentingnya | Masuk lembar fakta |
+| 0 Audit arc + inventaris event | `script-forge` §2 (prosedur riset) + audit kelengkapan arc `story-and-shots` | Audit wilayah-per-wilayah + inventaris per negara (vonis signifikansi+ironi terang+hidup orang biasa, diagnosis bukan skor/kuota) | Masuk lembar fakta |
 | 1 Verifikasi tanggal + lembar fakta | `script-forge` §2 | `lembar-fakta-<slug>.md` (V1–V7) | **G1** |
 | 2 Naskah | `script-forge` (JENIS FAKTA, MODE DOKUMENTER) | `naskah-<slug>.md` TERKUNCI | **G2** (Skipper) |
 | 3 Shot list + map beat + template | `story-and-shots` (mode dokumenter) | `shot_plan.json` | **G3** (lint lolos) |
@@ -15,15 +15,15 @@ Referensi untuk peran tiap skill dalam pipeline `map-timeline`. Skill ini **meng
 | 5 Mesin peta + data | (skrip offline; pendekatan preview) | Snapshot GeoJSON + tambalan M1–M5 + renderer frame | — |
 | 6 Frame peta + still event | `footage-finder` (cari) + `nano-banana-artwork` (fallback generate) | Frame per shot + still event lolos gerbang gambar | Gerbang per gambar |
 | 7 BGM/SFX | `pencipta-bgm-sfx` | Bed + SFX (termasuk SFX pop-up event) + dokumen keputusan | **G-SOUND** (bagian dari G4) |
-| 8 Perakitan + subtitle | `assembly-and-delivery` / `render-video` (+ aturan `video-creator` Lane A) | mp4 final + SRT/VTT + kartu kredit | — |
-| 9 QC v1 | `video-analyzer` + `video-qa` + `review_kontinuitas` | Laporan QC + catatan revisi lengkap | **G4** |
+| 8 Perakitan + subtitle | `assembly-and-delivery` (repo) + builder episode `atlas-chronicle-engine` (`render-video`/`video-creator` hanya custom-skills Muse, bukan pemilik tahap repo) | mp4 final + SRT/VTT + kartu kredit | — |
+| 9 QC v1 | `video-qa` + `review_kontinuitas` (repo; `video-analyzer` custom-skills hanya bedah referensi bila dipakai) | Laporan QC + catatan revisi lengkap | **G4** |
 | 10 Review Skipper | (user) | Persetujuan / revisi tertarget | **G5** |
 
 ## 2. Peran tiap skill (eksplisit)
 
 ### script-forge — naskah + lembar fakta
 
-Menulis naskah narasi (JENIS: FAKTA; MODE TUTUR: DOKUMENTER; register + bahasa diputuskan di depan, dicatat di header). Membangun lembar fakta (≥2 sumber independen per fakta) dan menjalankan gerbangnya (lint, ukur, audit fakta, persetujuan user). Yang disuplai skill ini ke script-forge: lembar fakta + taksonomi event + aturan seleksi + benang + hasil uji sementara-itu + anggaran kata dari durasi based on event. Script-forge **tidak** memutuskan judul, sumbu, atau benang — itu keputusan terkunci skill ini (§0). Aturan pola Peraliya (13 aturan H/F/A/S) berlaku penuh di sini. Naskah yang belum TERKUNCI tidak boleh dipakai render.
+Menulis naskah narasi (JENIS: FAKTA; MODE TUTUR: DOKUMENTER; register + bahasa diputuskan di depan, dicatat di header). Membangun lembar fakta (≥2 sumber independen per fakta) dan menjalankan gerbangnya (lint, ukur, audit fakta, persetujuan user). Yang disuplai skill ini ke script-forge: lembar fakta + taksonomi event + aturan seleksi (audit kelengkapan arc, signifikansi+ironi terang+hidup orang biasa, diagnosis bukan kuota) + kondisi chaos beberapa tempat (bukan benang tunggal) + anggaran kata mengikuti durasi cerita. Script-forge **tidak** memutuskan judul, sumbu, atau arc tulang — itu keputusan terkunci skill ini (§0). Aturan pola Peraliya (13 aturan H/F/A/S) berlaku penuh di sini. Naskah yang belum TERKUNCI tidak boleh dipakai render.
 
 ### story-and-shots — shot list per jendela (fase 3, eksplisit)
 
@@ -37,9 +37,9 @@ Menulis naskah narasi (JENIS: FAKTA; MODE TUTUR: DOKUMENTER; register + bahasa d
 - Tiap shot membawa `gerak` (diam / kamera / isi / bangun / parallax) dan `peran_ritme` (biasa / hold / montase); peta dan skema dibangun seiring narasi (`bangun`); statis hanya sah dengan alasan tertulis.
 - **Pengecualian yang dicatat untuk format ini:** standar story-and-shots "satelit sebagai base default" **tidak** berlaku — base peta di sini adalah vektor data (Cliopatria), karena isi shot adalah perbatasan historis yang bersifat skematis; citra satelit modern untuk peta 1204 adalah anakronisme. Standar lain (zoom order, read test skema, label renggang, pusat zona wajib) berlaku penuh.
 
-### video-creator — aturan rakitan + QC makna
+### video-creator (custom-skills Muse, bukan repo ini) — rujukan aturan rakitan + QC makna, bukan pemilik tahap
 
-Menyuplai hukum rakitan Lane A yang dipakai fase 8–9: VO dibuat terpisah lalu di-mux (durasi video mengikuti VO terukur); subtitle wajib (maks 42 karakter per baris kartu, ditambatkan ke jeda ucapan nyata); ledger lisensi wajib (0 baris tanpa sumber); klaim selesai hanya dari berkas terverifikasi (ffprobe + sha256); **uji klaim** (satu kalimat klaim per shot + kewajaran internal — GAGAL, bukan catatan); **catatan ≠ lulus**; framing beda rasio wajib penuh bingkai (scale-to-fill / latar blur); kartu kredit penutup disusun dari ledger. Video-creator **tidak** menulis naskah, tidak mencari footage, tidak memilih musik — ia menerima masukan yang sudah lolos gerbang pemiliknya.
+Bila dikonsultasikan, rumusan hukum rakitan Lane A-nya sejalan dengan yang dipakai fase 8–9 (pemilik tahap repo: `assembly-and-delivery`/`atlas-chronicle-engine` untuk rakit, `video-qa`/`review_kontinuitas` untuk QC): VO dibuat terpisah lalu di-mux (durasi video mengikuti VO terukur); subtitle wajib (maks 42 karakter per baris kartu, ditambatkan ke jeda ucapan nyata); ledger lisensi wajib (0 baris tanpa sumber); klaim selesai hanya dari berkas terverifikasi (ffprobe + sha256); **uji klaim** (satu kalimat klaim per shot + kewajaran internal — GAGAL, bukan catatan); **catatan ≠ lulus**; framing beda rasio wajib penuh bingkai (scale-to-fill / latar blur); kartu kredit penutup disusun dari ledger. Video-creator **tidak** menulis naskah, tidak mencari footage, tidak memilih musik — ia menerima masukan yang sudah lolos gerbang pemiliknya.
 
 ### footage-finder — cari gambar/footage asli
 
@@ -53,13 +53,13 @@ Memproduksi VO mengikuti skill `produksi-vo`: narator terkunci per seri (Helio);
 
 Memilih bed musik & SFX + dokumen keputusan + audit lisensi + uji dengar. Daftar SFX yang harus disiapkan untuk episode ini: **SFX pop-up event** (tiap kali jendela/kartu event muncul di layar — pelan, tidak menutupi narasi); SFX transisi sapuan tahun; SFX pergantian peta/zoom bila relevan; ambience per wilayah (bed) + room tone di bawah seluruh cut. Musik bebas royalti — **JANGAN Hans Zimmer / musik berhak cipta (Content ID)**. Room tone sintetis tidak lagi lolos sebagai bed (hanya lantai teknis di bawah musik).
 
-### assembly-and-delivery / render-video — perakitan
+### assembly-and-delivery (repo) — perakitan; render-video custom-skills, bukan pemilik
 
-Merakit mengikuti shot list: komposisi, hard cut default, subtitle, loudness −16 LUFS, export mp4 1280×720. Kartu kredit penutup disusun dari ledger. Render preview boleh sesudah G3; render final sesudah G4.
+Pemilik tahap repo adalah `assembly-and-delivery` + builder episode; `render-video` ada di custom-skills Muse dan tidak memiliki tahap ini. Merakit mengikuti shot list: komposisi, hard cut default, subtitle, loudness −16 LUFS, export mp4 1280×720. Kartu kredit penutup disusun dari ledger. Render preview boleh sesudah G3; render final sesudah G4.
 
-### video-analyzer — bedah referensi + QC
+### video-analyzer (custom-skills Muse, bukan repo ini) — bedah referensi saja, bukan pemilik QC
 
-Membedah video referensi (Ollie Bye, Cottereau, Kings and Generals) dan menjalankan QC atas v1: format, durasi, loudness, hening digital, frame hitam, cakupan shot/narasi, subtitle = naskah. Temuan analisis dicatat di header naskah (baris `Referensi analisis:`) bila dipakai — analisis menyuplai cara menyajikan, tidak pernah menjadi sumber fakta baru.
+Bila dipakai, membedah video referensi (Ollie Bye, Cottereau, Kings and Generals); QC atas v1 dimiliki `video-qa` + `review_kontinuitas` (repo), bukan skill ini. Bedah referensi/QC pendamping dapat meliputi: format, durasi, loudness, hening digital, frame hitam, cakupan shot/narasi, subtitle = naskah. Temuan analisis dicatat di header naskah (baris `Referensi analisis:`) bila dipakai — analisis menyuplai cara menyajikan, tidak pernah menjadi sumber fakta baru.
 
 ### video-qa + review_kontinuitas — QC lapis manusia
 
@@ -69,9 +69,9 @@ Membedah video referensi (Ollie Bye, Cottereau, Kings and Generals) dan menjalan
 
 Menggenerate still event di Nano Banana (0 kredit Flow) — **hanya bila pencarian naskah asli gagal** (L7), dan hanya dengan cek fakta sejarah + label "AI generated" di layar. Semua still generate masuk satu paket, direview sekaligus, dan disetujui Skipper **sebelum** kredit/jam video dibelanjakan. Still yang tidak lolos cek fakta = gagal, bukan catatan.
 
-### video-prompt-craft — brief shot
+### video-prompt-craft (custom-skills Muse, bukan repo ini) — brief shot, bukan pemilik
 
-Menulis brief per shot (dari shot list fase 3) untuk still generate: satu event terlihat per brief, gaya visual terkunci, tanpa dialog bawaan. Brief tidak menggantikan shot list — shot list yang memutuskan, brief yang merumuskan.
+Skill ini ada di custom-skills Muse, bukan repo atlas-chronicle; pemilik brief di repo adalah `story-and-shots` (shot plan) + `nano-banana-artwork` (prompt still). Bila dipakai, ia merumuskan brief per shot (dari shot list fase 3) untuk still generate: satu event terlihat per brief, gaya visual terkunci, tanpa dialog bawaan. Brief tidak menggantikan shot list — shot list yang memutuskan, brief yang merumuskan.
 
 ### casting-suara — hanya bila berdialog
 
