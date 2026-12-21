@@ -59,23 +59,26 @@ def draw_banner(d, x, y, col, w, h, alpha=255):
     return (x - 7 * sx, top - 11 * sy, x + 3 * sx + w + 5 * sx, y + 5 * sy)
 
 # Skala banner region nomor 3 TERKUNCI (Skipper 2026-12-21 19:06
-# simbol pasukan/banner lebih kecil; 19:11 "Ini nomor 3"): banner
-# region 0,65x. War tetap 1,0x (skala war ditunda Skipper 18:18).
-BANNER_SKALA_REGION = 0.65
+# simbol pasukan/banner lebih kecil; 19:11 "Ini nomor 3"), lalu
+# dikecilkan lagi nomor 2 TERKUNCI (19:23 "logo pasukan
+# kecilkan lagi", 19:27 "Yang ini opsi nomor 2" contact-sheet-
+# banner-shield-naik): banner region 0,65x -> 0,52x. War tetap
+# 1,0x (skala war ditunda Skipper 18:18).
+BANNER_SKALA_REGION = 0.52
 
 
 def banner_size(length_px, unit_px, skala=1.0):
     """Ukuran banner dari panjang blok pasukan: kain sempit supaya tidak
     menutupi titik kontak (alasan varian 3 dipilih atas standar lebar).
-    skala=0,65 untuk banner region ep2+ terkunci; war 1,0."""
+    skala=0,52 untuk banner region ep2+ terkunci; war 1,0."""
     w = max(18 * unit_px, min(30 * unit_px, length_px * 0.35)) * skala
     return w, w * 104.0 / 38.0
 
 
 def banner_size_region(unit_px, skala_level=0.75):
     """Banner pasukan region ep2+: lebar acuan 30 unit x skala level
-    region 0,75x x skala simbol nomor 3 0,65x (contact sheet skala
-    simbol panel 3)."""
+    region 0,75x x skala banner nomor 2 0,52x (contact sheet
+    banner-shield-naik panel 2)."""
     w = 30 * unit_px * skala_level * BANNER_SKALA_REGION
     return w, w * 104.0 / 38.0
 
