@@ -425,7 +425,7 @@ Susunan berkas (urutan dan judul bagian). Contoh lengkap yang lolos gerbang dan 
 
 ### 10.2 Format stage (Atlas Chronicles)
 
-Templat persis: `references/atlas-templat.md` §3. `## PROLOG`, `## BABAK …`, `### Blok n — …`, lalu `- **KODE** [TAHUN: …] — teks VO` (**penanda tahun layar wajib tiap baris VO prolog + semua blok**, tampil subtitle/timeline, bukan VO/TTS/subtitle; rincian + gerbang hitung di `references/atlas-chronicles.md` §F butir 9) dan penanda `[NAPAS]`, `[NAPAS — hening besar …]`, `[TIRAI]`, `[ADEGAN BESAR n/12 — …]`, `[Layar gelap …]`. Badan berhenti di `## Lampiran`. Sumber hidup di berkas kartu, riwayat di berkas catatan versi, dan Lampiran A dicetak skrip. Pola judul J-1 dan kecocokan kartu V-1 (§10.1 butir 7) tetap berlaku.
+Templat persis: `references/atlas-templat.md` §3. `## PROLOG`, `## BABAK …`, `### Blok n — …`, lalu `- **KODE** [TAHUN: …] — teks VO` (**penanda tahun layar wajib tiap baris VO prolog + semua blok**, tampil subtitle/timeline, bukan VO/TTS/subtitle; rincian + gerbang hitung di `references/atlas-chronicles.md` §F butir 9) dan penanda `[NAPAS]`, `[NAPAS — hening besar …]`, `[ADEGAN BESAR n/12 — …]` (penanda naratif, bukan kuota fullscreen), `[Layar gelap …]`. Tidak ada penanda tirai/kartu babak ep2+ (`[TIRAI]` hanya legacy naskah ep1). Badan berhenti di `## Lampiran`. Sumber hidup di berkas kartu, riwayat di berkas catatan versi, dan Lampiran A dicetak skrip. Pola judul J-1 dan kecocokan kartu V-1 (§10.1 butir 7) tetap berlaku.
 
 ```
 python3 -I scripts/naskah_stage.py cek naskah.md [--lama lama.md] [--bahasa en|id]   # GAGAL 0 sebelum review

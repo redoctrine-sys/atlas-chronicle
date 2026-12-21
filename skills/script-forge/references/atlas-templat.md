@@ -50,8 +50,7 @@ STATUS: DRAF | SIAP KUNCI | TERKUNCI — kerangka: <berkas> · kartu: <berkas> �
 - **P01** — <teks VO>
 - **[NAPAS]**
 
-## BABAK I — <tahun> · <JUDUL LAYAR>
-- **[TIRAI]** — teks layar saja: …
+## BABAK I — <tahun> · <judul babak>
 ### Blok 1 — <family> (<tahun>)
 - **A01** — <teks VO>
 - **A01·2** — <lanjutan>
@@ -63,6 +62,8 @@ STATUS: DRAF | SIAP KUNCI | TERKUNCI — kerangka: <berkas> · kartu: <berkas> �
 ## Lampiran A — peta blok dan hitungan
 <hasil `naskah_stage.py lampiran`>
 ```
+
+Babak adalah struktur naskah: judul babak tampil hanya di header rail, tidak ada kartu/tulisan babak di layar dan tidak ada penanda tirai di naskah ep2+ (penanda `[TIRAI]` hanya legacy naskah ep1 yang masih dibaca parser). Penanda penonton = selingan fullscreen pembuka blok (+ tulisan singkat/quote ep2+).
 
 Kode: 1–4 huruf besar + angka, huruf kecil dan `·n` boleh mengikuti (`KW9a`, `PF09b·2`). Satu kode untuk satu baris, tidak dipakai ulang sesudah dibuang. Catatan di ujung baris ditulis dalam `[ ]`.
 
