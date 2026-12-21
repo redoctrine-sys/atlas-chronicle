@@ -46,8 +46,11 @@ diubah. Digambar di sumbernya di lapisan label engine, bukan inpaint.
    ombak (menggantikan D atas koreksi Skipper 18:12).
 6. Sungai A: italic biru mengikuti alur; setiap sungai yang
    digambar bernama format "Nama R." (R. di belakang,
-   terkunci 19:26), Rhin/Rhine diseragamkan Rhine, label
-   tanpa garis tidak ditampilkan.
+   terkunci 19:26), nama ganda diseragamkan satu nama, label
+   tanpa garis tidak ditampilkan. River route diperbaiki
+   19:51 untuk SEMUA wilayah region ep2+ (bukan France/
+   Byzantium saja): seleksi per sungai utuh ambang km busur
+   di mapstyle/river_route.py, anchor tengah panjang busur.
 7. Peristiwa opsi C iterasi2: label langsung di titik peristiwa,
    didaftarkan subjek keras keep-out (panel_gate.HARD_KINDS
    "label_peristiwa") supaya slot panel still dilarang menutupnya.
@@ -245,53 +248,40 @@ def draw_shield_kecil(d, cx, cy, w, h, col, alpha=255):
 # Nama dari properti name geometri Natural Earth yang sama
 # dengan garisnya, tidak dikarang; segmen nama ganda untuk
 # sungai yang sama diseragamkan satu nama; label sungai yang
-# garisnya tidak tergambar (mis. Sakarya di frame region
-# Konstantinopel, potongan < 3 derajat) tidak ditampilkan.
-NAMA_SUNGAI_SERAGAM = {'Rhin': 'Rhine'}
-_NE_SUNGAI = None
+# garisnya tidak tergambar tidak ditampilkan.
+# River route DIPERBAIKI (Skipper 2026-12-21 19:48 cek route,
+# 19:51 "Perbaiki. Ini nanti utnyk semua wilayah kan? Ga cuma
+# france dan byzantoum?"): seleksi per sungai utuh ambang
+# km busur (region >= 120 km) untuk SEMUA wilayah region
+# ep2+, semua potongan nama lolos digambar (tidak terpotong
+# tengah darat), sungai cerita eksplisit walau di bawah
+# ambang; garis landscape dan label memakai seleksi sama
+# dari river_route.pilih_sungai.
+try:
+    from river_route import NAMA_SERAGAM as NAMA_SUNGAI_SERAGAM
+    from river_route import nama_seragam as _nama_seragam
+    from river_route import pilih_sungai as _pilih_sungai
+except ImportError:   # diimpor sebagai mapstyle.label_hierarki
+    from mapstyle.river_route import NAMA_SERAGAM as NAMA_SUNGAI_SERAGAM
+    from mapstyle.river_route import nama_seragam as _nama_seragam
+    from mapstyle.river_route import pilih_sungai as _pilih_sungai
 
 
 def format_nama_sungai(nama):
-    n = str(nama).strip()
-    if n.startswith('R. '):
-        n = n[3:].strip()
-    if n.endswith(' R.'):
-        n = n[:-3].strip()
-    n = NAMA_SUNGAI_SERAGAM.get(n, n)
+    n = _nama_seragam(nama)
     return f'{n} R.' if n else ''
 
 
-def sungai_tergambar(bbox, data_dir, min_deg=3.0):
-    """Sungai Natural Earth yang digambar landscape region:
-    potongan di dalam bbox >= min_deg (ambang sama landscape.py
-    region 3,0 derajat). Satu label per nama terseragam (segmen
-    terpanjang), teks "Nama R.", pts lon/lat mengikuti alur."""
-    global _NE_SUNGAI
-    if _NE_SUNGAI is None:
-        from shapely.geometry import shape
-        path = os.path.join(data_dir,
-                            'ne_10m_rivers_lake_centerlines.geojson')
-        d = json.load(open(path, encoding='utf8'))
-        _NE_SUNGAI = [(f['properties'].get('name'), shape(f['geometry']))
-                      for f in d['features']]
-    from shapely.geometry import box as _box
-    bb = _box(*bbox)
-    terbaik = {}
-    for nama, geom in _NE_SUNGAI:
-        if not nama:
-            continue
-        gi = geom.intersection(bb)
-        for ls in (gi.geoms if hasattr(gi, 'geoms') else [gi]):
-            if ls.is_empty or ls.geom_type != 'LineString' \
-                    or ls.length < min_deg:
-                continue
-            teks = format_nama_sungai(nama)
-            if teks not in terbaik or ls.length > terbaik[teks][0]:
-                terbaik[teks] = (ls.length,
-                                  [[float(x), float(y)]
-                                   for x, y in ls.coords])
-    return [{'text': t, 'pts': pts}
-            for t, (_l, pts) in sorted(terbaik.items())]
+def sungai_tergambar(bbox, data_dir, level='region',
+                     sungai_cerita=()):
+    """Label sungai yang digambar landscape: seleksi sungai
+    utuh river_route (ambang km busur per level, sungai cerita
+    eksplisit), satu label "Nama R." per nama terseragam, pts
+    lon/lat potongan terpanjang mengikuti alur."""
+    return [{'text': r['teks'], 'pts': r['terpanjang'],
+             'total_km': r['total_km'], 'cerita': r['cerita']}
+            for r in _pilih_sungai(bbox, data_dir, level=level,
+                                   sungai_cerita=sungai_cerita)]
 
 
 def draw_label_laut(layer, cx, cy, text, fnt, track, angle=5, alpha=200, color=None):
@@ -315,23 +305,68 @@ def draw_label_laut(layer, cx, cy, text, fnt, track, angle=5, alpha=200, color=N
             + max(8, lay.height * 0.42) + 6)
 
 
-def draw_label_sungai(layer, pts, text, fnt, track=1):
-    """Sungai A: italic biru mengikuti alur (sudut segmen tengah)."""
+def _titik_busur(pts, jarak):
+    """Titik pada jarak busur piksel dari awal polyline pts."""
+    sisa = jarak
+    for i in range(len(pts) - 1):
+        seg = math.hypot(pts[i + 1][0] - pts[i][0],
+                         pts[i + 1][1] - pts[i][1])
+        if seg >= sisa and seg > 0:
+            t = sisa / seg
+            return (pts[i][0] + t * (pts[i + 1][0] - pts[i][0]),
+                    pts[i][1] + t * (pts[i + 1][1] - pts[i][1]))
+        sisa -= seg
+    return pts[-1]
+
+
+def draw_label_sungai(layer, pts, text, fnt, track=1, hindari=()):
+    """Sungai A: italic biru mengikuti alur. Anchor tengah
+    PANJANG BUSUR (bukan indeks vertex, perbaikan river route
+    19:51), sudut dari jendela busur +-70 px di sekitarnya
+    supaya mengikuti arah sungai umum, bukan kelokan lokal.
+    Bila tengah busur menabrak kotak hindari (kota/label,
+    mis. Seine di Paris), anchor digeser sepanjang busur ke
+    fraksi terdekat yang bebas tabrakan."""
     if not pts or len(pts) < 2:
         return None
-    mid = pts[len(pts) // 2]
-    a = pts[max(0, len(pts) // 2 - 4)]
-    b = pts[min(len(pts) - 1, len(pts) // 2 + 4)]
-    ang = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))
-    if ang > 90:
-        ang -= 180
-    elif ang < -90:
-        ang += 180
+    total = sum(math.hypot(pts[i + 1][0] - pts[i][0],
+                           pts[i + 1][1] - pts[i][1])
+                for i in range(len(pts) - 1))
+    if total <= 0:
+        return None
     lay = _tracked_layer(text, fnt, track, RIVER + (245,))
-    # offset tegak lurus alur supaya huruf tidak menimpa garis sungai
-    rad = math.radians(ang)
-    ox, oy = -math.sin(rad) * lay.height * 0.55, math.cos(rad) * lay.height * 0.55
-    return _put(layer, lay, mid[0] + ox, mid[1] + oy, angle=-ang)
+    jendela = min(70.0, total / 4)
+
+    def _kandidat(fraksi):
+        mid = _titik_busur(pts, total * fraksi)
+        a = _titik_busur(pts, max(0.0, total * fraksi - jendela))
+        b = _titik_busur(pts, min(total, total * fraksi + jendela))
+        ang = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))
+        if ang > 90:
+            ang -= 180
+        elif ang < -90:
+            ang += 180
+        rad = math.radians(ang)
+        # offset tegak lurus alur supaya huruf tidak menimpa garis
+        ox = -math.sin(rad) * lay.height * 0.55
+        oy = math.cos(rad) * lay.height * 0.55
+        cx, cy = mid[0] + ox, mid[1] + oy
+        kotak = (cx - lay.width / 2, cy - lay.height / 2,
+                 cx + lay.width / 2, cy + lay.height / 2)
+        tabrak = 0.0
+        for hb in hindari or ():
+            if hb is None:
+                continue
+            ix = max(0.0, min(kotak[2], hb[2]) - max(kotak[0], hb[0]))
+            iy = max(0.0, min(kotak[3], hb[3]) - max(kotak[1], hb[1]))
+            tabrak += ix * iy
+        return tabrak, cx, cy, ang
+
+    _t, cx, cy, ang = min(
+        (_kandidat(f) for f in (0.5, 0.42, 0.58, 0.35, 0.65,
+                                0.28, 0.72)),
+        key=lambda k: k[0])
+    return _put(layer, lay, cx, cy, angle=-ang)
 
 
 def label_peristiwa_box(cx, cy, text, fnt, track=0):

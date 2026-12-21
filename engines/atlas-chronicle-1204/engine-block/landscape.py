@@ -277,16 +277,31 @@ def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0
             log['marsh'] = log.get('marsh', 0) + 1
     # ---- rivers: bolder line, only region/tactical/war, cut where blocked
     try:
-        from shapely.geometry import box
-        bb = box(*v.bbox); mn = {'region': 3.0, 'tactical': 0.9, 'war': 0.3}.get(level, 1.0)
-        for g_ in _rivers(data_dir):
-            gi = g_.intersection(bb)
-            for ls in (gi.geoms if hasattr(gi, 'geoms') else [gi]):
-                if ls.is_empty or ls.geom_type != 'LineString' or ls.length < mn: continue
-                c = np.array(ls.coords); x, y = v.proj(c[:, 0], c[:, 1])
-                pts = [(float(a) * Wd / v.elev.shape[1], float(b) * Hd / v.elev.shape[0]) for a, b in zip(x, y)]
-                dr.line(pts, fill=RIVER_D + (int(255 * 0.55),), width=max(2, int(lv['riv'] * k) + 1), joint='curve')
-                dr.line(pts, fill=RIVER + (int(255 * 0.85),), width=max(1, int(lv['riv'] * k)), joint='curve')
+        if opt.get('sungai_route') == 'utuh-km-ep2':
+            # River route DIPERBAIKI ep2+ semua wilayah region (Skipper 2026-12-21 19:51 "Perbaiki. Ini nanti utnyk semua wilayah kan? Ga cuma france dan byzantoum?"): seleksi per sungai utuh ambang km busur river_route (region >= 120 km), semua potongan nama lolos digambar tidak terpotong tengah darat, sungai cerita opt['sungai_cerita'] eksplisit walau di bawah ambang; seleksi sama dengan label Nama R. Tanpa konfigurasi jalur lama persis di bawah.
+            from mapstyle.river_route import pilih_sungai as _pilih
+            _sel = _pilih(v.bbox, data_dir, level=level,
+                          sungai_cerita=opt.get('sungai_cerita') or ())
+            log['river_route'] = 'utuh-km-ep2'
+            log['rivers'] = [r['teks'] for r in _sel]
+            for r_ in _sel:
+                for cs in r_['potongan']:
+                    c = np.array(cs); x, y = v.proj(c[:, 0], c[:, 1])
+                    pts = [(float(a) * Wd / v.elev.shape[1], float(b) * Hd / v.elev.shape[0]) for a, b in zip(x, y)]
+                    if len(pts) < 2: continue
+                    dr.line(pts, fill=RIVER_D + (int(255 * 0.55),), width=max(2, int(lv['riv'] * k) + 1), joint='curve')
+                    dr.line(pts, fill=RIVER + (int(255 * 0.85),), width=max(1, int(lv['riv'] * k)), joint='curve')
+        else:
+            from shapely.geometry import box
+            bb = box(*v.bbox); mn = {'region': 3.0, 'tactical': 0.9, 'war': 0.3}.get(level, 1.0)
+            for g_ in _rivers(data_dir):
+                gi = g_.intersection(bb)
+                for ls in (gi.geoms if hasattr(gi, 'geoms') else [gi]):
+                    if ls.is_empty or ls.geom_type != 'LineString' or ls.length < mn: continue
+                    c = np.array(ls.coords); x, y = v.proj(c[:, 0], c[:, 1])
+                    pts = [(float(a) * Wd / v.elev.shape[1], float(b) * Hd / v.elev.shape[0]) for a, b in zip(x, y)]
+                    dr.line(pts, fill=RIVER_D + (int(255 * 0.55),), width=max(2, int(lv['riv'] * k) + 1), joint='curve')
+                    dr.line(pts, fill=RIVER + (int(255 * 0.85),), width=max(1, int(lv['riv'] * k)), joint='curve')
     except Exception as ex:   # missing river file must not stop a render
         log['river_error'] = str(ex)[:80]
     a = np.asarray(lay)[..., 3] > 0

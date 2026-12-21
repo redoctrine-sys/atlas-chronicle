@@ -656,6 +656,8 @@ def _cache_extra():   # engine.py (land mask / sea fix), terrain layer module + 
         if os.path.exists(_g): b_+=open(_g,'rb').read()
     if CFG.get('style',{}).get('landscape'):   # landscape layer: module + flag + options invalidate only blocks that turn it on
         b_+=b'LS1'+open(os.path.join(_d,'landscape.py'),'rb').read()+open(os.path.join(_d,'landscape_sketch.py'),'rb').read()+json.dumps(CFG['style']['landscape'],sort_keys=True,default=str).encode()
+        if isinstance(CFG['style']['landscape'],dict) and CFG['style']['landscape'].get('sungai_route'):   # river route utuh-km ep2+ semua wilayah region (Skipper 19:51): modul seleksi sungai masuk hash
+            b_+=b'RIVER1'+open(os.path.join(_d,'mapstyle','river_route.py'),'rb').read()
         if isinstance(CFG['style']['landscape'],dict) and CFG['style']['landscape'].get('sprite_stamp'):   # perf.py menentukan piksel stamp: edit perf.py membatalkan cache shot ber-stamp (review Sonnet 2026-12-21)
             b_+=b'PERF1'+open(os.path.join(_d,'mapstyle','perf.py'),'rb').read()
     if CFG.get('style',{}).get('perf_layers'):   # perf tahap 1-3 opt-in (Skipper 2026-12-21): flag + perf.py masuk hash, cache shot lama tidak dipakai untuk jalur baru
@@ -665,7 +667,7 @@ def _cache_extra():   # engine.py (land mask / sea fix), terrain layer module + 
     if CFG.get('style',{}).get('border_gradasi'):   # border gradasi ep2+ terkunci (Skipper 2026-12-21 "Oke kunci"): konfigurasi gaya masuk hash, cache ep1 tidak dipakai
         b_+=b'GRADASI1'+json.dumps(CFG['style']['border_gradasi'],sort_keys=True,default=str).encode()
     if CFG.get('style',{}).get('label_hierarki'):   # hierarki label ep2+ terkunci (Skipper 2026-12-21 18:04-18:11): modul + konfigurasi masuk hash, cache ep1 tidak dipakai
-        b_+=b'LABELH1'+open(os.path.join(_d,'mapstyle','label_hierarki.py'),'rb').read()+json.dumps(CFG['style']['label_hierarki'],sort_keys=True,default=str).encode()
+        b_+=b'LABELH1'+open(os.path.join(_d,'mapstyle','label_hierarki.py'),'rb').read()+open(os.path.join(_d,'mapstyle','river_route.py'),'rb').read()+json.dumps(CFG['style']['label_hierarki'],sort_keys=True,default=str).encode()
     if CFG.get('style',{}).get('base_feel'):   # base feel L2 ep2+ (koreksi Skipper 2026-12-21 18:22): konfigurasi masuk hash, cache base berwarna lama tidak dipakai
         b_+=b'FEEL1'+json.dumps(CFG['style']['base_feel'],sort_keys=True,default=str).encode()
     if CFG.get('style',{}).get('kota_tambah'):   # kota tambahan region nomor 2 TERKUNCI 19:42: modul + data resmi + konfigurasi masuk hash
@@ -826,7 +828,9 @@ for si,s in enumerate(SHOTS):
                 _pn=[_v.proj(_lo_,_la_) for _n_,_lo_,_la_,_c_,_sd_ in _s.get('pins',[])]
                 _sx=L_.width/_v.elev.shape[1]; _pn=[(float(_a_)*_sx,float(_b_)*_sx) for _a_,_b_ in _pn]
                 _keep=[tuple(float(_c) for _c in _b) for _b in _RR.get('boxes',[])] if (_lvl=='region' and isinstance(_lsc,dict) and _lsc.get('gunung_layer')=='atas-wash') else []   # gunung layering nomor 2 TERKUNCI 19:40: keep-out kotak label negara/kota (RR boxes); banner/peristiwa/shield/kompas sudah di _av
-                _o,_lg=_LS.draw(L_,_v,_lvl,_s.get('kode',str(_si)),_av,_pn,_RR.get('land'),_lsc if isinstance(_lsc,dict) else {},os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','data') if False else TM.E.DATA,keepout=_keep)
+                _lso=dict(_lsc) if isinstance(_lsc,dict) else {}
+                if _lso.get('sungai_route')=='utuh-km-ep2': _lso['sungai_cerita']=list(_s.get('sungai_cerita',()) or ()) + list(_s.get('label_sungai',()) or ())   # sungai cerita data-shot digambar eksplisit walau di bawah ambang km (river route 19:51)
+                _o,_lg=_LS.draw(L_,_v,_lvl,_s.get('kode',str(_si)),_av,_pn,_RR.get('land'),_lso,os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','data') if False else TM.E.DATA,keepout=_keep)
                 LANDSCAPE_LOG[_si]=_lg; return _o
             RR['terrain_fn']=_land_fn
         try:   # gate "sea read as land" (C2, 2026-12-18): deep water that the land mask calls land gets trees / land wash

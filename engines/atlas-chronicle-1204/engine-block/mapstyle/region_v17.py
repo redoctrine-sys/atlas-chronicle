@@ -301,9 +301,10 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
             _lx, _ly = P(lb['lon'], lb['lat'])
             _extra_boxes.append(draw_label_laut(lay, _lx, _ly, lb['text'], font(16 * _sk * _sf('region', 'laut') * S, italic=True), 7 * _sk * _sf('region', 'laut') * S, angle=lb.get('angle', 5), alpha=255, color=_sea_jelas))   # nama laut diperjelas opsi B terkunci 19:31: 1,25x alpha penuh warna tegas, region saja
         from label_hierarki import sungai_tergambar
-        for lb in sungai_tergambar(v.bbox, DATA, 3.0):   # nama sungai "Nama R." TERKUNCI 19:26: setiap sungai tergambar (NE >= 3 derajat, ambang landscape region) bernama mengikuti alur, R. di belakang, Rhin/Rhine seragam; label manual tanpa garis (Sakarya) tidak ditampilkan
+        for lb in sungai_tergambar(v.bbox, DATA, 'region', sungai_cerita=label_sungai or ()):   # nama sungai "Nama R." TERKUNCI 19:26: river route diperbaiki 19:51 semua wilayah region ep2+: seleksi sungai utuh ambang 120 km busur river_route sama dengan garis landscape sungai_route utuh-km-ep2, sungai cerita data-shot label_sungai eksplisit, nama ganda seragam, anchor tengah busur
             _pts = [P(lo_, la_) for lo_, la_ in lb['pts']]
-            _b = draw_label_sungai(lay, _pts, lb['text'], font(14 * _sk * _sf('region', 'sungai') * S, italic=True), track=S * _sk)   # font sungai dinaikkan opsi B terkunci 19:31: 1,25x region saja
+            _hind = [b_tx for _n,_x,_y,_ch,_bs,b_tx in city_geo if b_tx] + [(x-34*S,y-34*S,x+34*S,y+34*S) for _n,x,y,_ch,_bs,_bt in city_geo] + list(_extra_boxes)
+            _b = draw_label_sungai(lay, _pts, lb['text'], font(14 * _sk * _sf('region', 'sungai') * S, italic=True), track=S * _sk, hindari=_hind)   # anchor tengah busur digeser bila menabrak kota/label (Seine/Paris)   # font sungai dinaikkan opsi B terkunci 19:31: 1,25x region saja
             if _b: _extra_boxes.append(_b)
         d = ImageDraw.Draw(lay)
     for n, x, y, ch, b_sh, b_tx in city_geo:

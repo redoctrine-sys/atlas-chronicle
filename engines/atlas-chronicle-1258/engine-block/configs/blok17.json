@@ -27,7 +27,8 @@
    "pohon": "miniatur-olive-pudar",
    "kerapatan_gunung": "rapat-ep2",
    "gunung": "single-085-outline20",
-   "gunung_layer": "atas-wash"
+   "gunung_layer": "atas-wash",
+   "sungai_route": "utuh-km-ep2"
   },
   "border_gradasi": {
    "on": true,

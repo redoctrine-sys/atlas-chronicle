@@ -770,6 +770,33 @@ dengan acuan ini:
 - Nama sungai format "Nama R." R. di belakang mengikuti
   alur, setiap sungai yang benar-benar digambar bernama
   dari data Natural Earth; label tanpa garis tidak tampil.
+- **River route DIPERBAIKI semua wilayah region ep2+**
+  (Skipper 2026-12-21 19:48 "Terus check river routenya.
+  Apakah sudah benar dan presisi?", audit menemukan garis
+  benar tapi kelengkapan salah, lalu 19:51 "Perbaiki. Ini
+  nanti utnyk semua wilayah kan? Ga cuma france dan
+  byzantoum?"): **iya, semua wilayah**, bukan France/
+  Byzantium saja. Seleksi sungai **per sungai utuh** (nama
+  terseragam) ambang **panjang busur km** di frame, region
+  **>= 120 km**, bukan per potongan segmen derajat;
+  sungai utara-selatan tidak dirugikan (Sakarya, Schelde,
+  Yonne, Simav tampil lagi). Nama lolos = **semua
+  potongannya digambar**, sungai tidak terpotong tengah
+  darat (Loire/Maas/Rhine menyambung). **Sungai cerita**
+  data-shot (`sungai_cerita`/`label_sungai`) digambar
+  eksplisit walau di bawah ambang. Nama ganda diseragamkan
+  (Rhin/Rhein -> Rhine, Al Furat -> Euphrates). Anchor
+  label **tengah panjang busur**, sudut jendela busur,
+  digeser sepanjang busur bila menabrak kota/label
+  (Seine/Paris). Garis `landscape.py` dan label
+  `label_hierarki.sungai_tergambar` memakai seleksi sama
+  `mapstyle/river_route.py:pilih_sungai`, aktif lewat
+  `style.landscape.sungai_route: "utuh-km-ep2"` template
+  Baghdad + 24 config; tanpa konfigurasi jalur lama ep1
+  persis. Bukti uji France 13 sungai, Konstantinopel 3
+  (Evros/Sakarya/Simav), Mesopotamia Baghdad 6
+  (Euphrates/Tigris/Karkheh/Shatt al Hillah/Gharraf
+  Canal/Qezel Owzan).
 - Jumlah kota region kepadatan **nomor 2 terkunci** (Skipper
   2026-12-21 19:36 "Di region map ini. Aku ingin kamu
   menambah jumlah kota di mapnya", 19:42 atas
@@ -985,13 +1012,19 @@ Yang terkunci, satu paket:
 6. **Sungai A** — **italic biru mengikuti alur, font sungai
    1,25× opsi B terkunci 19:31 region saja**, format
    **"Nama R." R. di belakang** (terkunci 19:26): region
-   **setiap sungai yang benar-benar digambar** (geometri
-   Natural Earth potongan ≥3 derajat, ambang sama landscape
-   region) diberi nama dari data NE itu sendiri, tidak
-   dikarang; segmen nama ganda sungai yang sama diseragamkan
-   satu nama (Rhin/Rhine → **Rhine R.**); label sungai yang
-   garisnya tidak tergambar (mis. Sakarya di frame region
-   Konstantinopel) **tidak ditampilkan**. Tactical dari
+   **setiap sungai yang benar-benar digambar** diberi nama
+   dari data NE itu sendiri, tidak dikarang. Seleksi
+   river route diperbaiki 19:51 **semua wilayah region
+   ep2+**: per sungai utuh ambang **>= 120 km busur**
+   (`river_route.pilih_sungai`, konfigurasi
+   `style.landscape.sungai_route: "utuh-km-ep2"`), semua
+   potongan nama lolos digambar tidak terpotong tengah
+   darat, sungai cerita data-shot eksplisit di bawah
+   ambang, nama ganda diseragamkan satu nama
+   (Rhin/Rhein -> **Rhine R.**, Al Furat -> **Euphrates
+   R.**), anchor tengah panjang busur digeser bila
+   menabrak kota/label; label tanpa garis **tidak
+   ditampilkan**. Tactical dari
    `sungai_cerita` (tanpa daftar hanya sungai besar, maksimal
    2) dan war dari `war.rivers`, format "Nama R." sama.
 7. **Peristiwa opsi C** — **label langsung di titik
