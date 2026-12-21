@@ -21,7 +21,8 @@
   "cities": [],
   "landscape": {
    "on": true,
-   "glyphs": "sketch"
+   "glyphs": "sketch",
+   "pohon": "miniatur-olive-pudar"
   },
   "border_gradasi": {
    "on": true,

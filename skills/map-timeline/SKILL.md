@@ -526,9 +526,10 @@ Gaya terkunci episode 2+:
   peta.
 - **Gunung arsir halus dipertahankan** — Skipper sudah suka
   gunungnya (15:26 WIB).
-- **Pohon kecil arsir sepia sekeluarga gunung, tanpa isi hijau
-  realistis** — pohon gaya lama belum disukai Skipper (15:26 WIB:
-  "Kalau pphonnya belum"); pohon hijau realistis tidak dipakai.
+- **Pohon war siluet miniatur tegak ber-bayangan, pewarnaan
+  olive pudar** — terkunci vonis Skipper 17:35 WIB (sub-bagian
+  "Pohon war TERKUNCI" di bawah); pohon arsir sepia dan hijau
+  realistis tidak dipakai episode 2+.
 - Aturan lanskap per mode yang sudah terkunci tetap berlaku di
   dalam gaya ini (tactical gunung saja; war pohon+gunung; region
   tanpa pohon) — gaya B mengubah cara menggambarnya, bukan
@@ -604,6 +605,39 @@ Yang terkunci:
   (panel lebar), shot asli B8-03 + war B8-06; penutup celah
   `contact-sheet-border-gap-20261221.png` (panel GAP B),
   France B1-03 + Konstantinopel B8-03.
+
+### Pohon war TERKUNCI (vonis Skipper 2026-12-21 sore)
+
+Kata Skipper persis: 17:15 WIB "Untuk landacape. Pohonnya aku
+masih tidak suka" — pohon sepia hasil uji sintesis ditolak.
+17:16 WIB "Untuk beberapa tempat. Masoh ada sampah rumput
+rumput steppa itu". 17:35 WIB atas contact sheet uji pohon
+memilih model varian 4: "4 oke ya? Mungkin pewaranaanya", lalu
+atas contact sheet pewarnaan memilih nomor 2: "2".
+
+Yang terkunci:
+
+- Model pohon war = **siluet miniatur tegak ber-bayangan**:
+  kanopi tiga lingkaran, batang, bayangan jatuh di alas,
+  highlight lengkung di atas. Bukan pinus hatched, bukan
+  rumpun lengkung arsir, bukan pohon sepia lama.
+- Pewarnaan = **olive pudar menyatu parchment** (isi
+  148,146,112; outline 112,108,82; batang 110,100,76;
+  highlight 214,210,178), bukan olive-sepia sekarang, bukan
+  zaitun dalam, bukan sepia cokelat hangat.
+- **Tanpa rumput stepa sama sekali** episode 2+: glyph rumput
+  stepa dibuang di sumbernya di engine, bukan inpaint frame.
+- Landscape per mode tetap: **war pohon+gunung selalu ada**,
+  region/tactical gunung saja tanpa pohon, **gunung versi
+  sebelumnya dipertahankan**. World dan episode 1 tidak
+  berubah.
+- Engine: `style.landscape.pohon: "miniatur-olive-pudar"`
+  (template ep2 1258 + 24 config blok menyala), digambar
+  `landscape.py` hanya di level war; tanpa konfigurasi itu
+  jalur ep1 persis. Acuan visual:
+  `~/workspace/your_files/contact-sheet-pohon-war-20261221.png`
+  (panel 4) dan `contact-sheet-pohon4-warna-20261221.png`
+  (panel 2 olive pudar), shot war asli B8-06.
 
 Hubungan dengan kunci lama: L12 (gaya peta v4 wash cat air) dan
 aturan wash penuh §4 tetap berlaku **episode 1 apa adanya** —

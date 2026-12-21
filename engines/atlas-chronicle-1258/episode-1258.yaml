@@ -17,6 +17,8 @@ style:   # gaya episode 2+ terkunci; rumah aturan map-timeline
     lebar_px: 16        # gradasi lebar, skala uji; 1080p proporsional
     fill_tengah: 0.06   # lantai opasitas interior; border gradasi tidak diperkuat
     berlaku: [region, tactical]   # war tidak terpengaruh, world tidak diubah
+  landscape:   # vonis Skipper 2026-12-21 17:35 WIB pohon varian 4 pewarnaan 2
+    pohon: "miniatur-olive-pudar"   # siluet miniatur tegak ber-bayangan, olive pudar, tanpa rumput stepa; war saja
 
 panel_still:
   ukuran_px: [560, 315]

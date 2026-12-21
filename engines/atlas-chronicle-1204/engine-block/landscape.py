@@ -17,6 +17,24 @@ from scipy import ndimage as ndi
 
 INK = (74, 56, 40); INK_L = (150, 122, 92); TREE = (70, 104, 60); TREE_D = (46, 74, 44)
 GRASS = (150, 140, 70); RIVER = (92, 138, 170); RIVER_D = (60, 104, 140)
+# Pohon war ep2+ TERKUNCI (Skipper 2026-12-21 17:35 "4 oke ya? Mungkin pewaranaanya" lalu "2"):
+# siluet miniatur tegak ber-bayangan, pewarnaan olive pudar menyatu parchment, tanpa rumput stepa.
+# Aktif hanya lewat style.landscape.pohon='miniatur-olive-pudar'; tanpa itu jalur ep1 persis.
+MINI_FILL = (148, 146, 112); MINI_OUTLINE = (112, 108, 82); MINI_TRUNK = (110, 100, 76); MINI_HI = (214, 210, 178)
+
+
+def _miniature_tree(d, x, y, s):
+    """Pohon miniatur tegak ber-bayangan (model uji pohon4 warna nomor 2, skala s seperti skrip uji)."""
+    r = 7 * s
+    d.ellipse([x - r * 0.9 + 3 * s, y - 2 * s, x + r * 1.15 + 3 * s, y + 2.2 * s], fill=(60, 45, 30, 95))
+    d.polygon([(x - 1.6 * s, y), (x + 1.6 * s, y), (x + 0.8 * s, y - r * 0.95),
+               (x - 0.8 * s, y - r * 0.95)], fill=MINI_TRUNK + (255,))
+    for dx, dy, rr in ((-0.5, -1.15, 0.66), (0.5, -1.15, 0.66), (0, -1.55, 0.85)):
+        cx, cy = x + dx * r, y + dy * r
+        d.ellipse([cx - rr * r, cy - rr * r, cx + rr * r, cy + rr * r],
+                  fill=MINI_FILL + (255,), outline=MINI_OUTLINE + (255,))
+    d.arc([x - r * 0.8, y - r * 2.35, x + r * 0.45, y - r * 1.15], 120, 250,
+          fill=MINI_HI + (220,), width=max(1, round(1.6 * s)))
 
 # per level: (peak_m, hill_m, glyph px at 1280 wide, spacing px, alpha mountains, alpha trees, alpha grass, river px, tree spacing)
 LV = {
@@ -193,6 +211,12 @@ def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0
             xi, yi = int(min(max(x, 0), Wd - 1)), int(min(max(y, 0), Hd - 1))
             if not lnd[yi, xi] or blk[yi, xi] or es[yi, xi] > lv['peak'] or es[yi, xi] < 5 or (arid[yi, xi] and bio != 'steppe'): continue
             nz = _geo_noise(lon, lat, slon * 4.0)
+            if opt.get('pohon') == 'miniatur-olive-pudar':   # ep2+ terkunci: pohon miniatur olive pudar, rumput stepa dibuang di sumber (Skipper 17:16 "sampah rumput rumput steppa")
+                if nz < 0.58 or slope[yi, xi] > 0.03: continue
+                r = 5.0 * k
+                if blk[max(0, int(y - 2 * r)):int(y + r), max(0, int(x - 2 * r)):int(x + 2 * r)].any(): continue
+                _miniature_tree(dr, x, y, 1.15 * k * rng.uniform(0.8, 1.25))   # skala panel uji 960px, jitter sel geografis
+                log['trees'] += 1; continue
             if bio == 'steppe':
                 if sk or nz < 0.40 or slope[yi, xi] > 0.03: continue
                 a = int(255 * lv['a_g']); n = int(rng.integers(2, 4))
