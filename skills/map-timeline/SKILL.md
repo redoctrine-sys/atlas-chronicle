@@ -443,3 +443,40 @@ Satu rumah aturan still episode 2+ ada di `story-and-shots`
 `teks_selingan`, ambang diagnosis, variasi tempat, `aksi_cerita` war).
 Skill ini tidak menyalinnya; baca di sana. Episode 1 apa adanya, tidak
 ada render ulang still.
+
+## Pengepungan wajib encircled — episode 2+ (vonis Skipper 2026-12-21)
+
+Vonis Skipper persis: "untuk scene war pengepungan kknstantinopel.
+Animasinya yidak natural" (14:08 WIB), diklarifikasi "Iya pasukan
+mengepung. Tapi block tidak enciecled" (14:09 WIB). Diagnosis episode 1
+(Blok 8, B8-05–10): blok penyerang semua di bearing 302–333° dari kota
+(sektor barat laut ±31°), garnisun 349°; dua baris blok sejajar miring
+di depan tembok laut Golden Horn, pin kota tidak dikelilingi — sisi
+barat (tembok darat), selatan (Marmara), dan timur (Bosphorus) kosong
+tanpa penjelasan. Busur putus-putus di sekitar pin adalah penanda
+siege generik, bukan ring pasukan. Hanya B8-07 yang bloknya bergerak;
+sisanya statis terbakar di kanvas.
+
+Aturan episode 2+ (penjabaran Kowalski dari vonis di atas):
+
+- Shot pengepungan wajib terbaca **encircled**: blok pengepung
+  membentuk ring mengelilingi sasaran (kota/benteng), blok di ≥3
+  sektor mengelilingi site, orientasi blok menghadap tembok/sasaran,
+  bukan dua baris sejajar di satu sisi.
+- Ring boleh tidak penuh hanya bila **celahnya disengaja dan beralasan
+  cerita** yang tertulis di data (`war.encirclement.alasan_celah`),
+  mis. sisi laut dijaga armada, sisi sungai/tebing tak bisa dilewati,
+  atau serangan memang terpusat di satu gerbang dan VO mengatakannya.
+  Celah tanpa alasan = tidak encircled = gagal.
+- Deklarasi wajib di data-shot: `war.encirclement: {ring:
+  tertutup|celah, alasan_celah}`. Gate preflight ep2+ ERROR bila
+  deklarasi hilang, celah tanpa alasan, atau klaim tertutup tetapi
+  celah bearing terbesar blok penyerang >180° / blok <3 sektor.
+- Cek visual contact sheet wajib sebelum render: pada frame akhir
+  formasi, penonton harus bisa menunjuk ring-nya mengelilingi sasaran
+  atau menyebut alasan celahnya dari gambar+VO. Gate angka tidak
+  menggantikan vonis mata ini.
+- Animasi masuk ring: blok bergerak ke posisi ring-nya (path per blok,
+  stagger antarblok), bukan muncul statis sudah berbaris; kontak/X
+  sesudah ring terbaca.
+- Episode 1 apa adanya, tidak render ulang untuk aturan ini.

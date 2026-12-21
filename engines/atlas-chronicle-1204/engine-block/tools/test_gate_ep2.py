@@ -349,6 +349,40 @@ def main():
     cek('offset_global_dtk hilang = ERROR',
         rc == 2 and 'shotplan_skema' in gates(t), str(gates(t)))
 
+    # 15b. encirclement pengepungan (vonis Skipper 2026-12-21: blok tidak encircled)
+    def siege_shot(enc=None, blocks=None):  # baris pembuka war wajib aksi_cerita
+        war = dict(site=dict(name='Kota', lon=30.0, lat=40.0),
+                   blocks=blocks if blocks is not None else [
+                       dict(side='a', kind='army', lon=29.9, lat=40.1),
+                       dict(side='a', kind='army', lon=30.1, lat=40.0),
+                       dict(side='a', kind='army', lon=30.0, lat=39.9),
+                       dict(side='a', kind='army', lon=29.9, lat=40.0)])
+        if enc is not None:
+            war['encirclement'] = enc
+        return shot_pembuka(level='war', siege=True, war=war, fullscreen_dur=2.5)
+    rc, t, out = run_preflight([siege_shot()], [pembuka(aksi_cerita='kota-jatuh')])
+    cek('siege tanpa deklarasi encirclement = ERROR',
+        rc == 2 and 'encirclement' in gates(t), 'rc=%s %s' % (rc, gates(t)))
+    rc, t, out = run_preflight(
+        [siege_shot(enc=dict(ring='tertutup'),
+                    blocks=[dict(side='a', kind='army', lon=29.9, lat=40.1),
+                            dict(side='a', kind='army', lon=29.92, lat=40.08),
+                            dict(side='a', kind='army', lon=29.95, lat=40.05)])],
+        [pembuka(aksi_cerita='kota-jatuh')])
+    cek('klaim tertutup tapi blok satu sisi = ERROR encirclement',
+        rc == 2 and 'encirclement' in gates(t), 'rc=%s %s' % (rc, gates(t)))
+    rc, t, out = run_preflight([siege_shot(enc=dict(ring='celah'))], [pembuka(aksi_cerita='kota-jatuh')])
+    cek('celah tanpa alasan = ERROR encirclement',
+        rc == 2 and 'encirclement' in gates(t), 'rc=%s %s' % (rc, gates(t)))
+    rc, t, out = run_preflight([siege_shot(enc=dict(ring='tertutup'))], [pembuka(aksi_cerita='kota-jatuh')])
+    cek('POSITIF ring tertutup 4 sektor exit 0', rc == 0 and not gates(t),
+        'rc=%s %s' % (rc, gates(t)))
+    rc, t, out = run_preflight(
+        [siege_shot(enc=dict(ring='celah', alasan_celah='sisi laut dijaga armada'))],
+        [pembuka(aksi_cerita='kota-jatuh')])
+    cek('POSITIF celah beralasan exit 0', rc == 0 and not gates(t),
+        'rc=%s %s' % (rc, gates(t)))
+
     # 16. cek_qc_log: GAGAL + log hilang --final = exit 2; sah = exit 0
     d = tempfile.mkdtemp(prefix='qc-log-')
     try:

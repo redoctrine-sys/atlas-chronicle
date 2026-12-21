@@ -53,6 +53,7 @@ Pakai:
          [--overrides <json>] [--deny <json>] [--json out.json] [--md out.md]
 """
 import argparse, json, os, re, sys
+import math as _math
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ENG = os.path.normpath(os.path.join(HERE, '..'))
@@ -259,6 +260,33 @@ def run_block(assets, n, deny, over, plan):
             ls_ = cfg.get('style', {}).get('landscape')
             if s.get('no_landscape') or (isinstance(ls_, dict) and ls_.get('off')) or ls_ is False:
                 add(k, 'landscape', sev_ep2(), 'shot war tanpa landscape (landscape selalu ada di war map)')
+        # encirclement pengepungan (vonis Skipper 2026-12-21 14:08-14:09: blok
+        # pengepung Konstantinopel "tidak encircled"): shot siege ep2+ wajib
+        # deklarasi war.encirclement {ring: tertutup|celah, alasan_celah};
+        # klaim tertutup dibuktikan sebaran bearing blok penyerang mengelilingi
+        # site (celah bearing terbesar <=180 derajat), bukan dipercaya begitu saja.
+        if EPISODE[0] >= 2 and (s.get('siege') or (s.get('war') or {}).get('site')):
+            enc_ = (s.get('war') or {}).get('encirclement') or {}
+            ring_ = enc_.get('ring')
+            if ring_ not in ('tertutup', 'celah'):
+                add(k, 'encirclement', 'error',
+                    'shot pengepungan tanpa war.encirclement.ring tertutup|celah: blok pengepung wajib membentuk ring terbaca mengelilingi sasaran, atau celah disengaja beralasan cerita (alasan_celah)')
+            elif ring_ == 'celah' and not str(enc_.get('alasan_celah') or '').strip():
+                add(k, 'encirclement', 'error',
+                    'encirclement celah tanpa alasan_celah tertulis (mis. sisi laut dijaga armada); celah tanpa alasan = tidak encircled')
+            elif ring_ == 'tertutup':
+                site_ = (s.get('war') or {}).get('site') or {}
+                brg_ = sorted(_math.degrees(_math.atan2((b['lon'] - site_['lon']) * 0.85, b['lat'] - site_['lat'])) % 360
+                              for b in (s.get('war') or {}).get('blocks', [])
+                              if b.get('kind') != 'garrison' and 'lon' in b and 'lat' in b and site_)
+                if len(brg_) < 3:
+                    add(k, 'encirclement', 'error',
+                        'ring tertutup diklaim tetapi blok penyerang hanya %d: ring mengelilingi sasaran butuh blok di >=3 sektor' % len(brg_))
+                else:
+                    gaps_ = [((brg_[(i + 1) % len(brg_)] - brg_[i]) % 360) for i in range(len(brg_))]
+                    if max(gaps_) > 180:
+                        add(k, 'encirclement', 'error',
+                            'ring tertutup diklaim tetapi celah bearing terbesar %.0f derajat (>180): blok hanya di satu sisi sasaran, tidak encircled' % max(gaps_))
         if s.get('panel') == 'still' and EPISODE[0] >= 2:
             # sumber tunggal panel_* = data-shot; hanya di plan = engine mengabaikan -> ERROR
             _plan_only = [f for f in ('panel_kata_kunci', 'panel_start_dtk', 'panel_kata_kunci_dtk')
