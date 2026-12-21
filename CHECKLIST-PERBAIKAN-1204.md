@@ -167,6 +167,7 @@ Perbaikan Sonnet saja, jangan Opus. Tes contact sheet sebelum render video.
   - [ ] Shield negara/pasukan FAIL (shield tokoh tanpa aksi perang/pasukan dan tidak melambangkan negara tidak sah).
   - [ ] Landscape war: cek keberadaan landscape + overlap pin/blok FAIL, overlap tag warn.
   - [ ] Still war `aksi_cerita`: field + enum wajib (tembok-jebol, kota-jatuh, pemimpin-tewas-tertangkap, pasukan-kabur, perjanjian-menyerah); gerak rutin tanpa still.
+  - [ ] Skema shot plan mengikuti definisi pohon produksi (story-and-shots §"Definisi shot plan", Skipper 2026-12-21): field per shot `episode` + `babak` (rentang tahun) eksplisit (kini warisan blok/`proyek`), `still` jadi enum panel/selingan/tidak-ada; lint menolak shot tanpa telusur babak/blok, still war tanpa `aksi_cerita`, flashback/flash-forward tanpa `year_dec`.
   - [ ] `qc_*`/cek masa FAIL; pemeriksa file `log-usage` ditulis dulu (belum ada skripnya), baru `log-usage --final` dikeraskan FAIL.
   - [ ] Subtitle + loudness sebagai gerbang rakit final: subtitle maks 2 baris tepi-ke-tepi; loudness −16 LUFS ±0,5.
   - [ ] Deny-list label periode: perluas dan jadikan butir aturan aktif/gate (label anakronis FAIL), bukan hanya catatan revisi.

@@ -11,11 +11,13 @@ engine render, data episode, dan 12 skill inti produksinya. Keputusan Skipper
 2. `docs/CHECKLIST-DOKUMEN-PAKET.md` — paket per episode: mana yang
    wajib ada, mana yang perlu dicari/dibuat baru, cara mencari dan
    mengolahnya.
-3. `docs/CHECKLIST-SERAH-TERIMA.md` — apa saja yang harus diserahkan ke
+3. `docs/CHECKLIST-UPLOAD.md` — checklist upload general semua episode
+   (judul, thumbnail, deskripsi, Unlisted, label sintetis, publikasi).
+4. `docs/CHECKLIST-SERAH-TERIMA.md` — apa saja yang harus diserahkan ke
    agent berikutnya.
-4. `BRANCHES.md` — peta branch (tepat 3 branch tetap; merge ke `main`
+5. `BRANCHES.md` — peta branch (tepat 3 branch tetap; merge ke `main`
    adalah keputusan Skipper terpisah).
-5. `CHECKLIST-PERBAIKAN-1204.md` — checklist perbaikan pilot 1204.
+6. `CHECKLIST-PERBAIKAN-1204.md` — checklist perbaikan pilot 1204.
 
 ## Skill inti (12)
 

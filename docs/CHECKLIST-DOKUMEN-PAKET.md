@@ -80,7 +80,7 @@ Cara mencari yang mengikat untuk semua item §2:
 | VO episode ini | DIBUAT BARU | Skill produksi-vo; naskah terkunci | Suara terkunci per seri; pakai ulang VO lama hanya bila teks sama persis | G-VO + uji lafal lolos |
 | Judul episode | DIBUAT BARU | Pola story-and-shots §Aturan judul | "The World When <peristiwa penanda> Fell (<range>)"; peristiwa penanda waktu bukan pusat; range titik balik bertanggal pasti → resolusi arc tulang | Judul + range vonis Skipper tercatat (ep1 1198–1215, ep2 1251–1264) |
 | Thumbnail | DIBUAT BARU | Aturan thumbnail story-and-shots | Tahun peristiwa besar dominan (ep1 1204 emas, ep2 1258) terbaca ukuran kecil; kota/peristiwa terbakar satu fokus; tanpa teks kecil berdesakan | Thumbnail terkunci per episode sebelum upload, vonis mata Skipper |
-| Deskripsi + credits upload | DIBUAT BARU | Manifest aset episode ini | Label altered/synthetic + atribusi; upload Unlisted dulu; publikasi hanya atas perintah Skipper | Gate credits `--final` PASS |
+| Paket upload episode ini | DIBUAT BARU | Instans dari `docs/CHECKLIST-UPLOAD.md` (general, semua episode) + manifest aset episode ini | Judul pola terkunci, thumbnail aturan tahun besar vonis mata Skipper, deskripsi + chapter + atribusi/credits, label altered/synthetic, upload Unlisted dulu; publikasi hanya atas perintah Skipper | Checklist upload tercentang dengan bukti; gate credits `--final` PASS |
 | Manifest aset + lisensi | DIBUAT BARU | Semua aset §2–§3 | Setiap aset: sumber + lisensi + hash; tidak jelas ditandai tidak jelas | Manifest lengkap; credits akhir cocok manifest |
 
 ## 4. Urutan mengolah (rantai produksi)
@@ -105,6 +105,10 @@ Cara mencari yang mengikat untuk semua item §2:
    loudness terukur, frame hitam di sambungan, sha256 + byte,
    frame bukti perbaikan. Video belum rilis tidak di-push ke repo
    publik; publikasi hanya atas perintah Skipper.
+9. **Upload** — mengikuti `docs/CHECKLIST-UPLOAD.md` (general):
+   paket upload episode ini disiapkan dari checklist itu, Unlisted
+   dulu, cek tonton, publik hanya atas perintah Skipper; sesudah
+   publik catat retensi/views terhadap ambang pilot.
 
 Aturan proses yang mengikat di semua tahap:
 

@@ -5,7 +5,7 @@ description: "Stitch AI clips into a finished video: ffmpeg concat, transitions,
 
 # Assembly and Delivery
 
-> Rumah kanonik: repo atlas-chronicle `skills/assembly-and-delivery`. Keputusan & pertimbangan: `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md`; serah terima: `docs/CHECKLIST-SERAH-TERIMA.md`.
+> Rumah kanonik: repo atlas-chronicle `skills/assembly-and-delivery`. Keputusan & pertimbangan: `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md`; serah terima: `docs/CHECKLIST-SERAH-TERIMA.md`; upload sesudah delivery: `docs/CHECKLIST-UPLOAD.md` (general, semua episode — aturan thumbnail acuannya story-and-shots §"Pohon produksi, judul, thumbnail").
 
 **Versi: v1.1.3 (2026-12-14)** — builder wajib baca `format/v6.5.json` + font Alegreya dari `peta/fonts/`, gate gagal bila font/layout menyimpang (Skipper, sesudah 30 detik pertama DejaVu). Sebelumnya v1.1.2 — pembuka tanpa VO tidak boleh nyaris senyap: ukur level intro tiap trek musik; trek yang intro-nya senyap (bgm02 detik 0–4 mean −81..−50 dB) dimulai sesudah intro senyapnya (offset per trek terukur di `rakit_babak.py`) dengan fade-in 1,2 dtk, dibuktikan level per detik berkas rakitan (sampel putaran 5: pembuka mean −30,6..−31,6 dB, sebelumnya −76,7/−50,6/−49,3). Sebelumnya v1.1.1 — review Opus 02:50 §9/§16: fullscreen pengecualian 12 adegan besar + maks 4 tirai [RIWAYAT v1.1.1, DICABUT — digantikan aturan selingan di bawah], gate pra-rakit membaca nilai medan layout (bukan kata bebas), musik per babak, satu gain episode + limiter, acuan layout lama ditandai riwayat.
 

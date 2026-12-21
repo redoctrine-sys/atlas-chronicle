@@ -591,7 +591,13 @@ terbakar satu fokus, dikunci per episode vonis mata Skipper.
 Fullscreen = selingan singkat di dalam shot, bukan fase (ep1: 37
 selingan 3–4 dtk = 21 antarblok + 16 shot ≥12 dtk statis); panel still
 tampil di semua mode world/region/tactical/war, syarat aksi cerita
-hanya di war.
+hanya di war. Shot plan didefinisikan mengikuti pohon yang sama —
+bersarang episode → babak → blok → shot → baris VO, tiap shot membawa
+field episode/babak/blok/kode/baris VO/mode peta/still
+(panel/selingan/tidak ada + `aksi_cerita` bila war)/tahun chip +
+`year_dec` bila flashback/flash-forward (definisi lengkap:
+story-and-shots §"Definisi shot plan"; field skema yang belum
+eksplisit = antrean engine sesudah render Blok 3/16).
 
 ## Aturan still episode 2+ (keputusan Skipper 2026-12-21, konsultasi Opus)
 
