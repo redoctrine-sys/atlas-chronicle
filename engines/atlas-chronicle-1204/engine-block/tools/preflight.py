@@ -41,7 +41,9 @@ jeda napas Skipper 2026-12-21 14:41: quote+judul_babak tampil di selingan antar-
 jeda_napas, quote segala bentuk kutip wajib sumber_quote/teks_selingan_sumber), jeda still >45 dtk warn /
 >90 dtk wajib alasan_jeda_still; hibrida still/keymap: >90 dtk tanpa peta
 (visual_utama=still berurutan) = warn diagnosis tanpa_peta, bukan FAIL;
-prinsip inti Skipper 14:45 peta kosong tanpa action tidak boleh lama:
+prinsip inti Skipper 14:45 peta kosong tanpa action tidak boleh lama
+(definisi action Skipper 14:49: tanpa pindah lokasi dan tanpa
+aktivitas map animation dll = jam peta diam berjalan):
 rentang visual_utama=peta tanpa aksi_cerita/aksi_peta dan tanpa still
 >3 dtk = warn peta_diam, >6 dtk wajib alasan_peta_diam atau ganti
 visual (vonis Skipper 14:47 "Jangan 8s lebih singkat" condong 3 dtk,
@@ -608,7 +610,11 @@ def main():
                                      % (_end - _run_start, _run_kode)))
                 _run_start = None
     # prinsip inti Skipper 2026-12-21 14:45: peta kosong tanpa action
-    # tidak boleh lama. Rentang visual_utama=peta berurutan tanpa
+    # tidak boleh lama. Definisi action Skipper 14:49: tidak ada pindah
+    # lokasi (pan/zoom/pindah arc bermakna), tidak ada aktivitas map
+    # animation (pasukan/rute/panah bergerak, wilayah berubah warna,
+    # pin/tag muncul, kontak) dll = jam peta diam berjalan.
+    # Rentang visual_utama=peta berurutan tanpa
     # aksi_cerita/aksi_peta dan tanpa still panel/selingan = peta diam;
     # >3 dtk warn peta_diam, >6 dtk wajib alasan_peta_diam tertulis
     # atau ganti visual (vonis Skipper 14:47 condong 3 dtk, disetujui
@@ -647,12 +653,12 @@ def main():
                 elif _dur > 6:
                     allf.append(dict(block=0, shot=_run[0].get('kode', '?'),
                                      gate='peta_diam', severity='warn',
-                                     msg='peta kosong tanpa action %.0f dtk sejak %s (>6 dtk): wajib alasan_peta_diam tertulis atau ganti visual (still manusia/tempat / aksi peta bermakna); prinsip Skipper 14:45, ambang 3 dtk vonis Skipper 14:47'
+                                     msg='peta kosong tanpa action %.0f dtk sejak %s (>6 dtk): wajib alasan_peta_diam tertulis atau ganti visual (still manusia/tempat / aksi peta bermakna); prinsip Skipper 14:45, definisi action Skipper 14:49 (tanpa pindah lokasi / aktivitas map animation), ambang 3 dtk vonis Skipper 14:47'
                                      % (_dur, _run[0].get('kode', '?'))))
                 elif _dur > 3:
                     allf.append(dict(block=0, shot=_run[0].get('kode', '?'),
                                      gate='peta_diam', severity='warn',
-                                     msg='peta kosong tanpa action %.0f dtk sejak %s (>3 dtk): beri aksi bermakna atau alihkan ke still; prinsip Skipper 14:45, ambang 3 dtk vonis Skipper 14:47'
+                                     msg='peta kosong tanpa action %.0f dtk sejak %s (>3 dtk): beri aksi bermakna atau alihkan ke still; prinsip Skipper 14:45, definisi action Skipper 14:49 (tanpa pindah lokasi / aktivitas map animation), ambang 3 dtk vonis Skipper 14:47'
                                      % (_dur, _run[0].get('kode', '?'))))
                 _run = []
     # jeda still: >45 dtk warn, >90 dtk wajib alasan (ep2 ERROR bila kosong)
