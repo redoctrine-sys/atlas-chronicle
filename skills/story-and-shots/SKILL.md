@@ -773,6 +773,28 @@ ulang still episode 1.
   napas tanpa quote (tanpa alasan tercatat) atau tanpa
   `judul_babak`, dan quote tanpa sumber tetap ERROR. Episode 1
   apa adanya.
+- **Vonis Skipper 2026-12-21 14:48 WIB — transisi bertumpuk:**
+  "Aku juga ga terlalu suka transisi modelnya", klarifikasi:
+  "Iya seperti bertumpuk". Yang tidak disukai adalah **ghost
+  cross-fade dua gambar bertumpuk** terbaca bersamaan. Diagnosis
+  episode 1 (terukur 2026-12-21): tiap transisi antarshot peta
+  menjalankan tiga gerak sekaligus — crossfade blend peta lama→baru
+  **1,6 dtk** (`Image.blend` smoother lt/1,6), pan kamera
+  0–0,96 dtk, lalu zoom berjangkar 0,96–2,4 dtk; dua peta terbaca
+  bersamaan ±0,7–0,9 dtk (strip frame B1-03: ungu Bizantium
+  menumpuk di atas Prancis ±0,8 dtk). Antarblok hard cut bersih;
+  panel fade 0,10 dtk, tag 0,07 dtk, selingan fullscreen fade
+  0,3 dtk masuk/keluar — ketiganya bukan sumber tumpukan.
+  **Usulan Kowalski episode 2+, MENUNGGU vonis Skipper, belum
+  dikunci:** hilangkan tumpukan — antarshot dalam arc yang sama
+  **cut bersih** (0 dtk) atau fade ≤0,15 dtk (≤5 frame) tanpa dua
+  peta terbaca bersamaan; kamera pan/zoom hanya untuk pindah
+  arc/area jauh, satu gerak saja (pan ATAU zoom, bukan berurutan
+  2,4 dtk), durasi usulan 0,8–1,2 dtk, dan selama gerak kamera
+  peta yang tampil satu (crop kamera bergerak, bukan blend dua
+  kanvas); selingan jeda napas tetap fade singkat usulan 0,2 dtk.
+  Uji di contact sheet/klip tes Baghdad, vonis mata Skipper yang
+  mengunci. Episode 1 apa adanya, tidak render ulang.
 - **Vonis Skipper 2026-12-21 13:40 WIB — panel still kurang banyak:**
   "untuk still, ketika bukan full screen still, menurutku masih kurang
   banyak stillnya". Yang dinilai kurang adalah **panel still** (bukan
