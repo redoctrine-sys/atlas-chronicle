@@ -664,6 +664,30 @@ Yang terkunci untuk **region episode 2+**:
   ep2 1258 + 24 config blok), region saja; tactical/war/ep1
   tidak diubah. Bukti visual region sama: France B1-03
   22→64 glyph, Konstantinopel B8-03 6→201 glyph.
+- **Gunung region single volume 0,85× outline −20% TERKUNCI**
+  (Skipper 2026-12-21 18:32 "Gunungnya terlalu kaku. Misal ada
+  versi bertumpukan gimana? Jadi bukan single gini", 18:37 "Kok
+  kotor sekali ya? Apa outlinenya?", 18:41 "Terlalu tipis. Dan
+  juga garisnya tidak rapih", 18:44 "Coba kembalikan ke yang
+  single tadi aja", 18:48 "Opsi no 1. Tapi volume gunung
+  dikurangi sedikit", 18:50 "No 2. Lalu outlinenya ditipiskan
+  sekitar 20 persennya", 18:55 atas contact sheet outline −20%
+  memilih nomor 2: "No 2"): gunung region episode 2+ = **single
+  opsi 1** (bukan bertumpuk dua lapis/rantai tiga/elevasi),
+  **volume glyph 0,85×**, **outline ditipiskan 20%** lebar
+  1,25k→1,00k dan ridge ikut −20%; tinta, alpha, arsir,
+  retakan, foot ticks, dan geometri wobbly persis glyph lama
+  (bukan outline tipis pucat, bukan garis rapi antialias nomor
+  3). Kerapatan rapat `rapat-ep2` tetap. Engine: konfigurasi
+  `style.landscape.gunung: "single-085-outline20"` (template
+  ep2 1258 + 24 config blok menyala), digambar
+  `landscape.py` hanya di level region lewat
+  `landscape_sketch.peak_outline20`/`range_outline20`
+  (supersample 4× supaya −20% benar, bukan lompat pembulatan
+  PIL −50%); tanpa konfigurasi itu jalur episode 1 persis.
+  Tactical, war, dan world tidak diubah vonis ini. Acuan
+  visual: `contact-sheet-gunung-outline20-20261221.png`
+  nomor 2.
 - Acuan visual: `~/workspace/your_files/contact-sheet-paket-align-20261221.png`
   (panel region) dan `contact-sheet-border-gradasi-fill-20261221.png`
   (kolom +0,06); render ulang

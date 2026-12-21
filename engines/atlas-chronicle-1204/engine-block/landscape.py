@@ -151,6 +151,7 @@ def _sprite_pool(variants):
 def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0):
     lv = dict(LV.get(level, LV['region'])); opt = (style or {})
     _rapat = opt.get('kerapatan_gunung') == 'rapat-ep2' and level == 'region'
+    _gunung = opt.get('gunung') == 'single-085-outline20' and level == 'region'   # ep2+ region TERKUNCI (Skipper 2026-12-21 18:55 "No 2"): gunung single opsi 1 volume 0,85x outline -20% (landscape_sketch.peak_outline20/range_outline20), kerapatan rapat tetap; tactical/war/world/ep1 tidak diubah
     if _rapat:   # ep2+ region (Skipper 2026-12-21 18:23 "Pegununan dan gunung. Cek kerapatannya. Sekarang jedanya jarang jarang sekali"): model gunung versi sebelumnya tetap, ambang DEM diturunkan + grid dirapatkan supaya membentuk pegunungan seperti reference, bukan glyph jarang; tactical/war/ep1 tidak diubah
         lv.update(peak=1000, sp=22, g=10)
     Wd, Hd = L.size
@@ -186,13 +187,17 @@ def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0
             s_ = g * (0.9 + 0.5 * min((e - lv['peak']) / 2200.0, 1.0)) * (0.85 + 0.3 * _hash01('peaksz', ix, iy))
             if blk[max(0, int(y - s_)):int(y + 2), max(0, int(x - s_)):int(x + s_)].any(): continue
             if sk:
+                _is_range = (e > lv['peak'] + (500 if _rapat else 1500) and _hash01('range', ix, iy) < (0.45 if _rapat else 0.35))
+                _gs = s_ * 1.15 * (0.85 if _gunung else 1.0)   # volume gunung terkunci 0,85x region ep2+
                 if stamp is not None:
-                    _rng_kind = 'range' if (e > lv['peak'] + (500 if _rapat else 1500) and _hash01('range', ix, iy) < (0.45 if _rapat else 0.35)) else 'peak'
+                    _rng_kind = 'range' if _is_range else 'peak'
+                    _fn_name = (_rng_kind + '_outline20') if _gunung else (_rng_kind + ('_' if _is_range else ''))
                     _var = int(_hash01('sprite', ix, iy) * stamp.variants)
-                    stamp.stamp(lay, _rng_kind, x, y, s_ * 1.15, _var,
-                                lambda d_, cx, cy, ss, _k=_rng_kind, _v=_var: getattr(SK, _k)(d_, cx, cy, ss, _cell_rng('sprite-' + _k, _v, int(ss)), 0.85 * k, am), ctx=(round(k, 4), am))
+                    stamp.stamp(lay, _fn_name, x, y, _gs, _var,
+                                lambda d_, cx, cy, ss, _k=_rng_kind, _f=_fn_name, _v=_var: getattr(SK, _f)(d_, cx, cy, ss, _cell_rng('sprite-' + _k, _v, int(ss)), 0.85 * k, am), ctx=(round(k, 4), am, _gunung))
                 else:
-                    (SK.range_ if (e > lv['peak'] + (500 if _rapat else 1500) and _hash01('range', ix, iy) < (0.45 if _rapat else 0.35)) else SK.peak)(dr, x, y, s_ * 1.15, rng, 0.85 * k, am)
+                    _fn = (SK.range_outline20 if _is_range else SK.peak_outline20) if _gunung else (SK.range_ if _is_range else SK.peak)
+                    _fn(dr, x, y, _gs, rng, 0.85 * k, am)
                 log['peaks'] += 1; continue
             dr.polygon([(x - s_, y), (x, y - s_ * 1.15), (x + s_, y)], outline=INK + (am,), fill=(214, 198, 168, int(am * 0.55)))
             dr.polygon([(x, y - s_ * 1.15), (x + s_, y), (x + s_ * 0.15, y)], fill=INK_L + (int(am * 0.8),))

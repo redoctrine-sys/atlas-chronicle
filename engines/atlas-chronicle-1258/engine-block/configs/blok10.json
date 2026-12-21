@@ -25,7 +25,8 @@
    "on": true,
    "glyphs": "sketch",
    "pohon": "miniatur-olive-pudar",
-   "kerapatan_gunung": "rapat-ep2"
+   "kerapatan_gunung": "rapat-ep2",
+   "gunung": "single-085-outline20"
   },
   "border_gradasi": {
    "on": true,

@@ -81,6 +81,90 @@ def range_(d, x, y, s, rng, k, a):
         peak(d, x + off, y - (0.0 if abs(i - (n - 1) / 2) < 0.6 else 0.18 * s), ss, rng, k, a)
 
 
+def peak_outline20(d, x, y, s, rng, k, a):
+    """Gunung region ep2+ TERKUNCI (Skipper 2026-12-21 18:44 'Coba
+    kembalikan ke yang single tadi aja', 18:48 'Opsi no 1. Tapi volume
+    gunung dikurangi sedikit', 18:50 'No 2. Lalu outlinenya ditipiskan
+    sekitar 20 persennya', 18:55 'No 2'): single opsi 1, volume glyph
+    0,85x ditangani pemanggil (landscape.py), outline ditipiskan tepat
+    20% (1,25k -> 1,00k, ridge ikut -20%). Tinta, alpha, jumlah/posisi
+    arsir, retakan, foot ticks, dan geometri wobbly persis peak() lama;
+    lebar arsir/retakan/foot dipertahankan pada lebar piksel lama supaya
+    yang berubah hanya outline. Stroke dirender supersample 4x ke tile
+    lalu diperkecil: lebar outline lama di frame uji ~1,86 px, pembulatan
+    PIL akan melompat 2 px -> 1 px (-50%), bukan -20%. Bukan varian
+    bertumpuk B/C/D, bukan outline tipis pucat, bukan garis rapi."""
+    from PIL import Image, ImageDraw
+    SS = 4
+    w0 = 1.25 * k
+    w_out = w0 * 0.80                      # outline -20%
+    w_ridge = w0 * 0.9 * 0.80              # ridge ikut -20%
+    w_hatch = max(1, int(round(w0 * 0.8)))  # lebar piksel lama
+    w_crack = max(1, int(round(w0 * 0.7)))
+    w_foot = max(1, int(round(w0 * 0.8)))
+    ax, ay = x + _j(rng, 0.12 * s), y - 1.35 * s
+    lx, rx = x - s * rng.uniform(0.85, 1.1), x + s * rng.uniform(0.85, 1.1)
+    sh = (x - 0.4 * s + _j(rng, 0.18 * s), y - 0.7 * s + _j(rng, 0.15 * s))
+    left = _wobbly(rng, (lx, y), sh, 4, 0.07 * s)[:-1] + _wobbly(rng, sh, (ax, ay), 4, 0.07 * s)
+    sh2 = (x + 0.45 * s + _j(rng, 0.18 * s), y - 0.65 * s + _j(rng, 0.15 * s))
+    right = _wobbly(rng, (ax, ay), sh2, 4, 0.07 * s)[:-1] + _wobbly(rng, sh2, (rx, y), 4, 0.07 * s)
+    ridge = _wobbly(rng, (ax, ay), (x + 0.12 * s, y), 5, 0.05 * s)
+    strokes = [(left, a, w_out), (right, a, w_out),
+               (ridge, int(a * 0.9), w_ridge)]
+    n = int(9 + 5 * s / (14 * k))
+    for i in range(n):
+        t = (i + 0.5) / n
+        yy = ay + (y - ay) * t
+        xa = ax + (x + 0.12 * s - ax) * t + 0.06 * s
+        edge = ax + (rx - ax) * (t if t < 0.5 else 0.5 + (t - 0.5)) * 0.98
+        xb = xa + (edge - xa) * rng.uniform(0.55, 0.92)
+        strokes.append(([(xa, yy), (xb, yy + 0.18 * s + _j(rng, 0.03 * s))],
+                        int(a * 0.75), w_hatch))
+    for _ in range(2):
+        t = rng.uniform(0.3, 0.8); xa = ax + (lx - ax) * t * 0.55; ya = ay + (y - ay) * t
+        strokes.append(([(xa, ya), (xa - 0.12 * s, ya + 0.16 * s)],
+                        int(a * 0.55), w_crack))
+    strokes.append((_wobbly(rng, (lx - 0.3 * s, y + 0.02 * s), (lx, y), 2, 0.02 * s),
+                    int(a * 0.6), w_foot))
+    strokes.append((_wobbly(rng, (rx, y), (rx + 0.35 * s, y + 0.02 * s), 2, 0.02 * s),
+                    int(a * 0.6), w_foot))
+    img = d._image
+    x0, y0 = int(x - 1.6 * s), int(y - 1.6 * s)
+    x1, y1 = int(x + 1.6 * s) + 1, int(y + 0.22 * s) + 1
+    cx0, cy0 = max(x0, 0), max(y0, 0)
+    cx1, cy1 = min(x1, img.width), min(y1, img.height)
+    if cx1 <= cx0 or cy1 <= cy0:
+        return
+    tw, th = (x1 - x0) * SS, (y1 - y0) * SS
+    mask = Image.new('L', (tw, th), 0)
+    md = ImageDraw.Draw(mask)
+    for pts, alpha, width in strokes:
+        sp = [((px - x0) * SS, (py - y0) * SS) for px, py in pts]
+        ww = max(1, int(round(width * SS)))
+        md.line(sp, fill=alpha, width=ww, joint='curve')
+        r = ww / 2
+        for px, py in (sp[0], sp[-1]):
+            md.ellipse([px - r, py - r, px + r, py + r], fill=alpha)
+    tile = Image.new('RGBA', (tw, th), INK + (0,))
+    tile.putalpha(mask)
+    tile = tile.resize((x1 - x0, y1 - y0), Image.LANCZOS)
+    tile = tile.crop((cx0 - x0, cy0 - y0, cx1 - x0, cy1 - y0))
+    img.alpha_composite(tile, (cx0, cy0))
+
+
+def range_outline20(d, x, y, s, rng, k, a):
+    """Rantai range_ versi gunung terkunci di atas: susunan dan urutan rng
+    persis range_ lama, puncak di dalamnya peak_outline20 volume 0,85x
+    lagi persis panel uji nomor 2 yang divonis Skipper 18:55 (harness uji
+    menerapkan volume di pemanggil range_ dan di peak dalamnya)."""
+    n = int(rng.integers(3, 5))
+    order = sorted(range(n), key=lambda i: -abs(i - (n - 1) / 2))
+    for i in order:
+        off = (i - (n - 1) / 2) * s * 1.15
+        ss = s * rng.uniform(0.65, 1.05) * (1.0 - 0.12 * abs(i - (n - 1) / 2))
+        peak_outline20(d, x + off, y - (0.0 if abs(i - (n - 1) / 2) < 0.6 else 0.18 * s), ss * 0.85, rng, k, a)
+
+
 def hill(d, x, y, s, rng, k, a):
     """soft hill: two nested domes with a tilt, hatched shade on the right, ground ticks"""
     w = 1.15 * k
