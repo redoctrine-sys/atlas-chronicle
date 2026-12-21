@@ -636,10 +636,16 @@ ulang still episode 1.
 - **Gate selang panel ≥6,0 dtk hanya legacy ep1/pilot, tidak berlaku ep2+**:
   panel ep2 boleh rapat mengikuti kata kunci VO; `rencana_cek.py panel6`
   hanya menegakkannya untuk ep1.
-- **Ukuran panel tetap 560×315**, menyusut sampai 440×248 di war untuk
-  menghindari subjek keras (STILL-HARD). Lebih besar ditolak: bertabrakan
-  STILL-HARD dan membalik keputusan penurunan 830→560. Posisi dinamis
-  per shot, bukan bawah-kiri terkunci.
+- **Ukuran panel tetap 560×315**, menyusut bertahap untuk menghindari
+  subjek keras (STILL-HARD): lantai biasa 440×248, tetapi **di war
+  panel boleh lebih kecil dari 440×248, sampai lebar 320** (tinggi
+  proporsional 16:9), bila itu yang dibutuhkan agar subjek keras
+  (pasukan/kontak/panah) tidak tertutup — **vonis Skipper 2026-12-21
+  14:00 WIB, "gapap lebih kecil"**; bukan lantai 440 mutlak. Engine
+  sudah begitu (`war_min_w: 320`, lantai biasa `min_w: 440`); jangan
+  "memperbaiki" engine ke lantai 440. Lebih besar dari 560×315
+  ditolak: bertabrakan STILL-HARD dan membalik keputusan penurunan
+  830→560. Posisi dinamis per shot, bukan bawah-kiri terkunci.
 - **Fullscreen = selingan, bukan fase:** still fullscreen adalah
   selingan singkat di dalam shot, lalu kembali ke peta — bukan fase
   gambar penuh yang lama. Hitungan ep1: 3–4 dtk, hanya perpindahan
