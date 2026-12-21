@@ -114,3 +114,38 @@ class VectorMask:
                 d.line(list(ring) + [ring[0]], fill=tuple(color) + (alpha,),
                        width=max(1, int(width)), joint='curve')
         return lay
+
+
+LAYER_ORDER = ('base', 'wilayah', 'label', 'pasukan', 'efek')
+
+
+class LayerStack:
+    """Lapisan terpisah per shot, dikomposit urut LAYER_ORDER.
+
+    base (dari BaseCache) dan wilayah (dari VectorMask) bisa dipakai
+    ulang antar shot; label/pasukan/efek digambar per shot. Mengganti
+    satu lapisan tidak menyentuh lapisan lain.
+    """
+
+    def __init__(self, size):
+        self.size = size
+        self.layers = {}
+
+    def set(self, name, img):
+        assert name in LAYER_ORDER, name
+        assert img.size == self.size, (name, img.size, self.size)
+        self.layers[name] = img.convert('RGBA')
+        return self
+
+    def draw(self, name):
+        """ImageDraw untuk lapisan name (dibuat transparan bila belum ada)."""
+        if name not in self.layers:
+            self.set(name, Image.new('RGBA', self.size, (0, 0, 0, 0)))
+        return ImageDraw.Draw(self.layers[name])
+
+    def composite(self):
+        out = Image.new('RGBA', self.size, (0, 0, 0, 0))
+        for name in LAYER_ORDER:
+            if name in self.layers:
+                out.alpha_composite(self.layers[name])
+        return out

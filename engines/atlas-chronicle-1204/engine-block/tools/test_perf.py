@@ -7,7 +7,7 @@ import tempfile
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from PIL import Image
-from mapstyle.perf import BaseCache, VectorMask
+from mapstyle.perf import BaseCache, VectorMask, LayerStack
 
 gagal = []
 
@@ -41,6 +41,16 @@ cek('vector mask: dalam=255 lubang=0 luar=0',
     vm.mask().getpixel((15, 10)) == 255 and vm.mask().getpixel((30, 17)) == 0 and vm.mask().getpixel((2, 2)) == 0)
 cek('vector mask: wash tipis dari mask sama', vm.wash_layer((150, 60, 60), 0.17).getpixel((15, 10))[3] == int(255 * 0.17))
 cek('vector mask: outline dari vektor di tepi', vm.outline_layer((150, 60, 60), 2).getpixel((10, 17))[3] == 255)
+
+ls = LayerStack((64, 36))
+ls.set('base', Image.new('RGBA', (64, 36), (238, 229, 208, 255)))
+ls.set('wilayah', vm.wash_layer((150, 60, 60), 0.17))
+ls.draw('pasukan').rectangle([28, 15, 32, 19], fill=(40, 40, 120, 255))
+comp = ls.composite()
+cek('layer stack: komposit urut base<wilayah<pasukan',
+    comp.getpixel((30, 17))[:3] == (40, 40, 120) and comp.getpixel((2, 2))[:3] == (238, 229, 208))
+ls.set('efek', Image.new('RGBA', (64, 36), (0, 0, 0, 0)))
+cek('layer stack: ganti lapisan tidak menyentuh base', ls.composite().getpixel((2, 2))[:3] == (238, 229, 208))
 
 print('test_perf:', 'PASS' if not gagal else 'FAIL %s' % gagal)
 sys.exit(1 if gagal else 0)
