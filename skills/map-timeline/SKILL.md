@@ -826,6 +826,14 @@ castle"; 19:12 WIB shield samping kiri/kanan diuji
 WIB atas contact sheet shield samping: "1 aja" — **shield di
 atas nama negara nomor 1 terkunci, shield castle dihapus**,
 region episode 2+ saja; tactical/war/world tidak diubah.
+19:16 WIB: "atur font font untuk nama kota, kota besar dan
+kecil. nama pasukan lebih besar sedikit"; 19:19 WIB atas
+contact sheet font kota pasukan: "Opsi C" — **font opsi C
+terkunci: kota besar 1,45×, kota kecil 1,30×, nama pasukan
+1,30×**, faktor relatif sesudah skala region 0,75×, region
+episode 2+ saja; tactical/war tetap 1,0×, world tidak diubah.
+Kotak teks kota dan keep-out label rute/pasukan mengikuti
+font yang membesar.
 
 Yang terkunci, satu paket:
 
@@ -878,7 +886,11 @@ shot. Skala per level di `label_hierarki.SKALA_LEVEL`
 `region_v17` menskalakan wilayah/kota penting/kota biasa/
 laut/sungai, `block_engine` menskalakan label peristiwa dan
 label rute hanya pada shot region (world tidak diubah).
-Skala simbol nomor 3 di `label_hierarki.SKALA_SIMBOL_REGION`
+Font opsi C di `label_hierarki.SKALA_FONT_REGION` (kota besar
+1,45× dan kota kecil 1,30× di `region_v17`, nama pasukan/rute
+1,30× di `block_engine`); acuan
+`~/workspace/your_files/contact-sheet-font-kota-pasukan-20261221.png`
+panel C. Skala simbol nomor 3 di `label_hierarki.SKALA_SIMBOL_REGION`
 (banner 0,65× lewat `symbols.banner_size_region`/
 `banner_size(..., skala=0,65)`, kota utama 1,55× dan kota
 kecil 2,10× di `region_v17`, event 1,80× titik+offset label

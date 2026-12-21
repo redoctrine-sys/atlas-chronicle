@@ -144,9 +144,16 @@ def _event_skala(s):
 def _peristiwa_box(x,y,nama,sk=1.0,ev=1.0):
     from mapstyle.label_hierarki import label_peristiwa_box
     return label_peristiwa_box(x,y+27*sk*ev,nama,map_font(20*sk*(0.7+0.3*ev),True))   # label langsung di bawah titik peristiwa (opsi C iterasi2), region 0,75x, event nomor 3 1,80x (font ikut 1,24x seperti panel uji)
-def _route_label_box(x,y,teks,sk=1.0):
-    _d=ImageDraw.Draw(Image.new('RGBA',(10,10))); _tw=_d.textlength(teks,font=map_font(17*sk,True))
-    return (x,y,x+_tw+8*sk,y+26*sk)
+def _pasukan_font_skala(s):
+    # Font opsi C TERKUNCI (Skipper 2026-12-21 19:16 nama pasukan
+    # lebih besar sedikit; 19:19 "Opsi C"): nama pasukan/rute
+    # region 1,30x; tactical/war/world 1,0x.
+    if not _label_hierarki_on() or s.get('world') or shot_level(s)!='region': return 1.0
+    from mapstyle.label_hierarki import skala_font
+    return skala_font('region','pasukan')
+def _route_label_box(x,y,teks,sk=1.0,pas=1.0):
+    _d=ImageDraw.Draw(Image.new('RGBA',(10,10))); _tw=_d.textlength(teks,font=map_font(17*sk*pas,True))
+    return (x,y,x+_tw+8*sk,y+26*sk*pas)
 SHIELD_CACHE={}
 def shield_img(c1,c2,emblem):
     if (c1,c2,emblem) in SHIELD_CACHE: return SHIELD_CACHE[(c1,c2,emblem)]
@@ -1282,7 +1289,7 @@ def event_boxes(si, war=True, lt=None, tagged=False):
     if s_.get('route_label'):
         x, y = XY(s_['route_label']['lon'], s_['route_label']['lat'])
         if _label_hierarki_on():
-            _sk=_label_skala(s_); _rb=_route_label_box(x,y,s_['route_label']['text'],_sk); _rb=(min(max(_rb[0],4),MW-(_rb[2]-_rb[0])-4),min(max(_rb[1],4),MH-(_rb[3]-_rb[1])-4),0,0); _rb=(_rb[0],_rb[1],_rb[0]+(_route_label_box(0,0,s_['route_label']['text'],_sk)[2]),_rb[1]+26*_sk)
+            _sk=_label_skala(s_); _pas=_pasukan_font_skala(s_); _rb=_route_label_box(x,y,s_['route_label']['text'],_sk,_pas); _rb=(min(max(_rb[0],4),MW-(_rb[2]-_rb[0])-4),min(max(_rb[1],4),MH-(_rb[3]-_rb[1])-4),0,0); _rb=(_rb[0],_rb[1],_rb[0]+(_route_label_box(0,0,s_['route_label']['text'],_sk,_pas)[2]),_rb[1]+26*_sk*_pas)
             boxes.append(('route_label',_rb))
         else:
             lab = label(s_['route_label']['text'], tuple(s_['route_label']['color']))
@@ -1556,8 +1563,8 @@ for i in _times:
         if s.get('route_label'):
             RL=s['route_label']; ex,ey=screen_xy(RL['lon'],RL['lat'],cam,shift)
             if _label_hierarki_on():   # label rute/pasukan ep2+: teks kecil warna faksi, tanpa tag sobek
-                _sk=_label_skala(s); _rb=_route_label_box(ex,ey,RL['text'],_sk); ex=min(max(ex,4),MW-(_rb[2]-_rb[0])-4); ey=min(max(ey,4),MH-30*_sk)
-                d.text((ex+4*_sk,ey+13*_sk),RL['text'],font=map_font(17*_sk,True),fill=tuple(RL['color'])+(255,),anchor='lm',stroke_width=max(1,round(3*_sk)),stroke_fill=PAPER+(235,))   # label rute/pasukan region 0,75x, tactical/war 1,0x
+                _sk=_label_skala(s); _pas=_pasukan_font_skala(s); _rb=_route_label_box(ex,ey,RL['text'],_sk,_pas); ex=min(max(ex,4),MW-(_rb[2]-_rb[0])-4); ey=min(max(ey,4),MH-30*_sk*_pas)
+                d.text((ex+4*_sk,ey+13*_sk*_pas),RL['text'],font=map_font(17*_sk*_pas,True),fill=tuple(RL['color'])+(255,),anchor='lm',stroke_width=max(1,round(3*_sk)),stroke_fill=PAPER+(235,))   # label rute/pasukan region 0,75x font opsi C 1,30x terkunci 19:19, tactical/war 1,0x
             else:
                 lab=label(RL['text'],tuple(RL['color']))
                 ex=min(max(ex,4),MW-lab.width-4); ey=min(max(ey,4),MH-lab.height-4)   # clamp: route label never cut by the frame edge
@@ -1648,7 +1655,7 @@ for i in _times:
                 _cxy=card_xy(si); _obst.append((_cxy[0]-12,_cxy[1]-12,_cxy[0]+482,_cxy[1]+(312 if s['card'] in CARD_KINDS else 230)))   # fact card drawn after tags: tag must not hide under it (B6-10/15, B13-07, review v2 G3B)
             if s.get('route_label'):
                 _rlx,_rly=screen_xy(s['route_label']['lon'],s['route_label']['lat'],cam,shift)
-                if _label_hierarki_on(): _obst.append(_route_label_box(_rlx-4,_rly-3,s['route_label']['text'],_label_skala(s)))
+                if _label_hierarki_on(): _obst.append(_route_label_box(_rlx-4,_rly-3,s['route_label']['text'],_label_skala(s),_pasukan_font_skala(s)))
                 else: _rll=label(s['route_label']['text'],tuple(s['route_label']['color'])); _obst.append((_rlx-4,_rly-3,_rlx+_rll.width+4,_rly+_rll.height+3))
             if si in SLOT_REPORT and si in stills and not s.get('fullscreen'):
                 _S=SLOT_REPORT[si]; _obst.append((_S['x']-12,_S['y']-12,_S['x']+_S['w']+12,_S['y']+_S['h']+12))   # still panel drawn after tags: tag must not hide under it (B21-09 NICAEA)

@@ -65,8 +65,10 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
             L_ = text_w(f, ln, tr * S); yy = y + (i - (len(lines) - 1) / 2) * sz * S * 1.15
             lab_paths.append((arc_through(x, yy, L_, 0.10 * L_), ln, f, tr * S)); lab_gid.append(t)
     fc = font(14.625 * S)
-    fc_penting = font(19 * _sk * S, bold=True)   # serif besar kota penting hierarki ep2+, region 0,75x
-    fc_biasa = font(13 * _sk * S, italic=True)   # italic kecil kota cerita hierarki ep2+, region 0,75x
+    _fb = 1.45 if label_hierarki else 1.0   # font opsi C terkunci (Skipper 19:16/19:19 "Opsi C"): kota besar 1,45x region saja
+    _fk = 1.30 if label_hierarki else 1.0   # kota kecil 1,30x
+    fc_penting = font(19 * _sk * _fb * S, bold=True)   # serif besar kota penting hierarki ep2+, region 0,75x font opsi C 1,45x
+    fc_biasa = font(13 * _sk * _fk * S, italic=True)   # italic kecil kota cerita hierarki ep2+, region 0,75x font opsi C 1,30x
     _penting = {n_.lower() for n_ in CITY_PENTING}; _cerita = {n_.lower() for n_ in CITY_CERITA}
     city_kind = {}
     keep = np.zeros((H, W), np.uint8); boxes = []
@@ -113,10 +115,10 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
             city_kind[n] = kind
             if kind == 'penting':   # kastil lingkaran merah di titik kota; shield di atas nama negara, bukan di castle
                 tw = text_w(fc_penting, n)
-                b_sh = (x - 31 * _sk * S, y - 32 * _sk * S, x + 37 * _sk * S, y + 31 * _sk * S); b_tx = (x + 41 * _sk * S, y - 13 * _sk * S, x + 43 * _sk * S + tw, y + 13 * _sk * S)   # kotak mengikuti kastil 1,55x + shield membesar; teks digeser keluar logo
+                b_sh = (x - 31 * _sk * S, y - 32 * _sk * S, x + 37 * _sk * S, y + 31 * _sk * S); b_tx = (x + 41 * _sk * S, y - 13 * _sk * _fb * S, x + 43 * _sk * S + tw, y + 13 * _sk * _fb * S)   # kotak mengikuti kastil 1,55x + shield membesar; teks digeser keluar logo
             else:   # titik merah kota cerita
                 tw = text_w(fc_biasa, n)
-                b_sh = (x - 9 * _sk * S, y - 9 * _sk * S, x + 9 * _sk * S, y + 9 * _sk * S); b_tx = (x + 13 * _sk * S, y - 9 * _sk * S, x + 15 * _sk * S + tw, y + 9 * _sk * S)   # kotak mengikuti titik kota kecil 2,10x
+                b_sh = (x - 9 * _sk * S, y - 9 * _sk * S, x + 9 * _sk * S, y + 9 * _sk * S); b_tx = (x + 13 * _sk * S, y - 9 * _sk * _fk * S, x + 15 * _sk * S + tw, y + 9 * _sk * _fk * S)   # kotak mengikuti titik kota kecil 2,10x
             if b_tx[2] > _vis[2] - 4 * S:
                 b_tx = (b_sh[0] - 4 * S - tw, b_tx[1], b_sh[0] - 2 * S, b_tx[3])
                 if b_tx[0] < _vis[0] + 4 * S: dropped.append((n, 'city: name outside frame')); continue

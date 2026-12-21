@@ -22,6 +22,11 @@ event 1,80x, kota kecil 2,10x, region episode 2+ saja;
 shield di atas nama negara nomor 1 terkunci 19:16
 "1 aja" (19:08 shield dipindah dari castle, 19:12 samping
 kiri/kanan diuji lalu ditolak); shield castle dihapus.
+Font opsi C terkunci 19:16 "atur font font untuk nama kota,
+kota besar dan kecil. nama pasukan lebih besar sedikit" dan
+19:19 "Opsi C" atas contact-sheet-font-kota-pasukan: font
+kota besar 1,45x, kota kecil 1,30x, nama pasukan 1,30x,
+region episode 2+ saja.
 
 Paket terkunci, aktif hanya lewat style.label_hierarki="terkunci-ep2"
 (template ep2 1258 menyala); tanpa konfigurasi itu jalur ep1 persis
@@ -75,6 +80,21 @@ def skala_simbol(level, jenis):
     if level != 'region':
         return 1.0
     return SKALA_SIMBOL_REGION.get(jenis, 1.0)
+
+
+# Font opsi C TERKUNCI (Skipper 2026-12-21 19:16 atur font nama
+# kota besar/kecil + nama pasukan lebih besar sedikit; 19:19
+# "Opsi C" contact-sheet-font-kota-pasukan): faktor relatif
+# terhadap font sesudah SKALA_LEVEL region 0,75x. Region saja;
+# tactical/war 1,0x (war ditunda), world tidak diubah.
+SKALA_FONT_REGION = {'kota_besar': 1.45, 'kota_kecil': 1.30,
+                     'pasukan': 1.30}
+
+
+def skala_font(level, jenis):
+    if level != 'region':
+        return 1.0
+    return SKALA_FONT_REGION.get(jenis, 1.0)
 
 
 def skala_level(level):
