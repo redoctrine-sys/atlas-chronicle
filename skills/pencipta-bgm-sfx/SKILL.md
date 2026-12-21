@@ -327,3 +327,34 @@ Butir-butir ini **menggantikan aturan clipper di atas** bila produksi memakai sk
   kartu/tulisan babak di layar; pergantian arah musik per babak
   berjangkar ke blok pertama babak itu (selingan pembuka blok).
 - **Sinkron dari onset terukur.** Semua cue format ini (pop-up, lonceng, hening, masuk/keluar bed per babak) berjangkar ID baris naskah; detiknya dihitung dari **onset VO terukur** di `vo-manifest.json` oleh builder episode ke `sfx_cues.json`, dirakit assembly-and-delivery (bukan video-creator A4/A6), toleransi **0 frame**, transisi visual −0,20 dtk dari onset (keputusan Opus 5–9). Cue yang ditempatkan dari perkiraan durasi teks, bukan onset terukur, = belum sinkron dan tidak lolos gerbang; bila VO direkam ulang, detik cue dihitung ulang dari manifest baru, jangkar ID barisnya tidak berubah.
+- **BGM dan SFX dramatis mengikuti cerita (aturan Skipper
+  2026-12-21 15:21 WIB, ep2+; episode 1 apa adanya).** Kata
+  Skipper persis: "Untuk bgm dan sfx juga. Berikan efek dramatis"
+  — BGM dan SFX diberi efek dramatis mengikuti cerita, bukan
+  latar datar yang sama dari awal sampai akhir. Penjabaran
+  Kowalski (bukan kata Skipper): BGM naik/tegang di titik balik
+  dan pertempuran, mereda di jeda napas antar-blok/antar-babak
+  dan di hidup orang biasa, mengikuti peta musik per babak di
+  atas (masuk/naik/turun/keluar berjangkar ID baris, §4.3);
+  SFX dramatis seperlunya pada peristiwa kunci yang pemicunya
+  bisa ditunjuk di beat (§2) — mis. kontak perang, gerbang
+  runtuh, lonceng, pasar — bukan bunyi tempelan di tiap shot.
+  Batas yang tidak berubah: hierarki VO dominan tetap (gate
+  keras VO–BGM di kepala skill; ducking/perlindungan VO tetap —
+  saat VO bicara BGM/SFX dijaga di bawah VO dan tidak menutupi
+  narasi), batas kepadatan SFX [T] di atas tetap, dan gerbang
+  lisensi tetap (§3.1/§5.1: efek dramatis tidak membenarkan trek
+  berhak cipta atau sumber belum terverifikasi). Angka level
+  dramatisnya (seberapa naik BGM, seberapa keras SFX peristiwa
+  kunci) adalah usulan Kowalski menunggu vonis telinga Skipper
+  di tes Baghdad, bukan dikunci di sini.
+  Klarifikasi Skipper 2026-12-21 15:21 WIB: efek dramatis itu
+  pada **titik-titik tertentu**, contohnya **saat Temujin menjadi
+  Genghis Khan** — momen penamaan/penobatan/titik balik tokoh.
+  Penjabaran Kowalski: momen semacam itu — nama baru diberikan,
+  takhta berpindah, kota jatuh, keputusan yang mengubah arc —
+  diberi penanda audio dramatis yang **terencana di shot plan**
+  (cue berjangkar ID baris titik baliknya, §2), bukan bunyi
+  dramatis acak yang ditabur merata; di luar titik-titik itu
+  BGM/SFX kembali ke level cerita biasa supaya titik baliknya
+  terasa beda.
