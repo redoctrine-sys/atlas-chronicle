@@ -41,7 +41,7 @@
   },
   "from": 1198,
   "to": 1206.9,
-  "_nota": "Antalya baru direbut Rum 1207: pesisir selatan bukan Rum sebelum itu. Muse PARALEL-MUSE-20261218.md bagian 4 (Antalya direbut Rum 1207; Rouen 24 Jun 1204; Kaifeng 1233); mekanisme Code"
+  "_nota": "Antalya baru direbut Rum 1207: pesisir selatan bukan Rum sebelum itu. Muse docs/PARALEL-MUSE-20261218.md bagian 4 (Antalya direbut Rum 1207; Rouen 24 Jun 1204; Kaifeng 1233); mekanisme Code"
  },
  {
   "name": "Sultanate of Rum",
@@ -75,7 +75,7 @@
   },
   "from": 1198,
   "to": 1300,
-  "_nota": "Rum tidak sampai pesisir Aegea 1202 (Muse). Kotak = strip barat 29.4E, perkiraan; Cliopatria 1202-1205 menjangkau 27.6E. Muse PARALEL-MUSE-20261218.md bagian 4 (Antalya direbut Rum 1207; Rouen 24 Jun 1204; Kaifeng 1233); mekanisme Code Diperpanjang jalur sisa-wash 2026-12-19: strip lama berhenti 1209.9 sehingga wash Rum Cliopatria kembali menyentuh Aegea (bounds barat 27.6E) di snapshot 1210-1215; Rum tidak mengambil pesisir Aegea pada periode ini."
+  "_nota": "Rum tidak sampai pesisir Aegea 1202 (Muse). Kotak = strip barat 29.4E, perkiraan; Cliopatria 1202-1205 menjangkau 27.6E. Muse docs/PARALEL-MUSE-20261218.md bagian 4 (Antalya direbut Rum 1207; Rouen 24 Jun 1204; Kaifeng 1233); mekanisme Code Diperpanjang jalur sisa-wash 2026-12-19: strip lama berhenti 1209.9 sehingga wash Rum Cliopatria kembali menyentuh Aegea (bounds barat 27.6E) di snapshot 1210-1215; Rum tidak mengambil pesisir Aegea pada periode ini."
  },
  {
   "name": "Byzantine Empire",
@@ -86,7 +86,7 @@
   },
   "from": 1204.28,
   "to": 1300,
-  "_nota": "Konstantinopel jatuh April 1204: tidak ada lagi polity 'Byzantine Empire'; penerus: Latin (Thrace/Konstantinopel), Nicaea 1205, Epirus, Trebizond. Muse PARALEL-MUSE-20261218.md bagian 4 (Antalya direbut Rum 1207; Rouen 24 Jun 1204; Kaifeng 1233); mekanisme Code Diperluas jalur data 2026-12-19: jendela lama berhenti 1205.99 sehingga wash Byzantium Cliopatria kembali di snapshot >=1206; sesudah Apr 1204 tidak ada polity Byzantine Empire (penerus: Latin/Nicaea/Epirus/Trebizond terpisah). Op intersect geometri kosong (jalur data 2026-12-19): subtract dunia saat polity absen justru ditambahkan engine sebagai wash; intersect kosong menghapus wash bila ada dan dilewati bila absen."
+  "_nota": "Konstantinopel jatuh April 1204: tidak ada lagi polity 'Byzantine Empire'; penerus: Latin (Thrace/Konstantinopel), Nicaea 1205, Epirus, Trebizond. Muse docs/PARALEL-MUSE-20261218.md bagian 4 (Antalya direbut Rum 1207; Rouen 24 Jun 1204; Kaifeng 1233); mekanisme Code Diperluas jalur data 2026-12-19: jendela lama berhenti 1205.99 sehingga wash Byzantium Cliopatria kembali di snapshot >=1206; sesudah Apr 1204 tidak ada polity Byzantine Empire (penerus: Latin/Nicaea/Epirus/Trebizond terpisah). Op intersect geometri kosong (jalur data 2026-12-19): subtract dunia saat polity absen justru ditambahkan engine sebagai wash; intersect kosong menghapus wash bila ada dan dilewati bila absen."
  },
  {
   "name": "Latin Empire",
@@ -94,7 +94,7 @@
   "file": "data/override-geom/latin-1206.json",
   "from": 1204.35,
   "to": 1205.99,
-  "_nota": "Baldwin dipilih 9 Mei 1204; pakai garis luar Cliopatria 1206 untuk 1204.35-1205. Muse PARALEL-MUSE-20261218.md bagian 4 (Antalya direbut Rum 1207; Rouen 24 Jun 1204; Kaifeng 1233); mekanisme Code"
+  "_nota": "Baldwin dipilih 9 Mei 1204; pakai garis luar Cliopatria 1206 untuk 1204.35-1205. Muse docs/PARALEL-MUSE-20261218.md bagian 4 (Antalya direbut Rum 1207; Rouen 24 Jun 1204; Kaifeng 1233); mekanisme Code"
  },
  {
   "name": "Nicaean Empire",
@@ -102,7 +102,7 @@
   "file": "data/override-geom/nicaea-1206.json",
   "from": 1205.25,
   "to": 1205.99,
-  "_nota": "Laskaris kaisar musim semi 1205; garis luar Cliopatria 1206. Muse PARALEL-MUSE-20261218.md bagian 4 (Antalya direbut Rum 1207; Rouen 24 Jun 1204; Kaifeng 1233); mekanisme Code"
+  "_nota": "Laskaris kaisar musim semi 1205; garis luar Cliopatria 1206. Muse docs/PARALEL-MUSE-20261218.md bagian 4 (Antalya direbut Rum 1207; Rouen 24 Jun 1204; Kaifeng 1233); mekanisme Code"
  },
  {
   "name": "Great Jin",
@@ -113,7 +113,7 @@
   },
   "from": 1233.4,
   "to": 1240,
-  "_nota": "Kaifeng jatuh 29 Mei 1233, Jin berakhir 1234 (Britannica/Muse). Muse PARALEL-MUSE-20261218.md bagian 4 (Antalya direbut Rum 1207; Rouen 24 Jun 1204; Kaifeng 1233); mekanisme Code Op intersect geometri kosong (jalur data 2026-12-19): subtract dunia saat polity absen justru ditambahkan engine sebagai wash; intersect kosong menghapus wash bila ada dan dilewati bila absen."
+  "_nota": "Kaifeng jatuh 29 Mei 1233, Jin berakhir 1234 (Britannica/Muse). Muse docs/PARALEL-MUSE-20261218.md bagian 4 (Antalya direbut Rum 1207; Rouen 24 Jun 1204; Kaifeng 1233); mekanisme Code Op intersect geometri kosong (jalur data 2026-12-19): subtract dunia saat polity absen justru ditambahkan engine sebagai wash; intersect kosong menghapus wash bila ada dan dilewati bila absen."
  },
  {
   "name": "Angevin Empire",
@@ -121,7 +121,7 @@
   "file": "data/override-geom/normandy-1204.json",
   "from": 1204.48,
   "to": 1300,
-  "_nota": "Rouen menyerah 24 Jun 1204 (Muse PARALEL-MUSE-20261218.md): Normandia merah (Angevin) hanya sebelum itu; sesudahnya wash Prancis. Poligon Normandia kasar (garis luar duchy), dipotong garis pantai oleh land mask. Diperluas jalur data 2026-12-19 melewati 1205.99: Normandia tetap Prancis sesudah Rouen 24 Jun 1204."
+  "_nota": "Rouen menyerah 24 Jun 1204 (Muse docs/PARALEL-MUSE-20261218.md): Normandia merah (Angevin) hanya sebelum itu; sesudahnya wash Prancis. Poligon Normandia kasar (garis luar duchy), dipotong garis pantai oleh land mask. Diperluas jalur data 2026-12-19 melewati 1205.99: Normandia tetap Prancis sesudah Rouen 24 Jun 1204."
  },
  {
   "name": "Kingdom of France",
@@ -129,7 +129,7 @@
   "file": "data/override-geom/normandy-1204.json",
   "from": 1204.48,
   "to": 1300,
-  "_nota": "Rouen menyerah 24 Jun 1204 (Muse PARALEL-MUSE-20261218.md): Normandia merah (Angevin) hanya sebelum itu; sesudahnya wash Prancis. Poligon Normandia kasar (garis luar duchy), dipotong garis pantai oleh land mask. Diperluas jalur data 2026-12-19 melewati 1205.99: Normandia tetap Prancis sesudah Rouen 24 Jun 1204."
+  "_nota": "Rouen menyerah 24 Jun 1204 (Muse docs/PARALEL-MUSE-20261218.md): Normandia merah (Angevin) hanya sebelum itu; sesudahnya wash Prancis. Poligon Normandia kasar (garis luar duchy), dipotong garis pantai oleh land mask. Diperluas jalur data 2026-12-19 melewati 1205.99: Normandia tetap Prancis sesudah Rouen 24 Jun 1204."
  },
  {
   "name": "(Kingdom of France)",
@@ -137,7 +137,7 @@
   "file": "data/override-geom/normandy-1204.json",
   "from": 1204.48,
   "to": 1300,
-  "_nota": "Rouen menyerah 24 Jun 1204 (Muse PARALEL-MUSE-20261218.md): Normandia merah (Angevin) hanya sebelum itu; sesudahnya wash Prancis. Poligon Normandia kasar (garis luar duchy), dipotong garis pantai oleh land mask. Diperluas jalur data 2026-12-19 melewati 1205.99: Normandia tetap Prancis sesudah Rouen 24 Jun 1204."
+  "_nota": "Rouen menyerah 24 Jun 1204 (Muse docs/PARALEL-MUSE-20261218.md): Normandia merah (Angevin) hanya sebelum itu; sesudahnya wash Prancis. Poligon Normandia kasar (garis luar duchy), dipotong garis pantai oleh land mask. Diperluas jalur data 2026-12-19 melewati 1205.99: Normandia tetap Prancis sesudah Rouen 24 Jun 1204."
  },
  {
   "name": "Mongol tribes (Temujin)",

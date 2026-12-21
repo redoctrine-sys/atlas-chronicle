@@ -358,7 +358,7 @@
   },
   "tactical_reference": {
    "file": "review-image/map-regen-1204-v17/tactical_1204.jpg",
-   "branch": "claude/map-collage-events",
+   "branch": "muse-engine-lanjut-20261218",
    "note": "Ridho 2026-12-16 final: all follow v17 (v16 choice cancelled)",
    "legend": "rail right under timeline"
   },
@@ -1236,7 +1236,8 @@
   "label_moved_max_px": 130,
   "pin_still_min_px": 60,
   "edge_aa_min": 0.8,
-  "density_ratio_min": 1.5
+  "density_ratio_min": 1.5,
+  "landscape_gate": "warn"
  },
  "leader": {
   "width_px": 1.6,

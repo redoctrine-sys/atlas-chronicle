@@ -6,7 +6,7 @@
 episode:
   judul: "The World When Constantinople First Fell (1198-1215)"
   rentang_tahun: [1198, 1215]
-  naskah: "naskah-1204-v3.19.11-stage.md"   # berkas naskah ada di paket produksi, bukan repo ini
+  naskah: "naskah-1204-v3.19.11.md"   # berkas naskah terkunci di folder ini (pointer diperbaiki 2026-12-21)
   shot_plan: "shot_plan.json"               # 347 shot, format blok/baris
   format: "format/v6.5.json"
 
@@ -49,8 +49,8 @@ peta:
   panah: "hanya perjalanan; dilarang di world/prolog"
 
 media:
-  still: "still/ (133 terpasang, nama per kode baris, di paket produksi)"
-  vo: "vo/ (347 berkas per kode baris, di paket produksi)"
+  still: "still/ (133 terpasang, nama per kode baris, di pohon aset lokal; paket produksi keluar repo 2026-12-21, aman di backup)"
+  vo: "vo/ (347 berkas per kode baris, di pohon aset lokal; paket produksi keluar repo 2026-12-21, aman di backup)"
   kanvas: "peta/"
   font: "peta/fonts/ (Alegreya, OFL)"
 
