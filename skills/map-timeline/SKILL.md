@@ -462,3 +462,29 @@ Aturan episode 2+ (penjabaran Kowalski dari vonis di atas):
   stagger antarblok), bukan muncul statis sudah berbaris; kontak/X
   sesudah ring terbaca.
 - Episode 1 apa adanya, tidak render ulang untuk aturan ini.
+
+## Inset keymap region di war/tactical — episode 2+ (aturan Skipper 2026-12-21)
+
+Kata Skipper persis (15:20 WIB): "Di war map. Pastikan ada region
+map key map. Kecil di pojokan agar orang tau lokasi dimana.
+Begitupun tactical map".
+
+Aturan episode 2+: shot **war** dan **tactical** wajib **inset
+keymap region kecil di pojok** yang menunjukkan lokasi zoom itu
+berada di regionnya, agar penonton tahu sedang di mana. World dan
+region tidak wajib inset (region adalah konteksnya sendiri).
+
+Penjabaran Kowalski (ditandai penjabaran, bukan kata Skipper):
+
+- Inset menampilkan wilayah region dengan **penanda kotak/titik**
+  area war/tactical yang sedang ditampilkan.
+- Posisi pojok **konsisten** antarshot dalam satu episode; inset
+  tidak menutupi subjek, pasukan, panah, atau titik kontak —
+  aturan tidak-menutup subjek keras yang sama dengan panel still.
+- Terbaca di render final 1080p; ukuran pastinya diuji contact
+  sheet Baghdad dan vonis mata Skipper, belum dikunci angka.
+- Deklarasi di shot plan: field `inset_keymap` per shot
+  war/tactical (isi: pojok + area yang ditandai); cermin di
+  data-shot diterima gate. Preflight ep2+ memperingatkan
+  `inset_keymap` (warn) untuk shot war/tactical tanpa deklarasi.
+- Episode 1 apa adanya, tidak render ulang untuk aturan ini.

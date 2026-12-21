@@ -480,6 +480,7 @@ skema engine episode itu, isinya tidak boleh hilang):
 | `still` | `panel` / `selingan` (fullscreen) / `tidak ada`; still war wajib `aksi_cerita` (§Aturan still episode 2+, bullet Still war) — gerak rutin tanpa still |
 | `visual_utama` | Ep2+ hibrida still/keymap: `peta` / `still` — visual dominan shot itu (panel besar/fullscreen still = `still`; peta bekerja/keymap orientasi = `peta`); dipakai diagnosis %layar per mode + peringatan >90 dtk tanpa peta (aturan hibrida di §Aturan still episode 2+) |
 | `aksi_peta` + `alasan_peta_diam` | Ep2+ prinsip inti Skipper 14:45 WIB (peta kosong tanpa action tidak boleh lama): `aksi_peta` mencatat action shot itu menurut definisi Skipper 14:49 WIB ("tidak ada pindah lokasi, tidak ada aktivitas map animation dll"): pindah lokasi (pan/zoom/pindah arc bermakna) atau aktivitas animasi peta (pasukan/rute/panah bergerak, wilayah berubah warna, pin/tag muncul, kontak); kosong = jam peta diam berjalan; rentang `visual_utama=peta` tanpa `aksi_cerita`/`aksi_peta` dan tanpa still >3 dtk = warn `peta_diam`, >6 dtk wajib `alasan_peta_diam` tertulis atau ganti visual (vonis Skipper 14:47 WIB "Jangan 8s lebih singkat", condong 3 detik, disetujui Kowalski; §Aturan still episode 2+) |
+| `inset_keymap` | Ep2+ wajib shot war/tactical (aturan Skipper 2026-12-21 15:20 WIB): deklarasi inset keymap region kecil di pojok (pojok + area zoom yang ditandai kotak/titik) agar penonton tahu lokasi; world/region tidak wajib; kosong di war/tactical = warn preflight `inset_keymap` (rumah aturan: map-timeline §"Inset keymap region di war/tactical") |
 | `tahun_chip` | Tahun yang tampil di layar/rail shot itu ([TAHUN: …], tidak dibaca VO) |
 | `teks_selingan` + `quote` + `sumber_quote` + `judul_babak` | Wajib ep2+ untuk selingan fullscreen pembuka blok (jeda napas antar-babak/antar-blok, termasuk blok pertama tiap babak): `teks_selingan` = penanda singkat ringkasan+transisi (ringkasan penuhnya baris naskah yang diucapkan VO di batas blok/babak, koreksi Skipper 14:42 WIB; tidak wajib teks layar penuh); `judul_babak` = judul babak yang tampil di selingan itu; `quote` = quote terverifikasi yang tampil, `sumber_quote` = sumber/atribusinya (wajib bila quote ada; alias lama `teks_selingan_sumber` tetap diterima gate). Tanpa quote layak: `quote` kosong + alasan tercatat di shot plan. Quote+judul babak inilah pembeda selingan jeda napas dari fullscreen/still lain (Skipper 2026-12-21 14:41 WIB; aturan jeda napas di §Aturan still episode 2+) |
 | `jeda_napas_dtk` | Ep2+ di baris pembuka blok: durasi hening singkat sesudah baris ringkasan VO jeda napas (urutan usulan Kowalski, belum dikunci); kosong/nol = peringatan preflight (aturan di §Aturan still episode 2+) |
@@ -766,6 +767,17 @@ ulang still episode 1.
   rentang shot `visual_utama=peta` berurutan tanpa
   `aksi_cerita`/`aksi_peta` dan tanpa still panel/selingan;
   alasan tercatat menurunkannya jadi info. Episode 1 apa adanya.
+- **Inset keymap region di war/tactical (aturan Skipper
+  2026-12-21 15:20 WIB):** kata Skipper persis: "Di war map.
+  Pastikan ada region map key map. Kecil di pojokan agar orang
+  tau lokasi dimana. Begitupun tactical map" — shot war dan
+  tactical ep2+ wajib inset keymap region kecil di pojok dengan
+  penanda area zoom, dideklarasikan field `inset_keymap` shot
+  plan; world/region tidak wajib. Rumah aturan dan penjabaran
+  Kowalski (posisi konsisten, tidak menutupi subjek/pasukan/
+  kontak, terbaca 1080p, ukuran uji contact sheet) di
+  map-timeline §"Inset keymap region di war/tactical"; skill
+  ini tidak menyalinnya. Episode 1 apa adanya.
 - **Variasi tempat/peristiwa:** still dinilai dari variasi, bukan hanya
   jumlah. Jangan mengulang kota yang sama beruntun (pelajaran Blok 18:
   5 panel Samarkand terasa miskin still walau 10/19 shot berpanel).

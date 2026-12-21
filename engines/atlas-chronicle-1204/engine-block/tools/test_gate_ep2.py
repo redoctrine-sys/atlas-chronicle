@@ -220,6 +220,33 @@ def main():
         rc == 0 and 'peta_diam' not in gates(t, 'warn') and not gates(t),
         'rc=%s %s' % (rc, gates(t, 'warn')))
 
+    # 0a5. inset keymap region (Skipper 15:20): war/tactical wajib, region tidak
+    rc, t, out = run_preflight(
+        [shot_pembuka(), shot('B1-02', level='war', war=dict(blocks=[]))],
+        [pembuka(), baris('B1-02', 'The armies clash.', offset=10)])
+    cek('war tanpa inset_keymap = warn inset_keymap, exit 0',
+        rc == 0 and 'inset_keymap' in gates(t, 'warn') and not gates(t),
+        'rc=%s %s' % (rc, gates(t, 'warn')))
+    rc, t, out = run_preflight(
+        [shot_pembuka(), shot('B1-02', level='tactical')],
+        [pembuka(), baris('B1-02', 'The siege tightens.', offset=10)])
+    cek('tactical tanpa inset_keymap = warn inset_keymap, exit 0',
+        rc == 0 and 'inset_keymap' in gates(t, 'warn') and not gates(t),
+        'rc=%s %s' % (rc, gates(t, 'warn')))
+    rc, t, out = run_preflight(
+        [shot_pembuka(), shot('B1-02', level='war', war=dict(blocks=[]))],
+        [pembuka(), baris('B1-02', 'The armies clash.', offset=10,
+                          inset_keymap='pojok kanan atas, kotak area Baghdad')])
+    cek('POSITIF war ber-inset_keymap di shot plan = tanpa warn inset_keymap',
+        rc == 0 and 'inset_keymap' not in gates(t, 'warn') and not gates(t),
+        'rc=%s %s' % (rc, gates(t, 'warn')))
+    rc, t, out = run_preflight(
+        [shot_pembuka(), shot('B1-02', level='region')],
+        [pembuka(), baris('B1-02', 'The region waits.', offset=10)])
+    cek('POSITIF region tanpa inset = tanpa warn inset_keymap (tidak wajib)',
+        rc == 0 and 'inset_keymap' not in gates(t, 'warn') and not gates(t),
+        'rc=%s %s' % (rc, gates(t, 'warn')))
+
     # 0b. positif panel terikat kata kunci tepat waktu
     rc, t, out = run_preflight(
         [shot_pembuka(),

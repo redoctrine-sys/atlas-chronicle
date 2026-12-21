@@ -296,6 +296,22 @@ def run_block(assets, n, deny, over, plan):
                     if max(gaps_) > 180:
                         add(k, 'encirclement', 'error',
                             'ring tertutup diklaim tetapi celah bearing terbesar %.0f derajat (>180): blok hanya di satu sisi sasaran, tidak encircled' % max(gaps_))
+        # inset keymap region (aturan Skipper 2026-12-21 15:20: "Di war
+        # map. Pastikan ada region map key map. Kecil di pojokan agar
+        # orang tau lokasi dimana. Begitupun tactical map"): shot war/
+        # tactical ep2+ wajib inset keymap region kecil di pojok dengan
+        # penanda kotak/titik area zoom agar penonton tahu lokasi;
+        # deklarasi field inset_keymap di shot plan (cermin data-shot
+        # diterima). World/region tidak wajib. Warn, bukan ERROR.
+        if EPISODE[0] >= 2 and (_shot_level(s, cfg) in ('war', 'tactical')
+                                or s.get('war')):
+            _inset = s.get('inset_keymap')
+            if _inset is None:
+                _inset = (r_ or {}).get('inset_keymap')
+            if not _inset:
+                add(k, 'inset_keymap', 'warn',
+                    'shot %s tanpa inset_keymap: war/tactical ep2+ wajib inset keymap region kecil di pojok (penanda kotak/titik area zoom) agar penonton tahu lokasi; isi field inset_keymap di shot plan (aturan Skipper 2026-12-21 15:20)'
+                    % _shot_level(s, cfg))
         if s.get('panel') == 'still' and EPISODE[0] >= 2:
             # sumber tunggal panel_* = data-shot; hanya di plan = engine mengabaikan -> ERROR
             _plan_only = [f for f in ('panel_kata_kunci', 'panel_start_dtk', 'panel_kata_kunci_dtk')
