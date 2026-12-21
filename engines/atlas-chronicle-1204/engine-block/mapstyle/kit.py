@@ -37,9 +37,13 @@ PAPER_LAND = np.array([238, 229, 208], np.float32)
 
 # Border GRADASI ep2+ TERKUNCI (vonis Skipper 2026-12-21 16:47 "gradasi lebar
 # ini oke... opasitasnya dinaikkan dikit, untuk yang tengahnya bukan untuk yang
-# border gradasinya", 17:14 "Oke cocok saran kowalski", 17:15 "Oke kunci"):
+# border gradasinya", 17:14 "Oke cocok saran kowalski", 17:15 "Oke kunci";
+# penutup celah antarwilayah varian GAP B 17:33 "Variasi no 3"):
 # warna wilayah rembes dari tepi, paling pekat di garis batas, memudar
 # eksponensial ke interior; fill tengah = lantai opasitas interior +0.06.
+# Celah antarpoligon tetangga yang tidak berhimpitan dimiliki wilayah
+# terdekat (maks 10 px skala final): gradasi merembes ke celah dan bertemu
+# tetangga di tengah celah, puncak tetap di tepi asli poligon.
 # Berlaku region+tactical lewat konfigurasi gaya episode
 # style.border_gradasi; tanpa konfigurasi itu jalur ep1 tidak berubah.
 # lebar_px dalam px skala frame final (dist/S); skala 1080p diturunkan
@@ -81,14 +85,24 @@ def render_base(view, seeds, washes=None, gain=0.30, sigma=1.4, palette='sage', 
     rel = measure_relief(fac, land)
     mott = 1 + 0.10 * noise(35 * S / 2, 11)
     col = base.copy()
-    for w in sorted(washes or [], key=lambda w: w['dens']):
-        m = poly_mask(view, w['geom']) * land
+    _ws = sorted(washes or [], key=lambda w: w['dens'])
+    _ext = None
+    if gradasi and _ws:   # GAP B: celah antarpoligon dibagi ke wilayah terdekat (Voronoi)
+        _masks = [poly_mask(view, w['geom']) * land for w in _ws]
+        _dout = [cv2.distanceTransform((m <= 0.5).astype(np.uint8), cv2.DIST_L2, 5) / S
+                 for m in _masks]
+        _gmin = _dout[0].copy()
+        for _d in _dout[1:]: np.minimum(_gmin, _d, out=_gmin)
+        # dimiliki w bila jaraknya = jarak wilayah terdekat (seri: semua pemilik)
+        _ext = [land & (_d <= _gmin) & (_d <= 10) for _d in _dout]
+    for _i, w in enumerate(_ws):
+        m = _masks[_i] if _ext is not None else poly_mask(view, w['geom']) * land
         if m.max() <= 0: continue
-        if gradasi:   # ep2+ terkunci: a = max(dens*grad, fill*mask) * mott; tepi gradasi tidak diperkuat fill
+        if gradasi:   # ep2+ terkunci: a = max(dens*grad, fill*ext) * mott; tepi gradasi tidak diperkuat fill
             dist = cv2.distanceTransform((m > 0.5).astype(np.uint8), cv2.DIST_L2, 5) / S
-            grad = np.exp(-np.maximum(dist - 0.5, 0) / float(gradasi['lebar_px'])) * (m > 0.5)
+            grad = np.exp(-np.maximum(dist - 0.5, 0) / float(gradasi['lebar_px'])) * _ext[_i]
             grad = cv2.GaussianBlur(grad.astype(np.float32), (0, 0), 0.8 * S)
-            a = np.clip(np.maximum(w['dens'] * grad, float(gradasi['fill_tengah']) * (m > 0.5)) * mott, 0, 0.92)[..., None]
+            a = np.clip(np.maximum(w['dens'] * grad, float(gradasi['fill_tengah']) * _ext[_i]) * mott, 0, 0.92)[..., None]
         else:
             bl = cv2.GaussianBlur(m, (0, 0), 7 * S)
             edge = np.clip(m - bl, 0, 1)                   # pigment pooling on the inner edge

@@ -782,7 +782,9 @@ ulang still episode 1.
   2026-12-21 15:28 WIB, "Better no 2 sih"; border dikunci
   17:15 WIB "Oke kunci"):** parchment tua,
   border wilayah gradasi rembes lebar ±16 px skala uji + fill
-  tengah +0,06 di region/tactical (bukan wash penuh ep1, bukan
+  tengah +0,06 di region/tactical, celah antarwilayah ditutup
+  pembagian wilayah terdekat GAP B (vonis 17:33 WIB "Variasi
+  no 3"; bukan wash penuh ep1, bukan
   outline tebal berpendar, bukan outline mentah; war tidak
   terpengaruh, world tidak diubah), label huruf
   renggang mengikuti wilayah, ikon kota kecil, kompas, laut

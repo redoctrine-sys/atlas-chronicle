@@ -553,6 +553,10 @@ sepertinya si nomor gradasi lebar ini oke. Tapi mungkin warna
 filternya opasitinya dinaikkan dikit. Untuk yang tengahnya bukan
 untuk yang border gradasinya." 17:14 WIB atas contact sheet
 fill: "Oke cocok saran kowalski". 17:15 WIB: "Oke kunci".
+17:20 WIB soal celah antarwilayah: "Bukan fill tengah bolong.
+Tapi di kadang, wolayah france itu ga sepenuhnya berhinpitan
+bprdernya dengan wilayah sebelahanua". 17:33 WIB atas contact
+sheet celah antarwilayah, memilih varian 3: "Variasi no 3".
 
 Yang terkunci:
 
@@ -567,11 +571,22 @@ Yang terkunci:
   episode.
 - **Fill tengah lantai opasitas +0,06**: interior jauh dari
   batas naik ke lantai 0,06, bukan bidang warna penuh. Rumus
-  engine `a = max(dens*grad, fill*mask) * mott` — di tepi
+  engine `a = max(dens*grad, fill*ext) * mott` — di tepi
   gradasi di atas lantai fill, jadi **border gradasi tidak
   diperkuat** oleh fill. Angka +0,06 usulan Kowalski yang
   disetujui Skipper ("Oke cocok saran kowalski" lalu "Oke
   kunci"), terkunci sebagai angka.
+- **Penutup celah antarwilayah varian GAP B** (vonis Skipper
+  17:33 WIB "Variasi no 3"): poligon tetangga yang tidak
+  sepenuhnya berhimpitan meninggalkan strip parchment tak
+  bertuan di antara dua pita gradasi. Gabungan mask semua
+  wilayah dibagi ke **wilayah terdekat** (Voronoi, maks 10 px
+  skala final): piksel celah dimiliki wilayah terdekat,
+  gradasi merembes ke celah dan bertemu tetangga di tengah
+  celah, **puncak gradasi tetap di tepi asli** poligon —
+  bukan dilasi mask (menggeser puncak, terasa outline) dan
+  bukan gradasi dua sisi (pita ganda tegas). `ext` pada rumus
+  di atas = mask wilayah sesudah pembagian celah ini.
 - Berlaku **region dan tactical**. **War tidak terpengaruh**
   (wash wilayah tidak masuk frame war sempit; panel war identik
   di semua varian fill). **World tidak diubah** (Skipper
@@ -586,7 +601,9 @@ Yang terkunci:
   konfigurasi masuk hash cache shot.
 - Acuan visual: `~/workspace/your_files/contact-sheet-border-gradasi-fill-20261221.png`
   (kolom +0,06) dan `contact-sheet-border-gradasi-20261221.png`
-  (panel lebar), shot asli B8-03 + war B8-06.
+  (panel lebar), shot asli B8-03 + war B8-06; penutup celah
+  `contact-sheet-border-gap-20261221.png` (panel GAP B),
+  France B1-03 + Konstantinopel B8-03.
 
 Hubungan dengan kunci lama: L12 (gaya peta v4 wash cat air) dan
 aturan wash penuh §4 tetap berlaku **episode 1 apa adanya** —
