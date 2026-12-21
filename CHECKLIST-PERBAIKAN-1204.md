@@ -155,3 +155,8 @@ Perbaikan Sonnet saja, jangan Opus. Tes contact sheet sebelum render video.
 - [x] B16-01 adegan kini 1208 (chip 1198→1208, VO "In 1208 ... ten years before", snapshot Blok 16 = 1209) — `year_dec: 1208.0` di data-shot blok16; 1198 hanya sebutan, bukan tahun peta.
 - [x] Gate snapshot_pin: chip rentang cocok bila tahun peta cocok dengan salah satu ujung; uji negatif (year_dec dilepas → ERROR) + preflight bersih sesudah dipulihkan; aturan masuk skill atlas-chronicle-engine.
 - [ ] Render ulang Blok 3 + Blok 16 saja 1280×720, rakit ulang episode penuh, QA + frame bukti B3-02/B16-01.
+
+## Pembersihan sampah skill + aturan still ep2 (2026-12-21, vonis Skipper)
+- [x] Aturan still ep2 masuk story-and-shots/map-timeline/atlas-chronicle-engine; ep1 apa adanya, tidak render ulang still.
+- [x] Rumah kanonik repo: script-forge v3.0.0, story-and-shots v1.2.0; map-collage-events diarsipkan ke docs/arsip/ sesudah aturan hidup diangkat.
+- [ ] Gate FAIL dikeraskan di engine (selingan, shield, landscape war, still war aksi_cerita, qc_*/cek masa/log-usage --final, PYTHONHASHSEED di kode, subtitle+loudness rakit) — DITUNDA selama render ulang Blok 3/16 berjalan; kerjakan sesudah render selesai, sebelum shot plan ep2, dengan uji negatif.

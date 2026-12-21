@@ -445,3 +445,8 @@ ulang still episode 1.
 - Still war tetap hanya aksi cerita dengan field `aksi_cerita` di shot
   plan (enum: tembok-jebol, kota-jatuh, pemimpin-tewas-tertangkap,
   pasukan-kabur, perjanjian-menyerah); gerak rutin tanpa still.
+
+## Aturan hidup dari map-collage-events (diangkat 2026-12-21 sebelum arsip)
+
+- **Kartu basi dikosongkan di shot montase/putar** (Skipper 2026-12-11): kartu fakta yang tetap tampil melintasi konteks baru terbaca sebagai fakta usang; kosongkan/sembunyikan selama shot montase/putar.
+- **SFX cue identik digabung**: dua cue berkas sama dengan onset <3 frame (0,1 dtk @30fps) digabung satu cue onset paling awal, gain tidak dijumlah; pilihan SFX final lewat pencipta-bgm-sfx (lisensi+ledger).
