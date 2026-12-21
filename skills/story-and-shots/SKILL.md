@@ -54,7 +54,7 @@ Worked example: `references/contoh-st-helens.md`.
 
 ### Documentary mode for map-timeline ("World When") — MENGIKAT (rev. 2026-12-10)
 
-Bila produksi memakai skill `map-timeline`, angka tampilan, layout, gerak, kamera, rel, panel, dan aturan gambar **tidak diduplikasi di sini**. Sumbernya `map-timeline` §0/§4/§5 + aturan hidup ex-`map-collage-events` yang diangkat di akhir skill ini (K1–K18 arsip di `docs/arsip/map-collage-events/`, tidak berlaku sebagai pemilik) + `format/v<versi>.json` episode (urutan kebenaran map-timeline §2). Still 560×315 posisi dinamis per shot (keputusan Skipper); teks panel = kartu fakta, bukan baris narasi; rel 160 px; `rel.warna_wilayah W1–W7`; "kilasan/panel berpindah belum diputuskan"; "isi teks panel menunggu Skipper"; larangan wajah untuk semua tokoh nyata. Yang tetap milik skill ini:
+Bila produksi memakai skill `map-timeline`, angka tampilan, layout, gerak, kamera, rel, panel, dan aturan gambar **tidak diduplikasi di sini**. Sumbernya `map-timeline` §0/§4/§5 + aturan hidup ex-`map-collage-events` yang diangkat di akhir skill ini (K1–K18 arsip di `docs/arsip/map-collage-events/`, tidak berlaku sebagai pemilik) + `format/v<versi>.json` episode (urutan kebenaran map-timeline §2). Still 560×315 posisi dinamis per shot (keputusan Skipper); teks panel = kartu fakta, bukan baris narasi; rel 160 px. Yang tetap milik skill ini:
 
 - **Urutan masuk.** Shot plan map-timeline dibangun SESUDAH G-VO. Durasi dan `onset_s` per baris dibaca dari `vo-manifest.json` (produksi-vo §12), bukan dari `Est. dtk` naskah. Masukan wajib: naskah TERKUNCI, manifest lolos G-VO, direktori event G0, `peta-keluarga.json`, `teks-panel.json`, dan format episode.
 - **Pembangun plan.** Plan ditulis skrip pembangun dari data, tidak diketik tangan, dan tidak dikoreksi di builder render (map-timeline §2 "Builder hanya membaca plan", S9). Pilot: `build_shot_plan_v3.3.py` + `terapkan-v3.4.3.py` di folder proyek. BELUM masuk skill (redoctrine-video §11).
@@ -70,17 +70,10 @@ Bila produksi memakai skill `map-timeline`, angka tampilan, layout, gerak, kamer
 - **Brief still:** tiap slot generate mendaftar tokoh BERNAMA di adegan (untuk `qc_wajah_bernama`, map-timeline §5) dan membawa negatif glif (bagian Generate still/artwork di bawah). **Wajah tokoh bernama disembunyikan** (dari belakang, jauh, atau siluet — bukan wajah terlihat); figuran anonim boleh menghadap kamera.
 - **Metode peta:** semua shot PETA memakai `metode: PETA-V4`, `pengeksekusi: skrip-renderer`. `PETA-VEKTOR`/`PETA-GERAK`/`PETA-SATELIT` tidak dipakai.
 - **Anggaran waktu tanpa narasi milik shot plan:** `durasi_episode` = bicara + jeda pra-VO + sapuan/napas/transisi, dicatat di tingkat atas.
-- **Aturan wash colour (Skipper 2026-12-12 11:50, kanonik).** "Jika ada perubahan wilayah, maka wash colour-nya mengikuti. Kalau cuma event maka titik saja gapapa. Jadi fungsi colour wash itu jelas." + "Kuncinya ada pada keyword wilayah. Jika menyebutkan wilayah, wash colour itu digunakan." Satu aturan utuh: wash menandai **wilayah** — pemicu operasional di perencanaan shot adalah **kata kunci wilayah dalam baris narasi**: baris menyebut wilayah (terutama wilayah yang berubah: penaklukan, aneksasi, pergeseran batas) → wash wilayah itu mengikuti wilayah hasil perubahan (warna subjek/pelaku, wajib mask+warna+label); baris menyebut event di titik tanpa wilayah → titik/marker + panel saja, **tanpa wash**. Wash bukan sorotan subjek. Plan wajib menandai per shot kata kunci wilayahnya; beat wilayah tanpa wash/mask/label = plan belum lengkap. Snapshot lintas-waktu (payoff/fast-forward di luar tahun snapshot dasar) dibangun dari poligon Cliopatria tahun itu, bukan digambar tangan.
+- **Wash colour + transisi — penunjuk + tanda plan.** Aturan kanoniknya satu rumah di `map-timeline` §3.7 ("Aturan wash colour", Skipper 2026-12-12 11:50; "Aturan transisi + wash dipersempit", Skipper setuju 2026-12-12 14:48) — tidak disalin di sini. Kewajiban tanda plan skill ini: per shot tandai kata kunci wilayahnya, wilayah yang sedang dibahas/berubah vs sebutan sambil lalu, wash aktif/lampau beserta mask+warna+labelnya, dan penanda transisi tiap pergantian jendela (termasuk klausa jembatan narasi bila lompat jauh, waktu mundur, atau ganti tulang cerita); beat wilayah tanpa wash/mask/label atau pergantian jendela tanpa penanda = plan belum lengkap. Snapshot lintas-waktu (payoff/fast-forward di luar tahun snapshot dasar) dibangun dari poligon Cliopatria tahun itu, bukan digambar tangan.
 - **Prolog bingkai dunia.** Episode dibuka bingkai dunia sebelum putar balik ke awal rentang: keadaan dunia (barat/tengah/timur relatif terhadap peristiwa jangkar) + jembatan singkat ke tiap jendela utama, lalu putar balik terucap ke tahun awal. Prolog wash arc + pin + label + panel still, tanpa bendera/perisai/panah (map-timeline v0.3.47).
 - **Simbol/token/tanggal per shot (L29 final map-timeline, review Opus HistoryMarche 2026-12-14).** Shot plan map-timeline wajib menandai per shot: tempat disebut VO + kata pemicu simbolnya (cincin+pelat+ikon ≥40 px, satu tempat aktif, skala kanvas cukup dekat), agen token + jalur px-nya (≥180 px atau kepungan), urutan token tiba → cincin → pin → warna menyebar, **shield dua opsi di region/taktis — negara di ibu kota saja atau pasukan mengikuti pasukan beraksi; shield tokoh tanpa aksi perang/pasukan tidak sah (tanpa blok pasukan; blok hanya battle)** + sumber lokasi-tanggalnya, dan tanggal tunggal kanan atas yang tidak mundur. Angka rinci/gate (a)–(j) milik map-timeline L29, tidak disalin ke sini; plan tanpa tanda ini = belum lengkap, dan render MP4 menunggu frame kunci + cek tabrakan simbol lolos.
 - **Audit kelengkapan arc sebelum seleksi.** Plan hanya memakai event/arc dari hasil audit kelengkapan arc wilayah-per-wilayah (bagian "Audit kelengkapan arc" di bawah; vonis tulang/kilasan/beat/buang berdasar signifikansi+ironi terang+hidup orang biasa, diagnosis bukan skor bobot lama/kuota) yang disetujui di gerbang G0 (map-timeline §3.2); event di luar audit tidak masuk plan tanpa audit ulang + persetujuan.
-
-**Aturan transisi + wash dipersempit (Skipper setuju 2026-12-12 14:48; audit + konsultasi Opus `jawaban-opus-transisi-wash-20261212.md`).** Pemicu: catatan Skipper sesudah nonton S1–S3 bersuara — "scriptnya belum menjelaskan suatu pembahasan mulai dan selesai, misal we moved to where, and why" + "pewarnaan areal wilayah itu juga belum dilakukan".
-
-- **Penanda transisi — narasi menjawab kenapa, visual menjawab ke mana.** Klausa jembatan narasi hanya untuk lompat jauh, waktu mundur, atau ganti tulang cerita; maksimum satu kalimat pendek ±12 kata (pengecualian dua kalimat bila perlu). Bentuk terbaik **kontras** yang menutup topik lama sekaligus membuka yang baru (menjawab "mulai dan selesai"). Pertanyaan sebagai jembatan cukup dua kali per episode; angka jangan dipakai sebagai jembatan. Penanda visual di **setiap** pergantian jendela: wash lama padam, kamera menyapu, wash tujuan menyala, baru panel masuk; jeda napas 1,2 dtk hanya untuk lompatan besar. Klausa ditempel di awal baris pembuka yang sudah ada (rekam ulang baris itu), bukan baris jembatan terpisah.
-- **Wash dipersempit (persetujuan Skipper 2026-12-12 14:48 atas aturan 11:50) — cakupan per level (matriks L33(0)):** aturan keyword/k=1 di bawah ini berlaku **kanvas dunia**; regional/taktis semua wilayah frame terwarnai 0,20 latar / 0,55 event — hanya wilayah yang sedang dibahas menyala penuh 0,55 sampai jendelanya selesai, sebutan sambil lalu cukup label+border — + arsir hanya sengketa, vasal sewarna tuan redup tanpa arsir; **pertempuran tanpa wash sama sekali** (opacity dicabut, border putus-putus + label). Ikuti keyword wilayah, tetapi hanya wilayah yang **sedang dibahas** (subjek jendela atau wilayah yang berubah) menyala k=1 saat disebut dan **tetap k=1 sampai jendelanya selesai** — anti-kedip: wash subjek tidak naik-turun 1↔0,45 di tengah jendelanya. Wilayah yang hanya disebut sambil lalu cukup label + border; kota/pertempuran/tokoh cukup titik. Saat wilayah berpindah tangan, pihak kalah memudar dan pemenang menyala — momen perubahan wilayah adalah momen wash yang utama.
-- **Wash lampau (kanvas dunia):** k=0,45 tetap (jangan naik ke 0,55 — wilayah tak dibahas ikut bersaing). Batas bersamaan **2 aktif + 2 lampau**; pengecualian beat negara penerus majemuk (mis. V100 empat negara) dan saat itu semua wash lampau dipadamkan. Wash lampau **padam di pergantian jendela**, bukan di potongan segmen — jangan meneruskan semua warna sepanjang episode, dan jangan menghilangkan wash di batas segmen tanpa alasan narasi.
-- **Mask dipilih menurut perubahan wilayah**, bukan kelengkapan katalog: wilayah yang berubah/subjek jendela wajib mask+warna+label (poligon Cliopatria snapshot tahun itu); wilayah latar cukup label+border. Wilayah aktif wajib terlihat kamera — panel tidak boleh menutupi sebagian besar wash aktif.
 
 **Atlas Chronicles — shot plan per baris, zoom, simbol regional (catatan Skipper pilot 1204, 2026-12-14).** Plan melayani konsep script-forge §5.3: kondisi dunia pada potongan linimasa, family utuh siapa–kenapa–efek dengan ironi terang, tersusun blok per babak tahun (pilot: 21 blok, 4 babak) — peristiwa judul penanda waktu, bukan pusat yang semua shot mengorbit padanya. Struktur babak/blok dari peta beat naskah dicatat apa adanya di plan (`rentang_bab` per babak, blok per family); plan tidak menyusun ulang family menjadi potongan pendek.
 
@@ -95,76 +88,8 @@ Bila produksi memakai skill `map-timeline`, angka tampilan, layout, gerak, kamer
 - **Still: hanya tokoh bernama wajahnya disembunyikan** (belakang/jauh/siluet). Figuran anonim boleh menghadap kamera/berwajah; still tokoh bernama berwajah terlihat tidak lolos plan.
 - **Kelengkapan plan.** Plan belum lengkap bila: ada baris tanpa shot, event tanpa level zoom/kanvas/alasan, `frame_km` ≠ `kanvas.frame_km`, blok pasukan di region/taktis atau shield di luar dua opsi (bukan negara di ibu kota / bukan pasukan mengikuti, termasuk shield tokoh tanpa aksi) atau tanpa pelat nama, **pertempuran memakai wash (border putus-putus justru WAJIB, bukan cacat)**, panah regional berkepala lepas, label regional/taktis/pertempuran bergaris penunjuk, simbol pertempuran tanpa nama tempat, kartu babak tersendiri (judul babak hanya menempel di selingan jeda napas ep2+, lihat §Aturan still), atau still tokoh tak bernama / berwajah terlihat.
 
-Documentary mode also plans **rhythm and motion** (§3a of
-`references/arsip/mode-dokumenter.md`): each shot carries `gerak` (diam / kamera /
-isi / bangun / parallax) and `peran_ritme` (biasa / hold / montase); maps and
-schemas default to being built in step with narration (`bangun`), and static
-is legal only with a written reason. PETA-GERAK / SKEMA-GERAK are [T]
-(hypotheses, not yet proven in a production that passed G-HUMAN); classes,
-devices and lint are proven on St. Helens. (perbaikan C2/A1-A3-A4, 2026-12-03)
-
-Documentary mode also plans **reconstructions** (Rute REKONSTRUKSI in
-`references/arsip/mode-dokumenter.md`): beats whose event, mechanism, or space
-must be rebuilt because no footage of it exists or can be reached are
-planned as named reconstruction shots with one of two engines —
-PARALLAX-2.5D for flat material (photos/illustrations) or THREEJS-3D for
-scenes in space (orbiting camera, acting objects) — with a locked honesty
-label and a per-shot `rekonstruksi` spec field. The route is [T]:
-capability-proven on short test clips, not yet in a production that
-passed G-HUMAN. (rekonstruksi v1, 2026-12-03)
-
-Documentary planning is **tool-aware** (Sadar-alat in
-`references/arsip/mode-dokumenter.md`): every shot names its concrete execution
-method from the chain's real capability inventory (`metode`: FOOTAGE-CARI,
-PETA-VEKTOR / PETA-GERAK / PETA-SATELIT, SKEMA-GERAK, PARALLAX-2.5D,
-THREEJS-3D, GEMINI-GENERATE, …) and who actually executes it
-(`pengeksekusi`) — GEMINI-GENERATE is always executed by Kowalski's
-browser hand, never assumed to be runnable by a production agent. A plan
-with an unnamed method on any shot is incomplete (lint `tanpa-metode`).
-(Owner order, 2026-12-03 21:51)
-
-Documentary mode also binds five **map and schema execution standards**
-(Owner decisions, 2026-12-04, from the Peraliya v2 G-HUMAN review; they
-continue the same rule set whose items 1–3 are stated here (same wording in video-creator §3, a custom-skills Muse skill, not this repo — not the owner of this stage),
-"Uji klaim & disiplin catatan QC"):
-
-4. **SKEMA radius/zona — titik pusat wajib.** Any graphic that shows a
-   radius or a zone must mark and label its **centre point** — the anchor
-   the geometry refers to. Geometry without a marked centre anchor does
-   not pass.
-5. **PETA-GERAK / PETA-V4 — zoom order checked on every map shot.** The
-   wide → close zoom sequence (region first, then descend to the site)
-   is verified on **every** map shot, not only the first map shot of a
-   production. A map shot that opens on an in-between framing — regional
-   context unreadable, subject not yet readable — is a deviation.
-6. **SKEMA — uji baca (the read test).** A procedural schema must pass
-   the **read test**: a viewer who sees only the diagram, without the
-   narration, can state what it depicts. Every drawn element corresponds
-   to a named part of the mechanism; empty or decorative elements = fail.
-7. **SKEMA range/comparison charts — staggered labels.** Labels of
-   neighbouring values on a range or comparison graphic must be
-   staggered (two heights and/or leader lines); colliding labels = not
-   deliverable. Honest note: the automated `tabrakan-zona` gate
-   currently has a blind spot (OCR merges stacked text into a single
-   box), so an **eye check on every data graphic remains mandatory**
-   until that gate is fixed.
-8. **PETA — satellite base by default (dokumenter masa kini/kontemporer saja).** The satellite base
-   (Sentinel-2 cloudless by EOX, CC BY 4.0, its credit line always
-   on screen) is the **default base** for location beats and map
-   shots. A diagram-vector base is used only when (a) the satellite
-   view at the needed zoom is too noisy or unreadable, or (b) the
-   shot's content is itself schematic (radius, cross-section,
-   diagram) — a schematic overlay may still sit on top of the
-   satellite base when it stays readable. Google Maps/Earth tiles
-   are **never** used (licence).
-   **Sub-rule — satellite contrast for routes.** On a satellite
-   base, route lines and motion markers along a route use a
-   **striking colour that contrasts against the ground** (bright
-   red-orange, with a dark edge/halo where needed) — the route
-   must read instantly. Thin white or muted lines over satellite
-   texture do not pass.
-
-   **Pengecualian map-timeline:** **DIBALIK untuk episode map-timeline ("World When"):** alas peta adalah peta vektor data Cliopatria v4 yang terkunci (map-timeline L12) — citra satelit modern adalah anakronisme untuk peta 1204 dan **PETA-SATELIT dilarang** di sana (lihat "Documentary mode for map-timeline" di atas).
+Ritme/gerak (§3a), rekonstruksi, sadar-alat, dan standar eksekusi SKEMA-PETA generik (termasuk butir 4–8: titik pusat radius/zona, urutan zoom tiap shot peta, uji baca, label staggered + cek mata, satelit default dokumenter kontemporer + kontras rute) satu rumah di `references/arsip/mode-dokumenter.md` — tidak diringkas ulang di sini.
+**Pengecualian Atlas/map-timeline tetap:** alas peta adalah peta vektor data Cliopatria v4 yang terkunci (map-timeline L12) — citra satelit modern adalah anakronisme untuk peta 1204 dan **PETA-SATELIT dilarang** di sana (lihat "Documentary mode for map-timeline" di atas).
 
 ## Rules that don't bend
 
@@ -214,36 +139,25 @@ menunjuk ke sini, tidak membuat skema manifest kedua.
   baru, dataset, font, atau SFX pustaka tanpa entri manifest membuat plan
   belum lengkap, sama seperti beat wilayah tanpa wash.
 
-## Audit monetisasi 1204 (2026-12-17) — still
+## Audit monetisasi still (aturan 2026-12-17, semua episode)
 
 **WAJIB sebelum render final:**
-- Cek frame kosong/abu-abu untuk SEMUA still sebelum ekspor (kasus: slot still
-  kosong abu-abu war_contact_b10.png). Hitungan episode 1204 terverifikasi:
-  133 still (74 png, 57 webp, 2 jpg) — semuanya lolos cek ini, bukan sampel.
-- Still baris bertema kekerasan: gaya lukisan non-grafis, tanpa darah, mayat,
-  atau kepala terpenggal eksplisit. Baris 1204 yang kena aturan ini: B4-11,
-  B7-19, B8-13, B8-20/21, B11-18, B15-14, B16-11/12, B17-19, B21-05.
-  Tunjukkan akibatnya (kota kosong, gerbang tertutup, asap jauh), bukan lukanya.
+- Cek frame kosong/abu-abu untuk SEMUA still sebelum ekspor, bukan sampel.
+- Still tidak dibuat sebelum daftar ID baris kekerasan episode itu ada
+  (hasil pindai naskah di script-forge: pembunuhan, eksekusi, mutilasi,
+  kelaparan ekstrem, kekerasan seksual, pembantaian, dan sejenisnya).
+  Setiap still untuk ID di daftar itu: gaya lukisan non-grafis, tanpa
+  darah, mayat, atau kepala terpenggal eksplisit — tunjukkan akibatnya
+  (kota kosong, gerbang tertutup, asap jauh), bukan lukanya. Episode baru
+  memindai naskahnya sendiri; daftar pilot 1204 di `references/riwayat.md`
+  adalah contoh, bukan daftar tetap.
 - Badge "AI generated" wajib ada di tiap still AI (transparansi), tapi kecil
   dan halus di pojok — bukan besar/kontras sampai mengganggu gambar. Ukuran
-  persisnya vonis mata Skipper; belum dites di render final.
+  persisnya vonis mata Skipper.
 - Cek masa / anti-anakronisme untuk SEMUA still (panel, selingan fullscreen,
   peta perang): tahun + wilayah eksplisit di brief/prompt, isi dari profil
   zaman, still anakronistik = GAGAL dibuat ulang. Rinciannya di subbagian
   "Cek masa / anti-anakronisme still" di bawah.
-
-**Boleh nanti (catatan untuk Code, bukan skill ini):** typo rail kanan
-"1204 Chateau Gaillard," koma menggantung — teks engine/config.
-
-### Langkah umum semua episode: terima daftar baris kekerasan
-
-Still tidak dibuat sebelum daftar ID baris kekerasan episode itu ada (hasil
-pindai naskah di script-forge: pembunuhan, eksekusi, mutilasi, kelaparan
-ekstrem, kekerasan seksual, pembantaian, dan sejenisnya). Setiap still untuk
-ID di daftar itu: gaya lukisan non-grafis, tanpa darah/mayat/kepala eksplisit,
-tunjukkan akibatnya bukan lukanya. Contoh 1204: B4-11, B7-19, B8-13,
-B8-20/21, B11-18, B15-14, B16-11/12, B17-19, B21-05 — contoh, bukan daftar
-tetap; episode baru memindai naskahnya sendiri.
 
 ### Cek masa / anti-anakronisme still (aturan Skipper 2026-12-08; ditulis di bagian still ini 2026-12-18)
 
@@ -437,13 +351,9 @@ pencarian gambar panel, tidak boleh dilompati:
 
 ### Still di peta perang (aturan Skipper 2026-12-17)
 
-Still BOLEH tampil selama war map dan berganti mengikuti aksi, tetapi hanya
-untuk aksi yang membuat cerita tergambarkan: tembok jebol, kota jatuh,
-pemimpin tewas atau tertangkap, pasukan kabur/pecah, perjanjian, menyerah.
-Gerak rutin (berbaris, mendekat, pindah posisi, mengejar) tanpa still —
-cukup panah dan blok pasukan di peta. Still tidak boleh menutupi pasukan,
-panah, dan titik kontak; slot still menghindari ketiganya. Aturan lama
-"tidak ada still di war map sebelum kontak" DIHAPUS.
+Rumah tunggal aturan ini kini bullet "Still war" di §Aturan still
+episode 2+ di bawah — tidak diulang di sini.
+
 ## Audit kelengkapan arc sebelum kunci (Skipper, 2026-12-21)
 
 Sebelum arc dan range tahun episode "World When" dikunci, wajib **sapuan
@@ -472,9 +382,6 @@ arc yang tidak pernah masuk daftar lama tidak akan terlihat oleh verifikasi.
   dari tahun judul.
 - Hasil audit adalah dokumen tersendiri (tabel wilayah: peristiwa
   terkuat, vonis) sebelum paket keputusan arc/range diajukan ke Skipper.
-  Kasus pemicu aturan ini: persiapan 1258 Baghdad 2026-12-21 — verifikasi
-  66 event lama selesai, tetapi Skipper menangkap bahwa penelusuran arc
-  belum setelusur episode 1 dan mungkin ada yang terlewat.
 - **Durasi mengikuti cerita, bukan episode sebelumnya (Skipper,
   2026-12-21):** bila semua arc yang lolos audit memang menarik dan
   signifikan, durasi episode boleh lebih panjang atau lebih pendek dari
@@ -570,7 +477,7 @@ skema engine episode itu, isinya tidak boleh hilang):
 | `kode` | Kode shot unik dalam episode (mis. B8-05) |
 | `baris_vo` | Baris VO shot itu: teks terkunci + berkas/durasi/onset dari vo-manifest |
 | `mode_peta` | Mode/level peta shot: world / region / tactical / war (+ kanvas + alasan level) |
-| `still` | `panel` / `selingan` (fullscreen) / `tidak ada`; still war wajib `aksi_cerita` (tembok-jebol, kota-jatuh, pemimpin-tewas-tertangkap, pasukan-kabur, perjanjian-menyerah) — gerak rutin tanpa still |
+| `still` | `panel` / `selingan` (fullscreen) / `tidak ada`; still war wajib `aksi_cerita` (§Aturan still episode 2+, bullet Still war) — gerak rutin tanpa still |
 | `visual_utama` | Ep2+ hibrida still/keymap: `peta` / `still` — visual dominan shot itu (panel besar/fullscreen still = `still`; peta bekerja/keymap orientasi = `peta`); dipakai diagnosis %layar per mode + peringatan >90 dtk tanpa peta (aturan hibrida di §Aturan still episode 2+) |
 | `aksi_peta` + `alasan_peta_diam` | Ep2+ prinsip inti Skipper 14:45 WIB (peta kosong tanpa action tidak boleh lama): `aksi_peta` mencatat action shot itu menurut definisi Skipper 14:49 WIB ("tidak ada pindah lokasi, tidak ada aktivitas map animation dll"): pindah lokasi (pan/zoom/pindah arc bermakna) atau aktivitas animasi peta (pasukan/rute/panah bergerak, wilayah berubah warna, pin/tag muncul, kontak); kosong = jam peta diam berjalan; rentang `visual_utama=peta` tanpa `aksi_cerita`/`aksi_peta` dan tanpa still >3 dtk = warn `peta_diam`, >6 dtk wajib `alasan_peta_diam` tertulis atau ganti visual (vonis Skipper 14:47 WIB "Jangan 8s lebih singkat", condong 3 detik, disetujui Kowalski; §Aturan still episode 2+) |
 | `tahun_chip` | Tahun yang tampil di layar/rail shot itu ([TAHUN: …], tidak dibaca VO) |
@@ -578,20 +485,12 @@ skema engine episode itu, isinya tidak boleh hilang):
 | `jeda_napas_dtk` | Ep2+ di baris pembuka blok: durasi hening singkat sesudah baris ringkasan VO jeda napas (urutan usulan Kowalski, belum dikunci); kosong/nol = peringatan preflight (aturan di §Aturan still episode 2+) |
 | `year_dec` | Wajib bila shot flashback/flash-forward atau tahun petanya menyimpang dari snapshot blok: tahun desimal peta shot itu sendiri, tanpa mengarang presisi (titik tengah range bila range); gate `snapshot_pin` |
 
-Keadaan skema kini (2026-12-21, sesudah lane A): plan pilot bersarang
-`blok[].shots[]` dengan `babak` di tingkat blok dan `proyek` di tingkat
-atas; `year_dec` hidup di data-shot per blok. Untuk ep2+ field pohon
-`episode`/`babak`/`blok` per shot, `still.jenis` enum
-panel/selingan/tidak-ada, `teks_selingan` pembuka blok, dan field gate
-lainnya **sudah ditegakkan preflight** (ERROR ep2+, ep1 legacy warn;
-uji `tools/test_gate_ep2.py` 33/33) — bukan antrean lagi. Nama kode
-field gate ep2+ — `alasan_jeda_still`, `quote`, `sumber_quote` (alias `teks_selingan_sumber`), `judul_babak`,
-`kontak_selesai_dtk`, `panel_kata_kunci`, `panel_start_dtk`,
-`panel_kata_kunci_dtk`, `aksi_cerita` — definisi dan letaknya
-(shot_plan vs data-shot; `panel_*` sumber tunggal data-shot) satu
-rumah di skill `atlas-chronicle-engine` §"Field gate episode 2+";
-skill ini tidak mendefinisikannya ulang. Scaffold ep2:
-`engines/atlas-chronicle-1258/` (24 blok, gate fail, belum terkunci).
+Field pohon/gate ep2+ di atas **ditegakkan preflight** (ERROR ep2+,
+ep1 legacy warn) — bukan antrean lagi. Nama kode, definisi, dan letak
+field gate ep2+ (shot_plan vs data-shot; `panel_*` sumber tunggal
+data-shot) satu rumah di skill `atlas-chronicle-engine` §"Field gate
+episode 2+"; skill ini tidak mendefinisikannya ulang. Keadaan skema/
+scaffold per 2026-12-21 di `references/riwayat.md`.
 
 ### Aturan judul
 
@@ -616,11 +515,9 @@ skill ini tidak mendefinisikannya ulang. Scaffold ep2:
 - Gambar kota/peristiwa terbakar sebagai fokus tunggal; satu fokus,
   tanpa teks kecil berdesakan.
 - Selera Skipper 2026-12-21: font sans modern, proporsi teks tidak
-  terlalu besar, tidak cheesy/kuno (vonis atas thumbnail v1 dan logo
-  perkamen). Judul video boleh lebih lengkap dari thumbnail: ep1 judul
-  tetap "First Fell", thumbnail v3 tanpa "First" (keputusan Skipper
-  2026-12-21, menggantikan thumbnail lama E v7). Logo channel modern
-  flat disetujui Skipper 2026-12-21 ("logo okedeh").
+  terlalu besar, tidak cheesy/kuno; logo channel modern flat. Judul
+  video boleh lebih lengkap dari thumbnail: ep1 judul tetap
+  "First Fell", thumbnail tanpa "First".
 - Thumbnail dikunci per episode sebelum upload; vonis mata Skipper.
   Identitas thumbnail terkunci diverifikasi dari gambarnya, bukan
   dari nama file.
@@ -645,8 +542,7 @@ ulang still episode 1.
   still; (4) **jeda napas** = hening tanpa VO pada selingan fullscreen
   antarblok (aturan di bawah, field `jeda_napas_dtk`). Jangan memakai
   kata "jeda" tanpa kualifikasi ini.
-  Keterlambatan 2,4 dtk adalah penyumbang besar rasa "still jarang"
-  walau total waktu layar episode 1 ±30%.
+  Keterlambatan 2,4 dtk adalah penyumbang besar rasa "still jarang".
 - **Sinkron VO–subtitle–visual (diukur di file final ep1
   2026-12-21, pertanyaan Skipper 14:04 WIB):** subtitle burn-in dan
   transisi visual berubah tepat di awal shot (median 0 ms, ±1 frame
@@ -684,95 +580,75 @@ ulang still episode 1.
   pada ukuran berapa pun. Posisi dinamis per shot, bukan
   bawah-kiri terkunci.
 - **Fullscreen = selingan, bukan fase:** still fullscreen adalah
-  selingan singkat di dalam shot, lalu kembali ke peta — bukan fase
-  gambar penuh yang lama. Hitungan ep1: 3–4 dtk, hanya perpindahan
-  antarblok (21) + shot ≥12 dtk tanpa perpindahan pasukan/lokasi (16)
-  = **37 selingan** (±136 dtk, 3,8% waktu layar).
+  selingan singkat 3–4 dtk di dalam shot, lalu kembali ke peta — bukan
+  fase gambar penuh yang lama; hanya perpindahan antarblok + shot
+  ≥12 dtk tanpa perpindahan pasukan/lokasi (hitungan ep1 di
+  `references/riwayat.md`).
 - **Panel still tampil di semua mode** (world/region/tactical/war);
   syarat aksi cerita hanya berlaku di shot war (di bawah), di mode
   lain still mengikuti yang sedang diceritakan.
 - **Selingan fullscreen** 3–4 dtk di dalam shot: perpindahan antarblok,
   shot statis ≥12 dtk tanpa perpindahan pasukan/lokasi, **dan sebagian
-  shot war beraksi cerita sesudah kontak selesai, maks 3 dtk** (tembok
-  jebol, kota jatuh, pemimpin tewas/tertangkap, pasukan kabur,
-  perjanjian/menyerah). Ini melonggarkan aturan terkunci 2026-12-18 atas
-  vonis eksplisit Skipper 2026-12-21. Selingan tidak menutupi kontak
-  yang sedang berlangsung, pasukan, atau panah.
-- **Tulisan singkat/quote pada selingan pembuka (aturan baru Skipper
-  2026-12-21 11:07 WIB, berlaku ep2+):** selingan fullscreen pembuka
-  blok — termasuk blok pertama tiap babak — disertai tulisan singkat
-  di layar: nama peristiwa + tahun, atau quote singkat mengenai
-  peristiwa itu bila ada quote terverifikasi sumbernya. Quote tidak
-  dikarang; atribusi penulis/sumber wajib; cek masa berlaku untuk
-  quote maupun tulisannya. Tulisan tidak menutupi subjek utama still,
-  terbaca di 1280×720, huruf Alegreya selaras layout v6.5, durasi
-  tampil mengikuti selingan (3–4 dtk; war beraksi maks 3 dtk). Babak
-  tetap tanpa kartu babak tersendiri — tulisan ini menempel pada
-  selingan pembuka blok pertama babak, bukan shot baru. Episode 1 apa
-  adanya tanpa tulisan ini, tidak render ulang. Field shot plan
-  `teks_selingan` (isi + sumber bila quote) wajib untuk selingan
-  pembuka blok ep2+; gate + renderer engine sudah ada (2026-12-21):
-  preflight ERROR bila selingan pembuka/teks_selingan/sumber quote
-  hilang, engine menggambar teksnya selama selingan. Nama field gate
-  ep2+ satu rumah di skill `atlas-chronicle-engine`
-  §"Field gate episode 2+".
-- **Jeda napas antarblok (aturan baru Skipper 2026-12-21 14:07 WIB,
-  berlaku ep2+):** kata Skipper persis: "aku ingin ada aturan jeda
+  shot war beraksi cerita sesudah kontak selesai, maks 3 dtk** (aksi
+  cerita: bullet Still war di bawah). Ini melonggarkan aturan terkunci
+  2026-12-18 atas vonis eksplisit Skipper 2026-12-21. Selingan tidak
+  menutupi kontak yang sedang berlangsung, pasukan, atau panah.
+- **Selingan jeda napas ep2+: quote + judul babak + ringkasan VO +
+  hening (aturan Skipper 2026-12-21 11:07, 14:07, dan 14:41 WIB;
+  koreksi 14:42 WIB).** Kata Skipper persis: "aku ingin ada aturan jeda
   napas. Jadi ketika full screen muncul. Kita ingin ada summary dari
   tiap block dan transisi ke blok selanjutnya. Jadi ada hening
-  begitu". **Koreksi Skipper 2026-12-21 14:42 WIB:** "Ringkasan
-  blok atau babak ini nanti di script dan boice overnya loh" —
-  ringkasan blok/babak itu **ditulis di naskah dan diucapkan VO**,
-  bukan hanya teks selingan di layar. Penjabaran Kowalski: selingan
-  fullscreen di batas blok berfungsi **jeda napas** — baris naskah
-  tersendiri di batas blok/babak yang diucapkan VO memuat ringkasan
-  singkat blok/babak yang baru selesai + jembatan ke blok
-  berikutnya, lalu **hening** singkat: narasi tidak menempel terus
-  melintasi batas blok. Urutan usulan Kowalski, **belum dikunci
-  Skipper**: ringkasan VO → hening singkat dengan quote+judul babak
-  tampil → blok berikutnya (alternatif hening dulu baru ringkasan;
-  vonis Skipper di tes Baghdad). Teks selingan tetap quote
-  terverifikasi + judul babak (bullet pembeda di bawah); ringkasan
-  tidak wajib jadi teks layar penuh, `teks_selingan` cukup penanda
-  singkat summary+transisi bila perlu. Blok pertama episode/babak tidak punya blok
-  sebelumnya: isinya jembatan masuk saja. BGM boleh mereda selama
-  hening, tidak berhenti total kecuali memang dirancang begitu.
-  **Durasi usulan Kowalski, bukan aturan Skipper:** total jeda napas
-  ±3–5 dtk di batas blok, di luar durasi shot narasi — menunggu
-  vonis mata/telinga Skipper di contact sheet/render tes Baghdad
-  sebelum dianggap pas. Shot plan: field `jeda_napas_dtk` di baris
-  pembuka blok mencatat durasi heningnya; preflight ep2+
-  memperingatkan batas blok tanpa jeda napas (field kosong/nol).
-  Tetap selingan fullscreen yang sudah ada — **bukan kartu babak
-  tersendiri**; judul babak yang tampil di selingan ini diatur
-  bullet pembeda di bawah (koreksi 14:41 WIB atas kalimat lama
-  "tanpa judul babak di layar"). Episode 1 apa adanya, tidak
-  render ulang untuk aturan ini.
-- **Pembeda selingan jeda napas: quote + judul babak (aturan baru
-  Skipper 2026-12-21 14:41 WIB, berlaku ep2+):** kata Skipper
-  persis: "Beda full screen antar babak, antar blok dibandingkan
+  begitu"; "Beda full screen antar babak, antar blok dibandingkan
   dengan full screen atau still lain adalah adanya quote dan judul
-  babak". Penjabaran Kowalski: selingan fullscreen antar-babak dan
-  antar-blok (jeda napas di atas) dibedakan dari fullscreen/still
-  lain oleh adanya **quote terverifikasi + judul babak yang
-  tampil**, menempel di selingan yang sama bersama
-  summary+transisi — bukan kartu babak terpisah. Ini mengoreksi
-  aturan lama "tanpa judul babak di layar" khusus untuk selingan
-  jeda napas ep2+: di antar-babak judul babak yang masuk wajib
-  tampil; antar-blok dalam babak yang sama quote + penanda
-  blok/babak sesuai konteks (judul babak tetap boleh tampil
-  sebagai penanda struktur). Quote tetap wajib sumber terverifikasi
-  + atribusi dan cek masa, tidak dikarang; bila tidak ada quote
-  layak, tampil summary+transisi (+ judul babak) saja dan alasan
-  tanpa quote dicatat di shot plan. Still fullscreen lain (war
-  aksi cerita, shot statis panjang) **tidak** memakai
-  quote+judul babak, supaya penonton membaca bedanya sebagai
-  penanda struktur. Field shot plan: `quote`, `sumber_quote`
-  (alias lama `teks_selingan_sumber` diterima), `judul_babak` di
-  baris pembuka blok; preflight ep2+ memperingatkan selingan jeda
-  napas tanpa quote (tanpa alasan tercatat) atau tanpa
-  `judul_babak`, dan quote tanpa sumber tetap ERROR. Episode 1
-  apa adanya.
+  babak"; koreksi: "Ringkasan blok atau babak ini nanti di script dan
+  boice overnya loh". Penjabaran Kowalski, satu aturan utuh:
+  - **Tampilan pembeda.** Selingan fullscreen pembuka blok — termasuk
+    blok pertama tiap babak — disertai tulisan singkat di layar (nama
+    peristiwa + tahun, atau quote singkat mengenai peristiwa itu) dan
+    dibedakan dari fullscreen/still lain oleh **quote terverifikasi +
+    judul babak yang tampil**, menempel di selingan yang sama bersama
+    summary+transisi — **bukan kartu babak tersendiri**/shot baru. Ini
+    mengoreksi aturan lama "tanpa judul babak di layar" khusus selingan
+    jeda napas ep2+: antar-babak judul babak yang masuk wajib tampil;
+    antar-blok dalam babak yang sama quote + penanda blok/babak sesuai
+    konteks (judul babak tetap boleh tampil sebagai penanda struktur).
+    Still fullscreen lain (war aksi cerita, shot statis panjang)
+    **tidak** memakai quote+judul babak, supaya penonton membaca
+    bedanya sebagai penanda struktur. Quote tidak dikarang: sumber
+    terverifikasi + atribusi penulis/sumber wajib, cek masa berlaku
+    untuk quote maupun tulisannya; bila tidak ada quote layak, tampil
+    summary+transisi (+ judul babak) saja dan alasan tanpa quote
+    dicatat di shot plan. Tulisan tidak menutupi subjek utama still,
+    terbaca di 1280×720, huruf Alegreya selaras layout v6.5, durasi
+    tampil mengikuti selingan (3–4 dtk; war beraksi maks 3 dtk).
+  - **Ringkasan diucapkan + hening.** Ringkasan blok/babak **ditulis
+    di naskah dan diucapkan VO** sebagai baris naskah tersendiri di
+    batas blok/babak (ringkasan singkat blok/babak yang baru selesai +
+    jembatan ke blok berikutnya), bukan hanya teks selingan di layar;
+    lalu **hening** singkat — narasi tidak menempel terus melintasi
+    batas blok. Teks selingan tetap quote terverifikasi + judul babak;
+    ringkasan tidak wajib jadi teks layar penuh, `teks_selingan` cukup
+    penanda singkat summary+transisi bila perlu. Blok pertama
+    episode/babak tidak punya blok sebelumnya: isinya jembatan masuk
+    saja. BGM boleh mereda selama hening, tidak berhenti total kecuali
+    memang dirancang begitu. **Urutan usulan Kowalski, belum dikunci
+    Skipper:** ringkasan VO → hening singkat dengan quote+judul babak
+    tampil → blok berikutnya (alternatif hening dulu baru ringkasan;
+    vonis Skipper di tes Baghdad). **Durasi usulan Kowalski, bukan
+    aturan Skipper:** total jeda napas ±3–5 dtk di batas blok, di luar
+    durasi shot narasi — menunggu vonis mata/telinga Skipper di
+    contact sheet/render tes Baghdad sebelum dianggap pas.
+  - **Field + gate.** Di baris pembuka blok: `teks_selingan`, `quote`,
+    `sumber_quote` (alias lama `teks_selingan_sumber` diterima),
+    `judul_babak`, dan `jeda_napas_dtk` (durasi heningnya). Preflight
+    ep2+ ERROR bila selingan pembuka/`teks_selingan`/sumber quote
+    hilang dan quote tanpa sumber tetap ERROR; memperingatkan selingan
+    jeda napas tanpa quote (tanpa alasan tercatat), tanpa
+    `judul_babak`, atau batas blok tanpa jeda napas (field
+    kosong/nol). Gate + renderer engine sudah ada (2026-12-21): engine
+    menggambar teksnya selama selingan. Nama field gate ep2+ satu
+    rumah di skill `atlas-chronicle-engine` §"Field gate episode 2+".
+  - Episode 1 apa adanya tanpa aturan ini, tidak render ulang.
 - **Vonis Skipper 2026-12-21 14:48 WIB — transisi bertumpuk:**
   "Aku juga ga terlalu suka transisi modelnya", klarifikasi:
   "Iya seperti bertumpuk". Yang tidak disukai adalah **ghost
@@ -799,14 +675,10 @@ ulang still episode 1.
   "untuk still, ketika bukan full screen still, menurutku masih kurang
   banyak stillnya". Yang dinilai kurang adalah **panel still** (bukan
   selingan fullscreen): panel episode 1 terasa kurang banyak, jadi
-  episode 2+ panel still harus **lebih banyak dari episode 1**.
-  Patokan episode 1 (audit Code): 155 shot berpanel dari **335 shot
-  Blok 1–21** (denominator audit panel; total episode **347 shot**
-  termasuk 12 shot prolog — jangan menulis 155/347 untuk patokan
-  ini), panel saja ±30% waktu layar, 2,59 kemunculan/menit, median
-  jeda antar-panel 12 dtk; fullscreen 37 selingan = 3,8% waktu
-  layar, jadi panel+selingan ep1 ±34% waktu layar. Episode 1 tetap apa adanya, tidak
-  render ulang — vonis ini hanya menaikkan dosis panel episode 2+.
+  episode 2+ panel still harus **lebih banyak dari episode 1**
+  (patokan audit panel ep1 di `references/riwayat.md`). Episode 1
+  tetap apa adanya, tidak render ulang — vonis ini hanya menaikkan
+  dosis panel episode 2+.
 - **Ambang diagnosis, bukan gerbang angka (dinaikkan 2026-12-21
   sesudah vonis panel di atas):** angka berikut **usulan Kowalski,
   bukan aturan Skipper** — menunggu vonis mata Skipper di contact
@@ -814,10 +686,8 @@ ulang still episode 1.
   mayoritas shot yang menyebut tempat/orang/benda konkret; target
   diagnosis **3,0–3,8 kemunculan panel/menit** per episode;
   **35–45% waktu layar panel+selingan** per episode (bukan panel
-  saja — panel ep1 saja ±30%, panel+selingan ep1 ±34%, jadi batas
-  bawah target hanya sedikit di atas total ep1; kenaikan rasa yang
-  dituju terutama dari frekuensi panel dan lag kata kunci yang
-  pendek, bukan dari %layar saja); per blok ≥20%
+  saja; kenaikan rasa yang dituju terutama dari frekuensi panel dan
+  lag kata kunci yang pendek, bukan dari %layar saja); per blok ≥20%
   kecuali blok ditandai `napas` dengan alasan (napas diletakkan
   sesudah puncak, bukan di puncaknya); jeda antar-panel **>45 dtk =
   peringatan** (usulan Kowalski), >90 dtk
@@ -901,9 +771,16 @@ ulang still episode 1.
   5 panel Samarkand terasa miskin still walau 10/19 shot berpanel).
   Ganti sebagian panel tempat berulang dengan tempat/peristiwa lain
   dalam arc yang sama.
-- Still war tetap hanya aksi cerita dengan field `aksi_cerita` di shot
-  plan (enum: tembok-jebol, kota-jatuh, pemimpin-tewas-tertangkap,
-  pasukan-kabur, perjanjian-menyerah); gerak rutin tanpa still.
+- **Still war (aturan Skipper 2026-12-17; rumah tunggal di sini):**
+  still BOLEH tampil selama war map dan berganti mengikuti aksi,
+  tetapi hanya untuk aksi cerita yang membuat cerita tergambarkan,
+  dicatat field `aksi_cerita` di shot plan (enum: tembok-jebol,
+  kota-jatuh, pemimpin-tewas-tertangkap, pasukan-kabur,
+  perjanjian-menyerah). Gerak rutin (berbaris, mendekat, pindah
+  posisi, mengejar) tanpa still — cukup panah dan blok pasukan di
+  peta. Still tidak boleh menutupi pasukan, panah, dan titik kontak;
+  slot still menghindari ketiganya. Aturan lama "tidak ada still di
+  war map sebelum kontak" DIHAPUS.
 
 ## Arsitektur napas dan blok episode 2+ (saran Opus, dicatat 2026-12-21 atas perintah Skipper)
 
@@ -940,11 +817,8 @@ sana. **Episode 1 apa adanya**, tidak render ulang karena bagian ini.
   `jeda_napas_dtk` blok pertama babak itu.
 - **Blok terberat jangan di menit 50+:** blok terpanjang/terpadat
   (paling banyak nama, silsilah, atau rencana) tidak diletakkan di
-  sepertiga akhir episode. Kasus episode 1: Blok 20 terpanjang
-  (289 dtk) diletakkan paling akhir sebelum epilog, dan kluster
-  rencana dua front + silsilah Ferrand–Joan–Baldwin jatuh di menit
-  52:41–53:53, berimpitan jeda antar-panel terpanjang — titik rawan
-  skip tertinggi. Di kerangka, urutan blok diuji terhadap kurva
+  sepertiga akhir episode (kasus Blok 20 ep1 di
+  `references/riwayat.md`). Di kerangka, urutan blok diuji terhadap kurva
   beban: beban nama/abstraksi menurun memasuki epilog, bukan
   memuncak. Bila kronologi memaksa blok berat di akhir, alasannya
   dicatat dan bebannya dipecah/diringankan (disiplin nama

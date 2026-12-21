@@ -850,6 +850,50 @@ Tunduk pada `workspace/rencana-efisiensi-redundansi.md` (definisi umum redundans
    `shot_plan.json` yang LOLOS lint bukan bukti relevansi dan bukan bukti
    lisensi.
 
+## Standar tambahan SKEMA-PETA generik (butir 4–8)
+
+Dipindah utuh dari badan SKILL.md 2026-12-21 (peringkasan aman S2;
+keputusan Owner 2026-12-04 dari review G-HUMAN Peraliya v2, lanjutan
+rangkaian aturan yang butir 1–3-nya di video-creator §3, skill
+custom-skills Muse bukan repo ini). Untuk Atlas/map-timeline
+pengecualian satelit di badan SKILL.md yang mengikat.
+
+4. **SKEMA radius/zona — titik pusat wajib.** Any graphic that shows a
+   radius or a zone must mark and label its **centre point** — the anchor
+   the geometry refers to. Geometry without a marked centre anchor does
+   not pass.
+5. **PETA-GERAK / PETA-V4 — zoom order checked on every map shot.** The
+   wide → close zoom sequence (region first, then descend to the site)
+   is verified on **every** map shot, not only the first map shot of a
+   production. A map shot that opens on an in-between framing — regional
+   context unreadable, subject not yet readable — is a deviation.
+6. **SKEMA — uji baca (the read test).** A procedural schema must pass
+   the **read test**: a viewer who sees only the diagram, without the
+   narration, can state what it depicts. Every drawn element corresponds
+   to a named part of the mechanism; empty or decorative elements = fail.
+7. **SKEMA range/comparison charts — staggered labels.** Labels of
+   neighbouring values on a range or comparison graphic must be
+   staggered (two heights and/or leader lines); colliding labels = not
+   deliverable. Honest note: the automated `tabrakan-zona` gate
+   currently has a blind spot (OCR merges stacked text into a single
+   box), so an **eye check on every data graphic remains mandatory**
+   until that gate is fixed.
+8. **PETA — satellite base by default (dokumenter masa kini/kontemporer saja).** The satellite base
+   (Sentinel-2 cloudless by EOX, CC BY 4.0, its credit line always
+   on screen) is the **default base** for location beats and map
+   shots. A diagram-vector base is used only when (a) the satellite
+   view at the needed zoom is too noisy or unreadable, or (b) the
+   shot's content is itself schematic (radius, cross-section,
+   diagram) — a schematic overlay may still sit on top of the
+   satellite base when it stays readable. Google Maps/Earth tiles
+   are **never** used (licence).
+   **Sub-rule — satellite contrast for routes.** On a satellite
+   base, route lines and motion markers along a route use a
+   **striking colour that contrasts against the ground** (bright
+   red-orange, with a dark edge/halo where needed) — the route
+   must read instantly. Thin white or muted lines over satellite
+   texture do not pass.
+
 ## Catatan saduran
 
 Mode ini ditulis sendiri di atas tulang punggung story-and-shots. Tiga
