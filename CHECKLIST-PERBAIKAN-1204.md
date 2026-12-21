@@ -6,6 +6,7 @@ review Opus, izin landscape Skipper 15.00 WIB.
 Perbaikan Sonnet saja, jangan Opus. Tes contact sheet sebelum render video.
 
 ## A. Aturan Skipper dari review draf
+- [x] PYTHONHASHSEED: uji 2026-12-21 Blok 10 war+region 4 seed piksel-identik; render final tanpa seed sah, tidak diulang; skill dikoreksi (pagar determinisme, wajib hanya QA legacy python_hash)
 - [x] Transisi world map prolog ke fullscreen still, begitu pula ke epilog (digantikan aturan selingan 37 Skipper 2026-12-18: fullscreen = selingan 3-4 dtk di dalam shot, perpindahan antarblok + shot >=12 dtk tanpa perpindahan pasukan/lokasi; terpasang engine ab54b8b)
 - [x] Transisi B1 ke B2 fullscreen sesudah peta Zara ke Mongol, berdasar durasi (digantikan aturan selingan 37: B2-01 perpindahan antarblok)
 - [x] Aturan fullscreen: durasi tersisa + peta tidak berpindah sekian detik (digantikan aturan selingan 37: ambang 12 dtk + tanpa perpindahan pasukan/lokasi, selingan 3-4 dtk; ambang 6 dtk usulan Muse dicabut Skipper)
