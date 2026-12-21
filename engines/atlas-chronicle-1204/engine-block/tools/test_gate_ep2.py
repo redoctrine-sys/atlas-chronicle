@@ -172,6 +172,36 @@ def main():
         rc == 0 and 'tanpa_peta' in gates(t, 'warn') and not gates(t),
         'rc=%s %s' % (rc, gates(t, 'warn')))
 
+    # 0a4. prinsip inti Skipper 14:45: peta diam >15 dtk = warn peta_diam
+    rc, t, out = run_preflight(
+        [shot_pembuka()],
+        [pembuka(),
+         baris('B1-02', 'The map waits.', offset=10, visual_utama='peta'),
+         baris('B1-03', 'Still waiting.', offset=30, visual_utama='still')])
+    cek('peta diam >15 dtk tanpa alasan = warn peta_diam, exit 0',
+        rc == 0 and 'peta_diam' in gates(t, 'warn') and not gates(t),
+        'rc=%s %s' % (rc, gates(t, 'warn')))
+    # positif: peta dengan aksi_peta tidak diperingatkan
+    rc, t, out = run_preflight(
+        [shot_pembuka()],
+        [pembuka(),
+         baris('B1-02', 'Armies move.', offset=10, visual_utama='peta',
+               aksi_peta='pasukan bergerak ke Baghdad'),
+         baris('B1-03', 'They arrive.', offset=30, visual_utama='still')])
+    cek('POSITIF peta beraksi_peta = tanpa warn peta_diam',
+        rc == 0 and 'peta_diam' not in gates(t, 'warn') and not gates(t),
+        'rc=%s %s' % (rc, gates(t, 'warn')))
+    # positif: peta diam >15 dtk beralasan tercatat = info, bukan warn
+    rc, t, out = run_preflight(
+        [shot_pembuka()],
+        [pembuka(),
+         baris('B1-02', 'The map waits.', offset=10, visual_utama='peta',
+               alasan_peta_diam='orientasi wilayah baru (fixture)'),
+         baris('B1-03', 'Still waiting.', offset=30, visual_utama='still')])
+    cek('POSITIF peta diam beralasan_peta_diam = tanpa warn peta_diam',
+        rc == 0 and 'peta_diam' not in gates(t, 'warn') and not gates(t),
+        'rc=%s %s' % (rc, gates(t, 'warn')))
+
     # 0b. positif panel terikat kata kunci tepat waktu
     rc, t, out = run_preflight(
         [shot_pembuka(),

@@ -40,7 +40,11 @@ wajib (shot pertama tiap blok still.jenis=selingan + teks_selingan summary+trans
 jeda napas Skipper 2026-12-21 14:41: quote+judul_babak tampil di selingan antar-babak/antar-blok, tanpa quote/judul_babak = warn
 jeda_napas, quote segala bentuk kutip wajib sumber_quote/teks_selingan_sumber), jeda still >45 dtk warn /
 >90 dtk wajib alasan_jeda_still; hibrida still/keymap: >90 dtk tanpa peta
-(visual_utama=still berurutan) = warn diagnosis tanpa_peta, bukan FAIL. Panel kata kunci VO: field panel_* sumber
+(visual_utama=still berurutan) = warn diagnosis tanpa_peta, bukan FAIL;
+prinsip inti Skipper 14:45 peta kosong tanpa action tidak boleh lama:
+rentang visual_utama=peta tanpa aksi_cerita/aksi_peta dan tanpa still
+>10 dtk = warn peta_diam, >15 dtk wajib alasan_peta_diam atau ganti
+visual (angka usulan Kowalski, diagnosis bukan FAIL). Panel kata kunci VO: field panel_* sumber
 tunggal = data-shot (hanya di shot_plan = ERROR ep2+, engine tidak
 membacanya); panel_kata_kunci wajib kata utuh di teks VO + panel_start_dtk +
 panel_kata_kunci_dtk (detik kata kunci disebut di dalam shot) dengan
@@ -602,6 +606,53 @@ def main():
                                      msg='%.0f dtk tanpa peta sejak %s (>90 dtk): batas identitas hibrida still/keymap, diagnosis bukan FAIL; segmen orang biasa intim boleh dengan alasan tercatat'
                                      % (_end - _run_start, _run_kode)))
                 _run_start = None
+    # prinsip inti Skipper 2026-12-21 14:45: peta kosong tanpa action
+    # tidak boleh lama. Rentang visual_utama=peta berurutan tanpa
+    # aksi_cerita/aksi_peta dan tanpa still panel/selingan = peta diam;
+    # >10 dtk warn peta_diam, >15 dtk wajib alasan_peta_diam tertulis
+    # atau ganti visual (angka usulan Kowalski, diagnosis bukan FAIL;
+    # alasan tercatat = info).
+    if EPISODE[0] >= 2:
+        _rows = sorted((r for r in baris if r.get('offset_global_dtk') is not None),
+                       key=lambda r: float(r['offset_global_dtk']))
+        def _peta_diam(r):
+            if r is None or r.get('visual_utama') != 'peta':
+                return False
+            if r.get('aksi_cerita') or (r.get('aksi_peta') or '').strip():
+                return False
+            _jenis = (r.get('still') or {}).get('jenis') or r.get('still_jenis')
+            return _jenis not in ('panel', 'selingan')
+        _run = []
+        for r in _rows + [None]:
+            if _peta_diam(r):
+                _run.append(r)
+                continue
+            if _run:
+                _start = float(_run[0]['offset_global_dtk'])
+                _last = _run[-1]
+                _end = float(r['offset_global_dtk']) if r is not None else \
+                    float(_last['offset_global_dtk']) + \
+                    float((_last.get('vo') or {}).get('durasi_dtk') or 0)
+                _dur = _end - _start
+                _alasan = next(((x.get('alasan_peta_diam') or '').strip()
+                                for x in _run
+                                if (x.get('alasan_peta_diam') or '').strip()), '')
+                if _dur > 15 and _alasan:
+                    allf.append(dict(block=0, shot=_run[0].get('kode', '?'),
+                                     gate='peta_diam', severity='info',
+                                     msg='peta diam %.0f dtk sejak %s, alasan %s'
+                                     % (_dur, _run[0].get('kode', '?'), _alasan)))
+                elif _dur > 15:
+                    allf.append(dict(block=0, shot=_run[0].get('kode', '?'),
+                                     gate='peta_diam', severity='warn',
+                                     msg='peta kosong tanpa action %.0f dtk sejak %s (>15 dtk): wajib alasan_peta_diam tertulis atau ganti visual (still manusia/tempat / aksi peta bermakna); prinsip Skipper 14:45, angka usulan Kowalski'
+                                     % (_dur, _run[0].get('kode', '?'))))
+                elif _dur > 10:
+                    allf.append(dict(block=0, shot=_run[0].get('kode', '?'),
+                                     gate='peta_diam', severity='warn',
+                                     msg='peta kosong tanpa action %.0f dtk sejak %s (>10 dtk): beri aksi bermakna atau alihkan ke still; prinsip Skipper 14:45, angka usulan Kowalski'
+                                     % (_dur, _run[0].get('kode', '?'))))
+                _run = []
     # jeda still: >45 dtk warn, >90 dtk wajib alasan (ep2 ERROR bila kosong)
     times = sorted(STILL_TIMES)
     for (t0, k0, _a0), (t1, k1, a1) in zip(times, times[1:]):
