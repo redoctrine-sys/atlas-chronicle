@@ -110,9 +110,9 @@ Bila produksi memakai skill `map-timeline`, angka tampilan, layout, gerak, kamer
 - **Panah regional: kepala menyambung.** Panah gerak/rute di skala regional wajib **kepalanya menyambung** ke badan panah dan berhenti di tujuannya — kepala panah tidak terpisah, melayang, atau berhenti sebelum tujuan.
 - **Panah jalur asli + wash arc lengkap (Skipper 2026-12-15).** Panah mengikuti jalur aslinya: rute laut menyusuri laut/selat sebenarnya (Venesia–Adriatik–Ionia–Aegea–Dardanella–Konstantinopel), rute darat mengikuti jalan/lembah/koridor historis — bukan garis lengkung skematik. Shot plan mencatat waypoint rute; gate piksel rute laut 0 sampel darat kecuali ujung pelabuhan/pengecualian eksplisit; kepala panah satu siluet. Wash arc: semua area yang berkaitan dengan arc menyala bersama (arc Konstantinopel = Venesia, Zara, Bulgaria, Trebizond, Georgia, Byzantium, Nicaea, + Latin Empire sesudah 1204); daftar wilayah terkait tiap arc wajib ada di shot plan (`arc_wilayah_terkait`, per shot `spesifikasi_visual.wilayah_terkait_arc`). Plan tanpa daftar arc / dengan panah skematik = belum lengkap.
 - **Label tanpa garis penunjuk (regional/taktis/pertempuran).** Label diletakkan menempel/dekat objeknya **tanpa leader line**. Bila label bertabrakan, geser labelnya, ubah level zoom, atau tunda label itu — jangan menyelesaikan tabrakan dengan menambah garis penunjuk. **Satu-satunya pengecualian: label polity di kanvas dunia** boleh leader line (L16, matriks L33(0)); label tokoh/kota tidak pernah.
-- **Tirai babak.** Batas antar babak tahun ditandai **tirai babak** sebagai shot tersendiri di plan (tanpa baris narasi, tercatat di `tag_tanpa_vo`), menampilkan rentang tahun babak yang dimasuki. Tirai hanya di batas babak — bukan di tiap pergantian blok/family di dalam babak yang sama.
+- **Babak tanpa tulisan di layar (ditegaskan Skipper 2026-12-21).** Babak adalah struktur naskah/pengelompokan rentang tahun, BUKAN kartu/tulisan babak di layar — episode 1 tidak punya tulisan/kartu babak. Catatan lama "tirai babak" sebagai shot tersendiri menampilkan rentang tahun (2026-12-14) dinyatakan DIGANTIKAN oleh definisi pohon produksi di bawah; jangan buat shot tirai babak. Penanda yang dirasakan penonton = selingan fullscreen pembuka blok + rail timeline tahun yang bergerak.
 - **Still: hanya tokoh bernama wajahnya disembunyikan** (belakang/jauh/siluet). Figuran anonim boleh menghadap kamera/berwajah; still tokoh bernama berwajah terlihat tidak lolos plan.
-- **Kelengkapan plan.** Plan belum lengkap bila: ada baris tanpa shot, event tanpa level zoom/kanvas/alasan, `frame_km` ≠ `kanvas.frame_km`, blok pasukan di region/taktis atau shield di luar dua opsi (bukan negara di ibu kota / bukan pasukan mengikuti, termasuk shield tokoh tanpa aksi) atau tanpa pelat nama, **pertempuran memakai wash (border putus-putus justru WAJIB, bukan cacat)**, panah regional berkepala lepas, label regional/taktis/pertempuran bergaris penunjuk, simbol pertempuran tanpa nama tempat, batas babak tanpa tirai, atau still tokoh tak bernama / berwajah terlihat.
+- **Kelengkapan plan.** Plan belum lengkap bila: ada baris tanpa shot, event tanpa level zoom/kanvas/alasan, `frame_km` ≠ `kanvas.frame_km`, blok pasukan di region/taktis atau shield di luar dua opsi (bukan negara di ibu kota / bukan pasukan mengikuti, termasuk shield tokoh tanpa aksi) atau tanpa pelat nama, **pertempuran memakai wash (border putus-putus justru WAJIB, bukan cacat)**, panah regional berkepala lepas, label regional/taktis/pertempuran bergaris penunjuk, simbol pertempuran tanpa nama tempat, kartu/tulisan babak di layar, atau still tokoh tak bernama / berwajah terlihat.
 
 Documentary mode also plans **rhythm and motion** (§3a of
 `references/mode-dokumenter.md`): each shot carries `gerak` (diam / kamera /
@@ -407,6 +407,53 @@ penilaian — standar Skipper: "video yang menggairahkan untuk ditonton".
   lewat tokoh/tempat yang sudah dikenal penonton. Angka 60% adalah
   diagnosis, bukan gerbang.
 
+## Pohon produksi, judul, thumbnail (definisi Skipper, 2026-12-21)
+
+Satu kebenaran definisi struktur episode Atlas Chronicle; skill lain
+(map-timeline dll) merujuk ke sini, jangan menulis versi sendiri.
+
+### Pohon produksi: Episode → Babak → Blok → Shot → Baris VO
+
+- **Episode** = satu video utuh.
+- **Babak** = pengelompokan rentang tahun di dalam episode (ep1: 4 babak
+  1198–1203 / 1204–1206 / 1207–1211 / 1212–1215; ep2: 4 babak
+  1251–1257 / 1258–1259 / 1260–1261 / 1262–1264). Babak adalah struktur
+  naskah — **tidak ada tulisan/kartu babak di layar** (ep1; catatan lama
+  tirai babak digantikan, lihat di atas). Penanda penonton = selingan
+  fullscreen pembuka blok + rail timeline tahun.
+- **Blok** = satu arc/gerakan cerita, ±1–5 menit (ep1: 21 blok; ep2:
+  24 blok). Blok dibuka selingan fullscreen (aturan still di bawah).
+- **Shot** = satu tampilan peta/still, rata-rata ±10 detik (ep1: 347
+  shot).
+- **Baris VO** = satu baris narasi per shot; penanda [TAHUN: …] tampil
+  di layar/rail, tidak dibaca VO.
+
+### Aturan judul
+
+- Pola: **"The World When <peristiwa penanda> Fell (<range tahun>)"**.
+- Subjek episode = kondisi chaos beberapa tempat pada potongan waktu
+  itu; peristiwa di judul hanya **penanda waktu, bukan pusat** yang
+  semua arc mengorbit padanya. Chaos tidak harus sekian benua — beberapa
+  tempat bergejolak bersamaan sudah memenuhi konsep.
+- Range tahun = dari titik balik bertanggal pasti yang menanam
+  sebab/retakan sampai resolusi arc tulang — bukan ±N tahun simetris
+  dari tahun peristiwa judul. Ujung range diuji dari peristiwa tepi
+  (audit kelengkapan arc di atas).
+- Contoh terkunci: ep1 **"The World When Constantinople First Fell
+  (1198–1215)"**; ep2 **"The World When Baghdad Fell (1251–1264)"**
+  (diputuskan Skipper 2026-12-21; jangkar 1251 = Möngke naik takhta,
+  bertanggal pasti).
+
+### Aturan thumbnail
+
+- **Tahun peristiwa besar dan dominan** di thumbnail (ep1: 1204 besar
+  emas; ep2: 1258 besar), terbaca di ukuran kecil.
+- Gambar kota/peristiwa terbakar sebagai fokus tunggal; satu fokus,
+  tanpa teks kecil berdesakan.
+- Thumbnail dikunci per episode sebelum upload; vonis mata Skipper
+  (ep1 terkunci E v7). Identitas thumbnail terkunci diverifikasi dari
+  gambarnya, bukan dari nama file.
+
 ## Aturan still episode 2+ (keputusan Skipper 2026-12-21, konsultasi Opus)
 
 Berlaku mulai episode 2. **Episode 1 apa adanya** — Skipper membatalkan
@@ -423,6 +470,14 @@ ulang still episode 1.
   menghindari subjek keras (STILL-HARD). Lebih besar ditolak: bertabrakan
   STILL-HARD dan membalik keputusan penurunan 830→560. Posisi dinamis
   per shot, bukan bawah-kiri terkunci.
+- **Fullscreen = selingan, bukan fase:** still fullscreen adalah
+  selingan singkat di dalam shot, lalu kembali ke peta — bukan fase
+  gambar penuh yang lama. Hitungan ep1: 3–4 dtk, hanya perpindahan
+  antarblok (21) + shot ≥12 dtk tanpa perpindahan pasukan/lokasi (16)
+  = **37 selingan** (±136 dtk, 3,8% waktu layar).
+- **Panel still tampil di semua mode** (world/region/tactical/war);
+  syarat aksi cerita hanya berlaku di shot war (di bawah), di mode
+  lain still mengikuti yang sedang diceritakan.
 - **Selingan fullscreen** 3–4 dtk di dalam shot: perpindahan antarblok,
   shot statis ≥12 dtk tanpa perpindahan pasukan/lokasi, **dan sebagian
   shot war beraksi cerita sesudah kontak selesai, maks 3 dtk** (tembok

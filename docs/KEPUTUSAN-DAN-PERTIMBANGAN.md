@@ -195,6 +195,32 @@ Klasifikasikan setiap temuan sebelum memutuskan; kelas menentukan tindakan.
   penuh sesudah video ke-1; fitur dibekukan selama episode pertama.
 - Status: terkunci (urutan), terbuka (1215 vs 1219).
 
+### 2.5 Pohon produksi, judul, thumbnail (definisi Skipper 2026-12-21)
+- Keputusan: struktur episode = **Episode → Babak → Blok → Shot →
+  Baris VO**. Babak = pengelompokan rentang tahun (ep1 4 babak
+  1198–1203/1204–1206/1207–1211/1212–1215; ep2 4 babak
+  1251–57/1258–59/1260–61/1262–64), struktur naskah **tanpa
+  tulisan/kartu babak di layar** — catatan lama tirai babak digantikan
+  definisi ini; penanda penonton = selingan fullscreen pembuka blok +
+  rail timeline tahun. Blok = satu arc ±1–5 mnt (ep1 21, ep2 24);
+  shot = satu tampilan ±10 dtk (ep1 347); satu baris VO per shot.
+- Judul berpola "The World When <peristiwa penanda> Fell (<range>)";
+  peristiwa penanda waktu bukan pusat; range titik balik bertanggal
+  pasti → resolusi arc tulang. Terkunci: ep1 "The World When
+  Constantinople First Fell (1198–1215)", ep2 "The World When Baghdad
+  Fell (1251–1264)".
+- Thumbnail: tahun peristiwa besar dominan terbaca ukuran kecil (ep1
+  1204 besar emas, ep2 1258 besar), kota/peristiwa terbakar satu fokus,
+  tanpa teks kecil berdesakan; dikunci per episode sebelum upload,
+  vonis mata Skipper.
+- Fullscreen = selingan singkat di dalam shot, bukan fase (ep1: 37
+  selingan 3–4 dtk = 21 antarblok + 16 shot ≥12 dtk statis; ep2+
+  war beraksi maks 3 dtk, §3.5). Panel still semua mode, syarat aksi
+  cerita hanya war.
+- Satu kebenaran rinci: story-and-shots §"Pohon produksi, judul,
+  thumbnail" + §"Aturan still episode 2+"; map-timeline merujuk.
+- Status: terkunci.
+
 
 ---
 

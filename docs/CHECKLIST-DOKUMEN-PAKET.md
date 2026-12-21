@@ -78,7 +78,8 @@ Cara mencari yang mengikat untuk semua item §2:
 | Data-shot per blok | DIBUAT BARU | Shot plan + source map | Pin, panah, perisai (negara di ibu kota saja, atau pasukan mengikuti pasukan), panel still menghindari subjek keras | Preflight per blok 0 error; gate STILL-HARD lolos |
 | Still AI episode ini | DIBUAT BARU | Skill nano-banana-artwork; contoh gaya §1 | Delacroix/AI ala Delacroix; tokoh bernama dari belakang/jauh/siluet, figuran anonim boleh menghadap kamera; non-grafis tanpa darah; tanpa teks terbaca/anakronisme; badge AI kecil/samar | Cek masa lolos; usage logging tiap generate (attempt, model, kredit, hasil) |
 | VO episode ini | DIBUAT BARU | Skill produksi-vo; naskah terkunci | Suara terkunci per seri; pakai ulang VO lama hanya bila teks sama persis | G-VO + uji lafal lolos |
-| Thumbnail | DIBUAT BARU | Pola pilot: tahun judul besar | Tahun wajib besar dan terbaca; vonis mata Skipper | Thumbnail terkunci tercatat |
+| Judul episode | DIBUAT BARU | Pola story-and-shots §Aturan judul | "The World When <peristiwa penanda> Fell (<range>)"; peristiwa penanda waktu bukan pusat; range titik balik bertanggal pasti → resolusi arc tulang | Judul + range vonis Skipper tercatat (ep1 1198–1215, ep2 1251–1264) |
+| Thumbnail | DIBUAT BARU | Aturan thumbnail story-and-shots | Tahun peristiwa besar dominan (ep1 1204 emas, ep2 1258) terbaca ukuran kecil; kota/peristiwa terbakar satu fokus; tanpa teks kecil berdesakan | Thumbnail terkunci per episode sebelum upload, vonis mata Skipper |
 | Deskripsi + credits upload | DIBUAT BARU | Manifest aset episode ini | Label altered/synthetic + atribusi; upload Unlisted dulu; publikasi hanya atas perintah Skipper | Gate credits `--final` PASS |
 | Manifest aset + lisensi | DIBUAT BARU | Semua aset §2–§3 | Setiap aset: sumber + lisensi + hash; tidak jelas ditandai tidak jelas | Manifest lengkap; credits akhir cocok manifest |
 
