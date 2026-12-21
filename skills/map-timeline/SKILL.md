@@ -930,7 +930,8 @@ dengan acuan ini:
   tactical kota penuh banner+nama inset kanan atas,
   Baghdad satu kastil bercincin). Folder
   `review-image/region-ep2-terkunci-20261221/` basi/
-  digantikan, jangan tampilkan sebagai terkunci.
+  digantikan dan dihapus 2026-12-21 22:52 WIB atas vonis
+  Skipper, jangan tampilkan sebagai terkunci.
 - War dan world belum dikunci visual ini: war masih ditunda
   ("War map nanti", 18:18; 20:31 war jangan dibuat dulu),
   world tidak diubah ("World menurutku dah oke", 15:30).

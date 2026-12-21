@@ -45,7 +45,9 @@ Rumah aturan: `skills/map-timeline/SKILL.md`
 
 ## Basi — DIGANTIKAN
 
-Folder `review-image/region-ep2-terkunci-20261221/`, label
+Folder `review-image/region-ep2-terkunci-20261221/` dihapus
+2026-12-21 22:52 WIB atas vonis Skipper (riwayat git tetap),
+label
 manual harness lama, banner region, nama pasukan region,
 camp/event kecil region, kota hanya area event, kota tactical
 sedikit, inset kiri bawah, font sebelum kenaikan terakhir.

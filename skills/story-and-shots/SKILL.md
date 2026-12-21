@@ -835,7 +835,7 @@ ulang still episode 1.
   busur semua wilayah format "Nama R.") adalah acuan
   final tiga panel France + Konstantinopel + Mesopotamia;
   rumah aturan dan acuan gambar + daftar basi digantikan
-  `review-image/region-ep2-terkunci-20261221/README.md` di
+  `review-image/region-tactical-ep2-terkunci-20261221/README.md` di
   map-timeline §"Visual region map TERKUNCI FINAL"; skill
   ini tidak menyalinnya. Angka riwayat yang bertentangan
   (fill +0,06, banner 0,65x final, shield castle, laut

@@ -1126,7 +1126,8 @@ sebelum hal-hal itu diperiksa.
   tambah kota kepadatan nomor 2, sungai utuh >=120 km
   busur semua wilayah format "Nama R.". Acuan gambar +
   daftar basi digantikan di repo
-  `review-image/region-ep2-terkunci-20261221/README.md`;
+  `review-image/region-tactical-ep2-terkunci-20261221/README.md`
+  (folder region lama basi dihapus 2026-12-21 22:52 WIB);
   rumah aturan map-timeline §"Visual region map TERKUNCI
   FINAL". Acuan dua panel dan angka riwayat yang
   bertentangan basi, jangan tampilkan sebagai terkunci.
@@ -1150,7 +1151,8 @@ sebelum hal-hal itu diperiksa.
   cincin mengelilingi kastil + label tanpa titik kedua,
   gate preflight `peristiwa_kota` warn >5 km. Acuan tiga
   panel region + contact sheet tactical di
-  `review-image/region-ep2-terkunci-20261221/`; paket 20:00
+  folder region lama (basi, dihapus 2026-12-21 22:52 WIB);
+  paket 20:00
   (glyph gunung region, sungai terang, shield anchor datar,
   Baghdad dua titik) basi digantikan. Vonis visual final
   tactical tersendiri belum diberikan; war/world belum
