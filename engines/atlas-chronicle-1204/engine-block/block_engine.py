@@ -174,7 +174,7 @@ def draw_teks_selingan(frame, teks, alpha=1.0):
                 else:
                     cur = (cur + ' ' + w).strip()
             if cur: lines.append(cur)
-        if len(lines) <= 2 and all(d.textlength(x, font=f) <= max_w for x in lines):
+        if len(lines) <= 3 and all(d.textlength(x, font=f) <= max_w for x in lines):
             break
         size -= 2
     f = map_font(size, True)
@@ -1666,6 +1666,10 @@ for i in _times:
             frame=Image.blend(_base,frame,max(0.0,min(1.0,fade))); d=ImageDraw.Draw(frame,'RGBA')
         if _fs_on:   # teks_selingan pembuka blok (ep2+): plan menang, data-shot cadangan
             _ts=rows[si].get('teks_selingan') or s.get('teks_selingan')
+            # pembeda jeda napas ep2+ (Skipper 2026-12-21 14:41): judul babak + quote tampil bersama summary/transisi
+            _jb=rows[si].get('judul_babak') or s.get('judul_babak')
+            _q=rows[si].get('quote') or s.get('quote')
+            _ts='\n'.join(x for x in (_jb,_ts,_q) if x)
             if _ts: frame=draw_teks_selingan(frame,_ts,fade); d=ImageDraw.Draw(frame,'RGBA')
         if fade>0.02:   # gate: a visible mat must carry a visible picture (never an empty box)
             _cx_,_cy_=px+pw//2,py+ph//2-20; _bs=_base if _base is not None else None

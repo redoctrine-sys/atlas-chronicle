@@ -238,8 +238,21 @@ Klasifikasikan setiap temuan sebelum memutuskan; kelas menentukan tindakan.
   boleh mereda. Durasi ±3–5 dtk adalah usulan Kowalski menunggu
   vonis mata/telinga Skipper, bukan aturan Skipper. Field
   `jeda_napas_dtk`; preflight ep2+ memperingatkan batas blok tanpa
-  jeda napas. Bukan kartu babak. Ep1 apa adanya. Rinci satu rumah:
-  story-and-shots §"Aturan still episode 2+".
+  jeda napas. Bukan kartu babak tersendiri. Ep1 apa adanya. Rinci
+  satu rumah: story-and-shots §"Aturan still episode 2+".
+- Pembeda selingan jeda napas (aturan baru Skipper 2026-12-21
+  14:41 WIB, ep2+): "Beda full screen antar babak, antar blok
+  dibandingkan dengan full screen atau still lain adalah adanya
+  quote dan judul babak". Selingan fullscreen antar-babak/
+  antar-blok (jeda napas) tampil dengan quote terverifikasi +
+  judul babak menempel di selingan yang sama bersama
+  summary+transisi — mengoreksi "tanpa judul babak di layar"
+  khusus selingan jeda napas ep2+, tetap bukan kartu babak
+  terpisah. Fullscreen lain (war aksi, statis panjang) tanpa
+  quote+judul babak. Tanpa quote layak: summary+transisi saja +
+  alasan tercatat. Field `quote`/`sumber_quote`/`judul_babak`;
+  preflight ep2+ memperingatkan jeda napas tanpa quote/judul
+  babak, quote tanpa sumber ERROR. Ep1 apa adanya.
 - Satu kebenaran rinci: story-and-shots §"Pohon produksi, judul,
   thumbnail" + §"Aturan still episode 2+"; map-timeline merujuk.
 - Status: terkunci.

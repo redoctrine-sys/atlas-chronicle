@@ -110,7 +110,9 @@ Satu rumah aturan still episode 2+ ada di `story-and-shots`
 §"Aturan still episode 2+" (panel terikat kata kunci VO, panel tetap
 560×315 dinamis, selingan fullscreen + tulisan singkat/quote
 `teks_selingan` sebagai jeda napas antarblok (summary + transisi +
-hening, field `jeda_napas_dtk`), ambang diagnosis, variasi tempat,
+hening, field `jeda_napas_dtk`; pembeda jeda napas = quote +
+judul babak tampil, Skipper 2026-12-21 14:41), ambang diagnosis,
+variasi tempat,
 `aksi_cerita` war).
 Skill ini tidak menyalinnya; baca di sana. Episode 1 apa adanya, tidak
 ada render ulang still.
@@ -146,7 +148,9 @@ jeda ≤1 dtk ERROR bila dilanggar. Uji: `tools/test_gate_ep2.py`
 | `still.jenis` | shot_plan baris | enum `panel`/`selingan`/`tidak-ada`; shot pertama tiap blok wajib `selingan` ep2+ |
 | `teks_selingan` | shot_plan baris pembuka blok | tulisan singkat di layar selama selingan pembuka, diarahkan jadi summary blok sebelumnya + transisi ke blok berikutnya (jeda napas, vonis Skipper 2026-12-21 14:07; quote terverifikasi boleh jadi bagian transisi); engine menggambarnya (Alegreya, pita bawah area peta); kosong = ERROR ep2+ |
 | `jeda_napas_dtk` | shot_plan baris pembuka blok | durasi hening tanpa VO selama selingan jeda napas antarblok (usulan Kowalski ±3–5 dtk, menunggu vonis Skipper); kosong/nol = peringatan preflight ep2+ |
-| `teks_selingan_sumber` | shot_plan baris pembuka blok | sumber/atribusi quote; wajib bila `teks_selingan` memuat kutip bentuk apa pun (`" “ ” ' ‘ ’ « »`), selain itu ERROR (quote tidak dikarang) |
+| `quote` | shot_plan baris pembuka blok | quote terverifikasi yang tampil di selingan jeda napas antar-babak/antar-blok — bersama `judul_babak` pembeda fullscreen jeda napas dari fullscreen/still lain (Skipper 2026-12-21 14:41); kosong tanpa `alasan_tanpa_quote` tercatat = peringatan preflight ep2+ |
+| `sumber_quote` (alias `teks_selingan_sumber`) | shot_plan baris pembuka blok | sumber/atribusi quote; wajib bila `quote` ada atau `teks_selingan` memuat kutip bentuk apa pun (`" “ ” ' ‘ ’ « »`), selain itu ERROR (quote tidak dikarang) |
+| `judul_babak` | shot_plan baris pembuka blok | judul babak yang tampil menempel di selingan jeda napas (bukan kartu babak tersendiri); kosong = peringatan preflight ep2+; selingan non-pembuka yang memakainya juga diperingatkan |
 | `panel_kata_kunci` | **data-shot** (sumber tunggal panel_*) | kata/frasa VO pemicu panel; wajib kata utuh di teks VO shot itu (bukan substring) |
 | `panel_start_dtk` | **data-shot** | detik panel tiba di dalam shot; engine `still_in` memakainya |
 | `panel_kata_kunci_dtk` | **data-shot** | detik kata kunci disebut di VO shot itu; wajib ada bila `panel_kata_kunci` ada, dan `|panel_start_dtk − panel_kata_kunci_dtk| ≤ 1` dtk, selain itu ERROR |

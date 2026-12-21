@@ -91,9 +91,9 @@ Bila produksi memakai skill `map-timeline`, angka tampilan, layout, gerak, kamer
 - **Panah regional: kepala menyambung.** Panah gerak/rute di skala regional wajib **kepalanya menyambung** ke badan panah dan berhenti di tujuannya — kepala panah tidak terpisah, melayang, atau berhenti sebelum tujuan.
 - **Panah jalur asli + wash arc lengkap (Skipper 2026-12-15).** Panah mengikuti jalur aslinya: rute laut menyusuri laut/selat sebenarnya (Venesia–Adriatik–Ionia–Aegea–Dardanella–Konstantinopel), rute darat mengikuti jalan/lembah/koridor historis — bukan garis lengkung skematik. Shot plan mencatat waypoint rute; gate piksel rute laut 0 sampel darat kecuali ujung pelabuhan/pengecualian eksplisit; kepala panah satu siluet. Wash arc: semua area yang berkaitan dengan arc menyala bersama (arc Konstantinopel = Venesia, Zara, Bulgaria, Trebizond, Georgia, Byzantium, Nicaea, + Latin Empire sesudah 1204); daftar wilayah terkait tiap arc wajib ada di shot plan (`arc_wilayah_terkait`, per shot `spesifikasi_visual.wilayah_terkait_arc`). Plan tanpa daftar arc / dengan panah skematik = belum lengkap.
 - **Label tanpa garis penunjuk (regional/taktis/pertempuran).** Label diletakkan menempel/dekat objeknya **tanpa leader line**. Bila label bertabrakan, geser labelnya, ubah level zoom, atau tunda label itu — jangan menyelesaikan tabrakan dengan menambah garis penunjuk. **Satu-satunya pengecualian: label polity di kanvas dunia** boleh leader line (L16, matriks L33(0)); label tokoh/kota tidak pernah.
-- **Babak tanpa tulisan di layar (ditegaskan Skipper 2026-12-21).** Babak adalah struktur naskah/pengelompokan rentang tahun, BUKAN kartu/tulisan babak di layar — episode 1 tidak punya tulisan/kartu babak. Jangan buat shot/kartu babak tersendiri. Penanda yang dirasakan penonton = selingan fullscreen pembuka blok + header rail berisi judul babak dan rentang tahun blok (penanda sah di rail, bukan kartu babak).
+- **Babak tanpa tulisan di layar (ditegaskan Skipper 2026-12-21).** Babak adalah struktur naskah/pengelompokan rentang tahun, BUKAN kartu/tulisan babak di layar — episode 1 tidak punya tulisan/kartu babak. Jangan buat shot/kartu babak tersendiri. Penanda yang dirasakan penonton = selingan fullscreen pembuka blok + header rail berisi judul babak dan rentang tahun blok (penanda sah di rail, bukan kartu babak). **Koreksi ep2+ (Skipper 2026-12-21 14:41 WIB):** judul babak **tampil** di selingan fullscreen jeda napas antar-babak/antar-blok bersama quote — itulah pembedanya dari fullscreen/still lain (rincian di §Aturan still episode 2+); tetap bukan kartu babak tersendiri, judul menempel di selingan jeda napas.
 - **Still: hanya tokoh bernama wajahnya disembunyikan** (belakang/jauh/siluet). Figuran anonim boleh menghadap kamera/berwajah; still tokoh bernama berwajah terlihat tidak lolos plan.
-- **Kelengkapan plan.** Plan belum lengkap bila: ada baris tanpa shot, event tanpa level zoom/kanvas/alasan, `frame_km` ≠ `kanvas.frame_km`, blok pasukan di region/taktis atau shield di luar dua opsi (bukan negara di ibu kota / bukan pasukan mengikuti, termasuk shield tokoh tanpa aksi) atau tanpa pelat nama, **pertempuran memakai wash (border putus-putus justru WAJIB, bukan cacat)**, panah regional berkepala lepas, label regional/taktis/pertempuran bergaris penunjuk, simbol pertempuran tanpa nama tempat, kartu/tulisan babak di layar, atau still tokoh tak bernama / berwajah terlihat.
+- **Kelengkapan plan.** Plan belum lengkap bila: ada baris tanpa shot, event tanpa level zoom/kanvas/alasan, `frame_km` ≠ `kanvas.frame_km`, blok pasukan di region/taktis atau shield di luar dua opsi (bukan negara di ibu kota / bukan pasukan mengikuti, termasuk shield tokoh tanpa aksi) atau tanpa pelat nama, **pertempuran memakai wash (border putus-putus justru WAJIB, bukan cacat)**, panah regional berkepala lepas, label regional/taktis/pertempuran bergaris penunjuk, simbol pertempuran tanpa nama tempat, kartu babak tersendiri (judul babak hanya menempel di selingan jeda napas ep2+, lihat §Aturan still), atau still tokoh tak bernama / berwajah terlihat.
 
 Documentary mode also plans **rhythm and motion** (§3a of
 `references/arsip/mode-dokumenter.md`): each shot carries `gerak` (diam / kamera /
@@ -538,9 +538,12 @@ Satu kebenaran definisi struktur episode Atlas Chronicle; skill lain
 - **Babak** = pengelompokan rentang tahun di dalam episode (ep1: 4 babak
   1198–1203 / 1204–1206 / 1207–1211 / 1212–1215; ep2: 4 babak
   1251–1257 / 1258–1259 / 1260–1261 / 1262–1264). Babak adalah struktur
-  naskah — **tidak ada tulisan/kartu babak di layar** (ep1). Penanda
-  penonton = selingan fullscreen pembuka blok + header rail berisi
-  judul babak (penanda sah di rail, bukan kartu babak).
+  naskah — ep1 **tanpa tulisan/kartu babak di layar**; ep2+ judul
+  babak tampil menempel di selingan fullscreen jeda napas
+  antar-babak/antar-blok bersama quote (koreksi Skipper 2026-12-21
+  14:41 WIB, §Aturan still episode 2+), tetap bukan kartu babak
+  tersendiri. Penanda penonton lain = header rail berisi judul
+  babak (penanda sah di rail).
 - **Blok** = satu arc/gerakan cerita, ±1–5 menit (ep1: 21 blok; ep2:
   24 blok). Blok dibuka selingan fullscreen (aturan still di bawah).
 - **Shot** = satu tampilan peta/still, rata-rata ±10 detik (ep1: 347
@@ -570,7 +573,7 @@ skema engine episode itu, isinya tidak boleh hilang):
 | `still` | `panel` / `selingan` (fullscreen) / `tidak ada`; still war wajib `aksi_cerita` (tembok-jebol, kota-jatuh, pemimpin-tewas-tertangkap, pasukan-kabur, perjanjian-menyerah) — gerak rutin tanpa still |
 | `visual_utama` | Ep2+ hibrida still/keymap: `peta` / `still` — visual dominan shot itu (panel besar/fullscreen still = `still`; peta bekerja/keymap orientasi = `peta`); dipakai diagnosis %layar per mode + peringatan >90 dtk tanpa peta (aturan hibrida di §Aturan still episode 2+) |
 | `tahun_chip` | Tahun yang tampil di layar/rail shot itu ([TAHUN: …], tidak dibaca VO) |
-| `teks_selingan` + `teks_selingan_sumber` | Wajib ep2+ untuk selingan fullscreen pembuka blok (termasuk blok pertama tiap babak): isi tulisan singkat/quote yang diarahkan jadi ringkasan blok sebelumnya + jembatan ke blok berikutnya (aturan jeda napas di §Aturan still episode 2+); sumber/atribusi wajib bila quote |
+| `teks_selingan` + `quote` + `sumber_quote` + `judul_babak` | Wajib ep2+ untuk selingan fullscreen pembuka blok (jeda napas antar-babak/antar-blok, termasuk blok pertama tiap babak): `teks_selingan` = ringkasan blok sebelumnya + jembatan ke blok berikutnya; `judul_babak` = judul babak yang tampil di selingan itu; `quote` = quote terverifikasi yang tampil, `sumber_quote` = sumber/atribusinya (wajib bila quote ada; alias lama `teks_selingan_sumber` tetap diterima gate). Tanpa quote layak: `quote` kosong + alasan tercatat di shot plan. Quote+judul babak inilah pembeda selingan jeda napas dari fullscreen/still lain (Skipper 2026-12-21 14:41 WIB; aturan jeda napas di §Aturan still episode 2+) |
 | `jeda_napas_dtk` | Ep2+ di baris pembuka blok: durasi hening tanpa VO selama selingan jeda napas antarblok; kosong/nol = peringatan preflight (aturan di §Aturan still episode 2+) |
 | `year_dec` | Wajib bila shot flashback/flash-forward atau tahun petanya menyimpang dari snapshot blok: tahun desimal peta shot itu sendiri, tanpa mengarang presisi (titik tengah range bila range); gate `snapshot_pin` |
 
@@ -581,7 +584,7 @@ atas; `year_dec` hidup di data-shot per blok. Untuk ep2+ field pohon
 panel/selingan/tidak-ada, `teks_selingan` pembuka blok, dan field gate
 lainnya **sudah ditegakkan preflight** (ERROR ep2+, ep1 legacy warn;
 uji `tools/test_gate_ep2.py` 33/33) — bukan antrean lagi. Nama kode
-field gate ep2+ — `alasan_jeda_still`, `teks_selingan_sumber`,
+field gate ep2+ — `alasan_jeda_still`, `quote`, `sumber_quote` (alias `teks_selingan_sumber`), `judul_babak`,
 `kontak_selesai_dtk`, `panel_kata_kunci`, `panel_start_dtk`,
 `panel_kata_kunci_dtk`, `aksi_cerita` — definisi dan letaknya
 (shot_plan vs data-shot; `panel_*` sumber tunggal data-shot) satu
@@ -727,9 +730,36 @@ ulang still episode 1.
   sebelum dianggap pas. Shot plan: field `jeda_napas_dtk` di baris
   pembuka blok mencatat durasi heningnya; preflight ep2+
   memperingatkan batas blok tanpa jeda napas (field kosong/nol).
-  Tetap selingan fullscreen yang sudah ada — **bukan kartu babak**,
-  tanpa judul babak di layar. Episode 1 apa adanya, tidak render
-  ulang untuk aturan ini.
+  Tetap selingan fullscreen yang sudah ada — **bukan kartu babak
+  tersendiri**; judul babak yang tampil di selingan ini diatur
+  bullet pembeda di bawah (koreksi 14:41 WIB atas kalimat lama
+  "tanpa judul babak di layar"). Episode 1 apa adanya, tidak
+  render ulang untuk aturan ini.
+- **Pembeda selingan jeda napas: quote + judul babak (aturan baru
+  Skipper 2026-12-21 14:41 WIB, berlaku ep2+):** kata Skipper
+  persis: "Beda full screen antar babak, antar blok dibandingkan
+  dengan full screen atau still lain adalah adanya quote dan judul
+  babak". Penjabaran Kowalski: selingan fullscreen antar-babak dan
+  antar-blok (jeda napas di atas) dibedakan dari fullscreen/still
+  lain oleh adanya **quote terverifikasi + judul babak yang
+  tampil**, menempel di selingan yang sama bersama
+  summary+transisi — bukan kartu babak terpisah. Ini mengoreksi
+  aturan lama "tanpa judul babak di layar" khusus untuk selingan
+  jeda napas ep2+: di antar-babak judul babak yang masuk wajib
+  tampil; antar-blok dalam babak yang sama quote + penanda
+  blok/babak sesuai konteks (judul babak tetap boleh tampil
+  sebagai penanda struktur). Quote tetap wajib sumber terverifikasi
+  + atribusi dan cek masa, tidak dikarang; bila tidak ada quote
+  layak, tampil summary+transisi (+ judul babak) saja dan alasan
+  tanpa quote dicatat di shot plan. Still fullscreen lain (war
+  aksi cerita, shot statis panjang) **tidak** memakai
+  quote+judul babak, supaya penonton membaca bedanya sebagai
+  penanda struktur. Field shot plan: `quote`, `sumber_quote`
+  (alias lama `teks_selingan_sumber` diterima), `judul_babak` di
+  baris pembuka blok; preflight ep2+ memperingatkan selingan jeda
+  napas tanpa quote (tanpa alasan tercatat) atau tanpa
+  `judul_babak`, dan quote tanpa sumber tetap ERROR. Episode 1
+  apa adanya.
 - **Vonis Skipper 2026-12-21 13:40 WIB — panel still kurang banyak:**
   "untuk still, ketika bukan full screen still, menurutku masih kurang
   banyak stillnya". Yang dinilai kurang adalah **panel still** (bukan
@@ -838,9 +868,11 @@ sana. **Episode 1 apa adanya**, tidak render ulang karena bagian ini.
   **summary keadaan peta dunia** (dunia sampai di mana sesudah babak
   sebelumnya) + hening, lalu jembatan masuk blok berikutnya. Ini
   tetap menempel pada selingan pembuka blok yang sudah ada —
-  **bukan kartu babak** dan tanpa judul babak di layar (definisi
-  babak Skipper di §"Pohon produksi" tetap berlaku); isinya masuk
-  `teks_selingan` + `jeda_napas_dtk` blok pertama babak itu.
+  **bukan kartu babak tersendiri**; judul babak tampil di selingan
+  jeda napas itu bersama quote (aturan pembeda Skipper 2026-12-21
+  14:41 WIB, §Aturan still episode 2+); isinya masuk
+  `teks_selingan` + `quote`/`sumber_quote` + `judul_babak` +
+  `jeda_napas_dtk` blok pertama babak itu.
 - **Blok terberat jangan di menit 50+:** blok terpanjang/terpadat
   (paling banyak nama, silsilah, atau rencana) tidak diletakkan di
   sepertiga akhir episode. Kasus episode 1: Blok 20 terpanjang

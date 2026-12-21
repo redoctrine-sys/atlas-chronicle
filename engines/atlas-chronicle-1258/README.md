@@ -45,7 +45,7 @@ python engines/atlas-chronicle-1204/engine-block/tools/build_asset_tree.py \
   --clio <cliopatria> --dest <kosong>
 ```
 
-Field gate ep2 (`teks_selingan`, `teks_selingan_sumber`,
+Field gate ep2 (`teks_selingan`, `quote`, `sumber_quote`/`teks_selingan_sumber`, `judul_babak`, `jeda_napas_dtk`,
 `panel_kata_kunci`, `panel_start_dtk`, `panel_kata_kunci_dtk`,
 `kontak_selesai_dtk`, `aksi_cerita`, `alasan_jeda_still`) didokumentasikan
 satu tempat di skill `atlas-chronicle-engine` §"Field gate episode 2+".

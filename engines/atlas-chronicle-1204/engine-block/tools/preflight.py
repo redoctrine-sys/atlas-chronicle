@@ -36,8 +36,9 @@ still enum, teks_selingan pembuka blok), label periode anakronis di teks shot
 ERROR, subtitle cue >2 baris ERROR. Celah ditutup 2026-12-21 (review Code):
 exception gate ep2+ = ERROR (ep1 warn tercatat), blok tanpa config ERROR,
 plan kosong ERROR, offset_global_dtk hilang ERROR, selingan pembuka blok
-wajib (shot pertama tiap blok still.jenis=selingan + teks_selingan summary+transisi jeda napas, jeda_napas_dtk kosong = warn; quote
-segala bentuk kutip wajib teks_selingan_sumber), jeda still >45 dtk warn /
+wajib (shot pertama tiap blok still.jenis=selingan + teks_selingan summary+transisi jeda napas, jeda_napas_dtk kosong = warn; pembeda
+jeda napas Skipper 2026-12-21 14:41: quote+judul_babak tampil di selingan antar-babak/antar-blok, tanpa quote/judul_babak = warn
+jeda_napas, quote segala bentuk kutip wajib sumber_quote/teks_selingan_sumber), jeda still >45 dtk warn /
 >90 dtk wajib alasan_jeda_still; hibrida still/keymap: >90 dtk tanpa peta
 (visual_utama=still berurutan) = warn diagnosis tanpa_peta, bukan FAIL. Panel kata kunci VO: field panel_* sumber
 tunggal = data-shot (hanya di shot_plan = ERROR ep2+, engine tidak
@@ -563,8 +564,21 @@ def main():
                 if not isinstance(jn, (int, float)) or jn <= 0:
                     allf.append(dict(block=bn, shot=k, gate='jeda_napas', severity='warn',
                                      msg='batas blok %d tanpa jeda napas (jeda_napas_dtk kosong/nol): selingan pembuka wajib hening summary+transisi ep2+' % bn))
-                if any(c in ts for c in QUOTE_CHARS) and not r.get('teks_selingan_sumber'):
-                    sadd('teks_selingan', 'teks_selingan berupa quote (segala bentuk kutip) tanpa teks_selingan_sumber (quote tidak boleh dikarang)')
+                # pembeda jeda napas (Skipper 2026-12-21 14:41): quote + judul babak
+                _quote = (r.get('quote') or '').strip()
+                _sumber = r.get('sumber_quote') or r.get('teks_selingan_sumber')
+                if not (r.get('judul_babak') or '').strip():
+                    allf.append(dict(block=bn, shot=k, gate='jeda_napas', severity='warn',
+                                     msg='selingan jeda napas blok %d tanpa judul_babak: quote+judul babak adalah pembeda fullscreen antar-babak/antar-blok ep2+' % bn))
+                if not _quote and not (r.get('alasan_tanpa_quote') or '').strip():
+                    allf.append(dict(block=bn, shot=k, gate='jeda_napas', severity='warn',
+                                     msg='selingan jeda napas blok %d tanpa quote (dan tanpa alasan_tanpa_quote tercatat): quote terverifikasi adalah pembeda fullscreen antar-babak/antar-blok ep2+' % bn))
+                if (_quote or any(c in ts for c in QUOTE_CHARS)) and not _sumber:
+                    sadd('teks_selingan', 'quote selingan jeda napas (field quote / segala bentuk kutip di teks_selingan) tanpa sumber_quote/teks_selingan_sumber (quote tidak boleh dikarang)')
+            elif jenis == 'selingan' and ((r.get('quote') or '').strip() or (r.get('judul_babak') or '').strip()):
+                # fullscreen lain (war aksi/statis) tidak memakai quote+judul babak
+                allf.append(dict(block=bn or 0, shot=k, gate='jeda_napas', severity='warn',
+                                 msg='selingan fullscreen non-pembuka %s memakai quote/judul_babak: pembeda itu khusus jeda napas antar-babak/antar-blok' % k))
         for b in plan.get('blok', []):
             bn = b.get('blok_nomor')
             if bn and bn not in seen_blok:

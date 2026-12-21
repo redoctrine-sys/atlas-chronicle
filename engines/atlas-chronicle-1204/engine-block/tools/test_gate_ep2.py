@@ -34,6 +34,9 @@ def pembuka(kode='B1-01', teks='Baghdad falls.', **kw):
     """Baris pembuka blok yang sah: selingan + teks_selingan."""
     kw.setdefault('still', dict(jenis='selingan', file='still/%s.jpg' % kode))
     kw.setdefault('teks_selingan', 'Baghdad, 1258')
+    kw.setdefault('quote', 'We came from the east.')
+    kw.setdefault('sumber_quote', 'sumber terverifikasi (fixture)')
+    kw.setdefault('judul_babak', 'BABAK I — 1251-1257')
     kw.setdefault('jeda_napas_dtk', 4.0)
     return baris(kode, teks, **kw)
 
@@ -142,6 +145,23 @@ def main():
     cek('tanpa jeda_napas_dtk = warn jeda_napas, exit 0',
         rc == 0 and 'jeda_napas' in gates(t, 'warn') and not gates(t),
         'rc=%s %s' % (rc, gates(t, 'warn')))
+
+    # 0a2b. pembeda jeda napas (Skipper 14:41): tanpa quote/judul_babak = warn
+    r = pembuka(); del r['quote'], r['judul_babak']
+    rc, t, out = run_preflight([shot_pembuka()], [r])
+    cek('jeda napas tanpa quote+judul_babak = warn jeda_napas, exit 0',
+        rc == 0 and 'jeda_napas' in gates(t, 'warn') and not gates(t),
+        'rc=%s %s' % (rc, gates(t, 'warn')))
+    r = pembuka(quote='', sumber_quote='',
+                alasan_tanpa_quote='tidak ada quote layak (fixture)')
+    rc, t, out = run_preflight([shot_pembuka()], [r])
+    cek('POSITIF tanpa quote beralasan tercatat = tanpa warn jeda_napas',
+        rc == 0 and 'jeda_napas' not in gates(t, 'warn') and not gates(t),
+        'rc=%s %s' % (rc, gates(t, 'warn')))
+    r = pembuka(); del r['sumber_quote']
+    rc, t, out = run_preflight([shot_pembuka()], [r])
+    cek('field quote tanpa sumber_quote = ERROR teks_selingan',
+        rc == 2 and 'teks_selingan' in gates(t), str(gates(t)))
 
     # 0a3. hibrida still/keymap: >90 dtk visual_utama=still = warn tanpa_peta
     rc, t, out = run_preflight(
@@ -336,12 +356,14 @@ def main():
     for q in ('"We came."', '“We came.”', "'We came.'", '‘We came.’',
               '«We came.»'):
         rc, t, out = run_preflight(
-            [shot_pembuka()], [pembuka(teks_selingan=q)])
+            [shot_pembuka()], [pembuka(teks_selingan=q, quote='',
+                                       sumber_quote='')])
         cek('quote %s tanpa sumber = ERROR' % q[:1],
             'teks_selingan' in gates(t), str(gates(t)))
     rc, t, out = run_preflight(
         [shot_pembuka()],
-        [pembuka(teks_selingan='‘We came.’',
+        [pembuka(teks_selingan='‘We came.’', quote='',
+                 sumber_quote='',
                  teks_selingan_sumber='sumber terverifikasi (fixture)')])
     cek('POSITIF quote bersumber exit 0', rc == 0 and not gates(t),
         'rc=%s %s' % (rc, gates(t)))
