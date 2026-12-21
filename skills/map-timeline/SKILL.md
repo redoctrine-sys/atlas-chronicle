@@ -710,11 +710,16 @@ Yang terkunci untuk **region episode 2+**:
   `visual-terkunci-region-20261221.png` sesudah perbaikan ini
   harus ivory pucat yang sama, bukan berwarna.
 
-### Visual region map TERKUNCI FINAL (vonis Skipper 2026-12-21 19:35 WIB)
+### Visual region map TERKUNCI FINAL (vonis Skipper 2026-12-21 19:35 WIB, dikunci lagi 20:00 WIB)
 
 Kata Skipper persis atas visual terkunci region France +
 Konstantinopel: "Oke kunci visual ini untuk region map".
-Visual itu adalah **acuan final region map episode 2+** —
+Sesudah perbaikan gunung layering, tambah kota, font negara,
+dan river route, Skipper 20:00 WIB: "Oke berarti region udah
+aku kunci lagi. Dan juga perbaikan perbaikannya udah dirapikan
+ya?" lalu "Jangan sampai yang basi membingungkan". Visual tiga
+panel France + Konstantinopel + Mesopotamia Baghdad adalah
+**acuan final region map episode 2+** —
 paket utuh berikut tidak diutak-atik lagi tanpa vonis baru
 Skipper, dan render region berikutnya wajib cocok ciri
 dengan acuan ini:
@@ -743,7 +748,10 @@ dengan acuan ini:
   tactical/war/world/episode 1 tidak diubah. Visual region
   terkunci final tetap — panel nomor 2 nyaris sama piksel
   dengan visual final (beda hanya glyph yang terpotong
-  keep-out), acuan gambar final tidak diganti.
+  keep-out), acuan gambar final diganti visual tiga panel
+  terbaru pada penguncian lagi 20:00 WIB; panel dua panel
+  sebelumnya basi/digantikan, jangan tampilkan sebagai
+  terkunci.
 - Hierarki label skala region 0,75x: wilayah renggang sepia
   maks 3, kota penting kastil lingkaran merah penuh + serif
   besar tanpa shield di castle, shield faksi di atas nama
@@ -815,17 +823,31 @@ dengan acuan ini:
   tambahan**. Tanpa konfigurasi jalur lama persis;
   tactical/war/world/episode 1 tidak diubah.
 - Acuan visual terkunci di repo:
-  `review-image/region-ep2-terkunci-20261221/`
-  (`visual-terkunci-region.png` France B1-03 +
-  Konstantinopel B8-03, panel terpisah
-  `france-b1-03-region.png` dan
-  `konstantinopel-b8-03-region.png`), ciri terverifikasi
+  `review-image/region-ep2-terkunci-20261221/` + `README.md`
+  di folder itu (`visual-terkunci-region.png` tiga panel
+  France B1-03 + Konstantinopel B8-03 + Mesopotamia Baghdad
+  1258, panel terpisah `france-b1-03-region.png`,
+  `konstantinopel-b8-03-region.png`, dan
+  `mesopotamia-baghdad-1258-region.png`), ciri terverifikasi
   dari gambar sebelum dicatat: parchment ivory bertekstur,
-  gradasi ungu Champagne/Byzantium, laut light, gunung
-  rapat kecil, kastil merah Paris/Constantinople bersih,
-  shield di atas FRANCE/CHAMPAGNE/BULGARIA/BYZANTINE
-  EMPIRE/RUM, banner Crusaders kecil, sungai "Nama R.",
-  nama laut jelas.
+  gradasi ungu Champagne/Byzantium dan Mesopotamia/Persia,
+  laut light, gunung single rapat kecil layer atas wash,
+  kastil merah Paris/Constantinople/Baghdad bersih, shield
+  di atas nama negara, banner kecil, kota tambahan, sungai
+  utuh "Nama R." termasuk Sakarya/Euphrates/Tigris, nama
+  laut jelas.
+- **Yang basi jangan membingungkan** (Skipper 20:00 WIB):
+  angka dan acuan riwayat di sub-bagian sebelum ini yang
+  digantikan paket final — fill +0,06, banner 0,65x sebagai
+  final, font kota 1,45x/1,30x sebagai final, font negara
+  1,20x nomor 2, shield di castle/samping, laut parchment/
+  cream, gunung bertumpuk/tipis/rapi/di bawah wash, kota
+  hanya penting/cerita, label negara hilang/terpotong, dan
+  sungai per potongan ambang derajat — adalah riwayat vonis,
+  **bukan acuan terkunci**. Daftar basi lengkap di
+  `review-image/region-ep2-terkunci-20261221/README.md`
+  §"Basi — DIGANTIKAN". Bila bertentangan, sub-bagian final
+  ini yang berlaku.
 - **Hanya region yang dikunci final vonis ini.** War,
   tactical, dan world belum dikunci visual ini: war masih
   ditunda ("War map nanti", 18:18), world tidak diubah

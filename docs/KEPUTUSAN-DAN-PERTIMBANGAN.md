@@ -1109,17 +1109,25 @@ sebelum hal-hal itu diperiksa.
   riwayat), merge ke main. Publikasi episode 1 tidak otomatis
   mengizinkan ketiganya.
 
-- **Visual region map TERKUNCI FINAL 2026-12-21 19:35 WIB**
-  atas vonis Skipper ("Oke kunci visual ini untuk region
-  map") atas visual terkunci region France B1-03 +
-  Konstantinopel B8-03 (commit `0254f67` dan kunci-kunci
-  sebelumnya hari itu): gradasi lebar + fill +0,15 + celah
-  varian 3, tekstur B++, gunung single 0,85x outline -20%
-  rapat, laut blue light, hierarki label skala 0,75x,
-  banner 0,52x, kota utama 1,55x, event 1,80x, kota kecil
-  2,10x, shield atas nama negara naik, font kota besar
-  1,67x/kota kecil 1,65x/pasukan 1,30x/laut 1,25x/sungai
-  1,25x, nama sungai "Nama R.". Acuan gambar di repo
-  `review-image/region-ep2-terkunci-20261221/`; rumah aturan
-  map-timeline §"Visual region map TERKUNCI FINAL".
+- **Visual region map TERKUNCI FINAL 2026-12-21 19:35 WIB,
+  dikunci lagi 20:00 WIB** atas vonis Skipper ("Oke kunci
+  visual ini untuk region map", lalu sesudah perbaikan
+  gunung layering/tambah kota/font negara/river route:
+  "Oke berarti region udah aku kunci lagi" dan "Jangan
+  sampai yang basi membingungkan") atas visual tiga panel
+  France B1-03 + Konstantinopel B8-03 + Mesopotamia Baghdad
+  1258: gradasi lebar + fill +0,15 + celah varian 3,
+  tekstur B++, gunung single 0,85x outline -20% rapat
+  layering nomor 2 atas wash, laut blue light, hierarki
+  label skala 0,75x, banner 0,52x, kota utama 1,55x,
+  event 1,80x, kota kecil 2,10x, shield atas nama negara
+  naik, font negara 1,40x, font kota besar 1,67x/kota
+  kecil 1,65x/pasukan 1,30x/laut 1,25x/sungai 1,25x,
+  tambah kota kepadatan nomor 2, sungai utuh >=120 km
+  busur semua wilayah format "Nama R.". Acuan gambar +
+  daftar basi digantikan di repo
+  `review-image/region-ep2-terkunci-20261221/README.md`;
+  rumah aturan map-timeline §"Visual region map TERKUNCI
+  FINAL". Acuan dua panel dan angka riwayat yang
+  bertentangan basi, jangan tampilkan sebagai terkunci.
   War/tactical/world belum dikunci visual ini.

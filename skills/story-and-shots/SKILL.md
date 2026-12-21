@@ -790,8 +790,10 @@ ulang still episode 1.
   outline tebal berpendar, bukan outline mentah; war tidak
   terpengaruh, world tidak diubah), label huruf
   renggang mengikuti wilayah, ikon kota kecil, kompas, laut
-  parchment bukan biru, gunung arsir halus dipertahankan, pohon
-  kecil arsir sepia tanpa isi hijau realistis; wilayah yang
+  pale blue-grey light 242,247,248 (bukan parchment/cream;
+  catatan laut parchment dan pohon arsir sepia lama basi/
+  digantikan), gunung single rapat volume 0,85x outline -20%
+  layer atas wash, region tanpa pohon; wilayah yang
   sedang dibahas ditegaskan sesaat (syarat Kowalski) agar
   terbaca layar kecil. Rumah aturan, acuan contact sheet panel
   B, dan referensi Skipper di map-timeline §"Gaya peta terkunci
@@ -799,18 +801,25 @@ ulang still episode 1.
   adanya.
 - **Visual region map terkunci final (vonis Skipper
   2026-12-21 19:35 WIB, "Oke kunci visual ini untuk region
-  map"):** paket region ep2+ utuh (gradasi lebar + fill
-  +0,15 + celah varian 3, tekstur B++, gunung single 0,85x
-  outline -20% rapat, laut blue light, hierarki label
-  0,75x, banner 0,52x, kota utama 1,55x, event 1,80x, kota
-  kecil 2,10x, shield atas nama negara naik, font kota
-  besar 1,67x/kota kecil 1,65x/pasukan 1,30x/laut
-  1,25x/sungai 1,25x, nama sungai "Nama R.") adalah acuan
-  final; rumah aturan dan acuan gambar
-  `review-image/region-ep2-terkunci-20261221/` di
+  map", dikunci lagi 20:00 WIB sesudah perbaikan):** paket
+  region ep2+ utuh (gradasi lebar + fill +0,15 + celah
+  varian 3, tekstur B++, gunung single 0,85x outline -20%
+  rapat layering nomor 2 atas wash, laut blue light,
+  hierarki label 0,75x, banner 0,52x, kota utama 1,55x,
+  event 1,80x, kota kecil 2,10x, shield atas nama negara
+  naik, font negara 1,40x, font kota besar 1,67x/kota
+  kecil 1,65x/pasukan 1,30x/laut 1,25x/sungai 1,25x,
+  tambah kota kepadatan nomor 2, sungai utuh >=120 km
+  busur semua wilayah format "Nama R.") adalah acuan
+  final tiga panel France + Konstantinopel + Mesopotamia;
+  rumah aturan dan acuan gambar + daftar basi digantikan
+  `review-image/region-ep2-terkunci-20261221/README.md` di
   map-timeline §"Visual region map TERKUNCI FINAL"; skill
-  ini tidak menyalinnya. War/tactical/world belum dikunci
-  visual ini. Episode 1 apa adanya.
+  ini tidak menyalinnya. Angka riwayat yang bertentangan
+  (fill +0,06, banner 0,65x final, shield castle, laut
+  parchment/cream, sungai ambang derajat) basi, jangan
+  tampilkan sebagai terkunci. War/tactical/world belum
+  dikunci visual ini. Episode 1 apa adanya.
 - **Variasi tempat/peristiwa:** still dinilai dari variasi, bukan hanya
   jumlah. Jangan mengulang kota yang sama beruntun (pelajaran Blok 18:
   5 panel Samarkand terasa miskin still walau 10/19 shot berpanel).
