@@ -2,10 +2,14 @@
 "1. A 2. Aku suka A. Tapi logo kastilmu carikan opsi lain 3. B 4. B
 5. C tapi dengan garis garis seperti D 6. A 7. Opsi lain. Aku suka
 saranmu, namun aku takut dia rentan tertutup still"; 18:08 kastil logo
-lingkaran tengah reference warnanya disesuaikan; 18:09 "Untuk laut.
+lingkaran reference warnanya disesuaikan; 18:09 "Untuk laut.
 Tadi aku suka opsi D aja"; 18:09 "Kastil pakai ini aja. Yang merah";
 koreksi 18:11 "Untuk peristiwa. Pakai opsi C ini"; koreksi laut
-18:12 memilih nomor 3 contact sheet laut sejajar ombak).
+18:12 memilih nomor 3 contact sheet laut sejajar ombak; koreksi
+kastil 18:15 menolak lingkaran tengah garis merah berombak
+("Bukan ini") dan mengonfirmasi "Nah" pada panel lingkaran merah
+penuh kastil parchment
+contact-sheet-kastil-lingkaran-20261221-merah-kota.png).
 
 Paket terkunci, aktif hanya lewat style.label_hierarki="terkunci-ep2"
 (template ep2 1258 menyala); tanpa konfigurasi itu jalur ep1 persis
@@ -14,9 +18,10 @@ diubah. Digambar di sumbernya di lapisan label engine, bukan inpaint.
 
 1. Wilayah A: renggang sepia searah sumbu, maks 3/frame region,
    dikurangi tactical, tidak ada di war.
-2. Kota penting A: logo kastil lingkaran tengah MERAH untuk semua
-   kota penting (lingkaran garis merah, kastil merah, ombak biru
-   pucat di bawah) + shield kecil faksi + serif besar.
+2. Kota penting A: logo kastil lingkaran MERAH PENUH untuk semua
+   kota penting (lingkaran merah penuh, kastil parchment tiga
+   menara berpanji emas di dalamnya; koreksi Skipper 18:15)
+   + shield kecil faksi + serif besar.
 3. Kota biasa B: titik merah + italic kecil, hanya kota cerita.
 4. Pasukan B: label kecil warna faksi di bawah banner varian 3.
 5. Laut nomor 3: italic renggang miring pucat sejajar garis
@@ -36,7 +41,6 @@ PAPER = (246, 239, 222)
 SEPIA = (120, 95, 60)
 RED = (168, 52, 38)          # merah kota: kastil lingkaran + titik kota biasa
 GOLD = (201, 162, 39)
-WAVE = (105, 148, 175)       # biru pucat ombak di dalam logo kastil
 SEA = (96, 124, 140)         # label laut renggang miring pucat
 RIVER = (70, 110, 140)       # label sungai italic biru
 
@@ -80,9 +84,10 @@ def _put(layer, lay, cx, cy, angle=0):
 
 
 def draw_kastil_lingkaran_merah(d, cx, cy, r, alpha=255):
-    """Logo kota penting: lingkaran garis merah, kastil merah siluet di
-    paruh atas, tiga garis ombak biru pucat di bawah (lingkaran tengah
-    reference Skipper 18:08, merah tetap semua kota penting 18:09).
+    """Logo kota penting: lingkaran merah PENUH, kastil parchment tiga
+    menara berpanji emas di dalamnya, gerbang/jendela merah (panel
+    acuan contact-sheet-kastil-lingkaran-20261221-merah-kota.png,
+    dikonfirmasi Skipper 18:15 "Nah"; merah tetap semua kota penting).
     Digambar dari kode supersample 4x; mengembalikan kotak glyph."""
     SS = 4
     size = int((r * 2 + 8) * SS)
@@ -92,33 +97,30 @@ def draw_kastil_lingkaran_merah(d, cx, cy, r, alpha=255):
     R = r * SS
     X = lambda u: c + u * R
     Y = lambda v: c + v * R
-    dd.ellipse([c - R, c - R, c + R, c + R], outline=RED + (255,),
-               width=max(2, int(0.085 * R)))
-    base = 0.10
-    for x0, x1, top in ((-0.70, -0.24, -0.24), (-0.24, 0.24, -0.54),
-                        (0.24, 0.70, -0.24)):
-        dd.rectangle([X(x0), Y(top), X(x1), Y(base)], fill=RED + (255,))
+    dd.ellipse([c - R, c - R, c + R, c + R], fill=RED + (255,))
+    # panji: tiang parchment + kain segitiga emas
+    dd.line([X(0), Y(-0.86), X(0), Y(-0.52)], fill=PAPER + (255,),
+            width=max(2, int(0.055 * R)))
+    dd.polygon([(X(0), Y(-0.86)), (X(0.34), Y(-0.76)), (X(0), Y(-0.65))],
+               fill=GOLD + (255,))
+    # badan kastil parchment: dinding penghubung + tiga menara
+    base = 0.62
+    dd.rectangle([X(-0.62), Y(0.02), X(0.62), Y(base)], fill=PAPER + (255,))
+    for x0, x1, top in ((-0.62, -0.30, -0.20), (-0.25, 0.25, -0.56),
+                        (0.30, 0.62, -0.20)):
+        dd.rectangle([X(x0), Y(top), X(x1), Y(base)], fill=PAPER + (255,))
         w = x1 - x0
         for i in range(3):   # crenellation
-            dd.rectangle([X(x0 + i * w / 3 + w * 0.05), Y(top - 0.12),
-                          X(x0 + (i + 1) * w / 3 - w * 0.05), Y(top)],
-                         fill=RED + (255,))
-    dd.pieslice([X(-0.13), Y(-0.16), X(0.13), Y(0.02)], 180, 360,
-                fill=PAPER + (255,))
-    dd.rectangle([X(-0.13), Y(-0.07), X(0.13), Y(base)], fill=PAPER + (255,))
-    for wx in (-0.47, 0.47):
-        dd.rectangle([X(wx - 0.04), Y(-0.12), X(wx + 0.04), Y(0.02)],
-                     fill=PAPER + (255,))
-    for j, yv in enumerate((0.30, 0.50, 0.69)):
-        half = math.sqrt(max(0.0, 1 - yv * yv)) - 0.10
-        pts = []
-        for i in range(91):
-            u = -half + 2 * half * i / 90
-            v = yv + 0.055 * math.sin((u + half) / (2 * half) * math.pi * 3.2
-                                      + j * 0.35)
-            pts.append((X(u), Y(v)))
-        dd.line(pts, fill=WAVE + (255,), width=max(2, int(0.065 * R)),
-                joint="curve")
+            dd.rectangle([X(x0 + i * w / 3 + w * 0.04), Y(top - 0.13),
+                          X(x0 + (i + 1) * w / 3 - w * 0.04), Y(top)],
+                         fill=PAPER + (255,))
+    # celah jendela menara sisi + gerbang lengkung, merah lingkaran
+    for wx in (-0.46, 0.46):
+        dd.rectangle([X(wx - 0.045), Y(0.10), X(wx + 0.045), Y(0.30)],
+                     fill=RED + (255,))
+    dd.pieslice([X(-0.15), Y(0.20), X(0.15), Y(0.50)], 180, 360,
+                fill=RED + (255,))
+    dd.rectangle([X(-0.15), Y(0.35), X(0.15), Y(base)], fill=RED + (255,))
     lay = lay.resize((size // SS, size // SS), Image.LANCZOS)
     if alpha < 255:
         lay.putalpha(lay.getchannel("A").point(lambda v: int(v * alpha / 255)))
@@ -126,7 +128,6 @@ def draw_kastil_lingkaran_merah(d, cx, cy, r, alpha=255):
     d._image.alpha_composite(lay, (int(cx - lay.width / 2),
                                    int(cy - lay.height / 2)))
     return (cx - r - 4, cy - r - 4, cx + r + 4, cy + r + 4)
-
 
 def draw_titik_kota_merah(d, cx, cy, r, alpha=255):
     """Kota biasa/kota cerita B: titik merah berlis kertas."""

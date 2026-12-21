@@ -700,11 +700,13 @@ D 6. A 7. Opsi lain. Aku suka saranmu, namun aku takut dia
 rentan tertutup still". 18:08 WIB mengirim reference logo
 kastil (`~/workspace/user/files/1000066583_7_x02a.jpg`):
 "Kastil logo gunakan yang ada di dalam lingkaran itu. Warnanya
-sesuaikan", dikoreksi "Bukan lingkaran yang ini" lalu "Di
-tengah itu" — lingkaran garis baris ketiga kolom kedua, kastil
-siluet di paruh atas, garis ombak di bawahnya. 18:09 WIB:
-"Untuk laut. Tadi aku suka opsi D aja" dan atas contact sheet
-kastil lingkaran tengah: "Kastil pakai ini aja. Yang merah".
+sesuaikan". 18:09 WIB: "Untuk laut. Tadi aku suka opsi D aja"
+dan "Kastil pakai ini aja. Yang merah". 18:15 WIB koreksi
+kastil: menolak lingkaran tengah garis merah berombak ("Bukan
+ini") dan mengonfirmasi "Nah" pada panel lingkaran merah
+penuh kastil parchment
+(`~/workspace/your_files/contact-sheet-kastil-lingkaran-20261221-merah-kota.png`)
+— itu glyph terkunci, bukan lingkaran garis berombak.
 18:11 WIB koreksi peristiwa atas contact sheet label iterasi2:
 "Untuk peristiwa. Pakai opsi C ini" — label langsung di titik
 dengan keep-out subjek keras, bukan kartus sudut aman. 18:12
@@ -718,9 +720,10 @@ Yang terkunci, satu paket:
    bentangan wilayah, **maksimal 3 per frame region** (wilayah
    aktif didahulukan), dikurangi dan diperkecil di tactical
    (maksimal 2), **tidak ada label wilayah di war**.
-2. **Kota penting A** — logo **kastil lingkaran tengah merah
-   untuk semua kota penting** (lingkaran garis merah, kastil
-   merah, ombak biru pucat di bawahnya; merah tetap, bukan
+2. **Kota penting A** — logo **kastil lingkaran merah penuh
+   untuk semua kota penting** (lingkaran merah penuh, kastil
+   parchment tiga menara berpanji emas di dalamnya, gerbang/
+   jendela merah; koreksi Skipper 18:15, merah tetap bukan
    warna faksi) + shield kecil faksi + label serif besar.
    Kota penting dinyatakan data episode
    (`style.city_priority.penting`, cadangan `rank`).
@@ -758,8 +761,8 @@ itu jalur ep1 persis; konfigurasi + modul masuk hash cache
 shot. Acuan visual:
 `~/workspace/your_files/contact-sheet-variasi-label-20261221.png`,
 `contact-sheet-label-iterasi2-20261221.png` (peristiwa opsi C),
-dan `contact-sheet-kastil-lingkaran-tengah-20261221.png`
-(panel 3 garis merah kota).
+dan `contact-sheet-kastil-lingkaran-20261221-merah-kota.png`
+(panel lingkaran merah penuh kastil parchment, koreksi 18:15).
 
 Hubungan dengan kunci lama: L12 (gaya peta v4 wash cat air) dan
 aturan wash penuh §4 tetap berlaku **episode 1 apa adanya** —
