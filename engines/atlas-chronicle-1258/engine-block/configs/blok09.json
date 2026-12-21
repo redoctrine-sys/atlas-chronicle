@@ -1,0 +1,48 @@
+{
+ "_status": "TEMPLATE SCAFFOLD ep2 2026-12-21 — data Baghdad BELUM terkunci; jangan isi fakta/snapshot/kota/pihak sebelum naskah+shot plan ep2 dikunci. Gate fail sejak lahir (bukan warisan warn ep1).",
+ "block": {
+  "number": 9,
+  "expected_shots": 0,
+  "snapshot_year": null,
+  "tail_s": 1.2
+ },
+ "inputs": {
+  "format": "format/v6.5.json",
+  "shot_plan": "shot_plan.json",
+  "data_shot": "data-shot/blok09.json",
+  "fonts_dir": "peta/fonts",
+  "world_map": "peta/TODO-peta-dunia-ep2.png",
+  "cliopatria": "peta/cliopatria.geojson",
+  "still_dir": "still-blok09",
+  "vo_dir": "vo"
+ },
+ "style": {
+  "short": {},
+  "cities": [],
+  "landscape": {
+   "on": true,
+   "glyphs": "sketch"
+  }
+ },
+ "rail": {
+  "title": "TODO rentang tahun blok",
+  "subtitle": "",
+  "names": []
+ },
+ "legend": {
+  "max_rows": 3
+ },
+ "panel": {
+  "w": 560,
+  "h": 315,
+  "min_w": 440,
+  "step_w": 40
+ },
+ "gates_qa": {
+  "landscape_gate": "fail",
+  "fullscreen_gate": "fail",
+  "subtitle_gate": "fail",
+  "legend_gate": "fail",
+  "still_subject_gate": "fail"
+ }
+}

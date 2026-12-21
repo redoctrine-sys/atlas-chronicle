@@ -1,6 +1,11 @@
 """Assemble the asset tree that block_engine.py reads (`--assets <dest>`), from this repo + the production pack + Cliopatria.
 One command, no manual copying:
     python build_asset_tree.py --pack <paket-1204 dir> --clio <cliopatria.geojson or .zip> --dest <empty dir>
+Episode lain: --episode-dir engines/atlas-chronicle-1258 (default folder ep1,
+perilaku lama persis). Aset bersama (format, font, regional, builder-beku,
+NE coast) boleh jatuh ke folder ep1 bila belum ada di episode itu dan
+dicetak sebagai shared; shot_plan/data-shot/peta dunia TIDAK pernah jatuh
+ke ep1 (data episode sendiri; hilang = MISSING jujur).
 Natural Earth coast files (public domain, 3.3 MB) are tracked in git: peta/ne_110m_land.geojson, peta/regional/ne_10m_land.zip.
 Repo part (copied from the episode folder, tracked in git): format/, shot_plan.json, data-shot/, peta/fonts, peta/regional, peta/<world map>, segmen-01/final-v36/builder-beku.
 Pack part (NOT in git, binary): <pack>/still/<kode>.*  (stills), <pack>/vo/<kode>.wav (voice-over), <pack>/bgm-sfx/ (music + sfx).
@@ -10,14 +15,19 @@ Exit code 0 = every required file present, Cliopatria hash and (Block 1) pack fi
 import argparse, hashlib, io, json, os, shutil, sys, zipfile, glob
 CLIO_SHA256 = 'b099e8dd5efb1e7572b3ad59f5b69e2229fcd1688a46aaaefcb45cd99eb6d8d9'
 ap = argparse.ArgumentParser(); ap.add_argument('--pack', required=True); ap.add_argument('--clio', required=True); ap.add_argument('--dest', required=True)
+ap.add_argument('--episode-dir', default='', help='folder episode (default ep1 atlas-chronicle-1204)')
 ap.add_argument('--block', type=int, default=1); ap.add_argument('--allow-clio-mismatch', action='store_true'); ap.add_argument('--allow-pack-mismatch', action='store_true'); ap.add_argument('--with-prolog', action='store_true', help='also the prolog (block 0): stills P*, VO P*, prolog masks, v4 masks (needed to render the prolog engine and the episode video)')
 a = ap.parse_args()
-ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))   # episode folder (engines/atlas-chronicle-1204)
+EP1_ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))   # engines/atlas-chronicle-1204
+ROOT = os.path.normpath(a.episode_dir) if a.episode_dir else EP1_ROOT   # episode folder
+SHARED = ('format', 'peta/fonts', 'peta/regional', 'peta/ne_110m_land.geojson', 'segmen-01/final-v36/builder-beku')  # aset bersama antar-episode
 dest = a.dest
 if os.path.exists(dest) and os.listdir(dest): sys.exit('dest must be empty: ' + dest)
 os.makedirs(dest, exist_ok=True); missing = []
 def cp(rel):
     s = os.path.join(ROOT, rel); d = os.path.join(dest, rel)
+    if not os.path.exists(s) and rel in SHARED and os.path.exists(os.path.join(EP1_ROOT, rel)):
+        s = os.path.join(EP1_ROOT, rel); print('shared dari ep1:', rel)
     if not os.path.exists(s): missing.append('repo: ' + rel); return
     os.makedirs(os.path.dirname(d), exist_ok=True)
     shutil.copytree(s, d, dirs_exist_ok=True) if os.path.isdir(s) else shutil.copy2(s, d)
@@ -65,7 +75,7 @@ if os.path.isdir(os.path.join(a.pack, 'bgm-sfx')): shutil.copytree(os.path.join(
 else: missing.append('pack: bgm-sfx/')
 # pack integrity: sha256 of every Block 1 still / VO / BGM-SFX file against data/pack_manifest_blok01.json (Block 1 only; other blocks have no manifest yet)
 mf = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data', 'pack_manifest_blok01.json'); diff = []
-if a.block == 1 and os.path.exists(mf):   # P* entries only checked with --with-prolog
+if a.block == 1 and ROOT == EP1_ROOT and os.path.exists(mf):   # P* entries only checked with --with-prolog
     pref = ('B1-',) + (('P',) if a.with_prolog else ())
     M = json.load(open(mf)); sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
     for sub in ('still', 'vo', 'bgm-sfx'):

@@ -1,0 +1,37 @@
+# episode-1258.yaml — kontrak config episode 2 Atlas Chronicle (TEMPLATE)
+# Scaffold 2026-12-21. Data Baghdad BELUM terkunci: naskah masih draft,
+# penguncian menunggu retensi pilot + perintah Skipper. Field TODO jangan
+# diisi fakta sebelum itu. Path relatif terhadap folder ini.
+
+episode:
+  judul: "The World When Baghdad Fell (1251-1264)"   # diputuskan Skipper
+  rentang_tahun: [1251, 1264]
+  naskah: "TODO — draft belum terkunci, jangan tunjuk berkas sebagai terkunci"
+  shot_plan: "shot_plan.json"   # TODO dibuat sesudah naskah dikunci; 24 blok
+  format: "format/v6.5.json"    # TODO salin/taut format bersama saat produksi
+  blok: 24
+
+panel_still:
+  ukuran_px: [560, 315]
+  menyusut_sampai_px: [440, 248]   # 16:9, nilai engine min_w
+  posisi: "dinamis per shot"
+  area_peta_px: [1120, 623]
+  rel_timeline_px: 160
+
+gate:   # ep2+ fail sejak lahir, bukan warisan warn ep1
+  landscape_gate: "fail"
+  fullscreen_gate: "fail"
+  subtitle_gate: "fail"
+
+audio:
+  config: "engine-block/configs/episode_audio_1258.json"   # template
+  loudness_lufs: -16.0
+  toleransi_lufs: 0.5
+  true_peak_maks_dbtp: -1.0
+
+babak: []   # TODO pembagian babak sesudah kerangka/naskah dikunci
+
+data:
+  configs: "engine-block/configs/blok01.json .. blok24.json (template)"
+  gate_data: "engine-block/data/ (kosong; dibuat baru untuk ep2)"
+  data_shot: "data-shot/ (kosong; dibuat baru per blok)"

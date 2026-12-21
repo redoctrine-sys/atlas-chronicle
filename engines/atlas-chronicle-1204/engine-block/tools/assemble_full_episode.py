@@ -1,4 +1,4 @@
-"""Assemble full episode: prolog + blocks 1-21 silent videos + credits card -> ONE video.
+"""Assemble full episode: prolog + blocks (config "blocks"; ep1 1-21, ep2 scaffold 1-24) silent videos + credits card -> ONE video.
 Generalizes assemble_episode.py (prolog + Block 1 only) to all blocks.
 Audio is mixed per segment (VO + SFX + BGM) to keep the ffmpeg filter graph small, then concatenated and loudnormed once (two-pass).
 Segments = config "blocks" (0 = prolog, 1..21 = blokNN) + optional credits card. Review fixes (Code, 2026-12-18):
@@ -13,15 +13,29 @@ Segments = config "blocks" (0 = prolog, 1..21 = blokNN) + optional credits card.
         --credits-video <credits-silent.mp4> --credits-manifest <credits-manifest.json>
         --credits-description <description_credits.txt>
         --config configs/episode_audio_1204_full.json --out <dir>
+Episode: default ep1 (config + nama keluaran ep1, reproduksi tidak berubah).
+--episode 2 memilih scaffold engines/atlas-chronicle-1258/engine-block/configs/
+episode_audio_1258.json + nama keluaran atlas-1258-episode-penuh.mp4;
+--config eksplisit selalu menang; episode lain wajib --config.
 Exit 0 = QA passed (loudness, true peak, A/V duration, no black at junctions)."""
 import argparse, json, os, re, subprocess, sys, wave
 ap = argparse.ArgumentParser()
 ap.add_argument('--assets', required=True); ap.add_argument('--render-dir', required=True)
 ap.add_argument('--out', required=True)
-ap.add_argument('--config', default=os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'configs', 'episode_audio_1204_full.json'))
+ap.add_argument('--episode', type=int, default=1, help='1 = ep1 (default, reproduksi lama); 2 = scaffold 1258; lain wajib --config')
+ap.add_argument('--config', default='', help='config audio episode; kosong = menurut --episode')
 ap.add_argument('--credits-video'); ap.add_argument('--credits-description'); ap.add_argument('--credits-manifest')
 ap.add_argument('--video', choices=['auto', 'reencode'], default='auto', help='auto: stream copy when all segments are compatible; reencode: always crf 17 medium')
 a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
+_HERE = os.path.dirname(os.path.abspath(__file__))
+if not a.config:
+    if a.episode == 1:
+        a.config = os.path.join(_HERE, '..', 'configs', 'episode_audio_1204_full.json')
+    elif a.episode == 2:
+        a.config = os.path.normpath(os.path.join(_HERE, '..', '..', '..', 'atlas-chronicle-1258', 'engine-block', 'configs', 'episode_audio_1258.json'))
+    else:
+        sys.exit('episode %d: wajib --config eksplisit (tidak ada default diam-diam)' % a.episode)
+print('assemble: episode', a.episode, 'config', a.config)
 if a.credits_manifest:
     _g = subprocess.run([sys.executable, '-I', '-X', 'utf8', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'credits.py'),
                          'gate', '--manifest', a.credits_manifest, '--audio', a.config, '--final'] +
@@ -192,7 +206,7 @@ bad = [str(n) for n, g in sigs.items() if g != ref]
 copy = (a.video == 'auto' and not bad)
 print('video: stream copy' if copy else ('video: re-encode (segments with different stream params/SPS: %s)' % (bad or 'forced')))
 vcodec = ['-c:v', 'copy'] if copy else ['-c:v', 'libx264', '-crf', '17', '-preset', 'medium', '-pix_fmt', 'yuv420p', '-r', str(FPS)]
-final = os.path.join(a.out, 'atlas-1204-episode-penuh.mp4')
+final = os.path.join(a.out, C.get('output_name') or ('atlas-1204-episode-penuh.mp4' if a.episode == 1 else 'atlas-%s-episode-penuh.mp4' % (1258 if a.episode == 2 else a.episode)))
 p2 = run(['ffmpeg', '-y', '-f', 'concat', '-safe', '0', '-i', vlist, '-i', mixwav,
           '-filter_complex', '[1:a]%s[a]' % ln, '-map', '0:v', '-map', '[a]'] + vcodec +
          ['-c:a', 'aac', '-b:a', '192k', '-t', '%.3f' % DUR, final])

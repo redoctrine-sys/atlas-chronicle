@@ -1,0 +1,52 @@
+{
+ "_status": "TEMPLATE audio ep2 — BGM/SFX/anchor BELUM dipilih; jangan pakai trek ep1 tanpa keputusan. subtitle_gate fail (ep2+).",
+ "fps": 30,
+ "blocks": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24
+ ],
+ "credits_s": 27,
+ "loudnorm": {
+  "I": -16,
+  "TP": -2,
+  "LRA": 11
+ },
+ "limiter": 0.79,
+ "loop_short_tracks": true,
+ "targets": {
+  "lufs": -16.0,
+  "lufs_tol": 0.5,
+  "tp_max": -1.0,
+  "av_tol_s": 0.05,
+  "subtitle_gate": "fail"
+ },
+ "bgm": [],
+ "sfx": {
+  "dir": "bgm-sfx",
+  "prefix": "1258_sfx_",
+  "block_rules": []
+ }
+}

@@ -148,6 +148,48 @@ def cues_for(text,dur):
         out.append((t,t+d,lines)); t+=d
     CUES_CACHE[text]=out; return out
 
+def draw_teks_selingan(frame, teks, alpha=1.0):
+    """Tulisan singkat/quote selingan pembuka blok (ep2+, Skipper 2026-12-21):
+    teks_selingan dari shot plan (atau data-shot) tampil selama selingan
+    fullscreen, pita bawah area peta di atas caption still + band subtitle,
+    terpusat, Alegreya (map_font) terbaca di 1280. Pita sempit di bawah
+    supaya tidak menutupi subjek utama still. alpha mengikuti fade selingan.
+    Mengembalikan frame (RGB) yang sama, sudah digambari."""
+    teks = (teks or '').strip()
+    if not teks or alpha <= 0.02:
+        return frame
+    from PIL import Image as _Im, ImageDraw as _Dr
+    sc = QC_SCALE
+    max_w = int(MW - 160 * sc)
+    size = int(round(34 * sc))
+    lay = _Im.new('RGBA', frame.size, (0, 0, 0, 0)); d = _Dr.Draw(lay)
+    while size > int(round(20 * sc)):
+        f = map_font(size, True)
+        lines = []
+        for para in teks.split('\n'):
+            cur = ''
+            for w in para.split():
+                if cur and d.textlength(cur + ' ' + w, font=f) > max_w:
+                    lines.append(cur); cur = w
+                else:
+                    cur = (cur + ' ' + w).strip()
+            if cur: lines.append(cur)
+        if len(lines) <= 2 and all(d.textlength(x, font=f) <= max_w for x in lines):
+            break
+        size -= 2
+    f = map_font(size, True)
+    lh = int(round(size * 1.25)); bh = lh * len(lines) + int(round(20 * sc))
+    bw = int(max(d.textlength(x, font=f) for x in lines)) + int(round(48 * sc))
+    x0 = (MW - bw) // 2; y1 = MH - int(round(52 * sc)); y0 = y1 - bh
+    a = int(round(215 * min(max(alpha, 0.0), 1.0)))
+    d.rectangle([x0, y0, x0 + bw, y1], fill=(38, 30, 22, a))
+    y = y0 + int(round(10 * sc))
+    for ln in lines:
+        tw = d.textlength(ln, font=f)
+        d.text(((MW - tw) / 2, y), ln, font=f, fill=(252, 242, 222, int(round(255 * min(max(alpha,0.0),1.0)))))
+        y += lh
+    frame.paste(_Im.alpha_composite(frame.convert('RGBA'), lay).convert('RGB'), (0, 0))
+    return frame
 QC_SCALE=float(os.environ.get('QC_SCALE','1'))  # mode QC resmi: 0.75 = frame 960x540 contact sheet
 W,H,FPS=int(1280*QC_SCALE),int(720*QC_SCALE),30; MW,MH=int(1120*QC_SCALE),int(623*QC_SCALE)
 def smoother(u): u=min(max(u,0),1); return u*u*u*(u*(u*6-15)+10)
@@ -1622,6 +1664,9 @@ for i in _times:
                stroke_width=2,stroke_fill=(40,30,20,255))
         if _base is not None:
             frame=Image.blend(_base,frame,max(0.0,min(1.0,fade))); d=ImageDraw.Draw(frame,'RGBA')
+        if _fs_on:   # teks_selingan pembuka blok (ep2+): plan menang, data-shot cadangan
+            _ts=rows[si].get('teks_selingan') or s.get('teks_selingan')
+            if _ts: frame=draw_teks_selingan(frame,_ts,fade); d=ImageDraw.Draw(frame,'RGBA')
         if fade>0.02:   # gate: a visible mat must carry a visible picture (never an empty box)
             _cx_,_cy_=px+pw//2,py+ph//2-20; _bs=_base if _base is not None else None
             _vis_img=True if _bs is None else (sum(abs(a_-b_) for a_,b_ in zip(frame.getpixel((_cx_,_cy_)),_bs.getpixel((_cx_,_cy_))))>2 or fade<0.1)
@@ -1789,10 +1834,13 @@ def run_gates():
         if not _d_ and not _s_.get('fullscreen'): continue
         _why_=None; _sh_=rows[_si_]['vo']['durasi_dtk']; _st_=float(_s_.get('fullscreen_start') or 0)
         if _si_ not in stills: _why_='selingan fullscreen has no still yet'
+        elif _d_ and (_s_.get('level')=='war' or _s_.get('war')) and _s_.get('aksi_cerita') in ('tembok-jebol','kota-jatuh','pemimpin-tewas-tertangkap','pasukan-kabur','perjanjian-menyerah'):
+            if _d_>3.0+1e-6: _why_=f'selingan war aksi cerita {_d_:g} s > maks 3 s'
+            elif _s_.get('kontak_selesai_dtk') is not None and _st_<float(_s_['kontak_selesai_dtk'])-1e-6: _why_=f"selingan war mulai {_st_:g} sebelum kontak selesai {_s_['kontak_selesai_dtk']:g}"
         elif _d_ and not (3.0-1e-6<=_d_<=4.0+1e-6): _why_=f'selingan {_d_:g} s outside 3-4 s'
         elif _d_ and _st_+_d_>_sh_+0.05: _why_=f'selingan {_st_:g}+{_d_:g} s runs past the shot ({_sh_:.1f} s)'
-        elif _d_ and _st_>0.05 and _sh_<12.0: _why_=f'static selingan in a shot shorter than 12 s ({_sh_:.1f} s)'
-        elif _st_>0.05 and (_s_.get('war') or _s_.get('route') or _s_.get('routes')): _why_='static selingan in a shot with army/route movement'
+        elif _d_ and _st_>0.05 and _sh_<12.0 and not ((_s_.get('level')=='war' or _s_.get('war')) and _s_.get('aksi_cerita')): _why_=f'static selingan in a shot shorter than 12 s ({_sh_:.1f} s)'
+        elif _st_>0.05 and (_s_.get('war') or _s_.get('route') or _s_.get('routes')) and not ((_s_.get('level')=='war' or _s_.get('war')) and _s_.get('aksi_cerita')): _why_='static selingan in a shot with army/route movement'
         if _why_:
             _msg_=f"{_s_.get('kode')}: {_why_}"
             if _fsm=='fail' and 'no still yet' not in _why_: fails.append(_msg_)
