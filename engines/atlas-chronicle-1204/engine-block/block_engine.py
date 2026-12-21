@@ -620,6 +620,8 @@ def _cache_extra():   # engine.py (land mask / sea fix), terrain layer module + 
             b_+=b'PERF1'+open(os.path.join(_d,'mapstyle','perf.py'),'rb').read()
     if CFG.get('style',{}).get('perf_layers'):   # perf tahap 1-3 opt-in (Skipper 2026-12-21): flag + perf.py masuk hash, cache shot lama tidak dipakai untuk jalur baru
         b_+=b'PERFL1'+open(os.path.join(_d,'mapstyle','perf.py'),'rb').read()+json.dumps(CFG['style']['perf_layers'],sort_keys=True,default=str).encode()
+    if CFG.get('style',{}).get('pasukan'):   # ikon pasukan banner ep2+ terkunci (Skipper 2026-12-21 17:47 "Aki suka no 3"): glyph + konfigurasi masuk hash, cache ep1 tidak dipakai
+        b_+=b'BANNER1'+open(os.path.join(_d,'mapstyle','symbols.py'),'rb').read()+open(os.path.join(_d,'mapstyle','war_anim.py'),'rb').read()+json.dumps(CFG['style']['pasukan'],sort_keys=True,default=str).encode()
     if CFG.get('style',{}).get('border_gradasi'):   # border gradasi ep2+ terkunci (Skipper 2026-12-21 "Oke kunci"): konfigurasi gaya masuk hash, cache ep1 tidak dipakai
         b_+=b'GRADASI1'+json.dumps(CFG['style']['border_gradasi'],sort_keys=True,default=str).encode()
     return b_
@@ -735,7 +737,7 @@ for si,s in enumerate(SHOTS):
                 _terr_lbl={_tok(f_['properties'].get('label_en','')) for f_ in json.load(open(_tg,encoding='utf8'))['features'] if s['kode'] in f_['properties'].get('shots',[])}
             _war['labels']=[l_ for l_ in _lb0 if str(l_.get('text','')).strip().lower() not in _pn_ and _tok(l_.get('text','')) not in _terr_lbl]   # war label repeating a pin tag (SEINE) or the terrain layer's own label ('Toulouse road' under 'Road to Toulouse' B19-12, G5) is redundant
             if len(_war['labels'])!=len(_lb0): print('war label duplicates pin tag, dropped:',[l_.get('text') for l_ in _lb0 if l_ not in _war['labels']],flush=True)
-            RR=WV.render_war(_v,clio_dicts_for(shot_year(si),shot_year_dec(si)),_war,seeds=TERR_SEEDS,avoid=_avoid,grey=_grey,inside=_inside)
+            RR=WV.render_war(_v,clio_dicts_for(shot_year(si),shot_year_dec(si)),_war,seeds=TERR_SEEDS,avoid=_avoid,grey=_grey,inside=_inside,pasukan=CFG.get('style',{}).get('pasukan'))   # banner pasukan ep2+ dari konfigurasi gaya; tanpa itu blok ep1 persis, logo power tidak diganti
             if CFG.get('style',{}).get('terrain_layer'):   # M5 terrain layer (roads, bridges, hill/forest labels), applied AFTER RR['finish'] so rivers/relief never paint over its labels; default OFF (style.terrain_layer)
                 def _terrain_fn(L_,_v=_v,_avoid=list(_avoid)+[tuple(b_) for b_ in RR.get('block_boxes',[])],_RR=RR,_s=s,_si=si,_fx=_fx,_kz=_kz):
                     import mapstyle.terrain_layer as _TL
@@ -1157,7 +1159,7 @@ def war_spec(si):
     if shot_level(s_)!='war' or not s_.get('war'): return None
     import mapstyle.war_anim as _WA
     if not _WA.has_anim(s_): return None
-    if si not in WAR_ANIM: WAR_ANIM[si]=_WA.spec(s_['war'])
+    if si not in WAR_ANIM: WAR_ANIM[si]=_WA.spec(s_['war'],pasukan=CFG.get('style',{}).get('pasukan'))
     return WAR_ANIM[si]
 def event_boxes(si, war=True, lt=None, tagged=False):
     """screen-space rects (x0,y0,x1,y1) of everything the shot draws on the map, with the same
@@ -1236,7 +1238,7 @@ def event_boxes(si, war=True, lt=None, tagged=False):
         boxes.append(('route_label',(x, y, x + lab.width, y + lab.height)))
     if war and shot_level(s_) == 'war' and s_.get('war'):
         import mapstyle.war_anim as _WA
-        boxes += [('war_static',b) for b in _WA.static_boxes(s_['war'], lambda lo, la: XY(lo, la))]
+        boxes += [('war_static',b) for b in _WA.static_boxes(s_['war'], lambda lo, la: XY(lo, la), pasukan=CFG.get('style',{}).get('pasukan'))]
     _sp = war_spec(si) if war else None
     if _sp:   # platoons (whole path), war arrows and contact X: a still never covers the troops/contact
         import mapstyle.war_anim as _WA
@@ -1497,7 +1499,7 @@ for i in _times:
         if shot_level(s)=='war' and s.get('war'):   # army animation (Pillow, per frame): blocks with 'path' move, arrows grow, contact X, one side breaks; static war shots skip this
             import mapstyle.war_anim as _WA
             if _WA.has_anim(s):
-                if si not in WAR_ANIM: WAR_ANIM[si]=_WA.spec(s['war'])
+                if si not in WAR_ANIM: WAR_ANIM[si]=_WA.spec(s['war'],pasukan=CFG.get('style',{}).get('pasukan'))
                 _reg=frame.crop((0,0,MW,MH)); frame.paste(_WA.draw(_reg,WAR_ANIM[si],lt,lambda lo,la: ((lambda p:(MW/2+(p[0]-MW/2)*_sc, MH/2+(p[1]-MH/2)*_sc))(screen_xy(lo,la,cam,si)))),(0,0))   # units follow the same slow drift/zoom (_sc) as the map crop; d=ImageDraw.Draw(frame,'RGBA')
         if s.get('route_label'):
             RL=s['route_label']; ex,ey=screen_xy(RL['lon'],RL['lat'],cam,shift)
@@ -1815,7 +1817,7 @@ def run_gates():
         import mapstyle.war_anim as _WA
         _t0=still_in(k) if v.get('war_delay') else 0.0; _t1=max(_t0, _WA.T0+_WA.DUR); _c=cam_at(k,rows[k]['offset_lokal_dtk']+_t0); _dx=v.get('pan_dx',0.0); _mt=PNL['mat']
         PAN_ON[0]=False
-        try: _fp=(_WA.footprint(_sp,lambda lo,la: screen_xy(lo,la,_c,k,settled=True),_t0,_t1) if _sp else [])+_WA.static_boxes(SHOTS[k]['war'],lambda lo,la: screen_xy(lo,la,_c,k,settled=True))
+        try: _fp=(_WA.footprint(_sp,lambda lo,la: screen_xy(lo,la,_c,k,settled=True),_t0,_t1) if _sp else [])+_WA.static_boxes(SHOTS[k]['war'],lambda lo,la: screen_xy(lo,la,_c,k,settled=True),pasukan=CFG.get('style',{}).get('pasukan'))
         finally: PAN_ON[0]=True
         _fp+= [b for _lt in (0.0,0.8,1.6) for b in event_boxes(k,lt=_lt)]   # troops/contact while the camera still moves into the shot, not only settled
         _R=(v['x']-_mt,v['y']-_mt,v['x']+v['w']+_mt,v['y']+v['h']+_mt)

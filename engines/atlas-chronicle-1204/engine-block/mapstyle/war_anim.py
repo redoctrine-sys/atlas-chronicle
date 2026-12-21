@@ -31,7 +31,7 @@ def has_anim(shot):
     w = shot.get('war') or {}
     return any(b.get('path') for b in w.get('blocks', []))
 
-def spec(war):
+def spec(war, pasukan=None):   # pasukan='banner-shield' ep2+ terkunci (Skipper 2026-12-21 17:47 "Aki suka no 3")
     """Platoon list from shot['war'] (absolute lon/lat schema)."""
     side_k = {}; units = []; arrows = {}
     for b in war.get('blocks', []):
@@ -46,7 +46,7 @@ def spec(war):
         if b.get('arrow') and len([a for a in arrows.values() if a['side'] == b['side']]) < 2:
             arrows[len(arrows)] = dict(side=b['side'], path=smooth, fill=fill, edge=edge)
     c = war.get('contact')
-    return dict(units=units, arrows=list(arrows.values()), contact=(c['lon'], c['lat']) if c else None)
+    return dict(units=units, arrows=list(arrows.values()), contact=(c['lon'], c['lat']) if c else None, pasukan=pasukan)
 
 def _sample(P, u):
     seg = np.hypot(*np.diff(P, axis=0).T); c = np.r_[0, np.cumsum(seg)]; d = u * c[-1]
@@ -106,6 +106,17 @@ def draw(frame, sp, lt, to_px):
         if brk > 0 and cx_:
             dv = np.array([pos[0] / S - cx_[0], pos[1] / S - cx_[1]]); dv /= np.hypot(*dv) + 1e-9
         c, s = math.cos(ang), math.sin(ang)
+        if sp.get('pasukan') == 'banner-shield':   # satu banner per unit bergerak; pecah = banner bergeser + memudar
+            try:
+                from symbols import draw_banner, banner_size
+            except ImportError:
+                from mapstyle.symbols import draw_banner, banner_size
+            bx, by, al = pos[0], pos[1] + T / 2, 255
+            if brk > 0 and cx_:
+                off = dv * rng.uniform(34, 96) * S / 2 + rng.normal(0, 16 * S / 2, 2)
+                bx += off[0] * brk; by += off[1] * brk; al = int(255 * (1 - 0.45 * brk))
+            w_, h_ = banner_size(L, S); draw_banner(d, bx, by, u['fill'], w_, h_, alpha=al)
+            continue
         for i in range(u['cols']):
             for j in range(u['rows']):
                 uu = -L / 2 + cw * (i + .5); vv = -T / 2 + ch * (j + .5)
@@ -139,6 +150,10 @@ def footprint(sp, to_px, t_from=None, t_to=None):
         pos, _ = _sample(P, prog); ang = _tangent(P, min(max(prog, 0.0), 0.999)) + math.pi / 2
         w = _ease((prog - 0.8) / 0.2); dA = ((u['rot'] - ang + math.pi / 2) % math.pi) - math.pi / 2
         ang = ang + dA * w if prog > 0 else u['rot']
+        if sp.get('pasukan') == 'banner-shield':   # tapak banner menjulang ke atas dari alas tiang
+            w_ = max(18.0, min(30.0, u['len_km'] * ppk * 0.35)); h_ = w_ * 104.0 / 38.0; base_ = pos[1] + u['thick_km'] * ppk / 2
+            return (pos[0] - 7 * w_ / 38 - 4 - extra, base_ - h_ - 11 * h_ / 104 - 4 - extra,
+                    pos[0] + 3 * w_ / 38 + w_ + 5 * w_ / 38 + 4 + extra, base_ + 5 * h_ / 104 + 4 + extra)
         pts = _poly_sq(pos[0], pos[1], u['len_km'] * ppk, u['thick_km'] * ppk, ang)
         return (min(p[0] for p in pts) - 4 - extra, min(p[1] for p in pts) - 4 - extra, max(p[0] for p in pts) + 4 + extra, max(p[1] for p in pts) + 4 + extra)
     for u in sp['units']:
@@ -162,7 +177,7 @@ def footprint(sp, to_px, t_from=None, t_to=None):
     return out
 
 
-def static_boxes(war, to_px, pad=6):
+def static_boxes(war, to_px, pad=6, pasukan=None):
     """Screen rects of the BAKED platoon blocks (those without 'path', drawn by war_v18 into the map) so a still avoids them too.
     Same geometry as war_v18: absolute schema = lon/lat centre + angle_deg (ring_km > 0: on a ring around the site), old schema = deg on a ring around the site."""
     blocks = [b for b in (war or {}).get('blocks', []) if not b.get('path')]
@@ -183,6 +198,10 @@ def static_boxes(war, to_px, pad=6):
             a = math.radians(b.get('angle_deg', b.get('deg', 0))); r = max(b['ring_km'] * ppk, 36 + T / 2)
             cx, cy = sp_[0] + r * math.cos(a), sp_[1] + r * math.sin(a); rot = a + math.pi / 2
         else: continue
+        if pasukan == 'banner-shield':
+            w_ = max(18.0, min(30.0, L * 0.35)); h_ = w_ * 104.0 / 38.0; base_ = cy + T / 2
+            out.append((cx - 7 * w_ / 38 - pad, base_ - h_ - 11 * h_ / 104 - pad,
+                        cx + 3 * w_ / 38 + w_ + 5 * w_ / 38 + pad, base_ + 5 * h_ / 104 + pad)); continue
         pts = _poly_sq(cx, cy, L, T, rot)
         out.append((min(p[0] for p in pts) - pad, min(p[1] for p in pts) - pad, max(p[0] for p in pts) + pad, max(p[1] for p in pts) + pad))
     return out

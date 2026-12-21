@@ -19,7 +19,7 @@ shot['war'] schema (lengths in km, angles in degrees, 0 = east, clockwise on scr
 import math, json, os
 from info import *
 from sym16 import *
-from symbols import house, church, hachure, tuft, rot_rect, draw_block
+from symbols import house, church, hachure, tuft, rot_rect, draw_block, draw_banner, banner_size
 from kit import castle_icon, tower_icon, render_base, to_rgba, shadow_pass, mean_lab
 
 _CAL = None
@@ -28,7 +28,7 @@ def _calib():
     if _CAL is None: _CAL = json.load(open(os.path.join(HERE, 'calib_war.json')))
     return _CAL
 
-def render_war(v, clio, war, seeds=None, avoid=(), grey=(), inside=None):
+def render_war(v, clio, war, seeds=None, avoid=(), grey=(), inside=None, pasukan=None):   # pasukan='banner-shield' ep2+ terkunci: glyph blok pasukan jadi banner varian 3 di sumbernya
     CAL = _calib(); F = lambda t: t * S
     P = lambda lo, la: tuple(float(a) for a in v.proj(lo, la))
     kmpx = 1000.0 / v.mpp                                   # working px per km
@@ -75,7 +75,12 @@ def render_war(v, clio, war, seeds=None, avoid=(), grey=(), inside=None):
     keep = np.zeros((H, W), np.uint8)
     def keep_poly(pts): cv2.fillPoly(keep, [np.array(pts, np.int32)], 1)
     def keep_rect(b, m=0): keep_poly([(b[0] - m, b[1] - m), (b[2] + m, b[1] - m), (b[2] + m, b[3] + m), (b[0] - m, b[3] + m)])
-    for b in blocks: keep_poly(rot_rect(b[0], b[1], b[2] + F(10), b[3] + F(10), b[4]))
+    def banner_box(b):   # kotak banner varian 3: alas tiang di tepi bawah tapak blok, kain menjulang ke atas
+        w_, h_ = banner_size(b[2], S); base_ = b[1] + b[3] / 2
+        return (b[0] - 7 * w_ / 38, base_ - h_ - 11 * h_ / 104, b[0] + 3 * w_ / 38 + w_ + 5 * w_ / 38, base_ + 5 * h_ / 104)
+    for b in blocks:
+        if pasukan == 'banner-shield' and not b[10]: keep_rect(banner_box(b), F(5))
+        else: keep_poly(rot_rect(b[0], b[1], b[2] + F(10), b[3] + F(10), b[4]))
     if site: keep_poly([(gx + F(74) * math.cos(t), gy + F(74) * math.sin(t) - F(8)) for t in np.linspace(0, 6.283, 24)])
     for z in avoid: keep_rect(z, F(4))
     labels = []
@@ -83,7 +88,8 @@ def render_war(v, clio, war, seeds=None, avoid=(), grey=(), inside=None):
         f = font(sz * S, bold=bold); lines = t.split('\n'); w_ = max(text_w(f, l, tr * S) for l in lines); h_ = sz * S * 1.12 * len(lines)
         return (x - w_ / 2, y - h_ / 2, x + w_ / 2, y + h_ / 2)
     dropped = []; placed_b = []; leaders = []
-    block_boxes = [(min(p[0] for p in rot_rect(b[0], b[1], b[2], b[3], b[4])), min(p[1] for p in rot_rect(b[0], b[1], b[2], b[3], b[4])), max(p[0] for p in rot_rect(b[0], b[1], b[2], b[3], b[4])), max(p[1] for p in rot_rect(b[0], b[1], b[2], b[3], b[4]))) for b in blocks]
+    block_boxes = [banner_box(b) if pasukan == 'banner-shield' and not b[10] else
+                   (min(p[0] for p in rot_rect(b[0], b[1], b[2], b[3], b[4])), min(p[1] for p in rot_rect(b[0], b[1], b[2], b[3], b[4])), max(p[0] for p in rot_rect(b[0], b[1], b[2], b[3], b[4])), max(p[1] for p in rot_rect(b[0], b[1], b[2], b[3], b[4]))) for b in blocks]
     if site: block_boxes.append((gx - F(36), gy - F(36), gx + F(36), gy + F(36)))
     for lb in war.get('labels', []):
         x, y = (P(lb['lon'], lb['lat']) if 'lon' in lb else (gx, gy)); x += lb.get('dx_km', 0) * kmpx; y += lb.get('dy_km', 0) * kmpx
@@ -203,8 +209,12 @@ def render_war(v, clio, war, seeds=None, avoid=(), grey=(), inside=None):
         dashed(d, np.stack([ax_ + r * np.cos(ang), ay_ + r * np.sin(ang)], 1), a.get('dash', 12) * S, a.get('gap', 7) * S, edge + (255,), int(a.get('w', 3) * S))
     for ax_, ay_, lx_, ly_, bb in leaders:   # leader: anchor dot + thin line to the nearest edge of the moved label
         ex_, ey_ = min(max(ax_, bb[0]), bb[2]), min(max(ay_, bb[1]), bb[3]); d.line([(ax_, ay_), (ex_, ey_)], fill=(70, 60, 50, 230), width=max(1, int(1.3 * S))); d.ellipse([ax_ - F(2.5), ay_ - F(2.5), ax_ + F(2.5), ay_ + F(2.5)], fill=(70, 60, 50, 255))
-    for b in blocks:
-        if not b[10]: draw_block(d, b[0], b[1], b[2], b[3], b[4], b[5] + (255,), b[6] + (255,), b[7], b[8], S)
+    if pasukan == 'banner-shield':   # ep2+: satu banner per blok pasukan, belakang dulu; logo power digambar engine seperti biasa
+        for b in sorted((b for b in blocks if not b[10]), key=lambda b: b[1] + b[3] / 2):
+            w_, h_ = banner_size(b[2], S); draw_banner(d, b[0], b[1] + b[3] / 2, b[5], w_, h_)
+    else:
+        for b in blocks:
+            if not b[10]: draw_block(d, b[0], b[1], b[2], b[3], b[4], b[5] + (255,), b[6] + (255,), b[7], b[8], S)
     if site: castle_icon(d, gx, gy, F(30), MAROON, big=True)
     lay = shadow_pass(lay, blur=3, off=(3, 4), alpha=70)
     ter.alpha_composite(lay)

@@ -19,6 +19,7 @@
  "style": {
   "short": {},
   "cities": [],
+  "pasukan": "banner-shield",
   "landscape": {
    "on": true,
    "glyphs": "sketch",

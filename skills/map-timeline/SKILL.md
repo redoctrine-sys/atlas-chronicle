@@ -530,6 +530,10 @@ Gaya terkunci episode 2+:
   olive pudar** — terkunci vonis Skipper 17:35 WIB (sub-bagian
   "Pohon war TERKUNCI" di bawah); pohon arsir sepia dan hijau
   realistis tidak dipakai episode 2+.
+- **Ikon pasukan banner tegak + shield kecil di kain** —
+  terkunci vonis Skipper 17:47 WIB (sub-bagian "Ikon pasukan
+  banner TERKUNCI" di bawah); blok kotak pasukan tidak dipakai
+  episode 2+, **power tetap logo sekarang**.
 - Aturan lanskap per mode yang sudah terkunci tetap berlaku di
   dalam gaya ini (tactical gunung saja; war pohon+gunung; region
   tanpa pohon) — gaya B mengubah cara menggambarnya, bukan
@@ -638,6 +642,47 @@ Yang terkunci:
   `~/workspace/your_files/contact-sheet-pohon-war-20261221.png`
   (panel 4) dan `contact-sheet-pohon4-warna-20261221.png`
   (panel 2 olive pudar), shot war asli B8-06.
+
+### Ikon pasukan banner TERKUNCI (vonis Skipper 2026-12-21 sore)
+
+Kata Skipper persis: 17:45 WIB sambil mengirim reference peta
+Tiongkok (`~/workspace/user/files/1000066378_6_xbsq.jpg`, banner
+merah vertikal): "Oke. Aku ingin merubah icon pasukan dengan
+power. Power tetap logo sekarang. Pasukan ingin kuganti pakai
+banner seperti banner merah ini bentuknya". 17:47 WIB atas
+contact sheet pasukan banner memilih varian 3: "Aki suka no 3".
+
+Yang terkunci:
+
+- Ikon pasukan episode 2+ = **banner tegak bentuk banner merah
+  reference**: tiang, palang atas, finial emas, kain vertikal
+  menjuntai takik ekor burung **warna faksi**, lipatan kain,
+  lis emas atas, dan **shield kecil kertas berlis emas di
+  kain** (varian 3; bukan banner polos varian 2, bukan standar
+  lebar berumbai varian 4 yang mulai menutupi titik kontak).
+- **Power tetap logo sekarang** — shield/logo negara di ibu
+  kota dan pasukan beraksi perang tidak diganti banner ini;
+  banner menggantikan glyph blok kotak pasukan saja.
+- Satu banner per blok/unit pasukan, alas tiang di tapak blok,
+  kain sempit menjulang ke atas supaya tidak menutupi pasukan,
+  panah, dan titik kontak; unit bergerak bannernya ikut
+  bergerak, pecah sesudah kontak banner bergeser dan memudar.
+  Tapak banner (kotak menjulang ke atas) yang dipakai gate
+  still/landscape, bukan tapak blok lama.
+- Berlaku glyph pasukan **war** (blok terpanggang dan unit
+  animasi) dan blok pasukan tactical bila digambar jalur yang
+  sama. Region pasukan **tidak selalu ada** — hanya bila cerita
+  pergerakan pasukan; panah rute region/tactical tetap panah.
+  World dan episode 1 tidak berubah.
+- Engine: konfigurasi gaya episode
+  `style.pasukan: "banner-shield"` (template ep2 1258 + 24
+  config blok menyala), glyph `draw_banner` di
+  `mapstyle/symbols.py`, dipakai `war_v18.render_war` dan
+  `war_anim` (spec/draw/footprint/static_boxes) lewat
+  `block_engine.py`; tanpa konfigurasi itu blok ep1 persis;
+  konfigurasi + glyph masuk hash cache shot. Acuan visual:
+  `~/workspace/your_files/contact-sheet-pasukan-banner-20261221.png`
+  (panel 3 banner + lambang), shot war asli B8-06.
 
 Hubungan dengan kunci lama: L12 (gaya peta v4 wash cat air) dan
 aturan wash penuh §4 tetap berlaku **episode 1 apa adanya** —

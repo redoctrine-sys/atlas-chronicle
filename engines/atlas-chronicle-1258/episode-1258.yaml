@@ -12,6 +12,7 @@ episode:
   blok: 24
 
 style:   # gaya episode 2+ terkunci; rumah aturan map-timeline
+  pasukan: "banner-shield"   # vonis Skipper 2026-12-21 17:47 WIB "Aki suka no 3": banner tegak + shield kecil di kain, power tetap logo sekarang
   border_gradasi:   # vonis Skipper 2026-12-21 17:15 WIB "Oke kunci"
     on: true
     lebar_px: 16        # gradasi lebar, skala uji; 1080p proporsional

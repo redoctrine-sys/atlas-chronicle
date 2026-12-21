@@ -19,6 +19,51 @@ def draw_block(d, cx, cy, length, thick, ang, fill, edge, cols, rows, S, rank=No
             d.polygon(pts, fill=fill, outline=edge)
     return rot_rect(cx, cy, length, thick, ang)
 
+# Ikon pasukan ep2+ TERKUNCI (Skipper 2026-12-21 17:45 "Pasukan ingin kuganti
+# pakai banner seperti banner merah ini bentuknya", 17:47 "Aki suka no 3"):
+# banner tegak bentuk banner merah reference + shield kecil di kain.
+# Power/logo negara tidak diganti glyph ini. Tanpa style.pasukan jalur ep1 persis.
+BANNER_GOLD = (201, 162, 39); BANNER_PAPER = (246, 239, 222)
+
+def draw_banner(d, x, y, col, w, h, alpha=255):
+    """Banner varian 3: tiang, palang atas, finial emas, kain vertikal warna
+    faksi takik ekor burung, shield kecil kertas berlis emas di kain.
+    (x, y) = alas tiang; w/h px kanvas gambar (acuan uji w=38 h=104 skala 2x).
+    Mengembalikan kotak (x0, y0, x1, y1) yang ditempati banner."""
+    col = tuple(col[:3]); sx, sy = w / 38.0, h / 104.0
+    a = lambda v: int(v * alpha / 255)
+    d.ellipse([x - w * 0.45, y - 3 * sy, x + w * 1.15, y + 5 * sy], fill=(60, 45, 30, a(70)))
+    top = y - h
+    cloth = [(x + 3 * sx, top + 6 * sy), (x + 3 * sx + w, top + 6 * sy),
+             (x + 3 * sx + w - 3 * sx, top + h * 0.55), (x + 3 * sx + w, top + h - 8 * sy),
+             (x + 3 * sx + w / 2, top + h - 18 * sy), (x + 3 * sx, top + h - 8 * sy)]
+    d.polygon(cloth, fill=col + (alpha,), outline=(40, 30, 20, alpha))
+    dark = tuple(max(0, c - 42) for c in col); lite = tuple(min(255, c + 34) for c in col)
+    for t, c in ((0.3, dark), (0.62, lite)):   # lipatan kain vertikal
+        fx = x + 3 * sx + w * t
+        d.line([fx, top + 9 * sy, fx - 2 * sx, top + h - 16 * sy], fill=c + (a(200),), width=max(1, round(3 * sx)))
+    d.line([x + 3 * sx, top + 6 * sy, x + 3 * sx + w, top + 6 * sy], fill=BANNER_GOLD + (alpha,), width=max(1, round(3 * sx)))
+    cx, cy, sw, shh = x + 3 * sx + w / 2, top + h * 0.42, w * 0.52, h * 0.34   # shield kecil di kain
+    shield = [(cx - sw / 2, cy - shh / 2), (cx + sw / 2, cy - shh / 2),
+              (cx + sw / 2, cy + shh * 0.12), (cx, cy + shh / 2), (cx - sw / 2, cy + shh * 0.12)]
+    d.polygon(shield, fill=BANNER_PAPER + (alpha,), outline=BANNER_GOLD + (alpha,))
+    d.line([cx, cy - shh / 2 + 4 * sy, cx, cy + shh / 2 - 6 * sy], fill=col + (alpha,), width=max(1, round(4 * sx)))
+    d.line([cx - sw / 2 + 4 * sx, cy - shh * 0.12, cx + sw / 2 - 4 * sx, cy - shh * 0.12],
+           fill=col + (alpha,), width=max(1, round(4 * sx)))
+    d.line([x, y, x, top], fill=(52, 40, 28, alpha), width=max(1, round(5 * sx)))   # tiang
+    d.line([x - 7 * sx, top + 5 * sy, x + 3 * sx + w + 5 * sx, top + 5 * sy],
+           fill=(52, 40, 28, alpha), width=max(1, round(4 * sx)))                  # palang atas
+    d.ellipse([x - 5 * sx, top - 11 * sy, x + 5 * sx, top - 1 * sy],
+              fill=BANNER_GOLD + (alpha,), outline=(40, 30, 20, alpha))            # finial emas
+    d.ellipse([x - 6 * sx, y - 3 * sy, x + 6 * sx, y + 3 * sy], fill=(90, 74, 52, alpha))
+    return (x - 7 * sx, top - 11 * sy, x + 3 * sx + w + 5 * sx, y + 5 * sy)
+
+def banner_size(length_px, unit_px):
+    """Ukuran banner dari panjang blok pasukan: kain sempit supaya tidak
+    menutupi titik kontak (alasan varian 3 dipilih atas standar lebar)."""
+    w = max(18 * unit_px, min(30 * unit_px, length_px * 0.35))
+    return w, w * 104.0 / 38.0
+
 def tree(d, x, y, r, S):
     d.ellipse([x - r * .9, y + r * .55, x + r * 1.1, y + r * 1.05], fill=(40, 40, 30, 60))
     d.rectangle([x - r * .12, y + r * .3, x + r * .12, y + r * .9], fill=(86, 64, 44, 255))
