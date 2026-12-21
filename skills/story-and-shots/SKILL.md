@@ -7,30 +7,11 @@ description: "Plan video like a production: beats, shot lists, storyboards, revi
 
 > Rumah kanonik: repo atlas-chronicle `skills/story-and-shots` (gabungan dua arah repo+custom, 2026-12-21: kredit/monetisasi/cek-masa repo + audit arc/durasi/diagnosis custom + aturan still ep2).
 
-> **SUPERSEDED 2026-12-21 (pembersihan sampah skill, vonis Skipper):**
-> doktrin seleksi lama di bawah — target durasi, bobot D×I×V, kuota arc/
-> persen VO kaku, benang Mongol/Konstantinopel sebagai doktrin, fullscreen
-> 12 adegan besar, panel bawah-kiri, wash 0,16/0,38 — TIDAK berlaku untuk
-> Atlas. Yang berlaku: audit kelengkapan arc wilayah-per-wilayah,
-> signifikansi+ironi terang+hidup orang biasa, durasi mengikuti cerita,
-> diagnosis bukan gerbang (story-and-shots), selingan 3–4 dtk, panel
-> 560×315 dinamis, wash 0,20/0,55 hanya wilayah dibahas menyala penuh.
-> Shield hanya negara di ibu kota atau pasukan beraksi perang.
-> Label wilayah memakai nama zaman shot (mis. IBERIA, LANGUEDOC,
-> PATRIMONY OF ST PETER, DELHI SULTANATE), bukan nama modern.
-
 > Keputusan & pertimbangan produksi (alasan di balik aturan, vonis Skipper, reproduksi render): `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md`. Serah terima: `docs/CHECKLIST-SERAH-TERIMA.md`. Paket per episode (wajib ada/perlu dicari/dibuat baru): `docs/CHECKLIST-DOKUMEN-PAKET.md`.
 
-v1.1.5 (2026-12-15, sisa review Duet 132362e): panel still kanonik **560×315 posisi dinamis per shot** (keputusan Skipper 2026-12-20, menggantikan bawah-kiri/830×467 lama); catatan ukuran lama di bawah bertanda digantikan.
-
-v1.1.4 (2026-12-15, review Duet e5d2897 + aturan v4): prioritas keputusan Skipper 15 Des > matriks map-timeline L33(0) > teks lama. Region/taktis tanpa blok pasukan, shield dua opsi negara-ibu-kota/pasukan-mengikuti (tokoh tanpa aksi tidak sah); blok hanya battle; panah boleh region/taktis/pertempuran maks 2/pihak di battle, dilarang world/prolog; rel penuh; arsir hanya sengketa, vasal sewarna tuan redup; panel kanonik 830×467 [DIGANTIKAN v1.1.5: 560×315 posisi dinamis per shot]; label pin 14,625 px, label AI minimal 14 px tampak; detik = kata ÷ 2,4 sebelum VO ada; trigger taktis/perang ≥2 baris berurutan; gerakan level termasuk pan. Ambang [T] ikut map-timeline v0.3.47.
-
-v1.1.3 [DIGANTIKAN v1.1.4] (2026-12-15, aturan visual per blok Duet v3 disaring keputusan Skipper): **KEPUTUSAN SKIPPER MENANG (2026-12-15):** atas semua saran Duet/Opus/skill lama. Panah serangan/rute jalur asli **boleh region, taktis, pertempuran; dilarang world map/prolog**. Prolog tanpa bendera/perisai/panah. Rel timeline **penuh** selama arc (tidak menyusut jadi tahun pojok). Label tempat **14,625 px @1280** di samping pin (vonis mata Skipper mengalahkan standar ponsel ±20 px). Arsir **hanya tanah sengketa** (Normandia ya, Khwarezm tidak); vasal wash warna sama tuan opacity rendah; warna label = wash wilayah (THE CATHARS kuning). Blok region/taktis wajib **region map terkunci basis-v4**, semua wilayah berwarna. **Blok pasukan hanya di battle** (3–8 blok/pihak sebanding angka bersumber, 1 blok=1 kompi); region/taktis tanpa blok peleton, gerak ditunjukkan panah + cincin/X. Satu label aktif, tetangga redup; satu perubahan yang bisa disebut namanya per shot peta.
 Tiap baris VO ditandai MANUSIA/MASSAL/WILAYAH/TITIK/GERAK/TEMPUR/GLOBAL/ANGKA/KEMBALI/NAPAS, lalu diputuskan berurutan level peta → still/fullscreen → animasi → legenda → keterangan, dengan trigger map-timeline kini (panel 560×315 dinamis terikat kata kunci VO ep2+, fullscreen hanya selingan 3–4 dtk antarblok/shot statis ≥12 dtk + war beraksi maks 3 dtk ep2+, taktis ≥2 baris berurutan, battle ≥2 baris berurutan+kontak+manuver bersumber). Ledger anti-template tetap.
 
-v1.1.2 (2026-12-15, diadaptasi dari GeoStory Studio Pack v2.2, ditulis ulang; paket tanpa lisensi, tidak ada kode/teks/aset yang disalin; berlaku episode berikutnya, pilot 1204 tidak diubah): **ledger anti-template per beat** — tiap shot dicatat dalam ledger berisi waktu | kata pemicu VO | kejadian fisik di layar | kamera | highlight | sfx. Dua shot bertetangga tidak boleh sama persis dalam tiga hal sekaligus: kamera, transisi, dan komposisi. **Gate gagal:** pasangan shot tetangga identik kamera + transisi + komposisi = shot plan gagal, ubah salah satu sebelum render. Tempo "kejadian visual baru tiap ±2 detik" dari sumbernya sengaja TIDAK diambil karena bertabrakan aturan zoom tenang kita.
-
-v1.1.1 (2026-12-14, review Opus 02:50 §9): level 3–4 = taktis/pertempuran ±60–100 km; pertempuran border putus-putus wajib, hanya wash dilarang; kontrak `mt` mewajibkan level zoom + kanvas + alasan + lint; token panji lama diganti shield dua opsi region/taktis dan blok battle; wash dibatasi cakupannya per level; leader line hanya label polity dunia. Versi mulai dicatat di judul pada v1.1.0 (2026-12-14, catatan Skipper pilot 1204): ditambah aturan shot plan Atlas Chronicles — shot plan per baris, 4 level zoom per event, simbol regional shield dua opsi (blok hanya battle), pertempuran tanpa wash (blok volume datar, perisai leader, X kontak tanpa border putih), panah regional berkepala menyambung, label tanpa garis penunjuk, tirai babak, dan still hanya tokoh bernama wajahnya disembunyikan, figuran anonim boleh berwajah. Sebelumnya skill ini belum bernomor versi.
+Riwayat versi: `references/riwayat.md` (arsip, bukan aturan).
 
 A single good prompt makes a good clip. A good video needs something else:
 structure. AI generators make shots; they don't make sequences. The sequence
@@ -73,7 +54,7 @@ Worked example: `references/contoh-st-helens.md`.
 
 ### Documentary mode for map-timeline ("World When") — MENGIKAT (rev. 2026-12-10)
 
-Bila produksi memakai skill `map-timeline`, angka tampilan, layout, gerak, kamera, rel, panel, dan aturan gambar **tidak diduplikasi di sini**. Sumbernya `map-timeline` §0/§4/§5 + aturan hidup ex-`map-collage-events` yang diangkat di akhir skill ini (K1–K18 arsip di `docs/arsip/map-collage-events/`, tidak berlaku sebagai pemilik) + `format/v<versi>.json` episode (urutan kebenaran map-timeline §2). Ringkasan lama di bagian ini DICABUT 2026-12-10 karena menyimpang dari sumbernya: panel CK 830×467 dengan teks = baris narasi [DIGANTIKAN 2026-12-15: still 560×315 posisi dinamis per shot keputusan Skipper; teks panel = kartu fakta, bukan baris narasi]; rel 224 px + strip warna wilayah + masker gradien; `rel.warna_wilayah W1–W7`; "kilasan/panel berpindah belum diputuskan"; "isi teks panel menunggu Skipper"; larangan wajah untuk semua tokoh nyata. Yang tetap milik skill ini:
+Bila produksi memakai skill `map-timeline`, angka tampilan, layout, gerak, kamera, rel, panel, dan aturan gambar **tidak diduplikasi di sini**. Sumbernya `map-timeline` §0/§4/§5 + aturan hidup ex-`map-collage-events` yang diangkat di akhir skill ini (K1–K18 arsip di `docs/arsip/map-collage-events/`, tidak berlaku sebagai pemilik) + `format/v<versi>.json` episode (urutan kebenaran map-timeline §2). Still 560×315 posisi dinamis per shot (keputusan Skipper); teks panel = kartu fakta, bukan baris narasi; rel 160 px; `rel.warna_wilayah W1–W7`; "kilasan/panel berpindah belum diputuskan"; "isi teks panel menunggu Skipper"; larangan wajah untuk semua tokoh nyata. Yang tetap milik skill ini:
 
 - **Urutan masuk.** Shot plan map-timeline dibangun SESUDAH G-VO. Durasi dan `onset_s` per baris dibaca dari `vo-manifest.json` (produksi-vo §12), bukan dari `Est. dtk` naskah. Masukan wajib: naskah TERKUNCI, manifest lolos G-VO, direktori event G0, `peta-keluarga.json`, `teks-panel.json`, dan format episode.
 - **Pembangun plan.** Plan ditulis skrip pembangun dari data, tidak diketik tangan, dan tidak dikoreksi di builder render (map-timeline §2 "Builder hanya membaca plan", S9). Pilot: `build_shot_plan_v3.3.py` + `terapkan-v3.4.3.py` di folder proyek. BELUM masuk skill (redoctrine-video §11).
@@ -101,7 +82,7 @@ Bila produksi memakai skill `map-timeline`, angka tampilan, layout, gerak, kamer
 - **Wash lampau (kanvas dunia):** k=0,45 tetap (jangan naik ke 0,55 — wilayah tak dibahas ikut bersaing). Batas bersamaan **2 aktif + 2 lampau**; pengecualian beat negara penerus majemuk (mis. V100 empat negara) dan saat itu semua wash lampau dipadamkan. Wash lampau **padam di pergantian jendela**, bukan di potongan segmen — jangan meneruskan semua warna sepanjang episode, dan jangan menghilangkan wash di batas segmen tanpa alasan narasi.
 - **Mask dipilih menurut perubahan wilayah**, bukan kelengkapan katalog: wilayah yang berubah/subjek jendela wajib mask+warna+label (poligon Cliopatria snapshot tahun itu); wilayah latar cukup label+border. Wilayah aktif wajib terlihat kamera — panel tidak boleh menutupi sebagian besar wash aktif.
 
-**Atlas Chronicles — shot plan per baris, zoom, simbol regional, tirai babak (catatan Skipper pilot 1204, 2026-12-14).** Plan melayani konsep script-forge §5.3: kondisi dunia pada potongan linimasa, family utuh siapa–kenapa–efek dengan ironi terang, tersusun blok per babak tahun (pilot: 21 blok, 4 babak) — peristiwa judul penanda waktu, bukan pusat yang semua shot mengorbit padanya. Struktur babak/blok dari peta beat naskah dicatat apa adanya di plan (`rentang_bab` per babak, blok per family); plan tidak menyusun ulang family menjadi potongan pendek.
+**Atlas Chronicles — shot plan per baris, zoom, simbol regional (catatan Skipper pilot 1204, 2026-12-14).** Plan melayani konsep script-forge §5.3: kondisi dunia pada potongan linimasa, family utuh siapa–kenapa–efek dengan ironi terang, tersusun blok per babak tahun (pilot: 21 blok, 4 babak) — peristiwa judul penanda waktu, bukan pusat yang semua shot mengorbit padanya. Struktur babak/blok dari peta beat naskah dicatat apa adanya di plan (`rentang_bab` per babak, blok per family); plan tidak menyusun ulang family menjadi potongan pendek.
 
 - **Shot plan per baris.** Tiap baris narasi terkunci punya entri shot-nya sendiri di plan; penggabungan beberapa baris dalam satu shot hanya bila dinyatakan eksplisit di `baris[]` shot itu. Tidak ada baris yatim tanpa shot dan tidak ada shot narasi tanpa baris sumber. Onset/durasi per baris tetap dibaca dari `vo-manifest.json` (urutan masuk di atas).
 - **4 level zoom per event.** Tiap event ditetapkan level zoom-nya dari empat level — (1) dunia/konteks luas, (2) regional, (3) **zoom-state/taktis** (tempat event + sekitarnya terbaca), (4) **pertempuran ±60–100 km** (blok volume, terrain DEM lokal, jalan/penyeberangan) — dan level itu dicatat per shot event tersebut beserta kanvas + alasan (kontrak `mt` di atas). Level dipilih menurut skala yang harus terbaca pada event itu; berpindah level mengikuti aturan zoom hemat (hanya saat pindah arc/area jauh), bukan naik-turun level tiap baris.
@@ -110,7 +91,7 @@ Bila produksi memakai skill `map-timeline`, angka tampilan, layout, gerak, kamer
 - **Panah regional: kepala menyambung.** Panah gerak/rute di skala regional wajib **kepalanya menyambung** ke badan panah dan berhenti di tujuannya — kepala panah tidak terpisah, melayang, atau berhenti sebelum tujuan.
 - **Panah jalur asli + wash arc lengkap (Skipper 2026-12-15).** Panah mengikuti jalur aslinya: rute laut menyusuri laut/selat sebenarnya (Venesia–Adriatik–Ionia–Aegea–Dardanella–Konstantinopel), rute darat mengikuti jalan/lembah/koridor historis — bukan garis lengkung skematik. Shot plan mencatat waypoint rute; gate piksel rute laut 0 sampel darat kecuali ujung pelabuhan/pengecualian eksplisit; kepala panah satu siluet. Wash arc: semua area yang berkaitan dengan arc menyala bersama (arc Konstantinopel = Venesia, Zara, Bulgaria, Trebizond, Georgia, Byzantium, Nicaea, + Latin Empire sesudah 1204); daftar wilayah terkait tiap arc wajib ada di shot plan (`arc_wilayah_terkait`, per shot `spesifikasi_visual.wilayah_terkait_arc`). Plan tanpa daftar arc / dengan panah skematik = belum lengkap.
 - **Label tanpa garis penunjuk (regional/taktis/pertempuran).** Label diletakkan menempel/dekat objeknya **tanpa leader line**. Bila label bertabrakan, geser labelnya, ubah level zoom, atau tunda label itu — jangan menyelesaikan tabrakan dengan menambah garis penunjuk. **Satu-satunya pengecualian: label polity di kanvas dunia** boleh leader line (L16, matriks L33(0)); label tokoh/kota tidak pernah.
-- **Babak tanpa tulisan di layar (ditegaskan Skipper 2026-12-21).** Babak adalah struktur naskah/pengelompokan rentang tahun, BUKAN kartu/tulisan babak di layar — episode 1 tidak punya tulisan/kartu babak. Catatan lama "tirai babak" sebagai shot tersendiri menampilkan rentang tahun (2026-12-14) dinyatakan DIGANTIKAN oleh definisi pohon produksi di bawah; jangan buat shot tirai babak. Penanda yang dirasakan penonton = selingan fullscreen pembuka blok + rail timeline tahun yang bergerak.
+- **Babak tanpa tulisan di layar (ditegaskan Skipper 2026-12-21).** Babak adalah struktur naskah/pengelompokan rentang tahun, BUKAN kartu/tulisan babak di layar — episode 1 tidak punya tulisan/kartu babak. Jangan buat shot/kartu babak tersendiri. Penanda yang dirasakan penonton = selingan fullscreen pembuka blok + header rail berisi judul babak dan rentang tahun blok (penanda sah di rail, bukan kartu babak).
 - **Still: hanya tokoh bernama wajahnya disembunyikan** (belakang/jauh/siluet). Figuran anonim boleh menghadap kamera/berwajah; still tokoh bernama berwajah terlihat tidak lolos plan.
 - **Kelengkapan plan.** Plan belum lengkap bila: ada baris tanpa shot, event tanpa level zoom/kanvas/alasan, `frame_km` ≠ `kanvas.frame_km`, blok pasukan di region/taktis atau shield di luar dua opsi (bukan negara di ibu kota / bukan pasukan mengikuti, termasuk shield tokoh tanpa aksi) atau tanpa pelat nama, **pertempuran memakai wash (border putus-putus justru WAJIB, bukan cacat)**, panah regional berkepala lepas, label regional/taktis/pertempuran bergaris penunjuk, simbol pertempuran tanpa nama tempat, kartu/tulisan babak di layar, atau still tokoh tak bernama / berwajah terlihat.
 
@@ -557,9 +538,9 @@ Satu kebenaran definisi struktur episode Atlas Chronicle; skill lain
 - **Babak** = pengelompokan rentang tahun di dalam episode (ep1: 4 babak
   1198–1203 / 1204–1206 / 1207–1211 / 1212–1215; ep2: 4 babak
   1251–1257 / 1258–1259 / 1260–1261 / 1262–1264). Babak adalah struktur
-  naskah — **tidak ada tulisan/kartu babak di layar** (ep1; catatan lama
-  tirai babak digantikan, lihat di atas). Penanda penonton = selingan
-  fullscreen pembuka blok + rail timeline tahun.
+  naskah — **tidak ada tulisan/kartu babak di layar** (ep1). Penanda
+  penonton = selingan fullscreen pembuka blok + header rail berisi
+  judul babak (penanda sah di rail, bukan kartu babak).
 - **Blok** = satu arc/gerakan cerita, ±1–5 menit (ep1: 21 blok; ep2:
   24 blok). Blok dibuka selingan fullscreen (aturan still di bawah).
 - **Shot** = satu tampilan peta/still, rata-rata ±10 detik (ep1: 347
@@ -640,7 +621,7 @@ ulang still episode 1.
   disebut (jeda ≤1 dtk dari kata kunci VO, peringatan bila lewat).
   Keterlambatan 2,4 dtk adalah penyumbang besar rasa "still jarang"
   walau total waktu layar episode 1 ±30%.
-- **Gate selang panel ≥6,0 dtk DICABUT ep2+** (legacy ep1/pilot saja):
+- **Gate selang panel ≥6,0 dtk hanya legacy ep1/pilot, tidak berlaku ep2+**:
   panel ep2 boleh rapat mengikuti kata kunci VO; `rencana_cek.py panel6`
   hanya menegakkannya untuk ep1.
 - **Ukuran panel tetap 560×315**, menyusut sampai 440×248 di war untuk

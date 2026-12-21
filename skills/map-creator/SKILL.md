@@ -5,18 +5,6 @@ description: 'Create the base maps themselves for Atlas Chronicle / map-timeline
 
 # Map Creator — pembuat peta dasar (v0.1.13, 2026-12-15)
 
-> **SUPERSEDED 2026-12-21 (pembersihan sampah skill, vonis Skipper):**
-> doktrin seleksi lama di bawah — target durasi, bobot D×I×V, kuota arc/
-> persen VO kaku, benang Mongol/Konstantinopel sebagai doktrin, fullscreen
-> 12 adegan besar, panel bawah-kiri, wash 0,16/0,38 — TIDAK berlaku untuk
-> Atlas. Yang berlaku: audit kelengkapan arc wilayah-per-wilayah,
-> signifikansi+ironi terang+hidup orang biasa, durasi mengikuti cerita,
-> diagnosis bukan gerbang (story-and-shots), selingan 3–4 dtk, panel
-> 560×315 dinamis, wash 0,20/0,55 hanya wilayah dibahas menyala penuh.
-> Shield hanya negara di ibu kota atau pasukan beraksi perang.
-> Label wilayah memakai nama zaman shot (mis. IBERIA, LANGUEDOC,
-> PATRIMONY OF ST PETER, DELHI SULTANATE), bukan nama modern.
-
 > Rumah kanonik: repo atlas-chronicle `skills/map-creator`. Keputusan & pertimbangan: `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md`; serah terima: `docs/CHECKLIST-SERAH-TERIMA.md`.
 
 **Referensi terkunci (Skipper):** satu set acuan styling — world v4
@@ -110,7 +98,7 @@ Skill ini **membuat petanya**. `map-timeline` membuat episodenya (naskah, shot, 
 
 Mengacu **region map terkunci v17** (`review-image/map-regen-1204-v17/`; styling region mulai colour, labeling, dll; region basis-v4 lama = riwayat): kertas parchment, laut kertas krem, wash cat-air redup translusen (wine Angevin, biru Philip, oker HRE), border provinsi putus-putus sepia, label wilayah serif renggang huruf besar tinta gelap berhalo kertas, kota = cakram bintang emas + nama serif di sampingnya, perisai pihak + nama, label tahun di kanan atas peta. Font Alegreya/Alegreya Sans dari berkas font episode (font sistem/default DILARANG, termasuk fallback diam-diam).
 
-1. **Nation colouring = wash cat-air**, bukan isian flat. Densitas wash: event/aktif 0,55 / latar 0,20 (vasal sewarna tuan lebih redup dari latarnya); hanya wilayah yang sedang dibahas menyala penuh sampai jendelanya selesai, sebutan sambil lalu cukup label + border; subjek/pelaku bold, anggota arc terkait menyala lebih redup, latar muted. (Angka lama 0,38/0,16 DICABUT.)
+1. **Nation colouring = wash cat-air**, bukan isian flat. Densitas wash: event/aktif 0,55 / latar 0,20 (vasal sewarna tuan lebih redup dari latarnya); hanya wilayah yang sedang dibahas menyala penuh sampai jendelanya selesai, sebutan sambil lalu cukup label + border; subjek/pelaku bold, anggota arc terkait menyala lebih redup, latar muted.
 2. **Arsir hanya tanah sengketa** — semua level termasuk world (Normandia ya; Khwarezm tidak; vasal bukan otomatis arsir).
 3. **Vasal wash warna sama tuannya, opacity lebih rendah**, tanpa arsir/tekstur status, kecuali tanah itu sendiri sengketa.
 4. **Warna label mengikuti wash wilayah yang disebut** (THE CATHARS kuning sesuai wash-nya). Label beda keluarga warna dari wash = salah.
@@ -151,7 +139,7 @@ Mengacu **region map terkunci v17** (`review-image/map-regen-1204-v17/`; styling
     - **Label wilayah** serif renggang huruf besar tinta gelap berhalo kertas di dalam wilayahnya (nama wilayah zaman shot), tidak bertumpuk/dobel.
     - **Kota/kastil:** banner pita parchment berteks serif nama tempat shot itu di samping titiknya, tidak menutupi lokasi; kastil = logo sederhana putih di lingkaran warna pihak, target utama lingkaran lebih besar bertepi ganda; pelabuhan = ikon jangkar dalam lingkaran warna pihak; ibu kota = bintang emas dalam cakram biru pihak.
     - **Gerak pemimpin:** panah tebal warna pihak dari asal menuju target perjalanan/serangan (§4.10, mengikuti koridor jalur asli), dengan **satu blok/token pemimpin datar warna pihak + nama pemimpin** di dekat asal panah — pengecualian taktis dari §4.11 hanya untuk satu token pemimpin ini, bukan formasi blok pasukan battle; formasi banyak blok tetap battle saja.
-    - **Kartu taktis:** kartu tanggal kanan atas (bulan + tahun shot, subjudul pihak-pihaknya, garis aksen warna pihak), legenda kotak parchment **di bawah timeline bar** [v0.1.13, Skipper 2026-12-15 malam: "Legenda dimasukan ke bawah timeline bar aja"; kanan atas v0.1.12 = riwayat DIGANTIKAN] maks 3 entri hanya simbol/status tergambar (Troops, Disputed …), skala batang kanan bawah (skala sesuai lebar kanvas shot). Khusus taktis, kartu/banner/legenda gaya frame acuan ini berlaku menggantikan kertas sobek §4.6 untuk elemen taktis tersebut.
+    - **Kartu taktis:** kartu tanggal kanan atas (bulan + tahun shot, subjudul pihak-pihaknya, garis aksen warna pihak), legenda kotak parchment **di bawah timeline bar** maks 3 entri hanya simbol/status tergambar (Troops, Disputed …), skala batang kanan bawah (skala sesuai lebar kanvas shot). Khusus taktis, kartu/banner/legenda gaya frame acuan ini berlaku menggantikan kertas sobek §4.6 untuk elemen taktis tersebut.
     - **Year labeling** kartu tanggal di atas + rel timeline kanan penuh + band subtitle bawah sesuai format episode; year/labeling hilang = GAGAL (§4.7). Posisi/ukuran still mengikuti kunci terbaru §4.8 (panel 560×315 posisi dinamis per shot, menyusut 440×248 hindari subjek keras), bukan komposisi frame acuan lama.
     - Menyimpang dari acuan ini (laut berwarna, wilayah tanpa wash/flat jenuh, sungai lurus/karangan, label sans/banner menutupi lokasi, kastil tanpa logo, panah bukan perjalanan, legenda memuat simbol tak tergambar, kartu tanggal/skala hilang) = GAGAL, kecuali perintah Skipper.
 

@@ -5,18 +5,6 @@ description: "Periksa kewajaran isi frame hasil generate terhadap cerita, lembar
 
 # Review Kontinuitas (v1.0.1)
 
-> **SUPERSEDED 2026-12-21 (pembersihan sampah skill, vonis Skipper):**
-> doktrin seleksi lama di bawah — target durasi, bobot D×I×V, kuota arc/
-> persen VO kaku, benang Mongol/Konstantinopel sebagai doktrin, fullscreen
-> 12 adegan besar, panel bawah-kiri, wash 0,16/0,38 — TIDAK berlaku untuk
-> Atlas. Yang berlaku: audit kelengkapan arc wilayah-per-wilayah,
-> signifikansi+ironi terang+hidup orang biasa, durasi mengikuti cerita,
-> diagnosis bukan gerbang (story-and-shots), selingan 3–4 dtk, panel
-> 560×315 dinamis, wash 0,20/0,55 hanya wilayah dibahas menyala penuh.
-> Shield hanya negara di ibu kota atau pasukan beraksi perang.
-> Label wilayah memakai nama zaman shot (mis. IBERIA, LANGUEDOC,
-> PATRIMONY OF ST PETER, DELHI SULTANATE), bukan nama modern.
-
 > Rumah kanonik: repo atlas-chronicle `skills/review_kontinuitas`. Keputusan & pertimbangan: `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md`; serah terima: `docs/CHECKLIST-SERAH-TERIMA.md`.
 
 v1.0.1 (2026-12-15, sisa review Duet 132362e): posisi panel still **560×315 posisi dinamis per shot** (keputusan Skipper, menggantikan panel CK 830×467).
@@ -93,7 +81,7 @@ Periksa frame hasil rakitan episode map-timeline terhadap peta v4 dan layout v6.
   story-and-shots §Generate still/artwork profil zaman + checklist QC per still.
 - **Baris kredit panel.** Lukisan asli memuat pelukis + tahun di baris kredit panel (mis. "Eugène Delacroix, 1840"), yang sekaligus menjadi label anakronisme (L6). Still generate memuat "AI generated". Baris kredit hilang = GAGAL.
 - **Acuan.** `proyek-pilot/peta/tes-90-detik-v4.mp4` BUKAN peta v4 / layout v6.4 yang dikunci — jangan dipakai sebagai acuan.
-- **Marker lampau dan posisi panel (DIPUTUSKAN #3/#7, disetujui Skipper 2026-12-09; diselaraskan dengan lapisan kolase L14):** aktif 22 px; lampau 14 px; titik 5 px sesudah **6** event atau ganti bab; cincin denyut sekali per event; kilasan 0,6 dtk DITOLAK. Pelanggaran = GAGAL. **Posisi panel:** panel still **560×315 posisi dinamis per shot** (x 24–584, y 308–623; keputusan Skipper 2026-12-15), dan lokasi event dijaga tetap terlihat lewat kamera: marker aktif tampil di (979,311) di jalur sisa kanan panel. Yang digerbang: **lokasi event tidak tertutup panel/lembar fakta selama panel tampil** = GAGAL bila tertutup. "x=16 atau x=210" adalah posisi panel CK 830×467 v6.4 [DIGANTIKAN: 560×315 posisi dinamis per shot], bukan gerbang.
+- **Marker lampau dan posisi panel (DIPUTUSKAN #3/#7, disetujui Skipper 2026-12-09; diselaraskan dengan lapisan kolase L14):** aktif 22 px; lampau 14 px; titik 5 px sesudah **6** event atau ganti bab; cincin denyut sekali per event; kilasan 0,6 dtk DITOLAK. Pelanggaran = GAGAL. **Posisi panel:** panel still **560×315 posisi dinamis per shot** (x 24–584, y 308–623; keputusan Skipper 2026-12-15), dan lokasi event dijaga tetap terlihat lewat kamera: marker aktif tampil di (979,311) di jalur sisa kanan panel. Yang digerbang: **lokasi event tidak tertutup panel/lembar fakta selama panel tampil** = GAGAL bila tertutup. Panel 560×315 posisi dinamis per shot; posisi tetap bukan gerbang.
 - **Wajah dan glif still AI (K1=A; story-and-shots "Tanpa glif").** Wajah tokoh BERNAMA terlihat (termasuk profil sebagian/tiga perempat) = GAGAL. Glif apa pun di still (huruf, angka, tanda tangan, tulisan di buku/gulungan) = GAGAL. **K1-B — arah hadap per peran (ditempel 2026-12-11, rework still segmen 2; Skipper 2026-12-11 08:26):** satu still GAGAL bila ada kelompok anonim dominan yang membelakangi kamera tanpa alasan narasi (menghadap subjek/altar/takhta/tawanan, atau berjalan menjauh) — kecuali kelompok itu berkerudung/berhelm penuh atau jauh-tak-berwajah. Aturan dari-belakang HANYA untuk tokoh bernama; figuran anonim BOLEH menghadap kamera (map-timeline §5, K1-B; video-prompt-craft). Kasus nyata: 4 still segmen 2 v1 (s17/s23/s24/s28) gagal karena prompt menulis "all seen from behind" untuk figuran anonim; digenerate ulang sebagai v2.
 
 ## Putusan dan pencatatan

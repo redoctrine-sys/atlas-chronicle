@@ -7,18 +7,6 @@ description: Menulis naskah narasi YouTube (voice-over / TTS, kanal faceless) da
 
 > Rumah kanonik: repo atlas-chronicle `skills/script-forge` (gabungan custom v2.9.0 + repo v2.4.0, 2026-12-21). Keputusan & pertimbangan: `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md`.
 
-> **SUPERSEDED 2026-12-21 (pembersihan sampah skill, vonis Skipper):**
-> doktrin seleksi lama di bawah — target durasi, bobot D×I×V [SUPERSEDED untuk Atlas 2026-12-21: audit arc + signifikansi/ironi, durasi mengikuti cerita], kuota arc/
-> persen VO kaku, benang Mongol/Konstantinopel sebagai doktrin, fullscreen
-> 12 adegan besar, panel bawah-kiri, wash 0,16/0,38 — TIDAK berlaku untuk
-> Atlas. Yang berlaku: audit kelengkapan arc wilayah-per-wilayah,
-> signifikansi+ironi terang+hidup orang biasa, durasi mengikuti cerita,
-> diagnosis bukan gerbang (story-and-shots), selingan 3–4 dtk, panel
-> 560×315 dinamis, wash 0,20/0,55 hanya wilayah dibahas menyala penuh.
-> Shield hanya negara di ibu kota atau pasukan beraksi perang.
-> Label wilayah memakai nama zaman shot (mis. IBERIA, LANGUEDOC,
-> PATRIMONY OF ST PETER, DELHI SULTANATE), bukan nama modern.
-
 
 
 Skill ini membentuk **naskah**: dokumen terkunci berisi header keputusan, peta beat, tabel baris, dan **naskah bersih untuk TTS**. Ia tidak memproduksi suara, gambar, atau video — keluarannya menjadi masukan skill produksi (§9). Jalur **non-Atlas mandiri**: tidak membutuhkan skill atau berkas lain untuk dijalankan; rujukan ke skill lain di §9 bersifat opsional. Jalur **Atlas tidak mandiri**: wajib membaca `references/atlas-chronicles.md` utuh + templat/rak sumbernya, skill `story-and-shots` (audit kelengkapan arc + diagnosis), dan `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md` di repo.
@@ -158,7 +146,7 @@ Gerbang masuk lolos bila: setiap fakta ≥2 sumber independen atau bertanda SATU
 | **Segmen** | 1–5 mnt | 280–560 / 300–600 | 1–2 bab; hook + 1–2 beat + penutup | 14–28 |
 | **Mid-form** | 5–10 mnt | 600–1.200 / 650–1.300 | 3–5 bab ±1,5–2 mnt | 30–60 |
 | **Panjang** | 10–20 mnt | 1.200–2.400 / 1.300–2.600 | 5–8 bab ±2–4 mnt (±300–550 kata) | 60–120 |
-| **Episode (map-timeline)** | mengikuti event (§3.1a) | kata = durasi NARASI (dari bobot D×I×V [SUPERSEDED untuk Atlas 2026-12-21: audit arc + signifikansi/ironi, durasi mengikuti cerita] event yang dinarasikan) × tempo header × (1 − jeda) | arc terkait (S1, maks 5) + kilasan (S4) dari event yang G0 tetapkan untuk DINARASIKAN; event inventaris lain hanya entri daftar timeline (ditulis story-and-shots di shot_plan.json, bukan jadi baris narasi); tanpa patokan menit | semua event yang G0 tetapkan untuk dinarasikan |
+| **Episode (map-timeline)** | mengikuti event (§3.1a) | Atlas: kata = durasi NARASI (dari audit kelengkapan arc + signifikansi/ironi terang event yang dinarasikan, durasi mengikuti cerita) × tempo header × (1 − jeda). Jalur non-Atlas: bobot D×I×V event yang dinarasikan | arc terkait (S1, maks 5) + kilasan (S4) dari event yang G0 tetapkan untuk DINARASIKAN; event inventaris lain hanya entri daftar timeline (ditulis story-and-shots di shot_plan.json, bukan jadi baris narasi); tanpa patokan menit | semua event yang G0 tetapkan untuk dinarasikan |
 
 \*Heuristik **[T]**: ±20 kata per fakta berumus (DOKUMENTER dengan segmen konteks: ±18). Perkiraan, bukan kuota.
 
@@ -166,7 +154,7 @@ Gerbang masuk lolos bila: setiap fakta ≥2 sumber independen atau bertanda SATU
 
 Teks penuh: **`references/map-timeline-kontrak.md`**, wajib dibaca sebelum naskah map-timeline ditulis. Ringkasnya:
 
-- **Durasi mengikuti event** (bobot D×I×V [SUPERSEDED untuk Atlas 2026-12-21: audit arc + signifikansi/ironi, durasi mengikuti cerita] dari G0), bukan target menit. Patokan ±12 menit mati.
+- **Durasi mengikuti event**, bukan target menit. Atlas: seleksi event dari audit kelengkapan arc wilayah-per-wilayah + signifikansi/ironi terang, durasi mengikuti cerita. Jalur non-Atlas: bobot D×I×V dari G0.
 - **Tempo** = `laju_naskah_agregat` vo-manifest terkunci; pace diubah lewat `speed` TTS, bukan jumlah kata.
 - JENIS FAKTA, MODE DOKUMENTER; bahasa dan register diputuskan per episode. DRAMATIS dan `rekon=` tidak dipakai. What-if dicabut.
 - **Format:** stage (§10.2) untuk Atlas Chronicles, tabel (§10.1) untuk yang lain. Alat yang membaca 0 baris = format salah, bukan lolos.
