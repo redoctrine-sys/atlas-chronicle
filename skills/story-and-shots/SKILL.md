@@ -814,12 +814,12 @@ ulang still episode 1.
   B, dan referensi Skipper di map-timeline §"Gaya peta terkunci
   episode 2+"; skill ini tidak menyalinnya. Episode 1 apa
   adanya.
-- **Visual region map terkunci final (vonis Skipper
+- **Visual region map paket lama — DIGANTIKAN kunci region 2000 + tactical 1000 di atas** (vonis Skipper
   2026-12-21 19:35 WIB, "Oke kunci visual ini untuk region
   map", dikunci lagi 20:00 WIB, dikunci ulang 20:02-20:11
   WIB):** paket region ep2+ utuh (gradasi lebar + fill
-  +0,15 + celah varian 3, tekstur B++, **data gunung tetap
-  glyph tidak ditampilkan di region, muncul di tactical**,
+  +0,15 + celah varian 3, tekstur B++, **data gunung tetap,
+  glyph tidak ditampilkan di region maupun tactical, muncul di war**,
   **sungai region redup 0,62**, laut blue light,
   hierarki label 0,75x, banner 0,52x, kota utama 1,55x,
   event 1,80x, kota kecil 2,10x, shield atas nama negara
@@ -843,10 +843,7 @@ ulang still episode 1.
   tampil di region + sungai region terang, shield tanpa
   kompensasi busur, Baghdad dua titik, label dobel
   Baghdad hitam + Baghdad 1258 merah) basi, jangan
-  tampilkan sebagai terkunci. **Tactical = region map zoom
-  lebih dekat + gunung muncul + inset keymap** (Skipper
-  20:02 WIB, label wilayah maks 2); vonis visual final
-  tactical tersendiri belum diberikan. War/world belum
+  tampilkan sebagai terkunci. **Tactical lama = region map zoom lebih dekat + gunung muncul — DIGANTIKAN:** tactical 1000 terkunci, pohon+gunung tidak ditampilkan region/tactical (data tetap, muncul war), banner hanya tactical/war, inset kanan atas. War/world belum
   dikunci visual ini. Episode 1 apa adanya.
 - **Variasi tempat/peristiwa:** still dinilai dari variasi, bukan hanya
   jumlah. Jangan mengulang kota yang sama beruntun (pelajaran Blok 18:

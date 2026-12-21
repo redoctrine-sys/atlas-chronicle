@@ -1,10 +1,6 @@
 # Atlas Chronicle episode 2 — scaffold 1258 (Baghdad)
 
-Status 2026-12-21: **SCAFFOLD SAJA. Data Baghdad BELUM terkunci.**
-Naskah episode 2 ("The World When Baghdad Fell (1251–1264)") masih draft
-dan pengunciannya menunggu retensi pilot terbaca + perintah Skipper.
-Jangan isi fakta, snapshot tahun, kota, pihak, warna, rail, BGM/SFX, atau
-shot ke folder ini sebelum naskah + shot plan ep2 dikunci. Template di sini
+Status 2026-12-21: **naskah Baghdad TERKUNCI v1.0 15:47 WIB** (423 baris VO), produksi jalan tanpa menunggu retensi atas perintah Skipper "Gausah. Kita buat aja baghdad". Region 2000 + tactical 1000 terkunci 22:13; war belum dibuat. Scaffold data/shot plan belum diisi — jangan isi fakta karangan; isi dari naskah terkunci + shot plan yang divonis. Template di sini
 sengaja kosong/TODO supaya tidak ada fakta karangan yang terlihat resmi.
 
 ## Isi

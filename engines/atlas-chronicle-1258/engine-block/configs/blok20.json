@@ -31,7 +31,8 @@
    "gunung_layer": "atas-wash",
    "sungai_route": "utuh-km-ep2",
    "gunung_level": "war-saja",
-   "sungai_region_redup": 0.62
+   "sungai_region_redup": 0.62,
+   "pohon_level": "war-saja"
   },
   "border_gradasi": {
    "on": true,

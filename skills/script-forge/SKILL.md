@@ -508,3 +508,8 @@ sensasional, tidak detail grafis, kata pemicu dilarang di judul/thumbnail/
 500 karakter pertama deskripsi; (2) skill still — gaya lukisan non-grafis.
 Contoh hasil pindai episode 1204: B4-11, B7-19, B8-13, B8-20/21, B11-18,
 B15-14, B16-11/12, B17-19, B21-05. Daftar contoh tidak menggantikan pindai.
+
+
+## Twist Baghdad sesudah kunci style
+
+Izin Skipper 2026-12-21 16:52 WIB: sesudah style visual terkunci, narasi Baghdad terkunci v1.0 boleh di-twist/di-tweak mengikuti visual. Perubahan kata spesifik tetap vonis Skipper; koreksi fakta wajib dan larangan quote belum terverifikasi (Sa'di/Alan Qo'a/Ibn al-Athir) tetap berlaku.

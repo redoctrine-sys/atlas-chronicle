@@ -127,7 +127,8 @@ dokumen ini hanya soal penyerahannya antar-agent.
 
 - [ ] Urutan: 1258 Baghdad → 1212 → 1241 → 1368 (cadangan
       1291/1066; 1215 perlu keputusan Skipper).
-- [ ] Naskah 1258 dikunci sesudah retensi pilot terbaca.
+- [x] Naskah 1258 terkunci v1.0 2026-12-21 15:47 WIB; produksi jalan tanpa menunggu retensi (perintah Skipper).
+- [x] Episode 1 publik 2026-12-21 14:37 WIB https://youtu.be/WeT3wTQCRa0 atas perintah Skipper, sesudah Unlisted + cek hak cipta tanpa klaim.
 - [ ] Tata bahasa naskah Skipper dari script-forge + dokumen
       pertimbangan Bagian 2.
 - [ ] Akses penulis/review naskah (Opus) dan generate still tanpa
@@ -184,6 +185,7 @@ sengaja melanggar harus FAIL, kasus sah harus lolos).
 ## Belum terverifikasi (jangan diklaim beres)
 
 - [x] Rar/paket produksi keluar dari repo 2026-12-21 (backup aman terverifikasi); kesamaan rar vs pohon aset tidak lagi relevan sebagai jalur serah terima.
+- [ ] Hunk paralel EDGE_AA di block_engine.py belum commit — jangan sweep ke commit scoped; cek kanonik PASS belum tentu cocok commit sampai hunk itu divonis.
 - [ ] Naskah repo identik naskah stage.
 - [ ] Lisensi per aset VO/BGM/SFX satu per satu.
 - [ ] Render ulang semua blok satu basis `285d65e`.

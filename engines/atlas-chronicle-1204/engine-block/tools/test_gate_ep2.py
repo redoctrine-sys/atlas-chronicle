@@ -224,14 +224,14 @@ def main():
     rc, t, out = run_preflight(
         [shot_pembuka(), shot('B1-02', level='war', war=dict(blocks=[]))],
         [pembuka(), baris('B1-02', 'The armies clash.', offset=10)])
-    cek('war tanpa inset_keymap = warn inset_keymap, exit 0',
-        rc == 0 and 'inset_keymap' in gates(t, 'warn') and not gates(t),
+    cek('war tanpa inset_keymap = ERROR inset_keymap',
+        rc != 0 and 'inset_keymap' in gates(t),
         'rc=%s %s' % (rc, gates(t, 'warn')))
     rc, t, out = run_preflight(
         [shot_pembuka(), shot('B1-02', level='tactical')],
         [pembuka(), baris('B1-02', 'The siege tightens.', offset=10)])
-    cek('tactical tanpa inset_keymap = warn inset_keymap, exit 0',
-        rc == 0 and 'inset_keymap' in gates(t, 'warn') and not gates(t),
+    cek('tactical tanpa inset_keymap = ERROR inset_keymap',
+        rc != 0 and 'inset_keymap' in gates(t),
         'rc=%s %s' % (rc, gates(t, 'warn')))
     rc, t, out = run_preflight(
         [shot_pembuka(), shot('B1-02', level='war', war=dict(blocks=[]))],
@@ -255,12 +255,12 @@ def main():
                               inset_keymap='pojok kiri bawah')],
         [pembuka(), baris('B1-02', 'The siege tightens.', offset=10)],
         style_extra=_style_tac)
-    cek('tactical bukan 1000 km tanpa alasan_zoom = warn zoom_tactical, exit 0',
-        rc == 0 and 'zoom_tactical' in gates(t, 'warn') and not gates(t),
+    cek('tactical bukan 1000 km tanpa alasan_zoom = ERROR zoom_tactical',
+        rc != 0 and 'zoom_tactical' in gates(t),
         'rc=%s %s' % (rc, gates(t, 'warn')))
     rc, t, out = run_preflight(
         [shot_pembuka(), shot('B1-02', level='tactical', cam=[30.0, 40.0, _deg1000],
-                              inset_keymap='pojok kiri bawah')],
+                              inset_keymap='pojok kanan atas')],
         [pembuka(), baris('B1-02', 'The siege tightens.', offset=10)],
         style_extra=_style_tac)
     cek('POSITIF tactical 1000 km = tanpa warn zoom_tactical',
@@ -268,7 +268,7 @@ def main():
         'rc=%s %s' % (rc, gates(t, 'warn')))
     rc, t, out = run_preflight(
         [shot_pembuka(), shot('B1-02', level='tactical', cam=[30.0, 40.0, 20.0],
-                              inset_keymap='pojok kiri bawah',
+                              inset_keymap='pojok kanan atas',
                               alasan_zoom='dua teater sekaligus (fixture)')],
         [pembuka(), baris('B1-02', 'The siege tightens.', offset=10)],
         style_extra=_style_tac)
@@ -285,8 +285,8 @@ def main():
         [shot_pembuka(), shot('B1-02', level='region', cam=[30.0, 40.0, 20.0])],
         [pembuka(), baris('B1-02', 'The region waits.', offset=10)],
         style_extra=_style_rt)
-    cek('region bukan 2000 km tanpa alasan_zoom = warn zoom_region, exit 0',
-        rc == 0 and 'zoom_region' in gates(t, 'warn') and not gates(t),
+    cek('region bukan 2000 km tanpa alasan_zoom = ERROR zoom_region',
+        rc != 0 and 'zoom_region' in gates(t),
         'rc=%s %s' % (rc, gates(t, 'warn')))
     rc, t, out = run_preflight(
         [shot_pembuka(cam=[30.0, 40.0, _deg2000]), shot('B1-02', level='region', cam=[30.0, 40.0, _deg2000])],
@@ -300,17 +300,24 @@ def main():
                               inset_keymap='pojok kiri bawah')],
         [pembuka(), baris('B1-02', 'The siege tightens.', offset=10)],
         style_extra=_style_rt)
-    cek('inset tactical bukan kanan atas = warn inset_keymap, exit 0',
-        rc == 0 and 'inset_keymap' in gates(t, 'warn') and not gates(t),
+    cek('inset tactical bukan kanan atas = ERROR inset_keymap',
+        rc != 0 and 'inset_keymap' in gates(t),
         'rc=%s %s' % (rc, gates(t, 'warn')))
     rc, t, out = run_preflight(
         [shot_pembuka(cam=[30.0, 40.0, _deg2000]), shot('B1-02', level='region', cam=[30.0, 40.0, _deg2000],
                               shields=[['Crusaders', 30.0, 40.0, [[1,2,3],[4,5,6]], 'cross']])],
         [pembuka(), baris('B1-02', 'The Crusaders army waits.', offset=10)],
         style_extra=_style_rt)
-    cek('banner pasukan di region = warn banner_region, exit 0',
-        rc == 0 and 'banner_region' in gates(t, 'warn'),
+    cek('banner pasukan di region = ERROR banner_region',
+        rc != 0 and 'banner_region' in gates(t),
         'rc=%s %s %s' % (rc, gates(t, 'warn'), gates(t)))
+    rc, t, out = run_preflight(
+        [shot_pembuka(cam=[30.0, 40.0, _deg2000]), shot('B1-02', level='region', cam=[30.0, 40.0, _deg2000],
+                              pins=[['Crusader camp', 30.0, 40.0]])],
+        [pembuka(), baris('B1-02', 'The camp waits.', offset=10)],
+        style_extra=_style_rt)
+    cek('camp di region = ERROR camp_region', rc != 0 and 'camp_region' in gates(t),
+        'rc=%s %s' % (rc, gates(t)))
     # hierarki label negara/vassal + data kota resmi
     sys.path.insert(0, os.path.join(HERE, '..')); sys.path.insert(0, os.path.join(HERE, '..', 'mapstyle'))
     from mapstyle.label_hierarki import peringkat_label_negara as _pln, skala_font as _sf, skala_simbol as _ss
@@ -566,7 +573,7 @@ def main():
                        dict(side='a', kind='army', lon=29.9, lat=40.0)])
         if enc is not None:
             war['encirclement'] = enc
-        return shot_pembuka(level='war', siege=True, war=war, fullscreen_dur=2.5)
+        return shot_pembuka(level='war', siege=True, war=war, fullscreen_dur=2.5, inset_keymap='pojok kanan atas')
     rc, t, out = run_preflight([siege_shot()], [pembuka(aksi_cerita='kota-jatuh')])
     cek('siege tanpa deklarasi encirclement = ERROR',
         rc == 2 and 'encirclement' in gates(t), 'rc=%s %s' % (rc, gates(t)))

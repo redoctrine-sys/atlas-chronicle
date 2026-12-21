@@ -147,7 +147,7 @@ Subjek film = **kondisi dunia pada potongan linimasa itu**; peristiwa judul hany
   - **(3) Garis rute + panah penunjuk wajib ada (Skipper 2026-12-14): garis rute smooth spline + panah/pita pergerakan** (L29(3)/L30(1)–(2): Catmull-Rom sentripetal, resample 2 px, gate laut sesudah smoothing, kepala panah di interpolasi persis). Bendera kecil meruncing tanpa garis TIDAK dipakai sebagai penggerak. Panah pergerakan tetap tidak boleh bertumpuk. **Penajaman Skipper 2026-12-14:** garis yang dilarang adalah **garis penunjuk label tokoh** (Philip, Dandolo of Venice) — label tokoh tanpa garis penunjuk; **simbol kepala pertempuran = opsi C perisai heraldik datar 2D gaya ukiran/perkamen + pelat nama perkamen menempel di sisi perisai (keputusan Skipper 2026-12-14 01:54, menggantikan bendera kecil meruncing opsi A; penajaman kini: shield dua opsi region/taktis (negara di ibu kota saja/pasukan mengikuti; tokoh tanpa aksi tidak sah) dan pertempuran mengikuti pasukan leader, L33(2); blok pasukan hanya pertempuran): bentuk heater-shield sisi melengkung menyapu ke titik bawah, isi warna pihak DATAR tanpa gradasi/bayangan/bevel/highlight 3D, garis tinta luar + garis dalam krem + arsir ukiran tipis, emblem pihak emas datar (lili Philip, singa bersayap Dandolo), ukuran acuan ±46×58 px @1280; DILARANG perisai ortogonal sisi lurus sudut tegak dan perisai terbaca 3D/pin lokasi;** garis rute/panah pergerakan tetap. **Gerak jarak jauh = garis berwarna atau panah bergerak saja** (smooth, tumbuh); objek kapal/kendaraan yang bergerak cepat jarak jauh DILARANG (terbaca jelek) — kapal diam/sangat lambat di ujung atau hilang sama sekali (armada Zara: panah terakota saja, kapal dicabut); logo kapal yang tampil = **cog abad 12–13 layar persegi** satu keluarga cakram geometrik, bukan layar segitiga modern. **Gerak dekat tetap blok/perisai kepala.** **Ukuran panah arah = ukuran panah laut Dandolo (vonis Skipper 2026-12-14 01:58, panah pita lebar 30–50 px terlalu besar): pita taper 5→8 px @1280, kepala 34×28 px proporsional, outline tipis (halo inti+3,2, tinta inti+1,6 — DILARANG halo 16/tepi 11→13 lama: offset outline terlalu besar, kepala tenggelam), kurva Catmull-Rom sentripetal resample busur 2 px + normal gaussian + render supersample 3x supaya tidak patah saat berkelok (gate belok <6°/sampel 2px; kepala+pita SATU siluet tanpa poligon kepala terpisah/outline pemisah sambungan, tangen kepala dari ujung garis tengah pita) — berlaku region/taktis/pertempuran/jarak jauh (termasuk laut); dilarang hanya world/prolog.** **Panah pertempuran BOLEH (keputusan Skipper 2026-12-15): di skala pertempuran (±60–100 km) panah pendek warna pihak maks 2/pihak tumbuh sebelum blok bergerak, berhenti di garis kontak, memudar saat ✕ muncul — objek blok pasukan kotak-kotak kecil juga langsung bergerak menyusuri peta (ease in-out, garis depan menghadap lawan/kota); ketika blok bertemu pihak lawan atau menyentuh sasaran/kota, logo tempur ✕ merah polos TANPA border/halo putih muncul di titik kontak (masuk 0,35 dtk ease-out-back opacity 0→1 skala 0,6→1,0 lewatan 1,08 + denyut cincin merah, opacity berubah ≤0,15/frame; blok kontak berhenti menempel dekat X, tepi depan ±18 px dari pusat X), tidak ditampilkan sebelum kontak dan tidak sebagai penanda arah. Regional/taktis/jarak jauh TIDAK berubah: tetap panah berwarna smooth ukuran Dandolo di atas. Contoh: klip+frame pertempuran Gaillard v10 (blok biru Prancis + merah Angevin bergerak ke cincin Gaillard, ✕ muncul saat kontak di tepi tenggara cincin).**
   - **(4) Semua wilayah dalam frame region terwarna + terlabel, latar redup; frame pertempuran terlabel tanpa wash (butir 9).** Tidak ada area anonim (utara/selatan frame bernama). Hierarki opacity: wilayah event lebih bold/menyala penuh, wilayah sekitar opacity redup + label kecil pudar agar fokus penonton tetap. Arsir/tekstur sesuai kebutuhan: area sengketa diarsir dua warna pihak, vasal wash sewarna tuan opacity rendah tanpa arsir/tekstur (v0.3.45); status tak pasti/sengketa diarsir dua warna pihak. **Label kota menempel logo kotanya** (nama langsung terhubung visual ke cakram kastel/kota, tepi label beberapa px dari cincin/logo, tidak melayang jauh; contoh Château Gaillard Seine v24). **Holy Roman Empire ditulis HRE bila ruang label sempit** (jangan "Empire" saja — ambigu); ruang cukup = nama penuh.
   - **(5) Simbol = set cakram geometrik** (kastel/kota, bintang emas ibu kota, jangkar pelabuhan, kapal cog layar persegi, ✕ merah pertempuran tanpa border putih — set Seine v3 yang ditunjuk Skipper). Aset tetap PNG transparan satu keluarga (L32(1) formatnya), tetapi bentuknya geometrik cakram, **menggantikan** ikon ukiran/vignette bangunan; logo kastel geometrik saja. Satu bentuk+satu arti L31(1) tetap: bintang emas = ibu kota, ✕ = pertempuran dinarasikan saja.
-  - **(6) Satu frame satu bahasa terrain:** hillshade + landscape sketsa terkunci per level — region gunung saja, tactical gunung saja (pohon dihapus, Skipper 2026-12-19), war pohon + gunung selalu ada; hutan/rawa yang diklaim sebagai wilayah hanya bila bersumber historis dan memengaruhi gerak di frame itu. Pohon tidak dimasukkan mengejar kepadatan referensi. Terrain/topografi/administratif dari sumber open source: Cliopatria (border polity+provinsi bertahun), Natural Earth (pantai/sungai), DEM Copernicus GLO-30/SRTM (hillshade), ETOPO/GEBCO (relief dunia/laut); OSM bukan lapisan (lisensi + salah zaman). Masking berlapis L32(4): wash ∩ darat, relief di bawah wash, mask per wilayah/pihak/tahun kondisi; hutan/rawa modern bukan klaim 1204.
+  - **(6) Satu frame satu bahasa terrain:** hillshade + landscape sketsa terkunci per level — region gunung saja, tactical gunung saja (pohon dihapus, Skipper 2026-12-19), war pohon + gunung selalu ada **[ep1/riwayat; ep2+ DIGANTIKAN: pohon+gunung tidak ditampilkan region/tactical, data tetap, muncul war]**; hutan/rawa yang diklaim sebagai wilayah hanya bila bersumber historis dan memengaruhi gerak di frame itu. Pohon tidak dimasukkan mengejar kepadatan referensi. Terrain/topografi/administratif dari sumber open source: Cliopatria (border polity+provinsi bertahun), Natural Earth (pantai/sungai), DEM Copernicus GLO-30/SRTM (hillshade), ETOPO/GEBCO (relief dunia/laut); OSM bukan lapisan (lisensi + salah zaman). Masking berlapis L32(4): wash ∩ darat, relief di bawah wash, mask per wilayah/pihak/tahun kondisi; hutan/rawa modern bukan klaim 1204.
   - **(7) Font, border font, colouring style acuan peta dunia kita** (worldwide v4: Alegreya/Alegreya Sans, teks tinta ber-stroke halo krem, colouring cat air perkamen, legenda/skala/tanggal satu keluarga) di semua tingkat zoom — **satu modul palet `engines/atlas-chronicle-1204/peta/regional/palet_peta.py` + `grade_wash()` untuk semua renderer; renderer tidak mendefinisikan warna/grading sendiri (gate (pp))** — jangan berbeda style terlalu jauh antar tingkat. Rasa visual taktis/pertempuran mengejar pattern referensi Skipper (perkamen, panji heraldik, legenda kotak) sejauh tidak melanggar butir ini dan butir (5)–(6).
   - **(8) Border wilayah dirapikan + border provinsi** mengikuti L32(5)–(6): garis bersama dihaluskan sekali, sub-polity skala provinsi (kadipaten/county) dan wilayah vasal garis PUTUS-PUTUS tipis smooth anti-alias (dash 8 gap 5 @1280, supersample 4x, Chaikin mengikuti poligon, hanya di darat) hierarki di bawah border pihak yang tetap SOLID di skala taktis/regional; di pertempuran border putus-putus mengikuti butir (9). Bersumber + status di tabel gate L28.
   - **(9) Map pertempuran tanpa wash, terrain yang bercerita (keputusan Skipper 2026-12-14 02:27–02:33, referensi Warhammer Athel Loren; bukti `perbandingan-gaillard-wash-vs-tanpa-wash.jpg` v13 vs v14).** Di zoom perang tidak ada wash colour wilayah — kepemilikan ditunjukkan border putus-putus + label wilayah + perisai wilayah/leader + warna blok; yang ditonjolkan topography/terrain DEM (tint hypsometric perkamen, hillshade diperkuat, tinta lereng, kontur elevasi, stipple tekstur lereng) supaya lembah/tebing/sungai/jalan masuk terbaca. Informasi perang wajib cukup untuk membaca kenapa pasukan bergerak lewat situ: **jalan/rute masuk pasukan, penanda penyeberangan sungai (ford/jembatan), dan hutan/rawa yang memengaruhi gerak — hutan/rawa hanya digambar sebagai wilayah bila ada sumber historisnya**; tanpa sumber cukup tekstur terrain tanpa klaim batas hutan (hutan modern bukan hutan 1204, L32(4)/(6)). Wash tetap berlaku dunia/regional/taktis tempat kepemilikan wilayah adalah ceritanya. Legenda pertempuran memuat entri yang benar-benar tampil (blok skala, border, jalan, penyeberangan) dan tidak memuat entri wash.
@@ -545,7 +545,7 @@ Gaya terkunci episode 2+:
   sobek pensiun episode 2+**.
 - Aturan lanskap per mode yang sudah terkunci tetap berlaku di
   dalam gaya ini (tactical gunung saja; war pohon+gunung; region
-  tanpa pohon) — gaya B mengubah cara menggambarnya, bukan
+  tanpa pohon) **[riwayat; ep2+ pohon+gunung war saja]** — gaya B mengubah cara menggambarnya, bukan
   keberadaannya.
 
 Syarat Kowalski yang ikut terkunci bersama vonis ini (diusulkan
@@ -795,12 +795,22 @@ dengan acuan ini:
   preflight `peristiwa_kota` **warn** ep2+ bila titik data
   peristiwa bernama kota penting >5 km dari koordinat kota
   (renderer menempel cincin, data tetap diperingatkan).
-- Skala simbol region: banner pasukan 0,52x, logo kota
-  utama 1,55x, event 1,80x, kota kecil 2,10x.
-- Font region: kota besar 1,67x, nama kota kecil 1,65x,
-  nama pasukan 1,30x, nama laut 1,25x alpha penuh warna
-  tegas, font sungai 1,25x.
-- Font negara region **nomor 3 terkunci 1,40x** (Skipper
+- **Tabel angka final tunggal region/tactical ep2+** (sumber engine `label_hierarki.py` `SKALA_SIMBOL_*`/`SKALA_FONT_*`; angka lama di riwayat bawah DIGANTIKAN tabel ini):
+
+  | Elemen | Region 2000 | Tactical 1000 |
+  |---|---:|---:|
+  | Simbol banner | tidak tampil | 0,52x |
+  | Simbol kota utama | 1,426x | 1,55x |
+  | Simbol event | 1,80x | 1,80x |
+  | Simbol kota kecil | 2,5704x | 2,10x |
+  | Simbol shield negara | 1,105x | 1,0x |
+  | Font kota besar | 1,5671x | 2,004x |
+  | Font kota kecil | 2,1458x | 2,475x |
+  | Font pasukan | tidak tampil | 1,30x |
+  | Font laut | 0,9031x | 1,25x |
+  | Font sungai | 0,9031x | 1,625x |
+  | Font negara | 1,547x | 1,40x |
+- Font negara region riwayat **nomor 3 1,40x — DIGANTIKAN tabel final 1,547x** (Skipper
   2026-12-21 19:40 "Naikan ukuran font negara", 19:43
   "No 2" lalu 19:44 "No 3 deh", **nomor 2 dibatalkan**):
   ukuran + tracking label negara 1,40x, shield di atas
@@ -847,7 +857,7 @@ dengan acuan ini:
   (Evros/Sakarya/Simav), Mesopotamia Baghdad 6
   (Euphrates/Tigris/Karkheh/Shatt al Hillah/Gharraf
   Canal/Qezel Owzan).
-- Jumlah kota region kepadatan **nomor 2 terkunci** (Skipper
+- Jumlah kota region kepadatan lama **nomor 2 — DIGANTIKAN kota tersebar semua wilayah** (region France 11/Konstantinopel 12/Mesopotamia 11; tactical penuh 19/17/16 frame acuan) (Skipper
   2026-12-21 19:36 "Di region map ini. Aku ingin kamu
   menambah jumlah kota di mapnya", 19:42 atas
   contact-sheet-tambah-kota-region "No 2"): France 10 kota
@@ -906,9 +916,10 @@ dengan acuan ini:
   Konstantinopel 12 / Mesopotamia 11; tactical 19/17/16
   frame acuan, peran penting/cerita/tambahan),
   konfigurasi `style.region_tactical_terkunci` template
-  Baghdad + 24 config, gate preflight `zoom_region`,
-  `zoom_tactical`, `banner_region`, inset tactical wajib
-  deklarasi kanan atas; pengecualian zoom hanya
+  Baghdad + 24 config, gate preflight ERROR ep2+ `zoom_region`,
+  `zoom_tactical`, `banner_region`, `camp_region`, inset
+  tactical wajib deklarasi kanan atas; anchor poligon dan
+  kota tersebar/penuh dijaga data resmi + render dropped kosong; pengecualian zoom hanya
   `alasan_zoom` tertulis.
 - Acuan visual terkunci di repo:
   `review-image/region-tactical-ep2-terkunci-20261221/`
@@ -946,8 +957,8 @@ Yang terkunci:
   zaitun dalam, bukan sepia cokelat hangat.
 - **Tanpa rumput stepa sama sekali** episode 2+: glyph rumput
   stepa dibuang di sumbernya di engine, bukan inpaint frame.
-- Landscape per mode tetap: **war pohon+gunung selalu ada**,
-  region/tactical gunung saja tanpa pohon, **gunung versi
+- Landscape per mode ep2+ final: **war pohon+gunung selalu ada**,
+  region/tactical tanpa pohon dan tanpa gunung tampil (data lokasi tetap untuk war); kalimat lama region/tactical gunung saja DIGANTIKAN, **gunung versi
   sebelumnya dipertahankan**. World dan episode 1 tidak
   berubah.
 - Engine: `style.landscape.pohon: "miniatur-olive-pudar"`

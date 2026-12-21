@@ -1197,3 +1197,8 @@ sebelum hal-hal itu diperiksa.
   atas. Acuan `review-image/region-tactical-ep2-terkunci-20261221/`;
   folder region-ep2 lama basi/digantikan. War belum
   dibuat, world tidak diubah, episode 1 apa adanya.
+
+
+## Twist narasi Baghdad sesudah kunci style (Skipper 2026-12-21 16:52 WIB)
+
+- Naskah Baghdad terkunci v1.0, tetapi sesudah style video yang lebih baik terkunci narasi boleh di-twist/di-tweak mengikuti visual, termasuk detail war dramatis. Batas: perubahan kata spesifik tetap vonis Skipper; fakta wajib koreksi tetap berlaku; quote Sa'di/Alan Qo'a/Ibn al-Athir jangan tampil sebelum terjemahan terverifikasi ke edisi, hanya Juwayni terverifikasi kata per kata.
