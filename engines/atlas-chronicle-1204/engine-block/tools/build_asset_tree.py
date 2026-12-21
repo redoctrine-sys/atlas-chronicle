@@ -26,6 +26,9 @@ if os.path.exists(dest) and os.listdir(dest): sys.exit('dest must be empty: ' + 
 os.makedirs(dest, exist_ok=True); missing = []
 def cp(rel):
     s = os.path.join(ROOT, rel); d = os.path.join(dest, rel)
+    if not os.path.exists(s) and rel == 'segmen-01/final-v36/builder-beku':
+        # builder-beku diarsip 2026-12-21; sumber hidupnya di docs/arsip, tujuan aset tetap path lama yang dicari engine
+        s = os.path.normpath(os.path.join(EP1_ROOT, '..', '..', 'docs', 'arsip', 'engines-lama', rel))
     if not os.path.exists(s) and rel in SHARED and os.path.exists(os.path.join(EP1_ROOT, rel)):
         s = os.path.join(EP1_ROOT, rel); print('shared dari ep1:', rel)
     if not os.path.exists(s): missing.append('repo: ' + rel); return
@@ -40,6 +43,11 @@ if os.path.isdir(_sd): shutil.copytree(_sd, os.path.join(dest, 'still-blok%02d' 
 # Still baru per blok (M3) tinggal di still-blokNN tapi config blok region menunjuk still_dir="still"
 # (layout pack): salin juga ke <dest>/still supaya satu folder memuat semua still blok itu.
 if os.path.isdir(_sd): shutil.copytree(_sd, os.path.join(dest, 'still'), dirs_exist_ok=True)
+# Selingan fullscreen + still baru tracked di repo wajib ikut pohon aset; tanpa ini
+# fullscreen_still hilang diam-diam dan engine jatuh ke still shot sendiri.
+for _extra in ('still-selingan', 'still-baru-20261218'):
+    _src = os.path.join(ROOT, 'engine-block', _extra)
+    if os.path.isdir(_src): shutil.copytree(_src, os.path.join(dest, _extra), dirs_exist_ok=True)
 if a.with_prolog:
     cp('peta/mask-prolog-20261214')
     for f_ in glob.glob(os.path.join(ROOT, 'peta', 'mask-*-v4.png')): cp('peta/' + os.path.basename(f_))

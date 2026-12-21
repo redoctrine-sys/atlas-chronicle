@@ -24,3 +24,10 @@ contact-sheet-*/
 assets/
 *.tmp
 peta/cliopatria.geojson
+node_modules/
+*.wav
+*.mp3
+*.flac
+.env*
+venv/
+*.log
