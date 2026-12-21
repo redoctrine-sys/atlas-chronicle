@@ -818,9 +818,14 @@ banner 0,65×, kota utama 1,55×, event 1,80×, kota kecil
 2,10×**, faktor relatif sesudah skala region 0,75×, region
 episode 2+ saja; tactical/war tetap 1,0×, world tidak diubah.
 Posisi teks kota, kotak glyph, zona avoid, dan keep-out
-peristiwa digeser mengikuti logo yang membesar. Shield tetap
-di castle; shield di atas nama negara **belum divonis**,
-jangan kunci/pindah shield dulu.
+peristiwa digeser mengikuti logo yang membesar. 19:08 WIB:
+"Nama negara seperti byzantium empire di atasnya diberi shield
+yang saat ini ada di atas castle. Hapus shield itu dari
+castle"; 19:12 WIB shield samping kiri/kanan diuji
+("Sepertinya better disamping kanan atau kirinya ya"); 19:16
+WIB atas contact sheet shield samping: "1 aja" — **shield di
+atas nama negara nomor 1 terkunci, shield castle dihapus**,
+region episode 2+ saja; tactical/war/world tidak diubah.
 
 Yang terkunci, satu paket:
 
@@ -832,7 +837,9 @@ Yang terkunci, satu paket:
    untuk semua kota penting** (lingkaran merah penuh, kastil
    parchment tiga menara berpanji emas di dalamnya, gerbang/
    jendela merah; koreksi Skipper 18:15, merah tetap bukan
-   warna faksi) + shield kecil faksi + label serif besar.
+   warna faksi) + label serif besar; **shield kecil faksi di
+   atas nama negara** (terkunci 19:16), shield di castle
+   dihapus.
    Kota penting dinyatakan data episode
    (`style.city_priority.penting`, cadangan `rank`).
 3. **Kota biasa B** — **titik merah + italic kecil**, hanya

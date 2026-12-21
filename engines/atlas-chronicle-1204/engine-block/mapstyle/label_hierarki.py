@@ -19,7 +19,9 @@ logo kota lebih besar baik kota utama dan kota event, logo
 kota kecil juga diperbesar" dan 19:11 "Ini nomor 3" atas
 contact-sheet-skala-simbol: banner 0,65x, kota utama 1,55x,
 event 1,80x, kota kecil 2,10x, region episode 2+ saja;
-shield tetap di castle (shield negara belum divonis).
+shield di atas nama negara nomor 1 terkunci 19:16
+"1 aja" (19:08 shield dipindah dari castle, 19:12 samping
+kiri/kanan diuji lalu ditolak); shield castle dihapus.
 
 Paket terkunci, aktif hanya lewat style.label_hierarki="terkunci-ep2"
 (template ep2 1258 menyala); tanpa konfigurasi itu jalur ep1 persis
@@ -31,7 +33,8 @@ diubah. Digambar di sumbernya di lapisan label engine, bukan inpaint.
 2. Kota penting A: logo kastil lingkaran MERAH PENUH untuk semua
    kota penting (lingkaran merah penuh, kastil parchment tiga
    menara berpanji emas di dalamnya; koreksi Skipper 18:15)
-   + shield kecil faksi + serif besar.
+   + serif besar; shield kecil faksi di ATAS nama negara
+   (terkunci 19:16), shield di castle dihapus.
 3. Kota biasa B: titik merah + italic kecil, hanya kota cerita.
 4. Pasukan B: label kecil warna faksi di bawah banner varian 3.
 5. Laut nomor 3: italic renggang miring pucat sejajar garis
@@ -170,7 +173,7 @@ def draw_titik_kota_merah(d, cx, cy, r, alpha=255):
 
 
 def draw_shield_kecil(d, cx, cy, w, h, col, alpha=255):
-    """Shield kecil faksi di samping logo kastil kota penting."""
+    """Shield kecil faksi di atas nama negara (terkunci 19:16)."""
     pts = [(cx - w / 2, cy - h / 2), (cx + w / 2, cy - h / 2),
            (cx + w / 2, cy + h * 0.1), (cx, cy + h / 2),
            (cx - w / 2, cy + h * 0.1)]

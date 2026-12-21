@@ -14,7 +14,7 @@ BG_DENS = 0.26
 CITY_RANK = []   # city importance order (engine sets from config style.city_priority.rank)
 CITY_LITE = []   # story cities that may fall back to dot + name without shield
 LEADER_CITIES = []   # story cities whose label is covered by an event tag: label moves to a free spot with a leader line (Ridho 2026-12-16 label rule, step 2)
-CITY_PENTING = []   # ep2+ hierarki label: kota penting (kastil lingkaran merah + shield faksi + serif besar)
+CITY_PENTING = []   # ep2+ hierarki label: kota penting (kastil lingkaran merah + serif besar, shield di atas nama negara)
 CITY_CERITA = []    # ep2+ hierarki label: kota biasa/kota cerita (titik merah + italic kecil); kota lain tidak digambar
 VIS = [1.0, 1.0]   # visible share of the map canvas (engine: rail on the right, subtitle band below cover the rest)
 VASSAL_DENS = 0.35   # vassal of an event party: same colour family, below the event realm's 0.55   # background (non-event) realms: coloured, clearly below the event realms' 0.55 (Ridho 2026-12-16)
@@ -39,7 +39,7 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
     _ku = 1.55 if label_hierarki else 1.0   # skala simbol region nomor 3 terkunci (Skipper 19:06/19:11): kota utama 1,55x
     _kk = 2.10 if label_hierarki else 1.0   # kota kecil 2,10x; banner 0,65x di symbols, event 1,80x di block_engine
     fl = lambda sz: font(sz * S, bold=True)
-    lab_paths = []; lab_gid = []
+    lab_paths = []; lab_gid = []; lab_geom = {}   # gid -> (x, y, sz) untuk shield di atas nama negara ep2+ terkunci 19:16
     px_labels = []
     for txt, geom, two in auto_labels:   # shot-specific: placed by pole of inaccessibility, shrunk to fit (info.label_fit), same arc/halo drawing as the mockup labels
         if inside: from partition import geom_inside_box; geom = geom_inside_box(v, geom, inside)
@@ -60,7 +60,7 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
             if any(not (bx_[2] <= q[0] or q[2] <= bx_[0] or bx_[3] <= q[1] or q[3] <= bx_[1]) for q in list(taken) + list(avoid)):
                 dropped.append((t.replace('|', ' '), 'avoid zone' if any(not (bx_[2] <= q[0] or q[2] <= bx_[0] or bx_[3] <= q[1] or q[3] <= bx_[1]) for q in avoid) else 'overlaps label')); continue
             taken.append(bx_)
-        f = fl(sz); lines = t.split('|')
+        f = fl(sz); lines = t.split('|'); lab_geom[t] = (x, y, sz)
         for i, ln in enumerate(lines):
             L_ = text_w(f, ln, tr * S); yy = y + (i - (len(lines) - 1) / 2) * sz * S * 1.15
             lab_paths.append((arc_through(x, yy, L_, 0.10 * L_), ln, f, tr * S)); lab_gid.append(t)
@@ -111,7 +111,7 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
             if kind is None and not _penting and not _cerita: kind = 'penting'
             if kind is None: dropped.append((n, 'bukan kota penting/cerita hierarki ep2+')); continue
             city_kind[n] = kind
-            if kind == 'penting':   # kastil lingkaran merah di titik kota + shield kecil faksi kanan-atas glyph
+            if kind == 'penting':   # kastil lingkaran merah di titik kota; shield di atas nama negara, bukan di castle
                 tw = text_w(fc_penting, n)
                 b_sh = (x - 31 * _sk * S, y - 32 * _sk * S, x + 37 * _sk * S, y + 31 * _sk * S); b_tx = (x + 41 * _sk * S, y - 13 * _sk * S, x + 43 * _sk * S + tw, y + 13 * _sk * S)   # kotak mengikuti kastil 1,55x + shield membesar; teks digeser keluar logo
             else:   # titik merah kota cerita
@@ -240,6 +240,18 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
     # ---- names layer (labels, cities, route) with the mockup's soft shadow
     lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     for pth, ln, f, tr in lab_paths: text_on_path(lay, pth, ln, f, (120, 95, 60, 220) if label_hierarki else (48, 36, 28, 255), track=tr)   # wilayah A renggang sepia ep2+
+    if label_hierarki:   # shield di ATAS nama negara nomor 1 TERKUNCI (Skipper 2026-12-21 19:08 shield dipindah dari castle ke nama negara, 19:12 samping kiri/kanan diuji, 19:16 '1 aja' memilih di atas); shield castle dihapus di bawah
+        from label_hierarki import draw_shield_kecil as _dsk
+        _d = ImageDraw.Draw(lay)
+        for _gid in dict.fromkeys(lab_gid):
+            if _gid not in lab_geom: continue
+            _x, _y, _sz = lab_geom[_gid]; _baris = _gid.count('|') + 1
+            _tok = set(_gid.replace('|', ' ').upper().split())
+            _cand = [w for w in wash if _tok and (_tok <= set(w['name'].upper().replace('-', ' ').split()) or set(w['name'].upper().replace('-', ' ').split()) <= _tok)]
+            _col = min(_cand, key=lambda w: w['geom'].area)['color'] if _cand else (120, 95, 60)
+            _w, _h = 26 * _sk * S, 32 * _sk * S   # 2x shield castle lama, terbaca di atas label (sheet shield-negara/samping)
+            _atas = _y - (_baris - 1) / 2 * _sz * S * 1.15
+            _dsk(_d, _x, _atas - _sz * S * 1.05 - _h / 2 - 3 * S, _w, _h, _col)
     _extra_boxes = []
     if label_hierarki:
         from label_hierarki import draw_label_laut, draw_label_sungai
@@ -255,9 +267,8 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
         _kind = city_kind.get(n) if label_hierarki else None
         _fc = fc_penting if _kind == 'penting' else (fc_biasa if _kind == 'biasa' else fc)
         if _kind == 'penting':
-            from label_hierarki import draw_kastil_lingkaran_merah, draw_shield_kecil
-            draw_kastil_lingkaran_merah(d, x, y, 17 * _sk * S * _ku)   # kota utama 1,55x nomor 3; shield tetap di castle (shield negara belum divonis)
-            draw_shield_kecil(d, x + (20 + (_ku - 1) * 13 * 0.9) * _sk * S, y - (15 + (_ku - 1) * 16 * 0.5) * _sk * S, 13 * _sk * S * _ku, 16 * _sk * S * _ku, city_col[n])
+            from label_hierarki import draw_kastil_lingkaran_merah
+            draw_kastil_lingkaran_merah(d, x, y, 17 * _sk * S * _ku)   # kota utama 1,55x nomor 3; shield castle DIHAPUS, shield pindah di atas nama negara (terkunci 19:16 '1 aja')
         elif _kind == 'biasa':
             from label_hierarki import draw_titik_kota_merah
             draw_titik_kota_merah(d, x, y, 4 * _sk * S * _kk)   # kota kecil 2,10x nomor 3
