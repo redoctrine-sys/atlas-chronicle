@@ -310,3 +310,85 @@ Gerak rutin (berbaris, mendekat, pindah posisi, mengejar) tanpa still —
 cukup panah dan blok pasukan di peta. Still tidak boleh menutupi pasukan,
 panah, dan titik kontak; slot still menghindari ketiganya. Aturan lama
 "tidak ada still di war map sebelum kontak" DIHAPUS.
+## Audit kelengkapan arc sebelum kunci (Skipper, 2026-12-21)
+
+Sebelum arc dan range tahun episode "World When" dikunci, wajib **sapuan
+sistematis wilayah-per-wilayah** seperti pencarian cerita episode 1 (1204) —
+bukan hanya memverifikasi daftar event/arc yang sudah ada. Material lama
+(direktori event, kartu arc) adalah titik awal, bukan bukti kelengkapan;
+arc yang tidak pernah masuk daftar lama tidak akan terlihat oleh verifikasi.
+
+- Sapu semua wilayah dalam jendela range kandidat, termasuk wilayah di
+  luar benang utama episode (jangan terikat benang Mongol/Konstantinopel
+  atau benang episode sebelumnya — koreksi konsep Skipper 2026-12-20).
+- Wilayah tanpa peristiwa signifikan dinyatakan **kosong dengan dasarnya**,
+  bukan dilewati diam-diam.
+- Peristiwa kandidat dinilai dengan ukuran yang sama: signifikansi
+  (mengubah keputusan/takhta/keluarga lain/banyak hidup), ironi terang,
+  hidup orang biasa yang bisa ditampilkan, casus belli pemicu+validasi.
+  Vonis: tulang / kilasan dosis kecil / beat / buang + alasan. Story
+  ditambah asal signifikan+ironi, bukan demi daftar-periksa benua —
+  wilayah tanpa peristiwa tahun itu dibuang, bukan dipaksakan.
+- **Range tahun diuji dari peristiwa tepi**: bandingkan range rekomendasi
+  vs lebih sempit vs lebih lebar; range dipilih yang menampung arc tulang
+  tanpa memaksa, dan peristiwa yang hilang/masuk di tiap pilihan disebut
+  eksplisit. Awal range sebaiknya peristiwa yang menanam retakan/penyebab
+  (mis. 1252 Berke masuk Islam untuk 1258), akhir range penyelesaian
+  arc tulang (mis. 1264 Ariq Böke menyerah), bukan sekadar ±N tahun
+  dari tahun judul.
+- Hasil audit adalah dokumen tersendiri (tabel wilayah: peristiwa
+  terkuat, vonis) sebelum paket keputusan arc/range diajukan ke Skipper.
+  Kasus pemicu aturan ini: persiapan 1258 Baghdad 2026-12-21 — verifikasi
+  66 event lama selesai, tetapi Skipper menangkap bahwa penelusuran arc
+  belum setelusur episode 1 dan mungkin ada yang terlewat.
+- **Durasi mengikuti cerita, bukan episode sebelumnya (Skipper,
+  2026-12-21):** bila semua arc yang lolos audit memang menarik dan
+  signifikan, durasi episode boleh lebih panjang atau lebih pendek dari
+  episode 1 — jangan memotong arc yang layak hanya demi menyamai durasi
+  pilot, dan jangan memanjangkan demi terlihat setara. Jumlah arc dan
+  kedalamannya ditentukan signifikansi+ironi+napas, bukan target menit.
+
+## Kekuatan arc: diagnosis, bukan gerbang (Skipper, 2026-12-21)
+
+Empat pertanyaan untuk menilai arc episode "World When":
+
+1. Ada **titik balik yang bisa ditunjuk** — momen atau proses yang
+   sesudahnya keadaan tidak sama lagi. Bukan wajib keputusan manusia:
+   keputusan raja adalah bentuk yang paling gampang diceritakan, tetapi
+   kecelakaan, wabah, banjir, kelaparan, kerumunan tanpa pemimpin, dan
+   pembusukan pelan juga sah. Aturan "keputusan manusia" yang mutlak
+   bias orang besar dan akan menggugurkan arc sekelas Wabah Hitam.
+2. Sebabnya jelas dan akibatnya terbayar di dalam episode, tanpa
+   lompatan yang membuat penonton rancu.
+3. Ada ironi yang terasa tanpa perlu diceramahi.
+4. Hidup orang biasa bisa ditampilkan, bukan hanya penguasa dan pasukan.
+
+**Empat pertanyaan ini alat diagnosis, bukan gerbang dan bukan skor.**
+Dipakai untuk melihat di mana arc kuat dan di mana tipisnya. Jangan
+dibuat tiering bersyarat angka (tulang wajib 4/4, pendukung 3/4, dst) —
+itu daftar-periksa berkedok rapi: agent mulai menghitung kotak, arc
+dipaksa masuk kotak sebelum ceritanya utuh, dosis ditentukan kotak
+bukan kekuatan cerita. Label tulang/pendukung/kilasan adalah nama yang
+diberikan sesudah penilaian untuk memudahkan perencanaan, bukan kuota
+yang diisi sebelumnya. Dosis dan durasi muncul dari cerita itu sendiri.
+
+Dua hal di luar empat pertanyaan yang tetap ditimbang sebagai penilaian,
+bukan syarat: pegangan penonton (nama/tempat/pertanyaan yang dikenal)
+dan bisa-tidaknya ditampilkan jujur di peta/visual.
+
+Yang mutlak hanya tiga larangan: (a) arc tidak masuk hanya demi
+mewakili wilayah/benua; (b) sebab-akibat yang rancu tidak diceritakan;
+(c) data peta tidak dikarang. Di luar itu penilaian cerita adalah
+penilaian — standar Skipper: "video yang menggairahkan untuk ditonton".
+- **Pertanyaan 2 bukan gerbang tersembunyi (review Code Sonnet kerangka
+  1258, disepakati Skipper 2026-12-21):** akibat yang jatuh di luar range
+  tahun bukan alasan menolak arc. Yang dinilai adalah cerita di dalam
+  range; penutup kilasan/epilog satu kalimat untuk akibat di luar range
+  itu sah. Standar ini berlaku seragam untuk semua kandidat — jangan
+  menolak sebagian kandidat karena akibat luar range sambil menerima
+  yang lain dengan keadaan sama.
+- **Tokoh baru di sepertiga akhir (review Code Sonnet, disepakati
+  Skipper 2026-12-21):** peringatan beban penonton, bukan larangan.
+  Sesudah ±60% durasi, tokoh baru hanya yang mutlak, dan diperkenalkan
+  lewat tokoh/tempat yang sudah dikenal penonton. Angka 60% adalah
+  diagnosis, bukan gerbang.
