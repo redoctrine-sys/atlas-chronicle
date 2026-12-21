@@ -778,6 +778,18 @@ ulang still episode 1.
   kontak, terbaca 1080p, ukuran uji contact sheet) di
   map-timeline §"Inset keymap region di war/tactical"; skill
   ini tidak menyalinnya. Episode 1 apa adanya.
+- **Gaya peta ep2+ terkunci varian B "Aquilan" (vonis Skipper
+  2026-12-21 15:28 WIB, "Better no 2 sih"):** parchment tua,
+  outline wilayah warna lembut pudar + wash sangat tipis (bukan
+  wash penuh ep1, bukan outline tebal berpendar), label huruf
+  renggang mengikuti wilayah, ikon kota kecil, kompas, laut
+  parchment bukan biru, gunung arsir halus dipertahankan, pohon
+  kecil arsir sepia tanpa isi hijau realistis; wilayah yang
+  sedang dibahas ditegaskan sesaat (syarat Kowalski) agar
+  terbaca layar kecil. Rumah aturan, acuan contact sheet panel
+  B, dan referensi Skipper di map-timeline §"Gaya peta terkunci
+  episode 2+"; skill ini tidak menyalinnya. Episode 1 apa
+  adanya.
 - **Variasi tempat/peristiwa:** still dinilai dari variasi, bukan hanya
   jumlah. Jangan mengulang kota yang sama beruntun (pelajaran Blok 18:
   5 panel Samarkand terasa miskin still walau 10/19 shot berpanel).

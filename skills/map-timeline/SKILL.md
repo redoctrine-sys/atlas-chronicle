@@ -488,3 +488,66 @@ Penjabaran Kowalski (ditandai penjabaran, bukan kata Skipper):
   data-shot diterima gate. Preflight ep2+ memperingatkan
   `inset_keymap` (warn) untuk shot war/tactical tanpa deklarasi.
 - Episode 1 apa adanya, tidak render ulang untuk aturan ini.
+
+## Gaya peta terkunci episode 2+ — varian B "Aquilan" (vonis Skipper 2026-12-21)
+
+Kata Skipper persis (15:28 WIB, menunjuk contact sheet uji gaya):
+"Better no 2 sih". Sebelumnya (15:26 WIB): "Aku ingin map seperti
+ini. Jadi untuk gunung aku dah suka. Kalau pphonnya belum. Kalau
+wash arealnya dibuat outline gini menurutmu gimana?" lalu
+(15:27 WIB, referensi kedua): "Jadinya harusnya seperti ini".
+
+**Acuan terkunci:** panel B contact sheet
+`~/workspace/your_files/contact-sheet-gaya-peta-ep2-outline-20261221.png`
+(panel terpisah `-B.png`; A = wash penuh gaya ep1, C = outline
+tebal berpendar). Referensi Skipper:
+`~/workspace/user/files/1000066376_0_g6cc.jpg` (referensi pertama,
+outline tebal) dan `~/workspace/user/files/1000066391_1_tknw.jpg`
+(referensi kedua, peta "Aquilan Empire" — target jadinya, lebih
+halus dari referensi pertama). Batas wilayah di contact sheet itu
+skematis untuk uji gaya, bukan data peta final; yang terkunci
+gayanya, bukan geometrinya.
+
+Gaya terkunci episode 2+:
+
+- **Parchment tua** sebagai kanvas; **laut parchment, bukan biru**.
+- Wilayah = **outline warna lembut pudar + wash sangat tipis** di
+  interior. **Bukan wash penuh** (gaya ep1/L12, panel A) dan
+  **bukan outline tebal berpendar** (referensi pertama, panel C —
+  terasa modern/game). Identitas wilayah terbaca dari warna
+  outline-nya; interior parchment membiarkan arsir lanskap hidup.
+- **Label wilayah huruf renggang mengikuti bentuk wilayah**
+  (letter-spaced mengikuti bentangan polity), bukan label padat
+  satu titik.
+- **Ikon kota kecil** di peta; **kompas** tampil sebagai ornamen
+  peta.
+- **Gunung arsir halus dipertahankan** — Skipper sudah suka
+  gunungnya (15:26 WIB).
+- **Pohon kecil arsir sepia sekeluarga gunung, tanpa isi hijau
+  realistis** — pohon gaya lama belum disukai Skipper (15:26 WIB:
+  "Kalau pphonnya belum"); pohon hijau realistis tidak dipakai.
+- Aturan lanskap per mode yang sudah terkunci tetap berlaku di
+  dalam gaya ini (tactical gunung saja; war pohon+gunung; region
+  tanpa pohon) — gaya B mengubah cara menggambarnya, bukan
+  keberadaannya.
+
+Syarat Kowalski yang ikut terkunci bersama vonis ini (diusulkan
+Kowalski saat contact sheet diserahkan, bukan kata Skipper):
+**wilayah yang sedang dibahas ditegaskan sesaat** — outline-nya
+sedikit menebal dan/atau wash-nya naik tipis — agar terbaca di
+layar kecil saat penonton harus tahu wilayah mana yang berubah;
+di luar momen itu gaya halus B berlaku penuh. Penegasan ini
+menggantikan cara ep1 "wilayah dibahas menyala penuh" untuk
+episode 2+; sebutan sambil lalu tetap cukup label + outline biasa.
+
+Hubungan dengan kunci lama: L12 (gaya peta v4 wash cat air) dan
+aturan wash penuh §4 tetap berlaku **episode 1 apa adanya** —
+tidak ada render ulang ep1 untuk gaya ini. Untuk episode 2+,
+bagian ini yang berlaku bila bertentangan dengan L12/§4 soal
+wash/outline/pohon/laut; aturan lain L12 (proyeksi, border hanya
+polity event aktif + tetangga, dsb.) tidak diubah bagian ini.
+Angka persis (ketebalan outline, kadar wash tipis, ukuran ikon/
+kompas di 1080p) disetel di render tes Baghdad dan vonis mata
+Skipper, bukan dikunci angka di sini. Cek visual contact sheet
+wajib sebelum render episode: frame harus terbaca sebagai gaya B,
+bukan A atau C.
