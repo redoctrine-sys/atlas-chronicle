@@ -249,6 +249,7 @@ Teks penuh yang mengikat: **`references/atlas-chronicles.md` bagian C**. Perubah
 8. **Pace 110–120 kata/menit termasuk jeda**; napas 2,5 dtk, jeda pindah blok 1,2 dtk, lima hening besar 4 dtk. Durasi boleh naik karena napas/isi, tercatat; tidak pernah karena padding.
 9. Skor diukur dari parameter konsep, bukan kelengkapan daftar. Look-ahead hanya penutup family.
 10. **Pola bahasa Skipper mengikat:** prolog *Imagine* + satu wilayah satu ironi, jembatan lewat hal yang sudah dikenal, nama bersama peran/asal/hubungan, keterangan eksplisit (armada/pasukan disebut asal + muatannya), niat → tindakan → akibat, casus belli berurutan, kata sehari-hari 1–2 kalimat per baris, detail tapi jangan bertele-tele. Teks penuh: `references/atlas-chronicles.md` §F butir 1–18.
+11. **Saran rasa Opus episode 2+ (dicatat 2026-12-21 atas perintah Skipper; saran Opus, bukan aturan Skipper):** disiplin nama (satu pemeran utama + maks dua pendukung per blok, tokoh sekali lewat jadi peran), larangan cerita ulang (callback satu kalimat), pembuka blok hook adegan bukan formula "Now we move to…", hook/akhir berbentuk adegan (60 detik pertama Blok 1 langsung taruhan; epilog maks 5–6 ekor kronologis/per wilayah, ditutup rekap dunia + jembatan episode berikutnya). Teks penuh + provenance: `references/atlas-chronicles.md` §G; arsitektur napas/bloknya di story-and-shots. Episode 1 apa adanya.
 
 Rincian struktur per mode (bab, contoh peta beat, rewind, cliff): `references/mode-tutur.md`.
 

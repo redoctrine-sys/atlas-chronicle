@@ -654,6 +654,18 @@ Menunggu mata/telinga Skipper (jangan diputuskan agent):
 - Merge ke main; tulis ulang riwayat git (rar/mp4 lama di riwayat) sesudah pilot terbit; 1215 vs 1219
   untuk urutan seri; penyempitan aturan sapuan batas bab.
 
+Saran rasa Opus untuk episode 2 (dicatat 2026-12-21 atas perintah
+Skipper 14:32 WIB; **saran Opus, bukan aturan Skipper** — panel still
+dan jeda napas antarblok tetap aturan Skipper sendiri): tiga
+perbaikan terbesar review rasa episode 1 — (1) disiplin nama +
+larangan cerita ulang, (2) arsitektur napas menempel babak + blok
+terberat jangan menit 50+, (3) hook/akhir berbentuk adegan, epilog
+dibatasi 5–6 ekor, ditutup rekap dunia + jembatan episode berikutnya.
+Rumah: script-forge `references/atlas-chronicles.md` §G (butir 1+3),
+story-and-shots §"Arsitektur napas dan blok episode 2+" (butir 2),
+checklist `CHECKLIST-PERBAIKAN-1204.md` bagian terakhir. Episode 1
+apa adanya.
+
 Sengaja dibiarkan untuk episode 2 (stop rule §1.3, jangan dibuka tanpa
 perintah Skipper atau cacat fakta baru):
 - Ghost transisi kamera ±0,7–0,9 dtk; kartu B6-15 tanpa panel + sinkron VO;

@@ -763,6 +763,56 @@ ulang still episode 1.
   plan (enum: tembok-jebol, kota-jatuh, pemimpin-tewas-tertangkap,
   pasukan-kabur, perjanjian-menyerah); gerak rutin tanpa still.
 
+## Arsitektur napas dan blok episode 2+ (saran Opus, dicatat 2026-12-21 atas perintah Skipper)
+
+**Provenance dan status:** butir 2 dari tiga perbaikan rasa terbesar
+review rasa Opus atas episode 1 (2026-12-21, §9 laporan
+`review-rasa-opus-1204-20261221.md`). Dicatat **atas perintah Skipper
+2026-12-21 14:32 WIB** supaya dipakai menyusun episode 2, tetapi ini
+**saran Opus, bukan aturan Skipper** — patokan diagnosis arsitektur
+blok, bukan gerbang kaku; penyimpangan beralasan cerita dicatat di
+kerangka/shot plan. Yang **sudah aturan Skipper sendiri** di wilayah
+ini dan tidak diubah bagian ini: panel still terikat kata kunci VO,
+selingan fullscreen + tulisan singkat/quote, dan **jeda napas
+antarblok** (hening + summary blok sebelumnya + jembatan blok
+berikutnya, field `jeda_napas_dtk`) — semuanya satu rumah di
+§"Aturan still episode 2+" di atas; bagian ini tidak mendefinisikannya
+ulang, hanya menata **di mana** napas dan blok berat diletakkan.
+Sisi naskahnya (disiplin nama, larangan cerita ulang, bunyi pembuka
+blok, hook/akhir) satu rumah di script-forge
+`references/atlas-chronicles.md` §G — skill ini hanya menunjuk ke
+sana. **Episode 1 apa adanya**, tidak render ulang karena bagian ini.
+
+- **Napas menempel ke babak:** jeda napas antarblok (aturan Skipper
+  di atas) diprioritaskan dan dibuat paling terasa pada **tiap
+  pergantian babak** — di episode 1 jeda antarblok ±0–3 dtk terasa
+  berlari dan pergantian babak tidak terasa momen. Bentuk saran
+  Opus: selingan fullscreen pembuka blok pertama babak baru memuat
+  **summary keadaan peta dunia** (dunia sampai di mana sesudah babak
+  sebelumnya) + hening, lalu jembatan masuk blok berikutnya. Ini
+  tetap menempel pada selingan pembuka blok yang sudah ada —
+  **bukan kartu babak** dan tanpa judul babak di layar (definisi
+  babak Skipper di §"Pohon produksi" tetap berlaku); isinya masuk
+  `teks_selingan` + `jeda_napas_dtk` blok pertama babak itu.
+- **Blok terberat jangan di menit 50+:** blok terpanjang/terpadat
+  (paling banyak nama, silsilah, atau rencana) tidak diletakkan di
+  sepertiga akhir episode. Kasus episode 1: Blok 20 terpanjang
+  (289 dtk) diletakkan paling akhir sebelum epilog, dan kluster
+  rencana dua front + silsilah Ferrand–Joan–Baldwin jatuh di menit
+  52:41–53:53, berimpitan jeda antar-panel terpanjang — titik rawan
+  skip tertinggi. Di kerangka, urutan blok diuji terhadap kurva
+  beban: beban nama/abstraksi menurun memasuki epilog, bukan
+  memuncak. Bila kronologi memaksa blok berat di akhir, alasannya
+  dicatat dan bebannya dipecah/diringankan (disiplin nama
+  script-forge §G1), bukan dibiarkan.
+- **Pembuka blok = hook adegan:** tiap blok dibuka selingan
+  fullscreen jeda napas (aturan Skipper) dan kalimat pertama VO
+  berbentuk adegan/taruhan, bukan formula "Now we move to…" —
+  bunyi kalimatnya satu rumah di script-forge §G2; tugas shot plan
+  di sini memastikan urutan visualnya: selingan + hening dulu
+  (summary/jembatan), baru VO adegan blok baru, tidak menempel
+  melintasi batas blok.
+
 ## Aturan hidup dari map-collage-events (diangkat 2026-12-21 sebelum arsip)
 
 - **Kartu basi dikosongkan di shot montase/putar** (Skipper 2026-12-11): kartu fakta yang tetap tampil melintasi konteks baru terbaca sebagai fakta usang; kosongkan/sembunyikan selama shot montase/putar.
