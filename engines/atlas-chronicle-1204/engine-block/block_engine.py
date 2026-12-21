@@ -668,6 +668,8 @@ def _cache_extra():   # engine.py (land mask / sea fix), terrain layer module + 
         b_+=b'LABELH1'+open(os.path.join(_d,'mapstyle','label_hierarki.py'),'rb').read()+json.dumps(CFG['style']['label_hierarki'],sort_keys=True,default=str).encode()
     if CFG.get('style',{}).get('base_feel'):   # base feel L2 ep2+ (koreksi Skipper 2026-12-21 18:22): konfigurasi masuk hash, cache base berwarna lama tidak dipakai
         b_+=b'FEEL1'+json.dumps(CFG['style']['base_feel'],sort_keys=True,default=str).encode()
+    if CFG.get('style',{}).get('kota_tambah'):   # kota tambahan region nomor 2 TERKUNCI 19:42: modul + data resmi + konfigurasi masuk hash
+        b_+=b'KOTA2'+open(os.path.join(_d,'mapstyle','kota_region.py'),'rb').read()+open(os.path.join(_d,'data','kota-kecil-region.json'),'rb').read()+json.dumps(CFG['style']['kota_tambah'],sort_keys=True,default=str).encode()
     return b_
 def _cache_key(si):   # palette/short/deny-box in key: config colour/label edits must invalidate cached maps (G4/G7)
     src = open(os.path.join(BASE, IN['regional_module'] if IN.get('regional_module') else 'peta/regional/render_peta_regional_uji90.py'), 'rb').read() if True else b''
@@ -710,7 +712,7 @@ for si,s in enumerate(SHOTS):
         RV.BG_DENS=CFG.get('style',{}).get('background_realms',{}).get('region_wash_dens',RV.BG_DENS)   # Ridho 2026-12-16: region map, realms without event = no wash, borders+labels stay
         _rr=CFG.get('style',{}).get('realm_rules',{}); _info.LORD_MERGE_PREFIX.clear(); _info.LORD_MERGE_PREFIX.update(_rr.get('lord_merge_prefix',{})); _info.NOT_VASSAL_PREFIX[:]=[x.lower() for x in _rr.get('not_vassal_prefix',[])]; _info.PAL.clear(); _info.PAL.update(CFG.get('style',{}).get('realm_palette',{}))   # realm names live in the episode config, not in the code
         RV.VIS[:]=[MW/float(W),MH/float(H)]
-        RV.CITY_RANK[:]=CFG.get('style',{}).get('city_priority',{}).get('rank',[]); RV.CITY_LITE[:]=CFG.get('style',{}).get('city_priority',{}).get('story_lite',[]); RV.CITY_PENTING[:]=CFG.get('style',{}).get('city_priority',{}).get('penting',RV.CITY_RANK); RV.CITY_CERITA[:]=RV.CITY_LITE;   # hierarki ep2+: penting=kastil merah, cerita=titik merah _lvr=CFG.get('style',{}).get('label_visibility_rule',{}); RV.LEADER_CITIES[:]=(_lvr.get('story_labels',[]) if _lvr.get('enabled') and 'leader_line_to_free_spot' in _lvr.get('order',[]) else [])
+        RV.CITY_RANK[:]=CFG.get('style',{}).get('city_priority',{}).get('rank',[]); RV.CITY_LITE[:]=CFG.get('style',{}).get('city_priority',{}).get('story_lite',[]); RV.CITY_PENTING[:]=CFG.get('style',{}).get('city_priority',{}).get('penting',RV.CITY_RANK); RV.CITY_CERITA[:]=RV.CITY_LITE; RV.CITY_TAMBAHAN[:]=[];   # hierarki ep2+: penting=kastil merah, cerita=titik merah; kota tambahan nomor 2 diisi _cityfn region saja _lvr=CFG.get('style',{}).get('label_visibility_rule',{}); RV.LEADER_CITIES[:]=(_lvr.get('story_labels',[]) if _lvr.get('enabled') and 'leader_line_to_free_spot' in _lvr.get('order',[]) else [])
         from shapely.geometry import Point as _Pt, box as _bx
         _v=fr.v; _pins={p[0] for p in s.get('pins',[])}
         _alias=lambda ns: set(ns)|({'Kingdom of England','Angevin Empire'} if {'Kingdom of England','Angevin Empire'} & set(ns) else set())   # Cliopatria geometry flips Angevin Empire (-1209) -> Kingdom of England (1210-): act either name lights the wash that exists (B10-12..17 green/tan, B21-02 green, G4)
@@ -766,7 +768,18 @@ for si,s in enumerate(SHOTS):
             _auto=[a for _i,a in enumerate(_auto) if _i not in _drop]; _auto_src=[a for _i,a in enumerate(_auto_src) if _i not in _drop]; _auto_w=[a for _i,a in enumerate(_auto_w) if _i not in _drop]
         def _cityfn(wash):
             out=[]; col={}
-            for nama,lon,lat in CITIES:
+            _kota=list(CITIES)
+            _kt=CFG.get('style',{}).get('kota_tambah') or {}
+            if _label_hierarki_on() and shot_level(s)=='region' and _kt.get('level'):
+                from mapstyle.kota_region import kota_tambahan as _kota_tambahan
+                _ada={str(_c[0]).lower() for _c in _kota}
+                _extra=[_c for _c in _kota_tambahan(_kt.get('level'),_v.bbox) if _c[0].lower() not in _ada]
+                RV.CITY_TAMBAHAN[:]=[c[0] for c in _extra]
+                RV.CITY_CERITA[:]=list(dict.fromkeys(RV.CITY_CERITA+RV.CITY_TAMBAHAN))
+                if not RV.CITY_RANK: RV.CITY_RANK[:]=list(dict.fromkeys(RV.CITY_PENTING+RV.CITY_LITE+RV.CITY_TAMBAHAN))
+                else: RV.CITY_RANK[:]=list(dict.fromkeys(RV.CITY_RANK+RV.CITY_TAMBAHAN))
+                _kota+=_extra   # data resmi per region nomor 2; kota penting/cerita tetap di depan, tambahan mengalah ke label negara di region_v17
+            for nama,lon,lat in _kota:
                 if nama.upper() in {str(_p_).upper() for _p_ in _pins}: continue
                 _cx,_cy=_v.proj(lon,lat)   # city under a tag/shield zone: not drawn (rule 25.13 priority)
                 if any(not (_cx+90*_fx*_kz<_a[0] or _a[2]<_cx-8*_kz or _cy+14*_kz<_a[1] or _a[3]<_cy-14*_kz) for _a in _avoid): continue

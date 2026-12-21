@@ -758,6 +758,23 @@ dengan acuan ini:
 - Nama sungai format "Nama R." R. di belakang mengikuti
   alur, setiap sungai yang benar-benar digambar bernama
   dari data Natural Earth; label tanpa garis tidak tampil.
+- Jumlah kota region kepadatan **nomor 2 terkunci** (Skipper
+  2026-12-21 19:36 "Di region map ini. Aku ingin kamu
+  menambah jumlah kota di mapnya", 19:42 atas
+  contact-sheet-tambah-kota-region "No 2"): France 10 kota
+  dan Konstantinopel 8 kota pada frame acuan. Daftar kota
+  kecil bersejarah adalah **data resmi engine per region**
+  `engines/atlas-chronicle-1204/engine-block/data/kota-kecil-region.json`
+  (France tambahan Amiens, Orléans, Chartres, Auxerre,
+  Dijon, Metz; Konstantinopel tambahan Didymoteicho,
+  Anchialos, Gallipoli, Nicomedia, Prusa), aktif lewat
+  `style.kota_tambah: {level: 2}` template Baghdad, region
+  hierarki label episode 2+ saja. Kota penting/cerita tetap
+  prioritas; kota tambahan titik merah nama kota kecil
+  prioritas terendah, namanya pindah atau kotanya gugur
+  supaya **label negara tidak ter-drop karena kota
+  tambahan**. Tanpa konfigurasi jalur lama persis;
+  tactical/war/world/episode 1 tidak diubah.
 - Acuan visual terkunci di repo:
   `review-image/region-ep2-terkunci-20261221/`
   (`visual-terkunci-region.png` France B1-03 +
@@ -939,9 +956,12 @@ Yang terkunci, satu paket:
    Kota penting dinyatakan data episode
    (`style.city_priority.penting`, cadangan `rank`).
 3. **Kota biasa B** — **titik merah + italic nama kota kecil
-   1,65× dibesarkan lagi (opsi B terkunci 19:31)**, hanya
-   kota cerita (`style.city_priority.story_lite`); kota di
-   luar penting/cerita tidak digambar di mode ini.
+   1,65× dibesarkan lagi (opsi B terkunci 19:31)**, kota
+   cerita (`style.city_priority.story_lite`) plus kota kecil
+   tambahan kepadatan nomor 2 terkunci 19:42 dari data resmi
+   per region (`style.kota_tambah: {level: 2}`); kota
+   penting/cerita prioritas, tambahan mengalah ke label
+   negara; kota di luar itu tidak digambar di mode ini.
 4. **Pasukan B** — label kecil **warna faksi di bawah banner**
    varian 3 terkunci (label war ber-`side`); label rute juga
    teks kecil warna faksi, tanpa tag sobek.

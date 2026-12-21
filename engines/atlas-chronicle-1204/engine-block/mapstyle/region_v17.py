@@ -16,6 +16,7 @@ CITY_LITE = []   # story cities that may fall back to dot + name without shield
 LEADER_CITIES = []   # story cities whose label is covered by an event tag: label moves to a free spot with a leader line (Ridho 2026-12-16 label rule, step 2)
 CITY_PENTING = []   # ep2+ hierarki label: kota penting (kastil lingkaran merah + serif besar, shield di atas nama negara)
 CITY_CERITA = []    # ep2+ hierarki label: kota biasa/kota cerita (titik merah + italic kecil); kota lain tidak digambar
+CITY_TAMBAHAN = []  # kota kecil tambahan kepadatan nomor 2 TERKUNCI 19:42: prioritas terendah, mengalah ke kota penting/cerita dan label negara
 VIS = [1.0, 1.0]   # visible share of the map canvas (engine: rail on the right, subtitle band below cover the rest)
 VASSAL_DENS = 0.35   # vassal of an event party: same colour family, below the event realm's 0.55   # background (non-event) realms: coloured, clearly below the event realms' 0.55 (Ridho 2026-12-16)
 GAIN = 0.34
@@ -36,6 +37,8 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
         img, land, rel, fac = render_base(v, seeds, wash, gain=GAIN, palette='sage', carve=strait, tint=0.4, sea=(241, 236, 225), contour=500, contour_alpha=0.3, coast_alpha=0.6, gradasi=gradasi)
     P = lambda lo, la: tuple(float(a) for a in v.proj(lo, la))
     _sk = 0.75 if label_hierarki else 1.0   # skala region opsi A terkunci (Skipper 2026-12-21 18:18); tanpa hierarki ep1 persis
+    from label_hierarki import skala_font as _skala_font_negara
+    _fn = _skala_font_negara('region', 'negara') if label_hierarki else 1.0   # font negara nomor 2 terkunci 19:43: ukuran+tracking label negara 1,20x, shield mengikuti sz label
     _ku = 1.55 if label_hierarki else 1.0   # skala simbol region nomor 3 terkunci (Skipper 19:06/19:11): kota utama 1,55x
     _kk = 2.10 if label_hierarki else 1.0   # kota kecil 2,10x; banner 0,52x di symbols, event 1,80x di block_engine
     fl = lambda sz: font(sz * S, bold=True)
@@ -44,11 +47,11 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
     for txt, geom, two in auto_labels:   # shot-specific: placed by pole of inaccessibility, shrunk to fit (info.label_fit), same arc/halo drawing as the mockup labels
         if inside: from partition import geom_inside_box; geom = geom_inside_box(v, geom, inside)
         if avoid: from partition import geom_minus_boxes; geom = geom_minus_boxes(v, geom, avoid)   # free spot of the polygon, away from tag/shield zones
-        r_ = label_fit(v, geom, txt, 20 * _sk, 5 * _sk, min_size=10 * _sk, two_line=two, inside=inside)   # wilayah A region 0,75x
+        r_ = label_fit(v, geom, txt, 20 * _sk * _fn, 5 * _sk * _fn, min_size=10 * _sk * _fn, two_line=two, inside=inside)   # wilayah A region 0,75x, font negara 1,20x terkunci 19:43
         if r_: x_, y_, sz_, ln_ = r_; px_labels.append((ln_.replace(chr(10), '|'), x_, y_, sz_, max(2, round(sz_ * 0.27))))
     if city_fn: cities, city_col = city_fn(wash)
     dropped = []
-    items = [(t, *P(lo, la), sz * _sk, tr * _sk, False) for t, lo, la, sz, tr in labels] + [(*p_, True) for p_ in px_labels]   # label eksplisit ikut skala region opsi A; auto sudah diskalakan di label_fit
+    items = [(t, *P(lo, la), sz * _sk * _fn, tr * _sk * _fn, False) for t, lo, la, sz, tr in labels] + [(*p_, True) for p_ in px_labels]   # label eksplisit ikut skala region opsi A + font negara 1,20x terkunci 19:43; auto sudah diskalakan di label_fit
     taken = []
     for t, x, y, sz, tr, auto in items:
         if not (40 < x < W - 40 and 30 < y < H - 30):
@@ -70,7 +73,7 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
     _fk = _skala_font('region', 'kota_kecil') if label_hierarki else 1.0   # kota kecil 1,65x dibesarkan lagi di atas opsi B
     fc_penting = font(19 * _sk * _fb * S, bold=True)   # serif besar kota penting hierarki ep2+, region 0,75x font opsi B 1,67x
     fc_biasa = font(13 * _sk * _fk * S, italic=True)   # italic kecil kota cerita hierarki ep2+, region 0,75x font kota kecil 1,65x
-    _penting = {n_.lower() for n_ in CITY_PENTING}; _cerita = {n_.lower() for n_ in CITY_CERITA}
+    _penting = {n_.lower() for n_ in CITY_PENTING}; _cerita = {n_.lower() for n_ in CITY_CERITA}; _tambahan = {n_.lower() for n_ in CITY_TAMBAHAN}
     city_kind = {}
     keep = np.zeros((H, W), np.uint8); boxes = []
     def kbox(b, m=0):
@@ -110,7 +113,7 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
         x, y = P(lo, la)
         if not (_vis[0] + 10 * S < x < _vis[2] - 10 * S and _vis[1] + 10 * S < y < _vis[3] - 10 * S): continue
         if label_hierarki:
-            kind = 'penting' if n.lower() in _penting else ('biasa' if n.lower() in _cerita else None)
+            kind = 'penting' if n.lower() in _penting else ('biasa' if n.lower() in _cerita or n.lower() in _tambahan else None)
             if kind is None and not _penting and not _cerita: kind = 'penting'
             if kind is None: dropped.append((n, 'bukan kota penting/cerita hierarki ep2+')); continue
             city_kind[n] = kind
@@ -134,7 +137,7 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
         ovb = lambda a, b: not (a[2] + 2 * S <= b[0] or b[2] + 2 * S <= a[0] or a[3] + 2 * S <= b[1] or b[3] + 2 * S <= a[1])
         kept = []; kb_ = []; pend_leader = []
         rk = {n_.lower(): i for i, n_ in enumerate(CITY_RANK)}; lite = {n_.lower() for n_ in CITY_LITE}
-        for g_ in sorted(city_geo, key=lambda g: (rk.get(g[0].lower(), 999), city_geo.index(g))):   # importance first, then data order
+        for g_ in sorted(city_geo, key=lambda g: (g[0].lower() in _tambahan, rk.get(g[0].lower(), 999), city_geo.index(g))):   # kota penting/cerita dulu; kota tambahan nomor 2 paling akhir
             if any(ovb(g_[5], z) for z in avoid + kb_) and not any(ovb(g_[4], z) for z in avoid):   # name collides but shield/dot is free: MOVE the name (left/above/below the dot), never delete it for a collision (review v3 N2)
                 _tw = g_[5][2] - g_[5][0]
                 if label_hierarki and g_[4]:   # nama pindah menghindar logo membesar nomor 3
@@ -149,6 +152,18 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
                 for _alt in _alts:
                     if _alt[0] >= _vis[0] + 4 * S and _alt[1] >= _vis[1] + 4 * S and _alt[2] <= _vis[2] - 4 * S and _alt[3] <= _vis[3] - 4 * S and not any(ovb(_alt, z) for z in avoid + kb_ + list(grp_pre.values())) and not any(ovb(g_[4], z) for z in grp_pre.values()):   # a moved city name (or its newly-kept shield) must not kill a realm label (PARIS/FRANCE B20-10, GEORGIA B9-08)
                         g_ = (g_[0], g_[1], g_[2], g_[3], g_[4], _alt); break
+            if label_hierarki and g_[0].lower() in _tambahan and any(ovb(g_[4], z) or ovb(g_[5], z) for z in grp_pre.values()):
+                # label negara tidak ter-drop karena kota tambahan: nama kota tambahan pindah, gagal pindah kota tambahan yang gugur
+                _tw = g_[5][2] - g_[5][0]; _gx0, _gy0, _gx1, _gy1 = g_[4]; _moved = None
+                if not any(ovb(g_[4], z) for z in grp_pre.values()):
+                    for _alt in [(_gx0 - 4 * S - _tw, g_[2] - 10 * S, _gx0 - 2 * S, g_[2] + 10 * S),
+                                 (g_[1] - _tw / 2, _gy0 - 22 * S, g_[1] + _tw / 2, _gy0 - 2 * S),
+                                 (g_[1] - _tw / 2, _gy1 + 2 * S, g_[1] + _tw / 2, _gy1 + 22 * S)]:
+                        if _alt[0] >= _vis[0] + 4 * S and _alt[1] >= _vis[1] + 4 * S and _alt[2] <= _vis[2] - 4 * S and _alt[3] <= _vis[3] - 4 * S and not any(ovb(_alt, z) for z in avoid + kb_ + list(grp_pre.values())):
+                            _moved = _alt; break
+                if _moved is None:
+                    dropped.append((g_[0], 'city tambahan: mengalah ke label negara')); continue
+                g_ = (g_[0], g_[1], g_[2], g_[3], g_[4], _moved)
             if any(ovb(g_[4], z) or ovb(g_[5], z) for z in avoid):
                 if g_[0].lower() in {n_.lower() for n_ in LEADER_CITIES}: pend_leader.append(g_)
                 else: dropped.append((g_[0], 'city: event zone'))

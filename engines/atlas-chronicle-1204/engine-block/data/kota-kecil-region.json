@@ -1,0 +1,27 @@
+{
+  "_status": "Data resmi engine kota kecil bersejarah region episode 2+, kepadatan nomor 2 TERKUNCI vonis Skipper 2026-12-21 19:36 'Di region map ini. Aku ingin kamu menambah jumlah kota di mapnya', 19:42 atas contact-sheet-tambah-kota-region 'No 2'. France 10 kota dan Konstantinopel 8 kota pada frame acuan. Kota penting/cerita tetap prioritas; kota tambahan ini prioritas terendah dan mengalah ke label negara.",
+  "level_terkunci": 2,
+  "region": {
+    "france": {
+      "bbox": [-5.0, 42.0, 10.0, 51.5],
+      "kota": [
+        ["Amiens", 2.30, 49.89],
+        ["Orléans", 1.91, 47.90],
+        ["Chartres", 1.49, 48.44],
+        ["Auxerre", 3.57, 47.80],
+        ["Dijon", 5.04, 47.32],
+        ["Metz", 6.18, 49.12]
+      ]
+    },
+    "konstantinopel": {
+      "bbox": [24.0, 38.5, 33.0, 43.5],
+      "kota": [
+        ["Didymoteicho", 26.50, 41.35],
+        ["Anchialos", 27.65, 42.56],
+        ["Gallipoli", 26.67, 40.41],
+        ["Nicomedia", 29.92, 40.77],
+        ["Prusa", 29.06, 40.19]
+      ]
+    }
+  }
+}
