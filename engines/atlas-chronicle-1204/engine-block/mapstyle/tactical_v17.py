@@ -117,7 +117,7 @@ def render_tactical(v, clio, active, labels=(), cities=(), grey=(), auto_labels=
     for big, pp, _rn in rivers: river_ribbon(d, pp, (3.4 if big else 2.2) * S, under=(210, 196, 166), fill=(150, 176, 188), edge=(70, 84, 92))
     _extra_boxes = []
     if label_hierarki:
-        from label_hierarki import draw_label_laut, draw_label_sungai
+        from label_hierarki import draw_label_laut, draw_label_sungai, format_nama_sungai
         _story = {str(x).lower() for x in (sungai_cerita or ())}
         _done_river = set()
         for big, pp, rn in rivers:   # sungai A: italic biru mengikuti alur, sungai cerita (nama dari data-shot; tanpa daftar: sungai besar saja, maks 2)
@@ -125,7 +125,7 @@ def render_tactical(v, clio, active, labels=(), cities=(), grey=(), auto_labels=
             if _story and rn.lower() not in _story: continue
             if not _story and not big: continue
             if len(_done_river) >= 2: break
-            _b = draw_label_sungai(lay, [tuple(q) for q in pp], rn, font(14 * S, italic=True), track=S)
+            _b = draw_label_sungai(lay, [tuple(q) for q in pp], format_nama_sungai(rn), font(14 * S, italic=True), track=S)
             if _b: _extra_boxes.append(_b); _done_river.add(rn.lower())
         for lb in label_laut or ():   # laut italic sejajar ombak dari data-shot
             _lx, _ly = P(lb['lon'], lb['lat'])

@@ -817,6 +817,13 @@ juga diperbesar"; 19:11 WIB atas contact sheet skala simbol:
 banner 0,65×, kota utama 1,55×, event 1,80×, kota kecil
 2,10×**, faktor relatif sesudah skala region 0,75×, region
 episode 2+ saja; tactical/war tetap 1,0×, world tidak diubah.
+19:23 WIB: "logo pasukan kecilkan lagi, lalu posisi shield
+terhadap font dinaikan sedikit"; 19:27 WIB atas contact sheet
+banner shield naik: "Yang ini opsi nomor 2" — **banner region
+0,52× dan shield di atas nama negara naik 8×S dari posisi
+terkunci 19:16, nomor 2 terkunci**, region episode 2+ saja;
+nama pasukan tetap font C 1,30×, tactical/war/world tidak
+diubah.
 Posisi teks kota, kotak glyph, zona avoid, dan keep-out
 peristiwa digeser mengikuti logo yang membesar. 19:08 WIB:
 "Nama negara seperti byzantium empire di atasnya diberi shield
@@ -860,11 +867,17 @@ Yang terkunci, satu paket:
    sejajar garis ombak** di bawahnya (koreksi Skipper 18:12,
    menggantikan D), dari data-shot `label_laut`
    (`{text, lon, lat, angle}`), tidak dikarang engine.
-6. **Sungai A** — **italic biru mengikuti alur**, sungai
-   cerita: region dari data-shot `label_sungai`
-   (`{text, pts}`), tactical dari `sungai_cerita` (nama
-   sungai; tanpa daftar hanya sungai besar, maksimal 2), war
-   dari `war.rivers`.
+6. **Sungai A** — **italic biru mengikuti alur**, format
+   **"Nama R." R. di belakang** (terkunci 19:26): region
+   **setiap sungai yang benar-benar digambar** (geometri
+   Natural Earth potongan ≥3 derajat, ambang sama landscape
+   region) diberi nama dari data NE itu sendiri, tidak
+   dikarang; segmen nama ganda sungai yang sama diseragamkan
+   satu nama (Rhin/Rhine → **Rhine R.**); label sungai yang
+   garisnya tidak tergambar (mis. Sakarya di frame region
+   Konstantinopel) **tidak ditampilkan**. Tactical dari
+   `sungai_cerita` (tanpa daftar hanya sungai besar, maksimal
+   2) dan war dari `war.rivers`, format "Nama R." sama.
 7. **Peristiwa opsi C** — **label langsung di titik
    peristiwa** (serif warna faksi di bawah titik pin, halo
    kertas), didaftarkan **subjek keras keep-out**
@@ -891,8 +904,10 @@ Font opsi C di `label_hierarki.SKALA_FONT_REGION` (kota besar
 1,30× di `block_engine`); acuan
 `~/workspace/your_files/contact-sheet-font-kota-pasukan-20261221.png`
 panel C. Skala simbol nomor 3 di `label_hierarki.SKALA_SIMBOL_REGION`
-(banner 0,65× lewat `symbols.banner_size_region`/
-`banner_size(..., skala=0,65)`, kota utama 1,55× dan kota
+(banner 0,52× lewat `symbols.banner_size_region`/
+`banner_size(..., skala=0,52)`, shield naik 8×S lewat
+`label_hierarki.SHIELD_NAIK_REGION` di `region_v17`, kota
+utama 1,55× dan kota
 kecil 2,10× di `region_v17`, event 1,80× titik+offset label
 dengan font 1,24× di `block_engine`); acuan
 `~/workspace/your_files/contact-sheet-skala-simbol-20261221.png`

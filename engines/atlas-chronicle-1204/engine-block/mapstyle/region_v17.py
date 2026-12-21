@@ -37,7 +37,7 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
     P = lambda lo, la: tuple(float(a) for a in v.proj(lo, la))
     _sk = 0.75 if label_hierarki else 1.0   # skala region opsi A terkunci (Skipper 2026-12-21 18:18); tanpa hierarki ep1 persis
     _ku = 1.55 if label_hierarki else 1.0   # skala simbol region nomor 3 terkunci (Skipper 19:06/19:11): kota utama 1,55x
-    _kk = 2.10 if label_hierarki else 1.0   # kota kecil 2,10x; banner 0,65x di symbols, event 1,80x di block_engine
+    _kk = 2.10 if label_hierarki else 1.0   # kota kecil 2,10x; banner 0,52x di symbols, event 1,80x di block_engine
     fl = lambda sz: font(sz * S, bold=True)
     lab_paths = []; lab_gid = []; lab_geom = {}   # gid -> (x, y, sz) untuk shield di atas nama negara ep2+ terkunci 19:16
     px_labels = []
@@ -243,7 +243,7 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
     lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     for pth, ln, f, tr in lab_paths: text_on_path(lay, pth, ln, f, (120, 95, 60, 220) if label_hierarki else (48, 36, 28, 255), track=tr)   # wilayah A renggang sepia ep2+
     if label_hierarki:   # shield di ATAS nama negara nomor 1 TERKUNCI (Skipper 2026-12-21 19:08 shield dipindah dari castle ke nama negara, 19:12 samping kiri/kanan diuji, 19:16 '1 aja' memilih di atas); shield castle dihapus di bawah
-        from label_hierarki import draw_shield_kecil as _dsk
+        from label_hierarki import draw_shield_kecil as _dsk, SHIELD_NAIK_REGION as _shield_naik   # shield naik 8*S nomor 2 terkunci 19:27
         _d = ImageDraw.Draw(lay)
         for _gid in dict.fromkeys(lab_gid):
             if _gid not in lab_geom: continue
@@ -253,15 +253,16 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
             _col = min(_cand, key=lambda w: w['geom'].area)['color'] if _cand else (120, 95, 60)
             _w, _h = 26 * _sk * S, 32 * _sk * S   # 2x shield castle lama, terbaca di atas label (sheet shield-negara/samping)
             _atas = _y - (_baris - 1) / 2 * _sz * S * 1.15
-            _dsk(_d, _x, _atas - _sz * S * 1.05 - _h / 2 - 3 * S, _w, _h, _col)
+            _dsk(_d, _x, _atas - _sz * S * 1.05 - _h / 2 - 3 * S - _shield_naik * S, _w, _h, _col)   # posisi shield terhadap font dinaikkan sedikit (19:23/19:27 nomor 2)
     _extra_boxes = []
     if label_hierarki:
         from label_hierarki import draw_label_laut, draw_label_sungai
         for lb in label_laut or ():   # laut italic sejajar ombak dari data-shot: {text, lon, lat, angle}
             _lx, _ly = P(lb['lon'], lb['lat'])
             _extra_boxes.append(draw_label_laut(lay, _lx, _ly, lb['text'], font(16 * _sk * S, italic=True), 7 * _sk * S, angle=lb.get('angle', 5)))   # laut region 0,75x
-        for lb in label_sungai or ():   # sungai A dari data-shot: {text, pts:[[lon,lat],...]}
-            _pts = [P(lo_, la_) for lo_, la_ in lb.get('pts', [])]
+        from label_hierarki import sungai_tergambar
+        for lb in sungai_tergambar(v.bbox, DATA, 3.0):   # nama sungai "Nama R." TERKUNCI 19:26: setiap sungai tergambar (NE >= 3 derajat, ambang landscape region) bernama mengikuti alur, R. di belakang, Rhin/Rhine seragam; label manual tanpa garis (Sakarya) tidak ditampilkan
+            _pts = [P(lo_, la_) for lo_, la_ in lb['pts']]
             _b = draw_label_sungai(lay, _pts, lb['text'], font(14 * _sk * S, italic=True), track=S * _sk)   # sungai region 0,75x
             if _b: _extra_boxes.append(_b)
         d = ImageDraw.Draw(lay)

@@ -228,11 +228,11 @@ def render_war(v, clio, war, seeds=None, avoid=(), grey=(), inside=None, pasukan
     nm = Image.new('RGBA', (W, H), (0, 0, 0, 0)); nd = ImageDraw.Draw(nm)
     _river_boxes = []
     if label_hierarki and war.get('rivers'):   # sungai A: nama sungai cerita war.rivers italic biru mengikuti alur
-        from label_hierarki import draw_label_sungai
+        from label_hierarki import draw_label_sungai, format_nama_sungai
         _done = set()
         for rn, vp in river:
             if not rn or rn in _done or rn not in war['rivers']: continue
-            _b = draw_label_sungai(nm, [tuple(q) for q in vp], rn, font(14 * S, italic=True), track=S)
+            _b = draw_label_sungai(nm, [tuple(q) for q in vp], format_nama_sungai(rn), font(14 * S, italic=True), track=S)
             if _b: _river_boxes.append(_b); _done.add(rn)
         nd = ImageDraw.Draw(nm)
     for lb, x, y, sz, tr, bold in labels:

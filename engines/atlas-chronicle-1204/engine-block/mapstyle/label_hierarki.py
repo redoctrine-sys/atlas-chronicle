@@ -44,13 +44,16 @@ diubah. Digambar di sumbernya di lapisan label engine, bukan inpaint.
 4. Pasukan B: label kecil warna faksi di bawah banner varian 3.
 5. Laut nomor 3: italic renggang miring pucat sejajar garis
    ombak (menggantikan D atas koreksi Skipper 18:12).
-6. Sungai A: italic biru mengikuti alur, sungai cerita.
+6. Sungai A: italic biru mengikuti alur; setiap sungai yang
+   digambar bernama format "Nama R." (R. di belakang,
+   terkunci 19:26), Rhin/Rhine diseragamkan Rhine, label
+   tanpa garis tidak ditampilkan.
 7. Peristiwa opsi C iterasi2: label langsung di titik peristiwa,
    didaftarkan subjek keras keep-out (panel_gate.HARD_KINDS
    "label_peristiwa") supaya slot panel still dilarang menutupnya.
    Tag sobek pensiun episode 2+.
 """
-import math
+import json, math, os
 
 from PIL import Image, ImageDraw
 
@@ -69,11 +72,21 @@ SKALA_LEVEL = {'region': 0.75, 'tactical': 1.0, 'war': 1.0}
 
 # Skala simbol region nomor 3 TERKUNCI (Skipper 2026-12-21 19:06
 # banner lebih kecil, logo kota utama/event/kecil lebih besar;
-# 19:11 "Ini nomor 3" contact-sheet-skala-simbol): faktor relatif
+# 19:11 "Ini nomor 3" contact-sheet-skala-simbol), banner
+# dikecilkan lagi nomor 2 TERKUNCI (19:23 "logo pasukan
+# kecilkan lagi", 19:27 "Yang ini opsi nomor 2" contact-sheet-
+# banner-shield-naik): banner 0,65x -> 0,52x. Faktor relatif
 # terhadap ukuran sesudah SKALA_LEVEL region 0,75x. Region saja;
 # tactical/war 1,0x (war ditunda), world tidak diubah.
-SKALA_SIMBOL_REGION = {'banner': 0.65, 'kota_utama': 1.55,
+SKALA_SIMBOL_REGION = {'banner': 0.52, 'kota_utama': 1.55,
                        'event': 1.80, 'kota_kecil': 2.10}
+
+# Posisi shield terhadap font nama negara dinaikkan sedikit
+# nomor 2 TERKUNCI (Skipper 2026-12-21 19:23 "posisi shield
+# terhadap font dinaikan sedikit", 19:27 "Yang ini opsi nomor
+# 2"): shield di atas nama negara naik 8*S dari posisi terkunci
+# 19:16. Region episode 2+ saja.
+SHIELD_NAIK_REGION = 8
 
 
 def skala_simbol(level, jenis):
@@ -205,6 +218,63 @@ def draw_shield_kecil(d, cx, cy, w, h, col, alpha=255):
     d.line([cx - w / 2 + w * 0.16, cy - h * 0.1, cx + w / 2 - w * 0.16,
             cy - h * 0.1], fill=col + (alpha,), width=max(1, int(w * 0.16)))
     return (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
+
+
+# Nama sungai "Nama R." TERKUNCI (Skipper 2026-12-21 19:20
+# "setiap sungai pastikan ada nama sungainya ditambah dengan
+# tulisan R.", 19:26 "Opsi nomor 2. Lalu R dibelakang" atas
+# contact-sheet-nama-sungai-r): setiap sungai yang benar-benar
+# digambar diberi nama mengikuti alur, R. di BELAKANG nama.
+# Nama dari properti name geometri Natural Earth yang sama
+# dengan garisnya, tidak dikarang; segmen nama ganda untuk
+# sungai yang sama diseragamkan satu nama; label sungai yang
+# garisnya tidak tergambar (mis. Sakarya di frame region
+# Konstantinopel, potongan < 3 derajat) tidak ditampilkan.
+NAMA_SUNGAI_SERAGAM = {'Rhin': 'Rhine'}
+_NE_SUNGAI = None
+
+
+def format_nama_sungai(nama):
+    n = str(nama).strip()
+    if n.startswith('R. '):
+        n = n[3:].strip()
+    if n.endswith(' R.'):
+        n = n[:-3].strip()
+    n = NAMA_SUNGAI_SERAGAM.get(n, n)
+    return f'{n} R.' if n else ''
+
+
+def sungai_tergambar(bbox, data_dir, min_deg=3.0):
+    """Sungai Natural Earth yang digambar landscape region:
+    potongan di dalam bbox >= min_deg (ambang sama landscape.py
+    region 3,0 derajat). Satu label per nama terseragam (segmen
+    terpanjang), teks "Nama R.", pts lon/lat mengikuti alur."""
+    global _NE_SUNGAI
+    if _NE_SUNGAI is None:
+        from shapely.geometry import shape
+        path = os.path.join(data_dir,
+                            'ne_10m_rivers_lake_centerlines.geojson')
+        d = json.load(open(path, encoding='utf8'))
+        _NE_SUNGAI = [(f['properties'].get('name'), shape(f['geometry']))
+                      for f in d['features']]
+    from shapely.geometry import box as _box
+    bb = _box(*bbox)
+    terbaik = {}
+    for nama, geom in _NE_SUNGAI:
+        if not nama:
+            continue
+        gi = geom.intersection(bb)
+        for ls in (gi.geoms if hasattr(gi, 'geoms') else [gi]):
+            if ls.is_empty or ls.geom_type != 'LineString' \
+                    or ls.length < min_deg:
+                continue
+            teks = format_nama_sungai(nama)
+            if teks not in terbaik or ls.length > terbaik[teks][0]:
+                terbaik[teks] = (ls.length,
+                                  [[float(x), float(y)]
+                                   for x, y in ls.coords])
+    return [{'text': t, 'pts': pts}
+            for t, (_l, pts) in sorted(terbaik.items())]
 
 
 def draw_label_laut(layer, cx, cy, text, fnt, track, angle=5, alpha=200):
