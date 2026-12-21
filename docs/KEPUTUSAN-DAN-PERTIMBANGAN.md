@@ -338,11 +338,20 @@ Klasifikasikan setiap temuan sebelum memutuskan; kelas menentukan tindakan.
   (`CHECKLIST-PERBAIKAN-1204.md` bagian akhir, dirujuk
   `docs/CHECKLIST-SERAH-TERIMA.md` §G): implementasikan dulu, lalu
   peringatan.
+- Vonis Skipper 2026-12-21 13:40 WIB: "untuk still, ketika bukan
+  full screen still, menurutku masih kurang banyak stillnya" — panel
+  still episode 1 (155/335 shot, ±30% layar, 2,59/menit) terasa
+  kurang banyak; episode 2+ panel harus lebih banyak dari episode 1.
+  Episode 1 apa adanya, tidak render ulang.
 - Ambang diagnosis still episode 2 — **diagnosis, bukan gerbang angka
-  dan bukan kuota**: 2,0–3,0 kemunculan still/menit per episode;
-  25–40% waktu layar per episode; per blok ≥20% kecuali blok ditandai
-  `napas` dengan alasan (napas sesudah puncak, bukan di puncaknya);
-  jeda tanpa still >60 dtk = peringatan, >90 dtk wajib field alasan
+  dan bukan kuota**; angka dinaikkan 2026-12-21 sebagai **usulan
+  Kowalski menunggu vonis mata contact sheet ep2, bukan aturan
+  Skipper**: panel di mayoritas shot yang menyebut tempat/orang/
+  benda konkret; 3,0–3,8 kemunculan panel/menit per episode;
+  35–45% waktu layar panel+selingan per episode; per blok ≥20%
+  kecuali blok ditandai `napas` dengan alasan (napas sesudah puncak,
+  bukan di puncaknya); jeda tanpa panel >45 dtk = peringatan
+  (usulan, dari >60 dtk), >90 dtk wajib field alasan
   di shot plan (`war-gerak-rutin`/`napas-sengaja`) — lint FAIL hanya
   bila alasan kosong (lint-nya sendiri antre di daftar gate tunda);
   jarak antar-fullscreen ±45 dtk–5 menit. Diagnosis ini menilai rasa
