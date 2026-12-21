@@ -640,7 +640,10 @@ ulang still episode 1.
   disebut (jeda ≤1 dtk dari kata kunci VO, peringatan bila lewat).
   Keterlambatan 2,4 dtk adalah penyumbang besar rasa "still jarang"
   walau total waktu layar episode 1 ±30%.
-- **Ukuran panel tetap 560×315**, menyusut sampai 440×320 di war untuk
+- **Gate selang panel ≥6,0 dtk DICABUT ep2+** (legacy ep1/pilot saja):
+  panel ep2 boleh rapat mengikuti kata kunci VO; `rencana_cek.py panel6`
+  hanya menegakkannya untuk ep1.
+- **Ukuran panel tetap 560×315**, menyusut sampai 440×248 di war untuk
   menghindari subjek keras (STILL-HARD). Lebih besar ditolak: bertabrakan
   STILL-HARD dan membalik keputusan penurunan 830→560. Posisi dinamis
   per shot, bukan bawah-kiri terkunci.
@@ -672,9 +675,11 @@ ulang still episode 1.
   selingan pembuka blok pertama babak, bukan shot baru. Episode 1 apa
   adanya tanpa tulisan ini, tidak render ulang. Field shot plan
   `teks_selingan` (isi + sumber bila quote) wajib untuk selingan
-  pembuka blok ep2+; lint engine-nya antre sesudah render Blok 3/16
-  selesai, sebelum shot plan ep2 — sebelum lint ada, dicek manual di
-  shot plan.
+  pembuka blok ep2+; gate + renderer engine sudah ada (2026-12-21):
+  preflight ERROR bila selingan pembuka/teks_selingan/sumber quote
+  hilang, engine menggambar teksnya selama selingan. Nama field gate
+  ep2+ satu rumah di skill `atlas-chronicle-engine`
+  §"Field gate episode 2+".
 - **Vonis Skipper 2026-12-21 13:40 WIB — panel still kurang banyak:**
   "untuk still, ketika bukan full screen still, menurutku masih kurang
   banyak stillnya". Yang dinilai kurang adalah **panel still** (bukan

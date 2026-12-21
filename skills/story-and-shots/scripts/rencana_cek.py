@@ -502,7 +502,9 @@ def cek_builder_s9(path):
     return gagal, kandidat
 
 
-PANEL_MIN_S = 6.0      # Opus keputusan 1–4 (c) "Panel ditahan … minimal 6 detik" (keputusan-terkunci)
+PANEL_MIN_S = 6.0      # LEGACY ep1/pilot saja (Opus keputusan 1-4 (c)); DICABUT ep2+ 2026-12-21:
+                       # panel ep2+ terikat kata kunci VO (tiba <=1 dtk dari kata kunci, boleh rapat),
+                       # selang >=6,0 dtk tidak boleh mengganjal panel rapat ep2+.
 PANEL_IKUT_SHOT_TOL_S = 0.40   # 6b: panel berikutnya boleh masuk paling awal akhir shot − 0,40 (toleransi masuk)
 
 
@@ -554,7 +556,7 @@ def cek_panel_min6(shots, pengecualian=None):
 
 
 def cek_gerbang_animatic(plan_path, plan, shots, salah, catatan, rentang=None, builders=None, ledger=None,
-                       direktori=None):
+                       direktori=None, episode=1):
     """S9, K2, K3, S7, B3-b, R6, R3, S5/S6-a (lihat docstring modul / laporan gerbang 2026-12-09).
     rentang = set id shot yang dilaporkan (None = semua); konteks (mis. maks tanggal K3) tetap seluruh plan."""
     plan_dir = os.path.dirname(os.path.abspath(plan_path))
@@ -863,14 +865,19 @@ def cek_gerbang_animatic(plan_path, plan, shots, salah, catatan, rentang=None, b
                   f"shot berjeda {jeda} dtk tanpa jeda_alasan sah "
                   f"(sapuan_bab/transit_z/lompat_narasi): {s.get('jeda_alasan')!r}")
 
-    # ---------- butir 6b (2026-12-10): panel tampil min 6 dtk
-    _p6_kecuali = []
-    for sid, kode, det in cek_panel_min6(sh, _p6_kecuali):
-        if dalam(sid):
-            g(sid, kode, det)
-    for sid, kode, det in _p6_kecuali:
-        if dalam(sid):
-            catatan.append((sid, f"[{kode}] {det}"))
+    # ---------- butir 6b (2026-12-10): panel tampil min 6 dtk — LEGACY ep1 saja,
+    # dicabut ep2+ (panel rapat terikat kata kunci VO; lihat PANEL_MIN_S)
+    if episode >= 2:
+        catatan.append(("-", "[panel-min6] DICABUT ep2+: selang panel >=6,0 dtk legacy ep1, "
+                             "panel ep2+ mengikuti kata kunci VO (<=1 dtk)"))
+    else:
+        _p6_kecuali = []
+        for sid, kode, det in cek_panel_min6(sh, _p6_kecuali):
+            if dalam(sid):
+                g(sid, kode, det)
+        for sid, kode, det in _p6_kecuali:
+            if dalam(sid):
+                catatan.append((sid, f"[{kode}] {det}"))
 
     # ---------- B3-b (tanggal di layar)
     # Pencarian direktori-event.md (akar T3, 2026-12-11): flag --direktori,
@@ -1053,7 +1060,7 @@ def muat(path):
         return json.load(f)
 
 
-def lint(path, rentang=None, builders=None, ledger=None, peta_dir=None, direktori=None):
+def lint(path, rentang=None, builders=None, ledger=None, peta_dir=None, direktori=None, episode=0):
     try:
         plan = muat(path)
     except OSError as e:
@@ -1102,6 +1109,9 @@ def lint(path, rentang=None, builders=None, ledger=None, peta_dir=None, direktor
     # memakai metode PETA-V4 untuk semua shot PETA; PETA-SATELIT dilarang
     # (citra satelit modern = anakronisme untuk 1204).
     is_map_timeline = plan.get("format") == "map-timeline"
+    if not episode:  # tebak episode: field episode, else proyek Baghdad/1258 = ep2, else ep1 legacy
+        import re as _re
+        episode = plan.get("episode") or (2 if _re.search(r"1258|Baghdad", str(plan.get("proyek", ""))) else 1)
 
     # --- skema per shot + aturan kelas ---
     ids = set()
@@ -1325,7 +1335,7 @@ def lint(path, rentang=None, builders=None, ledger=None, peta_dir=None, direktor
         else:
             ids_rentang = set(semua[semua.index(a):semua.index(b) + 1])
     if is_map_timeline:
-        cek_gerbang_animatic(path, plan, shots, salah, catatan, ids_rentang, builders, ledger, direktori)
+        cek_gerbang_animatic(path, plan, shots, salah, catatan, ids_rentang, builders, ledger, direktori, episode)
 
     # --- peringatan (tidak menggagalkan) ---
     total = sum(s["durasi"] for s in shots
@@ -1442,6 +1452,8 @@ def main():
                                                      "<plan>/still/ledger-still*.md")
     p.add_argument("--peta", help="direktori peta produksi (render script + garis-v4/indeks.json) untuk "
                                   "cek polity/mask; bawaan: <plan>/peta lalu <plan>/../peta")
+    p.add_argument("--episode", type=int, default=0,
+                   help="episode plan (0 = tebak dari plan; panel6/min-6-dtk legacy ep1, dicabut ep2+)")
     p.add_argument("--direktori", help="berkas direktori-event.md untuk B3-b; bawaan: "
                                        "<plan>/direktori-event.md lalu <plan>/../direktori-event.md")
     a = p.parse_args()
@@ -1455,6 +1467,11 @@ def main():
         return 2
     if a.perintah == "panel6":
         pl = muat(a.berkas[0])
+        _ep = a.episode or pl.get("episode") or (2 if any(x in str(pl.get("proyek", "")) for x in ("1258", "Baghdad")) else 1)
+        if _ep >= 2:
+            print("PANEL6: DICABUT ep2+ (legacy ep1 saja) — panel rapat terikat kata kunci VO "
+                  f"tidak diganjal selang >=6,0 dtk ({a.berkas[0]})")
+            return 0
         kecuali = []
         hasil = cek_panel_min6(pl.get("shots") or [], kecuali)
         for sid, kode, det in kecuali:
@@ -1464,7 +1481,7 @@ def main():
         print(f"PANEL6: {'GAGAL' if hasil else 'LOLOS'} — {len(hasil)} pelanggaran, "
               f"{len(kecuali)} pengecualian 6b ({a.berkas[0]})")
         return 1 if hasil else 0
-    return lint(a.berkas[0], a.rentang, a.builder, a.ledger, a.peta, a.direktori)
+    return lint(a.berkas[0], a.rentang, a.builder, a.ledger, a.peta, a.direktori, a.episode)
 
 
 if __name__ == "__main__":

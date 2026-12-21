@@ -39,10 +39,10 @@ python tools/compare_frames.py <ref-block01 dir> <OUT>
 Sukses = `RESULT PASS` (selisih rata-rata ≤0,5 dan piksel berbeda >24 level ≤0,2 % per frame). Acuan dibuat di Windows/Python 3.11. Di OS lain (Linux) selisih antialias/font membuat frame lolos visual tapi gagal ambang ketat (Muse, Linux/3.12: rata-rata 0,70–1,67, piksel 0,68–1,76 %). Untuk lingkungan beda jalankan juga `python tools/compare_frames.py <ref> <OUT> --shift-tol 2` (piksel dihitung berbeda hanya bila tidak ada piksel serupa dalam ±2 px; geser antialias lolos, label hilang atau pindah tetap gagal) dan laporkan KEDUA hasil, apa adanya. Jangan menyetel ambang.
 
 ## Blok lain (2–21)
-War sudah terpasang di engine dan 21 blok sudah dirender (keadaan 2026-12-21). Per blok: `data-shot/blokNN.json` dan `engine-block/configs/blokNN.json` (blok baru: salin config blok terdekat selevel, ganti nomor, tahun snapshot Cliopatria, rail, kota/pihak); aturan visual per level berlaku sama (region ≥1500 km, taktis 150–1499 km, war <150 km). Jalankan tahap 1–2 dengan `configs/blokNN.json`.
+War sudah terpasang di engine dan 21 blok sudah dirender (keadaan 2026-12-21). Per blok: `data-shot/blokNN.json` dan `engine-block/configs/blokNN.json` (blok baru DI EPISODE YANG SAMA: salin config blok terdekat selevel, ganti nomor, tahun snapshot Cliopatria, rail, kota/pihak; **episode baru JANGAN menyalin config ep1** — config ep1 mem-pin gate `warn` legacy, ep2+ wajib `fail`: pakai scaffold `engines/atlas-chronicle-1258/engine-block/configs/blok01..24.json` yang gate-nya fail sejak lahir, atau ubah semua gate warn→fail dan buktikan di config); aturan visual per level berlaku sama (region ≥1500 km, taktis 150–1499 km, war <150 km). Jalankan tahap 1–2 dengan `configs/blokNN.json`.
 
 ## Preflight tanpa render (P0, 2026-12-18)
-Jalankan sebelum render apa pun: `python engine-block/tools/preflight.py --assets <ep_assets> [--blocks 1,2] [--md out.md]`.
+Jalankan sebelum render apa pun: `python engine-block/tools/preflight.py --assets <ep_assets> [--blocks 1,2] [--md out.md]`. Namespace episode: ep1 = `engine-block/{configs,data}` legacy; ep2 default scaffold `engines/atlas-chronicle-1258/engine-block/{configs,data}` (`--episode 2`, atau eksplisit `--episode-dir <folder episode>`); ep3+ wajib `--episode-dir`/`--configs-dir`. Ep2+ tidak membaca config/snapshot/data ep1.
 Keadaan gate sekarang (2026-12-21): `shield_kind` dan `legend` keras (ERROR/exit 2), `snapshot_pin` keras sejak commit `285d65e` (kilas balik eksplisit tanpa `year_dec` = ERROR); kategori lain (label_near, label_deny belum terverifikasi, rail_span) masih peringatan/antrean pengerasan — daftar gate yang pengerasan FAIL-nya ditunda ada di `CHECKLIST-PERBAIKAN-1204.md` (akar repo). `--strict` menaikkan peringatan jadi exit 2.
 - Shield sah bila mewakili NEGARA/ibu kota (nama cocok polity di `act`, nama pendek, kota, atau pin) ATAU PASUKAN (kalimat VO menyebut army/troops/soldiers/pasukan...). Preflight menandai jenis tiap shield (`shield_ok`: negara | pasukan) dan memperingatkan hanya yang bukan keduanya (`shield_kind`). Pengecualian dicatat di `data/preflight-overrides.json` beserta alasannya.
 - Penanda PASUKAN (per KALIMAT yang menyebut nama tokoh; tokoh yang namanya tidak ada di kalimat beraksi dicabut) = kata pasukan (army/troops/soldiers/armada...) ATAU kata kerja serang/perang di kalimat (attack, invade, besiege, march, conquer, capture, fought, battle, defeat, menyerang, mengepung, ...). Contoh Skipper: "Philip menyerang John" pasti pasukan, shield boleh.
@@ -127,3 +127,35 @@ ERROR, subtitle cue >2 baris ERROR ep2+; panel terikat kata kunci VO
 `tools/cek_qc_log.py --final` FAIL; loudness −16±0,5 FAIL di perakit,
 subtitle rakit FAIL bila config `targets.subtitle_gate='fail'` (ep2+).
 Frekuensi/%layar still tetap diagnosis, bukan gate angka.
+Celah lolos-diam-diam ditutup 2026-12-21 (review Code Sonnet): exception
+gate ep2+ ERROR (ep1 warn tercatat), blok tanpa config ERROR (termasuk
+>21), plan kosong ERROR, `offset_global_dtk` hilang ERROR, selingan
+pembuka blok wajib ada, quote segala bentuk kutip wajib sumber, jeda
+still >45 dtk warn / >90 dtk wajib alasan, panel kata kunci kata utuh +
+jeda ≤1 dtk ERROR bila dilanggar. Uji: `tools/test_gate_ep2.py`
+(kontrol positif ep2 sah exit 0 + negatif tiap celah) dan
+`tools/test_teks_selingan.py` (renderer tulisan selingan).
+
+## Field gate episode 2+ (satu rumah nama field)
+
+| Field | Letak | Arti / gate |
+|---|---|---|
+| `still.jenis` | shot_plan baris | enum `panel`/`selingan`/`tidak-ada`; shot pertama tiap blok wajib `selingan` ep2+ |
+| `teks_selingan` | shot_plan baris pembuka blok | tulisan singkat di layar selama selingan pembuka (nama peristiwa+tahun, atau quote terverifikasi); engine menggambarnya (Alegreya, pita bawah area peta); kosong = ERROR ep2+ |
+| `teks_selingan_sumber` | shot_plan baris pembuka blok | sumber/atribusi quote; wajib bila `teks_selingan` memuat kutip bentuk apa pun (`" “ ” ' ‘ ’ « »`), selain itu ERROR (quote tidak dikarang) |
+| `panel_kata_kunci` | **data-shot** (sumber tunggal panel_*) | kata/frasa VO pemicu panel; wajib kata utuh di teks VO shot itu (bukan substring) |
+| `panel_start_dtk` | **data-shot** | detik panel tiba di dalam shot; engine `still_in` memakainya |
+| `panel_kata_kunci_dtk` | **data-shot** | detik kata kunci disebut di VO shot itu; wajib ada bila `panel_kata_kunci` ada, dan `|panel_start_dtk − panel_kata_kunci_dtk| ≤ 1` dtk, selain itu ERROR |
+| `kontak_selesai_dtk` | data-shot | detik kontak war selesai; selingan war `aksi_cerita` tidak boleh mulai sebelumnya, maks 3 dtk |
+| `aksi_cerita` | data-shot | enum `tembok-jebol`/`kota-jatuh`/`pemimpin-tewas-tertangkap`/`pasukan-kabur`/`perjanjian-menyerah`; wajib untuk still/selingan war ep2+ |
+| `alasan_jeda_still` | data-shot / shot_plan baris | enum `war-gerak-rutin`/`napas-sengaja`; wajib bila jeda still >90 dtk (jeda >45 dtk = peringatan) |
+| `offset_global_dtk` | shot_plan baris | offset global baris; hilang = ERROR ep2+ (jeda still tak terdeteksi) |
+| `episode` / `babak` / `blok` | shot_plan baris (babak boleh per blok) | pohon episode→babak→blok→shot; hilang = ERROR ep2+ |
+
+Field `panel_*` hanya di shot_plan (tidak di data-shot) = ERROR ep2+:
+engine hanya membaca data-shot, jadi field di plan saja akan diabaikan
+diam-diam. Scaffold ep2: `engines/atlas-chronicle-1258/` (24 config gate
+fail, data kosong, Baghdad belum terkunci — jangan isi fakta sebelum
+naskah dikunci). Perakit ep2: `assemble_full_episode.py --episode 2`
+(default tetap ep1); pohon aset ep2: `build_asset_tree.py
+--episode-dir engines/atlas-chronicle-1258`.
