@@ -203,7 +203,12 @@ continue the same rule set whose items 1–3 are stated here (same wording in vi
   after the third reshoot.
 - **Momen manusia + callback (sesi referensi 2026-12-15, Epic History First Crusade):** anekdot pribadi tanpa foto arsip divisualkan panel still 560×315 dinamis + caption nama/tahun melayang di atas peta yang tetap hidup selama barisnya (diagnosis still ep2+, bukan durasi kaku), bukan peta saja dan bukan fullscreen lama (fullscreen hanya selingan 3–4 dtk antarblok/shot statis ≥12 dtk, war beraksi maks 3 dtk ep2+). Tokoh yang kembali sesudah absen ditandai kartu yang sama tampil lagi (shield hanya bila dua opsi negara/pasukan terpenuhi) + pin lama menyala; kata jembatan saja tidak cukup. Bukti: `produksi-1204/referensi-delivery-visual-20261215.md`.
 
-## Credit dan manifest sumber (wajib tiap episode)
+## Credit dan manifest sumber (wajib tiap episode) — satu rumah skema manifest lisensi
+
+Skema ini satu-satunya skema manifest lisensi Atlas: musik/SFX
+(pencipta-bgm-sfx), gambar asli (footage-finder), still, dataset, dan
+font semuanya entri `credits-manifest.json` yang sama; skill lain
+menunjuk ke sini, tidak membuat skema manifest kedua.
 
 - **Manifest kredit wajib ada sebelum render final.** Tiap episode punya
   `credits-manifest.json` (skema `credits-manifest/1`, format di

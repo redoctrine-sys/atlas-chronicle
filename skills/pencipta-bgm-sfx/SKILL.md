@@ -9,7 +9,7 @@ description: Memilih musik latar (bed) dan efek suara (SFX) untuk produksi video
 
 **Revisi 2026-12-15 (v1.1.4) — SISA DUET 7065f6d:** **gate keras VO–BGM: saat VO bicara, VO wajib ≥6 LU di atas BGM** (diukur per jendela VO dari stem; <6 LU = GAGAL render, bukan peringatan). Target kerja tetap BGM 18–22 LU di bawah VO; ambang SFX 12 LU / jendela 15 LU / ≤6 per menit tetap [T] peringatan sampai lolos uji.
 
-**Revisi 2026-12-15 (v1.1.3) — REVIEW DUET e5d2897 + ATURAN v4:** **Musik TIDAK berganti di tirai babak** — di tirai trek lama memudar/diam + whoosh lembut saja; trek babak baru mulai di **blok pertama sesudah tirai** (v6.5 `tirai_fase.audio` + §12 di bawah; rumusan v1.1.2 "berganti hanya tirai babak" DICABUT). Ambang usulan ditandai **[T]**: SFX ≥12 LU di bawah VO [T], VO ≥15 LU di atas suara lain per jendela 3 dtk [T], ≤6 SFX/menit dan ≤1 per 5 dtk [T] — gate ini mengalahkan SFX kolase per kemunculan: ketik/whoosh/ketuk rel/peel hanya bila total tetap ≤6/menit, whoosh hanya gerak jauh, label/legenda tanpa SFX. Detik cue dari onset VO terukur di vo-manifest lewat builder episode + `sfx_cues.json` + assembly-and-delivery (bukan video-creator A4/A6). Detik baris sebelum VO ada: kata ÷ 2,4.
+**Revisi 2026-12-15 (v1.1.3) — REVIEW DUET e5d2897 + ATURAN v4:** **Musik berganti di blok pertama babak** — di tirai trek lama memudar/diam + whoosh lembut saja; trek babak baru mulai di **blok pertama sesudah tirai** (v6.5 `tirai_fase.audio` + §12 di bawah; rumusan v1.1.2 "berganti hanya tirai babak" DICABUT). Ambang usulan ditandai **[T]**: SFX ≥12 LU di bawah VO [T], VO ≥15 LU di atas suara lain per jendela 3 dtk [T], ≤6 SFX/menit dan ≤1 per 5 dtk [T] — gate ini mengalahkan SFX kolase per kemunculan: ketik/whoosh/ketuk rel/peel hanya bila total tetap ≤6/menit, whoosh hanya gerak jauh, label/legenda tanpa SFX. Detik cue dari onset VO terukur di vo-manifest lewat builder episode + `sfx_cues.json` + assembly-and-delivery (bukan video-creator A4/A6). Detik baris sebelum VO ada: kata ÷ 2,4.
 
 **Revisi 2026-12-15 (v1.1.2) [DIGANTIKAN v1.1.3 sejauh bertentangan] — TRIGGER SFX/BGM TERUKUR (Duet v3 §15–16, keputusan Skipper menang):** Mix akhir −16 LUFS ±0,5, TP ≤−1,0 dBTP, satu gain episode. BGM saat VO 18–22 LU di bawah VO tanpa ducking otomatis; jeda tanpa VO naik 8–10 LU di bawah VO lalu turun. SFX di kata VO ≥12 LU [T] di bawah VO, maks 1/5 dtk [T], rata-rata ≤6/menit [T]; jendela 3 dtk berisi VO: VO ≥15 LU [T] di atas suara lain. Dilarang musik vokal/berhak cipta, SFX dalam ±0,15 dtk kata pukulan, silence digital. Trigger SFX: panel pertama tiap blok paper slap, berikutnya pop-up lembut; kartu nama/kutipan paper rub; lonceng Innocent saat Innocent/paus disebut jarak ≥60 dtk; panah rute pen stroke (+air rute laut); X impact maks 2/battle; kota jatuh low thud saat warna berubah; battle tiga ketuk langkah→impact→teriakan memudar; fullscreen swell 0,8 dtk+ambience; tirai babak whoosh lembut tanpa slap; ambience satu suara/tempat crossfade 1 dtk. BGM berganti di blok pertama sesudah tirai babak, bukan di tirai (I tegang tipis, II terberat, III berdenyut maju, IV makin kosong); variasi dalam babak hanya jeda 1,2 dtk pindah blok; 5 hening besar musik berhenti ≥0,3 dtk sebelum kata pukulan lalu 4 dtk tanpa musik ambience jalan; callback tanpa motif musik per family.
 
@@ -193,13 +193,17 @@ Untuk kasus dokumenter, keluaran Tahap 3 adalah **peta penempatan per bab**, buk
 
 ### 5.1 Audit lisensi (ala C14 untuk musik, C21 untuk SFX — dari `musik-sfx.md` §7)
 
-Setiap aset — musik maupun SFX — dicatat di `production.json` proyek, per aset:
-
-`sumber` · `url` · `lisensi` · `atribusi` (teks persis + di mana diletakkan) · `sha256` · `format` · `durasi_dtk`
+Setiap aset — musik maupun SFX — dicatat sebagai entri manifest lisensi
+satu rumah: skema `credits-manifest/1` di story-and-shots §"Credit dan
+manifest sumber" (per aset: id, jenis, nama, sumber, lisensi, teks
+atribusi wajib persis, dipakai di mana, status kejelasan). Field bukti
+tambahan musik/SFX (`url` halaman lisensi, `sha256`, `format`,
+`durasi_dtk`, tanggal baca) dicatat di `catatan` entri yang sama —
+bukan skema manifest kedua di `production.json`.
 
 - Musik masuk blok `musik` (audit C14), SFX masuk blok `sfx` (audit C21). Aset tanpa sumber/lisensi/sha256 = **FAIL** — produksi tidak lanjut ke perakitan dengan aset itu.
 - Bukti lisensi disimpan: URL halaman lisensi + tanggal baca + sertifikat lisensi/teks atribusi yang dipakai (per jenis sumber mengikuti doktrin sumber §7).
-- Atribusi yang wajib ditulis: di caption (bila muat) dan **SELALU** di `production.json`. Kredit yang hanya ada di dalam video tidak cukup untuk lisensi yang menuntut kredit di deskripsi.
+- Atribusi yang wajib ditulis: di caption (bila muat) dan **SELALU** di manifest kredit episode. Kredit yang hanya ada di dalam video tidak cukup untuk lisensi yang menuntut kredit di deskripsi.
 
 ### 5.2 Gerbang uji dengar (G-HUMAN)
 
@@ -244,9 +248,12 @@ Uji dengar (G-HUMAN): <tanggal, hasil, catatan user>
 Status: SELESAI / BELUM
 ```
 
-### 6.2 Blok `production.json`
+### 6.2 Entri manifest kredit
 
-Per aset mengikuti §5.1: blok `musik` untuk trek bed, blok `sfx` untuk efek — masing-masing per aset dengan `sumber`, `url`, `lisensi`, `atribusi`, `sha256`, `format`, `durasi_dtk`. Dokumen §6.1 merujuk berkas asetnya; `production.json` adalah bukti lisensinya. Keduanya harus konsisten — bila berbeda, `production.json` yang diperbaiki lebih dulu, lalu dokumen diselaraskan.
+Per aset mengikuti §5.1 sebagai entri `credits-manifest.json` episode
+(skema satu rumah story-and-shots); dokumen §6.1 merujuk entri itu.
+Bila berbeda, manifest yang diperbaiki lebih dulu, lalu dokumen
+diselaraskan.
 
 ## 7. Tahap terkunci — arsip
 
@@ -266,7 +273,7 @@ Masukan skill ini:
 Keluaran skill ini menjadi masukan bagi:
 
 - **Tahap perakitan** (skill produksi masing-masing): berkas audio terpilih + dokumen `bgm-sfx-<slug>.md` (§6.1) — perakitan menempatkan bed, SFX, dan hening pada waktu yang dihitung dari jangkar ID baris cue + VO terukur (perbaikan C4/A6, 2026-12-03).
-- **Audit produksi:** blok `musik`/`sfx` di `production.json` (§6.2) untuk audit C14/C21.
+- **Audit produksi:** entri musik/SFX di manifest kredit episode (§6.2) untuk audit C14/C21.
 - **Tahap mixing** (saat diaktifkan, §7.3): trek + cue yang sudah teraudit lisensi dan uji dengar.
 
 Yang **bukan** urusan skill ini: produksi VO, pemilihan trek untuk tier 1 (bed sintetis) dan tier 3 (musik in-app TikTok CML) — keduanya diatur doktrin sumber langsung; mixing dan mastering; penempatan final di timeline.
@@ -274,11 +281,11 @@ Yang **bukan** urusan skill ini: produksi VO, pemilihan trek untuk tier 1 (bed s
 ## 9. Yang dilarang
 
 1. **Membalik urutan jalur.** Menjalankan generate atau sintesis untuk cue yang belum dicari di pustaka — atau menjalankan Jalur G/S selagi terkunci (§7).
-2. **Memakai sumber BELUM TERVERIFIKASI** — sumber apa pun di luar tabel §2 doktrin sumber, atau mengklaim "bebas royalti"/"bebas hak cipta" tanpa bukti lisensi di `production.json`.
+2. **Memakai sumber BELUM TERVERIFIKASI** — sumber apa pun di luar tabel §2 doktrin sumber, atau mengklaim "bebas royalti"/"bebas hak cipta" tanpa bukti lisensi di manifest kredit.
 3. **Mengunduh massal dengan bot/scraper** — termasuk melewati unduh manual §3.3 dengan dalih efisiensi; unduh API resmi pun belum aktif sebelum verifikasinya selesai (§3.3).
 4. **Menambah musik di atas dialog** (kasus K1/K4 dan padanannya) — sudah terbukti gagal di doktrin sumber.
 5. **Menyatakan tier 2 tervalidasi** — atau menyatakan aset apa pun "layak pakai" sebelum audit §5.1 lengkap dan uji dengar §5.2 tercatat.
-6. **Mengimpor angka loudness atau parameter mixing dari donor/skill lain sebagai standar** — loudness mengikuti peta kanon script-forge + keputusan proyek (§prinsip 6), skill ini tidak menetapkan angka; parameter mixing tidak digandakan di sini (§7.3) (perbaikan C4/A6, 2026-12-03).
+6. **Mengimpor angka loudness atau parameter mixing dari donor/skill lain sebagai standar** — loudness satu pemilik angka di assembly-and-delivery, skill ini tidak menetapkan angka; parameter mixing tidak digandakan di sini (§7.3) (perbaikan C4/A6, 2026-12-03).
 7. **Meredistribusi berkas mentah** (standalone), atau mendaftarkan trek/SFX ke Content ID / rights-management service.
 8. **Memakai SFX yang salah karena "lebih baik daripada sunyi"** — doktrin sumber §5: bila tidak ada yang pas, sunyi yang benar.
 9. **Menyalin teks/rumusan donor tanpa lisensi** — donor tanpa lisensi hanya boleh menginspirasi konsep dengan kata sendiri; impor mekanik hanya dari sumber MIT dan wajib ditandai di tempatnya (§10).
@@ -305,7 +312,10 @@ Dokumenter Juliane versi panjang adalah antrean nyata pertama skill ini:
 
 Butir-butir ini **menggantikan aturan clipper di atas** bila produksi memakai skill `map-timeline` (sumber: `map-timeline` §0 L1, §3.9, §4; `script-forge/references/standar-lintas-skill.md` §1).
 
-- **Loudness terkunci: −16 LUFS terintegrasi** pada berkas final ter-encode (map-timeline L1). Angka ini dipin map-timeline L1. Baris −16 di peta loudness standar-lintas-skill §1 adalah milik clipper K9 ("keputusan per proyek … bukan standar umum", TP −1,5) — **jangan dirujuk sebagai sumber** dan jangan meminjam TP −1,5 darinya. **BUKAN** −18 (stickman / clipper K1–K8) dan **BUKAN** −14 (normalisasi platform YouTube — pembanding, bukan target produksi). True peak format ini: **≤ −1,0 dBTP** pada berkas final, target sebelum encode −1,5 (`loudnorm I=-16:TP=-1.5`; Opus 5–9 #6, disetujui Skipper 2026-12-09; map-timeline §3.10). Skill ini tetap tidak menetapkan angka umum (§prinsip 6); untuk format ini angkanya dipin oleh map-timeline L1.
+- **Loudness: satu pemilik angka di `assembly-and-delivery`** (−16 LUFS
+  ±0,5, TP ≤ −1,0 dBTP final; target pra-encode TP −1,5). Skill ini
+  tidak menetapkan angka sendiri dan tidak meminjam angka format lain
+  (−14 platform, −18 stickman/clipper, TP −1,5 clipper K9).
 - **Musik: bebas royalti saja — JANGAN Hans Zimmer / musik berhak cipta (Content ID).** Sumber hanya dari §3.1 — tabel utama (Pixabay/Mixkit, tanpa atribusi) atau tier ber-atribusi di paragraf bawah tabel (mis. Incompetech CC BY 4.0 — sah dengan atribusi persis di kartu kredit penutup + deskripsi video, §5.1). Trek Pixabay tetap wajib cek penanda Content ID (§4.2). Musik berhak cipta apa pun, termasuk trek trailer film, tidak dicari dan tidak dipakai — gerbang lisensi §1.2 tetap berlaku, dan klaim Content ID atas trek berhak cipta adalah kegagalan, bukan risiko yang diterima.
 - **Musik (Opus 5–9 #5, disetujui Skipper 2026-12-09):** ~~7 trek unik untuk 10 penempatan per episode pilot~~ **[arah/penempatan DIGANTIKAN L25, 2026-12-13 — lihat butir musik per babak di bawah]**; yang tetap berlaku: bed 18–22 LU di bawah VO; **tanpa ducking** (aturan ducking video-creator A6 tidak berlaku untuk format ini); kuota pencarian 12 musik + 15 SFX.
 - **SFX wajib untuk episode ini (map-timeline §3.9, §4):**
@@ -318,5 +328,7 @@ Butir-butir ini **menggantikan aturan clipper di atas** bila produksi memakai sk
 
 - **Musik per babak + lonceng Innocent (map-timeline L25, saduran lanjutan 2026-12-13; menggantikan motif bunyi per family L18 dan arah/penempatan 7 trek/10 penempatan di atas).** Musik disusun **per babak**, bukan per family: tiap babak satu arah bunyi yang berubah antar babak — pilot 1204: Babak I tegang dan tipis; Babak II paling berat; Babak III berdenyut maju; Babak IV makin kosong. Rencana musik yang masih berjangkar naskah usang wajib disusun ulang mengikuti babak/blok naskah terkunci sebelum mix (jangkar v3.5 dengan blok WHAT-IF yang sudah tidak ada tidak boleh dipakai). Dua belas motif family tidak akan diingat penonton — jangan menghidupkannya lagi; ambience satu bunyi per tempat tetap berlaku. **Lonceng Innocent:** satu bunyi lonceng yang sama mengikat kemunculan Innocent/kepausan melintasi blok — pilot berbunyi di PF02, V196, dan IN2, dan dentangnya terpotong di F2·2 dan E3·2; dicatat di `sfx_cues.json`. Episode lain maks satu bunyi penanda tokoh/lembaga semacam itu, ditetapkan di shot plan; jangan menambah motif tokoh lain yang menyainginya. Lonceng tetap tunduk gerbang lisensi §3.1/§5.1 dan hierarki §2.2 (puncak di bawah VO).
 - **Lima keheningan besar (map-timeline L18).** Lima hening besar **4 dtk tanpa musik** sesudah pukulan terbesar — pilot, mengikuti naskah/plan terkunci: **V080·3, Y1, NB3, OB5, A4** (daftar lama V080/V096/V170/V207 dicabut) — musik berhenti total sebelum pukulan dan masuk lagi di blok berikutnya. Ini **mengamandemen** aturan umum §2.1 butir 5 / §4.3 (cue `HENING` 1–2 dtk, ≥1 sebelum reveal terbesar) untuk format ini: kelimanya wajib ada, berjangkar ID baris pukulan, dan dicatat sebagai cue `HENING` di daftar cue/`sfx_cues.json`; hening besar yang hilang atau musik yang masih berbunyi di dalamnya = GAGAL, bukan catatan. Terkait: jeda pindah 1,2 dtk tanpa VO di tiap pindah blok/family — kamera bergerak dulu, suara menyusul (L18); [NAPAS] 2,5 dtk.
-- **Tirai babak tanpa VO.** Tirai fase/babak (maks 4/episode, fullscreen di batas babak) tampil **tanpa VO dan tanpa fakta event** (map-timeline L13/L18) — tirai bukan jangkar cue VO/SFX naratif, dan tidak ada baris narasi yang ditaruh di atasnya; pengumum babak masuk sesudah jeda, sesudah tirai selesai. Pergantian arah musik per babak (L25) berjangkar ke blok pertama sesudah tirai, bukan ke tirai itu sendiri. Label AI kolektif samar pada tirai adalah urusan visual (`captions-overlay` §pilot 1204) — cue suara tidak boleh menutupinya secara naratif.
+- **Babak tanpa kartu/tirai (definisi Skipper 2026-12-21).** Tidak ada
+  tirai/kartu babak; pergantian arah musik per babak berjangkar ke blok
+  pertama babak itu (selingan pembuka blok), bukan ke shot tirai.
 - **Sinkron dari onset terukur.** Semua cue format ini (pop-up, lonceng, hening, masuk/keluar bed per babak) berjangkar ID baris naskah; detiknya dihitung dari **onset VO terukur** di `vo-manifest.json` oleh builder episode ke `sfx_cues.json`, dirakit assembly-and-delivery (bukan video-creator A4/A6), toleransi **0 frame**, transisi visual −0,20 dtk dari onset (keputusan Opus 5–9). Cue yang ditempatkan dari perkiraan durasi teks, bukan onset terukur, = belum sinkron dan tidak lolos gerbang; bila VO direkam ulang, detik cue dihitung ulang dari manifest baru, jangkar ID barisnya tidak berubah.

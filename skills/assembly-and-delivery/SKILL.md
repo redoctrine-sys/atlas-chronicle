@@ -22,7 +22,13 @@ tanpa keputusan Skipper.
 Assembly for a map-timeline episode follows map-timeline §0 L1/L12/L13 and
 §4 (format episode `format/v<version>.json`, peta v4), not the generic defaults above:
 
-- **Master: 1280×720, 16:9, 30 fps (diputuskan Skipper 2026-12-08), −16 LUFS integrated, subtitles burned in.**
+- **Master: 1280×720, 16:9, 30 fps (diputuskan Skipper 2026-12-08), subtitles burned in.**
+- **Loudness — satu pemilik angka: skill ini.** Target final Atlas:
+  **−16 LUFS ±0,5 terintegrasi, true peak ≤ −1,0 dBTP** pada berkas
+  final ter-encode (target sebelum encode TP −1,5). Skill lain
+  (map-timeline L1, pencipta-bgm-sfx, standar-lintas-skill) menunjuk
+  ke sini, tidak menetapkan angka sendiri. Bukan −14 (normalisasi
+  platform) dan bukan −18 (format lain).
 - **Frame layout:** from map-timeline §0 L13/§4 + the episode's `format/v<version>.json`; the event layer from the episode engine (skill aktif `atlas-chronicle-engine`; `map-collage-events` sudah diarsipkan ke `docs/arsip/map-collage-events/`, bukan pemilik aktif). Numbers are not copied here.
 - **Subtitle map-timeline (diputuskan Opus 2026-12-08):** burn-in, maks 42 karakter/baris, 2 baris/cue, ≤20 karakter/detik, durasi cue 1,0–7 dtk, jeda antar-cue 2 frame; pecah di batas kalimat/klausa, nama tidak dipotong, baris bawah lebih panjang; timing cue dari kata_ts bila ada, bila tidak estimasi proporsional karakter dalam rentang suara baris. Panel masuk pada onset_s + offset_s − 0,20 dtk (crossfade 400 ms), ditahan menurut amandemen 7c (12 dtk bila event berikutnya ≥16 dtk lagi; selain itu min 6 dtk); panel↔rel↔ticker 0 frame.
 - **Fullscreen = selingan 3–4 dtk di dalam shot** (Skipper 2026-12-18; mulai episode 2+ dilonggarkan 2026-12-21 untuk sebagian shot war beraksi cerita sesudah kontak, maks 3 dtk): perpindahan antarblok, shot ≥12 dtk tanpa perpindahan pasukan/lokasi, atau (ep2+) war beraksi cerita sesudah kontak. Aturan lama 12 adegan besar 8–16 dtk + tirai DICABUT. **Timeline-left is WRONG** (rel kanan).

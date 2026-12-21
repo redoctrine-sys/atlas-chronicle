@@ -9,6 +9,7 @@
 | **−18 LUFS / TP ≤ −3 dBTP**, toleransi QC ±0,7 | stickman-by-richy (kunci L3) | Final video produksi stickman/dokumenter stickman |
 | **−18 LUFS / TP −3,5**, toleransi QC ±1,0 | clipper-ultimate (lock K1–K8) | Final klip jalur VOD K1–K8 |
 | **−16 LUFS / TP −1,5** | clipper-ultimate K9 — **keputusan per proyek** | Hanya proyek K9 yang mencatatnya di `production.json`-nya; bukan standar umum |
+| **−16 LUFS ±0,5 / TP ≤ −1,0** | Atlas Chronicle — satu pemilik angka `assembly-and-delivery`, skill lain menunjuk |
 | **−14 LUFS** | Normalisasi platform (YouTube) — **bukan target produksi** | Pembanding bernama di laporan analyzer ("jarak dari normalisasi platform") |
 
 Aturan pakai: vonis loudness selalu menyebut konteksnya (standar pembanding + target produksi berkas itu). Berkas yang ditargetkan −18 dinilai terhadap −18 lebih dulu; jaraknya dari −14 adalah fakta normalisasi platform, bukan vonis FAR. `qc_all.py` ada dua dan toleransinya beda (stickman ±0,7 / TP −3 · clipper ±1,0) — sebut skill-nya bila merujuk hasil QC.
