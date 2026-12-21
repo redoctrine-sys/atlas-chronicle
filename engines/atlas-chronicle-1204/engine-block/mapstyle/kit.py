@@ -57,12 +57,14 @@ GRADASI_EP2 = dict(lebar_px=16.0, fill_tengah=0.06,
 # salinan engine uji work-gradasi/fill006, belum masuk repo, sehingga
 # render engine terkunci memakai base sage/cokelat lama). Parchment
 # ivory pucat nyaris tak berwarna: kertas 244,239,226, tint tanah 0,10,
-# relief region gain 0,12, mottling 0,03, tekstur kertas 0,35x, kontur
-# 0,08, laut 245,240,229, garis pantai sepia lembut alpha 0,35.
+# laut 245,240,229, garis pantai sepia lembut alpha 0,35. Tekstur
+# dikuatkan vonis Skipper 2026-12-21 18:26 "Kok tektsutenya hilang ya?",
+# 18:29 "Opsi 3 tapi masih kurang kuat aedikit", 18:32 "Opsi 3" (B++):
+# relief region gain 0,38, mottling 0,14, tekstur kertas 1,30x, kontur 0,30.
 # Berlaku region lewat style.base_feel; tanpa konfigurasi ep1 persis,
 # tactical/war/world tidak diubah vonis ini.
-FEEL_EP2 = dict(paper=(244, 239, 226), tint=0.10, gain_region=0.12,
-                mott=0.03, tex=0.35, contour_alpha=0.08,
+FEEL_EP2 = dict(paper=(244, 239, 226), tint=0.10, gain_region=0.38,
+                mott=0.14, tex=1.30, contour_alpha=0.30,
                 sea=(245, 240, 229), coast_alpha=0.35, sepia=(140, 122, 98))
 
 def feel_cfg(cfg):

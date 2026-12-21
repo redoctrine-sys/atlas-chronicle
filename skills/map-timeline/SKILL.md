@@ -631,9 +631,12 @@ sedangkan panel uji ivory pucat.
 Yang terkunci untuk **region episode 2+**:
 
 - Base = **parchment ivory pucat nyaris tak berwarna** seperti
-  panel uji: kertas 244,239,226, tint tanah 0,10, gain relief
-  region 0,12, mottling 0,03, tekstur kertas 0,35×, kontur
-  alpha 0,08, laut 245,240,229, garis pantai sepia lembut
+  panel uji: kertas 244,239,226, tint tanah 0,10, laut
+  245,240,229, garis pantai sepia lembut; tekstur B++ terkunci
+  (Skipper 18:26 "Kok tektsutenya hilang ya?", 18:29 "Opsi 3
+  tapi masih kurang kuat aedikit", 18:32 "Opsi 3"): gain relief
+  region 0,38, mottling 0,14, tekstur kertas 1,30×, kontur
+  alpha 0,30,
   (140,122,98) alpha 0,35. Warna hanya dari gradasi border
   wilayah, ikon/label, dan sungai — bukan bidang tanah
   hijau/cokelat.
