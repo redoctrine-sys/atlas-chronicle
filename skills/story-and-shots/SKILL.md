@@ -569,7 +569,8 @@ skema engine episode itu, isinya tidak boleh hilang):
 | `mode_peta` | Mode/level peta shot: world / region / tactical / war (+ kanvas + alasan level) |
 | `still` | `panel` / `selingan` (fullscreen) / `tidak ada`; still war wajib `aksi_cerita` (tembok-jebol, kota-jatuh, pemimpin-tewas-tertangkap, pasukan-kabur, perjanjian-menyerah) — gerak rutin tanpa still |
 | `tahun_chip` | Tahun yang tampil di layar/rail shot itu ([TAHUN: …], tidak dibaca VO) |
-| `teks_selingan` + `teks_selingan_sumber` | Wajib ep2+ untuk selingan fullscreen pembuka blok (termasuk blok pertama tiap babak): isi tulisan singkat/quote; sumber/atribusi wajib bila quote (aturan di §Aturan still episode 2+) |
+| `teks_selingan` + `teks_selingan_sumber` | Wajib ep2+ untuk selingan fullscreen pembuka blok (termasuk blok pertama tiap babak): isi tulisan singkat/quote yang diarahkan jadi ringkasan blok sebelumnya + jembatan ke blok berikutnya (aturan jeda napas di §Aturan still episode 2+); sumber/atribusi wajib bila quote |
+| `jeda_napas_dtk` | Ep2+ di baris pembuka blok: durasi hening tanpa VO selama selingan jeda napas antarblok; kosong/nol = peringatan preflight (aturan di §Aturan still episode 2+) |
 | `year_dec` | Wajib bila shot flashback/flash-forward atau tahun petanya menyimpang dari snapshot blok: tahun desimal peta shot itu sendiri, tanpa mengarang presisi (titik tengah range bila range); gate `snapshot_pin` |
 
 Keadaan skema kini (2026-12-21, sesudah lane A): plan pilot bersarang
@@ -625,12 +626,14 @@ ulang still episode 1.
   disebut (**lag kata kunci** ≤1 dtk dari kata kunci VO; ep2+ ERROR
   bila `panel_start_dtk` menyimpang >1 dtk dari
   `panel_kata_kunci_dtk`).
-- **Istilah "jeda" dibedakan tiga:** (1) **lag kata kunci** = selisih
+- **Istilah "jeda" dibedakan empat:** (1) **lag kata kunci** = selisih
   panel tiba vs kata kunci VO disebut (≤1 dtk, di atas); (2) **jeda
   antar-panel** = selang tanpa panel still (>45 dtk peringatan, >90
   dtk wajib `alasan_jeda_still`); (3) **jeda VO** = jeda pra-VO/antar
-  baris narasi (`jeda_pra_vo_dtk`, napas) — urusan timing VO, bukan
-  dosis still. Jangan memakai kata "jeda" tanpa kualifikasi ini.
+  baris narasi (`jeda_pra_vo_dtk`) — urusan timing VO, bukan dosis
+  still; (4) **jeda napas** = hening tanpa VO pada selingan fullscreen
+  antarblok (aturan di bawah, field `jeda_napas_dtk`). Jangan memakai
+  kata "jeda" tanpa kualifikasi ini.
   Keterlambatan 2,4 dtk adalah penyumbang besar rasa "still jarang"
   walau total waktu layar episode 1 ±30%.
 - **Gate selang panel ≥6,0 dtk hanya legacy ep1/pilot, tidak berlaku ep2+**:
@@ -679,6 +682,30 @@ ulang still episode 1.
   hilang, engine menggambar teksnya selama selingan. Nama field gate
   ep2+ satu rumah di skill `atlas-chronicle-engine`
   §"Field gate episode 2+".
+- **Jeda napas antarblok (aturan baru Skipper 2026-12-21 14:07 WIB,
+  berlaku ep2+):** kata Skipper persis: "aku ingin ada aturan jeda
+  napas. Jadi ketika full screen muncul. Kita ingin ada summary dari
+  tiap block dan transisi ke blok selanjutnya. Jadi ada hening
+  begitu". Penjabaran Kowalski dari vonis itu: selingan fullscreen
+  di batas blok berfungsi **jeda napas** — penonton diberi ringkasan
+  singkat blok yang baru selesai dan/atau jembatan ke blok berikutnya
+  sambil **hening**: VO berhenti sejenak, narasi tidak menempel terus
+  melintasi batas blok. Isi `teks_selingan` diarahkan ke situ
+  (summary blok sebelumnya + transisi ke blok berikutnya), bukan
+  hanya nama peristiwa + tahun; quote terverifikasi tetap boleh
+  menjadi bagian transisinya, dengan atribusi dan cek masa seperti
+  aturan di atas. Blok pertama episode/babak tidak punya blok
+  sebelumnya: isinya jembatan masuk saja. BGM boleh mereda selama
+  hening, tidak berhenti total kecuali memang dirancang begitu.
+  **Durasi usulan Kowalski, bukan aturan Skipper:** total jeda napas
+  ±3–5 dtk di batas blok, di luar durasi shot narasi — menunggu
+  vonis mata/telinga Skipper di contact sheet/render tes Baghdad
+  sebelum dianggap pas. Shot plan: field `jeda_napas_dtk` di baris
+  pembuka blok mencatat durasi heningnya; preflight ep2+
+  memperingatkan batas blok tanpa jeda napas (field kosong/nol).
+  Tetap selingan fullscreen yang sudah ada — **bukan kartu babak**,
+  tanpa judul babak di layar. Episode 1 apa adanya, tidak render
+  ulang untuk aturan ini.
 - **Vonis Skipper 2026-12-21 13:40 WIB — panel still kurang banyak:**
   "untuk still, ketika bukan full screen still, menurutku masih kurang
   banyak stillnya". Yang dinilai kurang adalah **panel still** (bukan

@@ -34,6 +34,7 @@ def pembuka(kode='B1-01', teks='Baghdad falls.', **kw):
     """Baris pembuka blok yang sah: selingan + teks_selingan."""
     kw.setdefault('still', dict(jenis='selingan', file='still/%s.jpg' % kode))
     kw.setdefault('teks_selingan', 'Baghdad, 1258')
+    kw.setdefault('jeda_napas_dtk', 4.0)
     return baris(kode, teks, **kw)
 
 
@@ -134,6 +135,13 @@ def main():
     rc, t, out = run_preflight([shot_pembuka()], [pembuka()])
     cek('POSITIF plan ep2 sah penuh exit 0', rc == 0 and not gates(t),
         'rc=%s %s %s' % (rc, gates(t), out[-400:]))
+
+    # 0a2. batas blok tanpa jeda napas = peringatan jeda_napas (bukan ERROR)
+    r = pembuka(); del r['jeda_napas_dtk']
+    rc, t, out = run_preflight([shot_pembuka()], [r])
+    cek('tanpa jeda_napas_dtk = warn jeda_napas, exit 0',
+        rc == 0 and 'jeda_napas' in gates(t, 'warn') and not gates(t),
+        'rc=%s %s' % (rc, gates(t, 'warn')))
 
     # 0b. positif panel terikat kata kunci tepat waktu
     rc, t, out = run_preflight(

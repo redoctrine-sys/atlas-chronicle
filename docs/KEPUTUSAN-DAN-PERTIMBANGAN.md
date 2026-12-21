@@ -229,6 +229,17 @@ Klasifikasikan setiap temuan sebelum memutuskan; kelas menentukan tindakan.
   adanya tanpa tulisan ini, tidak render ulang. Field `teks_selingan`
   wajib ep2+; gate + renderer `teks_selingan` sudah ada 2026-12-21
   (lane A, uji 33/33).
+- Jeda napas antarblok (aturan baru Skipper 2026-12-21 14:07 WIB,
+  ep2+): "aku ingin ada aturan jeda napas. Jadi ketika full screen
+  muncul. Kita ingin ada summary dari tiap block dan transisi ke blok
+  selanjutnya. Jadi ada hening begitu". Selingan fullscreen batas
+  blok = jeda napas: `teks_selingan` diarahkan summary blok
+  sebelumnya + transisi ke blok berikutnya, VO hening sejenak, BGM
+  boleh mereda. Durasi ±3–5 dtk adalah usulan Kowalski menunggu
+  vonis mata/telinga Skipper, bukan aturan Skipper. Field
+  `jeda_napas_dtk`; preflight ep2+ memperingatkan batas blok tanpa
+  jeda napas. Bukan kartu babak. Ep1 apa adanya. Rinci satu rumah:
+  story-and-shots §"Aturan still episode 2+".
 - Satu kebenaran rinci: story-and-shots §"Pohon produksi, judul,
   thumbnail" + §"Aturan still episode 2+"; map-timeline merujuk.
 - Status: terkunci.

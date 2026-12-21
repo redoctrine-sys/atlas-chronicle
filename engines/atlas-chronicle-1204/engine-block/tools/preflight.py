@@ -36,7 +36,7 @@ still enum, teks_selingan pembuka blok), label periode anakronis di teks shot
 ERROR, subtitle cue >2 baris ERROR. Celah ditutup 2026-12-21 (review Code):
 exception gate ep2+ = ERROR (ep1 warn tercatat), blok tanpa config ERROR,
 plan kosong ERROR, offset_global_dtk hilang ERROR, selingan pembuka blok
-wajib (shot pertama tiap blok still.jenis=selingan + teks_selingan; quote
+wajib (shot pertama tiap blok still.jenis=selingan + teks_selingan summary+transisi jeda napas, jeda_napas_dtk kosong = warn; quote
 segala bentuk kutip wajib teks_selingan_sumber), jeda still >45 dtk warn /
 >90 dtk wajib alasan_jeda_still. Panel kata kunci VO: field panel_* sumber
 tunggal = data-shot (hanya di shot_plan = ERROR ep2+, engine tidak
@@ -530,6 +530,10 @@ def main():
                 if not (r.get('teks_selingan') or '').strip():
                     sadd('teks_selingan', 'selingan pembuka blok tanpa teks_selingan (nama peristiwa+tahun atau quote terverifikasi+atribusi)')
                 ts = r.get('teks_selingan') or ''
+                jn = r.get('jeda_napas_dtk')
+                if not isinstance(jn, (int, float)) or jn <= 0:
+                    allf.append(dict(block=bn, shot=k, gate='jeda_napas', severity='warn',
+                                     msg='batas blok %d tanpa jeda napas (jeda_napas_dtk kosong/nol): selingan pembuka wajib hening summary+transisi ep2+' % bn))
                 if any(c in ts for c in QUOTE_CHARS) and not r.get('teks_selingan_sumber'):
                     sadd('teks_selingan', 'teks_selingan berupa quote (segala bentuk kutip) tanpa teks_selingan_sumber (quote tidak boleh dikarang)')
         for b in plan.get('blok', []):
