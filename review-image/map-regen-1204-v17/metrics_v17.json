@@ -1,0 +1,48 @@
+{
+ "region": {
+  "relief": 3.22,
+  "symbols": {
+   "mountain": 0,
+   "hill": 0
+  },
+  "density_per_1000km2": 0.0,
+  "label_label_overlaps": 0,
+  "symbol_vs_label_overlaps": 0,
+  "route_land_samples": 0,
+  "wash_alpha_active": 0.535,
+  "wash_alpha_inactive": 0.197,
+  "land_tint": 0.4
+ },
+ "tactical": {
+  "relief": 15.99,
+  "symbols": {
+   "tree": 379
+  },
+  "density_per_1000km2": 3.941,
+  "label_label_overlaps": 0,
+  "symbol_vs_label_overlaps": 0,
+  "land_tint": 0.4,
+  "troop_blocks": 0
+ },
+ "war": {
+  "relief": 9.76,
+  "L": 84.9,
+  "C": 12.3,
+  "land_tint": 0.4,
+  "symbols": {
+   "hachure": 256,
+   "trees": 55,
+   "rocks": 0,
+   "mountain_clusters": 10,
+   "hills": 45,
+   "meadow_tufts": 9,
+   "stipple": 2160
+  },
+  "density_per_1000km2": 264.69,
+  "symbol_pixels_overlapping_labels_or_units": 0,
+  "blue_path_samples_in_river": 0,
+  "mp4_md5": "5f746b2ee613c75051dc610a9cb1605f",
+  "mp4_deterministic": true,
+  "frames": 180
+ }
+}

@@ -2,7 +2,7 @@
 
 Tiga frame 1280×720 (peta 1120×622 + rel tahun + band subtitle): `region_1204.jpg`,
 `tactical_1204.jpg`, `war_1204.jpg`; `sheet-1204.jpg` = ketiganya ditumpuk.
-Peta dunia v4 tidak disentuh. Folder `../referensi-terkunci/` tidak diubah.
+Peta dunia v4 tidak disentuh. Set lama `referensi-terkunci` DITOLAK Skipper 2026-12-16, diarsip di `docs/arsip/review-image/referensi-v12-ditolak/`; v15 diarsip di `docs/arsip/review-image/map-regen-1204-v15/`.
 
 ## Satu pipeline, gain per level
 

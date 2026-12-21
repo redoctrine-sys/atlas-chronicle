@@ -1,10 +1,13 @@
 # Set review peta 1204 — v16 (lapisan simbol tinta)
 
+> **BUKAN acuan terkunci.** Dipertahankan untuk metode/atribusi/modul simbol.
+> Acuan terkunci: region+tactical `../map-regen-1204-v17/`, war `../map-regen-1204-v18-hybrid/`.
+
 File: `region_1204.jpg`, `tactical_1204.jpg`, `war_1204.jpg`, `sheet-1204.jpg`; war beranimasi:
 `war_static_base.png` (dasar statis, dirender sekali), `war_animation.json` (path/beat/sudut per peleton,
 panah progress 0→1, X, bendera HQ), `war_keyframe_1..3_*.png`, `war_test_6s.mp4` (6 s, 30 fps, FFmpeg,
 deterministik: dua encode = md5 sama). `tactical_arrow_path.json` = path panah taktis (bisa tumbuh).
-Peta dunia v4 dan `../referensi-terkunci/` tidak disentuh; v15 (`../map-regen-1204/`) dibiarkan utuh.
+Peta dunia v4 tidak disentuh. Set lama `referensi-terkunci` DITOLAK Skipper 2026-12-16, diarsip di `docs/arsip/review-image/referensi-v12-ditolak/`; v15 diarsip di `docs/arsip/review-image/map-regen-1204-v15/`.
 
 ## Perubahan v16
 - Satu modul simbol bersama `scripts/sym16.py` (prosedural, seed tetap, tanpa aset AI). Posisi simbol dari DEM

@@ -1,0 +1,20 @@
+{
+ "deltaE76_mean": 3.18,
+ "deltaE76_p95": 15.56,
+ "L_v17": 78.83,
+ "L_v18": 78.76,
+ "C_v17": 14.01,
+ "C_v18": 14.21,
+ "base_land_L": 84.9,
+ "base_land_C": 12.3,
+ "composite_ms_per_frame_mean": 529.0,
+ "mp4_md5": "72e1d97da426d476094d3a23020d5d53",
+ "mp4_deterministic": true,
+ "projection_check_max_err_px": 2.3389472013971116e-10,
+ "still_war_keyframe_1_arrow_ms": 248.6,
+ "still_war_keyframe_2_contact_ms": 242.9,
+ "still_war_keyframe_3_break_ms": 243,
+ "frames": 180,
+ "vector_ms_per_frame_mean": 250.7,
+ "vector_ms_per_frame_max": 376.8
+}
