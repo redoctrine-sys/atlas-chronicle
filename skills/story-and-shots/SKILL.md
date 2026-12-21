@@ -5,11 +5,23 @@ description: "Plan video like a production: beats, shot lists, storyboards, revi
 
 # Story and Shots (v1.1.5)
 
+> **SUPERSEDED 2026-12-21 (pembersihan sampah skill, vonis Skipper):**
+> doktrin seleksi lama di bawah — target durasi, bobot D×I×V, kuota arc/
+> persen VO kaku, benang Mongol/Konstantinopel sebagai doktrin, fullscreen
+> 12 adegan besar, panel bawah-kiri, wash 0,16/0,38 — TIDAK berlaku untuk
+> Atlas. Yang berlaku: audit kelengkapan arc wilayah-per-wilayah,
+> signifikansi+ironi terang+hidup orang biasa, durasi mengikuti cerita,
+> diagnosis bukan gerbang (story-and-shots), selingan 3–4 dtk, panel
+> 560×315 dinamis, wash 0,20/0,55 hanya wilayah dibahas menyala penuh.
+> Shield hanya negara di ibu kota atau pasukan beraksi perang.
+> Label wilayah memakai nama zaman shot (mis. IBERIA, LANGUEDOC,
+> PATRIMONY OF ST PETER, DELHI SULTANATE), bukan nama modern.
+
 > Keputusan & pertimbangan produksi (alasan di balik aturan, vonis Skipper, reproduksi render): `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md`. Serah terima: `docs/CHECKLIST-SERAH-TERIMA.md`.
 
-v1.1.5 (2026-12-15, sisa review Duet 132362e): panel still kanonik **560×315 bawah kiri** (keputusan Skipper, menggantikan 830×467 di v1.1.4); catatan ukuran lama di bawah bertanda digantikan.
+v1.1.5 (2026-12-15, sisa review Duet 132362e): panel still kanonik **560×315 posisi dinamis per shot** (keputusan Skipper, menggantikan 830×467 di v1.1.4); catatan ukuran lama di bawah bertanda digantikan.
 
-v1.1.4 (2026-12-15, review Duet e5d2897 + aturan v4): prioritas keputusan Skipper 15 Des > matriks map-timeline L33(0) > teks lama. Region/taktis tanpa blok pasukan, perisai berlogo pihak event; blok hanya battle; panah boleh region/taktis/pertempuran maks 2/pihak di battle, dilarang world/prolog; rel penuh; arsir hanya sengketa, vasal sewarna tuan redup; panel kanonik 830×467 [DIGANTIKAN v1.1.5: 560×315 bawah kiri]; label pin 14,625 px, label AI minimal 14 px tampak; detik = kata ÷ 2,4 sebelum VO ada; trigger taktis/perang ≥2 baris berurutan; gerakan level termasuk pan. Ambang [T] ikut map-timeline v0.3.47.
+v1.1.4 (2026-12-15, review Duet e5d2897 + aturan v4): prioritas keputusan Skipper 15 Des > matriks map-timeline L33(0) > teks lama. Region/taktis tanpa blok pasukan, perisai berlogo pihak event; blok hanya battle; panah boleh region/taktis/pertempuran maks 2/pihak di battle, dilarang world/prolog; rel penuh; arsir hanya sengketa, vasal sewarna tuan redup; panel kanonik 830×467 [DIGANTIKAN v1.1.5: 560×315 posisi dinamis per shot]; label pin 14,625 px, label AI minimal 14 px tampak; detik = kata ÷ 2,4 sebelum VO ada; trigger taktis/perang ≥2 baris berurutan; gerakan level termasuk pan. Ambang [T] ikut map-timeline v0.3.47.
 
 v1.1.3 [DIGANTIKAN v1.1.4] (2026-12-15, aturan visual per blok Duet v3 disaring keputusan Skipper): **KEPUTUSAN SKIPPER MENANG (2026-12-15):** atas semua saran Duet/Opus/skill lama. Panah serangan/rute jalur asli **boleh region, taktis, pertempuran; dilarang world map/prolog**. Prolog tanpa bendera/perisai/panah. Rel timeline **penuh** selama arc (tidak menyusut jadi tahun pojok). Label tempat **14,625 px @1280** di samping pin (vonis mata Skipper mengalahkan standar ponsel ±20 px). Arsir **hanya tanah sengketa** (Normandia ya, Khwarezm tidak); vasal wash warna sama tuan opacity rendah; warna label = wash wilayah (THE CATHARS kuning). Blok region/taktis wajib **region map terkunci basis-v4**, semua wilayah berwarna. **Blok pasukan hanya di battle** (3–8 blok/pihak sebanding angka bersumber, 1 blok=1 kompi); region/taktis tanpa blok peleton, gerak ditunjukkan panah + cincin/X. Satu label aktif, tetangga redup; satu perubahan yang bisa disebut namanya per shot peta.
 Tiap baris VO ditandai MANUSIA/MASSAL/WILAYAH/TITIK/GERAK/TEMPUR/GLOBAL/ANGKA/KEMBALI/NAPAS, lalu diputuskan berurutan level peta → still/fullscreen → animasi → legenda → keterangan, dengan trigger terukur map-timeline v0.3.46 (still 8–16 dtk, fullscreen maks 12, taktis ≥2 baris berurutan, battle ≥2 baris berurutan+kontak+manuver bersumber). Ledger anti-template tetap.
@@ -59,7 +71,7 @@ Worked example: `references/contoh-st-helens.md`.
 
 ### Documentary mode for map-timeline ("World When") — MENGIKAT (rev. 2026-12-10)
 
-Bila produksi memakai skill `map-timeline`, angka tampilan, layout, gerak, kamera, rel, panel, dan aturan gambar **tidak diduplikasi di sini**. Sumbernya `map-timeline` §0/§4/§5 + `map-collage-events` K1–K18 + `format/v<versi>.json` episode (urutan kebenaran map-timeline §2). Ringkasan lama di bagian ini DICABUT 2026-12-10 karena menyimpang dari sumbernya: panel CK 830×467 dengan teks = baris narasi [DIGANTIKAN 2026-12-15: still 560×315 bawah kiri keputusan Skipper; teks panel = kartu fakta, bukan baris narasi]; rel 224 px + strip warna wilayah + masker gradien; `rel.warna_wilayah W1–W7`; "kilasan/panel berpindah belum diputuskan"; "isi teks panel menunggu Skipper"; larangan wajah untuk semua tokoh nyata. Yang tetap milik skill ini:
+Bila produksi memakai skill `map-timeline`, angka tampilan, layout, gerak, kamera, rel, panel, dan aturan gambar **tidak diduplikasi di sini**. Sumbernya `map-timeline` §0/§4/§5 + `map-collage-events` K1–K18 + `format/v<versi>.json` episode (urutan kebenaran map-timeline §2). Ringkasan lama di bagian ini DICABUT 2026-12-10 karena menyimpang dari sumbernya: panel CK 830×467 dengan teks = baris narasi [DIGANTIKAN 2026-12-15: still 560×315 posisi dinamis per shot keputusan Skipper; teks panel = kartu fakta, bukan baris narasi]; rel 224 px + strip warna wilayah + masker gradien; `rel.warna_wilayah W1–W7`; "kilasan/panel berpindah belum diputuskan"; "isi teks panel menunggu Skipper"; larangan wajah untuk semua tokoh nyata. Yang tetap milik skill ini:
 
 - **Urutan masuk.** Shot plan map-timeline dibangun SESUDAH G-VO. Durasi dan `onset_s` per baris dibaca dari `vo-manifest.json` (produksi-vo §12), bukan dari `Est. dtk` naskah. Masukan wajib: naskah TERKUNCI, manifest lolos G-VO, direktori event G0, `peta-keluarga.json`, `teks-panel.json`, dan format episode.
 - **Pembangun plan.** Plan ditulis skrip pembangun dari data, tidak diketik tangan, dan tidak dikoreksi di builder render (map-timeline §2 "Builder hanya membaca plan", S9). Pilot: `build_shot_plan_v3.3.py` + `terapkan-v3.4.3.py` di folder proyek. BELUM masuk skill (redoctrine-video §11).
@@ -392,3 +404,42 @@ penilaian — standar Skipper: "video yang menggairahkan untuk ditonton".
   Sesudah ±60% durasi, tokoh baru hanya yang mutlak, dan diperkenalkan
   lewat tokoh/tempat yang sudah dikenal penonton. Angka 60% adalah
   diagnosis, bukan gerbang.
+
+## Aturan still episode 2+ (keputusan Skipper 2026-12-21, konsultasi Opus)
+
+Berlaku mulai episode 2. **Episode 1 apa adanya** — Skipper membatalkan
+penambahan panel Blok 8/9/20 pada 2026-12-21 10:35 WIB ("udah lah, itu
+malah membuat merender ulang semua"); jangan buka lagi, tidak ada render
+ulang still episode 1.
+
+- **Panel muncul terikat kata kunci VO**, bukan angka tetap menunggu
+  ±2,4 dtk sesudah shot mulai: panel tiba saat benda/tempat/tokohnya
+  disebut (jeda ≤1 dtk dari kata kunci VO, peringatan bila lewat).
+  Keterlambatan 2,4 dtk adalah penyumbang besar rasa "still jarang"
+  walau total waktu layar episode 1 ±30%.
+- **Ukuran panel tetap 560×315**, menyusut sampai 440×320 di war untuk
+  menghindari subjek keras (STILL-HARD). Lebih besar ditolak: bertabrakan
+  STILL-HARD dan membalik keputusan penurunan 830→560. Posisi dinamis
+  per shot, bukan bawah-kiri terkunci.
+- **Selingan fullscreen** 3–4 dtk di dalam shot: perpindahan antarblok,
+  shot statis ≥12 dtk tanpa perpindahan pasukan/lokasi, **dan sebagian
+  shot war beraksi cerita sesudah kontak selesai, maks 3 dtk** (tembok
+  jebol, kota jatuh, pemimpin tewas/tertangkap, pasukan kabur,
+  perjanjian/menyerah). Ini melonggarkan aturan terkunci 2026-12-18 atas
+  vonis eksplisit Skipper 2026-12-21. Selingan tidak menutupi kontak
+  yang sedang berlangsung, pasukan, atau panah.
+- **Ambang diagnosis, bukan gerbang angka:** 2,0–3,0 kemunculan
+  still/menit per episode; 25–40% waktu layar per episode; per blok
+  ≥20% kecuali blok ditandai `napas` dengan alasan (napas diletakkan
+  sesudah puncak, bukan di puncaknya); jeda tanpa still >60 dtk =
+  peringatan, >90 dtk wajib field alasan di shot plan
+  (`war-gerak-rutin`/`napas-sengaja`) — lint FAIL hanya bila alasan
+  kosong; jarak antar-fullscreen ±45 dtk–5 menit.
+- **Variasi tempat/peristiwa:** still dinilai dari variasi, bukan hanya
+  jumlah. Jangan mengulang kota yang sama beruntun (pelajaran Blok 18:
+  5 panel Samarkand terasa miskin still walau 10/19 shot berpanel).
+  Ganti sebagian panel tempat berulang dengan tempat/peristiwa lain
+  dalam arc yang sama.
+- Still war tetap hanya aksi cerita dengan field `aksi_cerita` di shot
+  plan (enum: tembok-jebol, kota-jatuh, pemimpin-tewas-tertangkap,
+  pasukan-kabur, perjanjian-menyerah); gerak rutin tanpa still.

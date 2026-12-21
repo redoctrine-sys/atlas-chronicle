@@ -5,6 +5,8 @@ description: "Memproduksi dan mengukur voice-over (VO) dari naskah terkunci: men
 
 # Produksi VO
 
+> Rumah kanonik: repo atlas-chronicle `skills/produksi-vo`. Keputusan & pertimbangan: `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md`; serah terima: `docs/CHECKLIST-SERAH-TERIMA.md`.
+
 Status: **v0.4.1 — [T] sebagian teruji.** (VERSION diselaraskan 2026-12-10: v0.3.0 = §12 pace map-timeline 2026-12-08; v0.4.0 = speed 92 + `kata_ts`/A1 2026-12-10; v0.4.1 = `gvo_cek.py` butir 3 → `laju_naskah_agregat` 2026-12-11.) Penulis manifest + pemeriksa G-VO **terbukti pada data nyata** (Peraliya, 44 unit Helio: total durasi 372,40 dtk dan pace 2,105 kata/dtk cocok persis dengan catatan produksi; lihat `uji-perbaikan-sonnet/`). Belum teruji: kalibrasi `speed` (efeknya pada pace & artefak Helio belum diukur) dan butir uji dengar G-VO. Perbaikan v0.2.0 = koreksi review Sonnet 2026-12-03 (temuan T4/T5, pemblokir B2): satuan pace diluruskan, basis kata ditetapkan, skala `speed` diselaraskan dengan CLI, dan manifest kini punya penulis + pemeriksa nyata. v0.3.0 (2026-12-08): §12 mengunci pace Peraliya + kewajiban re-record VO pilot 1204 untuk format map-timeline.
 
 VO adalah **jam induk** seluruh timing hilir. Skill ini memberi VO satu pemilik: siapa yang menjamin pace, siapa yang mengukur, dan di berkas mana angkanya hidup.

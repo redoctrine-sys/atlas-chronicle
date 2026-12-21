@@ -5,9 +5,23 @@ description: 'Create the base maps themselves for Atlas Chronicle / map-timeline
 
 # Map Creator — pembuat peta dasar (v0.1.13, 2026-12-15)
 
+> **SUPERSEDED 2026-12-21 (pembersihan sampah skill, vonis Skipper):**
+> doktrin seleksi lama di bawah — target durasi, bobot D×I×V, kuota arc/
+> persen VO kaku, benang Mongol/Konstantinopel sebagai doktrin, fullscreen
+> 12 adegan besar, panel bawah-kiri, wash 0,16/0,38 — TIDAK berlaku untuk
+> Atlas. Yang berlaku: audit kelengkapan arc wilayah-per-wilayah,
+> signifikansi+ironi terang+hidup orang biasa, durasi mengikuti cerita,
+> diagnosis bukan gerbang (story-and-shots), selingan 3–4 dtk, panel
+> 560×315 dinamis, wash 0,20/0,55 hanya wilayah dibahas menyala penuh.
+> Shield hanya negara di ibu kota atau pasukan beraksi perang.
+> Label wilayah memakai nama zaman shot (mis. IBERIA, LANGUEDOC,
+> PATRIMONY OF ST PETER, DELHI SULTANATE), bukan nama modern.
+
+> Rumah kanonik: repo atlas-chronicle `skills/map-creator`. Keputusan & pertimbangan: `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md`; serah terima: `docs/CHECKLIST-SERAH-TERIMA.md`.
+
 **Referensi terkunci (Skipper, 2026-12-15):** empat map acuan styling —
 world v4, region frame Blok 1 v3, taktis Seine lembut wash, war Gaillard
-lembut wash — diunggah di repo `review-image/referensi-terkunci/` supaya
+lembut wash — diunggah di repo `review-image/map-regen-1204-v17/ (region+tactical) dan review-image/map-regen-1204-v18-hybrid/ (war), branch claude/map-collage-events` supaya
 reviewer (Duet) bisa membandingkan set terbaru dengan referensi Skipper,
 bukan hanya dengan aturan teks. Set terbaru yang menyimpang dari referensi
 levelnya = perbaiki stylingnya, jangan ubah referensinya.
@@ -95,7 +109,7 @@ Mengacu **region map basis-v4 terkunci** (`region-r1-basis-v4-persis.jpg`, vonis
 5. **Label nama tempat 14,625 px @1280** (terkunci vonis mata Skipper), pelat kertas sobek menyusut sebanding, di **samping pin** tidak menutupi lokasi; satu label aktif, tetangga redup; satu nama per tempat per frame (label dasar yang sama dengan tag aktif tidak digambar — dobel = GAGAL); 0 tumpang tindih kotak label, celah ≥6 px, tag tidak menyentuh rel.
 6. **Kertas sobek semua UI tanpa garis:** still, kartu fakta (model kertas sobek atraktif: pin/segel, judul + angka besar), legenda, tag, label tahun — tepi sobek jagged + bayangan, tanpa outline lurus ≥20 px. Bantalan kertas (238,229,208); bantalan abu-abu = GAGAL; kertas kosong terlihat ≤1% frame (perluas peta dasar ±1.250 px, bukan kertas polos).
 7. **Year labeling wajib:** tahun aktif besar di rel + label tahun di kanan atas peta (gaya basis-v4, kecuali world v4 yang tidak dioverlay) + label tahun tick rel (1198–1215) tahun aktif terang; label region serif renggang di dalam wilayahnya; label AI generated pada still AI. Year/labeling hilang = GAGAL.
-8. **Still bawah kiri 560×315** (keputusan Skipper, menggantikan 640×360 dan 830×467 lama); titik kejadian dibingkai kamera ke kanan/atas still, tidak tertutup still, ≥60 px bebas dari panel.
+8. **Still 560×315 posisi dinamis per shot** (keputusan Skipper, menggantikan 640×360 dan 830×467 lama); titik kejadian dibingkai kamera ke kanan/atas still, tidak tertutup still, ≥60 px bebas dari panel.
 9. **Legenda satu saja, maks 3 baris**, hanya simbol yang benar-benar tergambar, muncul saat simbol pertama dipakai, tidak menetap, tidak tertutup still/panel, tidak menumpuk legenda lama.
 10. **Panah hanya perjalanan:** kata gerak + asal + tujuan + jalur bersumber; mengikuti jalur asli (laut menyusuri laut/selat, darat jalan/lembah/koridor historis), kepala satu siluet, gate piksel rute laut 0 sampel darat kecuali ujung pelabuhan/pengecualian tercatat. **Dilarang di world map/prolog**; boleh region/taktis/pertempuran (battle maks 2/pihak). Panggilan/perintah tanpa perjalanan (mis. Innocent memanggil crusade) tanpa panah.
 11. **Simbol per level:** world/prolog tanpa bendera/perisai/panah (pin + label sobek + wash arc + still); region semua wilayah berwarna + kota penting/event + perisai pihak event, tanpa blok pasukan; taktis semua berwarna/berlabel + arsir sengketa + panah bila gerak penting; battle tanpa wash wilayah, terrain tajam, blok pasukan kecil datar (1 blok = 1 kompi, **3–8/pihak KEDUA pihak** sebanding angka bersumber — C: blok referensi 36 biru/0 merah direvisi, tidak ditiru), legenda war **tidak wajib** (E: ikut referensi Gaillard tanpa legenda; bila tampil maks 3 baris simbol tergambar), perisai+nama pemimpin dekat formasi, ✕ kontak. Pohon pinus/logo pohon DILARANG (dihapus, vonis Skipper jelek); hutan cukup tekstur terrain.

@@ -13,6 +13,8 @@ description: >
 
 # Nano Banana Pro Artwork Generation
 
+> Rumah kanonik: repo atlas-chronicle `skills/nano-banana-artwork`. Keputusan & pertimbangan: `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md`; serah terima: `docs/CHECKLIST-SERAH-TERIMA.md`.
+
 A proven workflow for creating consistent, high-quality character artwork across multiple
 themed images using Google's Nano Banana Pro API. Developed through extensive iteration
 on a bat mitzvah movie poster project.

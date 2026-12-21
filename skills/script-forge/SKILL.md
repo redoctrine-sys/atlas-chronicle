@@ -5,6 +5,18 @@ description: Menulis naskah narasi YouTube (voice-over / TTS, kanal faceless) da
 
 # Script Forge (v2.4.0)
 
+> **SUPERSEDED 2026-12-21 (pembersihan sampah skill, vonis Skipper):**
+> doktrin seleksi lama di bawah — target durasi, bobot D×I×V, kuota arc/
+> persen VO kaku, benang Mongol/Konstantinopel sebagai doktrin, fullscreen
+> 12 adegan besar, panel bawah-kiri, wash 0,16/0,38 — TIDAK berlaku untuk
+> Atlas. Yang berlaku: audit kelengkapan arc wilayah-per-wilayah,
+> signifikansi+ironi terang+hidup orang biasa, durasi mengikuti cerita,
+> diagnosis bukan gerbang (story-and-shots), selingan 3–4 dtk, panel
+> 560×315 dinamis, wash 0,20/0,55 hanya wilayah dibahas menyala penuh.
+> Shield hanya negara di ibu kota atau pasukan beraksi perang.
+> Label wilayah memakai nama zaman shot (mis. IBERIA, LANGUEDOC,
+> PATRIMONY OF ST PETER, DELHI SULTANATE), bukan nama modern.
+
 > Keputusan & pertimbangan produksi (alasan di balik aturan, vonis Skipper, reproduksi render): `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md`. Serah terima: `docs/CHECKLIST-SERAH-TERIMA.md`.
 
 Skill ini membentuk **naskah**: dokumen terkunci berisi header keputusan, peta beat, tabel baris, dan **naskah bersih untuk TTS**. Ia tidak memproduksi suara, gambar, atau video — keluarannya menjadi masukan skill produksi (§9). Skill ini **mandiri**: tidak membutuhkan skill atau berkas lain untuk dijalankan; rujukan ke skill lain di §9 bersifat opsional.

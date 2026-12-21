@@ -5,6 +5,8 @@ description: Memilih musik latar (bed) dan efek suara (SFX) untuk produksi video
 
 # Pencipta BGM/SFX (v1.1.4)
 
+> Rumah kanonik: repo atlas-chronicle `skills/pencipta-bgm-sfx`. Keputusan & pertimbangan: `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md`; serah terima: `docs/CHECKLIST-SERAH-TERIMA.md`.
+
 **Revisi 2026-12-15 (v1.1.4) — SISA DUET 7065f6d:** **gate keras VO–BGM: saat VO bicara, VO wajib ≥6 LU di atas BGM** (diukur per jendela VO dari stem; <6 LU = GAGAL render, bukan peringatan). Target kerja tetap BGM 18–22 LU di bawah VO; ambang SFX 12 LU / jendela 15 LU / ≤6 per menit tetap [T] peringatan sampai lolos uji.
 
 **Revisi 2026-12-15 (v1.1.3) — REVIEW DUET e5d2897 + ATURAN v4:** **Musik TIDAK berganti di tirai babak** — di tirai trek lama memudar/diam + whoosh lembut saja; trek babak baru mulai di **blok pertama sesudah tirai** (v6.5 `tirai_fase.audio` + §12 di bawah; rumusan v1.1.2 "berganti hanya tirai babak" DICABUT). Ambang usulan ditandai **[T]**: SFX ≥12 LU di bawah VO [T], VO ≥15 LU di atas suara lain per jendela 3 dtk [T], ≤6 SFX/menit dan ≤1 per 5 dtk [T] — gate ini mengalahkan SFX kolase per kemunculan: ketik/whoosh/ketuk rel/peel hanya bila total tetap ≤6/menit, whoosh hanya gerak jauh, label/legenda tanpa SFX. Detik cue dari onset VO terukur di vo-manifest lewat builder episode + `sfx_cues.json` + assembly-and-delivery (bukan video-creator A4/A6). Detik baris sebelum VO ada: kata ÷ 2,4.

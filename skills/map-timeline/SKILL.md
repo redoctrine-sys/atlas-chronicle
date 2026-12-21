@@ -5,6 +5,20 @@ description: 'Produce a narrated world-map timeline documentary episode end to e
 
 # Tahun yang Mengubah Peta — skill inti (DRAFT v0.3.60)
 
+> **SUPERSEDED 2026-12-21 (pembersihan sampah skill, vonis Skipper):**
+> doktrin seleksi lama di bawah — target durasi, bobot D×I×V, kuota arc/
+> persen VO kaku, benang Mongol/Konstantinopel sebagai doktrin, fullscreen
+> 12 adegan besar, panel bawah-kiri, wash 0,16/0,38 — TIDAK berlaku untuk
+> Atlas. Yang berlaku: audit kelengkapan arc wilayah-per-wilayah,
+> signifikansi+ironi terang+hidup orang biasa, durasi mengikuti cerita,
+> diagnosis bukan gerbang (story-and-shots), selingan 3–4 dtk, panel
+> 560×315 dinamis, wash 0,20/0,55 hanya wilayah dibahas menyala penuh.
+> Shield hanya negara di ibu kota atau pasukan beraksi perang.
+> Label wilayah memakai nama zaman shot (mis. IBERIA, LANGUEDOC,
+> PATRIMONY OF ST PETER, DELHI SULTANATE), bukan nama modern.
+
+> Rumah kanonik: repo atlas-chronicle `skills/map-timeline`. Keputusan & pertimbangan: `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md`; serah terima: `docs/CHECKLIST-SERAH-TERIMA.md`.
+
 **Revisi 2026-12-20 (v0.3.60) — KAPITALISASI RAIL + PANEL TIDAK MENUTUP SUBJEK KERAS (review Code separuh-1 F1/T1, perintah Skipper "Perbaiki F1 dan T1 dulu"):** (1) **Nama rail/sidebar dari nama pin DILARANG lewat title-case otomatis** (`str.title()` mengubah "ALEXIOS III'S CAMP" jadi "Alexios Iii'S Camp", "EMPIRE OF TREBIZOND" jadi "Empire Of Trebizond" = GAGAL). Kapitalisasi rail: angka Romawi tetap kapital semua (III, IV), possessive `'s` tetap kecil, kata fungsi (of, the, and, de, des, du, la, le, les, aux, von, van, al, dll) tetap kecil kecuali kata pertama — "Alexios III's Camp", "Empire of Trebizond", "La Roche-aux-Moines". Caption/config rail adalah teks karangan, tampil apa adanya. Implementasi kanonik: `mapstyle/panel_gate.rail_name` + tes episode penuh (Blok 1–21 tepat 3 entri berubah: B8-20, B9-06, B20-15). (2) **Panel still tidak boleh menutup subjek keras** — pin event, titik kontak (busur/X siege, contact X), panah rute termasuk ujungnya, shield/pasukan, platoon/panah/kontak war (`panel_gate.HARD_KINDS`) adalah obstacle keras saat memilih slot panel; label pin dan nama baked adalah obstacle lunak (label berpindah, nama baked memudar di bawah panel), posisi transisi kamera bukan obstacle panel (panel masuk ≥2,4 dtk, sesudah transisi 1,6 dtk). Urutan slot: pass ketat semua obstacle → pass keras saja (margin mat+8, pan wajib bersih juga di setengah pan) → slot lantai 440 yang sudah bersih subjek keras dipertahankan (menutup label lunak di 440 lebih baik daripada panel kecil tanpa perlu) → **menyusut di bawah lantai 440 sampai lantai war 320 hanya bila semua slot 440 menutup subjek keras** (aturan tidak-menutup mengalahkan lantai ukuran panel; contoh B7-13 Mirebeau: panel 320 kiri-bawah, pin+X+busur+ujung panah terlihat) → last-resort meminimalkan overlap KERAS dulu, bukan total. Panel menutup subjek keras (`hard_overlap_px > 0`, kecuali panel war_delay yang masuk sesudah contact X) = **gate FAIL keras** di engine (`--gate` exit 2, baris `STILL-HARD FAIL` di log render); overlap lunak = warning. Laporan slot per shot (`slot_pass`, `hard_overlap_px`, `soft_overlap_px`) wajib dibaca sesudah render blok: shot `hard`/`hard_floor`/`hard_shrink`/`last_resort` berarti panel bergeser/menyusut dari perilaku lama.
 
 **Revisi 2026-12-19 (v0.3.59) — SATU WARNA PER ENTITAS + LABEL TUNGGAL + NAMA PERIODE (review Code contact sheet v2 G4–G7):** (1) **Warna entitas tetap antar-shot/blok, act maupun latar** — yang membedakan pihak event dari latar adalah densitas wash + border, bukan hue. DILARANG mewarnai ulang wilayah latar dari palet rotasi menurut urutan/set yang terlihat (England hijau/tan/merah, Xia/Jin/Rum berganti = GAGAL); pewarnaan ulang hanya bila warna entitas bertabrakan nyata dengan warna event (<60 RGB) dan penggantinya deterministik per nama. Tabel warna satu sumber per episode (config `style.realm_palette`, identik semua blok), hue wash sekeluarga warna pin entitas; entitas yang geometri Cliopatria-nya berganti nama di tengah episode (Angevin Empire → Kingdom of England 1210) adalah satu entitas: act/grey salah satu nama menyalakan wash yang ada, warna sama. `grey` = wash abu pudar **terlihat** (densitas 0,26), bukan hilang. Wilayah latar di region tetap tanpa wash (keputusan Skipper 2026-12-16) — label+border saja bukan cacat. (2) **Satu label per entitas per frame:** dedup teks label wilayah (wash terbesar menang), tabrakan diuji pada box arc nyata bukan perkiraan, label war tidak mengulang label lapisan medan/pin, dan selama transisi kamera 1,6 dtk label baked peta sebelumnya memudar cepat (label ganda ENGLAND ENGLAND/GREAT JIN GREAT JIN saat blend = GAGAL). Label wilayah yang geometrinya memuat enklave jauh (England di Aquitaine) dibatasi `label_box` ke tanah yang dinamainya. (3) **Nama label sesuai periode:** wilayah geografis sebelum negara bersatu memakai nama geografis/periode (IBERIA bukan SPAIN 1212, LANGUEDOC bukan SOUTHERN FRANCE 1209, PATRIMONY OF ST PETER bukan PAPAL STATES 1202, DELHI SULTANATE bukan MAMLUK DYNASTY untuk Delhi) — keputusan teknis per episode dicatat menunggu vonis Skipper, naskah terkunci tidak diubah. (4) Judul kartu fakta sentence case dengan caption eksplisit di data (apostrof/nama diri benar: "Temujin's enemies"), bukan Title Case dari slug. Header rail = rentang tahun blok dari shot berangka pertama–terakhir + nama babak, termasuk blok yang shot terakhirnya "TODAY".
@@ -13,13 +27,13 @@ description: 'Produce a narrated world-map timeline documentary episode end to e
 
 **[DIGANTIKAN v0.3.58 — riwayat]** **Revisi 2026-12-15 (v0.3.57) — LEGENDA KANAN ATAS + SISA UKURAN LAMA:** legenda pindah ke kanan atas area peta supaya tidak bentrok still 560×315 kiri bawah. Baris zona aman dan bantalan kertas disamakan ke still 560×315 kiri bawah. Batas babak satu sumber di episode-1204.yaml (I Blok 1–7, II 8–14, III 15–18, IV 19–21).
 
-**Revisi 2026-12-15 (v0.3.56) — PERBAIKAN AUDIT DUET:** (1) **Still panel TERKUNCI 560×315 bawah kiri** (keputusan Skipper) menggantikan SEMUA ukuran lama (830×467 v0.3.48/v0.3.50, 640×360 v0.3.52) di skill ini, format/v6.5.json, video-qa, dan map-creator — teks lama di bawah adalah riwayat, bukan aturan aktif. (2) **map-creator terdaftar** sebagai pemilik base map/DEM/mask/styling peta; konflik base map/DEM/mask/styling diputus map-creator, konflik cerita/shot/gerak diputus skill ini. (3) Berkas VERSION disinkronkan ke 0.3.56.
+**Revisi 2026-12-15 (v0.3.56) — PERBAIKAN AUDIT DUET:** (1) **Still panel TERKUNCI 560×315 posisi dinamis per shot** (keputusan Skipper) menggantikan SEMUA ukuran lama (830×467 v0.3.48/v0.3.50, 640×360 v0.3.52) di skill ini, format/v6.5.json, video-qa, dan map-creator — teks lama di bawah adalah riwayat, bukan aturan aktif. (2) **map-creator terdaftar** sebagai pemilik base map/DEM/mask/styling peta; konflik base map/DEM/mask/styling diputus map-creator, konflik cerita/shot/gerak diputus skill ini. (3) Berkas VERSION disinkronkan ke 0.3.56.
 
 **Revisi 2026-12-15 (v0.3.55) — BORDER HISTORIS BUKAN GARIS MODERN + NATION WASH CAT-AIR v4 + LAUT KERTAS (vonis Skipper atas v8):** (1) Border data wajib historis tahun episode (Cliopatria slice 1202–1205 untuk 1204: Angevin, France Capetian kecil, HRE, Byzantine, Ayyubid, Almohad, Rum — bukan border negara modern); yang membuat border terbaca modern adalah **garis politik solid tegas + flat fill**, jadi keduanya DILARANG. Border tampil sebagai **tepi wash cat-air**: wobble tepi, bloom densitas, granulasi, pooling pigmen gelap di tepi dalam, persis bahasa world cat-air v4. (2) **Nation colouring tetap wash cat-air di semua level yang bercolouring** (world/region/taktis/peta+still/panah/label/prolog), mengacu colouring world v4: translusen di bawah bayangan relief, warna pihak v4, kertas+relief tembus; war tetap tanpa nation wash. Flat fill opak / tint hypsometric jenuh menggantikan wash = GAGAL. (3) Duplikat nominal-subject Cliopatria dan polity di dalam induknya (Kingdom of England di dalam Angevin) tidak digambar — border internal palsu terbaca modern. Vasal wash sewarna tuan densitas rendah + putus-putus sepia samar saja. (4) **Laut = kertas tanpa warna seperti world map v4** di semua level; laut biru/hijau flat = GAGAL; relief tidak boleh memutihkan laut kertas; pantai pita sepia lembut, bukan garis hitam. Bukti: set image v9 (`buat-set-v9.py`).
 
 **Revisi 2026-12-15 (v0.3.54) — DEM TERRARIUM REGION/TAKTIS/WAR, WORLD BEDA (keputusan Skipper atas v7 "peta tanpa topo dan terrain"):** (1) **World boleh berbeda** (SR_50M cat-air v4/v7 tetap); yang utama **region, taktis, war satu DEM asli yang sama**: AWS Terrain Tiles format Terrarium (Mapzen/Tilezen) — data elevasi, tanpa label secara konstruksi; tile zoom menyesuaikan skala (region z6–z7, taktis z9, war z11). Hillshade multi-arah + tint hypsometric + tinta lereng dihitung sendiri dari elevasi; **wash wilayah DI BAWAH bayangan relief** (relief dikalikan di atas wash) supaya topo/terrain tajam terbaca semua level — wash di atas relief / relief pra-render pucat (SR_50M v7) = topo tenggelam = GAGAL. Relief bertingkat hanya beda exaggeration, arah cahaya + palet sama. (2) Atribusi wajib kartu kredit: Mapzen; Copernicus/EU-DEM; USGS 3DEP/GMTED2010/SRTM; NOAA ETOPO1 (teks persis di README set v8). (3) Builder: wash warna opak + mask alpha terpisah (blend di atas transparan = RGB premultiply gelap); poligon di-clip Sutherland–Hodgman ke kanvas; Chaikin wajib bobot 0,75/0,25 dua sumbu (typo 0,25/0,25 = garis vertikal gelap). Bukti: set image v8.
 
-**Revisi 2026-12-15 (v0.3.53) — VONIS SKIPPER v6, AKAR MASALAH PETA DASAR:** (1) **Peta dasar wajib TANPA label** (relief polos mis. Natural Earth SR_50M); peta dasar yang sudah berlabel baked DILARANG — menghapus label manual/patch gambar = GAGAL, karena menimbulkan sobekan map dan label dobel. Semua label digambar sendiri dari data. (2) **DEM sama semua level:** satu sumber relief untuk world/region/taktis/war; relief bertingkat hanya beda kekuatan kontras, bukan beda data/gaya. (3) **Border vektor smooth detailed:** poligon vektor (Cliopatria) digambar supersample + smoothing (Chaikin), bukan garis raster kasar. (4) **Map datar, bukan 3D:** relief hanya bayangan datar; perspektif/ekstrusi/tilt 3D DILARANG. (5) **Logo pohon pinus vektor** satu gaya rapi. (6) **Still bawah kiri 560×315** (keputusan Skipper, menggantikan 640×360 kiri v0.3.52); titik kejadian tetap kanan/atas still, tidak tertutup. Bukti: set image v7 (builder dari dasar, bukan postprocess).
+**Revisi 2026-12-15 (v0.3.53) — VONIS SKIPPER v6, AKAR MASALAH PETA DASAR:** (1) **Peta dasar wajib TANPA label** (relief polos mis. Natural Earth SR_50M); peta dasar yang sudah berlabel baked DILARANG — menghapus label manual/patch gambar = GAGAL, karena menimbulkan sobekan map dan label dobel. Semua label digambar sendiri dari data. (2) **DEM sama semua level:** satu sumber relief untuk world/region/taktis/war; relief bertingkat hanya beda kekuatan kontras, bukan beda data/gaya. (3) **Border vektor smooth detailed:** poligon vektor (Cliopatria) digambar supersample + smoothing (Chaikin), bukan garis raster kasar. (4) **Map datar, bukan 3D:** relief hanya bayangan datar; perspektif/ekstrusi/tilt 3D DILARANG. (5) **Logo pohon pinus vektor** satu gaya rapi. (6) **Still 560×315 posisi dinamis per shot** (keputusan Skipper, menggantikan 640×360 kiri v0.3.52); titik kejadian tetap kanan/atas still, tidak tertutup. Bukti: set image v7 (builder dari dasar, bukan postprocess).
 
 **Revisi 2026-12-15 (v0.3.52) — KEPUTUSAN SKIPPER review set image:** (1) **Relief bertingkat satu bahasa ala war map:** world tidak berubah; region, taktis, dan war memakai relief/topografi yang sama (arah cahaya + palet kertas sama, gaya taktis lama DIBUANG) dengan kekuatan bertingkat — **region 10–14** (pewarnaan wilayah 60–70% dipertahankan, terrain/topo dibuat tajam), **taktis 14–18** (relief war + warna wilayah region ±30%), **war 18–22** (tanpa wash wilayah). Zoom antar-level tidak boleh terasa ganti peta. (2) **Kertas sobek SEMUA UI tanpa garis:** still, kartu fakta, legenda, tag, label tahun, dan semua elemen kertas memakai tepi sobek (jagged) + bayangan, **tanpa garis border/outline** — menggantikan border kertas 2 px §21; fact sheet model kertas sobek atraktif (pin/segel, judul + angka besar), bukan kotak basic. (3) **Still 640×360** di kiri (x 24–664, menutup ±33% area peta 1120×623) menggantikan 830×467 di semua teks lama; titik kejadian tetap dibingkai kamera ke kanan still (target marker (979,311), sah x 914–1104), bantalan kertas (238,229,208) ≥1.250 px — bantalan abu-abu = GAGAL. (4) **Label dasar sembunyi saat tag muncul:** label kota/wilayah baked di kanvas dasar yang namanya sama dengan pin/tag aktif wajib tidak digambar (label ganda = GAGAL); legenda tidak boleh tertutup still.
 
@@ -561,3 +575,42 @@ Region map v3 sudah bagus, tidak disentuh. Angka di bawah menggantikan teks lama
 8. **Panah hanya perjalanan:** gerak pasukan/armada/orang; panggilan, seruan, hubungan, dan pengaruh tanpa panah.
 9. **Bagian peta tidak hilang:** tidak ada area kosong/bantalan polos besar; peta mengisi area peta.
 10. **Tidak dobel:** satu nama satu label; label baked sembunyi saat tag tampil (gate label ganda).
+
+## Aturan still episode 2+ (keputusan Skipper 2026-12-21, konsultasi Opus)
+
+Berlaku mulai episode 2. **Episode 1 apa adanya** — Skipper membatalkan
+penambahan panel Blok 8/9/20 pada 2026-12-21 10:35 WIB ("udah lah, itu
+malah membuat merender ulang semua"); jangan buka lagi, tidak ada render
+ulang still episode 1.
+
+- **Panel muncul terikat kata kunci VO**, bukan angka tetap menunggu
+  ±2,4 dtk sesudah shot mulai: panel tiba saat benda/tempat/tokohnya
+  disebut (jeda ≤1 dtk dari kata kunci VO, peringatan bila lewat).
+  Keterlambatan 2,4 dtk adalah penyumbang besar rasa "still jarang"
+  walau total waktu layar episode 1 ±30%.
+- **Ukuran panel tetap 560×315**, menyusut sampai 440×320 di war untuk
+  menghindari subjek keras (STILL-HARD). Lebih besar ditolak: bertabrakan
+  STILL-HARD dan membalik keputusan penurunan 830→560. Posisi dinamis
+  per shot, bukan bawah-kiri terkunci.
+- **Selingan fullscreen** 3–4 dtk di dalam shot: perpindahan antarblok,
+  shot statis ≥12 dtk tanpa perpindahan pasukan/lokasi, **dan sebagian
+  shot war beraksi cerita sesudah kontak selesai, maks 3 dtk** (tembok
+  jebol, kota jatuh, pemimpin tewas/tertangkap, pasukan kabur,
+  perjanjian/menyerah). Ini melonggarkan aturan terkunci 2026-12-18 atas
+  vonis eksplisit Skipper 2026-12-21. Selingan tidak menutupi kontak
+  yang sedang berlangsung, pasukan, atau panah.
+- **Ambang diagnosis, bukan gerbang angka:** 2,0–3,0 kemunculan
+  still/menit per episode; 25–40% waktu layar per episode; per blok
+  ≥20% kecuali blok ditandai `napas` dengan alasan (napas diletakkan
+  sesudah puncak, bukan di puncaknya); jeda tanpa still >60 dtk =
+  peringatan, >90 dtk wajib field alasan di shot plan
+  (`war-gerak-rutin`/`napas-sengaja`) — lint FAIL hanya bila alasan
+  kosong; jarak antar-fullscreen ±45 dtk–5 menit.
+- **Variasi tempat/peristiwa:** still dinilai dari variasi, bukan hanya
+  jumlah. Jangan mengulang kota yang sama beruntun (pelajaran Blok 18:
+  5 panel Samarkand terasa miskin still walau 10/19 shot berpanel).
+  Ganti sebagian panel tempat berulang dengan tempat/peristiwa lain
+  dalam arc yang sama.
+- Still war tetap hanya aksi cerita dengan field `aksi_cerita` di shot
+  plan (enum: tembok-jebol, kota-jatuh, pemimpin-tewas-tertangkap,
+  pasukan-kabur, perjanjian-menyerah); gerak rutin tanpa still.

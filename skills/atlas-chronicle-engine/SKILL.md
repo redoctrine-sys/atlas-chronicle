@@ -152,3 +152,44 @@ Commit repo yang dipakai, hasil tiga tahap (PASS/FAIL + baris yang gagal), waktu
 - **Chip rentang tidak otomatis berarti kilas balik**: tentukan tahun adegan dari VO/caption, bukan tahun pertama chip. B3-02 chip "1195→1203", VO "eight years before ... deposed and blinded", caption "Isaac II: deposed and blinded, 1195" = kilas balik sungguhan → `year_dec: 1195.0` (snapshot Blok 3 = 1203). B16-01 chip "1198→1208", VO "In 1208 ... the pope who had called the crusade ten years before" = adegan kini 1208, 1198 hanya sebutan → `year_dec: 1208.0` (snapshot Blok 16 = 1209). Tanpa presisi karangan: tahun eksplisit di VO/caption dipakai apa adanya; rentang c. memakai titik tengah (B11-03).
 - **Gate `snapshot_pin` membaca semua tahun chip**: tahun peta efektif cukup cocok (dalam `near_year_tol`) dengan salah satu ujung chip rentang; bila tidak ada ujung yang cocok dan kilas balik eksplisit tanpa `year_dec` = ERROR. Uji negatif wajib sesudah mengubah gate: lepas `year_dec` sementara → preflight ERROR, lalu pulihkan.
 - **Chip rentang lebar + kilas balik eksplisit tanpa `year_dec` = ERROR** walau snapshot cocok dengan satu ujung chip, karena ambigu ujung mana yang digambar (uji negatif B3-02/B16-01: year_dec dilepas → 2 ERROR). Pengecualian hanya lewat override beralasan `snapshot_pin_ok` di `data/preflight-overrides.json` (B17-16: kilas hanya sebutan, snapshot 1211 disengaja).
+
+## Aturan still episode 2+ (keputusan Skipper 2026-12-21, konsultasi Opus)
+
+Berlaku mulai episode 2. **Episode 1 apa adanya** — Skipper membatalkan
+penambahan panel Blok 8/9/20 pada 2026-12-21 10:35 WIB ("udah lah, itu
+malah membuat merender ulang semua"); jangan buka lagi, tidak ada render
+ulang still episode 1.
+
+- **Panel muncul terikat kata kunci VO**, bukan angka tetap menunggu
+  ±2,4 dtk sesudah shot mulai: panel tiba saat benda/tempat/tokohnya
+  disebut (jeda ≤1 dtk dari kata kunci VO, peringatan bila lewat).
+  Keterlambatan 2,4 dtk adalah penyumbang besar rasa "still jarang"
+  walau total waktu layar episode 1 ±30%.
+- **Ukuran panel tetap 560×315**, menyusut sampai 440×320 di war untuk
+  menghindari subjek keras (STILL-HARD). Lebih besar ditolak: bertabrakan
+  STILL-HARD dan membalik keputusan penurunan 830→560. Posisi dinamis
+  per shot, bukan bawah-kiri terkunci.
+- **Selingan fullscreen** 3–4 dtk di dalam shot: perpindahan antarblok,
+  shot statis ≥12 dtk tanpa perpindahan pasukan/lokasi, **dan sebagian
+  shot war beraksi cerita sesudah kontak selesai, maks 3 dtk** (tembok
+  jebol, kota jatuh, pemimpin tewas/tertangkap, pasukan kabur,
+  perjanjian/menyerah). Ini melonggarkan aturan terkunci 2026-12-18 atas
+  vonis eksplisit Skipper 2026-12-21. Selingan tidak menutupi kontak
+  yang sedang berlangsung, pasukan, atau panah.
+- **Ambang diagnosis, bukan gerbang angka:** 2,0–3,0 kemunculan
+  still/menit per episode; 25–40% waktu layar per episode; per blok
+  ≥20% kecuali blok ditandai `napas` dengan alasan (napas diletakkan
+  sesudah puncak, bukan di puncaknya); jeda tanpa still >60 dtk =
+  peringatan, >90 dtk wajib field alasan di shot plan
+  (`war-gerak-rutin`/`napas-sengaja`) — lint FAIL hanya bila alasan
+  kosong; jarak antar-fullscreen ±45 dtk–5 menit.
+- **Variasi tempat/peristiwa:** still dinilai dari variasi, bukan hanya
+  jumlah. Jangan mengulang kota yang sama beruntun (pelajaran Blok 18:
+  5 panel Samarkand terasa miskin still walau 10/19 shot berpanel).
+  Ganti sebagian panel tempat berulang dengan tempat/peristiwa lain
+  dalam arc yang sama.
+- Still war tetap hanya aksi cerita dengan field `aksi_cerita` di shot
+  plan (enum: tembok-jebol, kota-jatuh, pemimpin-tewas-tertangkap,
+  pasukan-kabur, perjanjian-menyerah); gerak rutin tanpa still.
+
+Gate terkait (dikeraskan bertahap, lihat checklist): selingan, shield, landscape war, still war `aksi_cerita`, qc_*/cek masa/log-usage di `--final`, PYTHONHASHSEED di kode, subtitle+loudness rakit final = FAIL; frekuensi/%layar/jeda still = diagnosis.

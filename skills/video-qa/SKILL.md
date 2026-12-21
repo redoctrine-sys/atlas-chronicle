@@ -4,7 +4,7 @@ version: 1.1.9
 description: "Review AI-generated clips like a QC department: per-shot checklists, frame evidence, continuity across joins, and honest verdicts. Use when deciding whether a clip ships, gets fixed, or gets cut."
 ---
 
-Version 1.1.9 (2026-12-15, perbaikan audit Duet): gate still disamakan ke keputusan terkunci Skipper — **still 560×315 bawah kiri**; still bukan 560×315 atau menutup titik kejadian = GAGAL (menggantikan gate 640×360 v1.1.8 dan 830×467 lama). Map-creator terdaftar sebagai pemilik base map/DEM/mask/styling untuk rujukan QC peta.
+Version 1.1.9 (2026-12-15, perbaikan audit Duet): gate still disamakan ke keputusan terkunci Skipper — **still 560×315 posisi dinamis per shot**; still bukan 560×315 atau menutup titik kejadian = GAGAL (menggantikan gate 640×360 v1.1.8 dan 830×467 lama). Map-creator terdaftar sebagai pemilik base map/DEM/mask/styling untuk rujukan QC peta.
 Version 1.1.8 [DIGANTIKAN v1.1.9 soal ukuran still] (2026-12-15, keputusan Skipper review set image): gate keras baru — relief bertingkat satu bahasa ala war (region 10–14 / taktis 14–18 / war 18–22; gaya taktis lama atau relief sama-rata tanpa tingkat = GAGAL, world dikecualikan); semua UI kertas sobek TANPA garis border (garis/outline pada still/kartu/legenda/tag = GAGAL); still bukan 640×360 atau menutup >33% area peta = GAGAL; label dasar baked yang sama namanya dengan tag aktif masih tampak (label ganda) = GAGAL; bantalan tepi abu-abu (bukan kertas (238,229,208)) = GAGAL; legenda tertutup still = GAGAL.
 Version 1.1.8 (2026-12-15, keputusan Skipper review set image): gate keras baru — relief bertingkat satu bahasa ala war (region 10–14 / taktis 14–18 / war 18–22; gaya taktis lama atau relief sama-rata tanpa tingkat = GAGAL, world dikecualikan); semua UI kertas sobek TANPA garis border (garis/outline pada still/kartu/legenda/tag = GAGAL); still bukan 640×360 atau menutup >33% area peta = GAGAL; label dasar baked yang sama namanya dengan tag aktif masih tampak (label ganda) = GAGAL; bantalan tepi abu-abu (bukan kertas (238,229,208)) = GAGAL; legenda tertutup still = GAGAL.
 Version 1.1.7 (2026-12-15, empat konflik Duet 179c496): gate §21 disalin ke daftar gate L11; pengecualian font tanggal/tirai/rel dan pop tirai/kartu judul; label AI font 22 px tinggi tampak ≥14 px; label wilayah panggang ≥13 px @720 ≠ nama region dinamis 26 px; ✕ masuk 0,35 dtk ease-out-back.
@@ -15,6 +15,20 @@ Version 1.1.3 [DIGANTIKAN v1.1.4] (2026-12-15, gate aturan visual Duet v3 + kepu
 Gate gagal render: bantalan <1.250 px, marker panel di luar x 914–1104 atau tertutup still, tes negatif tidak tertangkap, laju kamera puncak >700 px/dtk atau zoom >0,8 ln/dtk, crossfade tak sejajar (>2 px)/label ganda, pop counter >12 (kecuali cut terencana tirai babak/kartu judul), elemen masuk-keluar <0,25 dtk, font di luar Alegreya SC/Sans daftar §21.5 (kecuali tertulis: tanggal panel 13/kredit 11, tirai/kartu judul 108/38/24/20/16, rel v6.5 Special Elite 14 + Sans Medium 12), border kertas bukan konstanta tunggal (2 px (92,74,52) sudut 6), garis titik di luar keluarga §21.4, bendera/simbol/✕ opacity >0,15/frame atau lompat >2 px (✕ masuk 0,35 dtk ease-out-back), VO <6 LU di atas BGM saat VO bicara, panah di world/prolog, bendera prolog, blok pasukan region/taktis, rel menyusut, label pin ≠14,625 px atau menutup pin, label AI tinggi tampak <14 px, arsir bukan sengketa, vasal warna sendiri, label beda wash, region bukan basis-v4 terkunci, still absen pada MANUSIA pemicu, fullscreen >12/episode, legenda >3 baris atau simbol tak tergambar, keterangan pasukan tak bersumber, SFX dalam ±0,15 dtk kata pukulan, mix di luar −16±0,5 LUFS/TP>−1,0. PERINGATAN [T] (bukan GAGAL, v1.1.5): fullscreen >1/blok, SFX >6/menit, celah VO–SFX <12 LU / jendela 3 dtk VO <15 LU di atas suara lain, tahan taktis <30 dtk, ✕ <2 dtk, legenda di luar 4–6 dtk, keterangan pasukan <4 dtk, >60 dtk tanpa still. Uji keyakinan ambang: vo-manifest asli, ukur referensi YouTube, render dua varian ambang, uji ponsel label terbaca 2 dtk, ukur audio FFmpeg, retensi sesudah terbit.
 
 # Video QA
+
+> **SUPERSEDED 2026-12-21 (pembersihan sampah skill, vonis Skipper):**
+> doktrin seleksi lama di bawah — target durasi, bobot D×I×V, kuota arc/
+> persen VO kaku, benang Mongol/Konstantinopel sebagai doktrin, fullscreen
+> 12 adegan besar, panel bawah-kiri, wash 0,16/0,38 — TIDAK berlaku untuk
+> Atlas. Yang berlaku: audit kelengkapan arc wilayah-per-wilayah,
+> signifikansi+ironi terang+hidup orang biasa, durasi mengikuti cerita,
+> diagnosis bukan gerbang (story-and-shots), selingan 3–4 dtk, panel
+> 560×315 dinamis, wash 0,20/0,55 hanya wilayah dibahas menyala penuh.
+> Shield hanya negara di ibu kota atau pasukan beraksi perang.
+> Label wilayah memakai nama zaman shot (mis. IBERIA, LANGUEDOC,
+> PATRIMONY OF ST PETER, DELHI SULTANATE), bukan nama modern.
+
+> Rumah kanonik: repo atlas-chronicle `skills/video-qa`. Keputusan & pertimbangan: `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md`; serah terima: `docs/CHECKLIST-SERAH-TERIMA.md`.
 
 Version 1.1.2 (2026-12-15, diadaptasi dari GeoStory Studio Pack v2.2, ditulis ulang; paket tanpa lisensi, tidak ada kode/teks/aset yang disalin; berlaku episode berikutnya, pilot 1204 tidak diubah): render peta di-QC dengan **contact sheet cadence tetap tiap 0,5 detik** (di samping contact sheet batas klip/beat yang sudah ada), plus cek frame pertama dan terakhir tiap shot untuk tepi kanvas yang terlihat. Tepi kanvas terlihat = FAIL.
 
@@ -86,7 +100,7 @@ note, when it misses.
 - **Frame and rail.** Check against map-timeline L18/L33(0) + the episode's `format/v<version>.json`; numbers are not copied here. Rail on the RIGHT and **full during arcs** (v1.1.4; a year-only rail mid-arc is a FAIL) — one prominent date per frame. No future events, subtitle band burned in, active-place label follows the narration. Fullscreen is a FAIL **except** the registered max-12 big scenes (still fills the map area, grows from/returns to its pin) and max-4 act curtains; timeline-left is a FAIL.
 - **Map v4 (world canvas only).** Base map shows NO polity borders (borders only for the active
   polity + its direct neighbors); colour is **per party** (L19, no fixed colour count); M1/M2 hidden by default; sea = uncolored paper; no piano-key
-  frame, no globe edge line. Regional/tactical/battle canvases follow the L33(0) matrix instead (regional: all territories washed 0.16/0.38, party border solid, province/vassal dashed; battle ±60–100 km: NO wash, dashed borders, volume blocks, arrows allowed max 2 per side fading at ✕; world/prolog: NO arrows) — applying world-canvas border/wash/rail rules to them is a QC error.
+  frame, no globe edge line. Regional/tactical/battle canvases follow the L33(0) matrix instead (regional: all territories washed 0.20/0.55, party border solid, province/vassal dashed; battle ±60–100 km: NO wash, dashed borders, volume blocks, arrows allowed max 2 per side fading at ✕; world/prolog: NO arrows) — applying world-canvas border/wash/rail rules to them is a QC error.
 - **Panel images.** One style only (original Delacroix + Delacroix-style
   AI); a different image per event; generated images labeled
   "AI generated" on screen at ≥14 px apparent height; no alternating original-painting styles.

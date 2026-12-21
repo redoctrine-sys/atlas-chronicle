@@ -5,6 +5,8 @@ description: "Stitch AI clips into a finished video: ffmpeg concat, transitions,
 
 # Assembly and Delivery
 
+> Rumah kanonik: repo atlas-chronicle `skills/assembly-and-delivery`. Keputusan & pertimbangan: `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md`; serah terima: `docs/CHECKLIST-SERAH-TERIMA.md`.
+
 **Versi: v1.1.3 (2026-12-14)** — builder wajib baca `format/v6.5.json` + font Alegreya dari `peta/fonts/`, gate gagal bila font/layout menyimpang (Skipper, sesudah 30 detik pertama DejaVu). Sebelumnya v1.1.2 — pembuka tanpa VO tidak boleh nyaris senyap: ukur level intro tiap trek musik; trek yang intro-nya senyap (bgm02 detik 0–4 mean −81..−50 dB) dimulai sesudah intro senyapnya (offset per trek terukur di `rakit_babak.py`) dengan fade-in 1,2 dtk, dibuktikan level per detik berkas rakitan (sampel putaran 5: pembuka mean −30,6..−31,6 dB, sebelumnya −76,7/−50,6/−49,3). Sebelumnya v1.1.1 — review Opus 02:50 §9/§16: fullscreen pengecualian 12 adegan besar + maks 4 tirai, gate pra-rakit membaca nilai medan layout (bukan kata bebas), musik per babak, satu gain episode + limiter, acuan layout lama ditandai riwayat.
 
 Generated clips are raw material, not a video. Assembly is where it becomes
@@ -58,12 +60,12 @@ Assembly for a map-timeline episode follows map-timeline §0 L1/L12/L13 and
 - **Master: 1280×720, 16:9, 30 fps (diputuskan Skipper 2026-12-08), −16 LUFS integrated, subtitles burned in.**
 - **Frame layout:** from map-timeline §0 L13/§4 + the episode's `format/v<version>.json`; the event layer from `map-collage-events`. Numbers are not copied here.
 - **Subtitle map-timeline (diputuskan Opus 2026-12-08):** burn-in, maks 42 karakter/baris, 2 baris/cue, ≤20 karakter/detik, durasi cue 1,0–7 dtk, jeda antar-cue 2 frame; pecah di batas kalimat/klausa, nama tidak dipotong, baris bawah lebih panjang; timing cue dari kata_ts bila ada, bila tidak estimasi proporsional karakter dalam rentang suara baris. Panel masuk pada onset_s + offset_s − 0,20 dtk (crossfade 400 ms), ditahan menurut amandemen 7c (12 dtk bila event berikutnya ≥16 dtk lagi; selain itu min 6 dtk); panel↔rel↔ticker 0 frame.
-- **Fullscreen hanya pengecualian terbatas (L18/L33(0)):** maks **12 adegan besar** still mengisi area peta (tumbuh dari pin, kembali ke pin, rel/subtitle tetap terlihat) + maks **4 tirai babak**. Di luar itu fullscreen DICABUT — kartu event adalah panel pop-up di atas peta. **Timeline-left is WRONG** for this format (rel kanan bila tampil; selama arc rel menyusut jadi tahun kanan atas).
+- **Fullscreen = selingan 3–4 dtk di dalam shot** (Skipper 2026-12-18; dilonggarkan 2026-12-21 untuk sebagian shot war beraksi cerita sesudah kontak, maks 3 dtk): antarblok, shot statis ≥12 dtk, atau war beraksi cerita. Aturan lama 12 adegan besar 8–16 dtk + tirai DICABUT. **Timeline-left is WRONG** (rel kanan).
 - **Map v4 (KANVAS DUNIA saja):** base 3840×2160, olive watercolor wash + SR_50M relief, sea =
   uncolored paper, no piano-key frame, no globe edge line; polity borders
   do NOT appear on the base map (active polity + its direct neighbors only);
   warna **per pihak** yang bertindak (L19, bukan jumlah warna tetap); M1/M2 hidden by default.
-  Kanvas regional/taktis/pertempuran mengikuti matriks L33(0): regional semua wilayah terwarnai 0,16/0,38 + border pihak solid/provinsi putus-putus; pertempuran ±60–100 km TANPA wash, border putus-putus, blok volume, tanpa panah.
+  Kanvas regional/taktis/pertempuran mengikuti matriks L33(0): regional semua wilayah terwarnai 0,20/0,55 + border pihak solid/provinsi putus-putus; pertempuran ±60–100 km TANPA wash, border putus-putus, blok volume, tanpa panah.
 - Do not re-lay-out the frame: the rail, panel, subtitle band, ticker, and
   legend positions are locked.
 - **Who assembles.** One-pass frame + audio render by the **episode builder** reading only the shot plan (pilot: `anim_3menit.py` in the map-collage working folder — NOT yet inside any skill; see redoctrine-video §11). It places each VO WAV at `t_mulai_s + jeda_pra_vo_dtk` and builds the SRT from the same times (map-timeline §4 S7 sync gate), then mixes and normalises (see next bullet). **Code status [RIWAYAT 2026-12-10]:** saat itu builder pilot hanya menulis trek VO dan mixing/loudnorm final belum ada di kode. Status berlaku: `scripts/mix_final.py` sudah dibangun + diperbaiki 2026-12-12 (butir berikutnya); jangan kutip status 2026-12-10 sebagai keadaan kini. `peta/render_90s_v4.py` + `build_audio_v4.py` are the OLD 90-second test renderer (timeline left, thumbnails) — never use them. `scripts/concat.py` only joins segment renders that share codec/size/fps/pix_fmt. `render-video` is NOT used (stub). k9_tools/`render.py` is NOT used.
