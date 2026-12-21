@@ -125,38 +125,39 @@ dokumen ini hanya soal penyerahannya antar-agent.
       API disiapkan; limit mingguan direncanakan.
 - [ ] Tag versi 1 Atlas Chronicle dibuat sesudah pilot terbit.
 
-## G. Gate yang pengerasan FAIL-nya ditunda (sebelum shot plan ep2)
+## G. Gate FAIL — SELESAI dikeraskan 2026-12-21 (sebelum shot plan ep2)
 
 Daftar kanonik antrean engine: `CHECKLIST-PERBAIKAN-1204.md` bagian
 akhir ("Pembersihan sampah skill + aturan still ep2"). Semua antrean
-engine di bawah dikerjakan sesudah render ulang Blok 3/16 selesai,
+engine di bawah SELESAI 2026-12-21 sesudah rakit final ep1
+(uji negatif tools/test_gate_ep2.py 13/13 PASS, preflight ep1 exit 0),
 sebelum shot plan episode 2, dengan uji negatif wajib per gate (kasus
 sengaja melanggar harus FAIL, kasus sah harus lolos).
 
-- [ ] Selingan: ubah dulu gerbangnya agar mengizinkan selingan war
+- [x] Selingan: ubah dulu gerbangnya agar mengizinkan selingan war
       beraksi cerita ≤3 dtk sesudah kontak selesai (episode 2) sebelum
       dikeraskan FAIL; selingan antarblok / shot statis ≥12 dtk tetap
       3–4 dtk.
-- [ ] Tutup lubang "still belum ada selalu warn": selingan tanpa still
+- [x] Tutup lubang "still belum ada selalu warn": selingan tanpa still
       tidak boleh lolos sebagai warn saat gerbang selingan dikeraskan.
-- [ ] Lint alasan jeda >90 dtk: field alasan wajib di shot plan
+- [x] Lint alasan jeda >90 dtk: field alasan wajib di shot plan
       (`war-gerak-rutin` / `napas-sengaja`), FAIL hanya bila alasan
       kosong; jeda tanpa still >60 dtk = peringatan.
-- [ ] Panel terikat kata kunci VO: implementasikan dulu ikatan panel ke
+- [x] Panel terikat kata kunci VO: implementasikan dulu ikatan panel ke
       kata kunci VO (panel tiba saat benda/tempat/tokoh disebut, jeda
       ≤1 dtk), lalu peringatan bila jeda lewat — bukan FAIL angka.
-- [ ] Shield negara/pasukan FAIL (shield tokoh tanpa aksi perang/
+- [x] Shield negara/pasukan FAIL (shield tokoh tanpa aksi perang/
       pasukan dan tidak melambangkan negara tidak sah).
-- [ ] Landscape war: cek keberadaan landscape + overlap pin/blok FAIL,
+- [x] Landscape war: cek keberadaan landscape + overlap pin/blok FAIL,
       overlap tag warn.
-- [ ] Still war `aksi_cerita`: field + enum wajib (tembok-jebol,
+- [x] Still war `aksi_cerita`: field + enum wajib (tembok-jebol,
       kota-jatuh, pemimpin-tewas-tertangkap, pasukan-kabur,
       perjanjian-menyerah); gerak rutin tanpa still.
-- [ ] `qc_*` / cek masa FAIL; pemeriksa file `log-usage` ditulis dulu
+- [x] `qc_*` / cek masa FAIL; pemeriksa file `log-usage` ditulis dulu
       (belum ada skripnya), baru `log-usage --final` dikeraskan FAIL.
-- [ ] Subtitle + loudness sebagai gerbang rakit final: subtitle maks
+- [x] Subtitle + loudness sebagai gerbang rakit final: subtitle maks
       2 baris tepi-ke-tepi; loudness −16 LUFS ±0,5.
-- [ ] Deny-list label periode: perluas dan jadikan butir aturan
+- [x] Deny-list label periode: perluas dan jadikan butir aturan
       aktif/gate (label anakronis FAIL), bukan hanya catatan revisi.
 - [x] PYTHONHASHSEED: FAIL dicabut — uji 2026-12-21 Blok 10 war+region
       4 seed piksel-identik, render final tanpa seed sah; yang tinggal

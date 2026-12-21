@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+"""cek_qc_log.py - gate qc_* ledger still + log-usage (2026-12-21).
+
+qc ledger: JSON list entri still, tiap entri wajib qc_glif, qc_wajah_bernama,
+qc_anakronisme (cek masa) = "LOLOS"|"GAGAL". GAGAL = ERROR selalu; field
+hilang = ERROR dengan --final (warn tanpa --final).
+log-usage: file markdown proyek; --final ERROR bila file hilang/kosong/tidak
+ada baris entri bertanggal. Log yang hanya mencatat keberhasilan bukan log:
+tanpa --final cukup peringatan bila tidak ada catatan gagal/ulang.
+
+Pakai:
+  python tools/cek_qc_log.py --qc-ledger ledger.json --log-usage log-usage.md [--final]
+Exit 2 bila ada ERROR.
+"""
+import argparse, json, os, re, sys
+
+QC_FIELDS = ('qc_glif', 'qc_wajah_bernama', 'qc_anakronisme')
+
+
+def cek_qc(path, final):
+    errs, warns = [], []
+    if not path:
+        return errs, warns
+    if not os.path.exists(path):
+        (errs if final else warns).append('qc ledger tidak ada: %s' % path)
+        return errs, warns
+    data = json.load(open(path, encoding='utf-8'))
+    rows = data if isinstance(data, list) else data.get('entries', [])
+    if not rows:
+        (errs if final else warns).append('qc ledger kosong: %s' % path)
+    for i, r in enumerate(rows):
+        nama = r.get('still') or r.get('file') or r.get('kode') or '#%d' % i
+        for f in QC_FIELDS:
+            v = r.get(f)
+            if v == 'GAGAL':
+                errs.append('%s: %s GAGAL%s' % (nama, f, ' (%s)' % r[f + '_catatan'] if r.get(f + '_catatan') else ''))
+            elif v != 'LOLOS':
+                (errs if final else warns).append('%s: %s belum LOLOS (dapat %r)' % (nama, f, v))
+    return errs, warns
+
+
+def cek_log(path, final):
+    errs, warns = [], []
+    if not path:
+        return errs, warns
+    if not os.path.exists(path) or os.path.getsize(path) == 0:
+        (errs if final else warns).append('log-usage hilang/kosong: %s' % path)
+        return errs, warns
+    teks = open(path, encoding='utf-8').read()
+    entri = [ln for ln in teks.splitlines() if re.search(r'\d{4}-\d{2}-\d{2}', ln)]
+    if not entri:
+        (errs if final else warns).append('log-usage tanpa baris entri bertanggal: %s' % path)
+    if not re.search(r'gagal|fail|ulang|retry|error', teks, re.I):
+        warns.append('log-usage tanpa catatan kegagalan/pengulangan (log hanya keberhasilan bukan log)')
+    return errs, warns
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--qc-ledger', default='')
+    ap.add_argument('--log-usage', default='')
+    ap.add_argument('--final', action='store_true')
+    a = ap.parse_args()
+    errs, warns = [], []
+    for fn, p in ((cek_qc, a.qc_ledger), (cek_log, a.log_usage)):
+        e, w = fn(p, a.final)
+        errs += e; warns += w
+    for w in warns:
+        print('WARN', w)
+    for e in errs:
+        print('ERROR', e)
+    print('cek_qc_log: %d ERROR, %d warn%s' % (len(errs), len(warns), ' (--final)' if a.final else ''))
+    sys.exit(2 if errs else 0)
+
+
+if __name__ == '__main__':
+    main()

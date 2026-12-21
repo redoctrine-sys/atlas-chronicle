@@ -112,8 +112,18 @@ Satu rumah aturan still episode 2+ ada di `story-and-shots`
 Skill ini tidak menyalinnya; baca di sana. Episode 1 apa adanya, tidak
 ada render ulang still.
 
-Gate engine terkait (dikeraskan bertahap, antrean di
-`CHECKLIST-PERBAIKAN-1204.md` akar repo): selingan, shield, landscape
-war, still war `aksi_cerita`, qc_*/cek masa/log-usage di `--final`,
-subtitle+loudness rakit final = FAIL; frekuensi/%layar/jeda still =
-diagnosis.
+Gate engine terkait — DIKERASKAN 2026-12-21 sesudah rakit final ep1
+(`tools/preflight.py --episode N`; ep1 legacy warn, ep2+ ERROR; uji
+negatif `tools/test_gate_ep2.py` wajib lolos): selingan (war
+`aksi_cerita` ≤3 dtk sesudah kontak diizinkan, antarblok/statis
+3–4 dtk), shield_kind/shield_pos ERROR, landscape war wajib ada +
+overlap landscape FAIL di engine, still war wajib `aksi_cerita` enum,
+jeda still >90 dtk wajib `alasan_jeda_still`, skema shot plan
+(episode/babak/blok per shot, `still.jenis` enum, `teks_selingan`
+pembuka blok + sumber quote), label periode anakronis terverifikasi
+ERROR, subtitle cue >2 baris ERROR ep2+; panel terikat kata kunci VO
+(`panel_kata_kunci`+`panel_start_dtk`, engine `still_in` memakainya)
+= warning bila belum diikat; qc_*/cek masa/log-usage =
+`tools/cek_qc_log.py --final` FAIL; loudness −16±0,5 FAIL di perakit,
+subtitle rakit FAIL bila config `targets.subtitle_gate='fail'` (ep2+).
+Frekuensi/%layar still tetap diagnosis, bukan gate angka.

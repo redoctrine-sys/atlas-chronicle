@@ -1317,6 +1317,14 @@ def choose_slot(si):
         PAN_LT[si] = dict(dx=best['pan_dx'], T=T); best['pan_T_s'] = round(T, 2); best['pan_peak_px_s'] = round((math.pi / 2) * abs(best['pan_dx']) / T, 1)
     SLOT_REPORT[si] = best; return best
 def still_in(si):
+    # panel terikat kata kunci VO (ep2+, 2026-12-21): panel_start_dtk di data-shot
+    # = detik kata kunci disebut; panel tiba di situ, bukan tunggu tetap 2.4 dtk.
+    if SHOTS[si].get('panel_start_dtk') is not None:
+        t_ = float(SHOTS[si]['panel_start_dtk'])
+        if SLOT_REPORT.get(si, {}).get('war_delay'):
+            import mapstyle.war_anim as _WA
+            t_ = max(t_, _WA.T0 + 3.4)
+        return t_
     d = PAN_LT.get(si)
     t_ = (PNL['pan_start_s'] + PNL['still_in_pan_frac'] * d['T']) if d else PNL['still_in_s']
     if SLOT_REPORT.get(si, {}).get('war_delay'):
@@ -1739,7 +1747,7 @@ def run_gates():
         table.setdefault(rows[k]['kode'],{})['terrain_layer']=v
         if v['in_avoid_px']>0: fails.append(f"{rows[k]['kode']}: terrain layer covers tag/pin zone by {v['in_avoid_px']} px")
         if v.get('sea_px',0)>0: fails.append(f"{rows[k]['kode']}: terrain layer drawn on water by {v['sea_px']} px")
-    _lg_mode=CFG.get('gates_qa',{}).get('landscape_gate','warn')   # landscape layer: glyphs must stay off tags/pins/blocks (in_avoid_px 0); cut pixels are reported
+    _lg_mode=CFG.get('gates_qa',{}).get('landscape_gate','fail')   # landscape layer: glyphs must stay off tags/pins/blocks (in_avoid_px 0); FAIL keras sejak 2026-12-21 (overlap pin/blok), config lama bisa set 'warn' eksplisit untuk ep1
     for k,v in sorted(LANDSCAPE_LOG.items()):
         table.setdefault(rows[k]['kode'],{})['landscape']=v
         if v['in_avoid_px']>0:

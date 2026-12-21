@@ -22,9 +22,21 @@ Gate:
   snapshot_pin    snapshot_year terkunci beda jauh dari chip tahun shot (kilas balik)
   rail_span       rail.title tidak mencakup tahun shot blok (engine memperbaiki otomatis; hanya info)
 
+Gate keras ep2+ (2026-12-21, sesudah rakit final ep1; ep1 legacy = warn/info
+kecuali gate yang sudah keras di ep1): selingan (war aksi_cerita <=3 dtk
+sesudah kontak diizinkan; antarblok/statis 3-4 dtk), shield_kind/shield_pos
+ERROR, landscape war wajib ada, still war wajib aksi_cerita enum, jeda still
+>90 dtk wajib alasan_jeda_still, skema shot plan (episode/babak/blok per shot,
+still enum, teks_selingan pembuka blok), label periode anakronis di teks shot
+ERROR, subtitle cue >2 baris ERROR. Panel kata kunci VO = warning bila belum
+diikat (panel_kata_kunci + panel_start_dtk; engine still_in memakai
+panel_start_dtk). Episode ditebak dari shot_plan.proyek (1204=ep1) atau
+--episode N eksplisit.
+
 Pakai:
   python tools/preflight.py --assets <ep_assets> [--blocks 1,2,..] [--strict]
-         [--overrides data/preflight-overrides.json] [--json out.json] [--md out.md]
+         [--episode N] [--overrides data/preflight-overrides.json]
+         [--json out.json] [--md out.md]
 """
 import argparse, json, os, re, sys
 
@@ -32,8 +44,19 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ENG = os.path.normpath(os.path.join(HERE, '..'))
 
 FS_MIN_S = 12.0   # shot statis minimal untuk selingan (Skipper 18.14)
-FS_MAX = 37      # jumlah selingan per episode (Skipper 18.14)
+FS_MAX = 37      # jumlah selingan per episode (Skipper 18.14; kuota ep1, diagnosis ep2+)
 FS_COUNT = [0]
+EPISODE = [1]    # diisi main() dari --episode / shot_plan.proyek
+AKSI_CERITA = {'tembok-jebol', 'kota-jatuh', 'pemimpin-tewas-tertangkap',
+               'pasukan-kabur', 'perjanjian-menyerah'}
+ALASAN_JEDA = {'war-gerak-rutin', 'napas-sengaja'}
+STILL_ENUM = {'panel', 'selingan', 'tidak-ada'}
+STILL_TIMES = []  # (offset_global_dtk, kode) kemunculan still panel/selingan
+
+
+def sev_ep2():
+    """severity gate baru: ERROR ep2+, warn ep1 legacy (ep1 apa adanya)."""
+    return 'error' if EPISODE[0] >= 2 else 'warn'
 CITY_KM = 40   # toleransi shield negara dari kota/ibu kota (km)
 ARMY_KM = 30   # toleransi shield pasukan dari blok pasukan (km)
 ARMY_RE = re.compile(
@@ -188,16 +211,16 @@ def run_block(assets, n, deny, over, plan):
                     pp = pinpos.get(str(x[0]).lower())
                     ok_pos = near[0] <= CITY_KM or (pp and dkm(x[1], x[2], pp[0], pp[1]) <= CITY_KM)
                     if not ok_pos and not over.get('shield_pos_ok', {}).get(k):
-                        add(k, 'shield_pos', 'warn', 'shield negara "%s" tidak di ibu kota/kota (ibu kota: %s, %.0f km, batas %d km)' % (x[0], near[1], near[0], CITY_KM))
+                        add(k, 'shield_pos', 'error', 'shield negara "%s" tidak di ibu kota/kota (ibu kota: %s, %.0f km, batas %d km)' % (x[0], near[1], near[0], CITY_KM))
                 elif kd == 'pasukan' and wb:   # shield pasukan mengikuti posisi pasukan
                     d_ = min(dkm(x[1], x[2], lo, la) for lo, la in wb)
                     lim_ = min(ARMY_KM, 0.12 * s['cam'][2] * 111.32 * math.cos(math.radians(s['cam'][1])))   # <=12% lebar bingkai (zoom war lebar ~40 km)
                     if d_ > lim_ and not over.get('shield_pos_ok', {}).get(k):
-                        add(k, 'shield_pos', 'warn', 'shield pasukan "%s" %.1f km dari blok pasukan terdekat (batas %.1f km)' % (x[0], d_, lim_))
+                        add(k, 'shield_pos', 'error', 'shield pasukan "%s" %.1f km dari blok pasukan terdekat (batas %.1f km)' % (x[0], d_, lim_))
                 elif kd == 'pasukan':
                     add(k, 'shield_pos', 'info', 'shield pasukan "%s": posisi pasukan tidak ada di data (bukan shot war), tidak bisa dicek' % x[0])
                 if kd == 'tokoh-tak-sah' and not ov:
-                    add(k, 'shield_kind', 'warn', 'shield tokoh "%s" tidak sah (bukan negara, VO tanpa pasukan/aksi perang): "%s"' % (x[0], txt[:90]))
+                    add(k, 'shield_kind', 'error', 'shield tokoh "%s" tidak sah (bukan negara, VO tanpa pasukan/aksi perang): "%s"' % (x[0], txt[:90]))
                 else:
                     add(k, 'shield_ok', 'info', 'shield "%s" = %s%s' % (x[0], kd, ' (override)' if ov and kd == 'tokoh-tak-sah' else ''))
             if s.get('level') != 'war' and not over.get('shield_nonwar_ok', {}).get(k) and 'pasukan' in kinds:
@@ -207,13 +230,42 @@ def run_block(assets, n, deny, over, plan):
         dur_ = ((r_ or {}).get('vo') or {}).get('durasi_dtk') or 0
         fd_ = float(s.get('fullscreen_dur') or 0); f0_ = float(s.get('fullscreen_start') or 0)
         static_ = not (s.get('war') or s.get('route') or s.get('routes') or s.get('world'))
+        war_ = _shot_level(s, cfg) == 'war' or bool(s.get('war'))
+        aksi_ = s.get('aksi_cerita') or (r_ or {}).get('aksi_cerita')
+        if war_ and (fd_ or s.get('panel') == 'still') and EPISODE[0] >= 2:
+            if aksi_ not in AKSI_CERITA:
+                add(k, 'aksi_cerita', 'error',
+                    'still war tanpa aksi_cerita sah %s (dapat %r); gerak rutin tanpa still'
+                    % (sorted(AKSI_CERITA), aksi_))
+        if war_:
+            ls_ = cfg.get('style', {}).get('landscape')
+            if s.get('no_landscape') or (isinstance(ls_, dict) and ls_.get('off')) or ls_ is False:
+                add(k, 'landscape', sev_ep2(), 'shot war tanpa landscape (landscape selalu ada di war map)')
+        if s.get('panel') == 'still' and EPISODE[0] >= 2:
+            kw_ = s.get('panel_kata_kunci') or (r_ or {}).get('panel_kata_kunci')
+            ps_ = s.get('panel_start_dtk', (r_ or {}).get('panel_start_dtk'))
+            if not kw_ or ps_ is None:
+                add(k, 'panel_kata_kunci', 'warn',
+                    'panel belum terikat kata kunci VO (isi panel_kata_kunci + panel_start_dtk; panel tiba saat disebut, jeda <=1 dtk)')
+            elif kw_.lower() not in txt.lower():
+                add(k, 'panel_kata_kunci', 'error',
+                    'panel_kata_kunci %r tidak ada di teks VO shot ini' % kw_)
+        if fd_ or s.get('panel') == 'still':
+            STILL_TIMES.append(((r_ or {}).get('offset_global_dtk') or 0, k,
+                                s.get('alasan_jeda_still') or (r_ or {}).get('alasan_jeda_still')))
         if fd_:
             FS_COUNT[0] += 1
-            if not (3.0 - 1e-6 <= fd_ <= 4.0 + 1e-6): add(k, 'fullscreen', 'warn', 'selingan %.1f dtk di luar 3-4 dtk' % fd_)
-            if f0_ + fd_ > dur_ + 0.05: add(k, 'fullscreen', 'warn', 'selingan %.1f+%.1f melewati durasi shot %.1f' % (f0_, fd_, dur_))
-            if f0_ > 0.05 and dur_ < FS_MIN_S: add(k, 'fullscreen', 'warn', 'selingan statis di shot %.1f dtk < %g dtk' % (dur_, FS_MIN_S))
-            if f0_ > 0.05 and not static_: add(k, 'fullscreen', 'warn', 'selingan statis di shot dengan gerak (war/route/world)')
-            if not ((r_ or {}).get('still') or {}).get('file'): add(k, 'fullscreen', 'info', 'selingan menunggu still (belum ada file di shot_plan)')
+            war_fs_ = war_ and aksi_ in AKSI_CERITA
+            if war_fs_:
+                if fd_ > 3.0 + 1e-6: add(k, 'fullscreen', 'error', 'selingan war aksi cerita %.1f dtk > maks 3 dtk' % fd_)
+                kontak_ = s.get('kontak_selesai_dtk')
+                if kontak_ is not None and f0_ < float(kontak_) - 1e-6:
+                    add(k, 'fullscreen', 'error', 'selingan war mulai %.1f sebelum kontak selesai %.1f' % (f0_, kontak_))
+            elif not (3.0 - 1e-6 <= fd_ <= 4.0 + 1e-6):
+                add(k, 'fullscreen', 'error', 'selingan %.1f dtk di luar 3-4 dtk' % fd_)
+            if f0_ + fd_ > dur_ + 0.05: add(k, 'fullscreen', 'error', 'selingan %.1f+%.1f melewati durasi shot %.1f' % (f0_, fd_, dur_))
+            if f0_ > 0.05 and not war_fs_ and dur_ < FS_MIN_S: add(k, 'fullscreen', 'error', 'selingan statis di shot %.1f dtk < %g dtk' % (dur_, FS_MIN_S))
+            if f0_ > 0.05 and not static_ and not war_fs_: add(k, 'fullscreen', 'error', 'selingan statis di shot dengan gerak (war/route/world); war hanya via aksi_cerita <=3 dtk')
         elif static_ and dur_ >= FS_MIN_S and k in _lost_all_shields():
             add(k, 'fullscreen_kandidat', 'info', 'shot statis %.1f dtk, shield tokoh dicabut semua: kandidat selingan' % dur_)
         # still_file: still terdaftar wajib ada filenya (fullscreen_still / still/<kode>.* / plan / still_from)
@@ -262,6 +314,36 @@ def run_block(assets, n, deny, over, plan):
                 if present and bad:
                     add(k, 'label_deny', 'info' if d['status'] == 'terverifikasi' else 'warn', '%s (%s) tahun %d: %s [status: %s]%s' % (
                         nm, d['kind'], yr, d['note'], d['status'], ' -> label disembunyikan engine' if d['status'] == 'terverifikasi' else ''))
+        # label periode anakronis di teks shot (caption/label/rail): deny-list = ERROR,
+        # bukan catatan. Label polity yang disembunyikan engine tetap info di label_deny.
+        teks_shot_ = ' '.join(str(s.get(f) or '') for f in ('caption', 'label', 'rail_title'))
+        for d in deny:
+            if d.get('not_before') and yr < d['not_before'] and \
+                    re.search(r'\b' + re.escape(d['match']) + r'\b', teks_shot_, re.I):
+                add(k, 'label_periode', 'error' if d['status'] == 'terverifikasi' else 'warn',
+                    'label anakronis "%s" di teks shot tahun %d (baru sah >=%d): %s'
+                    % (d['match'], yr, d['not_before'], d['note']))
+            if d.get('not_after') and yr > d['not_after'] and \
+                    re.search(r'\b' + re.escape(d['match']) + r'\b', teks_shot_, re.I):
+                add(k, 'label_periode', 'error' if d['status'] == 'terverifikasi' else 'warn',
+                    'label anakronis "%s" di teks shot tahun %d (berakhir %d): %s'
+                    % (d['match'], yr, d['not_after'], d['note']))
+        # subtitle: cue maks 2 baris x 42 kar (replikasi cues_for engine; baris ke-3
+        # dibuang diam-diam oleh engine = cacat). ep1 legacy warn, ep2+ ERROR.
+        if txt:
+            import textwrap as _tw
+            parts_, cur_ = [], ''
+            for w_ in txt.split():
+                if len(cur_) + len(w_) + 1 > 78 and cur_:
+                    parts_.append(cur_); cur_ = w_
+                else:
+                    cur_ = (cur_ + ' ' + w_).strip()
+            if cur_:
+                parts_.append(cur_)
+            for p_ in parts_:
+                if len(_tw.wrap(p_, 42)) > 2:
+                    add(k, 'subtitle', sev_ep2(),
+                        'cue subtitle >2 baris/42 kar (baris ke-3 dibuang engine): "%s"' % p_[:80])
         # snapshot_pin: chip tahun shot jauh dari tahun peta efektif (kilas balik/kilas maju).
         # year_dec per shot menang atas snapshot blok (B11-03: layar c.1187-1189, snapshot 1205
         # membuat Thrakia Latin + Nicaea terpisah padahal masih Bizantium — review Opus 2026-12-20).
@@ -301,6 +383,7 @@ def main():
     ap.add_argument('--assets', required=True)
     ap.add_argument('--blocks', default='')
     ap.add_argument('--strict', action='store_true')
+    ap.add_argument('--episode', type=int, default=0, help='0 = tebak dari shot_plan.proyek (1204=ep1, selain itu ep2+)')
     ap.add_argument('--overrides', default=os.path.join(ENG, 'data', 'preflight-overrides.json'))
     ap.add_argument('--deny', default=os.path.join(ENG, 'data', 'label-deny-list.json'))
     ap.add_argument('--json', default='')
@@ -309,6 +392,7 @@ def main():
     over = jload(a.overrides) if os.path.exists(a.overrides) else {}
     deny = jload(a.deny)['entries'] if os.path.exists(a.deny) else []
     plan = jload(os.path.join(a.assets, 'shot_plan.json'))
+    EPISODE[0] = a.episode or (1 if re.search(r'1204|Constantinople|1198', str(plan.get('proyek', ''))) else 2)
     blocks = [int(x) for x in a.blocks.split(',') if x] or list(range(1, 22))
     allf = []
     for n in blocks:
@@ -323,7 +407,55 @@ def main():
         by.setdefault(f['gate'], {}).setdefault(f['severity'], 0)
         by[f['gate']][f['severity']] += 1
     if FS_COUNT[0] > FS_MAX:
-        allf.append(dict(block=0, shot='*', gate='fullscreen', severity='warn', msg='fullscreen %d shot > batas %d per episode' % (FS_COUNT[0], FS_MAX)))
+        allf.append(dict(block=0, shot='*', gate='fullscreen',
+                         severity='error' if EPISODE[0] == 1 else 'warn',
+                         msg='fullscreen %d shot > batas %d per episode (kuota ep1; ep2+ diagnosis)' % (FS_COUNT[0], FS_MAX)))
+    # skema shot plan ep2+ (pohon episode->babak->blok->shot->baris VO) +
+    # teks_selingan pembuka blok + jeda still. ep1 legacy tidak dinilai skema.
+    if EPISODE[0] >= 2:
+        blok_babak = {b.get('blok_nomor'): b.get('babak') for b in plan.get('blok', [])}
+        seen_blok = set()
+        for r in plan.get('baris', []):
+            k = r.get('kode', '?')
+            m = re.match(r'B(\d+)-', k)
+            bn = int(m.group(1)) if m else r.get('blok')
+            def sadd(gate, msg, k=k, bn=bn or 0):
+                allf.append(dict(block=bn, shot=k, gate=gate, severity='error', msg=msg))
+            if not r.get('episode'):
+                sadd('shotplan_skema', 'shot tanpa field episode eksplisit')
+            if not (r.get('babak') or blok_babak.get(bn)):
+                sadd('shotplan_skema', 'shot tidak tertelusur ke babak (field babak per shot/blok kosong)')
+            if bn is None:
+                sadd('shotplan_skema', 'shot tidak tertelusur ke blok')
+            st = r.get('still') or {}
+            jenis = st.get('jenis') or r.get('still_jenis')
+            if jenis not in STILL_ENUM:
+                sadd('shotplan_skema', 'still.jenis %r bukan enum %s' % (jenis, sorted(STILL_ENUM)))
+            if jenis in ('panel', 'selingan') and st.get('file') and \
+                    not os.path.exists(os.path.join(a.assets, st['file'])):
+                sadd('still_file', 'still terdaftar di shot_plan tetapi file tidak ada: %s' % st['file'])
+            if bn is not None and bn not in seen_blok:
+                seen_blok.add(bn)
+                if jenis == 'selingan' and not (r.get('teks_selingan') or '').strip():
+                    sadd('teks_selingan', 'selingan pembuka blok tanpa teks_selingan (nama peristiwa+tahun atau quote terverifikasi+atribusi)')
+                ts = r.get('teks_selingan') or ''
+                if ('"' in ts or '“' in ts) and not r.get('teks_selingan_sumber'):
+                    sadd('teks_selingan', 'teks_selingan berupa quote tanpa teks_selingan_sumber (quote tidak boleh dikarang)')
+    # jeda still: >60 dtk warn, >90 dtk wajib alasan (ep2 ERROR bila kosong)
+    times = sorted(STILL_TIMES)
+    for (t0, k0, _a0), (t1, k1, a1) in zip(times, times[1:]):
+        gap = t1 - t0
+        if gap > 90:
+            if a1 in ALASAN_JEDA:
+                allf.append(dict(block=0, shot=k1, gate='jeda_still', severity='info',
+                                 msg='jeda still %.0f dtk sesudah %s, alasan %s' % (gap, k0, a1)))
+            else:
+                allf.append(dict(block=0, shot=k1, gate='jeda_still', severity=sev_ep2(),
+                                 msg='jeda still %.0f dtk sesudah %s tanpa alasan_jeda_still sah %s'
+                                 % (gap, k0, sorted(ALASAN_JEDA))))
+        elif gap > 60:
+            allf.append(dict(block=0, shot=k1, gate='jeda_still', severity='warn',
+                             msg='jeda still %.0f dtk sesudah %s (>60 dtk)' % (gap, k0)))
     print('preflight: %d temuan (fullscreen: %d)' % (len(allf), FS_COUNT[0]))
     for g, v in sorted(by.items()):
         print('  %-16s %s' % (g, v))

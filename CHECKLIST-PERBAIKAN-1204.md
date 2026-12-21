@@ -159,17 +159,17 @@ Perbaikan Sonnet saja, jangan Opus. Tes contact sheet sebelum render video.
 ## Pembersihan sampah skill + aturan still ep2 (2026-12-21, vonis Skipper)
 - [x] Aturan still ep2 masuk story-and-shots/map-timeline/atlas-chronicle-engine; ep1 apa adanya, tidak render ulang still.
 - [x] Rumah kanonik repo: script-forge v3.0.0, story-and-shots v1.2.0; map-collage-events diarsipkan ke docs/arsip/ sesudah aturan hidup diangkat.
-- [ ] Gate FAIL dikeraskan di engine — DITUNDA selama render ulang Blok 3/16 berjalan. Semua antrean engine di bawah dikerjakan sesudah render Blok 3/16 selesai, sebelum shot plan ep2, dengan uji negatif wajib per gate (kasus sengaja melanggar harus FAIL, kasus sah harus lolos):
-  - [ ] Selingan: ubah dulu gerbangnya agar mengizinkan selingan war beraksi cerita ≤3 dtk sesudah kontak selesai (ep2) sebelum dikeraskan FAIL; selingan antarblok / shot statis ≥12 dtk tetap 3–4 dtk.
-  - [ ] Tutup lubang "still belum ada selalu warn": selingan tanpa still tidak boleh lolos sebagai warn saat gerbang selingan dikeraskan.
-  - [ ] Lint alasan jeda >90 dtk: field alasan wajib di shot plan (`war-gerak-rutin`/`napas-sengaja`), FAIL hanya bila alasan kosong; jeda tanpa still >60 dtk = peringatan.
-  - [ ] Panel terikat kata kunci VO: implementasikan dulu ikatan panel ke kata kunci VO (panel tiba saat benda/tempat/tokoh disebut, jeda ≤1 dtk), lalu peringatan bila jeda lewat — bukan FAIL angka.
-  - [ ] Shield negara/pasukan FAIL (shield tokoh tanpa aksi perang/pasukan dan tidak melambangkan negara tidak sah).
-  - [ ] Landscape war: cek keberadaan landscape + overlap pin/blok FAIL, overlap tag warn.
-  - [ ] Still war `aksi_cerita`: field + enum wajib (tembok-jebol, kota-jatuh, pemimpin-tewas-tertangkap, pasukan-kabur, perjanjian-menyerah); gerak rutin tanpa still.
-  - [ ] Skema shot plan mengikuti definisi pohon produksi (story-and-shots §"Definisi shot plan", Skipper 2026-12-21): field per shot `episode` + `babak` (rentang tahun) eksplisit (kini warisan blok/`proyek`), `still` jadi enum panel/selingan/tidak-ada; lint menolak shot tanpa telusur babak/blok, still war tanpa `aksi_cerita`, flashback/flash-forward tanpa `year_dec`.
-  - [ ] `qc_*`/cek masa FAIL; pemeriksa file `log-usage` ditulis dulu (belum ada skripnya), baru `log-usage --final` dikeraskan FAIL.
-  - [ ] Subtitle + loudness sebagai gerbang rakit final: subtitle maks 2 baris tepi-ke-tepi; loudness −16 LUFS ±0,5.
-  - [ ] Deny-list label periode: perluas dan jadikan butir aturan aktif/gate (label anakronis FAIL), bukan hanya catatan revisi.
-  - [x] PYTHONHASHSEED: FAIL dicabut — uji 2026-12-21 Blok 10 war+region 4 seed piksel-identik, render final tanpa seed sah; yang tinggal assert opsional determinisme, bukan gate FAIL.
+- [x] Gate FAIL dikeraskan di engine — SELESAI 2026-12-21 sesudah rakit final ep1 (preflight --episode N, ep1 legacy warn, ep2+ ERROR; uji negatif tools/test_gate_ep2.py 13/13 PASS; preflight ep1 exit 0):
+  - [x] Selingan: war aksi_cerita <=3 dtk sesudah kontak diizinkan, antarblok/statis 3-4 dtk, pelanggaran ERROR.
+  - [x] Lubang "still belum ada selalu warn" ditutup: still terdaftar tanpa file = still_file ERROR (preflight + shot_plan ep2+).
+  - [x] Lint alasan jeda >90 dtk: alasan_jeda_still enum wajib ep2+, >60 dtk warn.
+  - [x] Panel terikat kata kunci VO: panel_kata_kunci+panel_start_dtk, engine still_in memakainya, belum terikat = warn, kata kunci tidak di VO = ERROR.
+  - [x] Shield negara/pasukan FAIL: shield_kind/shield_pos ERROR.
+  - [x] Landscape war: keberadaan wajib (preflight), overlap pin/blok/tag FAIL default engine (config ep1 landscape_gate warn eksplisit agar reproduksi ep1 tidak berubah).
+  - [x] Still war aksi_cerita: enum wajib ep2+.
+  - [x] Skema shot plan pohon produksi ep2+: episode/babak/blok per shot, still.jenis enum, teks_selingan pembuka blok + sumber quote.
+  - [x] qc_*/cek masa + log-usage: tools/cek_qc_log.py --final FAIL.
+  - [x] Subtitle + loudness gerbang rakit final: loudness -16+-0,5 FAIL perakit; subtitle cue >2 baris ERROR preflight ep2+ dan FAIL rakit bila targets.subtitle_gate='fail'.
+  - [x] Deny-list label periode: entri ep2 (Yuan 1271 terverifikasi; Ilkhanate/Golden Horde perlu-cek), label anakronis terverifikasi di teks shot ERROR.
+- [x] PYTHONHASHSEED: FAIL dicabut — uji 2026-12-21 Blok 10 war+region 4 seed piksel-identik, render final tanpa seed sah; yang tinggal assert opsional determinisme, bukan gate FAIL.
   - [x] Daftar gate tunda ini dirujuk dari `docs/CHECKLIST-SERAH-TERIMA.md` §G (pembersihan 2026-12-21).

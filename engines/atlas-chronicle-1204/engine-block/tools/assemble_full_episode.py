@@ -29,6 +29,24 @@ if a.credits_manifest:
                         capture_output=True, text=True); print(_g.stdout)
     if _g.returncode: sys.exit('credits gate FAILED: final render held')
 C = json.load(open(a.config, encoding='utf8')); FPS = C['fps']; T = C['targets']
+# subtitle gate rakit final (2026-12-21): cue maks 2 baris x 42 kar, replikasi
+# cues_for engine (chunk 78 kar). targets.subtitle_gate='fail' (ep2+) menolak
+# rakit; default 'warn' untuk ep1 legacy. Loudness -16+-0.5 sudah FAIL di QA bawah.
+import textwrap as _tw
+_plan_p = os.path.join(a.assets, 'shot_plan.json')
+if os.path.exists(_plan_p):
+    _bad_sub = []
+    for _r in json.load(open(_plan_p, encoding='utf8')).get('baris', []):
+        _parts, _cur = [], ''
+        for _w in (_r.get('teks') or '').split():
+            if len(_cur) + len(_w) + 1 > 78 and _cur: _parts.append(_cur); _cur = _w
+            else: _cur = (_cur + ' ' + _w).strip()
+        if _cur: _parts.append(_cur)
+        if any(len(_tw.wrap(_p, 42)) > 2 for _p in _parts): _bad_sub.append(_r.get('kode', '?'))
+    if _bad_sub:
+        _msg = 'subtitle cue >2 baris/42 kar di %s' % ', '.join(_bad_sub)
+        if T.get('subtitle_gate') == 'fail': sys.exit('subtitle gate FAILED: ' + _msg)
+        print('SUBTITLE WARNING', _msg)
 def run(cmd, **kw): return subprocess.run(cmd, capture_output=True, text=True, **kw)
 def frames(v):
     r = run(['ffprobe', '-v', 'error', '-count_packets', '-select_streams', 'v:0',
