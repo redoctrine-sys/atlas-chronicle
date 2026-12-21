@@ -86,7 +86,7 @@ Bila produksi memakai skill `map-timeline`, angka tampilan, layout, gerak, kamer
 - **Teks rel, panel, ticker, dan tag dimiliki skill ini** (Opus 2026-12-08). Isi panel = kartu fakta (map-timeline §4; Opus 5–9 #1). Batas panjang dibaca dari `format/v<versi>.json` (blok `teks`/`rel`); jangan disalin ke sini dan jangan dikarang. `klaim_narasi` tetap klaim shot untuk uji klaim, bukan teks panel.
 - **Kartu basi dikosongkan di shot montase/putar (aturan kartu basi; DIPUTUSKAN Skipper 2026-12-11 08:33; aturan hidupnya di akhir skill ini; asal arsip `docs/arsip/map-collage-events/` §7).** Berlaku segmen 2 ke atas; segmen 1 v4 tidak diubah retroaktif (residu 5 pelanggaran `cek_rel` tetap sebagai cacat yang diketahui). Plan segmen 2 sudah dicek — aturan tidak terpicu (tidak ada shot montase/putar; 12/12 kartu terisi).
 - **Gerbang plan.** `rencana_cek.py lint` (termasuk cek polity/mask map-timeline) + `audit_teks_layar.py` (alat arsip: `docs/arsip/map-collage-events/scripts/audit_teks_layar.py` — bukan skill aktif; kelengkapan + hash; pencocokan klaim oleh agen/manusia) + cek mata objek `mt` di G3. Cakupan wash-yatim plan segmen = opsi (b) (hanya polity ber-wash yang `polity_pihak` event di plan itu; sisanya `[wash-yatim-luar-cakupan]`) + fallback peta/direktori ke `<plan>/..` dengan pelanggaran bila tak ditemukan di bawah `produksi-1204` (akar T3, butir 13, 2026-12-11; aturan lengkap di `map-timeline/references/data-peta.md`). Cek lint map-timeline yang BELUM ADA (S9 `label_ai`, `kilas_balik`, `pendamping_dari`, wash pertama/S7, `tanggal_sumber`, pointer wilayah) dilaporkan TIDAK TERUKUR, bukan LOLOS. Wash pertama di TENGAH event (shot lanjutan tanpa panel sendiri, `event` null + `rel.aktif` event berpanel sebelumnya; vonis Opus 2026-12-12 V035/V068a/V070): lint `s7-panel` tidak menuntut panel — diperiksa hanya durasi sapuan 0,8–1,0 dtk + `mulai_s >= t_mulai_s` (`[s7-tengah-event]`); shot pembawa event yang panelnya hilang tetap GAGAL `s7-panel`.
-- **Brief still:** tiap slot generate mendaftar tokoh BERNAMA di adegan (untuk `qc_wajah_bernama`, map-timeline §5) dan membawa negatif glif nano-banana. **Wajah tokoh bernama disembunyikan** (dari belakang, jauh, atau siluet — bukan wajah terlihat); figuran anonim boleh menghadap kamera.
+- **Brief still:** tiap slot generate mendaftar tokoh BERNAMA di adegan (untuk `qc_wajah_bernama`, map-timeline §5) dan membawa negatif glif (bagian Generate still/artwork di bawah). **Wajah tokoh bernama disembunyikan** (dari belakang, jauh, atau siluet — bukan wajah terlihat); figuran anonim boleh menghadap kamera.
 - **Metode peta:** semua shot PETA memakai `metode: PETA-V4`, `pengeksekusi: skrip-renderer`. `PETA-VEKTOR`/`PETA-GERAK`/`PETA-SATELIT` tidak dipakai.
 - **Anggaran waktu tanpa narasi milik shot plan:** `durasi_episode` = bicara + jeda pra-VO + sapuan/napas/transisi, dicatat di tingkat atas.
 - **Aturan wash colour (Skipper 2026-12-12 11:50, kanonik).** "Jika ada perubahan wilayah, maka wash colour-nya mengikuti. Kalau cuma event maka titik saja gapapa. Jadi fungsi colour wash itu jelas." + "Kuncinya ada pada keyword wilayah. Jika menyebutkan wilayah, wash colour itu digunakan." Satu aturan utuh: wash menandai **wilayah** — pemicu operasional di perencanaan shot adalah **kata kunci wilayah dalam baris narasi**: baris menyebut wilayah (terutama wilayah yang berubah: penaklukan, aneksasi, pergeseran batas) → wash wilayah itu mengikuti wilayah hasil perubahan (warna subjek/pelaku, wajib mask+warna+label); baris menyebut event di titik tanpa wilayah → titik/marker + panel saja, **tanpa wash**. Wash bukan sorotan subjek. Plan wajib menandai per shot kata kunci wilayahnya; beat wilayah tanpa wash/mask/label = plan belum lengkap. Snapshot lintas-waktu (payoff/fast-forward di luar tahun snapshot dasar) dibangun dari poligon Cliopatria tahun itu, bukan digambar tangan.
@@ -266,8 +266,8 @@ selingan fullscreen, dan still di peta perang — baik still generate baru
 maupun still pakai ulang. Ia bukan hanya aturan prompt: shot plan dan brief
 per shot wajib membawanya sejak still direncanakan, bukan baru dicek sesudah
 gambar jadi. Sumber aturan yang sama: `footage-finder` §14 (brief generate),
-`nano-banana-artwork` (prompt + profil zaman + checklist QC per still),
-`video-prompt-craft` (brief per shot; skill custom-skills Muse, bukan repo ini — pemilik brief repo: skill ini + `nano-banana-artwork`), `review_kontinuitas` dan `video-qa`
+bagian Generate still/artwork skill ini (prompt + profil zaman + checklist QC per still),
+`video-prompt-craft` (brief per shot; skill custom-skills Muse, bukan repo ini — pemilik brief repo: skill ini), `review_kontinuitas` dan `video-qa`
 (gerbang QC). Bila ada perbedaan redaksi, aturan Skipper yang menang.
 
 - **Tahun + wilayah eksplisit.** Setiap brief/prompt still WAJIB menyebut
@@ -275,8 +275,7 @@ gambar jadi. Sumber aturan yang sama: `footage-finder` §14 (brief generate),
   anakronisme eksplisit: tidak ada benda, kendaraan, pakaian, material, atau
   teknologi dari sesudah tahun itu (tanpa listrik, mesin, kaca modern,
   plastik, teks tercetak — jangan sampai ada motor listrik di zaman
-  Konstantinopel). Kalimat wajibnya ada di `nano-banana-artwork` butir
-  "Gaya ≠ isi" dan `video-prompt-craft` (custom-skills, bukan repo); salin apa adanya, ganti tahun dan
+  Konstantinopel). Kalimat wajibnya ada di bagian Generate still/artwork skill ini dan `video-prompt-craft` (custom-skills, bukan repo); salin apa adanya, ganti tahun dan
   wilayahnya.
 - **Fakta dari profil zaman, bukan tebakan model.** Isi still (pakaian sipil
   dan rohaniwan, zirah dan senjata, pasukan berkuda, armada/kapal,
@@ -300,7 +299,7 @@ gambar jadi. Sumber aturan yang sama: `footage-finder` §14 (brief generate),
   tampil, heraldik, tokoh bernama tanpa wajah, tanda khas AI (termasuk teks
   terbaca/palsu di dalam gambar), gaya konsisten, dan label "AI generated";
   hasil dicatat satu baris per still di log yang sama dengan log-usage
-  (checklist `nano-banana-artwork` butir 8). **Still yang memuat benda
+  (checklist QC per still bagian Generate still/artwork). **Still yang memuat benda
   anakronistik = GAGAL, dibuat ulang — bukan catatan**, sama seperti still
   kekerasan grafis dan frame kosong di atas.
 - **Cek massal per batch.** Still yang digenerate atau dipasang dalam satu
@@ -314,6 +313,99 @@ gambar jadi. Sumber aturan yang sama: `footage-finder` §14 (brief generate),
   kemudian — map-timeline L6). Pengecualian ini tidak berlaku untuk still
   generate: anakronisme di still generate tidak bisa diselamatkan dengan
   label, tetap GAGAL.
+
+### Generate still/artwork (gabungan nano-banana-artwork, Skipper 2026-12-21)
+
+Skill `nano-banana-artwork` dilebur ke sini; nama vendor tidak lagi mengikat
+aturan. Bagian poster/API skill lama (konsistensi karakter Pixar, logo, biaya
+API) tidak berlaku untuk episode Atlas dan tidak dipindahkan — aslinya ada
+di riwayat git. Aturan di bawah berlaku untuk alat generate apa pun.
+
+- **Rute generate tanpa API (Skipper 2026-12-08).** Still episode digenerate
+  lewat aplikasi/web Gemini (Nano Banana gratis, beberapa akun Skipper) +
+  generate Muse sendiri, bukan API berbayar. **Konsistensi karakter antar
+  still dilonggarkan** — tiap panel adegan berbeda, ketidakkonsistenan antar
+  still bukan cacat (beda dari video yang mengunci kontinuitas karakter).
+  Generate hanya langkah terakhir pencarian gambar: naskah asli dan foto
+  lokasi yang gayanya cocok dicari dulu (footage-finder memutuskan rute dan
+  menulis brief; pengeksekusi generate tidak memutuskan sendiri still mana
+  yang digenerate).
+- **Satu gaya per episode: lukisan minyak Romantis ala Delacroix** (palet
+  oker/emas hangat). Anchor gaya = lukisan Delacroix asli (pilot: *Entry of
+  the Crusaders in Constantinople*, 1840 — flat scan, BUKAN foto lukisan di
+  dinding museum yang memuat dinding, bingkai, dan kepala pengunjung).
+  Setiap prompt membawa blok gaya Delacroix + anchor itu. Gaya mengatur
+  sapuan, cahaya, palet SAJA (lihat "Gaya ≠ isi" di atas); kalimat wajib
+  tiap prompt (EN): "The Delacroix reference governs brushwork, light and
+  palette ONLY. Do NOT copy its costumes, armour, architecture or
+  composition. Do NOT add 19th-century Orientalist dress or ornament.
+  Depict [wilayah] in [tahun] exactly as specified below. Do NOT include
+  any object, vehicle, clothing, material, or technology from after
+  [tahun] — no electricity, engines, modern glass, plastic, or printed
+  text."
+- **Tanpa glif — WAJIB.** Setiap prompt membawa negatif: "no text, no
+  numerals, no writing, no signature, no letters, no inscriptions". Still
+  berglif apa pun (huruf, angka, tulisan di buku/gulungan/spanduk, coretan
+  tanda tangan/monogram) = GAGAL, bukan catatan; buku/gulungan/surat hanya
+  tertutup, tergulung, atau terlalu jauh untuk memuat glif. Crop/inpaint
+  hanya sah bila lolos QC ulang ukuran penuh. QC mata ukuran penuh dicatat
+  satu baris per still di ledger: `qc_glif`, `qc_wajah_bernama`,
+  `qc_anakronisme` (LOLOS|GAGAL, GAGAL disertai benda/area); still dirujuk
+  plan tanpa ketiga field atau salah satunya GAGAL = belum serah terima.
+- **Bukan poster karakter.** Foto orang nyata tidak dipakai sebagai anchor
+  identitas tokoh sejarah (menghasilkan potret palsu); referensi hanya
+  anchor gaya lukisan. Tokoh bernama dari belakang/jauh/siluet, wajah
+  (termasuk profil sebagian/tiga perempat) tidak pernah terlihat; figuran
+  anonim boleh berwajah asal bukan subjek utama/close-up, tidak dimodel
+  dari foto orang nyata, dan tidak bisa dikira tokoh bernama. Brief wajib
+  mendaftar tokoh bernama per still.
+- **Batas artefak vs ilustrasi (Skipper 2026-12-09).** AI tidak memalsukan
+  dokumen/benda artefak itu sendiri (manuskrip, koin, segel, tanda tangan).
+  Lukisan adegan ala Delacroix atas event artefak, tokoh bernama dari
+  belakang, adalah ilustrasi dan boleh digenerate berlabel "AI generated";
+  bendanya hanya tertutup/tergulung/jauh tanpa glif dan tanpa desain
+  segel/koin terbaca. Dramatisasi bentuk dicatat `dramatisasi:` di ledger.
+- **Lembar acuan visual per still sebelum generate**: pakaian, zirah/senjata,
+  arsitektur, benda, lanskap — tiap butir dengan sumbernya (objek museum,
+  naskah bergambar sezaman/dekat, kajian budaya material); lembar fakta
+  saja tidak cukup bila tidak memuat budaya material. Butir tanpa sumber
+  tidak masuk prompt. **Satu adegan, satu tempat, satu waktu** — still
+  tidak menggabungkan dua event/tempat/tahun, dan tidak menyiratkan tindakan
+  terjadi pada tanggal shot bila sumber menempatkannya di waktu lain.
+  Generate tidak lolos cek fakta = GAGAL; fakta visual tidak diketahui
+  dicatat sebagai celah, jangan ditebak model.
+- **Profil zaman episode wajib sebelum still dibuat** (isi per episode adalah
+  data episode, bukan skill): rentang tahun + wilayah, lalu per budaya/pihak
+  yang tampil — pakaian sipil, rohaniwan, zirah/senjata, pasukan berkuda,
+  armada/kapal, bangunan/kastil/kota, heraldik, benda sehari-hari — daftar
+  boleh dan dilarang (anakronisme) masing-masing bersumber. Tiap pihak
+  memakai budaya materialnya sendiri; heraldik mengikuti emblem peta
+  episode, polos bila ragu; bila ragu sederhanakan komposisi. Tanda khas AI
+  ditolak: tangan/jari cacat, wajah rusak figuran, huruf palsu, simetri
+  aneh, kilap render 3D. Checklist QC per still sebelum dipakai: kategori
+  profil zaman tiap pihak, heraldik, tokoh bernama tanpa wajah, tanda AI,
+  gaya konsisten, label "AI generated" — satu gagal = dibuat ulang.
+- **Format panel, bukan poster.** Rasio mengikuti slot panel episode
+  (v6.5 panel 560×315 dinamis); generate 5:4 atau 4:3 lalu crop di
+  perakitan, catat dimensi keluaran nyata; jangan rasio poster 2:3.
+  Resolusi akhir minimal 2K / lebar ≥1.280 px. Satu gambar per event,
+  still berbeda tiap event; variasi tempat wajib (jangan kota yang sama
+  beruntun). Ledger mencatat `jarak` (jauh/sedang/dekat), `ruang`
+  (interior/eksterior), `waktu` (siang/senja/malam): dua still berurutan
+  di tempat sama tidak boleh triple identik atau mengulang susunan figur
+  utama yang sama.
+- **Still dibuat untuk Ken Burns**: subjek utama jangan menempel tepi
+  (margin aman ±15 %); engine zoom pelan 0,3–0,6 %/dtk, skala total
+  1,04–1,10, pan maks 6 % lebar slot, easing sine in-out, dua panel
+  berurutan beda jenis gerak, panel >24 dtk reframe crop detail dari still
+  yang sama. Artefak asli tidak pernah diparallax.
+- **Label AI + usage logging dijamin.** Setiap still — termasuk draf dan
+  panggilan gagal — dicatat di `log-usage.md` proyek (attempt, alat, model
+  persis, masukan, keluaran, dimensi, kredit Flow bila ada, gagal/ulang)
+  dan ledger `ai_generated: true`, tool, tanggal, `prompt_ref`,
+  `ai.label_layar: "AI generated"`. Still tanpa entri ledger AI = belum
+  serah terima; label tidak hilang saat still dipakai ulang. Saat upload
+  periksa pengungkapan konten sintetis platform pada hari upload.
 
 ### Still di peta perang (aturan Skipper 2026-12-17)
 

@@ -13,7 +13,7 @@ Referensi untuk peran tiap skill dalam pipeline `map-timeline`. Skill ini **meng
 | — Gate mesin | (tes produksi) | Segmen Bizantium 90 detik + jam terukur | **G-ENGINE** |
 | 4 VO | `produksi-vo` | VO per unit + `vo-manifest.json` | **G-VO** |
 | 5 Mesin peta + data | (skrip offline; pendekatan preview) | Snapshot GeoJSON + tambalan M1–M5 + renderer frame | — |
-| 6 Frame peta + still event | `footage-finder` (cari) + `nano-banana-artwork` (fallback generate) | Frame per shot + still event lolos gerbang gambar | Gerbang per gambar |
+| 6 Frame peta + still event | `footage-finder` (cari) + generate still story-and-shots (fallback) | Frame per shot + still event lolos gerbang gambar | Gerbang per gambar |
 | 7 BGM/SFX | `pencipta-bgm-sfx` | Bed + SFX (termasuk SFX pop-up event) + dokumen keputusan | **G-SOUND** (bagian dari G4) |
 | 8 Perakitan + subtitle | `assembly-and-delivery` (repo) + builder episode `atlas-chronicle-engine` (`render-video`/`video-creator` hanya custom-skills Muse, bukan pemilik tahap repo) | mp4 final + SRT/VTT + kartu kredit | — |
 | 9 QC v1 | `video-qa` + `review_kontinuitas` (repo; `video-analyzer` custom-skills hanya bedah referensi bila dipakai) | Laporan QC + catatan revisi lengkap | **G4** |
@@ -65,13 +65,13 @@ Bila dipakai, membedah video referensi (Ollie Bye, Cottereau, Kings and Generals
 
 `video-qa`: QC teknis dan mutu atas berkas final. `review_kontinuitas`: periksa kewajaran isi frame hasil generate terhadap cerita, lembar fakta, dan shot bersaudara — seragam dan usia figuran, sizing relatif (lineup check), kondisi lingkungan, kebocoran aksesoris khas, register render dunia, teks karangan generator. Dipakai sebelum perakitan, melengkapi audit piksel dan gerbang konsistensi karakter.
 
-### nano-banana-artwork — still generate (fallback saja)
+### Generate still — story-and-shots §Generate still/artwork (fallback saja)
 
 Menggenerate still event di Nano Banana (0 kredit Flow) — **hanya bila pencarian naskah asli gagal** (L7), dan hanya dengan cek fakta sejarah + label "AI generated" di layar. Semua still generate masuk satu paket, direview sekaligus, dan disetujui Skipper **sebelum** kredit/jam video dibelanjakan. Still yang tidak lolos cek fakta = gagal, bukan catatan.
 
 ### video-prompt-craft (custom-skills Muse, bukan repo ini) — brief shot, bukan pemilik
 
-Skill ini ada di custom-skills Muse, bukan repo atlas-chronicle; pemilik brief di repo adalah `story-and-shots` (shot plan) + `nano-banana-artwork` (prompt still). Bila dipakai, ia merumuskan brief per shot (dari shot list fase 3) untuk still generate: satu event terlihat per brief, gaya visual terkunci, tanpa dialog bawaan. Brief tidak menggantikan shot list — shot list yang memutuskan, brief yang merumuskan.
+Skill ini ada di custom-skills Muse, bukan repo atlas-chronicle; pemilik brief di repo adalah `story-and-shots` (shot plan + prompt still). Bila dipakai, ia merumuskan brief per shot (dari shot list fase 3) untuk still generate: satu event terlihat per brief, gaya visual terkunci, tanpa dialog bawaan. Brief tidak menggantikan shot list — shot list yang memutuskan, brief yang merumuskan.
 
 ### casting-suara — hanya bila berdialog
 

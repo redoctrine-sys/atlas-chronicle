@@ -12,7 +12,7 @@ Jalankan: python3 tools/cek_skill_kanonik.py [--custom ~/workspace/custom-skills
 """
 import argparse, os, pathlib, re, sys
 INTI = ["assembly-and-delivery","atlas-chronicle-engine",
- "map-creator","map-timeline","nano-banana-artwork","pencipta-bgm-sfx",
+ "map-creator","map-timeline","pencipta-bgm-sfx",
  "produksi-vo","review_kontinuitas","script-forge","story-and-shots","video-qa"]
 # footage-finder diturunkan inti -> pendukung 2026-12-21 (vonis Skipper):
 # penjaga lisensi + cek masa gambar asli; footage tidak wajib format Atlas.

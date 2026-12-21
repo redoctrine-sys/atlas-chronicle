@@ -319,7 +319,7 @@ def cek_polity_mask(plan_path, shots, salah, catatan, peta_arg=None):
 # =====================================================================================
 # Gerbang animatic 3 menit (review animatic 3 menit 2026-12-09; dibangun Opus 2026-12-09)
 # Spesifikasi: map-timeline SKILL.md §2 (S9), §4 (K2, K3, S7, B3-b); map-collage-events
-# SKILL.md §4 (R6); nano-banana-artwork SKILL.md §Map-Timeline (S5/S6-a, R3).
+# SKILL.md §4 (R6); story-and-shots SKILL.md §Generate still/artwork (S5/S6-a, R3).
 # Hanya untuk rencana format "map-timeline". Kode pelanggaran berawalan s9-/k2-/k3-/s7-/
 # b3b-/r6-/r3-/s56-. Field kontrak yang BELUM ADA di plan/ledger dilaporkan GAGAL
 # (bukan dilewati) — gerbang tidak lolos palsu.

@@ -1,7 +1,7 @@
 # Atlas Chronicle
 
 Repo seri dokumenter peta-timeline **Atlas Chronicle** ("The World When …"):
-engine render, data episode, 11 skill inti produksinya, dan 1 skill
+engine render, data episode, 10 skill inti produksinya, dan 1 skill
 pendukung (footage-finder, diturunkan dari inti 2026-12-21). Keputusan Skipper
 2026-12-20: repo lama `redoctrine-video-skills` di-rename menjadi
 `atlas-chronicle`; skill umum non-Atlas dipindah ke custom-skills Muse.
@@ -20,7 +20,7 @@ pendukung (footage-finder, diturunkan dari inti 2026-12-21). Keputusan Skipper
    adalah keputusan Skipper terpisah).
 6. `CHECKLIST-PERBAIKAN-1204.md` — checklist perbaikan pilot 1204.
 
-## Skill inti (11)
+## Skill inti (10)
 
 | Skill | Peran |
 |---|---|
@@ -31,7 +31,6 @@ pendukung (footage-finder, diturunkan dari inti 2026-12-21). Keputusan Skipper
 | [script-forge](skills/script-forge/) | Naskah narasi terkunci siap TTS |
 | [produksi-vo](skills/produksi-vo/) | Rekam VO (Helio) + gerbang G-VO |
 | [pencipta-bgm-sfx](skills/pencipta-bgm-sfx/) | Musik latar + SFX |
-| [nano-banana-artwork](skills/nano-banana-artwork/) | Generate still/artwork |
 | [review_kontinuitas](skills/review_kontinuitas/) | Kontinuitas antar-shot/antar-blok sebelum render final: cerita, wash/label, cek masa, still, transisi |
 | [video-qa](skills/video-qa/) | QA hasil akhir sesudah render/rakit: frame QC, loudness, subtitle, sambungan, gate credits, klaim layar vs VO |
 | [assembly-and-delivery](skills/assembly-and-delivery/) | Perakitan akhir + delivery |
