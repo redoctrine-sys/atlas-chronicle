@@ -5,6 +5,8 @@ description: "Plan video like a production: beats, shot lists, storyboards, revi
 
 # Story and Shots (v1.1.5)
 
+> Keputusan & pertimbangan produksi (alasan di balik aturan, vonis Skipper, reproduksi render): `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md`. Serah terima: `docs/CHECKLIST-SERAH-TERIMA.md`.
+
 v1.1.5 (2026-12-15, sisa review Duet 132362e): panel still kanonik **560×315 bawah kiri** (keputusan Skipper, menggantikan 830×467 di v1.1.4); catatan ukuran lama di bawah bertanda digantikan.
 
 v1.1.4 (2026-12-15, review Duet e5d2897 + aturan v4): prioritas keputusan Skipper 15 Des > matriks map-timeline L33(0) > teks lama. Region/taktis tanpa blok pasukan, perisai berlogo pihak event; blok hanya battle; panah boleh region/taktis/pertempuran maks 2/pihak di battle, dilarang world/prolog; rel penuh; arsir hanya sengketa, vasal sewarna tuan redup; panel kanonik 830×467 [DIGANTIKAN v1.1.5: 560×315 bawah kiri]; label pin 14,625 px, label AI minimal 14 px tampak; detik = kata ÷ 2,4 sebelum VO ada; trigger taktis/perang ≥2 baris berurutan; gerakan level termasuk pan. Ambang [T] ikut map-timeline v0.3.47.

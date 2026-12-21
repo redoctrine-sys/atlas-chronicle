@@ -1,0 +1,919 @@
+# Atlas Chronicle 1204 — Catatan Keputusan & Pertimbangan
+
+Dokumen ini ditulis 2026-12-20 atas perintah Skipper ("Kenapa tidak dilengkapi
+sedetail detailnya tentang pertimbangan dll?") supaya agent Muse lain yang
+menerima repo ini bisa mengambil **pertimbangan yang sama**, bukan hanya
+menjalankan engine. Engine deterministik: render yang sama dari commit yang
+sama menghasilkan frame yang sama. Yang tidak deterministik adalah penilaian —
+mana cacat yang wajib diperbaiki, mana yang dibiarkan, kapan berhenti, dan
+aturan mana milik Skipper vs usulan agent. Itu isi dokumen ini.
+
+Cara membaca: tiap keputusan ditulis sebagai **Keputusan — Alasan/pertimbangan
+— Tanggal — Status** (terkunci / terbuka / dibiarkan). Bila alasan tidak
+tercatat di sumber, ditulis "alasan tidak tercatat" — jangan mengarang alasan
+baru dan jangan memperlakukan tafsir agent sebagai aturan Skipper.
+
+Skipper = pemilik proyek, pemegang vonis akhir. Kowalski = agent utama
+(koordinasi, data, verifikasi). Claude Code = pembangun engine awal, kini
+review-only. Opus = reviewer naskah/plan. Duet = reviewer peta/skill/repo.
+
+---
+
+## 1. Prinsip vonis Skipper
+
+### 1.1 Mata dan telinga Skipper mengalahkan gate
+- Keputusan: vonis mata/telinga Skipper adalah standar akhir; gate PASS,
+  audit, dan laporan "OK" agent tidak menutup temuan yang terlihat salah oleh
+  Skipper. Sebaliknya, sesuatu yang divonis Skipper oke tidak dibuka lagi oleh
+  audit.
+- Alasan: terbukti berulang gate lolos tapi mata gagal (lihat §5.1). Skipper
+  menilai produk sebagai penonton, gate hanya memeriksa yang sempat diencode.
+- Contoh: frame medan B10-03/B20-16 dilaporkan OK, divonis Skipper
+  2026-12-18: "Keduanya kosong anjir cuma ada sungai" — vonis itu yang berlaku,
+  bukan laporan OK. Prolog divonis "Nice"/"sudah oke secara keseluruhan"
+  (2026-12-16/18) — prolog tidak diutak-atik lagi sesudah itu.
+- Status: terkunci.
+
+### 1.2 Standar kualitas tunggal
+- Keputusan: standar Skipper adalah "aku cukup dengan video yang
+  menggairahkan untuk ditonton". Bukan skor checklist, bukan jumlah temuan
+  tertutup, bukan durasi.
+- Pertimbangan praktisnya: story boleh ditambah asal signifikan + ironi
+  terang, bukan demi skor daftar-periksa; durasi bukan target dan boleh naik
+  bila napas terasa; perbaikan visual dinilai dari apakah penonton normal
+  terganggu, bukan apakah frame beku sempurna.
+- Status: terkunci.
+
+### 1.3 Kapan berhenti memperbaiki — stop rule
+- Keputusan (Skipper, 2026-12-19 19:21 WIB, "Oke boleh" atas usulan Kowalski
+  soal over-engineering): contact sheet v4 adalah putaran perbaikan terakhir
+  sebelum render final. Sesudah v4 + review Code, hanya dua kelas yang
+  diperbaiki: (a) cacat fakta, (b) cacat yang terlihat saat menonton normal.
+  Sisa minor dicatat untuk episode 2, tidak membuka putaran baru.
+- Alasan: putaran sheet v1→v4 tiap kali lebih bersih tapi tiap perbaikan
+  melahirkan efek samping dan mengejar cacat yang tak terlihat saat menonton;
+  yardstick Skipper adalah episode 2 berjalan dalam hitungan hari, bukan
+  minggu per video.
+- Pengecualian yang Skipper sendiri setujui sesudah stop rule (pola
+  pengecualiannya penting): F1+T1 (2026-12-20, terlihat jelas + berulang di
+  banyak blok) dan B11-03 (cacat fakta). Label Tibet (N4) secara eksplisit
+  **tidak** dikecualikan — dibiarkan (lihat §1.4).
+- Status: terkunci untuk pilot; pola pikirnya (berhenti saat cacat tersisa
+  tak terlihat penonton normal) berlaku umum.
+
+### 1.4 Tiga kelas temuan, dengan contoh nyata
+Klasifikasikan setiap temuan sebelum memutuskan; kelas menentukan tindakan.
+
+1. **Cacat fakta — wajib diperbaiki, kapan pun ditemukan.**
+   Contoh: B11-03 (ditemukan Opus 2026-12-20): layar bertanggal c.1187–1189
+   "Kaloyan, hostage in Constantinople", tetapi peta memakai snapshot 1205
+   sehingga Thrace berwarna Kekaisaran Latin dan Nicaea terpisah, padahal
+   saat itu masih Bizantium. Diperbaiki hari yang sama (commit `285d65e`)
+   meski render final sedang jalan, karena peta mengklaim hal yang salah.
+   Contoh lain: label anakronis (SPAIN→IBERIA, PAPAL STATES→PATRIMONY OF ST
+   PETER, MAMLUK DYNASTY→DELHI SULTANATE), wash wilayah salah pemilik.
+   Aturan turunannya: pewarnaan peta adalah klaim fakta; label periode yang
+   salah zaman adalah cacat fakta, bukan selera.
+2. **Terlihat saat menonton normal — diperbaiki bila Skipper menyetujui /
+   jelas mengganggu.**
+   Contoh: F1 kapitalisasi rail "Alexios Iii'S Camp" (terlihat, berulang
+   ±1293–1335 dtk dan akan terulang di blok berikutnya) dan T1 panel still
+   B7-13 menutupi titik kontak Mirebeau (subjek cerita tertutup ±8 dtk).
+   Keduanya diperbaiki 2026-12-20 (`facc109`) atas pilihan Skipper, dan
+   karena panel terdampak di semua Blok 1–11, lingkup render ulang membesar
+   — konsekuensi itu diterima, bukan dihindari dengan perbaikan tambal.
+3. **Minor — dicatat untuk episode 2, tidak membuka putaran perbaikan.**
+   Contoh: ghost transisi kamera ±0,7–0,9 dtk di awal shot (terukur, bukan
+   satu frame, tapi dinilai sisa minor); kartu teks B6-15 tanpa panel dan
+   mendahului VO ±6,5 dtk; label "TIBET (FRAGMENTED)" bertumpuk tak terbaca
+   di Blok 5 — Opus menyebutnya bukan blocker publikasi, Skipper memutuskan
+   2026-12-20 19:15 WIB "Biarkan label Tibet apa adanya", tidak render ulang
+   Blok 5. Rum belum seragam teal vs abu-biru; frame statis pilihan produksi;
+   tag jauh dari pin; tumpukan kecil tag/pasukan.
+   Pertimbangan di balik kelas ini: biaya render ulang satu blok ±30 menit
+   dan risiko efek samping lebih besar daripada gangguan penontonnya.
+- Status: terkunci sebagai kerangka keputusan.
+
+### 1.5 Vonis kualitatif tidak diubah jadi angka
+- Keputusan: kata-kata Skipper diteruskan apa adanya ke agent lain; agent
+  tidak mengubahnya menjadi angka/gate tanpa diminta. Contoh: BGM/SFX prolog
+  "naik sedikit" — Skipper memilih Claude Code menafsirkan sendiri
+  (2026-12-16), bukan angka +3 dB usulan Kowalski. Hasilnya divonis "Nice".
+- Alasan: angka karangan agent mengeras jadi "aturan" palsu dan kemudian
+  diaudit Skipper ("Aturan 16 LUFS itu darimana" — jawabannya: kunci skill
+  sendiri, bukan aturan YouTube; −16 LUFS ±0,5 adalah standar internal).
+- Status: terkunci.
+
+### 1.6 Angka usulan agent bukan aturan Skipper
+- Keputusan: setiap angka/ambang yang diusulkan agent diberi label usulan
+  beserta alasan dan distribusi terukurnya; persetujuan dalam paket kompilasi
+  tidak mengubahnya jadi aturan Skipper.
+- Contoh: ambang fullscreen 6 detik adalah usulan Kowalski; Skipper
+  mengauditnya ("Ambangnya 6 detik ini darimana?", "Karena?") dan aturan
+  finalnya berubah total menjadi selingan 3–4 dtk (lihat §3.5). Angka
+  drift/pan/zoom sinematografi juga usulan Kowalski, dinilai Claude Code,
+  bukan Skipper.
+- Status: terkunci.
+
+### 1.7 Otonomi dan kapan bertanya
+- Keputusan: di dalam tugas terbatas, agent bekerja sampai ada hasil baru
+  lalu melapor. Fakta yang sudah ada diterapkan langsung ("Jangan tanya
+  terus. Sesuaikan rekomendasi"). Pertimbangan teknis diputuskan sendiri dan
+  pertanyaan vonis dikompilasi jadi satu daftar untuk Skipper. Yang naik ke
+  Skipper hanya: uang, publikasi, mata/telinga Skipper, hapus file/branch,
+  push main, ubah aturan Skipper, konflik tak terselesaikan.
+- Satu versi final lebih disukai daripada tahapan ("langsung final version
+  aja gausah tahapan tahapan"), kecuali checkpoint yang Skipper sendiri
+  tetapkan (render separuh dulu, contact sheet sebelum render, dsb).
+- Status: terkunci.
+
+---
+
+## 2. Keputusan format dan konsep
+
+### 2.1 Subjek adalah kondisi dunia, bukan Konstantinopel
+- Keputusan (koreksi Skipper 2026-12-13): subjek episode adalah kondisi/
+  kekacauan dunia pada potongan linimasa 1198–1215; penonton membayangkan
+  hidup se-chaos itu (inspirasi CK3/EU4). Konstantinopel hanya penanda
+  waktu, bukan pusat dan bukan klimaks. Penekanan dunia wajib tampil di
+  narasi, bukan hanya kemasan/judul.
+- Alasan: format seri adalah "dunia pada tahun X", satu kota hanya jangkar
+  tahun; menjadikan Konstantinopel pusat mengubah seri jadi dokumenter
+  peristiwa tunggal.
+- Judul terkunci: "The World When Constantinople First Fell (1198–1215)";
+  angka 1204 wajib besar di thumbnail (thumbnail terkunci E v7).
+- Status: terkunci.
+
+### 2.2 Struktur arc
+- Keputusan: 12 family utuh siapa–kenapa–efek; arc terkait adalah tulang,
+  kilasan tak terkait dosis kecil; hidup orang biasa wajib ada; mekanisme
+  "berita menyebar" ditolak sebagai penghubung. Empat babak tahun:
+  1198–1203 / 1204–1206 / 1207–1211 / 1212–1215 (Blok 1–7 / 8–14 / 15–18 /
+  19–21); di dalam babak, family sekali jalan utuh, label tahun peta menjaga
+  orientasi. Range tahun per arc boleh melebar/menyempit (prinsip arc
+  Skipper 2026-12-12); tiap arc dilihat utuh, ada problem dan
+  penyelesaiannya.
+- Signifikansi: story masuk bila mengubah keputusan, takhta, family lain,
+  atau hidup orang banyak ("mengubah hidup orang banyak itu tetep penting"),
+  plus ironi yang terang. Warna lokal saja tidak cukup.
+- Ayyubid–Mesir tidak boleh dicopot; Kaloyan/Albigensian/Khwarezm/Georgia
+  masuk/diperdalam (keputusan 2026-12-13 malam).
+- Status: terkunci.
+
+### 2.3 Naskah terkunci dan tata bahasanya
+- Keputusan: naskah prolog + Blok 1–21 terkunci di v3.19.11 (347 baris VO).
+  Kata terkunci tidak diubah tanpa izin Skipper; izin 2026-12-15 untuk
+  perbaikan Opus prolog–Blok 10 sudah diterapkan dan tidak menggeneralisasi
+  ke perubahan berikutnya. Memperbaiki satu baris tidak membuka baris
+  tetangga yang sudah disetujui.
+- Pola bahasa Skipper (dianalisa Opus, tertulis di script-forge): jembatan
+  arc lama → siapa → taruhan → pemicu manusiawi → keputusan → peristiwa →
+  akibat → ironi. Mulai dari kekacauan/ironi, bukan tanggal/definisi; orang
+  sebelum wilayah; baris pendek tanpa hiasan; nama/julukan sebagai pukulan
+  penutup.
+- Anti-ambiguitas (Skipper menolak keras): setiap aktor/armada/pasukan
+  disebut eksplisit — armada apa, dari mana, membawa siapa; casus belli wajib
+  pemicu + validasi; kata "peace" hanya sesudah perang sebelumnya
+  diceritakan; alasan pasca-damai tidak boleh jadi alasan perang pra-damai;
+  akhir blok cukup detail, bukan satu kalimat ringkasan.
+- Tahun lisan di luar range judul dibuang diganti konektor relatif; penanda
+  [TAHUN: …] tampil di subtitle/timeline, tidak dibaca VO.
+- Hedge fakta tidak boleh dilonggarkan, mis. B11-03 "somehow he got free"
+  (lepasnya Kaloyan = tradisi), sebab mati Kaloyan "it was said" wajib
+  (pembunuhan = tradisi, Akropolites: pleurisy), B8-16 utang kapal lama
+  sudah lunas 1203 (Clari) sehingga kalimatnya "a new bill".
+- G0: naskah/VO tidak dieksekusi sebelum Skipper menyetujui daftar event.
+- Status: terkunci. Uji lafal VO 347 baris belum dilakukan (terbuka, §6).
+
+### 2.4 Durasi dan urutan seri
+- Keputusan: durasi mengikuti napas/detail (±59,2 mnt hasil akhir), bukan
+  target. Target terbit awal 22 Des 2026 bisa mundur demi konsistensi
+  (Skipper 2026-12-18: "Bisa mundur", konsistensi peta P2 versi minimal).
+- Video ke-2 = 1258 Baghdad; urutan 1258→1212→1241→1368, cadangan
+  1291/1066, buang 1236/1300, 1215 perlu keputusan Skipper, usulan pengganti
+  1219. Naskah 1258 dikunci sesudah retensi pilot terbaca. Engine dibangun
+  penuh sesudah video ke-1; fitur dibekukan selama episode pertama.
+- Status: terkunci (urutan), terbuka (1215 vs 1219).
+
+
+---
+
+## 3. Keputusan visual dan pertimbangannya
+
+### 3.1 Layout v6.5
+- Keputusan: timeline kanan penuh, rel 160 px, border sepia radius 10, font
+  Alegreya/Alegreya Sans, latar gelap teks krem, subtitle hitam tepi-ke-tepi
+  2 baris, legenda di rail kanan di bawah daftar timeline, kompas dipakai.
+  Panel still 560×315 posisi dinamis per shot. Font label nama tempat
+  terkunci 14,625 px @1280.
+- Alasan sebagian tidak tercatat; yang tercatat: legenda dipindah Skipper
+  dari kanan atas ke bawah timeline lalu ke rail kanan (2026-12-15/16);
+  still yang menutupi sebagian besar peta dinilai buruk oleh Skipper
+  (2026-12-15) — panel adalah pendamping peta, bukan penggantinya.
+- Status: terkunci. Satu gaya, empat skala zoom: world, region ≥1500 km,
+  tactical 150–1499 km, war <150 km.
+
+### 3.2 Peta terkunci — identitasnya, bukan namanya
+- Keputusan: referensi terkunci adalah region + tactical
+  `review-image/map-regen-1204-v17/`, war
+  `review-image/map-regen-1204-v18-hybrid/`, world v4 tanpa DEM (branch
+  `claude/map-collage-events`). Set lama bernama "referensi-terkunci"
+  (region Blok 1 v3 / Seine / Gaillard) **bukan** yang terkunci — Skipper
+  menolaknya 2026-12-16 ("Bukan ini").
+- Pertimbangan: folder bernama terkunci bukan bukti kunci. Agent wajib
+  membuka kandidat gambar dan mencocokkan ciri yang Skipper sebut sebelum
+  mengklaim itu referensi yang benar (lihat §5.4).
+- Base DEM region/tactical/war hanya Terrarium; world v4 tidak diotak-atik
+  (Skipper: world biarkan; region disukai pewarnaannya tapi terrain kurang
+  tajam; tactical awal tidak disukai sama sekali; war disukai teksturnya —
+  vonis 2026-12-15 yang mengarahkan v17/v18).
+- Status: terkunci.
+
+### 3.3 Wash dan warna
+- Keputusan: wash region 0,20/0,55; hanya wilayah yang sedang dibahas
+  menyala penuh sampai jendelanya selesai; sebutan sambil lalu cukup label +
+  border. Warna adalah penjelas border, bukan legenda — penonton membaca
+  "wilayah ini milik siapa" dari warna+batas, bukan menghafal legenda warna.
+  Wash abu hanya untuk realm yang sudah jatuh, plus kartu penanda "Grey =
+  fallen realms". Warna tetap per entitas di semua blok (konsistensi antar
+  blok adalah klaim fakta: Rum yang berubah teal↔abu-biru antar blok adalah
+  cacat, dicatat minor karena sebagian besar sudah beres). Hatch hanya untuk
+  wilayah sengketa; vassal warna sama opacity lebih rendah. Wash Prancis =
+  tanah raja Philip; wash Inggris = tanah John (bukan negara modern).
+  Subjek ber-wash wajib mask + warna + label; tanpa mask = gagal.
+- Border peta dasar hilang, muncul hanya untuk polity event aktif + tetangga
+  langsungnya. Label dinamis tidak menutupi lokasi; warna label = wash
+  wilayah yang disebut. Legenda hanya simbol yang sedang dipakai, maks
+  3 baris, muncul saat simbol pertama kali dipakai; legenda tanpa simbol
+  tampil dilarang; teks legenda tanpa istilah data sheet (mis. "debt").
+- Status: terkunci. Penanda wash abu dan keseragaman Rum: vonis mata
+  terbuka/minor (§6).
+
+### 3.4 Zoom ekonomis
+- Keputusan: zoom hanya saat pindah arc/area jauh; Skipper terganggu zoom
+  in/out terlalu sering. Transisi antar-level: pan ke titik tengah event
+  berikut, baru zoom berjangkar di situ. Peta dunia borderless dengan
+  settle-zoom 3,5% (frame statis total terasa mati; settle-zoom vonis mata
+  masih terbuka).
+- Angka target konsultasi Opus (tujuan ≥0,30 lebar frame, 1,0–1,5
+  zoom/mnt) adalah usulan, bukan aturan Skipper (§1.6).
+- Status: terkunci (prinsip), terbuka (angka).
+
+### 3.5 Still: panel vs selingan fullscreen
+- Keputusan final (koreksi Skipper 2026-12-18 malam): fullscreen still adalah
+  **selingan singkat 3–4 detik di dalam shot**, lalu kembali ke peta — bukan
+  fase fullscreen 6–10 dtk. Skipper mengoreksi klasifikasi agent: "Lah? Kan
+  aku bilangnya selingan". Syarat selingan hanya dua: (1) perpindahan
+  antarblok (21 shot pembuka blok), (2) shot ≥12 dtk tanpa perpindahan
+  pasukan/lokasi (16 shot). Total 37 selingan. Subtitle + rail tetap tampil.
+- Alasan: peta adalah subjek visual seri ini; still memberi napas/wajah
+  manusia tanpa mencuri cerita dari peta. Ambang 12 dtk diturunkan dari
+  distribusi terukur durasi shot (mean 9,7, median 9,5, kuartil atas 11,5
+  dtk) — dicatat sebagai penurunan agent yang disetujui, bukan angka sakral.
+- Panel still selama war map: boleh tampil dan berganti mengikuti aksi,
+  hanya untuk aksi yang membuat cerita tergambarkan (tembok jebol, kota
+  jatuh, pemimpin tewas/tertangkap, pasukan kabur, perjanjian/menyerah);
+  gerak rutin tanpa still; pertempuran tidak di-fullscreen, hanya akibat
+  sesudah kontak. Panel tidak boleh menutupi pasukan/panah/titik kontak —
+  diperkeras 2026-12-20 (T1): panel menghindari subjek keras (pin, titik
+  kontak, panah), ditegakkan gate STILL-HARD. Panel menyusut bila perlu,
+  tidak pernah ke tengah menutupi subjek.
+- Status: terkunci.
+
+### 3.6 Shield: negara atau pasukan, tidak ada opsi ketiga
+- Keputusan (Skipper 2026-12-18): shield sah hanya dua — **negara** (di ibu
+  kota saja) atau **pasukan** (mengikuti posisi pasukan; boleh bila kalimat
+  menunjukkan serangan/perang, kata "pasukan" harfiah tidak wajib). Shield
+  tokoh bernama tanpa aksi perang, tanpa pasukan, dan tidak melambangkan
+  negara adalah tidak sah dan dicabut. Tidak ada pemetaan tokoh→negara untuk
+  menyelamatkan shield.
+- Hasil penerapan: 378 shield → 297 dicabut, 18 negara di ibu kota, 63
+  pasukan. Shield Innocent III dicabut (tokoh, bukan negara/pasukan dalam
+  konteksnya).
+- Alasan: shield di peta dibaca penonton sebagai "kekuatan ini ada di sini";
+  shield tokoh yang melayang mengklaim kehadiran yang tidak diceritakan.
+- Status: terkunci, ditegakkan gate.
+
+### 3.7 Landscape selalu ada; pohon per skala
+- Keputusan (Skipper 2026-12-18, mengoreksi relay yang terbalik): "Landscape
+  tetap harus ada. Apapun yang terjadi. Apalagi ketika itu mempengaruhi
+  cerita." Semua war map punya landscape; fitur cerita paling jelas, fitur
+  lain latar tenang; hutan tidak boleh dari tutupan lahan modern; fitur yang
+  belum pasti dibuang, bukan ditandai "(?)" — hutan Adrianople, hutan
+  Bouvines, garis jembatan Gaillard dibuang karena belum pasti.
+- Pohon (Skipper 2026-12-19): tactical pohon dihapus, gunung tetap; war ada
+  pohon + gunung; region gunung saja.
+- Pelajaran vonis: frame B10-03/B20-16 gagal karena hanya sungai yang
+  terlihat. Sebelum menunjukkan frame medan, cek fitur ceritanya benar-benar
+  terlihat (hutan, rawa, tebing, jalan, jembatan), bukan hanya sungai.
+  War B8 yang pucat masih menunggu vonis mata Skipper.
+- Status: terkunci; vonis frame hasil perbaikan terbuka (§6).
+
+### 3.8 Still: gaya, tokoh, non-grafis, cek masa
+- Keputusan: gaya Delacroix asli + AI ala Delacroix; gambar generatif boleh
+  bila tidak ada asli; footage tidak wajib. Tokoh bernama dari
+  belakang/jauh/siluet, wajah tidak terlihat; figurant anonim boleh
+  menghadap kamera (koreksi Skipper 2026-12-11). Ketidakkonsistenan karakter
+  antar still diterima **hanya untuk pilot ini** — jangan digeneralisasi.
+  Generate tanpa API (Nano Banana + Muse); bila tidak yakin, generate ulang
+  (perintah Skipper 2026-12-18), bukan dipertahankan.
+- Non-grafis: tanpa darah, mayat eksplisit, kepala terpenggal; tunjukkan
+  akibat, bukan luka (audit monetisasi 2026-12-17). Still B7-01 melanggar
+  (darah terlihat), diganti varian mayat tertutup; vonis Skipper atas
+  penggantinya masih terbuka. B8-15 v2 (menara tipis mirip minaret)
+  diterima Skipper apa adanya 2026-12-15 — jangan generate ulang.
+- Cek masa/anti-anakronisme (aturan Skipper 2026-12-08): tiap brief/prompt
+  menyebut tahun + wilayah, melarang benda/pakaian/material/teknologi yang
+  lebih muda; still anakronis = FAIL. Potret asli yang anakronis hanya boleh
+  dengan label tanggal. Aturan tertulis di story-and-shots,
+  review-kontinuitas, video-qa.
+- Badge AI kecil/samar; ukuran akhir vonis mata Skipper (belum tercatat atas
+  render final). Saat upload: label Altered/synthetic + atribusi + Unlisted
+  dulu. Lisensi credit diputuskan Skipper aman; manifest 18 aset jelas,
+  gate credits --final PASS.
+- Status: terkunci; badge + B7-01 terbuka.
+
+### 3.9 Simbol dan pin
+- Keputusan: simbol kapal Venice opsi H pilihan Skipper (2026-12-18): nave
+  latina dua layar segitiga, siluet hitam, hanya di atas air dengan gate.
+  Simbol geometris datar, bintang emas ibu kota, jangkar pelabuhan, ✕ titik
+  kontak, shield heraldik datar, label kertas sobek. Data sheet perang model
+  kertas sobek, maks satu per pertempuran, korban hanya sesudah kontak bila
+  naskah menyebut, hilang saat ✕ kontak; Adrianople/Bouvines tanpa angka
+  pasukan di naskah ditampilkan "—", bukan angka karangan. Claude Code yang
+  menilai data sheet, bukan Skipper.
+- Pin/rute perkiraan historis diterima Skipper (2026-12-16) selama VO/caption
+  tidak mengklaim titik/jalur persis; posisi pasukan skematis ditandai
+  `schematic: true`. 22 shot perang ditetapkan ulang ke skala war sebenarnya
+  (18–51 km) — shot "perang" di skala ratusan km adalah cacat, bukan gaya.
+- Status: terkunci.
+
+### 3.10 Kapitalisasi rail (F1) dan tahun kilas balik (B11-03)
+- F1: nama di rail tidak boleh di-title-case membabi buta — angka Romawi dan
+  possessive dijaga ("Alexios III's Camp", bukan "Alexios Iii'S Camp").
+  Diperbaiki di engine (`facc109`), bukan ditambal per blok.
+- B11-03: shot kilas balik/flash-forward wajib `year_dec` sendiri; snapshot
+  blok tidak boleh dipakai untuk tahun lain. Gate `snapshot_pin` diperkeras:
+  caption/VO kilas balik eksplisit ("years before") tanpa `year_dec` =
+  ERROR. Shot yang tahunnya menyimpang dari snapshot karena aproksimasi
+  snapshot yang disengaja (mis. Georgia 1184–1199 vs snapshot 1202) adalah
+  warn, bukan diam-diam lolos. Tahun yang dipakai titik tengah rentang
+  (1188.0 untuk c.1187–1189) — jangan mengarang presisi.
+- Status: terkunci, ditegakkan gate.
+
+### 3.11 Audio
+- Keputusan: −16 LUFS ±0,5, true peak ≤−1,0 — kunci skill sendiri (total
+  narator+BGM+SFX), **bukan** aturan YouTube; sebutkan sumber angka ini
+  setiap kali ditanya. Subtitle wajib, maks 2 baris. VO terpisah dari
+  gambar; pakai-ulang VO stok lama hanya bila teks sama persis.
+- Status: terkunci; vonis telinga BGM/SFX dan lafal terbuka (§6).
+
+
+---
+
+## 4. Keputusan produksi dan proses
+
+### 4.1 Resolusi: tes 960×540, final 1280×720
+- Keputusan (Skipper 2026-12-19): fase tes/QC sebelum layak produk memakai
+  960×540; 640×360 ditolak karena label tak terbaca. Resolusi penuh
+  1280×720 hanya untuk render layak produk/final atau cek detail terakhir
+  (label kecil, badge AI). Klarifikasi Skipper 2026-12-20: render separuh
+  960×540 itu "buat test", bukan final — render 960 yang sedang jalan
+  dihentikan dan diganti 1280×720 dengan semua perbaikan.
+- Alasan: render engine menggambar tiap frame dari nol (±10× durasi video);
+  resolusi tes menghemat jam tanpa kehilangan keterbacaan label.
+- Audit monetisasi tidak membahas resolusi — jangan mengutipnya untuk itu.
+- Status: terkunci.
+
+### 4.2 Contact sheet sebelum render
+- Keputusan: perbaikan yang menuju video dites dengan contact sheet dulu
+  sebelum render video (Skipper 2026-12-18: "Kerjakan contact sheet dulu").
+  Frame QC = satu frame tiap 6 detik untuk seluruh episode, bukan grid per
+  blok (Skipper menilai dari frame per 6 detik, 599–603 frame). Sel sheet
+  ukuran penuh 960×540 dua kolom supaya label kecil terbaca (v4 diperbesar
+  atas perintah Skipper).
+- Sheet harus benar-benar sampai ke Skipper sebagai file, berlabel apa itu
+  dan vonis apa yang diminta — sheet yang hanya ada di mesin agent atau
+  laporan "siap direview" tanpa file adalah kegagalan pengiriman (§5.2).
+- Keterbatasan yang diakui: sampling 6 detik menyembunyikan durasi cacat
+  (ghost ternyata ±0,8 dtk, bukan 1 frame) — klaim durasi harus diukur dari
+  video/frame berurutan, bukan dari sheet.
+- Status: terkunci.
+
+### 4.3 Perbaikan masuk engine + skill + checklist, bukan hanya gambar
+- Keputusan (Skipper, ditegaskan berulang, terakhir diaudit 2026-12-19
+  18:07: "Beberapa perbaikan ini kamu ga cuma produknya kan?"): setiap
+  revisi produksi disertai perbaikan engine/data terkait + skill terkait +
+  checklist pada saat yang sama. Keputusan format/konsep/produksi besar
+  dipropagasi ke skill saat itu juga, tidak menunggu terbit. Pelonggaran
+  sementara (2026-12-12): aturan kecil per revisi cukup dicatat dulu sampai
+  pilot terbit, ditempel ke skill bila berulang di ≥2 segmen — pelonggaran
+  ini tidak berlaku untuk keputusan besar.
+- Bukti yang dilaporkan ke Skipper: skill dan checklist mana yang berubah,
+  bukan hanya jaminan. Aturan yang berulang dari review (fade-in mulai
+  alpha 0; nama subjek event tidak boleh dihapus dedup tabrakan; semantik
+  wash abu) ditempel permanen ke skill.
+- Checklist dicentang hanya dengan bukti frame bila buktinya adalah gambar.
+  Daftar temuan lengkap adalah checklist-nya; ringkasan yang memampatkan
+  ratusan temuan jadi belasan baris pernah ditolak Skipper.
+- Status: terkunci.
+
+### 4.4 Siapa mengerjakan apa
+- Opus: menulis/me-review naskah dalam tata bahasa Skipper; apa pun yang
+  Kowalski tulis sendiri juga minta review Opus. **Perbaikan dikerjakan
+  Sonnet saja, bukan Opus** (Skipper 2026-12-18: "Jangan opus") — Opus
+  hanya acuan/review, kecuali Skipper sendiri memerintahkan review Opus
+  (seperti review video separuh 2026-12-20).
+- Claude Code: membangun engine sampai serah terima 2026-12-18 22:03 WIB;
+  sesudahnya Kowalski/Muse mengerjakan engine sendiri dan Code hanya
+  me-review atas permintaan Skipper ("Bukan minta lanjut / Tapi minta
+  review"). Jangan diam-diam menghidupkan Code sebagai pembangun lagi.
+- Duet: review peta/skill/repo; aturan Skipper menang atas saran reviewer,
+  sisanya diterapkan ke skill.
+- Kowalski: koordinasi, mengisi data, relay brief/hash, verifikasi sendiri
+  (QA, piksel, loudness) — laporkan gagal sebagai gagal.
+- Koordinasi Muse–Code langsung (bukan lewat Duet): serah terima berisi hash
+  + apa yang harus dilakukan penerima; satu file satu pemilik; masalah
+  teknis diputuskan berdua, opsi setara pilih yang lebih sederhana; yang
+  naik ke Skipper hanya hapus file/branch, push main, ubah aturan Skipper,
+  keluarkan uang, konflik tak terselesaikan. Tiap langkah branch terpisah,
+  fetch+rebase sebelum push, tandai yang belum dites.
+- Status: terkunci.
+
+### 4.5 Repo, branch, dan publikasi
+- Repo `redoctrine-video-skills` **publik**: mp4 episode yang belum rilis
+  tidak boleh di-push ke sana (itu sama dengan publikasi). Skipper mengunduh
+  video sendiri dari Muse ke PC-nya. Agent menulis nama file/ukuran/
+  sha256/durasi/jalur unduh di chat.
+- Repo tepat 3 branch (main, muse-engine-lanjut-20261218,
+  claude/map-collage-events); 22 tag arsip dipertahankan sampai pilot
+  terbit; Skipper: "pertahankan yang masih dibutuhkan". Branch = garis kerja
+  bergerak, tag = penanda pemulihan tetap. Merge ke main adalah keputusan
+  Skipper. Penghapusan branch/file hanya atas persetujuan eksplisit per
+  kelas sesudah audit — backup saja tidak mengizinkan menghapus aslinya.
+  Rar paket produksi + zip Cliopatria baru dihapus sesudah backup aman dan
+  salinan zip Code terverifikasi (belum), tulis ulang riwayat sesudah
+  M14/M15.
+- Publikasi hanya atas perintah eksplisit Skipper. Paket upload ditunda
+  ("Nanti saja, fokus engine dan vonis Blok 1 dulu") — jangan ditawarkan lagi
+  sampai Skipper membukanya.
+- Status: terkunci.
+
+### 4.6 Render: paralelisme dan kegagalan
+- Render 2 blok paralel terbukti jalan di 960×540 atas pilihan Skipper;
+  di 1280×720 dua lane OOM (RAM 8 GB, exit 137) dan bahkan serial satu blok
+  bisa OOM — praktik kini serial dengan cache dipertahankan dan retry.
+  Blok yang sudah selesai terverifikasi tidak dirender ulang sesudah restart
+  mesin; blok parsial dibuang dan dirender ulang.
+- Progres dilaporkan per blok dari status live (file status + proses), bukan
+  dari keberadaan koordinator/spawn. Estimasi waktu disebut perkiraan kasar
+  dari laju terukur, bukan janji.
+- Perakit episode penuh milik Code (`4b1a6b5`); perakit Muse (`cf938d0`)
+  tidak dipakai. QA rakit: durasi per blok vs shot plan, ffprobe, loudness
+  terukur, cek frame hitam di semua sambungan, sha256.
+- Status: terkunci sebagai praktik; angka laju berubah per mesin.
+
+### 4.7 Verifikasi sebelum klaim
+- Klaim "sudah jalan/selesai/terkirim" wajib bukti yang bisa dicek: file ada
+  di disk dengan ukuran, proses hidup, hash di remote, lampiran benar-benar
+  menempel. Spawn id sesi bukan bukti sesi berjalan (§5.2).
+- Temuan reviewer diverifikasi di frame penuh sebelum diperbaiki; yang
+  ternyata bukan cacat dicatat dengan buktinya, tidak diubah.
+- Status: terkunci.
+
+---
+
+## 5. Kesalahan yang pernah terjadi — peringatan untuk agent baru
+
+### 5.1 Gate PASS, mata gagal
+Berulang: label gate 48/48 dengan fade dan label hilang; tag FUSTAT di
+Tiberias 6,9 dtk; frame medan "OK" yang kosong; sheet v2 "bersih" menurut
+scan tapi review menemukan panel kosong prolog + ghost; v4 diklaim ghost
+beres tapi ghost transisi kamera masih ada. Pelajaran: PASS hanya berarti
+yang diencode lolos. Sebelum menyatakan bersih, lakukan uji klaim terhadap
+yang akan dilihat mata Skipper: buka frame penuh, cek fitur cerita terlihat,
+cek subjek tidak tertutup, cek label terbaca. Scan otomatis punya batas
+yang harus disebut (mis. scan panel kosong hanya menangkap panel krem besar
+datar pada frame tersampling).
+
+### 5.2 Klaim siap sebelum file di tangan Skipper
+Contact sheet disebut siap padahal hanya ada di PC Code ("Ya mana
+filemya??"); review Code diklaim "sudah saya jalankan" dari spawn id padahal
+sesinya tidak ada — harus dikoreksi jujur dan minta maaf. Pelajaran:
+tunjukkan artefaknya di pesan yang sama, berlabel, dengan manifest
+(ukuran/jumlah/sha256); bila lampiran gagal, pimpin laporan dengan kegagalan
+dan path cadangan persisnya, bukan kata "terkirim". Verifikasi sesi agent
+lain lewat daftar sesi + log + file laporan di disk.
+
+### 5.3 Aturan terbalik saat relay
+Aturan landscape pernah diteruskan terbalik (landscape hanya bila
+mempengaruhi cerita); Skipper mengoreksi: landscape selalu ada, apapun yang
+terjadi. Pelajaran: cek aturan relay terhadap kata-kata Skipper sendiri,
+terutama bila tafsirnya mempersempit sesuatu yang ia buat mutlak. Hal yang
+sama untuk vonis kualitatif: teruskan kata-katanya, jangan dipin jadi angka
+(§1.5).
+
+### 5.4 Referensi terkunci ditebak dari nama file
+2026-12-15/16 agent berulang menunjukkan kandidat peta/thumbnail yang salah
+karena menebak dari nama folder ("referensi-terkunci") tanpa membuka gambar.
+Pelajaran: buka gambarnya, cocokkan ciri yang Skipper namai, cek keadaan repo
+terkini, baru klaim. Identitas terkunci yang benar ada di §3.2.
+
+### 5.5 Ringkasan memampatkan temuan
+Checklist hasil distilasi ratusan temuan jadi belasan baris ditolak
+("Dikir banget checklistnya?? Padahal ada ratusan temuan?"). Pelajaran:
+daftar temuan lengkap adalah checklist; hitung langsung dari file, jangan
+dari ingatan. Status progres juga pernah salah baca ("baru Blok 3+6") —
+jawab dari keadaan live: selesai berapa, jalan apa, sisa apa, kenapa lama.
+
+### 5.6 Janji semalaman melampaui mesin
+Sheet pagi yang dijanjikan gagal karena kuota disk workspace dan Skipper tahu
+dari bertanya. Pelajaran: cek kuota/RAM/izin sebelum menjanjikan deliverable
+terjadwal; laporkan kegagalan sebelum ditanya. Penghapusan untuk membebaskan
+ruang hanya kelas yang disetujui Skipper sesudah audit.
+
+### 5.7 Ambiguitas naskah lolos ke Skipper
+Draf pernah sampai dengan anteseden rancu (Alexios terdengar yang buta),
+kronologi terbalik, "peace" sebelum perang diceritakan, armada tak bernama.
+Pelajaran: sebelum menunjukkan blok, cek anteseden, kronologi, casus belli,
+dan kelengkapan keterangan eksplisit (§2.3). Set peta baru dicek terhadap
+semua kunci yang berlaku sebelum Skipper melihatnya (tahun/label pernah
+hilang, peta dunia pernah di-restyle sesudah dibilang biarkan).
+
+---
+
+## 6. Terbuka: menunggu vonis Skipper dan catatan episode 2
+
+Menunggu mata/telinga Skipper (jangan diputuskan agent):
+- Episode penuh 1280×720 hasil render final: terbit, perbaiki dulu, atau
+  tahan. Publikasi belum diizinkan.
+- War B8 pucat; label periode IBERIA/LANGUEDOC/PATRIMONY OF ST PETER/DELHI
+  SULTANATE; penanda wash abu; settle-zoom peta dunia; frame landscape hasil
+  perbaikan medan termasuk tampilan tactical tanpa pohon; still pengganti
+  B7-01; ukuran badge AI di render final; B17-20 (kubah/minaret agak
+  Timurid); B10-08 pantai Normandia.
+- BGM/SFX keseluruhan dan uji lafal VO 347 baris (G-HUMAN); pengucapan nama
+  sulit dibantu subtitle dinilai aman, tapi uji dengar penuh belum.
+- Merge ke main; penghapusan rar/zip + tulis ulang riwayat; 1215 vs 1219
+  untuk urutan seri; penyempitan aturan sapuan batas bab.
+
+Sengaja dibiarkan untuk episode 2 (stop rule §1.3, jangan dibuka tanpa
+perintah Skipper atau cacat fakta baru):
+- Ghost transisi kamera ±0,7–0,9 dtk; kartu B6-15 tanpa panel + sinkron VO;
+  label TIBET (FRAGMENTED) bertumpuk (keputusan eksplisit Skipper
+  2026-12-20); batas Georgia statis 1184–1207 sementara VO menceritakan
+  ekspansi (fakta ringan, dicatat); Rum belum seragam; frame statis pilihan
+  produksi; tag jauh dari pin; tumpukan tag/pasukan kecil; seam B21-12
+  (perbedaan pendapat koordinator vs Code belum terselesaikan).
+
+---
+
+## 7. Cara memakai dokumen ini
+
+- Agent baru: baca dokumen ini sebelum menyentuh naskah, peta, still, atau
+  render episode ini. Untuk aturan teknis yang ditegakkan mesin, baca skill
+  `atlas-chronicle-engine` dan `CHECKLIST-PERBAIKAN-1204.md`; dokumen ini
+  adalah lapisan pertimbangannya — kenapa aturan itu ada, seberapa keras
+  mengikatnya, dan apa yang terjadi bila dilanggar.
+- Bila dokumen ini bertentangan dengan kata Skipper terbaru, kata Skipper
+  menang dan dokumen ini diperbarui pada saat yang sama (§4.3). Bila
+  bertentangan dengan skill, perlakukan sebagai temuan: perbaiki yang salah,
+  jangan diam-diam memilih.
+- Setiap keputusan baru Skipper yang mengubah pertimbangan ditambahkan ke
+  dokumen ini dengan tanggal dan statusnya, pada revisi yang sama dengan
+  perubahan engine/skill-nya.
+- Usulan penempatan di repo (integrasi sesudah render final selesai, jangan
+  menggeser HEAD worktree render yang sedang jalan):
+  `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md` di branch kerja
+  `muse-engine-lanjut-20261218`, dirujuk dari `skills/atlas-chronicle-engine/SKILL.md`
+  (bagian kunci), `skills/story-and-shots/SKILL.md` (selingan still, cek
+  masa), `skills/script-forge/` (tata bahasa + signifikansi), dan
+  `CHECKLIST-PERBAIKAN-1204.md` (kelas temuan §1.4). Merge ke main tetap
+  keputusan Skipper.
+
+Sumber dokumen ini: MEMORY.md, memory/topics/pilot-1204-detail.md,
+memory/topics/pilot-1204-history-20261208-19.md, memory/2026-12-20.md,
+skills/atlas-chronicle-engine/SKILL.md, CHECKLIST-PERBAIKAN-1204.md, dan
+sintesis alignment Skipper–Kowalski. Ditulis 2026-12-20.
+
+---
+
+## 8. Reproduksi render persis (agent lain merender identik)
+
+Ditulis 2026-12-20 atas perintah Skipper. Sumber: STATUS.txt render final,
+skrip lane render, skill atlas-chronicle-engine, catatan produksi. Render
+final yang jadi acuan masih berjalan saat bab ini ditulis (Blok 11);
+angka hasil akhir episode penuh belum ada — jangan kutip angka yang belum
+terukur.
+
+### 8.1 Basis persis
+
+- Repo branch kerja `muse-engine-lanjut-20261218`. Render final 1280x720
+  mulai 2026-12-20 15:37 WIB basis commit `facc109` (perbaikan F1
+  kapitalisasi rail + T1 panel hindari subjek keras).
+- Blok 1-10 dirender basis `facc109`. Blok 11-21 basis `285d65e`
+  (perbaikan fakta B11-03: `year_dec: 1188.0` + gate `snapshot_pin`).
+  Campuran basis ini sah karena `285d65e` hanya menyentuh data Blok 11,
+  preflight, skill, dan checklist — bukan engine gambar Blok 1-10.
+  Agent yang merender ulang dari nol cukup memakai `285d65e` untuk semua
+  blok; hasilnya untuk Blok 1-10 harus identik. **Belum terverifikasi**
+  dengan render ulang penuh dari satu basis.
+- Prolog tidak dirender ulang: dipakai ulang dari render prolog 1280x720
+  separuh pertama (basis `11e290e`). Sah karena F1/T1/B11-03 tidak
+  menyentuh prolog. Engine prolog tidak mengenal QC_SCALE; pada tes
+  960x540 prolog dirender 1280 lalu diturunkan lanczos — untuk final
+  1280 file aslinya yang dipakai, bukan hasil turun-naik.
+- Jangan render dari main, jangan dari `claude/map-collage-events`
+  (itu referensi peta terkunci v17/v18-hybrid, bukan basis produksi).
+
+### 8.2 Lingkungan
+
+- Python dari venv `~/workspace/tes-engine-blok1-20261216/venv`
+  (Pillow 12.2.0). **Jangan Pillow sistem 10.2.0** — hasil bisa beda.
+  Skill menyebut Python 3.11/3.12 dan `pip install -r
+  engines/atlas-chronicle-1204/engine-block/requirements.txt`.
+- Env render final (dari skrip lane, terverifikasi di proses berjalan):
+  `MAP_OUT=<folder>/mapoutA`, `LANDSCAPE=1`, `PYTHONUTF8=1`,
+  `QC_SCALE` TIDAK diset. Perhatian: skill engine mewajibkan
+  `PYTHONHASHSEED=0` ("label acak ditentukan seed ini; tanpa itu hasil
+  beda"), tetapi skrip lane render final TIDAK menyetelnya dan proses
+  Blok 11 yang berjalan tidak memuatnya. Artinya render acuan ini jalan
+  tanpa PYTHONHASHSEED. Agent reproduksi harus meniru keadaan acuan
+  (tanpa seed) untuk identik dengan episode ini, dan mencatat
+  ketidaksesuaian skill-vs-praktik ini sebagai temuan — jangan diam-diam
+  "memperbaiki" di tengah reproduksi. Apakah label benar-benar berbeda
+  tanpa seed pada data final: **belum terverifikasi**.
+- Resolusi final 1280x720 30fps tanpa QC_SCALE. Tes/QC 960x540 memakai
+  `QC_SCALE=0.75`. Jangan campur: blok final yang terlanjur QC_SCALE
+  harus dirender ulang.
+- Cache wajib: `--cache <folder cache lane>`. Kunci cache peta = hash
+  irisan sumber pembangun peta + modul mapstyle terkait + palet; edit
+  panel/gate/transisi tidak menghanguskan cache peta, edit pembangun
+  peta menghanguskan. Tile DEM Terrarium diunduh sekali ke
+  `<cache>/terrarium` (AWS terrain tiles publik tanpa kunci; cache
+  terrarium lokal saat ini ±1,7 GB, di-symlink ke cache lane). Tile
+  tidak tersedia tidak di-cache dan tidak menggagalkan blok.
+- RAM mesin 8 GB. Dua lane 1280 bersamaan OOM (exit 137) — terbukti
+  Blok 20, 21, 17 mati 15:45-15:56 WIB. **Render final serial satu
+  lane.** Bahkan serial bisa OOM (Blok 7 di B7-18). Jangan jalankan
+  kerja berat lain bersamaan dengan render.
+
+### 8.3 Perintah dan urutan kerja
+
+Perintah per blok (persis skrip lane render final):
+
+```
+cd engines/atlas-chronicle-1204/engine-block
+MAP_OUT=<OUT>/mapoutA LANDSCAPE=1 PYTHONUTF8=1 \
+  <venv>/bin/python block_engine.py configs/blokNN.json \
+  --assets <ASSETS> --out <OUT>/blokNN --cache <OUT>/cacheA
+```
+
+`<ASSETS>` pada render acuan = `~/workspace/contact-sheet-1204/assets`
+(pohon aset terakit, ±206 MB: still, bgm-sfx, data-shot, format, peta,
+shot_plan.json). Output per blok: `blokNN/blokNN-silent.mp4` +
+`engine_report.json` + lembar bukti; log per blok di `logs/blokNN.log`;
+kemajuan dicatat baris-per-blok di `STATUS.txt`.
+
+Urutan:
+
+1. Preflight 21 blok dulu, tanpa render:
+   `python engine-block/tools/preflight.py --assets <ep_assets>`.
+   Exit 0 wajib; ERROR (exit 2) menghentikan render. Temuan info/warn
+   dicatat, bukan didiamkan. Gate yang keras antara lain: shield
+   negara/pasukan, legend, still terdaftar wajib ada filenya,
+   `snapshot_pin` kilas balik wajib `year_dec`, STILL-HARD panel.
+2. Render blok serial 1-21. Blok yang sudah utuh (file ada, ffprobe
+   durasi terbaca, lebar 1280) di-SKIP, tidak dirender ulang — inilah
+   yang membuat render resumable sesudah VM restart. Blok parsial
+   (file tidak lolos cek itu) dirender ulang.
+3. Sesudah blok sukses, cache blok itu dibersihkan skrip lane
+   (`rm cacheA/blok*`); bila blok gagal/OOM cache DIPERTAHANKAN untuk
+   retry (lane-retry) supaya peta tidak dibangun ulang dari nol.
+4. Verifikasi durasi tiap blok melawan shot plan (347 shot, ±3.551 dtk;
+   prolog+Blok 1-11 = 1.737,0 dtk). Selisih durasi = temuan, bukan
+   dibiarkan.
+5. Rakit prolog + Blok 1-21 + kredit akhir dengan assembler Code
+   `4b1a6b5`. **Jangan pakai assembler Muse `cf938d0`.** Kredit akhir
+   dari manifest; gate `credits --final` wajib PASS.
+6. Audio: loudness terukur -16 LUFS ±0,5, true peak <= -1,0 dBTP,
+   LRA dicatat. -16 LUFS adalah kunci skill sendiri, bukan aturan
+   YouTube — sebutkan sumbernya bila ditanya.
+7. QA akhir: ffprobe 1280x720/30fps, cek frame hitam di semua
+   sambungan antarblok, sha256 + ukuran byte file akhir, frame bukti
+   F1 (kapitalisasi rail, mis. "Alexios III's Camp") dan T1 (panel
+   tidak menutupi kontak) pada 1280, plus cek titik yang ditunjuk
+   review Opus: B7-13, B8-16, B10-11, B10-12, B11-19, dan B11-03
+   (Thrace/Nicaea harus Byzantium pada tahun c.1187-1189).
+8. Laporkan per blok selama render berjalan; jangan klaim selesai dari
+   keberadaan proses/koordinator — buktikan dari STATUS.txt + file.
+
+### 8.4 Yang membuat identik, yang tidak boleh diubah
+
+Identik karena: engine Pillow menggambar tiap frame dari data yang sama
+(deterministik; parity piksel Linux vs Windows terbukti pada blok uji),
+data shot + config + still + VO terkunci, snapshot tahun per blok
+terkunci, aset terakit sama. Yang bisa membuat beda: versi Pillow,
+QC_SCALE tertinggal, LANDSCAPE mati, cache peta basi dari kode lama,
+PYTHONHASHSEED (lihat 8.2), aset still/VO versi lain.
+
+Agent baru TIDAK boleh mengubah tanpa perintah Skipper: naskah terkunci
+v3.19.11, snapshot per blok, `year_dec` shot kilas balik, aturan panel
+hindari subjek keras (pin/kontak/panah), kapitalisasi rail (angka
+Romawi + posesif), wash/label terkunci, dan keputusan "dibiarkan"
+Bagian 6 (ghost, B6-15, Tibet). Perbaikan apa pun masuk engine/data +
+skill + checklist pada revisi yang sama.
+
+### 8.5 Kegagalan render yang pernah terjadi dan pemulihannya
+
+- **OOM dua lane 1280** (exit 137, Blok 20/21/17): gejala blok mati
+  tanpa output utuh. Tindakan: turun serial satu lane Blok 1-21,
+  blok OOM di-retry serial dengan cache dipertahankan.
+- **OOM serial** (Blok 7 di B7-18, exit 137): retry blok yang sama
+  sesudahnya dengan cache utuh; jangan paksa dua proses. Bukti frame
+  tunggal B11-03 juga pernah OOM karena berbagi RAM dengan render
+  serial — jangan render bukti bersamaan dengan render utama.
+- **VM restart** (tiga kali 2026-12-20: ±17:12, ±19:19, ±21:11 WIB):
+  blok selesai utuh, blok berjalan jadi parsial. Tindakan: cek
+  STATUS.txt + ffprobe tiap blok, skip yang utuh, render ulang yang
+  parsial, lanjut serial. Jangan percaya ingatan proses lama.
+- **Disk quota workspace** (±119 GB, 2026-12-19): gejala tulis gagal
+  "disk quota exceeded" padahal disk fisik longgar. Tindakan: audit
+  kandidat bersih-bersih, hapus hanya kelas yang disetujui Skipper.
+  Cek kuota/RAM/izin sebelum menjanjikan hasil pagi.
+- **Klaim sesi review jalan padahal tidak** (2026-12-20): spawn id
+  bukan bukti. Verifikasi proses + file laporan di disk.
+
+### 8.6 Serah terima hasil
+
+Yang diserahkan ke Skipper: file episode penuh itu sendiri sebagai item
+tersendiri (bukan hanya laporan), disertai manifest: nama file, ukuran
+byte, durasi, resolusi/fps, LUFS/LRA/TP terukur, hasil QA (preflight,
+durasi vs shot plan, frame hitam sambungan, credits gate), sha256,
+basis commit per blok, dan catatan jujur penyimpangan (mis. prolog
+pakai ulang). Larangan: mp4 belum rilis tidak di-push ke repo publik
+(= publikasi), tidak diunggah/dipublikasikan tanpa perintah eksplisit
+Skipper; Skipper mengunduh sendiri ke PC-nya. Vonis mata/telinga
+Skipper atas hasil akhir tetap penentu terbit atau perbaiki.
+
+---
+
+## 9. Audit kelengkapan serah terima (repo saja cukup atau tidak)
+
+Ditulis 2026-12-20 atas tantangan Skipper "Yakin cuma itu saja?".
+Jawaban: tidak — repo saja belum cukup untuk agent lain merender ulang
+identik DAN melanjutkan episode berikutnya dengan pertimbangan sama.
+Rinciannya di bawah; yang belum diperiksa ditandai.
+
+### 9.1 Aset: di repo vs di luar repo
+
+Sudah di repo (branch kerja, terverifikasi daftar file):
+- Engine + config 21 blok + data-shot + shot_plan.json +
+  `naskah-1204-v3.19.11.md` + config audio episode
+  (`episode_audio_1204.json`, `episode_audio_1204_full.json`).
+- Font Alegreya + lisensinya (`engine-block/mapstyle/fonts/`,
+  `peta/fonts/`).
+- `peta/cliopatria.geojson.zip` (data batas wilayah; sha256 yang
+  dituntut perakit tercatat di skill engine).
+- `paket-produksi-1204/paket-1204.part*.rar` — paket produksi di dalam
+  repo publik; inilah yang membuat repo ±922 MB. Isi persis rar
+  terhadap pohon aset terakit saat ini: **belum terverifikasi** byte
+  per byte; jangan klaim rar = aset final tanpa membandingkannya.
+- Manifest kredit (`credits-manifest.json`) + `tools/credits.py`;
+  checklist, skill 19 (13 inti sesudah perapian yang diputuskan),
+  dokumen review frame, serah terima engine.
+- 259 file gambar/audio/font ter-track di repo (still sebagian,
+  referensi peta terkunci v17/v18-hybrid di branch
+  `claude/map-collage-events`).
+
+Di luar repo (workspace Muse, harus diserahkan terpisah):
+- Pohon aset terakit yang benar-benar dipakai render:
+  `~/workspace/contact-sheet-1204/assets` (±206 MB; still per blok,
+  bgm-sfx, data-shot, format, peta, shot_plan). Ini input `--assets`
+  render acuan. Tanpa ini (atau rar yang terbukti identik) agent lain
+  tidak bisa merender identik.
+- VO final per baris/blok dan BGM/SFX final beserta lisensinya:
+  tersebar di `~/workspace/produksi-1204/` (vo*, audio, audio-final)
+  dan pohon aset. Manifest 18 aset jelas + gate credits PASS tercatat,
+  tetapi file lisensi per aset di luar repo: **belum terverifikasi**
+  satu per satu dalam audit ini.
+- Cache tile DEM Terrarium ±1,7 GB
+  (`~/workspace/contact-sheet-1204/cache/terrarium`): bisa diunduh
+  ulang dari AWS terrain tiles publik, jadi bukan penghalang, hanya
+  waktu render dingin (puluhan menit sampai ±1 jam per blok dingin
+  menurut skill).
+- Thumbnail terkunci E v7:
+  `~/workspace/produksi-1204/thumbnail/thumbnail-e-v7-1204-besar-20261215.jpg`
+  — di luar repo. Agent penerima repo saja tidak punya thumbnail.
+- Naskah terkunci versi stage + riwayat revisinya:
+  `~/workspace/produksi-1204/naskah/` (repo punya salinan
+  v3.19.11 di engines/, kesamaan byte dengan stage: **belum
+  terverifikasi**).
+- Deskripsi + kredit upload: `~/workspace/your_files/description_credits.txt`
+  — di luar repo; paket upload sendiri masih diparkir Skipper.
+- Hasil render antara: blok-blok silent, prolog 1280, contact sheet
+  v1-v4, frame QC — semua di workspace, tidak di repo (dan mp4 memang
+  tidak boleh masuk repo publik).
+
+Kesimpulan aset: repo + rar di dalamnya mungkin cukup untuk membangun
+ulang aset, tetapi yang terbukti dipakai render acuan adalah pohon aset
+di workspace. Paket serah terima yang aman = repo + pohon aset terakit
+(atau bukti rar identik) + thumbnail + deskripsi/kredit.
+
+### 9.2 Pengetahuan di luar repo
+
+- Dokumen keputusan & pertimbangan ini sendiri: saat ditulis masih di
+  `your_files/`, belum di repo; integrasi ke
+  `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md` sesudah render selesai (§7).
+  Tanpa dokumen ini agent lain hanya punya aturan, bukan pertimbangan.
+- Ingatan percakapan: `~/MEMORY.md`, `~/memory/topics/pilot-1204-*.md`,
+  catatan harian `~/memory/2026-12-*.md`, sintesis alignment. Ini
+  memuat vonis, koreksi, dan konteks yang belum semua masuk skill.
+  Menyerahkannya = menyerahkan ingatan pribadi Skipper; keputusan
+  Skipper, bukan otomatis. Minimal yang harus ikut: dokumen ini +
+  checklist + skill; ingatan penuh hanya bila Skipper mengizinkan.
+- Laporan review Code/Opus di `your_files/` (sheet v2-v4, video
+  separuh, Opus separuh): bukti temuan dan vonis; sebagian sudah
+  diringkas ke checklist/dokumen ini, aslinya di luar repo.
+- Salinan custom-skills Muse: 15 dari 19 nama skill repo juga ada di
+  `~/workspace/custom-skills/` dan isinya tidak selalu sama (audit
+  2026-12-20). Mana kanonik harus dinyatakan per skill; untuk 5 skill
+  yang diputuskan pindah, custom-skills adalah rumahnya sesudah
+  sinkronisasi 2026-12-20.
+- Riwayat produksi mentah `~/workspace/produksi-1204/` (ratusan file
+  review/brief/audit Desember): berguna menelusuri asal keputusan,
+  terlalu besar dan berantakan untuk diserahkan apa adanya; dokumen
+  ini + checklist adalah saringannya.
+
+### 9.3 Akses dan alat
+
+Esensial untuk merender ulang: clone repo + pohon aset, Python venv
+sesuai 8.2, ffmpeg/ffprobe, jaringan untuk tile DEM (atau cache-nya),
+RAM cukup untuk serial 1280. GitHub hanya untuk push hasil perbaikan —
+merender tidak butuh akun GitHub.
+
+Untuk melanjutkan episode berikutnya:
+- Penulis/review naskah: Opus (tata bahasa Skipper) — lewat Claude
+  Code CLI `--print --model opus` atau jalur lain yang Skipper
+  setujui; perbaikan kode Sonnet saja, Opus review. Limit mingguan
+  nyata dan pernah habis (reset Senin 04:00 WIB) — rencanakan kuota.
+- Still: generate tanpa API (Nano Banana + Muse image), cek masa
+  wajib, usage dicatat di `log-usage.md` proyek. Generate video Muse
+  ditolak wilayah tiga kali 2026-12-20 — jangan jadikan tumpuan.
+- Flow/Gemini: akun dan kredit milik Skipper; harvest multi-akun
+  terbukti rusak 2026-12-06 (hanya satu akun masuk). Opsional, bukan
+  syarat engine.
+- PC portgas (RTX 4060): opsional untuk render/generate lokal;
+  folder lokalnya tidak bisa diakses agent cloud, SSH dibatalkan
+  Skipper. Render acuan ini jalan di VM Muse.
+- Kredensial tidak pernah ikut paket serah terima: Secure Vault saja,
+  tidak di chat/file/repo. Agent penerima memakai aksesnya sendiri
+  yang disetujui Skipper.
+
+### 9.4 Episode berikutnya
+
+- Urutan terkunci: video 2 = 1258 Baghdad, lalu 1212, 1241, 1368;
+  cadangan 1291/1066; 1236/1300 dibuang; 1215 perlu keputusan
+  Skipper, usulan pengganti 1219. Naskah 1258 dikunci sesudah retensi
+  pilot terbaca — jangan kunci sebelum data pilot ada.
+- Tata bahasa naskah Skipper hidup di skill script-forge + Bagian 2
+  dokumen ini (kondisi dunia, arc tulang+kilasan, signifikansi,
+  anti-ambiguitas, casus belli + validasi, "peace" hanya sesudah
+  perang diceritakan). Naskah yang ditulis Kowalski sendiri tetap
+  minta review Opus.
+- Still episode berikut: gaya Delacroix, tokoh bernama
+  belakang/jauh/siluet, non-grafis, cek masa/anti-anakronisme, badge
+  AI kecil; tiap generate dicatat usage-nya. Konsistensi karakter
+  antar-still pilot diterima longgar — pengecualian pilot saja, jangan
+  digeneralisasi tanpa keputusan Skipper.
+- Ekonomi/metode: target $1.000/bln, maks 10 video sebelum bukti
+  monetisasi, ambang berhenti pilot 20.833 views/video — detail di
+  ingatan metode, ringkasnya di dokumen ini §1/§4; angka lengkap
+  **belum** disalin ke repo.
+
+### 9.5 Daftar celah eksplisit
+
+Belum ada di repo, harus diserahkan terpisah (atau dimasukkan atas
+keputusan Skipper):
+1. Pohon aset terakit render acuan (atau bukti rar repo identik).
+2. Thumbnail terkunci E v7.
+3. Deskripsi + kredit upload final.
+4. Dokumen keputusan & pertimbangan ini (integrasi terjadwal sesudah
+   render; sampai itu terjadi, ini celah nomor satu pertimbangan).
+5. Laporan review Code/Opus asli + contact sheet v4 (bukti vonis).
+6. VO/BGM/SFX final + bukti lisensi per aset di luar manifest.
+7. Ingatan percakapan terpilih (hanya atas izin Skipper).
+8. Angka ekonomi/metode lengkap dan tata bahasa naskah versi penuh
+   bila script-forge repo terbukti lebih tua dari custom-skills
+   (**belum terverifikasi** perbandingan versinya dalam audit ini).
+
+Sudah cukup di repo: engine + data + config, font + lisensi,
+Cliopatria zip, manifest kredit + gate, checklist, skill inti,
+referensi peta terkunci (branch terpisah), riwayat commit/tag untuk
+memulihkan yang terhapus.
+
+Belum terverifikasi dalam audit ini: kesamaan rar vs pohon aset,
+kesamaan naskah repo vs stage, lisensi per aset VO/BGM/SFX, versi
+script-forge repo vs custom-skills, dan render ulang satu basis
+`285d65e` untuk semua blok. Jangan klaim paket serah terima lengkap
+sebelum lima hal itu diperiksa.

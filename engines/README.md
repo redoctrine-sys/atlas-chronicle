@@ -59,7 +59,7 @@ di kepala file bila aset tidak ditemukan.
 
 ## Perbaikan audit Duet (2026-12-15)
 
-Backup sebelum perbaikan: repo `redoctrine-video-skills-backup-20261215`
+Backup sebelum perbaikan: repo `atlas-chronicle-backup-20261215`
 (commit 1e8ebe6, tanpa paket RAR).
 
 Sudah diperbaiki dan terverifikasi:

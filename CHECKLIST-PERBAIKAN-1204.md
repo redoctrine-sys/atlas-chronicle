@@ -1,4 +1,5 @@
 # Checklist perbaikan 1204 — lengkap
+Keputusan & pertimbangan: `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md`; serah terima: `docs/CHECKLIST-SERAH-TERIMA.md`.
 Sumber: catatan Skipper 2026-12-18, review frame Code pass 1+2
 (198 confirmed, 21 wrong, 11 unsure, 38 temuan baru), konsultasi Code,
 review Opus, izin landscape Skipper 15.00 WIB.
