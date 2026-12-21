@@ -510,7 +510,9 @@ gayanya, bukan geometrinya.
 
 Gaya terkunci episode 2+:
 
-- **Parchment tua** sebagai kanvas; **laut parchment, bukan biru**.
+- **Parchment tua** sebagai kanvas; **wash laut pale blue-grey
+  light 242,247,248** (vonis laut di bawah), bukan biru modern
+  dan tidak lagi parchment nyaris sama land.
 - Wilayah = **border gradasi rembes + fill tengah tipis** di
   interior (koreksi vonis di bawah; wording lama "outline warna
   lembut pudar + wash sangat tipis" digantikan — bordernya bukan
@@ -638,8 +640,15 @@ sedangkan panel uji ivory pucat.
 Yang terkunci untuk **region episode 2+**:
 
 - Base = **parchment ivory pucat nyaris tak berwarna** seperti
-  panel uji: kertas 244,239,226, tint tanah 0,10, laut
-  245,240,229, garis pantai sepia lembut; tekstur B++ terkunci
+  panel uji: kertas 244,239,226, tint tanah 0,10, garis pantai
+  sepia lembut; wash laut pale blue-grey light 242,247,248
+  TERKUNCI (Skipper 18:59 "Perbaiki wash colour dari lautnya.
+  Buat lebih light kira kira 50% agar tidak mirip dengan land",
+  19:03 "No 3 tapi tonenya jangan blue. Ke cream", lalu atas
+  contact sheet laut cream 19:06 "Better no 1 ya" memilih nomor
+  1 no3 blue, menolak cream) supaya laut terbaca beda dari land
+  ivory, menggantikan laut parchment 245,240,229; tekstur B++
+  terkunci
   (Skipper 18:26 "Kok tektsutenya hilang ya?", 18:29 "Opsi 3
   tapi masih kurang kuat aedikit", 18:32 "Opsi 3"): gain relief
   region 0,38, mottling 0,14, tekstur kertas 1,30×, kontur

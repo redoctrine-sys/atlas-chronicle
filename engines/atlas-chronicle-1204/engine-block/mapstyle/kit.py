@@ -60,7 +60,13 @@ GRADASI_EP2 = dict(lebar_px=16.0, fill_tengah=0.15,
 # salinan engine uji work-gradasi/fill006, belum masuk repo, sehingga
 # render engine terkunci memakai base sage/cokelat lama). Parchment
 # ivory pucat nyaris tak berwarna: kertas 244,239,226, tint tanah 0,10,
-# laut 245,240,229, garis pantai sepia lembut alpha 0,35. Tekstur
+# garis pantai sepia lembut alpha 0,35. Wash laut lebih light supaya
+# tidak mirip land (Skipper 2026-12-21 18:59 "Perbaiki wash colour
+# dari lautnya. Buat lebih light kira kira 50% agar tidak mirip dengan
+# land", 19:03 "No 3 tapi tonenya jangan blue. Ke cream", lalu atas
+# contact sheet laut cream memilih nomor 1 no3 blue 19:06 "Better
+# no 1 ya"): laut pale blue-grey 242,247,248, bukan cream dan bukan
+# parchment 245,240,229 lama yang nyaris sama land ivory. Tekstur
 # dikuatkan vonis Skipper 2026-12-21 18:26 "Kok tektsutenya hilang ya?",
 # 18:29 "Opsi 3 tapi masih kurang kuat aedikit", 18:32 "Opsi 3" (B++):
 # relief region gain 0,38, mottling 0,14, tekstur kertas 1,30x, kontur 0,30.
@@ -68,7 +74,7 @@ GRADASI_EP2 = dict(lebar_px=16.0, fill_tengah=0.15,
 # tactical/war/world tidak diubah vonis ini.
 FEEL_EP2 = dict(paper=(244, 239, 226), tint=0.10, gain_region=0.38,
                 mott=0.14, tex=1.30, contour_alpha=0.30,
-                sea=(245, 240, 229), coast_alpha=0.35, sepia=(140, 122, 98))
+                sea=(242, 247, 248), coast_alpha=0.35, sepia=(140, 122, 98))
 
 def feel_cfg(cfg):
     """style.base_feel episode -> dict feel atau None (ep1/lama).
