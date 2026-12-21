@@ -65,10 +65,11 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
             L_ = text_w(f, ln, tr * S); yy = y + (i - (len(lines) - 1) / 2) * sz * S * 1.15
             lab_paths.append((arc_through(x, yy, L_, 0.10 * L_), ln, f, tr * S)); lab_gid.append(t)
     fc = font(14.625 * S)
-    _fb = 1.45 if label_hierarki else 1.0   # font opsi C terkunci (Skipper 19:16/19:19 "Opsi C"): kota besar 1,45x region saja
-    _fk = 1.30 if label_hierarki else 1.0   # kota kecil 1,30x
-    fc_penting = font(19 * _sk * _fb * S, bold=True)   # serif besar kota penting hierarki ep2+, region 0,75x font opsi C 1,45x
-    fc_biasa = font(13 * _sk * _fk * S, italic=True)   # italic kecil kota cerita hierarki ep2+, region 0,75x font opsi C 1,30x
+    from label_hierarki import skala_font as _skala_font
+    _fb = _skala_font('region', 'kota_besar') if label_hierarki else 1.0   # opsi B terkunci 19:31: kota besar 1,67x (opsi C 1,45x +15%) region saja
+    _fk = _skala_font('region', 'kota_kecil') if label_hierarki else 1.0   # kota kecil 1,65x dibesarkan lagi di atas opsi B
+    fc_penting = font(19 * _sk * _fb * S, bold=True)   # serif besar kota penting hierarki ep2+, region 0,75x font opsi B 1,67x
+    fc_biasa = font(13 * _sk * _fk * S, italic=True)   # italic kecil kota cerita hierarki ep2+, region 0,75x font kota kecil 1,65x
     _penting = {n_.lower() for n_ in CITY_PENTING}; _cerita = {n_.lower() for n_ in CITY_CERITA}
     city_kind = {}
     keep = np.zeros((H, W), np.uint8); boxes = []
@@ -256,14 +257,14 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
             _dsk(_d, _x, _atas - _sz * S * 1.05 - _h / 2 - 3 * S - _shield_naik * S, _w, _h, _col)   # posisi shield terhadap font dinaikkan sedikit (19:23/19:27 nomor 2)
     _extra_boxes = []
     if label_hierarki:
-        from label_hierarki import draw_label_laut, draw_label_sungai
+        from label_hierarki import draw_label_laut, draw_label_sungai, skala_font as _sf, SEA_REGION_JELAS as _sea_jelas
         for lb in label_laut or ():   # laut italic sejajar ombak dari data-shot: {text, lon, lat, angle}
             _lx, _ly = P(lb['lon'], lb['lat'])
-            _extra_boxes.append(draw_label_laut(lay, _lx, _ly, lb['text'], font(16 * _sk * S, italic=True), 7 * _sk * S, angle=lb.get('angle', 5)))   # laut region 0,75x
+            _extra_boxes.append(draw_label_laut(lay, _lx, _ly, lb['text'], font(16 * _sk * _sf('region', 'laut') * S, italic=True), 7 * _sk * _sf('region', 'laut') * S, angle=lb.get('angle', 5), alpha=255, color=_sea_jelas))   # nama laut diperjelas opsi B terkunci 19:31: 1,25x alpha penuh warna tegas, region saja
         from label_hierarki import sungai_tergambar
         for lb in sungai_tergambar(v.bbox, DATA, 3.0):   # nama sungai "Nama R." TERKUNCI 19:26: setiap sungai tergambar (NE >= 3 derajat, ambang landscape region) bernama mengikuti alur, R. di belakang, Rhin/Rhine seragam; label manual tanpa garis (Sakarya) tidak ditampilkan
             _pts = [P(lo_, la_) for lo_, la_ in lb['pts']]
-            _b = draw_label_sungai(lay, _pts, lb['text'], font(14 * _sk * S, italic=True), track=S * _sk)   # sungai region 0,75x
+            _b = draw_label_sungai(lay, _pts, lb['text'], font(14 * _sk * _sf('region', 'sungai') * S, italic=True), track=S * _sk)   # font sungai dinaikkan opsi B terkunci 19:31: 1,25x region saja
             if _b: _extra_boxes.append(_b)
         d = ImageDraw.Draw(lay)
     for n, x, y, ch, b_sh, b_tx in city_geo:

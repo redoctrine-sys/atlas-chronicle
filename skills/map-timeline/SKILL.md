@@ -841,6 +841,19 @@ terkunci: kota besar 1,45×, kota kecil 1,30×, nama pasukan
 episode 2+ saja; tactical/war tetap 1,0×, world tidak diubah.
 Kotak teks kota dan keep-out label rute/pasukan mengikuti
 font yang membesar.
+19:26 WIB: "tulisan nama laut diperjelas. Lalu font nama kota
+dibesarkan sedikit"; 19:27 WIB: "Font sungai dinaikan juga";
+19:31 WIB atas contact sheet gabungan laut/font kota/sungai:
+"Opsi B tapi nama kota kecil dibesarkan lagi" (opsi C sheet
+gabungan dibatalkan "Stop", tidak dipakai) — **opsi B
+terkunci: nama laut 1,25× alpha penuh warna lebih tegas
+(70,105,125), font kota besar +15% dari opsi C menjadi
+1,67×, nama kota kecil dibesarkan lagi di atas opsi B
+menjadi 1,65×, font sungai 1,25×**, nama pasukan tetap
+1,30×, region episode 2+ saja; tactical/war/world tidak
+diubah. Acuan
+`~/workspace/your_files/contact-sheet-laut-font-kota-sungai-20261221.png`
+panel B, kota kecil lebih besar dari panel itu.
 
 Yang terkunci, satu paket:
 
@@ -857,17 +870,20 @@ Yang terkunci, satu paket:
    dihapus.
    Kota penting dinyatakan data episode
    (`style.city_priority.penting`, cadangan `rank`).
-3. **Kota biasa B** — **titik merah + italic kecil**, hanya
+3. **Kota biasa B** — **titik merah + italic nama kota kecil
+   1,65× dibesarkan lagi (opsi B terkunci 19:31)**, hanya
    kota cerita (`style.city_priority.story_lite`); kota di
    luar penting/cerita tidak digambar di mode ini.
 4. **Pasukan B** — label kecil **warna faksi di bawah banner**
    varian 3 terkunci (label war ber-`side`); label rute juga
    teks kecil warna faksi, tanpa tag sobek.
-5. **Laut nomor 3** — label **italic renggang miring pucat
-   sejajar garis ombak** di bawahnya (koreksi Skipper 18:12,
+5. **Laut nomor 3** — label **italic renggang miring sejajar
+   garis ombak, diperjelas opsi B terkunci 19:31 (1,25×
+   alpha penuh warna tegas region saja)** di bawahnya (koreksi Skipper 18:12,
    menggantikan D), dari data-shot `label_laut`
    (`{text, lon, lat, angle}`), tidak dikarang engine.
-6. **Sungai A** — **italic biru mengikuti alur**, format
+6. **Sungai A** — **italic biru mengikuti alur, font sungai
+   1,25× opsi B terkunci 19:31 region saja**, format
    **"Nama R." R. di belakang** (terkunci 19:26): region
    **setiap sungai yang benar-benar digambar** (geometri
    Natural Earth potongan ≥3 derajat, ambang sama landscape
@@ -899,11 +915,13 @@ shot. Skala per level di `label_hierarki.SKALA_LEVEL`
 `region_v17` menskalakan wilayah/kota penting/kota biasa/
 laut/sungai, `block_engine` menskalakan label peristiwa dan
 label rute hanya pada shot region (world tidak diubah).
-Font opsi C di `label_hierarki.SKALA_FONT_REGION` (kota besar
-1,45× dan kota kecil 1,30× di `region_v17`, nama pasukan/rute
-1,30× di `block_engine`); acuan
-`~/workspace/your_files/contact-sheet-font-kota-pasukan-20261221.png`
-panel C. Skala simbol nomor 3 di `label_hierarki.SKALA_SIMBOL_REGION`
+Font opsi B di `label_hierarki.SKALA_FONT_REGION` (kota besar
+1,67×, kota kecil 1,65× dibesarkan lagi, nama laut 1,25×
+alpha penuh `SEA_REGION_JELAS`, font sungai 1,25× di
+`region_v17`, nama pasukan/rute 1,30× di `block_engine`);
+acuan panel B
+`~/workspace/your_files/contact-sheet-laut-font-kota-sungai-20261221.png`
+(kota kecil lebih besar dari panel itu). Skala simbol nomor 3 di `label_hierarki.SKALA_SIMBOL_REGION`
 (banner 0,52× lewat `symbols.banner_size_region`/
 `banner_size(..., skala=0,52)`, shield naik 8×S lewat
 `label_hierarki.SHIELD_NAIK_REGION` di `region_v17`, kota

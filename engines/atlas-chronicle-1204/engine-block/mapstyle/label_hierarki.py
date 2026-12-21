@@ -62,7 +62,8 @@ PAPER = (246, 239, 222)
 SEPIA = (120, 95, 60)
 RED = (168, 52, 38)          # merah kota: kastil lingkaran + titik kota biasa
 GOLD = (201, 162, 39)
-SEA = (96, 124, 140)         # label laut renggang miring pucat
+SEA = (96, 124, 140)         # label laut renggang miring pucat (tactical/war)
+SEA_REGION_JELAS = (70, 105, 125)  # nama laut region diperjelas opsi B TERKUNCI 19:31
 RIVER = (70, 110, 140)       # label sungai italic biru
 
 # Skala elemen label/ikon per level (vonis Skipper 2026-12-21 18:18
@@ -97,11 +98,20 @@ def skala_simbol(level, jenis):
 
 # Font opsi C TERKUNCI (Skipper 2026-12-21 19:16 atur font nama
 # kota besar/kecil + nama pasukan lebih besar sedikit; 19:19
-# "Opsi C" contact-sheet-font-kota-pasukan): faktor relatif
+# "Opsi C" contact-sheet-font-kota-pasukan): kota besar 1,45x,
+# kota kecil 1,30x, nama pasukan 1,30x. Lalu opsi B sheet
+# gabungan TERKUNCI (19:26 "tulisan nama laut diperjelas. Lalu
+# font nama kota dibesarkan sedikit", 19:27 "Font sungai
+# dinaikan juga", 19:31 "Opsi B tapi nama kota kecil
+# dibesarkan lagi"; opsi C sheet gabungan dibatalkan "Stop"):
+# nama laut 1,25x alpha penuh warna SEA_REGION_JELAS, font kota
+# besar +15% dari opsi C (1,45x1,15=1,67x), nama kota kecil
+# dibesarkan lagi di atas opsi B (1,30x1,15=1,50x -> 1,65x),
+# font sungai 1,25x, nama pasukan tetap 1,30x. Faktor relatif
 # terhadap font sesudah SKALA_LEVEL region 0,75x. Region saja;
 # tactical/war 1,0x (war ditunda), world tidak diubah.
-SKALA_FONT_REGION = {'kota_besar': 1.45, 'kota_kecil': 1.30,
-                     'pasukan': 1.30}
+SKALA_FONT_REGION = {'kota_besar': 1.67, 'kota_kecil': 1.65,
+                     'pasukan': 1.30, 'laut': 1.25, 'sungai': 1.25}
 
 
 def skala_font(level, jenis):
@@ -277,11 +287,11 @@ def sungai_tergambar(bbox, data_dir, min_deg=3.0):
             for t, (_l, pts) in sorted(terbaik.items())]
 
 
-def draw_label_laut(layer, cx, cy, text, fnt, track, angle=5, alpha=200):
+def draw_label_laut(layer, cx, cy, text, fnt, track, angle=5, alpha=200, color=None):
     """Laut nomor 3 (koreksi Skipper 18:12): italic renggang miring
     pucat sejajar dua garis ombak di bawahnya (font italic dari
     pemanggil, kemiringan teks = kemiringan ombak)."""
-    lay = _tracked_layer(text.upper(), fnt, track, SEA + (alpha,))
+    lay = _tracked_layer(text.upper(), fnt, track, (color or SEA) + (alpha,))
     box = _put(layer, lay, cx, cy, angle=angle)
     d = ImageDraw.Draw(layer)
     span = max(lay.width * 0.9, 60)
@@ -293,7 +303,7 @@ def draw_label_laut(layer, cx, cy, text, fnt, track, angle=5, alpha=200):
             x = cx - span / 2 + span * i / 60
             pts.append((x, yy + (x - cx) * slope
                         + 3 * math.sin(i / 4.5 + row * 1.3)))
-        d.line(pts, fill=SEA + (min(alpha, 150),), width=2, joint="curve")
+        d.line(pts, fill=(color or SEA) + (min(alpha, 150),), width=2, joint="curve")
     return (box[0], box[1], box[2], cy + lay.height * 0.62
             + max(8, lay.height * 0.42) + 6)
 
