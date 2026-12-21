@@ -1,5 +1,7 @@
 # Aturan visual per baris — Atlas Chronicle pilot 1204
 
+> **Keadaan dokumen (2026-12-21):** dokumen ini catatan aturan visual pilot 1204 per keadaan 15–16 Des 2026, bertumpuk revisi. Keputusan 18–21 Des 2026 menang atas isi di bawah bila bentrok — terutama aturan selingan fullscreen (interlude 3–4 dtk di dalam shot pada perpindahan antarblok atau shot ≥12 dtk tanpa perpindahan pasukan/lokasi; episode 2+ selingan war beraksi cerita sesudah kontak maks 3 dtk, vonis Skipper 2026-12-21), panel still 560×315 posisi dinamis per shot menyusut 440×320 hindari subjek keras, dan wash 0,55 aktif/0,20 latar. Alasan dan vonis lengkap: `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md` di akar repo. Baris lama yang sudah digantikan ditandai DIGANTIKAN di tempatnya; sisanya baca sebagai keadaan pilot, bukan aturan episode 2+.
+
 > Pilot: *The World When Constantinople First Fell (1198–1215)* · 59 mnt · 347 baris VO, 59,18 mnt (terukur Ridho 15 Des: rata-rata 9,72 dtk/baris, median 9,49; 2,397 kata/dtk; hanya 6,3% baris ≥15 dtk) · prolog 12 baris + 21 blok kronologis · 4 babak · 12 family/arc.
 > Berlaku untuk shot plan per baris (story-and-shots mode dokumenter, kontrak `mt`). Bidang yang disebut di sini memakai nama kontrak yang sudah ada: `tingkat_zoom`, `kanvas`, `alasan_detail`, `event.mode`, `spesifikasi_visual.wilayah_terkait_arc`.
 >
@@ -25,7 +27,7 @@
 | Perang [K] | Tanpa wash · blok kecil datar, 1 blok = 1 kompi · legenda wajib · pemimpin = perisai + nama · kontak = X · blok bergerak langsung · **panah serangan boleh** (§3.4). Tambahan [S]: tiga ketuk mendekat → bertemu → satu pihak pecah, 4–6 dtk (L26); border putus-putus, DEM lokal, kanvas ±60–100 km, X merah tanpa halo hanya saat kontak; posisi tak bersumber berteks "schematic" |
 | Zoom [K] | Pan ke titik tengah event → zoom berjangkar · hemat 1–1,5 gerakan/menit · empat level sesuai kebutuhan detail. Pindah level hanya saat pindah arc/area jauh, bukan tiap baris [S] |
 | Still [K] | **Ridho 16 Des: ukuran 560×315 (min 440×248), posisi dinamis per shot (deterministik dari config), peta bergeser menjauh dari still saat still muncul (§25.2).** Panel Delacroix melayang di atas peta yang tetap hidup. Tokoh bernama wajahnya disembunyikan (belakang/jauh/siluet); figuran anonim boleh berwajah [S] |
-| Fullscreen [K] | Hanya adegan besar, **maks 12, masing-masing 6–10 dtk (Ridho 16 Des)** [S L18, R]. Kamera zoom ke pin dulu, still tumbuh dari pin (±0,8 dtk), kembali ke pin, lalu peta [R, V HistoryMarche]; rel + subtitle tetap terlihat. Tirai babak terpisah, maks 4, 4,0 dtk, mosaik dua lapis [S, R]. **Ridho 16 Des:** fullscreen jeda fase (batas rentang tahun) dihitung terpisah, tanpa batas jumlah, posisinya dari shot plan (§3.3, §25.3) |
+| Fullscreen [K] | **[DIGANTIKAN aturan selingan 2026-12-18/21: fullscreen interlude 3–4 dtk di dalam shot pada perpindahan antarblok atau shot ≥12 dtk tanpa perpindahan pasukan/lokasi; episode 2+ sebagian shot war beraksi cerita sesudah kontak maks 3 dtk (vonis Skipper 2026-12-21). Aturan lama berikut tidak berlaku:]** Hanya adegan besar, **maks 12, masing-masing 6–10 dtk (Ridho 16 Des)** [S L18, R]. Kamera zoom ke pin dulu, still tumbuh dari pin (±0,8 dtk), kembali ke pin, lalu peta [R, V HistoryMarche]; rel + subtitle tetap terlihat. Tirai babak terpisah, maks 4, 4,0 dtk, mosaik dua lapis [S, R]. **Ridho 16 Des:** fullscreen jeda fase (batas rentang tahun) dihitung terpisah, tanpa batas jumlah, posisinya dari shot plan (§3.3, §25.3) |
 | Perubahan per shot [R] | **Setiap shot peta punya satu perubahan yang bisa disebut** (pin baru, panah tumbuh, warna merambat, label pindah, X). Denyut pin dan drift kamera tidak dihitung |
 | Kartu nama tokoh [S L22] | 3 dtk pada kemunculan pertama: nama + peran + satu benda, tanpa wajah. Pilot 8 tokoh; Blok 1 hanya Innocent (segel kepausan) dan Dandolo (haluan galai) |
 
@@ -90,7 +92,7 @@ Urutan masuk panel yang terikat kota [V HistoryMarche]: kamera mendarat di kota 
 
 Mode tampilan mengikuti L14 [S]: `event.mode = panel` untuk jendela utama, `kolase` untuk sub-event; target ±9 panel penuh per episode, sisanya kolase [R, MEMORY]. Panel biasa 7–9 dtk [S L18]; satu beat panel ditahan ±10–30 dtk termasuk reframe [R]. Kartu fakta angka (bar perbandingan, mis. B1-10/B1-12/B1-13) dihitung panel, bukan still. Panel ≥6 dtk antar-masuk, kecuali shot <6 dtk (pengecualian 6b) [S]. Lukisan Delacroix asli dulu, AI ala Delacroix hanya bila tak ada, berlabel "AI generated" [S].
 
-### 3.3 Fullscreen (maks 12, adegan besar)
+### 3.3 Fullscreen (maks 12, adegan besar) [DIGANTIKAN aturan selingan — lihat banner kepala dokumen]
 
 Fullscreen hanya bila **semua** benar:
 
@@ -502,7 +504,7 @@ Sumber audio yang sudah ada: L1 (−16 LUFS), §3.9/§8 gate loudness (satu gain
 | Perisai | ±46×58 px | ±32×38 px | ✗ | Ikut render v3 (32×38) sampai uji ponsel; naikkan ke 46×58 bila logo tak dikenali | 32 px ≈ 2,9 mm | [R > S] |
 | Cincin kota aktif | 48–64 px (acuan ±58, diam 3–4 dtk) | — | ✓ | 58 px, maksimal 1 aktif per frame | — | [S] |
 | Ikon kota / pin | ikon ≥40 px, pin ≥24 px | — | ✓ | Sama; jarak antartempat <40 px memicu taktis | — | [S] |
-| Panel still | **Diputuskan 15 Des: 830×467 kanonik** [DIGANTIKAN 07:03: 640×360, §22.4] (map-timeline v0.3.47). Masih tertulis lain: v6.5.json kolase 360×302; map-collage-events K1 "830×467 tidak dipakai lagi" | prolog ~~440×249 @(24,357)~~ **560×315 (Ridho 16 Des)** + bar caption | ✓ keputusan, ✗ sisa teks lain | **830×467** (3/4 tinggi area peta). Panel menutupi 74% lebar peta, jadi lokasi aktif harus di sisa jalur 250 px: panel kiri x 24–854 → penanda kamera ±(979,311), bukan (800,311) | Gambar 553 px lebar, jauh di atas batas | [K] |
+| Panel still | **Diputuskan 15 Des: 830×467 kanonik** [DIGANTIKAN 07:03: 640×360, §22.4; DIGANTIKAN lagi: panel dinamis 560×315 posisi per shot menyusut 440×320 hindari subjek keras — 830×467/640×360 bukan kanonik lagi] (map-timeline v0.3.47). Masih tertulis lain: v6.5.json kolase 360×302; map-collage-events K1 "830×467 tidak dipakai lagi" | prolog ~~440×249 @(24,357)~~ **560×315 (Ridho 16 Des)** + bar caption | ✓ keputusan, ✗ sisa teks lain | **830×467** (3/4 tinggi area peta). Panel menutupi 74% lebar peta, jadi lokasi aktif harus di sisa jalur 250 px: panel kiri x 24–854 → penanda kamera ±(979,311), bukan (800,311) | Gambar 553 px lebar, jauh di atas batas | [K] |
 | Legenda | 97 px bawah rel (x1120–1280, y623–720) | kiri bawah peta | ✗ (N1) | **Ridho 16 Des: rail kanan, di bawah daftar timeline**, ≤3 baris, kapital ≥11 px, tampil 4–6 dtk | — | [K Ridho 16 Des] |
 | Judul tirai | 108 px, tahun 38 px | — | ✓ | Sama | Jauh di atas batas | [S v6.5] |
 
@@ -601,7 +603,7 @@ Sumber audio yang sudah ada: L1 (−16 LUFS), §3.9/§8 gate loudness (satu gain
 ## 20. Kalibrasi sesudah skill 4613692 dan uji ulang Ridho (15 Des, 06:12)
 
 Keputusan baru yang dipakai di seluruh file:
-- **Panel still kanonik 830×467.** [DIGANTIKAN 2026-12-15 07:03, keputusan Skipper: 640×360, lihat §22.4]
+- **Panel still kanonik 830×467.** [DIGANTIKAN 2026-12-15 07:03, keputusan Skipper: 640×360, lihat §22.4; DIGANTIKAN lagi: panel dinamis 560×315 posisi per shot menyusut 440×320 hindari subjek keras — 830×467/640×360 bukan kanonik lagi]
 - **Pan dihitung sebagai gerakan.**
 
 Hasil uji Ridho yang dipakai di sini:
@@ -880,7 +882,7 @@ Keyakinan 65%. Uji: render B1-10 dan B1-12 dalam dua versi, lalu Skipper memilih
 
 > **Ridho 16 Des: posisi dan marker tetap (979,311) di bagian ini digantikan §25.2 (slot dinamis); ukuran 560×315 tetap. Prolog: 560×315 (lihat butir terakhir).**
 
-~~**Still: DIKUNCI A, panel 640×360 (keputusan Skipper, dilaporkan Ridho 2026-12-15 07:03).** Menggantikan 830×467.~~ **DIGANTIKAN 2026-12-15 07:28:** still kiri bawah 560×315 (opsi C §23.8), dipakai Ridho di set v7; README v7 menyebutnya keputusan Skipper. Lihat §24.8.
+~~**Still: DIKUNCI A, panel 640×360 (keputusan Skipper, dilaporkan Ridho 2026-12-15 07:03).** Menggantikan 830×467.~~ **DIGANTIKAN 2026-12-15 07:28:** still kiri bawah 560×315 (opsi C §23.8), dipakai Ridho di set v7; README v7 menyebutnya keputusan Skipper. Lihat §24.8. Posisi kiri-bawah itu sendiri DIGANTIKAN panel dinamis 560×315 posisi per shot menyusut 440×320 hindari subjek keras.
 - Posisi: kiri, x 24–664, y 132–492 (tengah vertikal area peta, pusat y 312).
 - Area tertutup: gambar 33,0% area peta (gate gambar ≤33,5%, kotak luar ≤38%).
 - Marker tetap (979,311); rentang marker dan tag sah x 724–1104 (≥60 px dari tepi kanan panel 664).
@@ -1097,7 +1099,7 @@ Lapisan 1–5 diekspor terpisah sebagai `base_only` per shot, untuk gate. Dilara
 ### 24.12 Keputusan set v12 (commit 0ab11fb, 2026-12-15, pesan Ridho 08:12)
 - **World = aset v4 terkunci**, dipakai apa adanya (hanya diskalakan), tanpa wash ulang atau overlay.
 - **Peta dasar region/taktis/perang = DEM Terrarium saja.** Ini menggantikan "DEM sama = Copernicus GLO-30" di §24.7 dan §24.9; GLO-30 tidak dipakai lagi. Batas zoom minimum §24.10 tetap berlaku untuk Terrarium: region ≥z8, taktis ≥z9, perang ≥z12.
-- **Styling terkunci:** region = render Blok 1 v3; taktis = frame Seine lembut wash v4; perang = frame Gaillard lembut wash v4 (dibaca sebagai keputusan Skipper).
+- **Styling terkunci [DIGANTIKAN: region+tactical = `review-image/map-regen-1204-v17/`, war = `review-image/map-regen-1204-v18-hybrid/`; set lama berikut BUKAN terkunci]:** region = render Blok 1 v3; taktis = frame Seine lembut wash v4; perang = frame Gaillard lembut wash v4 (dibaca sebagai keputusan Skipper).
 - **Angka yang masih gagal di perang Gaillard v12 (dicatat, tidak mengubah kunci):** relief median 31,2 (gate 18–22); bayangan gelap 14,2%; 36 blok biru dalam 3 grid dan 0 blok merah (aturan L33: 3–8 blok per pihak); label NORMANDY terpotong di tepi kiri ("A N D Y").
 - **Pertentangan yang perlu keputusan Skipper:** acuan taktis Seine mengarsir vasal (Flanders, Vermandois, Champagne) dan HRE, sedangkan §0 [K] dan v0.3.45 menetapkan arsir hanya untuk tanah sengketa dan vasal tanpa arsir. Di v12, Normandia (sengketa) justru tidak diarsir.
 
@@ -1156,7 +1158,7 @@ Kompas dipakai di semua level (§24.5). Sumber untuk level dunia tidak berubah.
 - Urutan: kamera di center sebagai posisi transisi → still muncul → peta digeser menjauh dari still (geser ≤10% lebar layar/dtk, sine in-out); still masuk saat geser sudah separuh jalan. Satu slot per shot, tidak berpindah selama still tampil.
 - Gate: tumpang tindih still dengan area aksi = 0 px; slot tercatat per shot (`engine_report.json`).
 
-### 25.3 Fullscreen
+### 25.3 Fullscreen [DIGANTIKAN aturan selingan 2026-12-18/21 — lihat banner kepala dokumen]
 - 6–10 dtk per adegan (menggantikan 8–16 di semua tempat; still tetap 8–16).
 - Dua jenis: **kejadian besar** (kuota 12/episode, ≤1/blok, 0 di prolog, tidak di blok berurutan) dan **jeda fase** (batas rentang tahun, posisi dari shot plan, dihitung terpisah, tanpa batas jumlah). Tirai babak (maks 4 × 4 dtk) tetap item ketiga yang terpisah.
 - Gate QA menghitung ketiganya terpisah.
