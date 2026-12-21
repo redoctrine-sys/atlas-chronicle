@@ -52,16 +52,18 @@ def _fix_shot(s):
         # pin ditempel ke koordinat kastil kota, digambar cincin peristiwa + label di bawahnya.
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mapstyle'))
-        from mapstyle.label_hierarki import peristiwa_kota_penting as _pkp
+        from mapstyle.label_hierarki import peristiwa_kota_penting as _pkp, event_kota_label as _ekl, EVENT_KOTA_PENTING as _EKP
         _cp = CFG.get('style', {}).get('city_priority', {})
         _penting = _cp.get('penting', _cp.get('rank', []))
-        _pins = []; _pin_kota = set()
+        _pins = []; _pin_kota = set(); _pin_kota_info = {}
         for n, lo, la, c, sd in s['pins']:
             _hit = _pkp(n, lo, la, CFG.get('style', {}).get('cities', []), _penting)
             if _hit:
                 lo, la = _hit['lon'], _hit['lat']; _pin_kota.add(n)
+                if CFG.get('style', {}).get('label_event_kota') == _EKP:
+                    _pin_kota_info[n] = _ekl(n, _hit, c)   # nomor 3 TERKUNCI 20:20: satu label nama kota warna event + tahun kecil sejajar
             _pins.append((n, lo, la, c, sd))
-        s['pins'] = _pins; s['pin_kota'] = _pin_kota
+        s['pins'] = _pins; s['pin_kota'] = _pin_kota; s['pin_kota_info'] = _pin_kota_info
     if 'shields' in s: s['shields'] = [(n, lo, la, (tuple(c[0]), tuple(c[1])), e) for n, lo, la, c, e in s['shields']]
     if s.get('shields'):   # rule 25.16: a shield belongs to the pin of the same name -> sits on the pin's coordinates, shifted up SHIELD_DY px, no caption
         import unicodedata as _ud
@@ -159,6 +161,15 @@ def _event_skala(s):
 def _peristiwa_box(x,y,nama,sk=1.0,ev=1.0):
     from mapstyle.label_hierarki import label_peristiwa_box
     return label_peristiwa_box(x,y+27*sk*ev,nama,map_font(20*sk*(0.7+0.3*ev),True))   # label langsung di bawah titik peristiwa (opsi C iterasi2), region 0,75x, event nomor 3 1,80x (font ikut 1,24x seperti panel uji)
+def _event_kota_map(s):
+    # {nama kota penting lower: {kota,tahun,warna}} untuk renderer region/tactical nomor 3 20:20
+    return {str(v.get('kota','')).lower(): v for v in (s.get('pin_kota_info') or {}).values() if v and v.get('kota')}
+def _event_kota_box(x,y,info,sk=1.0):
+    # keep-out label tunggal nama kota penting + tahun kecil di kanan kastil (perkiraan kotak nama kota region/tactical)
+    from mapstyle.label_hierarki import label_peristiwa_box
+    _teks = str(info.get('kota','')) + ((' ' + str(info.get('tahun'))) if info.get('tahun') else '')
+    _b = label_peristiwa_box(x + 95*sk, y, _teks, map_font(24*sk,True))
+    return (x - 34*sk, min(y - 34*sk, _b[1]), _b[2], max(y + 34*sk, _b[3]))
 def _pasukan_font_skala(s):
     # Font opsi C TERKUNCI (Skipper 2026-12-21 19:16 nama pasukan
     # lebih besar sedikit; 19:19 "Opsi C"): nama pasukan/rute
@@ -689,6 +700,8 @@ def _cache_extra():   # engine.py (land mask / sea fix), terrain layer module + 
         b_+=b'KOTA2'+open(os.path.join(_d,'mapstyle','kota_region.py'),'rb').read()+open(os.path.join(_d,'data','kota-kecil-region.json'),'rb').read()+json.dumps(CFG['style']['kota_tambah'],sort_keys=True,default=str).encode()
     if CFG.get('style',{}).get('tactical_dari_region'):   # tactical = region map zoom lebih dekat (Skipper 20:02): konfigurasi masuk hash
         b_+=b'TACTREG1'+json.dumps(CFG['style']['tactical_dari_region'],sort_keys=True,default=str).encode()
+    if CFG.get('style',{}).get('label_event_kota'):   # event kota penting nomor 3 TERKUNCI 20:20: konfigurasi masuk hash, cache label dobel lama tidak dipakai
+        b_+=b'EVENTKOTA3'+json.dumps(CFG['style']['label_event_kota'],sort_keys=True,default=str).encode()
     return b_
 def _cache_key(si):   # palette/short/deny-box in key: config colour/label edits must invalidate cached maps (G4/G7)
     src = open(os.path.join(BASE, IN['regional_module'] if IN.get('regional_module') else 'peta/regional/render_peta_regional_uji90.py'), 'rb').read() if True else b''
@@ -742,7 +755,10 @@ for si,s in enumerate(SHOTS):
         for _n_,_lo_,_la_,_c_,_sd_ in s.get('pins',[]):   # event tag zone: tag width from name, on its side + 36 px the other side; baked labels keep out
             _px,_py=fr.p1(_lo_,_la_); _tw=(len(_n_)*10+48)*_fx
             if _label_hierarki_on():   # peristiwa opsi C: zona titik + label langsung di bawahnya, baked label menjauh
-                _ev=_event_skala(s); _pb=_peristiwa_box(_px,_py,_n_,_label_skala(s),_ev); _avoid.append((min(_px-18*_ev*_fx,_pb[0]*_fx)*_kz,(_py-18*_ev*_fx)*_kz,max(_px+18*_ev*_fx,_pb[2]*_fx)*_kz,(_pb[3]*_fx)*_kz)); continue   # zona event mengikuti logo 1,80x nomor 3
+                _ev=_event_skala(s)
+                if _n_ in (s.get('pin_kota_info') or {}):   # nomor 3 20:20: zona cincin kastil + label tunggal nama kota/tahun, bukan label kedua di bawah
+                    _pb=_event_kota_box(_px,_py,s['pin_kota_info'][_n_],_label_skala(s)); _avoid.append((_pb[0]*_fx*_kz,_pb[1]*_fx*_kz,_pb[2]*_fx*_kz,_pb[3]*_fx*_kz)); continue
+                _pb=_peristiwa_box(_px,_py,_n_,_label_skala(s),_ev); _avoid.append((min(_px-18*_ev*_fx,_pb[0]*_fx)*_kz,(_py-18*_ev*_fx)*_kz,max(_px+18*_ev*_fx,_pb[2]*_fx)*_kz,(_pb[3]*_fx)*_kz)); continue   # zona event mengikuti logo 1,80x nomor 3
             _x0,_x1=(_px-36*_fx,_px+_tw) if _sd_=='r' else (_px-_tw,_px+36*_fx)
             _avoid.append((_x0*_kz,(_py-34*_fx)*_kz,_x1*_kz,(_py+30*_fx)*_kz))
         for _n_,_lo_,_la_,_c_,_e_ in s.get('shields',[]):   # shield + its caption
@@ -798,10 +814,11 @@ for si,s in enumerate(SHOTS):
                 if not RV.CITY_RANK: RV.CITY_RANK[:]=list(dict.fromkeys(RV.CITY_PENTING+RV.CITY_LITE+RV.CITY_TAMBAHAN))
                 else: RV.CITY_RANK[:]=list(dict.fromkeys(RV.CITY_RANK+RV.CITY_TAMBAHAN))
                 _kota+=_extra   # data resmi per region nomor 2; kota penting/cerita tetap di depan, tambahan mengalah ke label negara di region_v17
+            _event_kota_nama={str(_v_.get('kota','')).lower() for _v_ in (s.get('pin_kota_info') or {}).values()}
             for nama,lon,lat in _kota:
                 if nama.upper() in {str(_p_).upper() for _p_ in _pins}: continue
                 _cx,_cy=_v.proj(lon,lat)   # city under a tag/shield zone: not drawn (rule 25.13 priority)
-                if any(not (_cx+90*_fx*_kz<_a[0] or _a[2]<_cx-8*_kz or _cy+14*_kz<_a[1] or _a[3]<_cy-14*_kz) for _a in _avoid): continue
+                if nama.lower() not in _event_kota_nama and any(not (_cx+90*_fx*_kz<_a[0] or _a[2]<_cx-8*_kz or _cy+14*_kz<_a[1] or _a[3]<_cy-14*_kz) for _a in _avoid): continue   # kota penting event nomor 3 tetap digambar: namanya label event tunggal
                 pt=_Pt(lon,lat); own=[w for w in wash if w['geom'].contains(pt)]; own=min(own,key=lambda w:w['geom'].area) if own else None
                 key=(own['lord'] if own else '').lower()
                 _ch=next((c for k,c in CHARGES.items() if k in key),None) or CFG.get('style',{}).get('shield',{}).get('fallback_charge'); SHIELD_BLANK.setdefault(globals().get('CUR',{}).get('si'),[]).extend([nama] if _ch is None else []); out.append((nama,lon,lat,_ch)); col[nama]=own['color'] if own else (150,130,100)
@@ -830,15 +847,16 @@ for si,s in enumerate(SHOTS):
                 RR['terrain_fn']=_terrain_fn
         elif shot_level(s)=='tactical' and _label_hierarki_on() and CFG.get('style',{}).get('tactical_dari_region'):   # tactical ep2+ = region map zoom lebih dekat (Skipper 20:02), paket visual region sama, label wilayah dikurangi maks 2, gunung muncul di landscape tactical
             from mapstyle.kit import gradasi_cfg as _gradasi_cfg
-            RR=RV.render_region(_v,clio_dicts_for(shot_year(si),shot_year_dec(si)),_act,TERR_SEEDS+[(28.0,40.75)],[],[],{},strait=None,grey=_grey,auto_labels=_auto,city_fn=_cityfn,avoid=_avoid,inside=_inside,gradasi=_gradasi_cfg(CFG.get('style',{}).get('border_gradasi')),label_hierarki=True,label_laut=s.get('label_laut',()),label_sungai=s.get('label_sungai',()),base_feel=_base_feel_cfg(),maks_label_wilayah=2,level_sungai='tactical')
+            RR=RV.render_region(_v,clio_dicts_for(shot_year(si),shot_year_dec(si)),_act,TERR_SEEDS+[(28.0,40.75)],[],[],{},strait=None,grey=_grey,auto_labels=_auto,city_fn=_cityfn,avoid=_avoid,inside=_inside,gradasi=_gradasi_cfg(CFG.get('style',{}).get('border_gradasi')),label_hierarki=True,label_laut=s.get('label_laut',()),label_sungai=s.get('label_sungai',()),base_feel=_base_feel_cfg(),maks_label_wilayah=2,level_sungai='tactical',event_kota=_event_kota_map(s))
         elif shot_level(s)=='tactical':   # locked v17 tactical mockup (build_tactical16.py as a function): beige DEM base, trees, rivers, straight halo labels, dot/star cities
             import mapstyle.tactical_v17 as TV
-            _cits=[(n_,lo_,la_,'star' if (n_ in RV.CITY_PENTING if _label_hierarki_on() else n_=='Paris') else 'dot') for n_,lo_,la_ in CITIES if n_ not in _pins and not any(not (_v.proj(lo_,la_)[0]+90*_fx*_kz<_a[0] or _a[2]<_v.proj(lo_,la_)[0]-8*_kz or _v.proj(lo_,la_)[1]+14*_kz<_a[1] or _a[3]<_v.proj(lo_,la_)[1]-14*_kz) for _a in _avoid)]
+            _event_kota_nama={str(_v_.get('kota','')).lower() for _v_ in (s.get('pin_kota_info') or {}).values()}
+            _cits=[(n_,lo_,la_,'star' if (n_ in RV.CITY_PENTING if _label_hierarki_on() else n_=='Paris') else 'dot') for n_,lo_,la_ in CITIES if n_ not in _pins and (n_.lower() in _event_kota_nama or not any(not (_v.proj(lo_,la_)[0]+90*_fx*_kz<_a[0] or _a[2]<_v.proj(lo_,la_)[0]-8*_kz or _v.proj(lo_,la_)[1]+14*_kz<_a[1] or _a[3]<_v.proj(lo_,la_)[1]-14*_kz) for _a in _avoid))]
             from mapstyle.kit import gradasi_cfg as _gradasi_cfg
-            RR=TV.render_tactical(_v,clio_dicts_for(shot_year(si),shot_year_dec(si)),_act,auto_labels=_auto,cities=_cits,grey=_grey,seeds=TERR_SEEDS,avoid=_avoid,inside=_inside,trees_on=False,gradasi=_gradasi_cfg(CFG.get('style',{}).get('border_gradasi')),label_hierarki=_label_hierarki_on(),label_laut=s.get('label_laut',()),sungai_cerita=s.get('sungai_cerita',()))   # Skipper 2026-12-19: tactical TANPA pohon; gradasi + hierarki label ep2+ dari konfigurasi gaya, tanpa itu jalur ep1
+            RR=TV.render_tactical(_v,clio_dicts_for(shot_year(si),shot_year_dec(si)),_act,auto_labels=_auto,cities=_cits,grey=_grey,seeds=TERR_SEEDS,avoid=_avoid,inside=_inside,trees_on=False,gradasi=_gradasi_cfg(CFG.get('style',{}).get('border_gradasi')),label_hierarki=_label_hierarki_on(),label_laut=s.get('label_laut',()),sungai_cerita=s.get('sungai_cerita',()),event_kota=_event_kota_map(s))   # Skipper 2026-12-19: tactical TANPA pohon; gradasi + hierarki label ep2+ dari konfigurasi gaya, tanpa itu jalur ep1
         else:
             from mapstyle.kit import gradasi_cfg as _gradasi_cfg
-            RR=RV.render_region(_v,clio_dicts_for(shot_year(si),shot_year_dec(si)),_act,TERR_SEEDS+[(28.0,40.75)],[],[],{},strait=(RV.STRAIT_1204 if shot_level(s)=='region' else None),grey=_grey,auto_labels=_auto,city_fn=_cityfn,avoid=_avoid,inside=_inside,gradasi=_gradasi_cfg(CFG.get('style',{}).get('border_gradasi')),label_hierarki=_label_hierarki_on(),label_laut=s.get('label_laut',()),label_sungai=s.get('label_sungai',()),base_feel=_base_feel_cfg())   # gradasi + hierarki label + base feel L2 ep2+ terkunci dari konfigurasi gaya; war/world tidak lewat sini
+            RR=RV.render_region(_v,clio_dicts_for(shot_year(si),shot_year_dec(si)),_act,TERR_SEEDS+[(28.0,40.75)],[],[],{},strait=(RV.STRAIT_1204 if shot_level(s)=='region' else None),grey=_grey,auto_labels=_auto,city_fn=_cityfn,avoid=_avoid,inside=_inside,gradasi=_gradasi_cfg(CFG.get('style',{}).get('border_gradasi')),label_hierarki=_label_hierarki_on(),label_laut=s.get('label_laut',()),label_sungai=s.get('label_sungai',()),base_feel=_base_feel_cfg(),event_kota=_event_kota_map(s))   # gradasi + hierarki label + base feel L2 ep2+ terkunci dari konfigurasi gaya; war/world tidak lewat sini
         _lsc=CFG.get('style',{}).get('landscape')
         if _lsc and not (isinstance(_lsc,dict) and _lsc.get('off')) and not s.get('no_landscape'):   # Skipper 2026-12-18: landscape on every map level, separate layer, default OFF (style.landscape)
             _prev_fn=RR.get('terrain_fn')
@@ -1295,6 +1313,8 @@ def event_boxes(si, war=True, lt=None, tagged=False):
         _rk = 30 if nama in s_.get('pin_kota', ()) else r   # cincin peristiwa mengelilingi kastil kota penting, bukan titik kedua
         boxes.append(('pin',(x - _rk, y - _rk, x + _rk, y + _rk)))
         if _label_hierarki_on():   # peristiwa opsi C: label langsung di titik = subjek keras keep-out panel still
+            if nama in (s_.get('pin_kota_info') or {}):
+                boxes.append(('label_peristiwa',_event_kota_box(x,y,s_['pin_kota_info'][nama],_label_skala(s_)))); continue   # nomor 3: keep-out label tunggal nama kota + tahun
             boxes.append(('label_peristiwa',_peristiwa_box(x,y,nama,_label_skala(s_),_event_skala(s_)))); continue
         lab = label(nama, col)
         lx = int(x + r + 12) if side == 'r' else int(x - r - 12 - lab.width)
@@ -1703,12 +1723,17 @@ for i in _times:
             if not (-60<x<MW+60 and -40<y<MH+40): continue
             x=min(max(x,18),MW-18); y=min(max(y,18),MH-18)   # clamp ring+dot inside the frame (tag clamp below follows this centre)
             u=ease_in(lt,0,FADE_TAG); r=(11+5*math.sin(min(lt*2.6,math.pi)) if lt<1.4 else 11)*(0.7+0.3*u)
-            d.ellipse([x-r,y-r,x+r,y+r],outline=(255,240,200,int(255*u)),width=3)
-            d.ellipse([x-5,y-5,x+5,y+5],fill=col+(int(255*u),),outline=CREAM+(int(255*u),),width=2)
+            if nama not in s.get('pin_kota', ()):   # kota penting event: kastil + cincin saja, tanpa titik di tengah kastil
+                d.ellipse([x-r,y-r,x+r,y+r],outline=(255,240,200,int(255*u)),width=3)
+                d.ellipse([x-5,y-5,x+5,y+5],fill=col+(int(255*u),),outline=CREAM+(int(255*u),),width=2)
             if _label_hierarki_on():   # peristiwa opsi C: label langsung di titik, keep-out keras; tag sobek pensiun ep2+
                 from mapstyle.label_hierarki import draw_label_peristiwa
-                _sk=_label_skala(s); _ev=_event_skala(s); _pb=_peristiwa_box(x,y,nama,_sk,_ev)
-                if u>0: draw_label_peristiwa(frame,x,y+27*_sk*_ev,nama,map_font(20*_sk*(0.7+0.3*_ev),True),col,alpha=int(255*u)); d=ImageDraw.Draw(frame,'RGBA')   # peristiwa region 0,75x event 1,80x nomor 3, tactical/war 1,0x; label ditempel di bawah kastil bila kota sama
+                _sk=_label_skala(s); _ev=_event_skala(s)
+                if nama in (s.get('pin_kota_info') or {}):
+                    _pb=_event_kota_box(x,y,s['pin_kota_info'][nama],_sk)   # nomor 3 TERKUNCI 20:20: TIDAK label kedua; nama kota penting di names layer berubah warna event + tahun kecil sejajar
+                else:
+                    _pb=_peristiwa_box(x,y,nama,_sk,_ev)
+                    if u>0: draw_label_peristiwa(frame,x,y+27*_sk*_ev,nama,map_font(20*_sk*(0.7+0.3*_ev),True),col,alpha=int(255*u)); d=ImageDraw.Draw(frame,'RGBA')   # peristiwa region 0,75x event 1,80x nomor 3, tactical/war 1,0x
                 if nama in s.get('pin_kota', ()):   # cincin peristiwa mengelilingi kastil, TANPA titik kedua (Baghdad 20:11)
                     _rk=24*_sk*_ev; d.ellipse([x-_rk,y-_rk,x+_rk,y+_rk],outline=col+(int(255*u),),width=3)
                     d.ellipse([x-_rk-4,y-_rk-4,x+_rk+4,y+_rk+4],outline=(255,240,200,int(160*u)),width=2)

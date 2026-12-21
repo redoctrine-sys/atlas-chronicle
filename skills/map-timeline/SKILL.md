@@ -1118,11 +1118,27 @@ Yang terkunci, satu paket:
    panel still dilarang menutupnya — menjawab takut Skipper
    18:04 secara aturan, bukan keberuntungan posisi. **Tag
    sobek pensiun episode 2+** (pin, label rute); world tidak
-   diubah dan tetap tag lamanya.
+   diubah dan tetap tag lamanya. **Event di kota penting
+   nomor 3 TERKUNCI (Skipper 2026-12-21 20:19 label kota
+   event dan kota penting menumpuk di Baghdad, usulan warna
+   font kota penting berubah jangan double; 20:20 "No 3"):**
+   nama kota penting berubah **warna font event + tahun
+   kecil sejajar**, **satu label saja**, cincin peristiwa
+   tetap mengelilingi kastil, **tidak ada label event kedua**
+   dan tidak ada titik di tengah kastil. Konfigurasi
+   `style.label_event_kota: "font-event-tahun-kecil"`
+   (template Baghdad + 24 config blok); tahun diambil dari
+   nama pin event (mis. "Baghdad 1258" -> nama "Baghdad"
+   warna event + "1258" kecil sejajar). Label dobel
+   "Baghdad" hitam + "Baghdad 1258" merah di bawahnya basi/
+   digantikan, jangan tampilkan sebagai terkunci. Acuan
+   `~/workspace/your_files/contact-sheet-event-kota-penting-20261221.png`
+   panel 3.
 
 Engine: konfigurasi gaya episode
-`style.label_hierarki: "terkunci-ep2"` (template ep2 1258 +
-24 config blok menyala), glyph dan helper di
+`style.label_hierarki: "terkunci-ep2"` +
+`style.label_event_kota: "font-event-tahun-kecil"` (template
+ep2 1258 + 24 config blok menyala), glyph dan helper di
 `mapstyle/label_hierarki.py` digambar di sumbernya di lapisan
 label `region_v17`/`tactical_v17`/`war_v18` dan pin
 `block_engine.py` (bukan inpaint frame); tanpa konfigurasi

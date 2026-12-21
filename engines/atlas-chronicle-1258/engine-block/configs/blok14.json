@@ -21,6 +21,7 @@
   "cities": [],
   "pasukan": "banner-shield",
   "label_hierarki": "terkunci-ep2",
+  "label_event_kota": "font-event-tahun-kecil",
   "landscape": {
    "on": true,
    "glyphs": "sketch",

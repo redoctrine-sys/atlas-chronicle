@@ -61,6 +61,10 @@ diubah. Digambar di sumbernya di lapisan label engine, bukan inpaint.
    cincin peristiwa mengelilingi kastil pada koordinat kota dan
    label ditempel di bawahnya; gate preflight memperingatkan
    titik peristiwa bernama kota penting >5 km dari kotanya.
+   Nomor 3 TERKUNCI Skipper 2026-12-21 20:19-20:20: label
+   kota penting dan event tidak dobel/menumpuk; nama kota
+   penting berubah warna font event + tahun kecil sejajar,
+   satu label, cincin peristiwa tetap mengelilingi kastil.
 """
 import json, math, os
 
@@ -74,6 +78,7 @@ GOLD = (201, 162, 39)
 SEA = (96, 124, 140)         # label laut renggang miring pucat (tactical/war)
 SEA_REGION_JELAS = (70, 105, 125)  # nama laut region diperjelas opsi B TERKUNCI 19:31
 RIVER = (70, 110, 140)       # label sungai italic biru
+EVENT_KOTA_PENTING = 'font-event-tahun-kecil'  # nomor 3 TERKUNCI 20:20: nama kota penting warna event + tahun kecil sejajar, satu label
 
 # Skala elemen label/ikon per level (vonis Skipper 2026-12-21 18:18
 # "Region map dulu. War map nanti. Region map opsi A"): region opsi
@@ -390,6 +395,25 @@ def draw_label_peristiwa(layer, cx, cy, text, fnt, col, alpha=255):
     lay = _tracked_layer(text, fnt, 0, tuple(col[:3]) + (alpha,),
                          halo_alpha=int(220 * alpha / 255))
     return _put(layer, lay, cx, cy)
+
+
+def tahun_event(nama):
+    """Tahun kecil sejajar nama kota penting dari nama pin event.
+
+    Contoh "Baghdad 1258" -> "1258". Tahun terakhir 3-4 digit
+    dipakai; tanpa tahun, label kota tetap satu tanpa tahun.
+    """
+    import re as _re
+    m = _re.findall(r'(?<!\d)(\d{3,4})(?!\d)', str(nama))
+    return m[-1] if m else ''
+
+
+def event_kota_label(nama, hit, warna):
+    """Info label tunggal event di kota penting nomor 3."""
+    if not hit:
+        return None
+    return dict(kota=hit['kota'], tahun=tahun_event(nama),
+                warna=tuple(warna[:3]))
 
 
 def jarak_km(lon1, lat1, lon2, lat2):

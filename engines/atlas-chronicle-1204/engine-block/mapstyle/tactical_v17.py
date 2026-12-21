@@ -19,7 +19,7 @@ def _calib():
         CALIB = json.load(open(os.path.join(HERE, 'calib.json')))['tactical']
     return CALIB
 
-def render_tactical(v, clio, active, labels=(), cities=(), grey=(), auto_labels=(), city_col=None, hatch_geom=None, rivers_on=True, trees_on=True, seeds=None, avoid=(), inside=None, tidy=True, gradasi=None, label_hierarki=False, label_laut=(), sungai_cerita=()):   # label_hierarki ep2+ terkunci (Skipper 2026-12-21 18:04-18:11); sungai_cerita = nama sungai cerita dari data-shot
+def render_tactical(v, clio, active, labels=(), cities=(), grey=(), auto_labels=(), city_col=None, hatch_geom=None, rivers_on=True, trees_on=True, seeds=None, avoid=(), inside=None, tidy=True, gradasi=None, label_hierarki=False, label_laut=(), sungai_cerita=(), event_kota=None):   # label_hierarki ep2+ terkunci (Skipper 2026-12-21 18:04-18:11); sungai_cerita = nama sungai cerita dari data-shot
     """labels: [(text, lon, lat, size, track)] fixed; auto_labels: [(text, geom, two_line)] placed by pole of inaccessibility (info.label_fit);
     cities: [(name, lon, lat, kind)] kind 'star' (capital) / 'dot'; hatch_geom: disputed land (shapely) drawn with the mockup hatch."""
     CAL = _calib()
@@ -61,6 +61,8 @@ def render_tactical(v, clio, active, labels=(), cities=(), grey=(), auto_labels=
         if r_: x_, y_, sz_, ln_ = r_; items.append((ln_, x_, y_, sz_, max(2, round(sz_ * 0.27))))
     fc = font(15 * S, bold=True)
     fc_penting = font(19 * S, bold=True); fc_biasa = font(13 * S, italic=True)   # hierarki ep2+: serif besar kota penting, italic kecil kota cerita
+    fc_event_tahun = font(19 * 0.62 * S, bold=True)   # tahun kecil sejajar nama kota penting event nomor 3 TERKUNCI 20:20
+    _event_kota = {str(k).lower(): v for k, v in (event_kota or {}).items()} if label_hierarki else {}
     if label_hierarki: items = items[:2]   # wilayah A dikurangi di tactical: maks 2 label wilayah
     keep = np.zeros((H, W), np.uint8); boxes = {}
     def kb(name, b, m=4 * S):
@@ -80,6 +82,8 @@ def render_tactical(v, clio, active, labels=(), cities=(), grey=(), auto_labels=
         x, y = P(lo, la)
         if not (_vis[0] + 10 * S < x < _vis[2] - 10 * S and _vis[1] + 10 * S < y < _vis[3] - 10 * S): continue
         tw = text_w(fc_penting if (label_hierarki and kind == 'star') else (fc_biasa if label_hierarki else fc), n)
+        _evk = _event_kota.get(n.lower()) if (label_hierarki and kind == 'star') else None
+        if _evk and _evk.get('tahun'): tw += 6 * S + text_w(fc_event_tahun, _evk['tahun'])   # satu label nama kota + tahun kecil sejajar (nomor 3 20:20)
         _hit = lambda bb: any(not (bb[2] + 4 * S <= q[0] or q[2] + 4 * S <= bb[0] or bb[3] + 3 * S <= q[1] or q[3] + 3 * S <= bb[1]) for q in [p[1] for p in placed] + list(avoid) + [g[4] for g in city_geo])
         _in = lambda bb: bb[0] >= _vis[0] + 4 * S and bb[1] >= _vis[1] + 4 * S and bb[2] <= _vis[2] - 4 * S and bb[3] <= _vis[3] - 4 * S
         # a city name is MOVED, never deleted for a collision (review v3 N2: PARIS/ROUEN B7-17..19):
@@ -157,7 +161,18 @@ def render_tactical(v, clio, active, labels=(), cities=(), grey=(), auto_labels=
         elif kind == 'site': d.ellipse([x - F(9), y - F(9), x + F(9), y + F(9)], fill=MAROON, outline=(255, 255, 255, 255), width=2 * S); d.ellipse([x - F(3), y - F(3), x + F(3), y + F(3)], fill=(255, 255, 255, 255))
         else: d.ellipse([x - F(5), y - F(5), x + F(5), y + F(5)], fill=INK + (255,), outline=PAPERC + (255,), width=S)
         if b[2] > b[0]:   # anchor by where the name ended up: right/left of the dot, or centred above/below it
-            if b[0] > x: d.text((b[0], (b[1] + b[3]) / 2), n, font=_fc, fill=INK, anchor='lm', stroke_width=2 * S, stroke_fill=PAPERC + (235,))
+            _evk = _event_kota.get(n.lower()) if (label_hierarki and kind == 'star') else None
+            if _evk:   # nomor 3 TERKUNCI 20:20: nama kota penting warna font event + tahun kecil sejajar, SATU label
+                _col_ev = tuple(_evk.get('warna', (168, 52, 38))) + (255,)
+                _nw = text_w(_fc, n); _tw_ev = _nw + ((6 * S + text_w(fc_event_tahun, _evk['tahun'])) if _evk.get('tahun') else 0)
+                if b[0] > x: _tx0 = b[0]
+                elif b[2] < x: _tx0 = b[2] - _tw_ev
+                else: _tx0 = (b[0] + b[2]) / 2 - _tw_ev / 2
+                _ty = (b[1] + b[3]) / 2
+                d.text((_tx0, _ty), n, font=_fc, fill=_col_ev, anchor='lm', stroke_width=2 * S, stroke_fill=PAPERC + (235,))
+                if _evk.get('tahun'):
+                    d.text((_tx0 + _nw + 6 * S, _ty), _evk['tahun'], font=fc_event_tahun, fill=_col_ev, anchor='lm', stroke_width=2 * S, stroke_fill=PAPERC + (235,))
+            elif b[0] > x: d.text((b[0], (b[1] + b[3]) / 2), n, font=_fc, fill=INK, anchor='lm', stroke_width=2 * S, stroke_fill=PAPERC + (235,))
             elif b[2] < x: d.text((b[2], (b[1] + b[3]) / 2), n, font=_fc, fill=INK, anchor='rm', stroke_width=2 * S, stroke_fill=PAPERC + (235,))
             else: d.text(((b[0] + b[2]) / 2, (b[1] + b[3]) / 2), n, font=_fc, fill=INK, anchor='mm', stroke_width=2 * S, stroke_fill=PAPERC + (235,))
     names = shadow_pass(lay, blur=4, off=(3, 4), alpha=55)   # already contains the layer itself

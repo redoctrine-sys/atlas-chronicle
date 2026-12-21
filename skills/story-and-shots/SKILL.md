@@ -810,7 +810,10 @@ ulang still episode 1.
   event 1,80x, kota kecil 2,10x, shield atas nama negara
   naik **dihitung titik tertinggi busur label jarak
   konstan**, **peristiwa kota penting sama cincin kastil
-  tanpa titik kedua + gate warn >5 km**, font negara
+  tanpa titik kedua + gate warn >5 km**, **event kota
+  penting nomor 3 terkunci 20:20: nama kota warna font
+  event + tahun kecil sejajar, satu label, tidak double**,
+  font negara
   1,40x, font kota besar 1,67x/kota
   kecil 1,65x/pasukan 1,30x/laut 1,25x/sungai 1,25x,
   tambah kota kepadatan nomor 2, sungai utuh >=120 km
@@ -823,7 +826,8 @@ ulang still episode 1.
   (fill +0,06, banner 0,65x final, shield castle, laut
   parchment/cream, sungai ambang derajat, glyph gunung
   tampil di region + sungai region terang, shield tanpa
-  kompensasi busur, Baghdad dua titik) basi, jangan
+  kompensasi busur, Baghdad dua titik, label dobel
+  Baghdad hitam + Baghdad 1258 merah) basi, jangan
   tampilkan sebagai terkunci. **Tactical = region map zoom
   lebih dekat + gunung muncul + inset keymap** (Skipper
   20:02 WIB, label wilayah maks 2); vonis visual final

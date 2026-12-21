@@ -21,7 +21,7 @@ VIS = [1.0, 1.0]   # visible share of the map canvas (engine: rail on the right,
 VASSAL_DENS = 0.35   # vassal of an event party: same colour family, below the event realm's 0.55   # background (non-event) realms: coloured, clearly below the event realms' 0.55 (Ridho 2026-12-16)
 GAIN = 0.34
 
-def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, strait=None, grey=(), hide_names=(), auto_labels=(), city_fn=None, avoid=(), inside=None, tidy=True, gradasi=None, label_hierarki=False, label_laut=(), label_sungai=(), base_feel=None, maks_label_wilayah=3, level_sungai='region'):   # label_hierarki ep2+ terkunci (Skipper 2026-12-21 18:04-18:11), skala region opsi A 0,75x (18:18); label_laut/label_sungai dari data-shot, tidak dikarang
+def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, strait=None, grey=(), hide_names=(), auto_labels=(), city_fn=None, avoid=(), inside=None, tidy=True, gradasi=None, label_hierarki=False, label_laut=(), label_sungai=(), base_feel=None, maks_label_wilayah=3, level_sungai='region', event_kota=None):   # label_hierarki ep2+ terkunci (Skipper 2026-12-21 18:04-18:11), skala region opsi A 0,75x (18:18); label_laut/label_sungai dari data-shot, tidak dikarang
     """v: mapstyle View. clio: list of dict(name, member, geom). labels: [(text 'A|B', lon, lat, size, track)].
     cities: [(name, lon, lat, charge)]. city_col: {name: rgb}. Returns dict(base=RGBA, names=RGBA, boxes=..., land=bool, wash=..., metrics)."""
     wash = build_washes(v, clio)
@@ -74,6 +74,8 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
     _fb = _skala_font('region', 'kota_besar') if label_hierarki else 1.0   # opsi B terkunci 19:31: kota besar 1,67x (opsi C 1,45x +15%) region saja
     _fk = _skala_font('region', 'kota_kecil') if label_hierarki else 1.0   # kota kecil 1,65x dibesarkan lagi di atas opsi B
     fc_penting = font(19 * _sk * _fb * S, bold=True)   # serif besar kota penting hierarki ep2+, region 0,75x font opsi B 1,67x
+    fc_event_tahun = font(19 * _sk * _fb * 0.62 * S, bold=True)   # tahun kecil sejajar nama kota penting event nomor 3 TERKUNCI 20:20
+    _event_kota = {str(k).lower(): v for k, v in (event_kota or {}).items()} if label_hierarki else {}
     fc_biasa = font(13 * _sk * _fk * S, italic=True)   # italic kecil kota cerita hierarki ep2+, region 0,75x font kota kecil 1,65x
     _penting = {n_.lower() for n_ in CITY_PENTING}; _cerita = {n_.lower() for n_ in CITY_CERITA}; _tambahan = {n_.lower() for n_ in CITY_TAMBAHAN}
     city_kind = {}
@@ -120,7 +122,8 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
             if kind is None: dropped.append((n, 'bukan kota penting/cerita hierarki ep2+')); continue
             city_kind[n] = kind
             if kind == 'penting':   # kastil lingkaran merah di titik kota; shield di atas nama negara, bukan di castle
-                tw = text_w(fc_penting, n)
+                _evk = _event_kota.get(n.lower())
+                tw = text_w(fc_penting, n) + ((6 * _sk * S + text_w(fc_event_tahun, _evk['tahun'])) if _evk and _evk.get('tahun') else 0)   # satu label: nama kota + tahun kecil sejajar, kotak mengikuti (nomor 3 20:20)
                 b_sh = (x - 31 * _sk * S, y - 32 * _sk * S, x + 37 * _sk * S, y + 31 * _sk * S); b_tx = (x + 41 * _sk * S, y - 13 * _sk * _fb * S, x + 43 * _sk * S + tw, y + 13 * _sk * _fb * S)   # kotak mengikuti kastil 1,55x + shield membesar; teks digeser keluar logo
             else:   # titik merah kota cerita
                 tw = text_w(fc_biasa, n)
@@ -321,7 +324,18 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
         else:
             d.ellipse([x - 3 * S, y - 3 * S, x + 3 * S, y + 3 * S], fill=GOLD, outline=(90, 60, 20, 255), width=S)
             if b_sh is not None: sx, sy = (b_sh[0] + b_sh[2]) / 2, (b_sh[1] + b_sh[3]) / 2; shield(d, sx, sy, 13 * S, 17 * S, tuple(int(c * 0.7) for c in city_col[n]), ch)
-        if b_tx[0] > x: d.text((b_tx[0] + 1 * S, (b_tx[1] + b_tx[3]) / 2), n, font=_fc, fill=INK, anchor='lm', stroke_width=3 * S // 2, stroke_fill=PAPERC + (235,))
+        _evk = _event_kota.get(n.lower()) if _kind == 'penting' else None
+        if _evk:   # nomor 3 TERKUNCI 20:20: nama kota penting warna font event + tahun kecil sejajar, SATU label, tidak dobel
+            _col_ev = tuple(_evk.get('warna', RED)) + (255,)
+            _nw = text_w(_fc, n); _tw_ev = _nw + ((6 * _sk * S + text_w(fc_event_tahun, _evk['tahun'])) if _evk.get('tahun') else 0)
+            if b_tx[0] > x: _tx0 = b_tx[0] + 1 * S
+            elif b_tx[2] < x: _tx0 = b_tx[2] - 1 * S - _tw_ev
+            else: _tx0 = (b_tx[0] + b_tx[2]) / 2 - _tw_ev / 2
+            _ty = (b_tx[1] + b_tx[3]) / 2
+            d.text((_tx0, _ty), n, font=_fc, fill=_col_ev, anchor='lm', stroke_width=3 * S // 2, stroke_fill=PAPERC + (235,))
+            if _evk.get('tahun'):
+                d.text((_tx0 + _nw + 6 * _sk * S, _ty), _evk['tahun'], font=fc_event_tahun, fill=_col_ev, anchor='lm', stroke_width=3 * S // 2, stroke_fill=PAPERC + (235,))
+        elif b_tx[0] > x: d.text((b_tx[0] + 1 * S, (b_tx[1] + b_tx[3]) / 2), n, font=_fc, fill=INK, anchor='lm', stroke_width=3 * S // 2, stroke_fill=PAPERC + (235,))
         elif b_tx[2] < x: d.text((b_tx[2] - 1 * S, (b_tx[1] + b_tx[3]) / 2), n, font=_fc, fill=INK, anchor='rm', stroke_width=3 * S // 2, stroke_fill=PAPERC + (235,))
         else: d.text(((b_tx[0] + b_tx[2]) / 2, (b_tx[1] + b_tx[3]) / 2), n, font=_fc, fill=INK, anchor='mm', stroke_width=3 * S // 2, stroke_fill=PAPERC + (235,))   # name moved above/below the dot (N2)
     for n, x, y, bx, cx_, cy_ in leaders:   # leader line (under dot + name), then dot, then the name on its own paper-halo
