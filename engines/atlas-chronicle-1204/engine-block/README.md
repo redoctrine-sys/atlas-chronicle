@@ -18,17 +18,17 @@ One layout, no symlinks: config `still_dir="still-blokNN"` is relative to the **
 copies that folder to `<assets>/still-blokNN/` when assembling the asset tree. Pack stills still
 land in `<assets>/still/`. Before this, a fresh asset tree had no `still-blok20/` and Blok 20
 stopped at once: `B20-20: still_from B20-19 but no still file in still-blok20`.
-Note: skill `atlas-chronicle-engine-muse` lives on branch `muse-engine-skill`, not on
-`engine-war`; copy this layout note into that skill when the branches merge.
+Note: skill pengikatnya `atlas-chronicle-engine` di `skills/` branch aktif
+(skill duplikat `atlas-chronicle-engine-muse` sudah dihapus 2026-12-21).
 
 ## Map style (correction, Ridho 2026-12-16): follow the final v18 map style, not the old Block 1 style
-Reference: `review-image/map-regen-1204-v18-hybrid/` (+ `map-regen-1204-v17/`, `map-regen-1204-v16/` for method/attribution) on branch `claude/map-collage-events`; commits v17 `6371119`, v18-hybrid `42c79e1`.
+Reference: `review-image/map-regen-1204-v18-hybrid/` (+ `map-regen-1204-v17/`; `map-regen-1204-v16/` for method/attribution only), on the active branch since 2026-12-21 (copied from `claude/map-collage-events`; commits v17 `6371119`, v18-hybrid `42c79e1`).
 * **tactical + war**: terrain symbols (trees, hills, mountains, ...) drawn by reusing the SAME symbol modules as v18 (`scripts/sym16.py`, `symbols.py`, `kit.py`, placement from DEM elevation/slope; v18-hybrid = raster base + SVG vector layer for war). No separate/new placement code in the engine.
 * **region**: follow v18 as-is (v17 removed all terrain symbols in region; softer border, wash 0.20/0.55). Decided (Ridho 2026-12-16): region has NO terrain symbols (as v17/v18).
 * **world**: locked v4 asset, no DEM, no symbols.
 * DEM = Terrarium; min tile zoom region z8, tactical z9, war z12 (visual rules 24.10). `SR_50M` only for the legacy `--legacy-compat` equivalence path (old v5 Block 1 renderer).
 * Attribution: Terrarium (Mapzen / AWS Terrain Tiles), Cliopatria, Natural Earth (public domain).
-Status: not implemented in engine-block yet (legacy path = v5 wash/relief). Block 1 frames stay 0 px vs v5 in `--legacy-compat`.
+Status: implemented — landscape sketch layer (`landscape.py`, `landscape_sketch.py`) is locked and installed; tree rule per Skipper 2026-12-19: tactical mountains only (no trees), war trees + mountains, region mountains only. `--legacy-compat` keeps the old v5 path for equivalence checks.
 
 ## Still panel slots (fix `panel_slots`; Ridho 2026-12-16: position may be dynamic, size 560x315, deterministic from config)
 * Default 560x315 (config `panel.w/h`), min 440x248 (`min_w`), shrink step `step_w` 40 px (16:9).
@@ -38,7 +38,13 @@ Status: not implemented in engine-block yet (legacy path = v5 wash/relief). Bloc
 * Legend (`fixes.legend_in_rail`): drawn in the right rail below the timeline entries (history cut to `legend.rail_history_max` 6 while a legend shows), above the active slot; never over a still.
 * Known gap: baked place/polity names of the region map (from the regional renderer) are not in the event boxes, so a still can cover or cut one (e.g. GENOA/ARLES in B1-03/B1-09 sample). Fix planned: export label boxes from the regional renderer and add them as obstacles.
 
-## Decisions (Ridho 2026-12-16)
+## Decisions (Ridho 2026-12-16) — sebagian DIGANTIKAN
+
+> Aturan fullscreen/selingan dan pohon di bawah adalah keadaan 2026-12-16.
+> Yang berlaku sekarang: selingan fullscreen 3–4 dtk (21 antarblok + 16 shot
+> statis ep1; ep2+ boleh di war beraksi maks 3 dtk) dan aturan pohon
+> 2026-12-19 di atas — lihat skill `story-and-shots` §pohon produksi dan
+> `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md`. Bila bertentangan, dokumen itu menang.
 * Region: no terrain symbols. Tactical + war: symbols (v18 modules). World: locked v4.
 * Fullscreen: 6-10 s per scene (overrides 8-16 s in visual rules 3.3); max 12/episode, 0 in prolog, max 1/block, none in two consecutive blocks, ~3/act, grows from the pin in 0.8 s and returns to the pin/map, rail + subtitle stay visible; quota spent -> still panel. Still panel duration stays 8-16 s. Config `cinematography.fullscreen` (+ gate in QA).
 * Fullscreen has two kinds (Ridho 2026-12-16): (1) **major event**, quota 12/episode (max 1/block, 0 prolog, not in consecutive blocks); (2) **phase break** (pause between phases / year-period change), counted SEPARATELY, not in the 12, also 6-10 s. Act curtains (max 4, 4 s) remain a third, separate item. QA gate must count the kinds separately. Phase-break count is unlimited (Ridho); position set by the shot plan at the boundaries between year ranges.

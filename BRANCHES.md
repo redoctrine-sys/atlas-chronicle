@@ -1,17 +1,23 @@
-# Peta branch (diperbarui 2026-12-19)
+# Peta branch (diperbarui 2026-12-21)
 
-## Tiga branch tetap
+## Tiga branch tetap di remote
+
+Klaim "tepat 3 branch" berlaku untuk remote (`origin/main`,
+`origin/muse-engine-lanjut-20261218`, `origin/claude/map-collage-events`).
+Branch lokal/worktree sesaat di mesin agent tidak dihitung dan dihapus
+sesudah tergabung.
 - `main` — induk; merge ke main keputusan Skipper terpisah.
 - `muse-engine-lanjut-20261218` — titik kerja aktif engine pilot 1204 (serah terima Code
   2026-12-18 `d6a081a` + perbaikan Muse). Perbaikan dikerjakan di cabang turunan, bukan di main.
   Aturan: push hanya ke branch terpisah, fetch + rebase sebelum push.
-- `claude/map-collage-events` — referensi peta terkunci (region/tactical v17, war v18-hybrid),
-  19 commit unik, tidak digabung ke branch aktif.
+- `claude/map-collage-events` — riwayat referensi peta (region/tactical v17, war v18-hybrid
+  disalin ke branch aktif 2026-12-21), tidak digabung ke branch aktif.
 
 Branch kerja sesaat (jalur paralel) dihapus sesudah tergabung ke branch aktif.
 
 ## Tag arsip
-`arsip/<nama>` menunjuk ujung branch lama sebelum dihapus (21 tag) + `engine-prolog-v1`.
+`arsip/<nama>` menunjuk ujung branch lama sebelum dihapus (21 tag arsip)
++ `engine-prolog-v1` = 22 tag total.
 Pulihkan: `git branch <nama> arsip/<nama>`. Dibersihkan sesudah pilot terbit (keputusan Skipper).
 
 ## Riwayat perapian

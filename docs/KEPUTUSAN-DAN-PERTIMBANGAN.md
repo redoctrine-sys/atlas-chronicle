@@ -254,8 +254,10 @@ Klasifikasikan setiap temuan sebelum memutuskan; kelas menentukan tindakan.
 ### 3.2 Peta terkunci — identitasnya, bukan namanya
 - Keputusan: referensi terkunci adalah region + tactical
   `review-image/map-regen-1204-v17/`, war
-  `review-image/map-regen-1204-v18-hybrid/`, world v4 tanpa DEM (branch
-  `claude/map-collage-events`). Set lama bernama "referensi-terkunci"
+  `review-image/map-regen-1204-v18-hybrid/`, world v4 tanpa DEM (di branch
+  aktif sejak 2026-12-21, disalin dari `claude/map-collage-events`). Set lama
+  bernama "referensi-terkunci" kini diarsip di
+  `docs/arsip/review-image/referensi-v12-ditolak/`
   (region Blok 1 v3 / Seine / Gaillard) **bukan** yang terkunci — Skipper
   menolaknya 2026-12-16 ("Bukan ini").
 - Pertimbangan: folder bernama terkunci bukan bukti kunci. Agent wajib
@@ -512,12 +514,13 @@ Klasifikasikan setiap temuan sebelum memutuskan; kelas menentukan tindakan.
 - Status: terkunci.
 
 ### 4.5 Repo, branch, dan publikasi
-- Repo `redoctrine-video-skills` **publik**: mp4 episode yang belum rilis
+- Repo `atlas-chronicle` (bekas `redoctrine-video-skills`) **publik**: mp4 episode yang belum rilis
   tidak boleh di-push ke sana (itu sama dengan publikasi). Skipper mengunduh
   video sendiri dari Muse ke PC-nya. Agent menulis nama file/ukuran/
   sha256/durasi/jalur unduh di chat.
-- Repo tepat 3 branch (main, muse-engine-lanjut-20261218,
-  claude/map-collage-events); 22 tag arsip dipertahankan sampai pilot
+- Repo tepat 3 branch di remote (main, muse-engine-lanjut-20261218,
+  claude/map-collage-events); 22 tag total (21 arsip + engine-prolog-v1)
+  dipertahankan sampai pilot
   terbit; Skipper: "pertahankan yang masih dibutuhkan". Branch = garis kerja
   bergerak, tag = penanda pemulihan tetap. Merge ke main adalah keputusan
   Skipper. Penghapusan branch/file hanya atas persetujuan eksplisit per

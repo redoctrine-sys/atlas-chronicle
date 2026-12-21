@@ -15,7 +15,7 @@ dokumen ini hanya soal penyerahannya antar-agent.
       (sesudah render final selesai; backup disegarkan dulu).
 - [ ] Remote semua worktree/clone/backup diperbarui ke nama baru;
       rujukan nama lama di dokumen disesuaikan.
-- [ ] Branch tepat 3 (main, muse-engine-lanjut-20261218,
+- [ ] Branch tepat 3 di remote (main, muse-engine-lanjut-20261218,
       claude/map-collage-events); tag arsip tetap sampai pilot terbit.
 - [ ] Basis render tercatat: Blok 1–10 `facc109`, Blok 11–21
       `285d65e`, prolog pakai ulang 1280 (alasan di dokumen Bagian 8).
