@@ -107,11 +107,18 @@ def skala_simbol(level, jenis):
 # nama laut 1,25x alpha penuh warna SEA_REGION_JELAS, font kota
 # besar +15% dari opsi C (1,45x1,15=1,67x), nama kota kecil
 # dibesarkan lagi di atas opsi B (1,30x1,15=1,50x -> 1,65x),
-# font sungai 1,25x, nama pasukan tetap 1,30x. Faktor relatif
+# font sungai 1,25x, nama pasukan tetap 1,30x. Font negara
+# nomor 3 TERKUNCI (Skipper 2026-12-21 19:40 "Naikan ukuran
+# font negara", 19:43 "No 2" lalu 19:44 "No 3 deh", nomor 2
+# dibatalkan): ukuran + tracking label negara 1,40x, shield
+# di atas nama mengikuti naik lewat sz label di region_v17;
+# label negara prioritas digeser ke tempat bebas/di-clamp ke
+# frame, tidak ter-drop karena kota/tepi. Faktor relatif
 # terhadap font sesudah SKALA_LEVEL region 0,75x. Region saja;
 # tactical/war 1,0x (war ditunda), world tidak diubah.
 SKALA_FONT_REGION = {'kota_besar': 1.67, 'kota_kecil': 1.65,
-                     'pasukan': 1.30, 'laut': 1.25, 'sungai': 1.25}
+                     'pasukan': 1.30, 'laut': 1.25, 'sungai': 1.25,
+                     'negara': 1.40}
 
 
 def skala_font(level, jenis):

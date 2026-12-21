@@ -755,6 +755,18 @@ dengan acuan ini:
 - Font region: kota besar 1,67x, nama kota kecil 1,65x,
   nama pasukan 1,30x, nama laut 1,25x alpha penuh warna
   tegas, font sungai 1,25x.
+- Font negara region **nomor 3 terkunci 1,40x** (Skipper
+  2026-12-21 19:40 "Naikan ukuran font negara", 19:43
+  "No 2" lalu 19:44 "No 3 deh", **nomor 2 dibatalkan**):
+  ukuran + tracking label negara 1,40x, shield di atas
+  nama mengikuti naik. **Label negara prioritas**: bila
+  kotaknya menabrak kota/label lain atau tepi frame,
+  label digeser ke tempat bebas terdekat / di-clamp ke
+  dalam frame, tidak di-drop karena kota — Champagne
+  tidak hilang dan Rum tidak terpotong pada frame acuan
+  (dropped kosong, visual terkunci region dirender ulang
+  dengan tambah kota nomor 2 + gunung layering nomor 2).
+  Region episode 2+ saja; tactical/war/world/ep1 tetap.
 - Nama sungai format "Nama R." R. di belakang mengikuti
   alur, setiap sungai yang benar-benar digambar bernama
   dari data Natural Earth; label tanpa garis tidak tampil.

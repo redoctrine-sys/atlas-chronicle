@@ -38,7 +38,7 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
     P = lambda lo, la: tuple(float(a) for a in v.proj(lo, la))
     _sk = 0.75 if label_hierarki else 1.0   # skala region opsi A terkunci (Skipper 2026-12-21 18:18); tanpa hierarki ep1 persis
     from label_hierarki import skala_font as _skala_font_negara
-    _fn = _skala_font_negara('region', 'negara') if label_hierarki else 1.0   # font negara nomor 2 terkunci 19:43: ukuran+tracking label negara 1,20x, shield mengikuti sz label
+    _fn = _skala_font_negara('region', 'negara') if label_hierarki else 1.0   # font negara nomor 3 terkunci 19:44 'No 3 deh' (nomor 2 dibatalkan): ukuran+tracking label negara 1,40x, shield mengikuti sz label
     _ku = 1.55 if label_hierarki else 1.0   # skala simbol region nomor 3 terkunci (Skipper 19:06/19:11): kota utama 1,55x
     _kk = 2.10 if label_hierarki else 1.0   # kota kecil 2,10x; banner 0,52x di symbols, event 1,80x di block_engine
     fl = lambda sz: font(sz * S, bold=True)
@@ -47,11 +47,11 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
     for txt, geom, two in auto_labels:   # shot-specific: placed by pole of inaccessibility, shrunk to fit (info.label_fit), same arc/halo drawing as the mockup labels
         if inside: from partition import geom_inside_box; geom = geom_inside_box(v, geom, inside)
         if avoid: from partition import geom_minus_boxes; geom = geom_minus_boxes(v, geom, avoid)   # free spot of the polygon, away from tag/shield zones
-        r_ = label_fit(v, geom, txt, 20 * _sk * _fn, 5 * _sk * _fn, min_size=10 * _sk * _fn, two_line=two, inside=inside)   # wilayah A region 0,75x, font negara 1,20x terkunci 19:43
+        r_ = label_fit(v, geom, txt, 20 * _sk * _fn, 5 * _sk * _fn, min_size=10 * _sk * _fn, two_line=two, inside=inside)   # wilayah A region 0,75x, font negara 1,40x terkunci 19:44
         if r_: x_, y_, sz_, ln_ = r_; px_labels.append((ln_.replace(chr(10), '|'), x_, y_, sz_, max(2, round(sz_ * 0.27))))
     if city_fn: cities, city_col = city_fn(wash)
     dropped = []
-    items = [(t, *P(lo, la), sz * _sk * _fn, tr * _sk * _fn, False) for t, lo, la, sz, tr in labels] + [(*p_, True) for p_ in px_labels]   # label eksplisit ikut skala region opsi A + font negara 1,20x terkunci 19:43; auto sudah diskalakan di label_fit
+    items = [(t, *P(lo, la), sz * _sk * _fn, tr * _sk * _fn, False) for t, lo, la, sz, tr in labels] + [(*p_, True) for p_ in px_labels]   # label eksplisit ikut skala region opsi A + font negara 1,40x terkunci 19:44; auto sudah diskalakan di label_fit
     taken = []
     for t, x, y, sz, tr, auto in items:
         if not (40 < x < W - 40 and 30 < y < H - 30):
@@ -91,7 +91,7 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
     for gid in dict.fromkeys(lab_gid):
         txt = gid.replace('|', ' ').strip().upper()
         b = _grp[gid]
-        if txt in _seen_txt or any(not (b[2] + 2 * S <= q[0] or q[2] + 2 * S <= b[0] or b[3] + 2 * S <= q[1] or q[3] + 2 * S <= b[1]) for q in _kept_boxes):
+        if txt in _seen_txt or (not label_hierarki and any(not (b[2] + 2 * S <= q[0] or q[2] + 2 * S <= b[0] or b[3] + 2 * S <= q[1] or q[3] + 2 * S <= b[1]) for q in _kept_boxes)):   # hierarki ep2+: label negara prioritas, overlap digeser di bawah, bukan di-drop (font negara 1,40x nomor 3)
             _drop_gid.add(gid); dropped.append((gid.replace('|', ' '), 'duplicate/overlaps label (arc box)')); continue
         _seen_txt.add(txt); _kept_boxes.append(b)
     if _drop_gid:
@@ -174,6 +174,30 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
                 dropped.append((g_[0], 'city: conflict')); continue
             kept.append(g_); kb_ += [g_[4], g_[5]]
         city_geo = kept
+        if label_hierarki:   # label negara PRIORITAS (font 1,40x nomor 3 terkunci 19:44): Champagne tidak hilang, Rum tidak terpotong; geser ke tempat bebas / clamp ke frame, jangan drop karena kota
+            _city_boxes = kb_
+            for _gid in list(dict.fromkeys(lab_gid)):
+                _b = grp_pre[_gid]
+                def _bad(_bb, _gid=_gid):
+                    return (_bb[0] < 4 * S or _bb[1] < 52 * S or _bb[2] > W * VIS[0] - 4 * S or _bb[3] > H * VIS[1] - 4 * S
+                            or any(ovb(_bb, z) for z in _city_boxes) or any(ovb(_bb, z) for z in avoid)
+                            or any(ovb(_bb, q) for g2, q in grp_pre.items() if g2 != _gid))
+                if not _bad(_b): continue
+                _cands = []
+                for _dy in range(-160, 161, 8):
+                    for _dx in range(-260, 261, 8):
+                        _bb = (_b[0] + _dx * S, _b[1] + _dy * S, _b[2] + _dx * S, _b[3] + _dy * S)
+                        if not _bad(_bb): _cands.append((abs(_dx) + abs(_dy) * 1.4, _dx * S, _dy * S))
+                if not _cands:   # tidak ada tempat bebas penuh: clamp ke frame saja, label tetap tampil
+                    _dx = min(max(4 * S - _b[0], 0), W * VIS[0] - 4 * S - _b[2]) if _b[0] < 4 * S or _b[2] > W * VIS[0] - 4 * S else 0
+                    _dy = min(max(52 * S - _b[1], 0), H * VIS[1] - 4 * S - _b[3]) if _b[1] < 52 * S or _b[3] > H * VIS[1] - 4 * S else 0
+                    _cands = [(0, _dx, _dy)]
+                _, _dx, _dy = min(_cands)
+                if _dx or _dy:
+                    lab_paths = [(pth + [_dx, _dy], ln, f, tr) if gid == _gid else (pth, ln, f, tr) for (pth, ln, f, tr), gid in zip(lab_paths, lab_gid)]
+                    lab_boxes = [(b[0] + _dx, b[1] + _dy, b[2] + _dx, b[3] + _dy) if gid == _gid else b for b, gid in zip(lab_boxes, lab_gid)]
+                    grp_pre[_gid] = (_b[0] + _dx, _b[1] + _dy, _b[2] + _dx, _b[3] + _dy)
+                    if _gid in lab_geom: lab_geom[_gid] = (lab_geom[_gid][0] + _dx, lab_geom[_gid][1] + _dy, lab_geom[_gid][2])
         keep_l = [i for i, (b, gid) in enumerate(zip(lab_boxes, lab_gid)) if not any(ovb(grp_pre[gid], z) for z in kb_) and not any(ovb(grp_pre[gid], z) for z in avoid) and grp_pre[gid][0] >= 4 * S and grp_pre[gid][1] >= 4 * S and grp_pre[gid][2] <= W * VIS[0] - 4 * S and grp_pre[gid][3] <= H * VIS[1] - 4 * S]   # also: label cut by the frame edge = not drawn (no cut text)
         for i in range(len(lab_gid)):
             if i not in keep_l and lab_gid[i] not in [lab_gid[j] for j in keep_l]: dropped.append((lab_gid[i].replace('|', ' '), 'label: crosses city or frame edge'))
