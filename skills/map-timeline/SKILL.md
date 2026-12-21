@@ -564,20 +564,43 @@ uji `tools/test_perf.py` PASS, gate `tools/test_gate_ep2.py` PASS.
 
 1. **Cache base map per snapshot+zoom** (`BaseCache`): parchment,
    relief, gunung, pohon, pantai dirender sekali per snapshot tahun
-   + kamera/zoom + sidik gaya, dipakai berkali-kali (cache memori +
-   disk). Shot dalam snapshot/zoom sama berbagi base.
+   + kamera/zoom + sidik gaya + level/pin/avoid/DEM/land/kode,
+   dipakai berkali-kali (cache memori LRU + disk terbatas, tulis
+   atomik). Shot yang pin/avoid-nya beda tidak berbagi base.
 2. **Vector masking wilayah** (`VectorMask`): mask dari poligon
    vektor, wash/outline digambar dari mask. Ganti gaya border/wash
    (termasuk outline lembut + wash sangat tipis gaya B ep2+ dan
    penegasan wilayah dibahas) murah, tanpa render ulang base.
-3. **Lapisan terpisah** (`LayerStack`): base/wilayah/label/
-   pasukan/efek dikomposit per shot urut itu; base+wilayah dipakai
-   ulang, label/pasukan/efek per shot.
+3. **Lapisan terpisah** (`LayerStack`): base/wilayah/glyph/label/
+   pasukan/efek dikomposit per shot urut itu (urutan engine lama:
+   glyph di atas wash, di bawah label); base+wilayah dipakai
+   ulang, glyph/label/pasukan/efek per shot.
 4. **Glyph sprite stamp** (`SpriteStamp`): gunung/pohon digambar
    sekali per jenis+ukuran+varian terbatas, di-stamp berulang.
    Terintegrasi opt-in `style.landscape.sprite_stamp` di
    `landscape.py`; jalur lama tetap bawaan.
 
 Semua opt-in: visual episode 1 tidak berubah, file final ep1
-tidak disentuh. Produksi episode berikutnya memakai bekal ini
-sejak shot plan/render tes, bukan ditambal di tengah render.
+tidak disentuh.
+
+Status sambungan (review Sonnet 2026-12-21, tujuh perbaikan wajib
+dikerjakan atas perintah Skipper "kerjakan" 17:07 WIB): hanya
+tahap 4 yang tersambung ke jalur render, opt-in
+`style.landscape.sprite_stamp`, default mati, tidak ada config
+yang menyalakannya. Tahap 1-3 adalah modul siap pakai yang belum
+dipanggil jalur render region/tactical/war. **Episode 2 render
+tes memakai jalur lama** (`info.build_washes` + `terrain_fn` +
+cache shot per `_cache_key`); sambungan tahap 1-3 hanya sesudah
+dibuktikan di render tes tanpa mengubah visual, bukan ditambal
+di tengah render. `tools/test_gate_ep2.py` PASS tidak menguji
+jalur stamp; jalur stamp diuji `tools/test_perf.py` (clipping
+`range_` 200 seed + kesetaraan piksel peak/range/forest vs gambar
+langsung). Perbaikan wajib yang sudah masuk: kanvas sprite
+diperbesar + stamp menimpa seperti ImageDraw lama; kunci
+BaseCache memuat level/pin/avoid/DEM/land/kode + tulis atomik +
+LRU/batas disk + PNG rusak render ulang; `perf.py` masuk hash
+`_cache_extra` saat `sprite_stamp` aktif; VectorMask klip
+daratan + antialias + MultiPolygon + dens 0..1 (partisi/vasal/
+dens tetap milik `build_washes`, dijembatani `from_washes`);
+urutan LayerStack disamakan engine lama
+base/wilayah/glyph/label/pasukan/efek.

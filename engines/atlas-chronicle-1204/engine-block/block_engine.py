@@ -616,6 +616,8 @@ def _cache_extra():   # engine.py (land mask / sea fix), terrain layer module + 
         if os.path.exists(_g): b_+=open(_g,'rb').read()
     if CFG.get('style',{}).get('landscape'):   # landscape layer: module + flag + options invalidate only blocks that turn it on
         b_+=b'LS1'+open(os.path.join(_d,'landscape.py'),'rb').read()+open(os.path.join(_d,'landscape_sketch.py'),'rb').read()+json.dumps(CFG['style']['landscape'],sort_keys=True,default=str).encode()
+        if isinstance(CFG['style']['landscape'],dict) and CFG['style']['landscape'].get('sprite_stamp'):   # perf.py menentukan piksel stamp: edit perf.py membatalkan cache shot ber-stamp (review Sonnet 2026-12-21)
+            b_+=b'PERF1'+open(os.path.join(_d,'mapstyle','perf.py'),'rb').read()
     return b_
 def _cache_key(si):   # palette/short/deny-box in key: config colour/label edits must invalidate cached maps (G4/G7)
     src = open(os.path.join(BASE, IN['regional_module'] if IN.get('regional_module') else 'peta/regional/render_peta_regional_uji90.py'), 'rb').read() if True else b''

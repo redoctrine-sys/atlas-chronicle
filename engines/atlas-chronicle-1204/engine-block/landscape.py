@@ -118,6 +118,18 @@ def _blocked(avoid, pins, shape, ring):
     return m
 
 
+_SPRITE_POOLS = {}
+
+
+def _sprite_pool(variants):
+    """Pool SpriteStamp tingkat modul (opt-in sprite_stamp): sprite dipakai
+    ulang antar shot dalam satu proses; ctx di stamp() membedakan k/alpha."""
+    if variants not in _SPRITE_POOLS:
+        from mapstyle.perf import SpriteStamp
+        _SPRITE_POOLS[variants] = SpriteStamp(variants=variants)
+    return _SPRITE_POOLS[variants]
+
+
 def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0):
     lv = LV.get(level, LV['region']); opt = (style or {})
     Wd, Hd = L.size
@@ -138,8 +150,7 @@ def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0
         import landscape_sketch as SK
     stamp = None
     if sk and opt.get('sprite_stamp'):   # bekal perf tahap 4 (opt-in): glyph sprite pool, jalur lama tetap bawaan
-        from mapstyle.perf import SpriteStamp
-        stamp = SpriteStamp(variants=int(opt.get('sprite_variants', 8)))
+        stamp = _sprite_pool(int(opt.get('sprite_variants', 8)))   # pool modul: dipakai ulang antar shot
     log = dict(peaks=0, hills=0, trees=0, grass=0, river_px=0, in_avoid_px=0)
     sp = int(lv['sp'] * k); g = lv['g'] * k
     am = int(255 * lv['a_m'])   # fixed gain per level (LV), never normalised from this frame
@@ -158,7 +169,7 @@ def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0
                     _rng_kind = 'range' if (e > lv['peak'] + 1500 and _hash01('range', ix, iy) < 0.35) else 'peak'
                     _var = int(_hash01('sprite', ix, iy) * stamp.variants)
                     stamp.stamp(lay, _rng_kind, x, y, s_ * 1.15, _var,
-                                lambda d_, cx, cy, ss, _k=_rng_kind, _v=_var: getattr(SK, _k)(d_, cx, cy, ss, _cell_rng('sprite-' + _k, _v, int(ss)), 0.85 * k, am))
+                                lambda d_, cx, cy, ss, _k=_rng_kind, _v=_var: getattr(SK, _k)(d_, cx, cy, ss, _cell_rng('sprite-' + _k, _v, int(ss)), 0.85 * k, am), ctx=(round(k, 4), am))
                 else:
                     (SK.range_ if (e > lv['peak'] + 1500 and _hash01('range', ix, iy) < 0.35) else SK.peak)(dr, x, y, s_ * 1.15, rng, 0.85 * k, am)
                 log['peaks'] += 1; continue
@@ -199,7 +210,7 @@ def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0
                     if stamp is not None:
                         _var = int(_hash01('sprite', ix, iy) * stamp.variants)
                         stamp.stamp(lay, 'forest-' + _kind, x, y, 26.4 * k, _var,
-                                    lambda d_, cx, cy, ss, _kd=_kind, _v=_var: SK.forest(d_, cx, cy, ss, ss * 18 / 26.4, _cell_rng('sprite-forest', _v, int(ss)), 1.5 * k, 235, _kd, size=4.32 * k, line_a=0.6))
+                                    lambda d_, cx, cy, ss, _kd=_kind, _v=_var: SK.forest(d_, cx, cy, ss, ss * 18 / 26.4, _cell_rng('sprite-forest', _v, int(ss)), 1.5 * k, 235, _kd, size=4.32 * k, line_a=0.6), ctx=(round(k, 4),))
                     else:
                         SK.forest(dr, x, y, 26.4 * k, 18 * k, rng, 1.5 * k, 235, _kind, size=4.32 * k, line_a=0.6)
                     log['trees'] += 1; continue
