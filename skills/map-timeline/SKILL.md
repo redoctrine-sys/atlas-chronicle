@@ -551,3 +551,33 @@ kompas di 1080p) disetel di render tes Baghdad dan vonis mata
 Skipper, bukan dikunci angka di sini. Cek visual contact sheet
 wajib sebelum render episode: frame harus terbaca sebagai gaya B,
 bukan A atau C.
+
+## Bekal performa map generation — 4 tahap (Skipper 2026-12-21)
+
+Kata Skipper: "Benar" lalu "Gausah diukur. ini akan menjadi bekal"
+(16:07 WIB) — empat tahap ini bekal produksi berikutnya, **tanpa
+pengukuran sebelum/sesudah dan tanpa klaim angka kecepatan**.
+Geometri tidak di-trace ulang; yang diperbaiki cara menggambar
+ulang hal yang sama. Implementasi:
+`engines/atlas-chronicle-1204/engine-block/mapstyle/perf.py`,
+uji `tools/test_perf.py` PASS, gate `tools/test_gate_ep2.py` PASS.
+
+1. **Cache base map per snapshot+zoom** (`BaseCache`): parchment,
+   relief, gunung, pohon, pantai dirender sekali per snapshot tahun
+   + kamera/zoom + sidik gaya, dipakai berkali-kali (cache memori +
+   disk). Shot dalam snapshot/zoom sama berbagi base.
+2. **Vector masking wilayah** (`VectorMask`): mask dari poligon
+   vektor, wash/outline digambar dari mask. Ganti gaya border/wash
+   (termasuk outline lembut + wash sangat tipis gaya B ep2+ dan
+   penegasan wilayah dibahas) murah, tanpa render ulang base.
+3. **Lapisan terpisah** (`LayerStack`): base/wilayah/label/
+   pasukan/efek dikomposit per shot urut itu; base+wilayah dipakai
+   ulang, label/pasukan/efek per shot.
+4. **Glyph sprite stamp** (`SpriteStamp`): gunung/pohon digambar
+   sekali per jenis+ukuran+varian terbatas, di-stamp berulang.
+   Terintegrasi opt-in `style.landscape.sprite_stamp` di
+   `landscape.py`; jalur lama tetap bawaan.
+
+Semua opt-in: visual episode 1 tidak berubah, file final ep1
+tidak disentuh. Produksi episode berikutnya memakai bekal ini
+sejak shot plan/render tes, bukan ditambal di tengah render.
