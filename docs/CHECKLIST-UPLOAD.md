@@ -61,7 +61,9 @@ Acuan aturan: story-and-shots §Aturan thumbnail. Ringkasnya:
       chaos beberapa tempat, peristiwa judul penanda waktu.
 - [ ] Chapter/timestamp per babak (dan blok bila perlu), dihitung
       dari durasi blok shot plan dan **diverifikasi terhadap file
-      final**; chapter pertama 00:00.
+      final**; chapter pertama 00:00. Judul chapter puitis mengikuti
+      judul babak di rail + range tahun (keputusan Skipper
+      2026-12-21, instans ep1).
 - [ ] Atribusi + credits lengkap dari manifest aset (sebagian lisensi
       mensyaratkan atribusi di deskripsi, bukan hanya kredit layar).
 - [ ] Catatan peta skematis: pin/rute perkiraan historis, posisi
@@ -113,5 +115,9 @@ Acuan aturan: story-and-shots §Aturan thumbnail. Ringkasnya:
 - Episode 1 (1204): paket upload disiapkan 2026-12-21 di luar repo
   (`paket-upload-1204-20261221.md` di workspace Muse) — judul
   terkunci "The World When Constantinople First Fell (1198–1215)",
-  thumbnail E v7. Itu instans pertama checklist general ini; isinya
-  tidak diduplikasi ke repo.
+  thumbnail v3 tanpa "First" (menggantikan E v7), logo channel
+  modern, chapter puitis + range tahun terverifikasi ke file final.
+  **PUBLIK 2026-12-21 14:37 WIB** atas perintah Skipper:
+  https://youtu.be/WeT3wTQCRa0 (channel @AtlasChronicle1), sesudah
+  Unlisted, cek hak cipta tuntas tanpa klaim. Itu instans pertama
+  checklist general ini; isinya tidak diduplikasi ke repo.

@@ -573,8 +573,8 @@ skema engine episode itu, isinya tidak boleh hilang):
 | `still` | `panel` / `selingan` (fullscreen) / `tidak ada`; still war wajib `aksi_cerita` (tembok-jebol, kota-jatuh, pemimpin-tewas-tertangkap, pasukan-kabur, perjanjian-menyerah) — gerak rutin tanpa still |
 | `visual_utama` | Ep2+ hibrida still/keymap: `peta` / `still` — visual dominan shot itu (panel besar/fullscreen still = `still`; peta bekerja/keymap orientasi = `peta`); dipakai diagnosis %layar per mode + peringatan >90 dtk tanpa peta (aturan hibrida di §Aturan still episode 2+) |
 | `tahun_chip` | Tahun yang tampil di layar/rail shot itu ([TAHUN: …], tidak dibaca VO) |
-| `teks_selingan` + `quote` + `sumber_quote` + `judul_babak` | Wajib ep2+ untuk selingan fullscreen pembuka blok (jeda napas antar-babak/antar-blok, termasuk blok pertama tiap babak): `teks_selingan` = ringkasan blok sebelumnya + jembatan ke blok berikutnya; `judul_babak` = judul babak yang tampil di selingan itu; `quote` = quote terverifikasi yang tampil, `sumber_quote` = sumber/atribusinya (wajib bila quote ada; alias lama `teks_selingan_sumber` tetap diterima gate). Tanpa quote layak: `quote` kosong + alasan tercatat di shot plan. Quote+judul babak inilah pembeda selingan jeda napas dari fullscreen/still lain (Skipper 2026-12-21 14:41 WIB; aturan jeda napas di §Aturan still episode 2+) |
-| `jeda_napas_dtk` | Ep2+ di baris pembuka blok: durasi hening tanpa VO selama selingan jeda napas antarblok; kosong/nol = peringatan preflight (aturan di §Aturan still episode 2+) |
+| `teks_selingan` + `quote` + `sumber_quote` + `judul_babak` | Wajib ep2+ untuk selingan fullscreen pembuka blok (jeda napas antar-babak/antar-blok, termasuk blok pertama tiap babak): `teks_selingan` = penanda singkat ringkasan+transisi (ringkasan penuhnya baris naskah yang diucapkan VO di batas blok/babak, koreksi Skipper 14:42 WIB; tidak wajib teks layar penuh); `judul_babak` = judul babak yang tampil di selingan itu; `quote` = quote terverifikasi yang tampil, `sumber_quote` = sumber/atribusinya (wajib bila quote ada; alias lama `teks_selingan_sumber` tetap diterima gate). Tanpa quote layak: `quote` kosong + alasan tercatat di shot plan. Quote+judul babak inilah pembeda selingan jeda napas dari fullscreen/still lain (Skipper 2026-12-21 14:41 WIB; aturan jeda napas di §Aturan still episode 2+) |
+| `jeda_napas_dtk` | Ep2+ di baris pembuka blok: durasi hening singkat sesudah baris ringkasan VO jeda napas (urutan usulan Kowalski, belum dikunci); kosong/nol = peringatan preflight (aturan di §Aturan still episode 2+) |
 | `year_dec` | Wajib bila shot flashback/flash-forward atau tahun petanya menyimpang dari snapshot blok: tahun desimal peta shot itu sendiri, tanpa mengarang presisi (titik tengah range bila range); gate `snapshot_pin` |
 
 Keadaan skema kini (2026-12-21, sesudah lane A): plan pilot bersarang
@@ -610,13 +610,19 @@ skill ini tidak mendefinisikannya ulang. Scaffold ep2:
 
 ### Aturan thumbnail
 
-- **Tahun peristiwa besar dan dominan** di thumbnail (ep1: 1204 besar
-  emas; ep2: 1258 besar), terbaca di ukuran kecil.
+- **Tahun peristiwa besar dan dominan** di thumbnail (ep1: 1204 besar;
+  ep2: 1258 besar), terbaca di ukuran kecil.
 - Gambar kota/peristiwa terbakar sebagai fokus tunggal; satu fokus,
   tanpa teks kecil berdesakan.
-- Thumbnail dikunci per episode sebelum upload; vonis mata Skipper
-  (ep1 terkunci E v7). Identitas thumbnail terkunci diverifikasi dari
-  gambarnya, bukan dari nama file.
+- Selera Skipper 2026-12-21: font sans modern, proporsi teks tidak
+  terlalu besar, tidak cheesy/kuno (vonis atas thumbnail v1 dan logo
+  perkamen). Judul video boleh lebih lengkap dari thumbnail: ep1 judul
+  tetap "First Fell", thumbnail v3 tanpa "First" (keputusan Skipper
+  2026-12-21, menggantikan thumbnail lama E v7). Logo channel modern
+  flat disetujui Skipper 2026-12-21 ("logo okedeh").
+- Thumbnail dikunci per episode sebelum upload; vonis mata Skipper.
+  Identitas thumbnail terkunci diverifikasi dari gambarnya, bukan
+  dari nama file.
 
 ## Aturan still episode 2+ (keputusan Skipper 2026-12-21, konsultasi Opus)
 
@@ -713,15 +719,21 @@ ulang still episode 1.
   berlaku ep2+):** kata Skipper persis: "aku ingin ada aturan jeda
   napas. Jadi ketika full screen muncul. Kita ingin ada summary dari
   tiap block dan transisi ke blok selanjutnya. Jadi ada hening
-  begitu". Penjabaran Kowalski dari vonis itu: selingan fullscreen
-  di batas blok berfungsi **jeda napas** — penonton diberi ringkasan
-  singkat blok yang baru selesai dan/atau jembatan ke blok berikutnya
-  sambil **hening**: VO berhenti sejenak, narasi tidak menempel terus
-  melintasi batas blok. Isi `teks_selingan` diarahkan ke situ
-  (summary blok sebelumnya + transisi ke blok berikutnya), bukan
-  hanya nama peristiwa + tahun; quote terverifikasi tetap boleh
-  menjadi bagian transisinya, dengan atribusi dan cek masa seperti
-  aturan di atas. Blok pertama episode/babak tidak punya blok
+  begitu". **Koreksi Skipper 2026-12-21 14:42 WIB:** "Ringkasan
+  blok atau babak ini nanti di script dan boice overnya loh" —
+  ringkasan blok/babak itu **ditulis di naskah dan diucapkan VO**,
+  bukan hanya teks selingan di layar. Penjabaran Kowalski: selingan
+  fullscreen di batas blok berfungsi **jeda napas** — baris naskah
+  tersendiri di batas blok/babak yang diucapkan VO memuat ringkasan
+  singkat blok/babak yang baru selesai + jembatan ke blok
+  berikutnya, lalu **hening** singkat: narasi tidak menempel terus
+  melintasi batas blok. Urutan usulan Kowalski, **belum dikunci
+  Skipper**: ringkasan VO → hening singkat dengan quote+judul babak
+  tampil → blok berikutnya (alternatif hening dulu baru ringkasan;
+  vonis Skipper di tes Baghdad). Teks selingan tetap quote
+  terverifikasi + judul babak (bullet pembeda di bawah); ringkasan
+  tidak wajib jadi teks layar penuh, `teks_selingan` cukup penanda
+  singkat summary+transisi bila perlu. Blok pertama episode/babak tidak punya blok
   sebelumnya: isinya jembatan masuk saja. BGM boleh mereda selama
   hening, tidak berhenti total kecuali memang dirancang begitu.
   **Durasi usulan Kowalski, bukan aturan Skipper:** total jeda napas

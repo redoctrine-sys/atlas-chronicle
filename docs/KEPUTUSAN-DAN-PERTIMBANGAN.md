@@ -141,7 +141,7 @@ Klasifikasikan setiap temuan sebelum memutuskan; kelas menentukan tindakan.
   tahun; menjadikan Konstantinopel pusat mengubah seri jadi dokumenter
   peristiwa tunggal.
 - Judul terkunci: "The World When Constantinople First Fell (1198–1215)";
-  angka 1204 wajib besar di thumbnail (thumbnail terkunci E v7).
+  angka 1204 wajib besar di thumbnail (thumbnail ep1 v3 tanpa "First" (menggantikan E v7, 2026-12-21)).
 - Status: terkunci.
 
 ### 2.2 Struktur arc
@@ -191,7 +191,7 @@ Klasifikasikan setiap temuan sebelum memutuskan; kelas menentukan tindakan.
   (Skipper 2026-12-18: "Bisa mundur", konsistensi peta P2 versi minimal).
 - Video ke-2 = 1258 Baghdad; urutan 1258→1212→1241→1368, cadangan
   1291/1066, buang 1236/1300, 1215 perlu keputusan Skipper, usulan pengganti
-  1219. Naskah 1258 dikunci sesudah retensi pilot terbaca. Engine dibangun
+  1219. Naskah 1258 dikunci sesudah retensi pilot terbaca. **[DIGANTIKAN 2026-12-21 14:39 WIB: Skipper memerintahkan buat Baghdad sekarang tanpa menunggu retensi pilot; kunci naskah tetap vonis Skipper, lihat §10.]** Engine dibangun
   penuh sesudah video ke-1; fitur dibekukan selama episode pertama.
 - Status: terkunci (urutan), terbuka (1215 vs 1219).
 
@@ -238,7 +238,13 @@ Klasifikasikan setiap temuan sebelum memutuskan; kelas menentukan tindakan.
   boleh mereda. Durasi ±3–5 dtk adalah usulan Kowalski menunggu
   vonis mata/telinga Skipper, bukan aturan Skipper. Field
   `jeda_napas_dtk`; preflight ep2+ memperingatkan batas blok tanpa
-  jeda napas. Bukan kartu babak tersendiri. Ep1 apa adanya. Rinci
+  jeda napas. Bukan kartu babak tersendiri. Ep1 apa adanya.
+  Koreksi Skipper 14:42 WIB: "Ringkasan blok atau babak ini nanti
+  di script dan boice overnya loh" — ringkasan ditulis di naskah
+  dan diucapkan VO sebagai baris tersendiri di batas blok/babak,
+  bukan hanya teks selingan; teks layar tetap quote+judul babak.
+  Urutan ringkasan VO → hening singkat usulan Kowalski, belum
+  dikunci Skipper. Rinci
   satu rumah: story-and-shots §"Aturan still episode 2+".
 - Pembeda selingan jeda napas (aturan baru Skipper 2026-12-21
   14:41 WIB, ep2+): "Beda full screen antar babak, antar blok
@@ -932,7 +938,7 @@ Di luar repo (workspace Muse, harus diserahkan terpisah):
   ulang dari AWS terrain tiles publik, jadi bukan penghalang, hanya
   waktu render dingin (puluhan menit sampai ±1 jam per blok dingin
   menurut skill).
-- Thumbnail terkunci E v7:
+- Thumbnail ep1 v3 tanpa "First" (menggantikan E v7, 2026-12-21):
   `~/workspace/produksi-1204/thumbnail/thumbnail-e-v7-1204-besar-20261215.jpg`
   — di luar repo. Agent penerima repo saja tidak punya thumbnail.
 - Naskah terkunci versi stage + riwayat revisinya:
@@ -1027,7 +1033,7 @@ Belum ada di repo, harus diserahkan terpisah (atau dimasukkan atas
 keputusan Skipper):
 1. Pohon aset terakit render acuan (dari paket produksi di backup),
    tanpa still penuh — cukup contoh still acuan gaya (§9.6).
-2. Thumbnail terkunci E v7.
+2. Thumbnail ep1 v3 tanpa "First" (menggantikan E v7, 2026-12-21).
 3. Deskripsi + kredit upload final.
 4. (Selesai 2026-12-21: dokumen keputusan & pertimbangan sudah di
    repo `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md`.)
@@ -1063,3 +1069,31 @@ sebelum hal-hal itu diperiksa.
   diwariskan dari episode 1204; agent penerima menyusunnya dari
   sumber acuan (mis. Cliopatria) untuk tahun episodenya sendiri,
   sesuai map-creator §3.
+
+## 10. Status 2026-12-21 siang — episode 1 publik, Baghdad jalan
+
+- **Episode 1 PUBLIK 2026-12-21 14:37 WIB** atas perintah Skipper
+  ("Publikkan sekarang"), sesudah upload Unlisted, metadata lengkap
+  (judul tetap "First Fell", thumbnail v3 tanpa "First", logo modern,
+  chapter puitis + range tahun), cek hak cipta tuntas tanpa klaim:
+  https://youtu.be/WeT3wTQCRa0 — channel Atlas Chronicle
+  (@AtlasChronicle1). File final 1280×720 apa adanya; pelajaran rasa
+  episode 1 diterapkan ke episode 2, bukan produce ulang episode 1
+  (pendapat Kowalski, Skipper melanjutkan ke Baghdad).
+- **Baghdad dibuat sekarang tanpa menunggu retensi pilot** (Skipper
+  2026-12-21 14:39 WIB: "Gausah. Kita buat aja baghdad"). Ini
+  menggantikan gerbang lama "kunci naskah 1258 sesudah retensi pilot
+  terbaca" di §-§ sebelumnya. Retensi/views episode 1 tetap dipantau
+  terhadap ambang pilot 20.833 views/video sebagai data, bukan gerbang.
+  Kunci naskah Baghdad tetap vonis Skipper.
+- Keputusan episode 2+ hari ini, rumahnya di skill masing-masing:
+  panel still lebih banyak + panel war boleh <440; jeda napas
+  summary+transisi+hening; ring encircled pengepungan; onset VO
+  20–40 ms + panel ≤300 ms; saran rasa Opus (ditandai saran);
+  final 1920×1080, tes 960×540; hibrida still/keymap per mode
+  (angka target uji contact sheet, rail di atas still fullscreen
+  masih terbuka).
+- **Terbuka, hanya atas perintah Skipper terpisah:** tag version-1
+  sesudah pilot terbit, shrink/tulis-ulang riwayat git (mp4 lama di
+  riwayat), merge ke main. Publikasi episode 1 tidak otomatis
+  mengizinkan ketiganya.

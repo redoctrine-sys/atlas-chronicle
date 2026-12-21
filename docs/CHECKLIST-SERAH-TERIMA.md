@@ -61,7 +61,7 @@ dokumen ini hanya soal penyerahannya antar-agent.
 - [ ] VO final + BGM/SFX final beserta bukti lisensi per aset
       (manifest 18 aset + gate credits PASS sudah tercatat; file
       lisensi per aset belum terverifikasi satu per satu).
-- [ ] Thumbnail terkunci E v7 (1204 besar) diserahkan.
+- [ ] Thumbnail ep1 v3 tanpa "First" (menggantikan E v7, 2026-12-21) (1204 besar) diserahkan.
 - [ ] Naskah terkunci v3.19.11 versi stage diserahkan; kesamaan
       byte dengan salinan repo diverifikasi.
 - [ ] Deskripsi + kredit upload diserahkan (paket upload tetap
