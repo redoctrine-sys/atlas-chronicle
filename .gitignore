@@ -10,3 +10,16 @@ __pycache__/
 *.rar
 *.7z
 Thumbs.db
+
+# hasil render/video lokal (video belum rilis tidak boleh masuk repo publik)
+*.mp4
+*.mov
+render-*/
+contact-sheet-*/
+*-out/
+
+# cache engine + aset rakitan lokal
+**/cache/
+**/mapout*/
+assets/
+*.tmp

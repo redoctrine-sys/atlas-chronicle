@@ -1,5 +1,5 @@
 # Assets
-Real assets: `paket-produksi-1204/paket-1204.part01-18.rar` (commit 380ed20; extract OUTSIDE the repo, never commit the result) plus the 16 prolog masks now in
+Real assets: paket produksi 1204 rar 18 bagian (dicabut dari repo 2026-12-21; ada di backup atlas-chronicles-backup dan riwayat git commit 380ed20; extract OUTSIDE the repo, never commit the result) plus the 16 prolog masks now in
 the repo at `peta/mask-prolog-20261214/` (commit fe70ea0). Nothing required for the prolog is missing any more.
 
 Pack provides: panel stills (`still/P02..P11`), VO (`vo/P01..P12.wav`), BGM/SFX (`bgm-sfx/`), shot_plan, v6.5.json, fonts, 27 *-v4 masks, base maps.
