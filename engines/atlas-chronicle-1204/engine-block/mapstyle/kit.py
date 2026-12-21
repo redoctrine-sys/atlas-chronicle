@@ -51,6 +51,31 @@ PAPER_LAND = np.array([238, 229, 208], np.float32)
 GRADASI_EP2 = dict(lebar_px=16.0, fill_tengah=0.06,
                    peak=dict(act=0.62, bg=0.42, vas=0.50, grey=0.34))
 
+# Base feel Aquilan tingkat 2 ep2+ (panel uji gradasi/paket align yang
+# dilihat Skipper; koreksi 2026-12-21 18:22 "Base mapnua sekarang
+# berwarna. Sedangkan tadi tidak" — feel L2 sebelumnya hanya patch di
+# salinan engine uji work-gradasi/fill006, belum masuk repo, sehingga
+# render engine terkunci memakai base sage/cokelat lama). Parchment
+# ivory pucat nyaris tak berwarna: kertas 244,239,226, tint tanah 0,10,
+# relief region gain 0,12, mottling 0,03, tekstur kertas 0,35x, kontur
+# 0,08, laut 245,240,229, garis pantai sepia lembut alpha 0,35.
+# Berlaku region lewat style.base_feel; tanpa konfigurasi ep1 persis,
+# tactical/war/world tidak diubah vonis ini.
+FEEL_EP2 = dict(paper=(244, 239, 226), tint=0.10, gain_region=0.12,
+                mott=0.03, tex=0.35, contour_alpha=0.08,
+                sea=(245, 240, 229), coast_alpha=0.35, sepia=(140, 122, 98))
+
+def feel_cfg(cfg):
+    """style.base_feel episode -> dict feel atau None (ep1/lama).
+    "aquilan-l2"/True/{"on": true} = angka feel tingkat 2 panel uji."""
+    if not cfg: return None
+    if cfg is True or cfg == 'aquilan-l2': return dict(FEEL_EP2)
+    if isinstance(cfg, dict):
+        if cfg.get('on') is False: return None
+        f = dict(FEEL_EP2); f.update({k: cfg[k] for k in FEEL_EP2 if k in cfg})
+        return f
+    return None
+
 def gradasi_cfg(cfg):
     """style.border_gradasi episode -> dict gradasi atau None (ep1/lama).
     True/{"on": true} = angka terkunci; dict boleh menimpa lebar_px/
@@ -64,15 +89,16 @@ def gradasi_cfg(cfg):
     return None
 
 def render_base(view, seeds, washes=None, gain=0.30, sigma=1.4, palette='sage', dL=0.0, cs=1.0, carve=None,
-                tint=1.0, flat=None, contour=None, contour_alpha=0.3, coast_alpha=0.75, wash_k=1.0, sea=None, gradasi=None):
+                tint=1.0, flat=None, contour=None, contour_alpha=0.3, coast_alpha=0.75, wash_k=1.0, sea=None, gradasi=None, feel=None):
     """ONE pipeline for region/tactical/war. Per-level: gain (relief) and palette (sage region / beige taktis+war).
     washes = information layer. Returns (img, land, relief_metric, fac)."""
     land = view.land_mask(seeds, carve)
     e = view.elev
+    _paper = np.array(feel['paper'], np.float32) if feel else PAPER_LAND   # feel L2 ep2+: ivory pucat; tanpa feel kertas ep1
     ramp = RAMP if palette == 'sage' else lab_ramp(BEIGE, dL, cs)
     base = hypso(np.clip(e, 0, 4500), ramp)
     if tint != 1.0:   # v16: land tint pulled toward the paper colour (tint=0.4 -> 40% of the v15 tint)
-        base = PAPER_LAND + tint * (base - PAPER_LAND)
+        base = _paper + tint * (base - _paper)
     es = cv2.GaussianBlur(e.astype(np.float32), (0, 0), sigma * S)
     g0 = np.hypot(*np.gradient(es))
     sc = 1.0 / max(np.percentile(g0[land], 90), 1e-6)
@@ -83,7 +109,7 @@ def render_base(view, seeds, washes=None, gain=0.30, sigma=1.4, palette='sage', 
     if flat is not None:   # hillshade switched off under symbol footprints
         fac = 1 + (fac - 1) * (1 - flat)
     rel = measure_relief(fac, land)
-    mott = 1 + 0.10 * noise(35 * S / 2, 11)
+    mott = 1 + (feel['mott'] if feel else 0.10) * noise(35 * S / 2, 11)   # feel L2: kertas bersih
     col = base.copy()
     _ws = sorted(washes or [], key=lambda w: w['dens'])
     _ext = None
@@ -109,7 +135,7 @@ def render_base(view, seeds, washes=None, gain=0.30, sigma=1.4, palette='sage', 
             a = np.clip(w['dens'] * (m * wash_k + 1.5 * edge) * mott, 0, 0.92)[..., None]
         core = (cv2.erode(m, np.ones((int(30 * S) | 1, int(30 * S) | 1), np.uint8)) > 0.99) & land   # interior only (no edge pooling)
         if core.sum() > 200: w['alpha_meas'] = float(np.median(a[..., 0][core]))
-        _wc = (0.82 * np.array(w['color'], np.float32) + 0.18 * PAPER_LAND) if gradasi else np.array(w['color'], np.float32)   # gradasi: warna dilembutkan ke kertas (muted Aquilan)
+        _wc = (0.82 * np.array(w['color'], np.float32) + 0.18 * _paper) if gradasi else np.array(w['color'], np.float32)   # gradasi: warna dilembutkan ke kertas (muted Aquilan)
         col = col * (1 - a) + _wc * a
     # shade multiplies with a warm sepia tone (profiles tinted, not grey-black); highlights stay paper-warm
     sh = np.clip(1 - fac, 0, None)[..., None]; hl = np.clip(fac - 1, 0, None)[..., None]
@@ -132,8 +158,8 @@ def render_base(view, seeds, washes=None, gain=0.30, sigma=1.4, palette='sage', 
     layer = np.zeros((H, W), np.uint8)
     cv2.polylines(layer, [c for c in cnts if len(c) > 12], True, 255, 2 * S // 2 + 1, cv2.LINE_AA)
     la = (layer / 255.0 * coast_alpha)[..., None]
-    img = img * (1 - la) + np.array(SEPIA) * la
-    img = img * paper_texture()
+    img = img * (1 - la) + np.array(feel['sepia'] if feel else SEPIA) * la   # feel L2: pantai sepia lembut
+    img = img * paper_texture(amp=feel['tex'] if feel else 1.0)
     return img.astype(np.float32), land, rel, fac
 
 def to_rgba(img):

@@ -120,6 +120,13 @@ def _label_hierarki_on():
     # Tanpa style.label_hierarki jalur ep1 persis; world tidak diubah.
     from mapstyle.label_hierarki import enabled as _lh_enabled
     return _lh_enabled(CFG.get('style',{}).get('label_hierarki'))
+def _base_feel_cfg():
+    # Base feel Aquilan tingkat 2 ep2+ (koreksi Skipper 2026-12-21 18:22
+    # "Base mapnua sekarang berwarna. Sedangkan tadi tidak"): parchment
+    # ivory pucat panel uji, region saja; tanpa style.base_feel ep1
+    # persis, tactical/war/world tidak diubah.
+    from mapstyle.kit import feel_cfg as _feel_cfg
+    return _feel_cfg(CFG.get('style',{}).get('base_feel'))
 def _label_skala(s):
     # Skala label/ikon per level terkunci (Skipper 2026-12-21 18:18
     # "Region map dulu. War map nanti. Region map opsi A"): region
@@ -645,6 +652,8 @@ def _cache_extra():   # engine.py (land mask / sea fix), terrain layer module + 
         b_+=b'GRADASI1'+json.dumps(CFG['style']['border_gradasi'],sort_keys=True,default=str).encode()
     if CFG.get('style',{}).get('label_hierarki'):   # hierarki label ep2+ terkunci (Skipper 2026-12-21 18:04-18:11): modul + konfigurasi masuk hash, cache ep1 tidak dipakai
         b_+=b'LABELH1'+open(os.path.join(_d,'mapstyle','label_hierarki.py'),'rb').read()+json.dumps(CFG['style']['label_hierarki'],sort_keys=True,default=str).encode()
+    if CFG.get('style',{}).get('base_feel'):   # base feel L2 ep2+ (koreksi Skipper 2026-12-21 18:22): konfigurasi masuk hash, cache base berwarna lama tidak dipakai
+        b_+=b'FEEL1'+json.dumps(CFG['style']['base_feel'],sort_keys=True,default=str).encode()
     return b_
 def _cache_key(si):   # palette/short/deny-box in key: config colour/label edits must invalidate cached maps (G4/G7)
     src = open(os.path.join(BASE, IN['regional_module'] if IN.get('regional_module') else 'peta/regional/render_peta_regional_uji90.py'), 'rb').read() if True else b''
@@ -780,7 +789,7 @@ for si,s in enumerate(SHOTS):
             RR=TV.render_tactical(_v,clio_dicts_for(shot_year(si),shot_year_dec(si)),_act,auto_labels=_auto,cities=_cits,grey=_grey,seeds=TERR_SEEDS,avoid=_avoid,inside=_inside,trees_on=False,gradasi=_gradasi_cfg(CFG.get('style',{}).get('border_gradasi')),label_hierarki=_label_hierarki_on(),label_laut=s.get('label_laut',()),sungai_cerita=s.get('sungai_cerita',()))   # Skipper 2026-12-19: tactical TANPA pohon; gradasi + hierarki label ep2+ dari konfigurasi gaya, tanpa itu jalur ep1
         else:
             from mapstyle.kit import gradasi_cfg as _gradasi_cfg
-            RR=RV.render_region(_v,clio_dicts_for(shot_year(si),shot_year_dec(si)),_act,TERR_SEEDS+[(28.0,40.75)],[],[],{},strait=(RV.STRAIT_1204 if shot_level(s)=='region' else None),grey=_grey,auto_labels=_auto,city_fn=_cityfn,avoid=_avoid,inside=_inside,gradasi=_gradasi_cfg(CFG.get('style',{}).get('border_gradasi')),label_hierarki=_label_hierarki_on(),label_laut=s.get('label_laut',()),label_sungai=s.get('label_sungai',()))   # gradasi + hierarki label ep2+ terkunci dari konfigurasi gaya; war/world tidak lewat sini
+            RR=RV.render_region(_v,clio_dicts_for(shot_year(si),shot_year_dec(si)),_act,TERR_SEEDS+[(28.0,40.75)],[],[],{},strait=(RV.STRAIT_1204 if shot_level(s)=='region' else None),grey=_grey,auto_labels=_auto,city_fn=_cityfn,avoid=_avoid,inside=_inside,gradasi=_gradasi_cfg(CFG.get('style',{}).get('border_gradasi')),label_hierarki=_label_hierarki_on(),label_laut=s.get('label_laut',()),label_sungai=s.get('label_sungai',()),base_feel=_base_feel_cfg())   # gradasi + hierarki label + base feel L2 ep2+ terkunci dari konfigurasi gaya; war/world tidak lewat sini
         _lsc=CFG.get('style',{}).get('landscape')
         if _lsc and not (isinstance(_lsc,dict) and _lsc.get('off')) and not s.get('no_landscape'):   # Skipper 2026-12-18: landscape on every map level, separate layer, default OFF (style.landscape)
             _prev_fn=RR.get('terrain_fn')

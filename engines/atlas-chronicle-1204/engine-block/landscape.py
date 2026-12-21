@@ -149,7 +149,10 @@ def _sprite_pool(variants):
 
 
 def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0):
-    lv = LV.get(level, LV['region']); opt = (style or {})
+    lv = dict(LV.get(level, LV['region'])); opt = (style or {})
+    _rapat = opt.get('kerapatan_gunung') == 'rapat-ep2' and level == 'region'
+    if _rapat:   # ep2+ region (Skipper 2026-12-21 18:23 "Pegununan dan gunung. Cek kerapatannya. Sekarang jedanya jarang jarang sekali"): model gunung versi sebelumnya tetap, ambang DEM diturunkan + grid dirapatkan supaya membentuk pegunungan seperti reference, bukan glyph jarang; tactical/war/ep1 tidak diubah
+        lv.update(peak=1000, sp=22, g=10)
     Wd, Hd = L.size
     k = Wd / scale_ref                                   # glyph scale vs a 1280-px-wide frame
     el = cv2.resize(v.elev, (Wd, Hd), interpolation=cv2.INTER_LINEAR)
@@ -179,17 +182,17 @@ def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0
         xi, yi = int(min(max(x, 0), Wd - 1)), int(min(max(y, 0), Hd - 1))
         if not lnd[yi, xi] or blk[yi, xi]: continue
         e = es[yi, xi]
-        if e >= lv['peak'] and slope[yi, xi] > 0.008 and (slope[yi, xi] > 0.02 or _hash01('peakacc', ix, iy) < 0.4):
+        if e >= lv['peak'] and slope[yi, xi] > (0.010 if _rapat else 0.008) and (slope[yi, xi] > 0.02 or _hash01('peakacc', ix, iy) < (0.60 if _rapat else 0.4)):
             s_ = g * (0.9 + 0.5 * min((e - lv['peak']) / 2200.0, 1.0)) * (0.85 + 0.3 * _hash01('peaksz', ix, iy))
             if blk[max(0, int(y - s_)):int(y + 2), max(0, int(x - s_)):int(x + s_)].any(): continue
             if sk:
                 if stamp is not None:
-                    _rng_kind = 'range' if (e > lv['peak'] + 1500 and _hash01('range', ix, iy) < 0.35) else 'peak'
+                    _rng_kind = 'range' if (e > lv['peak'] + (500 if _rapat else 1500) and _hash01('range', ix, iy) < (0.45 if _rapat else 0.35)) else 'peak'
                     _var = int(_hash01('sprite', ix, iy) * stamp.variants)
                     stamp.stamp(lay, _rng_kind, x, y, s_ * 1.15, _var,
                                 lambda d_, cx, cy, ss, _k=_rng_kind, _v=_var: getattr(SK, _k)(d_, cx, cy, ss, _cell_rng('sprite-' + _k, _v, int(ss)), 0.85 * k, am), ctx=(round(k, 4), am))
                 else:
-                    (SK.range_ if (e > lv['peak'] + 1500 and _hash01('range', ix, iy) < 0.35) else SK.peak)(dr, x, y, s_ * 1.15, rng, 0.85 * k, am)
+                    (SK.range_ if (e > lv['peak'] + (500 if _rapat else 1500) and _hash01('range', ix, iy) < (0.45 if _rapat else 0.35)) else SK.peak)(dr, x, y, s_ * 1.15, rng, 0.85 * k, am)
                 log['peaks'] += 1; continue
             dr.polygon([(x - s_, y), (x, y - s_ * 1.15), (x + s_, y)], outline=INK + (am,), fill=(214, 198, 168, int(am * 0.55)))
             dr.polygon([(x, y - s_ * 1.15), (x + s_, y), (x + s_ * 0.15, y)], fill=INK_L + (int(am * 0.8),))

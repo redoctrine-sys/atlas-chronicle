@@ -20,7 +20,7 @@ VIS = [1.0, 1.0]   # visible share of the map canvas (engine: rail on the right,
 VASSAL_DENS = 0.35   # vassal of an event party: same colour family, below the event realm's 0.55   # background (non-event) realms: coloured, clearly below the event realms' 0.55 (Ridho 2026-12-16)
 GAIN = 0.34
 
-def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, strait=None, grey=(), hide_names=(), auto_labels=(), city_fn=None, avoid=(), inside=None, tidy=True, gradasi=None, label_hierarki=False, label_laut=(), label_sungai=()):   # label_hierarki ep2+ terkunci (Skipper 2026-12-21 18:04-18:11), skala region opsi A 0,75x (18:18); label_laut/label_sungai dari data-shot, tidak dikarang
+def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, strait=None, grey=(), hide_names=(), auto_labels=(), city_fn=None, avoid=(), inside=None, tidy=True, gradasi=None, label_hierarki=False, label_laut=(), label_sungai=(), base_feel=None):   # label_hierarki ep2+ terkunci (Skipper 2026-12-21 18:04-18:11), skala region opsi A 0,75x (18:18); label_laut/label_sungai dari data-shot, tidak dikarang
     """v: mapstyle View. clio: list of dict(name, member, geom). labels: [(text 'A|B', lon, lat, size, track)].
     cities: [(name, lon, lat, charge)]. city_col: {name: rgb}. Returns dict(base=RGBA, names=RGBA, boxes=..., land=bool, wash=..., metrics)."""
     wash = build_washes(v, clio)
@@ -30,7 +30,10 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
     for w in wash:
         w['dens'] = (_pk['act'] if w['name'] in active else ((_pk['vas'] if w.get('vassal_event') else _pk['bg']) if tidy else _pk['bg'])) if gradasi else (0.55 if w['name'] in active else ((VASSAL_DENS if w.get('vassal_event') else BG_DENS) if tidy else 0.20))     # user: inactive was too faint, active a bit stronger
         if w['name'] in grey: w['color'] = (120, 118, 112); w['dens'] = _pk['grey'] if gradasi else 0.26   # grey = faded but VISIBLE wash (region BG dens 0 made grey realms vanish, B17-17; act+grey capped, B13-10)
-    img, land, rel, fac = render_base(v, seeds, wash, gain=GAIN, palette='sage', carve=strait, tint=0.4, sea=(241, 236, 225), contour=500, contour_alpha=0.3, coast_alpha=0.6, gradasi=gradasi)
+    if base_feel:   # feel Aquilan tingkat 2 ep2+ terkunci (koreksi Skipper 2026-12-21 18:22 base berwarna): ivory pucat seperti panel uji, bukan sage/cokelat lama
+        img, land, rel, fac = render_base(v, seeds, wash, gain=base_feel['gain_region'], palette='sage', carve=strait, tint=base_feel['tint'], sea=base_feel['sea'], contour=500, contour_alpha=base_feel['contour_alpha'], coast_alpha=base_feel['coast_alpha'], gradasi=gradasi, feel=base_feel)
+    else:
+        img, land, rel, fac = render_base(v, seeds, wash, gain=GAIN, palette='sage', carve=strait, tint=0.4, sea=(241, 236, 225), contour=500, contour_alpha=0.3, coast_alpha=0.6, gradasi=gradasi)
     P = lambda lo, la: tuple(float(a) for a in v.proj(lo, la))
     _sk = 0.75 if label_hierarki else 1.0   # skala region opsi A terkunci (Skipper 2026-12-21 18:18); tanpa hierarki ep1 persis
     fl = lambda sz: font(sz * S, bold=True)

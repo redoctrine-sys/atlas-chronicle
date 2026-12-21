@@ -617,6 +617,56 @@ Yang terkunci:
   `contact-sheet-border-gap-20261221.png` (panel GAP B),
   France B1-03 + Konstantinopel B8-03.
 
+### Base feel region TERKUNCI — parchment ivory tingkat 2 (koreksi Skipper 2026-12-21 18:22)
+
+Kata Skipper persis atas visual terkunci region: "Base mapnua
+sekarang berwarna. Sedangkan tadi tidak". Diagnosis: feel
+Aquilan tingkat 2 panel uji gradasi/paket align hanya ada sebagai
+patch di salinan engine uji (`work-gradasi/fill006`), belum
+pernah dipropagasi ke repo — border gradasi, label, banner, dan
+pohon terkunci, tapi base region engine masih sage/cokelat lama
+(gain relief 0,34, tint tanah 0,4), jadi render engine berwarna
+sedangkan panel uji ivory pucat.
+
+Yang terkunci untuk **region episode 2+**:
+
+- Base = **parchment ivory pucat nyaris tak berwarna** seperti
+  panel uji: kertas 244,239,226, tint tanah 0,10, gain relief
+  region 0,12, mottling 0,03, tekstur kertas 0,35×, kontur
+  alpha 0,08, laut 245,240,229, garis pantai sepia lembut
+  (140,122,98) alpha 0,35. Warna hanya dari gradasi border
+  wilayah, ikon/label, dan sungai — bukan bidang tanah
+  hijau/cokelat.
+- Gradasi lebar ±16 px + fill tengah +0,06 + penutup celah
+  GAP B, hierarki label, dan skala region opsi A 0,75× tetap
+  persis terkunci di atas feel ini.
+- Engine: konfigurasi gaya episode
+  `style.base_feel: "aquilan-l2"` (template ep2 1258 + 24
+  config blok menyala), diteruskan `block_engine.py` hanya ke
+  `render_region` → `kit.render_base(feel=...)`
+  (`FEEL_EP2`/`feel_cfg` di `mapstyle/kit.py`); konfigurasi
+  masuk hash cache shot supaya cache base berwarna lama tidak
+  dipakai. Tanpa konfigurasi itu jalur episode 1 persis.
+  **Tactical, war, dan world tidak diubah vonis ini** (war
+  ditunda Skipper 18:18 "War map nanti").
+- **Kerapatan gunung region dirapatkan** (Skipper 18:23 WIB
+  "Oke. Setelah otu. Pegununan dan gunung. Cek kerapatannya.
+  Sekarang jedanya jarang jarang sekali"): model gunung versi
+  sebelumnya tetap, tapi ambang DEM region 1600→1000 m, grid
+  spacing 34→22 px skala 1280, syarat lereng punggungan, dan
+  rantai `range_` lebih sering — glyph membentuk pegunungan
+  mengikuti relief seperti reference, bukan tersebar jarang dan
+  bukan karpet di dataran tinggi. Konfigurasi
+  `style.landscape.kerapatan_gunung: "rapat-ep2"` (template
+  ep2 1258 + 24 config blok), region saja; tactical/war/ep1
+  tidak diubah. Bukti visual region sama: France B1-03
+  22→64 glyph, Konstantinopel B8-03 6→201 glyph.
+- Acuan visual: `~/workspace/your_files/contact-sheet-paket-align-20261221.png`
+  (panel region) dan `contact-sheet-border-gradasi-fill-20261221.png`
+  (kolom +0,06); render ulang
+  `visual-terkunci-region-20261221.png` sesudah perbaikan ini
+  harus ivory pucat yang sama, bukan berwarna.
+
 ### Pohon war TERKUNCI (vonis Skipper 2026-12-21 sore)
 
 Kata Skipper persis: 17:15 WIB "Untuk landacape. Pohonnya aku

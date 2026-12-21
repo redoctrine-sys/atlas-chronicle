@@ -180,8 +180,8 @@ def noise(sigma, seed, shape=(H, W)):
     n = cv2.GaussianBlur(n, (0, 0), sigma)
     return n / (n.std() + 1e-6)
 
-def paper_texture(seed=7):
-    t = 1 + 0.010 * noise(1.2, seed) + 0.016 * noise(9, seed + 1) + 0.022 * noise(60, seed + 2)
+def paper_texture(seed=7, amp=1.0):
+    t = 1 + amp * (0.010 * noise(1.2, seed) + 0.016 * noise(9, seed + 1) + 0.022 * noise(60, seed + 2))
     rng = np.random.default_rng(seed + 3)
     rows = cv2.GaussianBlur(rng.standard_normal((H, 1)).astype(np.float32), (0, 0), 0.8)
     t += 0.004 * np.repeat(rows / (rows.std() + 1e-6), W, axis=1)   # faint horizontal laid lines like world v4

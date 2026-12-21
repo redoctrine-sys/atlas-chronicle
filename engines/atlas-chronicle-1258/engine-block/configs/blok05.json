@@ -24,7 +24,8 @@
   "landscape": {
    "on": true,
    "glyphs": "sketch",
-   "pohon": "miniatur-olive-pudar"
+   "pohon": "miniatur-olive-pudar",
+   "kerapatan_gunung": "rapat-ep2"
   },
   "border_gradasi": {
    "on": true,
@@ -33,7 +34,8 @@
   },
   "perf_layers": {
    "on": true
-  }
+  },
+  "base_feel": "aquilan-l2"
  },
  "rail": {
   "title": "TODO rentang tahun blok",
