@@ -147,3 +147,9 @@ Perbaikan Sonnet saja, jangan Opus. Tes contact sheet sebelum render video.
 
 ## Temuan review Opus video separuh 2026-12-20
 - [x] B11-03 kilas balik salah tahun peta: layar c.1187–1189 tetapi wash snapshot 1205 (Thrakia Latin, Nicaea terpisah, padahal Bizantium) — `year_dec: 1188.0` di data-shot blok11; gate preflight snapshot_pin diperkeras (warn tanpa year_dec, ERROR untuk kilas balik eksplisit); aturan masuk skill atlas-chronicle-engine; preflight Blok 11 bersih + uji negatif gate ERROR; frame bukti gagal OOM saat render serial jalan, verifikasi visual menyusul dari render Blok 11
+
+## QA akhir episode penuh 2026-12-21 (perintah Skipper: perbaiki dua ERROR snapshot_pin)
+- [x] B3-02 kilas balik 1195 (chip 1195→1203, caption "Isaac II: deposed and blinded, 1195", snapshot Blok 3 = 1203) — `year_dec: 1195.0` di data-shot blok03.
+- [x] B16-01 adegan kini 1208 (chip 1198→1208, VO "In 1208 ... ten years before", snapshot Blok 16 = 1209) — `year_dec: 1208.0` di data-shot blok16; 1198 hanya sebutan, bukan tahun peta.
+- [x] Gate snapshot_pin: chip rentang cocok bila tahun peta cocok dengan salah satu ujung; uji negatif (year_dec dilepas → ERROR) + preflight bersih sesudah dipulihkan; aturan masuk skill atlas-chronicle-engine.
+- [ ] Render ulang Blok 3 + Blok 16 saja 1280×720, rakit ulang episode penuh, QA + frame bukti B3-02/B16-01.

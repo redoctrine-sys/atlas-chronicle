@@ -266,14 +266,26 @@ def run_block(assets, n, deny, over, plan):
         # year_dec per shot menang atas snapshot blok (B11-03: layar c.1187-1189, snapshot 1205
         # membuat Thrakia Latin + Nicaea terpisah padahal masih Bizantium — review Opus 2026-12-20).
         # Tanpa year_dec: warn; caption kilas balik eksplisit ("years before") tanpa year_dec: ERROR.
+        # Chip rentang "1195→1203"/"1198→1208": tahun peta cukup cocok dengan salah satu ujung
+        # (B3-02 kilas balik 1195; B16-01 adegan kini 1208, 1198 hanya sebutan "ten years before"
+        # — QA akhir 2026-12-21, perintah Skipper perbaiki dua ERROR ini).
         if pin:
             r_ = next((r for r in rows if r['kode'] == k), None)
-            m_ = re.search(r'\d{4}', (r_ or {}).get('tahun_layar', '') or '')
-            if m_ and abs(int(m_.group(0)) - yr) > tol:
+            yrs_ = [int(y) for y in re.findall(r'\d{4}', (r_ or {}).get('tahun_layar', '') or '')]
+            flash_ = bool(re.search(r'years before|kilas balik', (s.get('caption') or '') + ' ' + txt, re.I))
+            if (flash_ and len(yrs_) > 1 and max(yrs_) - min(yrs_) > tol and not s.get('year_dec')
+                    and not over.get('snapshot_pin_ok', {}).get(k)):
+                # chip rentang lebar + kilas balik eksplisit: ambigu ujung mana yang digambar
+                # snapshot blok (B3-02 1195→1203 snapshot 1203; B16-01 1198→1208 snapshot 1209)
+                # — wajib year_dec eksplisit, atau override beralasan di preflight-overrides.json.
+                add(k, 'snapshot_pin', 'error',
+                    'chip rentang %s + kilas balik eksplisit tanpa year_dec (snapshot blok %d) — isi year_dec per shot'
+                    % ('→'.join(str(y) for y in yrs_), pin))
+            elif yrs_ and min(abs(y - yr) for y in yrs_) > tol:
                 flash = bool(re.search(r'years before|kilas balik', (s.get('caption') or '') + ' ' + txt, re.I))
                 add(k, 'snapshot_pin', 'error' if flash and not s.get('year_dec') else 'warn',
                     'chip tahun %s tetapi wash/label memakai tahun peta %d%s — isi year_dec per shot' % (
-                        m_.group(0), yr, ' (snapshot blok %d)' % pin if not s.get('year_dec') else ''))
+                        '→'.join(str(y) for y in yrs_), yr, ' (snapshot blok %d)' % pin if not s.get('year_dec') else ''))
     rt = (cfg.get('rail', {}).get('title') or '')
     ym = re.findall(r'\d{4}', rt)
     if ym and rows:
