@@ -1,7 +1,7 @@
 # Atlas Chronicle
 
 Repo seri dokumenter peta-timeline **Atlas Chronicle** ("The World When …"):
-engine render, data episode, dan 13 skill inti produksinya. Keputusan Skipper
+engine render, data episode, dan 12 skill inti produksinya. Keputusan Skipper
 2026-12-20: repo lama `redoctrine-video-skills` di-rename menjadi
 `atlas-chronicle`; skill umum non-Atlas dipindah ke custom-skills Muse.
 
@@ -14,13 +14,12 @@ engine render, data episode, dan 13 skill inti produksinya. Keputusan Skipper
    adalah keputusan Skipper terpisah).
 4. `CHECKLIST-PERBAIKAN-1204.md` — checklist perbaikan pilot 1204.
 
-## Skill inti (13)
+## Skill inti (12)
 
 | Skill | Peran |
 |---|---|
 | [atlas-chronicle-engine](skills/atlas-chronicle-engine/) | Menjalankan engine blok 1204 dari repo saja |
 | [map-timeline](skills/map-timeline/) | Episode dokumenter peta-timeline dunia |
-| [map-collage-events](skills/map-collage-events/) | Lapisan event kolase di atas map-timeline |
 | [map-creator](skills/map-creator/) | Peta dasar Atlas (DEM + Cliopatria + gaya terkunci) |
 | [story-and-shots](skills/story-and-shots/) | Arc, beat, shot list, gerbang produksi |
 | [script-forge](skills/script-forge/) | Naskah narasi terkunci siap TTS |
@@ -31,6 +30,10 @@ engine render, data episode, dan 13 skill inti produksinya. Keputusan Skipper
 | [review_kontinuitas](skills/review_kontinuitas/) | Review kontinuitas |
 | [video-qa](skills/video-qa/) | QA video |
 | [assembly-and-delivery](skills/assembly-and-delivery/) | Perakitan akhir + delivery |
+
+`map-collage-events` diarsipkan 2026-12-21 ke
+[docs/arsip/map-collage-events/](docs/arsip/map-collage-events/) sesudah
+aturan hidupnya diangkat ke story-and-shots; bukan skill inti aktif.
 
 Skill umum yang keluar dari repo 2026-12-21 (hidup di custom-skills Muse):
 redoctrine-video, render-video, video-creator, video-analyzer,

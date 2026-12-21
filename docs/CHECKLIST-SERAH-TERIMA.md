@@ -19,14 +19,18 @@ Centang hanya dengan bukti, bukan klaim.
 - [ ] Dokumen keputusan & pertimbangan masuk repo sebagai
       `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md`, dirujuk dari skill
       atlas-chronicle-engine, story-and-shots, script-forge, checklist.
-- [ ] Skill repo tinggal 13 inti Atlas: 5 skill umum pindah ke
-      custom-skills lalu dihapus dari repo (redoctrine-video,
-      render-video, video-creator, video-analyzer, video-prompt-craft),
-      atlas-chronicle-engine-muse dihapus, rujukan basi dibersihkan,
-      README ditulis ulang (keputusan Skipper 2026-12-20).
-- [ ] Temuan PYTHONHASHSEED dibereskan: skill mewajibkan
-      `PYTHONHASHSEED=0`, skrip lane render final tidak menyetelnya —
-      putuskan dan samakan skill vs praktik, uji efeknya pada label.
+- [ ] Skill repo tinggal 12 inti Atlas: 6 skill keluar dari repo
+      (5 skill umum pindah ke custom-skills lalu dihapus dari repo:
+      redoctrine-video, render-video, video-creator, video-analyzer,
+      video-prompt-craft; duplikat atlas-chronicle-engine-muse
+      dihapus), map-collage-events diarsipkan ke
+      docs/arsip/map-collage-events/ (2026-12-21, aturan hidupnya
+      diangkat ke story-and-shots), rujukan basi dibersihkan, README
+      ditulis ulang (keputusan Skipper 2026-12-20).
+- [x] Temuan PYTHONHASHSEED dibereskan: uji 2026-12-21 Blok 10
+      war+region 4 seed piksel-identik; render final tanpa seed sah,
+      skill dikoreksi; gate FAIL PYTHONHASHSEED dicabut, tinggal
+      assert opsional determinisme (lihat §G).
 - [ ] Tidak ada mp4 belum rilis di repo publik; tidak ada kredensial
       di repo/file/chat.
 
@@ -63,8 +67,10 @@ Centang hanya dengan bukti, bukan klaim.
 - [ ] Ingatan percakapan terpilih hanya atas izin Skipper
       (MEMORY.md, memory/topics/pilot-1204-*, catatan harian);
       minimal dokumen pertimbangan + checklist + skill.
-- [ ] Kanonik per skill dinyatakan: 13 inti di repo; 5 skill umum
-      di custom-skills (sudah disinkronkan 2026-12-20).
+- [ ] Kanonik per skill dinyatakan: 12 inti di repo; 6 skill keluar
+      (5 skill umum di custom-skills, sudah disinkronkan 2026-12-20,
+      + duplikat atlas-chronicle-engine-muse dihapus);
+      map-collage-events di docs/arsip/map-collage-events/.
 - [ ] Angka ekonomi/metode lengkap (Metode v2, target, ambang
       pilot) ikut atau dinyatakan tidak diserahkan.
 
@@ -112,11 +118,50 @@ Centang hanya dengan bukti, bukan klaim.
       API disiapkan; limit mingguan direncanakan.
 - [ ] Tag versi 1 Atlas Chronicle dibuat sesudah pilot terbit.
 
+## G. Gate yang pengerasan FAIL-nya ditunda (sebelum shot plan ep2)
+
+Daftar kanonik antrean engine: `CHECKLIST-PERBAIKAN-1204.md` bagian
+akhir ("Pembersihan sampah skill + aturan still ep2"). Semua antrean
+engine di bawah dikerjakan sesudah render ulang Blok 3/16 selesai,
+sebelum shot plan episode 2, dengan uji negatif wajib per gate (kasus
+sengaja melanggar harus FAIL, kasus sah harus lolos).
+
+- [ ] Selingan: ubah dulu gerbangnya agar mengizinkan selingan war
+      beraksi cerita ≤3 dtk sesudah kontak selesai (episode 2) sebelum
+      dikeraskan FAIL; selingan antarblok / shot statis ≥12 dtk tetap
+      3–4 dtk.
+- [ ] Tutup lubang "still belum ada selalu warn": selingan tanpa still
+      tidak boleh lolos sebagai warn saat gerbang selingan dikeraskan.
+- [ ] Lint alasan jeda >90 dtk: field alasan wajib di shot plan
+      (`war-gerak-rutin` / `napas-sengaja`), FAIL hanya bila alasan
+      kosong; jeda tanpa still >60 dtk = peringatan.
+- [ ] Panel terikat kata kunci VO: implementasikan dulu ikatan panel ke
+      kata kunci VO (panel tiba saat benda/tempat/tokoh disebut, jeda
+      ≤1 dtk), lalu peringatan bila jeda lewat — bukan FAIL angka.
+- [ ] Shield negara/pasukan FAIL (shield tokoh tanpa aksi perang/
+      pasukan dan tidak melambangkan negara tidak sah).
+- [ ] Landscape war: cek keberadaan landscape + overlap pin/blok FAIL,
+      overlap tag warn.
+- [ ] Still war `aksi_cerita`: field + enum wajib (tembok-jebol,
+      kota-jatuh, pemimpin-tewas-tertangkap, pasukan-kabur,
+      perjanjian-menyerah); gerak rutin tanpa still.
+- [ ] `qc_*` / cek masa FAIL; pemeriksa file `log-usage` ditulis dulu
+      (belum ada skripnya), baru `log-usage --final` dikeraskan FAIL.
+- [ ] Subtitle + loudness sebagai gerbang rakit final: subtitle maks
+      2 baris tepi-ke-tepi; loudness −16 LUFS ±0,5.
+- [ ] Deny-list label periode: perluas dan jadikan butir aturan
+      aktif/gate (label anakronis FAIL), bukan hanya catatan revisi.
+- [x] PYTHONHASHSEED: FAIL dicabut — uji 2026-12-21 Blok 10 war+region
+      4 seed piksel-identik, render final tanpa seed sah; yang tinggal
+      assert opsional determinisme, bukan gate FAIL.
+
 ## Belum terverifikasi (jangan diklaim beres)
 
 - [ ] Rar di repo identik pohon aset terakit.
 - [ ] Naskah repo identik naskah stage.
 - [ ] Lisensi per aset VO/BGM/SFX satu per satu.
-- [ ] Efek PYTHONHASHSEED pada label data final.
 - [ ] Render ulang semua blok satu basis `285d65e`.
-- [ ] Versi script-forge repo vs custom-skills sama.
+- [x] Versi script-forge repo vs custom-skills sama — selesai
+      2026-12-21: v3.0.0 di repo (`skills/script-forge/VERSION`) dan
+      entri custom-skills menunjuk symlink ke repo; dicek
+      `tools/cek_skill_kanonik.py`.

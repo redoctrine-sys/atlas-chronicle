@@ -23,6 +23,8 @@ Keputusan terbuka untuk Skipper: <…>
 
 Cek sebelum diajukan: tiap sel terisi · maks 3 kunjungan per family (tulang babak 4, dinyatakan) · 5 hening besar · sekitar 12 adegan besar · lompatan mundur ditandai · 0 blok yang hanya "terjadi di tahun yang sama".
 
+> Catatan "adegan besar" (2026-12-21): sekitar 12 adegan besar di sini adalah **adegan naratif naskah** (momen cerita yang ditahan), **bukan kuota fullscreen/selingan**. Jumlah dan syarat selingan fullscreen diatur aturan selingan tersendiri (antarblok + shot statis ≥12 dtk, 3–4 dtk; war beraksi cerita maks 3 dtk mulai episode 2), bukan angka 12 ini; penanda `[ADEGAN BESAR n/12]` di §3 juga penanda naratif, bukan jatah fullscreen.
+
 ## 2. Kartu — `kartu-<slug>.md` (S2)
 
 Satu tabel per blok. Nama kolom persis; `naskah_stage.py sumber` membacanya.

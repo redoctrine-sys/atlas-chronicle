@@ -263,9 +263,11 @@ Klasifikasikan setiap temuan sebelum memutuskan; kelas menentukan tindakan.
 - Keputusan final (koreksi Skipper 2026-12-18 malam): fullscreen still adalah
   **selingan singkat 3–4 detik di dalam shot**, lalu kembali ke peta — bukan
   fase fullscreen 6–10 dtk. Skipper mengoreksi klasifikasi agent: "Lah? Kan
-  aku bilangnya selingan". Syarat selingan hanya dua: (1) perpindahan
-  antarblok (21 shot pembuka blok), (2) shot ≥12 dtk tanpa perpindahan
-  pasukan/lokasi (16 shot). Total 37 selingan. Subtitle + rail tetap tampil.
+  aku bilangnya selingan". Syarat selingan episode 1 hanya dua:
+  (1) perpindahan antarblok (21 shot pembuka blok), (2) shot ≥12 dtk
+  tanpa perpindahan pasukan/lokasi (16 shot). Total 37 selingan —
+  angka itu hitungan episode 1 (21+16), bukan plafon episode 2.
+  Subtitle + rail tetap tampil.
 - Alasan: peta adalah subjek visual seri ini; still memberi napas/wajah
   manusia tanpa mencuri cerita dari peta. Ambang 12 dtk diturunkan dari
   distribusi terukur durasi shot (mean 9,7, median 9,5, kuartil atas 11,5
@@ -273,12 +275,43 @@ Klasifikasikan setiap temuan sebelum memutuskan; kelas menentukan tindakan.
 - Panel still selama war map: boleh tampil dan berganti mengikuti aksi,
   hanya untuk aksi yang membuat cerita tergambarkan (tembok jebol, kota
   jatuh, pemimpin tewas/tertangkap, pasukan kabur, perjanjian/menyerah);
-  gerak rutin tanpa still; pertempuran tidak di-fullscreen, hanya akibat
-  sesudah kontak. Panel tidak boleh menutupi pasukan/panah/titik kontak —
+  gerak rutin tanpa still; pertempuran yang sedang berlangsung tidak
+  di-fullscreen, hanya akibat sesudah kontak (episode 1: tidak ada
+  selingan war sama sekali; pelonggaran episode 2 di bawah). Panel tidak boleh menutupi pasukan/panah/titik kontak —
   diperkeras 2026-12-20 (T1): panel menghindari subjek keras (pin, titik
   kontak, panah), ditegakkan gate STILL-HARD. Panel menyusut bila perlu,
   tidak pernah ke tengah menutupi subjek.
-- Status: terkunci.
+- Pelonggaran episode 2 (vonis eksplisit Skipper 2026-12-21,
+  melonggarkan aturan terkunci 2026-12-18): sebagian shot war beraksi
+  cerita boleh selingan fullscreen **maks 3 dtk sesudah kontak
+  selesai** (tembok jebol, kota jatuh, pemimpin tewas/tertangkap,
+  pasukan kabur, perjanjian/menyerah); selingan tidak menutupi kontak
+  yang sedang berlangsung, pasukan, atau panah. Selingan war episode 2
+  **menambah** di atas pola antarblok + shot statis, jadi totalnya
+  bukan 37 dan bukan kuota baru — jumlahnya mengikuti aksi cerita
+  yang memang ada. Episode 1 apa adanya, tidak ada render ulang still
+  episode 1 (Skipper 2026-12-21 10:35 WIB).
+- Panel terikat kata kunci VO (episode 2): panel tiba saat
+  benda/tempat/tokohnya disebut, jeda ≤1 dtk dari kata kunci VO,
+  peringatan bila lewat — bukan angka tetap menunggu ±2,4 dtk sesudah
+  shot mulai. Implementasi engine-nya antre di daftar gate tunda
+  (`CHECKLIST-PERBAIKAN-1204.md` bagian akhir, dirujuk
+  `docs/CHECKLIST-SERAH-TERIMA.md` §G): implementasikan dulu, lalu
+  peringatan.
+- Ambang diagnosis still episode 2 — **diagnosis, bukan gerbang angka
+  dan bukan kuota**: 2,0–3,0 kemunculan still/menit per episode;
+  25–40% waktu layar per episode; per blok ≥20% kecuali blok ditandai
+  `napas` dengan alasan (napas sesudah puncak, bukan di puncaknya);
+  jeda tanpa still >60 dtk = peringatan, >90 dtk wajib field alasan
+  di shot plan (`war-gerak-rutin`/`napas-sengaja`) — lint FAIL hanya
+  bila alasan kosong (lint-nya sendiri antre di daftar gate tunda);
+  jarak antar-fullscreen ±45 dtk–5 menit. Diagnosis ini menilai rasa
+  "still jarang"; ia tidak menggagalkan episode dan tidak memaksa
+  still ditambah demi angka. Variasi tempat/peristiwa ikut dinilai,
+  bukan hanya jumlah (pelajaran Blok 18: panel kota yang sama
+  beruntun terasa miskin still).
+- Status: terkunci; pelonggaran + diagnosis episode 2 di atas vonis
+  Skipper 2026-12-21.
 
 ### 3.6 Shield: negara atau pasukan, tidak ada opsi ketiga
 - Keputusan (Skipper 2026-12-18): shield sah hanya dua — **negara** (di ibu

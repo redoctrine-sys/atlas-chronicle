@@ -1,3 +1,8 @@
+---
+name: review_kontinuitas
+description: "Periksa kewajaran isi frame hasil generate terhadap cerita, lembar fakta, dan shot bersaudara; lapis QC episode map-timeline (satu gaya Delacroix, peta v4, layout v6.5, anakronisme still panel)."
+---
+
 # Review Kontinuitas (v1.0.1)
 
 > **SUPERSEDED 2026-12-21 (pembersihan sampah skill, vonis Skipper):**
