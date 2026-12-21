@@ -7,7 +7,9 @@ import tempfile
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from PIL import Image
-from mapstyle.perf import BaseCache, VectorMask, LayerStack, SpriteStamp
+from mapstyle.perf import (BaseCache, VectorMask, LayerStack, SpriteStamp,
+                           composite_layers, coverage_from_washes,
+                           wash_fingerprint)
 
 gagal = []
 
@@ -205,6 +207,43 @@ ss2.stamp(lay2, 'semi', 32, 40, 10, 0,
           lambda d, cx, cy, s: d.rectangle([cx - 5, cy - 5, cx + 5, cy], fill=(200, 0, 0, 128)))
 cek('sprite stamp: piksel semi-transparan menimpa, bukan memadukan',
     lay2.getpixel((32, 38)) == (200, 0, 0, 128))
+
+# sambungan tahap 1-3 (style.perf_layers): komposit LayerStack identik
+# piksel dengan jalur lama finish -> terrain -> names alpha_composite
+_base0 = Image.new('RGBA', (64, 36), (238, 229, 208, 255))
+_glyph0 = _base0.copy()
+from PIL import ImageDraw as _ID
+_ID.Draw(_glyph0).rectangle([8, 8, 30, 24], fill=(120, 90, 60, 255))   # hasil terrain_fn nyata opaque (alpha_composite di atas base opaque)
+_names0 = Image.new('RGBA', (64, 36), (0, 0, 0, 0))
+_ID.Draw(_names0).rectangle([40, 10, 55, 18], fill=(48, 36, 28, 255))
+_lama = _glyph0.copy(); _lama_base = _lama.convert('RGB')
+_lama.alpha_composite(_names0); _lama_full = _lama.convert('RGB')
+_baru_base, _baru_full = composite_layers(_base0, _glyph0, _names0)
+cek('perf_layers: composite_layers identik piksel jalur lama',
+    _baru_base.tobytes() == _lama_base.tobytes()
+    and _baru_full.tobytes() == _lama_full.tobytes())
+_b2, _f2 = composite_layers(_base0, None, _names0)
+_l2 = _base0.copy(); _l2.alpha_composite(_names0)
+cek('perf_layers: composite tanpa glyph identik piksel',
+    _f2.tobytes() == _l2.convert('RGB').tobytes())
+
+# VectorMask cakupan: wash menyeberang ke laut terklip, sea px = 0
+try:
+    from shapely.geometry import Polygon as _SPoly
+    _wash_t = [dict(name='A', color=(150, 60, 60), dens=0.55,
+                    geom=_SPoly([(0, 0), (40, 0), (40, 36), (0, 36)]))]
+    _land_t = Image.new('L', (64, 36), 0)
+    _ID.Draw(_land_t).rectangle([0, 0, 31, 35], fill=255)   # darat kiri saja
+    _cov_t, _sea_t = coverage_from_washes(_wash_t, lambda lo, la: (lo, la),
+                                          (64, 36), _land_t)
+    cek('perf_layers: coverage VectorMask wash tidak tumpah ke laut',
+        _sea_t == 0 and 0.9 < _cov_t <= 1.0)
+    _fp1 = wash_fingerprint(_wash_t)
+    _wash_t[0]['dens'] = 0.26
+    cek('perf_layers: wash_fingerprint berubah saat dens berubah',
+        wash_fingerprint(_wash_t) != _fp1)
+except ImportError:
+    cek('perf_layers: coverage VectorMask (shapely tidak ada, dilewati)', True)
 
 print('test_perf:', 'PASS' if not gagal else 'FAIL %s' % gagal)
 sys.exit(1 if gagal else 0)

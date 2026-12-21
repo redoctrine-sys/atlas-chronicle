@@ -604,7 +604,7 @@ def terr_relief(v,land):
     S_=np.clip(dv/_g,-2.5,2.5).astype(np.float32)
     RUG=np.clip((R.fblur(np.abs(S_),4*R.K)-0.4)/1.0,0,1).astype(np.float32)
     return S_,RUG
-STILL_EMPTY={}; SHOT_WASHCOL={}; LANDSCAPE_LOG={}; TERRAIN_LOG={}; SEA_LOG={}; SHOT_SEA={}; SYM_POS={}   # gate logs: terrain layer px in tag/pin zones, deep sea read as land (per shot index)
+STILL_EMPTY={}; SHOT_WASHCOL={}; LANDSCAPE_LOG={}; TERRAIN_LOG={}; SEA_LOG={}; SHOT_SEA={}; SYM_POS={}; PERF_LOG={}; _PERF_BASE_CACHE=[None]   # gate logs: terrain layer px in tag/pin zones, deep sea read as land (per shot index); PERF_LOG = perf_layers base cache hit/miss + wash sea px
 FRAMES=[]; variants=[]; gate_region=[]; variants_nl=[]   # variants_nl: same map WITHOUT baked names (names fade under the still)
 import hashlib as _hl
 PAN_P = CFG.get('panel', {}).get('pan_margin', 0.2)
@@ -618,6 +618,8 @@ def _cache_extra():   # engine.py (land mask / sea fix), terrain layer module + 
         b_+=b'LS1'+open(os.path.join(_d,'landscape.py'),'rb').read()+open(os.path.join(_d,'landscape_sketch.py'),'rb').read()+json.dumps(CFG['style']['landscape'],sort_keys=True,default=str).encode()
         if isinstance(CFG['style']['landscape'],dict) and CFG['style']['landscape'].get('sprite_stamp'):   # perf.py menentukan piksel stamp: edit perf.py membatalkan cache shot ber-stamp (review Sonnet 2026-12-21)
             b_+=b'PERF1'+open(os.path.join(_d,'mapstyle','perf.py'),'rb').read()
+    if CFG.get('style',{}).get('perf_layers'):   # perf tahap 1-3 opt-in (Skipper 2026-12-21): flag + perf.py masuk hash, cache shot lama tidak dipakai untuk jalur baru
+        b_+=b'PERFL1'+open(os.path.join(_d,'mapstyle','perf.py'),'rb').read()+json.dumps(CFG['style']['perf_layers'],sort_keys=True,default=str).encode()
     if CFG.get('style',{}).get('border_gradasi'):   # border gradasi ep2+ terkunci (Skipper 2026-12-21 "Oke kunci"): konfigurasi gaya masuk hash, cache ep1 tidak dipakai
         b_+=b'GRADASI1'+json.dumps(CFG['style']['border_gradasi'],sort_keys=True,default=str).encode()
     return b_
@@ -782,17 +784,45 @@ for si,s in enumerate(SHOTS):
         if s.get('zara'):
             _zg=_Pt(*ZARA).buffer(0.30)
             _hm,_=_dg(_zg); _img=_info.apply_alpha(_img,_hm*1.3,(158,44,52) if s['zara']=='hungary' else (190,84,44))
-        _L=RR['finish'](_img)
-        if RR.get('terrain_fn'): _L=RR['terrain_fn'](_L)
-        _base=_L.convert('RGB'); _L.alpha_composite(RR['names']); _full=_L.convert('RGB')
+        _perf=CFG.get('style',{}).get('perf_layers')
+        if _perf:   # perf tahap 1-3 opt-in, default mati (Skipper 2026-12-21 "Oke lakukan"): BaseCache base selesai + LayerStack base/glyph/label; operasi+urutan sama jalur lama, piksel identik
+            from mapstyle.perf import BaseCache as _BC, composite_layers as _comp_layers, wash_fingerprint as _wash_fp
+            _d=os.path.dirname(os.path.abspath(__file__))
+            if _PERF_BASE_CACHE[0] is None:
+                _cd=(_perf.get('cache_dir') if isinstance(_perf,dict) else None) or os.path.join(args.cache or BASE,'perf-base')
+                _PERF_BASE_CACHE[0]=_BC(_cd)
+            _land_id=_hl.md5(np.asarray(_land).tobytes()).hexdigest()[:20]
+            _img_id=_hl.md5(np.clip(_img,0,255).astype(np.uint8).tobytes()).hexdigest()[:20]
+            _style_fp=_BC.fingerprint(parts=[_img_id,_land_id,_wash_fp(_wash),shot_level(s),sorted(_act),sorted(_grey),RV.BG_DENS,CFG.get('style',{}).get('background_realms',{})],
+                                      files=[os.path.join(_d,'mapstyle',_m) for _m in ('perf.py','kit.py','info.py','partition.py','region_v17.py','tactical_v17.py','war_v18.py')])
+            _miss=[False]
+            def _render_base_layer(_img=_img,_RR=RR):
+                _miss[0]=True; return _RR['finish'](_img)
+            _finished=_PERF_BASE_CACHE[0].get_or_render(shot_year(si),s['cam'],(_img.shape[1],_img.shape[0]),_style_fp,_render_base_layer,
+                                                         level=shot_level(s),land_id=_land_id,code_fingerprint=_style_fp)
+            _glyph=RR['terrain_fn'](_finished.copy()) if RR.get('terrain_fn') else None
+            _base,_full=_comp_layers(_finished,_glyph,RR['names'])
+            PERF_LOG[si]=dict(base_cache='miss' if _miss[0] else 'hit')
+            print('perf_layers',rows[si]['kode'],'base cache',PERF_LOG[si]['base_cache'],flush=True)
+        else:
+            _L=RR['finish'](_img)
+            if RR.get('terrain_fn'): _L=RR['terrain_fn'](_L)
+            _base=_L.convert('RGB'); _L.alpha_composite(RR['names']); _full=_L.convert('RGB')
         NOLAB=_base.resize((TW,TH),Image.LANCZOS); _fullr=_full.resize((TW,TH),Image.LANCZOS)
         _big=max(_wash,key=lambda w:w['geom'].area) if _wash else None
         if _big is not None:
             _mm=TM.E.poly_mask(_v,_big['geom']); _bb=_mm>0.5; _eg=_bb^_ndi.binary_erosion(_bb,border_value=1); _eg[:3,:]=_eg[-3:,:]=False; _eg[:,:3]=_eg[:,-3:]=False
             EDGE_AA[0]=round(float(((_mm>0.02)&(_mm<0.98)&_ndi.binary_dilation(_eg)).sum()/max(_eg.sum(),1)),2)
-        _cov=np.zeros(_land.shape,bool)
-        for _w in _wash: _cov|=TM.E.poly_mask(_v,_w['geom'])>0.5
-        cov=float((_land&_cov).sum()/max(_land.sum(),1)*100)
+        if _perf:   # VectorMask terklip daratan menggantikan poly_mask untuk cakupan gate; wash di laut harus 0 px
+            from mapstyle.perf import coverage_from_washes as _cov_washes
+            _land_img=Image.fromarray((np.asarray(_land)>0).astype(np.uint8)*255,'L')
+            _covf,_sea_px=_cov_washes(_wash,_v.proj,_land_img.size,_land_img)
+            cov=float(_covf*100); PERF_LOG.setdefault(si,{})['wash_sea_px']=_sea_px
+            print('perf_layers',rows[si]['kode'],'wash sea px',_sea_px,flush=True)
+        else:
+            _cov=np.zeros(_land.shape,bool)
+            for _w in _wash: _cov|=TM.E.poly_mask(_v,_w['geom'])>0.5
+            cov=float((_land&_cov).sum()/max(_land.sum(),1)*100)
         _kk=fr.k; BAKED_NOW=[[round(x*_kk,1) for x in b] for b in RR['boxes']]
         variants.append(_fullr); variants_nl.append(NOLAB); R.W,R.H=_W0,_H0
         gate_region.append({'terrarium':{'zoom':_v.tile_zoom,'density_ratio':round(_v.density_ratio,2),'edge_aa':EDGE_AA[0]},'shot':rows[si]['kode'],'lebar_km':round(width_km),'polity':len(_wash),

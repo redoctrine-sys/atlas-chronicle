@@ -610,19 +610,22 @@ ulang hal yang sama. Implementasi:
 `engines/atlas-chronicle-1204/engine-block/mapstyle/perf.py`,
 uji `tools/test_perf.py` PASS, gate `tools/test_gate_ep2.py` PASS.
 
-1. **Cache base map per snapshot+zoom** (`BaseCache`): parchment,
-   relief, gunung, pohon, pantai dirender sekali per snapshot tahun
-   + kamera/zoom + sidik gaya + level/pin/avoid/DEM/land/kode,
-   dipakai berkali-kali (cache memori LRU + disk terbatas, tulis
-   atomik). Shot yang pin/avoid-nya beda tidak berbagi base.
+1. **Cache base map per snapshot+zoom** (`BaseCache`): lapisan
+   base selesai (parchment+wash+border, sebelum glyph) disimpan
+   per snapshot tahun + kamera/zoom + sidik isi img/land/wash/
+   konfig/kode, dipakai berkali-kali (cache memori LRU + disk
+   terbatas, tulis atomik). Modulnya mendukung pin/avoid/DEM di
+   kunci; sambungan `perf_layers` tidak memasukkan pin/avoid
+   karena base pra-glyph tidak bergantung padanya.
 2. **Vector masking wilayah** (`VectorMask`): mask dari poligon
-   vektor, wash/border digambar dari mask. Ganti gaya border/wash
-   (termasuk border gradasi rembes + fill tengah gaya B ep2+ dan
-   penegasan wilayah dibahas) murah, tanpa render ulang base.
+   vektor terklip daratan + antialias + MultiPolygon, bisa
+   menggambar wash/outline dari mask. Di jalur render sekarang
+   dipakai untuk cakupan darat gate; wash visual tetap dibakar
+   `render_base`.
 3. **Lapisan terpisah** (`LayerStack`): base/wilayah/glyph/label/
    pasukan/efek dikomposit per shot urut itu (urutan engine lama:
-   glyph di atas wash, di bawah label); base+wilayah dipakai
-   ulang, glyph/label/pasukan/efek per shot.
+   glyph di atas wash, di bawah label); di jalur render sekarang
+   mengomposit base/glyph/label.
 4. **Glyph sprite stamp** (`SpriteStamp`): gunung/pohon digambar
    sekali per jenis+ukuran+varian terbatas, di-stamp berulang.
    Terintegrasi opt-in `style.landscape.sprite_stamp` di
@@ -631,16 +634,27 @@ uji `tools/test_perf.py` PASS, gate `tools/test_gate_ep2.py` PASS.
 Semua opt-in: visual episode 1 tidak berubah, file final ep1
 tidak disentuh.
 
-Status sambungan (review Sonnet 2026-12-21, tujuh perbaikan wajib
-dikerjakan atas perintah Skipper "kerjakan" 17:07 WIB): hanya
-tahap 4 yang tersambung ke jalur render, opt-in
-`style.landscape.sprite_stamp`, default mati, tidak ada config
-yang menyalakannya. Tahap 1-3 adalah modul siap pakai yang belum
-dipanggil jalur render region/tactical/war. **Episode 2 render
-tes memakai jalur lama** (`info.build_washes` + `terrain_fn` +
-cache shot per `_cache_key`); sambungan tahap 1-3 hanya sesudah
-dibuktikan di render tes tanpa mengubah visual, bukan ditambal
-di tengah render. `tools/test_gate_ep2.py` PASS tidak menguji
+Status sambungan (tujuh perbaikan wajib atas perintah Skipper
+"kerjakan" 17:07 WIB, sambungan tahap 1-3 atas perintah "Oke
+lakukan" 17:12 WIB): tahap 4 opt-in
+`style.landscape.sprite_stamp`, default mati. Tahap 1-3 tersambung
+di titik komposit V17 `block_engine` di belakang flag opt-in
+`style.perf_layers`, default mati, tidak ada config yang
+menyalakannya; flag mati = jalur lama persis. Flag menyala:
+BaseCache meng-cache lapisan base selesai (`RR['finish']`:
+parchment+wash+border, sebelum glyph) dengan kunci sidik isi
+img+land+wash+konfig+kode — shot sekamera/setahun/seaktif yang
+pin-nya beda berbagi base karena base pra-glyph tidak bergantung
+pin/avoid, dan `render_region/tactical/war` tetap jalan (cache ini
+tidak melewati render base/wash); LayerStack mengomposit
+base/glyph/label urut engine lama; VectorMask menggantikan
+`poly_mask` untuk cakupan darat gate, terklip daratan. Wash tetap
+dibakar `render_base` (edge pooling + shade sesudah wash tidak
+bisa dipisah tanpa mengubah piksel); VectorMask tidak menggambar
+ulang wash. Bukti render tes shot asli B8-03 + war B8-06
+2026-12-21: frame flag mati = flag menyala = hit kedua identik
+md5, varian cache identik, wash di laut 0 px, cakupan gate sama.
+`tools/test_gate_ep2.py` PASS tidak menguji
 jalur stamp; jalur stamp diuji `tools/test_perf.py` (clipping
 `range_` 200 seed + kesetaraan piksel peak/range/forest vs gambar
 langsung). Perbaikan wajib yang sudah masuk: kanvas sprite

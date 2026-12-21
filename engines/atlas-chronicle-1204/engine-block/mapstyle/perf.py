@@ -9,13 +9,19 @@ ini akan menjadi bekal"). Empat tahap, tanpa klaim angka kecepatan:
                      dikomposit per shot.
 4. SpriteStamp    -- glyph gunung/pohon sebagai sprite, di-stamp berulang.
 
-Status sambungan (review Sonnet 2026-12-21 + perbaikan wajibnya):
-hanya SpriteStamp yang tersambung ke jalur render, opt-in
-``style.landscape.sprite_stamp`` dan default mati. BaseCache, VectorMask,
-dan LayerStack adalah modul siap pakai yang BELUM dipanggil jalur render
-region/tactical/war; episode 2 render tes memakai jalur lama
-(``info.build_washes`` + ``terrain_fn`` + cache shot per ``_cache_key``)
-sampai sambungan tahap 1-3 dibuktikan di render tes tanpa mengubah visual.
+Status sambungan (Skipper 2026-12-21 17:12 WIB "Oke lakukan"):
+tahap 1-3 tersambung di titik komposit V17 ``block_engine`` di belakang
+flag opt-in ``style.perf_layers``, default mati; flag mati = jalur lama
+persis. Flag menyala: BaseCache meng-cache lapisan base selesai
+(``RR['finish']``: parchment+wash+border, sebelum glyph) dengan kunci
+sidik isi img+land+wash+konfig+kode, jadi shot sekamera/setahun/
+seaktif yang pin-nya beda berbagi base (base pra-glyph tidak bergantung
+pin/avoid); LayerStack mengomposit base/glyph/label urut engine lama;
+VectorMask menggantikan ``poly_mask`` untuk cakupan darat gate
+(terklip daratan, wash tidak tumpah ke laut). Wash sendiri tetap
+dibakar ``render_base`` (edge pooling + shade sesudah wash tidak bisa
+dipisah tanpa mengubah piksel); VectorMask tidak menggambar ulang wash.
+SpriteStamp tetap opt-in ``style.landscape.sprite_stamp`` default mati.
 Modul ini tidak menentukan gaya; gaya mengikuti kunci yang berlaku.
 """
 import hashlib
@@ -384,3 +390,53 @@ class SpriteStamp:
         dst = layer.crop((x0, y0, x1, y1))
         solid = crop.getchannel('A').point(lambda v: 255 if v > 0 else 0)
         layer.paste(Image.composite(crop, dst, solid), (x0, y0))
+
+
+def wash_fingerprint(washes):
+    """Sidik isi daftar wash build_washes: nama/warna/dens/geometri (wkb).
+    Perubahan warna, dens, atau geometri wilayah mengubah sidik, jadi
+    base cache lama tidak dipakai untuk wash yang sudah berubah."""
+    h = hashlib.md5()
+    for w in washes or ():
+        h.update(json.dumps([w.get('name'), list(w.get('color', ())),
+                             round(float(w.get('dens', 0)), 6)],
+                            sort_keys=True, default=str).encode())
+        geom = w.get('geom')
+        h.update(getattr(geom, 'wkb', b'') or b'')
+    return h.hexdigest()[:20]
+
+
+def composite_layers(base, glyph, names):
+    """Komposit shot V17 lewat LayerStack urut engine lama
+    base -> glyph -> label. ``base`` = lapisan base selesai (finish),
+    ``glyph`` = hasil terrain_fn di atas base (opaque karena
+    terrain_fn meng-alpha_composite di atas base opaque, boleh None),
+    ``names`` = lapisan label. Mengembalikan (base_rgb, full_rgb):
+    base_rgb tanpa label, full_rgb dengan label. Operasi dan urutannya
+    sama persis jalur lama (terrain di atas finish, names
+    alpha_composite terakhir), jadi pikselnya identik."""
+    stack = LayerStack(base.size)
+    stack.set('base', base)
+    if glyph is not None:
+        stack.set('glyph', glyph)
+    without_names = stack.composite().convert('RGB')
+    if names is not None:
+        stack.set('label', names)
+    return without_names, stack.composite().convert('RGB')
+
+
+def coverage_from_washes(washes, proj, size, land_mask):
+    """Cakupan darat wash lewat VectorMask terklip daratan.
+    Mengembalikan (fraksi_darat_tertutup, piksel_wash_di_laut).
+    land_mask: PIL 'L' seukuran size (255 = darat). Piksel di laut
+    harus 0 karena mask diklip daratan sebelum diunion."""
+    land = land_mask.convert('L')
+    union = Image.new('L', tuple(size), 0)
+    for vm, _color, _dens in VectorMask.from_washes(washes, proj, size,
+                                                    land_mask=land):
+        union = ImageChops.lighter(union, vm.mask())
+    import numpy as np
+    u = np.asarray(union) > 127
+    lnd = np.asarray(land) > 0
+    cov = float((u & lnd).sum() / max(int(lnd.sum()), 1))
+    return cov, int((u & ~lnd).sum())
