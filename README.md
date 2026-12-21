@@ -20,6 +20,20 @@ pendukung (footage-finder, diturunkan dari inti 2026-12-21). Keputusan Skipper
    adalah keputusan Skipper terpisah).
 6. `CHECKLIST-PERBAIKAN-1204.md` — checklist perbaikan pilot 1204.
 
+## Urutan tahap produksi episode
+
+script-forge (naskah) → story-and-shots (arc/shot plan/still) →
+map-creator + map-timeline (peta) → produksi-vo + pencipta-bgm-sfx →
+review_kontinuitas (sebelum render final) → atlas-chronicle-engine
+(render blok, gate preflight) → assembly-and-delivery (rakit) →
+video-qa (sesudah rakit) → docs/CHECKLIST-UPLOAD.md.
+footage-finder hanya bila episode memakai footage/still asli.
+
+Perintah cek dasar dari akar repo:
+`python3 tools/cek_skill_kanonik.py` dan gate episode di
+`engines/atlas-chronicle-1204/engine-block/tools/` (preflight/test_gate_ep2);
+detail render/QC di skill atlas-chronicle-engine.
+
 ## Skill inti (10)
 
 | Skill | Peran |
