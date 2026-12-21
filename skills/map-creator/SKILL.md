@@ -91,6 +91,11 @@ Skill ini **membuat petanya**. `map-timeline` membuat episodenya (naskah, shot, 
 
 ## 3. Masking border & lokasi dari map acuan per tahun (Cliopatria)
 
+> Keputusan Skipper 2026-12-21: data peta base (base map, DEM/Terrarium,
+> gaya dasar) boleh dilampirkan ke paket serah terima; source map data
+> wilayah negara/sejenisnya (batas, wash, label periode) **dibuat baru
+> per episode/range tahun**, tidak diwariskan dari episode sebelumnya.
+
 1. **Pilih tahun dulu.** Border dan lokasi mengikuti tahun episode/shot: saring poligon acuan dengan `FromYear ≤ tahun ≤ ToYear` (contoh pilot: Cliopatria tahun 1204, 146 polity). Tahun berubah di tengah episode (mis. 1204 → 1215) = mask diganti per shot/blok, bukan satu mask untuk semua.
 2. **Mask = klaim fakta.** Setiap polity/warna wajib sumber batas + status (milik langsung / vasal / sengketa). Wilayah meragukan diputuskan **sebelum** render; warna salah = render ditahan. Contoh: Champagne/Flanders vasal Prancis tidak boleh biru solid Philip; Brittany 1203–1204 bukan milik langsung Angevin.
 3. **Border vektor smooth detailed:** poligon digambar supersample (≥3×) + smoothing Chaikin (bobot **0,75/0,25 dua sumbu** — typo 0,25/0,25 menimbulkan garis vertikal gelap), di-clip Sutherland–Hodgman ke kanvas. Border tampil sebagai TEPI WASH cat-air (wobble/bloom/pooling pigmen di tepi dalam), bukan garis solid; vasal putus-putus sepia samar saja.

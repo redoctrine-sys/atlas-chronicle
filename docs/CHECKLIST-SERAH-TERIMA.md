@@ -34,7 +34,14 @@ Centang hanya dengan bukti, bukan klaim.
 
 - [ ] Pohon aset terakit render acuan `contact-sheet-1204/assets`
       (±206 MB) diserahkan, ATAU rar di repo terbukti identik byte
-      per byte (belum terverifikasi).
+      per byte (belum terverifikasi) — TANPA still penuh (keputusan
+      Skipper 2026-12-21: still tiap episode berbeda); cukup contoh
+      still sebagai acuan gaya.
+- [ ] Data peta base (base map, DEM/Terrarium, gaya dasar) boleh
+      dilampirkan sebagai fondasi bersama antar-episode.
+- [ ] Source map data wilayah negara/sejenisnya (batas, wash, label
+      periode) DIBUAT BARU per episode/range tahun oleh agent
+      penerima dari sumber acuan — tidak diwariskan dari 1204.
 - [ ] VO final + BGM/SFX final beserta bukti lisensi per aset
       (manifest 18 aset + gate credits PASS sudah tercatat; file
       lisensi per aset belum terverifikasi satu per satu).

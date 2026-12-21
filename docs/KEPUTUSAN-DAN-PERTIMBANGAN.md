@@ -818,7 +818,9 @@ Di luar repo (workspace Muse, harus diserahkan terpisah):
 Kesimpulan aset: repo + rar di dalamnya mungkin cukup untuk membangun
 ulang aset, tetapi yang terbukti dipakai render acuan adalah pohon aset
 di workspace. Paket serah terima yang aman = repo + pohon aset terakit
-(atau bukti rar identik) + thumbnail + deskripsi/kredit.
+(atau bukti rar identik) + thumbnail + deskripsi/kredit — dengan
+penajaman keputusan Skipper 2026-12-21 di §9.6: still penuh tidak ikut,
+data peta base boleh ikut, source map wilayah dibuat baru per episode.
 
 ### 9.2 Pengetahuan di luar repo
 
@@ -895,7 +897,8 @@ Untuk melanjutkan episode berikutnya:
 
 Belum ada di repo, harus diserahkan terpisah (atau dimasukkan atas
 keputusan Skipper):
-1. Pohon aset terakit render acuan (atau bukti rar repo identik).
+1. Pohon aset terakit render acuan (atau bukti rar repo identik),
+   tanpa still penuh — cukup contoh still acuan gaya (§9.6).
 2. Thumbnail terkunci E v7.
 3. Deskripsi + kredit upload final.
 4. Dokumen keputusan & pertimbangan ini (integrasi terjadwal sesudah
@@ -917,3 +920,19 @@ kesamaan naskah repo vs stage, lisensi per aset VO/BGM/SFX, versi
 script-forge repo vs custom-skills, dan render ulang satu basis
 `285d65e` untuk semua blok. Jangan klaim paket serah terima lengkap
 sebelum lima hal itu diperiksa.
+
+
+### 9.6 Keputusan paket serah terima (Skipper, 2026-12-21 10:46 WIB)
+
+- **Still tidak dilampirkan** ke paket serah terima agent lain: still
+  tiap episode berbeda, mewariskan still episode 1204 tidak membantu
+  episode berikutnya. Yang boleh dilampirkan hanya **contoh still**
+  sebagai acuan gaya (Delacroix, panel vs selingan, non-grafis,
+  cek masa).
+- **Data peta base boleh dilampirkan**: base map, DEM/Terrarium, dan
+  gaya dasar peta adalah fondasi bersama antar-episode.
+- **Source map data wilayah negara dan sejenisnya perlu dibuat baru**
+  per episode/range tahun — batas, wash, dan label periode tidak
+  diwariskan dari episode 1204; agent penerima menyusunnya dari
+  sumber acuan (mis. Cliopatria) untuk tahun episodenya sendiri,
+  sesuai map-creator §3.
