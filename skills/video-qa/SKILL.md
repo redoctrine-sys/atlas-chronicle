@@ -67,8 +67,9 @@ shots survive into the final cut.
    it matches a stale row.
 2. **Pull frame evidence.** Contact sheets at clip boundaries and key beats
    (`references/frame-evidence.md`, `scripts/contact_sheet.py`). For volume,
-   run the embedding triage first (`references/automated-identity-qa.md`,
-   `scripts/identity_score.py`). Humans review the failures plus a sample
+   identity-embedding triage is archived generic material
+   (`references/arsip/automated-identity-qa.md`, not used for Atlas —
+   named figures are behind/far/silhouette). Humans review the failures plus a sample
    of passes. Eyes miss drift that stills catch.
 3. **Check the joins.** Continuity across every cut
    (`references/continuity.md`): geography, light, wardrobe, screen

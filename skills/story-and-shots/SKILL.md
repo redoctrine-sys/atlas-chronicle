@@ -59,7 +59,7 @@ is your job, and it gets planned before anyone touches a prompt.
 When the video's visuals are **sourced and assembled** rather than generated
 shot by shot — archive/data documentaries in the script-forge →
 footage-finder → assembly-and-delivery chain (video-creator hanya custom-skills Muse, bukan repo ini) — plan with
-`references/mode-dokumenter.md` instead of the generation workflow above.
+`references/arsip/mode-dokumenter.md` (arsip generik non-Atlas; untuk Atlas bagian Documentary mode for map-timeline di bawah yang mengikat) instead of the generation workflow above.
 The difference is one decision, made earlier: every shot's **visual source
 class is locked in the plan**, from the narration line's content type
 (location, data, event sequence, scene, person, document), before any
@@ -115,7 +115,7 @@ Bila produksi memakai skill `map-timeline`, angka tampilan, layout, gerak, kamer
 - **Kelengkapan plan.** Plan belum lengkap bila: ada baris tanpa shot, event tanpa level zoom/kanvas/alasan, `frame_km` ≠ `kanvas.frame_km`, blok pasukan di region/taktis atau shield di luar dua opsi (bukan negara di ibu kota / bukan pasukan mengikuti, termasuk shield tokoh tanpa aksi) atau tanpa pelat nama, **pertempuran memakai wash (border putus-putus justru WAJIB, bukan cacat)**, panah regional berkepala lepas, label regional/taktis/pertempuran bergaris penunjuk, simbol pertempuran tanpa nama tempat, kartu/tulisan babak di layar, atau still tokoh tak bernama / berwajah terlihat.
 
 Documentary mode also plans **rhythm and motion** (§3a of
-`references/mode-dokumenter.md`): each shot carries `gerak` (diam / kamera /
+`references/arsip/mode-dokumenter.md`): each shot carries `gerak` (diam / kamera /
 isi / bangun / parallax) and `peran_ritme` (biasa / hold / montase); maps and
 schemas default to being built in step with narration (`bangun`), and static
 is legal only with a written reason. PETA-GERAK / SKEMA-GERAK are [T]
@@ -123,7 +123,7 @@ is legal only with a written reason. PETA-GERAK / SKEMA-GERAK are [T]
 devices and lint are proven on St. Helens. (perbaikan C2/A1-A3-A4, 2026-12-03)
 
 Documentary mode also plans **reconstructions** (Rute REKONSTRUKSI in
-`references/mode-dokumenter.md`): beats whose event, mechanism, or space
+`references/arsip/mode-dokumenter.md`): beats whose event, mechanism, or space
 must be rebuilt because no footage of it exists or can be reached are
 planned as named reconstruction shots with one of two engines —
 PARALLAX-2.5D for flat material (photos/illustrations) or THREEJS-3D for
@@ -133,7 +133,7 @@ capability-proven on short test clips, not yet in a production that
 passed G-HUMAN. (rekonstruksi v1, 2026-12-03)
 
 Documentary planning is **tool-aware** (Sadar-alat in
-`references/mode-dokumenter.md`): every shot names its concrete execution
+`references/arsip/mode-dokumenter.md`): every shot names its concrete execution
 method from the chain's real capability inventory (`metode`: FOOTAGE-CARI,
 PETA-VEKTOR / PETA-GERAK / PETA-SATELIT, SKEMA-GERAK, PARALLAX-2.5D,
 THREEJS-3D, GEMINI-GENERATE, …) and who actually executes it
