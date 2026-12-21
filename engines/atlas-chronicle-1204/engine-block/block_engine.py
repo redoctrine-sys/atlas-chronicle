@@ -47,6 +47,21 @@ def _fix_shot(s):
     s = dict(s)
     s['cam'] = tuple(s['cam'])
     s['pins'] = [(n, lo, la, tuple(c), sd) for n, lo, la, c, sd in s.get('pins', [])]
+    if CFG.get('style', {}).get('label_hierarki') == 'terkunci-ep2':
+        # Peristiwa kota penting yang sama tidak titik kedua (Skipper 20:09-20:11 Baghdad):
+        # pin ditempel ke koordinat kastil kota, digambar cincin peristiwa + label di bawahnya.
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mapstyle'))
+        from mapstyle.label_hierarki import peristiwa_kota_penting as _pkp
+        _cp = CFG.get('style', {}).get('city_priority', {})
+        _penting = _cp.get('penting', _cp.get('rank', []))
+        _pins = []; _pin_kota = set()
+        for n, lo, la, c, sd in s['pins']:
+            _hit = _pkp(n, lo, la, CFG.get('style', {}).get('cities', []), _penting)
+            if _hit:
+                lo, la = _hit['lon'], _hit['lat']; _pin_kota.add(n)
+            _pins.append((n, lo, la, c, sd))
+        s['pins'] = _pins; s['pin_kota'] = _pin_kota
     if 'shields' in s: s['shields'] = [(n, lo, la, (tuple(c[0]), tuple(c[1])), e) for n, lo, la, c, e in s['shields']]
     if s.get('shields'):   # rule 25.16: a shield belongs to the pin of the same name -> sits on the pin's coordinates, shifted up SHIELD_DY px, no caption
         import unicodedata as _ud
@@ -672,6 +687,8 @@ def _cache_extra():   # engine.py (land mask / sea fix), terrain layer module + 
         b_+=b'FEEL1'+json.dumps(CFG['style']['base_feel'],sort_keys=True,default=str).encode()
     if CFG.get('style',{}).get('kota_tambah'):   # kota tambahan region nomor 2 TERKUNCI 19:42: modul + data resmi + konfigurasi masuk hash
         b_+=b'KOTA2'+open(os.path.join(_d,'mapstyle','kota_region.py'),'rb').read()+open(os.path.join(_d,'data','kota-kecil-region.json'),'rb').read()+json.dumps(CFG['style']['kota_tambah'],sort_keys=True,default=str).encode()
+    if CFG.get('style',{}).get('tactical_dari_region'):   # tactical = region map zoom lebih dekat (Skipper 20:02): konfigurasi masuk hash
+        b_+=b'TACTREG1'+json.dumps(CFG['style']['tactical_dari_region'],sort_keys=True,default=str).encode()
     return b_
 def _cache_key(si):   # palette/short/deny-box in key: config colour/label edits must invalidate cached maps (G4/G7)
     src = open(os.path.join(BASE, IN['regional_module'] if IN.get('regional_module') else 'peta/regional/render_peta_regional_uji90.py'), 'rb').read() if True else b''
@@ -772,7 +789,7 @@ for si,s in enumerate(SHOTS):
             out=[]; col={}
             _kota=list(CITIES)
             _kt=CFG.get('style',{}).get('kota_tambah') or {}
-            if _label_hierarki_on() and shot_level(s)=='region' and _kt.get('level'):
+            if _label_hierarki_on() and (shot_level(s)=='region' or (shot_level(s)=='tactical' and CFG.get('style',{}).get('tactical_dari_region'))) and _kt.get('level'):
                 from mapstyle.kota_region import kota_tambahan as _kota_tambahan
                 _ada={str(_c[0]).lower() for _c in _kota}
                 _extra=[_c for _c in _kota_tambahan(_kt.get('level'),_v.bbox) if _c[0].lower() not in _ada]
@@ -811,6 +828,9 @@ for si,s in enumerate(SHOTS):
                     TERRAIN_LOG[_si]=dict(layer_px=int(_df.sum()),in_avoid_px=int((_df&_in).sum()),sea_px=int((_df&~_RR['land']).sum()) if _RR.get('land') is not None else 0)
                     return Image.fromarray(np.asarray(_o)).convert('RGBA')
                 RR['terrain_fn']=_terrain_fn
+        elif shot_level(s)=='tactical' and _label_hierarki_on() and CFG.get('style',{}).get('tactical_dari_region'):   # tactical ep2+ = region map zoom lebih dekat (Skipper 20:02), paket visual region sama, label wilayah dikurangi maks 2, gunung muncul di landscape tactical
+            from mapstyle.kit import gradasi_cfg as _gradasi_cfg
+            RR=RV.render_region(_v,clio_dicts_for(shot_year(si),shot_year_dec(si)),_act,TERR_SEEDS+[(28.0,40.75)],[],[],{},strait=None,grey=_grey,auto_labels=_auto,city_fn=_cityfn,avoid=_avoid,inside=_inside,gradasi=_gradasi_cfg(CFG.get('style',{}).get('border_gradasi')),label_hierarki=True,label_laut=s.get('label_laut',()),label_sungai=s.get('label_sungai',()),base_feel=_base_feel_cfg(),maks_label_wilayah=2,level_sungai='tactical')
         elif shot_level(s)=='tactical':   # locked v17 tactical mockup (build_tactical16.py as a function): beige DEM base, trees, rivers, straight halo labels, dot/star cities
             import mapstyle.tactical_v17 as TV
             _cits=[(n_,lo_,la_,'star' if (n_ in RV.CITY_PENTING if _label_hierarki_on() else n_=='Paris') else 'dot') for n_,lo_,la_ in CITIES if n_ not in _pins and not any(not (_v.proj(lo_,la_)[0]+90*_fx*_kz<_a[0] or _a[2]<_v.proj(lo_,la_)[0]-8*_kz or _v.proj(lo_,la_)[1]+14*_kz<_a[1] or _a[3]<_v.proj(lo_,la_)[1]-14*_kz) for _a in _avoid)]
@@ -827,7 +847,7 @@ for si,s in enumerate(SHOTS):
                 import landscape as _LS
                 _pn=[_v.proj(_lo_,_la_) for _n_,_lo_,_la_,_c_,_sd_ in _s.get('pins',[])]
                 _sx=L_.width/_v.elev.shape[1]; _pn=[(float(_a_)*_sx,float(_b_)*_sx) for _a_,_b_ in _pn]
-                _keep=[tuple(float(_c) for _c in _b) for _b in _RR.get('boxes',[])] if (_lvl=='region' and isinstance(_lsc,dict) and _lsc.get('gunung_layer')=='atas-wash') else []   # gunung layering nomor 2 TERKUNCI 19:40: keep-out kotak label negara/kota (RR boxes); banner/peristiwa/shield/kompas sudah di _av
+                _keep=[tuple(float(_c) for _c in _b) for _b in _RR.get('boxes',[])] if (_lvl in ('region','tactical') and isinstance(_lsc,dict) and _lsc.get('gunung_layer')=='atas-wash') else []   # gunung layering nomor 2 TERKUNCI 19:40: keep-out kotak label negara/kota (RR boxes); banner/peristiwa/shield/kompas sudah di _av
                 _lso=dict(_lsc) if isinstance(_lsc,dict) else {}
                 if _lso.get('sungai_route')=='utuh-km-ep2': _lso['sungai_cerita']=list(_s.get('sungai_cerita',()) or ()) + list(_s.get('label_sungai',()) or ())   # sungai cerita data-shot digambar eksplisit walau di bawah ambang km (river route 19:51)
                 _o,_lg=_LS.draw(L_,_v,_lvl,_s.get('kode',str(_si)),_av,_pn,_RR.get('land'),_lso,os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','data') if False else TM.E.DATA,keepout=_keep)
@@ -1272,7 +1292,8 @@ def event_boxes(si, war=True, lt=None, tagged=False):
     for nama, lon, lat, col, side in s_.get('pins', []):
         x, y = XY(lon, lat); x = min(max(x, 18), MW - 18); y = min(max(y, 18), MH - 18)
         r = 16
-        boxes.append(('pin',(x - r, y - r, x + r, y + r)))
+        _rk = 30 if nama in s_.get('pin_kota', ()) else r   # cincin peristiwa mengelilingi kastil kota penting, bukan titik kedua
+        boxes.append(('pin',(x - _rk, y - _rk, x + _rk, y + _rk)))
         if _label_hierarki_on():   # peristiwa opsi C: label langsung di titik = subjek keras keep-out panel still
             boxes.append(('label_peristiwa',_peristiwa_box(x,y,nama,_label_skala(s_),_event_skala(s_)))); continue
         lab = label(nama, col)
@@ -1687,9 +1708,13 @@ for i in _times:
             if _label_hierarki_on():   # peristiwa opsi C: label langsung di titik, keep-out keras; tag sobek pensiun ep2+
                 from mapstyle.label_hierarki import draw_label_peristiwa
                 _sk=_label_skala(s); _ev=_event_skala(s); _pb=_peristiwa_box(x,y,nama,_sk,_ev)
-                if u>0: draw_label_peristiwa(frame,x,y+27*_sk*_ev,nama,map_font(20*_sk*(0.7+0.3*_ev),True),col,alpha=int(255*u)); d=ImageDraw.Draw(frame,'RGBA')   # peristiwa region 0,75x event 1,80x nomor 3, tactical/war 1,0x
-                d.ellipse([x-r,y-r,x+r,y+r],outline=(255,240,200,int(255*u)),width=3)
-                _rd=5*_ev; d.ellipse([x-_rd,y-_rd,x+_rd,y+_rd],fill=col+(int(255*u),),outline=CREAM+(int(255*u),),width=2)   # titik event membesar 1,80x region
+                if u>0: draw_label_peristiwa(frame,x,y+27*_sk*_ev,nama,map_font(20*_sk*(0.7+0.3*_ev),True),col,alpha=int(255*u)); d=ImageDraw.Draw(frame,'RGBA')   # peristiwa region 0,75x event 1,80x nomor 3, tactical/war 1,0x; label ditempel di bawah kastil bila kota sama
+                if nama in s.get('pin_kota', ()):   # cincin peristiwa mengelilingi kastil, TANPA titik kedua (Baghdad 20:11)
+                    _rk=24*_sk*_ev; d.ellipse([x-_rk,y-_rk,x+_rk,y+_rk],outline=col+(int(255*u),),width=3)
+                    d.ellipse([x-_rk-4,y-_rk-4,x+_rk+4,y+_rk+4],outline=(255,240,200,int(160*u)),width=2)
+                else:
+                    d.ellipse([x-r,y-r,x+r,y+r],outline=(255,240,200,int(255*u)),width=3)
+                    _rd=5*_ev; d.ellipse([x-_rd,y-_rd,x+_rd,y+_rd],fill=col+(int(255*u),),outline=CREAM+(int(255*u),),width=2)   # titik event membesar 1,80x region
                 lab=Image.new('RGBA',(max(1,int(_pb[2]-_pb[0])),max(1,int(_pb[3]-_pb[1])))); lx,ly=int(_pb[0]),int(_pb[1]); _moved=False
                 if u>0.9: LABEL_LOG.setdefault(si,{})[nama]=dict(dist_px=0.0,moved=False,leader=False)
             else:

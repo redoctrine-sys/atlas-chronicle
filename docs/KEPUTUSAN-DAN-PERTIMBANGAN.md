@@ -1110,7 +1110,7 @@ sebelum hal-hal itu diperiksa.
   mengizinkan ketiganya.
 
 - **Visual region map TERKUNCI FINAL 2026-12-21 19:35 WIB,
-  dikunci lagi 20:00 WIB** atas vonis Skipper ("Oke kunci
+  dikunci lagi 20:00 WIB, dikunci ulang 20:02-20:11 WIB** atas vonis Skipper ("Oke kunci
   visual ini untuk region map", lalu sesudah perbaikan
   gunung layering/tambah kota/font negara/river route:
   "Oke berarti region udah aku kunci lagi" dan "Jangan
@@ -1131,3 +1131,27 @@ sebelum hal-hal itu diperiksa.
   FINAL". Acuan dua panel dan angka riwayat yang
   bertentangan basi, jangan tampilkan sebagai terkunci.
   War/tactical/world belum dikunci visual ini.
+
+- **Kunci ulang region + tactical dari region 2026-12-21
+  20:02-20:11 WIB** atas perintah Skipper ("Aku ingin region
+  itu itu tetap ada gunung. Namun tidak ditampilkan di region
+  itu sendiri", "Tampilan gunung muncul di tactical",
+  "Tacrical map menggunakan region map namun zoom lebih
+  dekat", "Warna sungai di region map di rendahkan dikit ahar
+  tidak terlalu menghighlight", "Kunci ulang region map nya
+  setelah ini"; 20:09 shield Mesopotamia terlalu dekat font
+  dan Baghdad dua titik; 20:11 "Oke oerbaiki"): data gunung
+  region tetap dihitung glyph tidak ditampilkan di region,
+  glyph muncul di tactical layer atas wash; sungai region
+  redup 0,62 tactical normal; tactical paket region zoom
+  lebih dekat label wilayah maks 2 + inset keymap pojok;
+  shield dihitung dari titik tertinggi busur label jarak
+  konstan region+tactical; peristiwa kota penting sama
+  cincin mengelilingi kastil + label tanpa titik kedua,
+  gate preflight `peristiwa_kota` warn >5 km. Acuan tiga
+  panel region + contact sheet tactical di
+  `review-image/region-ep2-terkunci-20261221/`; paket 20:00
+  (glyph gunung region, sungai terang, shield anchor datar,
+  Baghdad dua titik) basi digantikan. Vonis visual final
+  tactical tersendiri belum diberikan; war/world belum
+  dikunci visual ini.

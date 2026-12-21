@@ -28,7 +28,9 @@
    "kerapatan_gunung": "rapat-ep2",
    "gunung": "single-085-outline20",
    "gunung_layer": "atas-wash",
-   "sungai_route": "utuh-km-ep2"
+   "sungai_route": "utuh-km-ep2",
+   "gunung_level": "tactical-saja",
+   "sungai_region_redup": 0.62
   },
   "border_gradasi": {
    "on": true,
@@ -41,7 +43,8 @@
   "base_feel": "aquilan-l2",
   "kota_tambah": {
    "level": 2
-  }
+  },
+  "tactical_dari_region": true
  },
  "rail": {
   "title": "TODO rentang tahun blok",

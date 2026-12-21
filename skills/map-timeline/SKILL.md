@@ -710,14 +710,23 @@ Yang terkunci untuk **region episode 2+**:
   `visual-terkunci-region-20261221.png` sesudah perbaikan ini
   harus ivory pucat yang sama, bukan berwarna.
 
-### Visual region map TERKUNCI FINAL (vonis Skipper 2026-12-21 19:35 WIB, dikunci lagi 20:00 WIB)
+### Visual region map TERKUNCI FINAL (vonis Skipper 2026-12-21 19:35 WIB, dikunci lagi 20:00 WIB, dikunci ulang 20:02-20:11 WIB)
 
 Kata Skipper persis atas visual terkunci region France +
 Konstantinopel: "Oke kunci visual ini untuk region map".
 Sesudah perbaikan gunung layering, tambah kota, font negara,
 dan river route, Skipper 20:00 WIB: "Oke berarti region udah
 aku kunci lagi. Dan juga perbaikan perbaikannya udah dirapikan
-ya?" lalu "Jangan sampai yang basi membingungkan". Visual tiga
+ya?" lalu "Jangan sampai yang basi membingungkan". Sesudah itu
+Skipper 20:02 WIB: "Aku ingin region itu itu tetap ada gunung.
+Namun tidak ditampilkan di region itu sendiri", "Tampilan
+gunung muncul di tactical", "Tacrical map menggunakan region
+map namun zoom lebih dekat", "Warna sungai di region map di
+rendahkan dikit ahar tidak terlalu menghighlight", "Kunci
+ulang region map nya setelah ini". Skipper 20:09 WIB menunjuk
+shield Mesopotamia terlalu dekat font dan Baghdad dua titik;
+diagnosis busur label + titik peristiwa 61 km tenggara kota
+diterima, Skipper 20:11 WIB: "Oke oerbaiki". Visual tiga
 panel France + Konstantinopel + Mesopotamia Baghdad adalah
 **acuan final region map episode 2+** —
 paket utuh berikut tidak diutak-atik lagi tanpa vonis baru
@@ -731,9 +740,17 @@ dengan acuan ini:
   1,30, mottling 0,14, kontur 0,30, gain relief 0,38);
   wash laut pale blue-grey light 242,247,248, terbaca beda
   dari land, bukan cream.
-- Gunung region single opsi 1 volume 0,85x outline -20%
-  (1,25k->1,00k, ridge ikut -20%), kerapatan rapat
-  `rapat-ep2` membentuk pegunungan; bukan bertumpuk.
+- Gunung **data tetap, glyph tidak ditampilkan di region**
+  (Skipper 20:02 WIB): model single opsi 1 volume 0,85x
+  outline -20% (1,25k->1,00k, ridge ikut -20%), kerapatan
+  rapat `rapat-ep2` tetap dihitung engine (`gunung_data_peaks`,
+  `gunung_tampil: false` region), tetapi layer glyph tidak
+  dikomposit ke frame region. Glyph yang sama **muncul di
+  tactical** (`gunung_tampil: true`). Relief/shading base
+  tetap — yang hilang glyph gunung, bukan tekstur relief.
+  Konfigurasi `style.landscape.gunung_level:
+  "tactical-saja"` template Baghdad + 24 config; tanpa itu
+  jalur lama persis. Bukan gunung bertumpuk.
 - Gunung region **layering mode nomor 2** (Skipper
   2026-12-21 19:35 WIB "Aku ingin posisi gunung di region
   map ini sebagai layering mode", 19:40 atas
@@ -744,20 +761,37 @@ dengan acuan ini:
   dari RR boxes, banner/peristiwa/shield/kompas dari avoid
   shot), sungai tidak ikut terpotong kotak label.
   Konfigurasi `style.landscape.gunung_layer: "atas-wash"`
-  region episode 2+ saja; tanpa itu jalur lama persis,
-  tactical/war/world/episode 1 tidak diubah. Visual region
-  terkunci final tetap — panel nomor 2 nyaris sama piksel
-  dengan visual final (beda hanya glyph yang terpotong
-  keep-out), acuan gambar final diganti visual tiga panel
-  terbaru pada penguncian lagi 20:00 WIB; panel dua panel
+  region + tactical dari region episode 2+; tanpa itu jalur
+  lama persis, war/world/episode 1 tidak diubah. Di region
+  layer gunung tidak ditampilkan (20:02), di tactical layer
+  itu tampil di atas wash keep-out label/kota. Acuan gambar
+  final visual tiga panel terbaru penguncian ulang
+  20:02-20:11 WIB; visual region berglyph gunung + sungai
+  terang + shield dekat busur + Baghdad dua titik
   sebelumnya basi/digantikan, jangan tampilkan sebagai
   terkunci.
 - Hierarki label skala region 0,75x: wilayah renggang sepia
   maks 3, kota penting kastil lingkaran merah penuh + serif
   besar tanpa shield di castle, shield faksi di atas nama
-  negara posisi dinaikkan sedikit (8xS), kota cerita titik
+  negara posisi dinaikkan sedikit (8xS) **dihitung dari
+  titik tertinggi busur label** (bow 0,10 x panjang label
+  baris teratas dikompensasi; label dua baris memakai baris
+  atas + bow-nya) sehingga jarak shield ke huruf tengah
+  konstan label pendek/panjang — MESOPOTAMIA tidak lagi
+  lebih dekat dari PERSIA (perbaikan Skipper 20:09-20:11,
+  region + tactical; label tactical datar bow 0 jarak sama,
+  shield castle tactical lama dihapus). Kota cerita titik
   merah italic, peristiwa label langsung di titik subjek
-  keras keep-out, tag sobek pensiun.
+  keras keep-out, tag sobek pensiun. **Peristiwa kota
+  penting yang sama tidak titik kedua**: pin bernama kota
+  penting (mis. "Baghdad 1258") ditempel engine ke
+  koordinat kastil kota itu, digambar **cincin peristiwa
+  mengelilingi kastil + label di bawahnya**, tanpa titik
+  merah terpisah; titik peristiwa terpisah hanya lokasi
+  bukan kota (kamp pengepungan, medan tempur). Gate
+  preflight `peristiwa_kota` **warn** ep2+ bila titik data
+  peristiwa bernama kota penting >5 km dari koordinat kota
+  (renderer menempel cincin, data tetap diperingatkan).
 - Skala simbol region: banner pasukan 0,52x, logo kota
   utama 1,55x, event 1,80x, kota kecil 2,10x.
 - Font region: kota besar 1,67x, nama kota kecil 1,65x,
@@ -778,6 +812,11 @@ dengan acuan ini:
 - Nama sungai format "Nama R." R. di belakang mengikuti
   alur, setiap sungai yang benar-benar digambar bernama
   dari data Natural Earth; label tanpa garis tidak tampil.
+  **Warna sungai region direndahkan sedikit** (Skipper
+  20:02 WIB agar tidak terlalu highlight): layer sungai
+  region alpha + desaturasi **0,62x** ke parchment
+  (`style.landscape.sungai_region_redup: 0.62`), label
+  "Nama R." tetap terbaca; sungai tactical normal.
 - **River route DIPERBAIKI semua wilayah region ep2+**
   (Skipper 2026-12-21 19:48 "Terus check river routenya.
   Apakah sudah benar dan presisi?", audit menemukan garis
@@ -821,7 +860,8 @@ dengan acuan ini:
   prioritas terendah, namanya pindah atau kotanya gugur
   supaya **label negara tidak ter-drop karena kota
   tambahan**. Tanpa konfigurasi jalur lama persis;
-  tactical/war/world/episode 1 tidak diubah.
+  war/world/episode 1 tidak diubah; tactical dari region
+  memakai kota tambahan yang sama.
 - Acuan visual terkunci di repo:
   `review-image/region-ep2-terkunci-20261221/` + `README.md`
   di folder itu (`visual-terkunci-region.png` tiga panel
@@ -831,29 +871,51 @@ dengan acuan ini:
   `mesopotamia-baghdad-1258-region.png`), ciri terverifikasi
   dari gambar sebelum dicatat: parchment ivory bertekstur,
   gradasi ungu Champagne/Byzantium dan Mesopotamia/Persia,
-  laut light, gunung single rapat kecil layer atas wash,
-  kastil merah Paris/Constantinople/Baghdad bersih, shield
-  di atas nama negara, banner kecil, kota tambahan, sungai
-  utuh "Nama R." termasuk Sakarya/Euphrates/Tigris, nama
-  laut jelas.
+  laut light, **tanpa glyph gunung di region**, sungai
+  redup, kastil merah Paris/Constantinople/Baghdad bersih,
+  **Baghdad satu kastil + cincin peristiwa + label
+  "Baghdad 1258" tanpa titik kedua**, shield di atas nama
+  negara jarak konstan (MESOPOTAMIA sama jauhnya dengan
+  PERSIA), banner kecil, kota tambahan, sungai utuh
+  "Nama R." termasuk Sakarya/Euphrates/Tigris, nama laut
+  jelas. Panel tactical acuan pendamping
+  `contact-sheet-tactical-region.png` +
+  `*-tactical.png`: region map zoom lebih dekat, glyph
+  gunung muncul (Anatolia/Zagros jelas, France
+  Paris-Champagne dataran rendah jujur jarang), sungai
+  normal, inset keymap region pojok kiri bawah + kotak
+  merah area tactical.
 - **Yang basi jangan membingungkan** (Skipper 20:00 WIB):
   angka dan acuan riwayat di sub-bagian sebelum ini yang
   digantikan paket final — fill +0,06, banner 0,65x sebagai
   final, font kota 1,45x/1,30x sebagai final, font negara
   1,20x nomor 2, shield di castle/samping, laut parchment/
-  cream, gunung bertumpuk/tipis/rapi/di bawah wash, kota
-  hanya penting/cerita, label negara hilang/terpotong, dan
-  sungai per potongan ambang derajat — adalah riwayat vonis,
+  cream, gunung bertumpuk/tipis/rapi/di bawah wash, **glyph
+  gunung tampil di region + sungai region terang (paket
+  20:00)**, **shield dihitung dari anchor datar tanpa
+  kompensasi busur**, **Baghdad dua titik/titik peristiwa
+  kota sama terpisah**, kota hanya penting/cerita, label
+  negara hilang/terpotong, dan sungai per potongan ambang
+  derajat — adalah riwayat vonis,
   **bukan acuan terkunci**. Daftar basi lengkap di
   `review-image/region-ep2-terkunci-20261221/README.md`
   §"Basi — DIGANTIKAN". Bila bertentangan, sub-bagian final
   ini yang berlaku.
-- **Hanya region yang dikunci final vonis ini.** War,
-  tactical, dan world belum dikunci visual ini: war masih
-  ditunda ("War map nanti", 18:18), world tidak diubah
-  ("World menurutku dah oke", 15:30), tactical mengikuti
-  bagian yang sudah terkunci untuknya (gradasi, hierarki
-  label dikurangi) sampai vonis visualnya sendiri.
+- **Tactical = region map zoom lebih dekat** (Skipper
+  20:02 WIB): paket visual region yang sama (base, gradasi,
+  hierarki label, kota tambahan, shield busur, peristiwa
+  cincin kastil), kamera lebih dekat, label wilayah
+  dikurangi maks 2, glyph gunung muncul layer atas wash,
+  sungai normal, inset keymap region pojok + kotak area
+  tactical wajib. Konfigurasi `style.tactical_dari_region:
+  true` template Baghdad + 24 config; tanpa itu tactical
+  lama episode 1 persis. Arah tactical ini terkunci
+  perintah Skipper; vonis visual final tactical tersendiri
+  belum diberikan — jangan klaim lebih dari itu.
+- **Hanya region yang dikunci ulang final vonis ini** +
+  arah tactical di atas. War dan world belum dikunci visual
+  ini: war masih ditunda ("War map nanti", 18:18), world
+  tidak diubah ("World menurutku dah oke", 15:30).
   Episode 1 apa adanya.
 
 ### Pohon war TERKUNCI (vonis Skipper 2026-12-21 sore)

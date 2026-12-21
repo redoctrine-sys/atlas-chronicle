@@ -801,13 +801,17 @@ ulang still episode 1.
   adanya.
 - **Visual region map terkunci final (vonis Skipper
   2026-12-21 19:35 WIB, "Oke kunci visual ini untuk region
-  map", dikunci lagi 20:00 WIB sesudah perbaikan):** paket
-  region ep2+ utuh (gradasi lebar + fill +0,15 + celah
-  varian 3, tekstur B++, gunung single 0,85x outline -20%
-  rapat layering nomor 2 atas wash, laut blue light,
+  map", dikunci lagi 20:00 WIB, dikunci ulang 20:02-20:11
+  WIB):** paket region ep2+ utuh (gradasi lebar + fill
+  +0,15 + celah varian 3, tekstur B++, **data gunung tetap
+  glyph tidak ditampilkan di region, muncul di tactical**,
+  **sungai region redup 0,62**, laut blue light,
   hierarki label 0,75x, banner 0,52x, kota utama 1,55x,
   event 1,80x, kota kecil 2,10x, shield atas nama negara
-  naik, font negara 1,40x, font kota besar 1,67x/kota
+  naik **dihitung titik tertinggi busur label jarak
+  konstan**, **peristiwa kota penting sama cincin kastil
+  tanpa titik kedua + gate warn >5 km**, font negara
+  1,40x, font kota besar 1,67x/kota
   kecil 1,65x/pasukan 1,30x/laut 1,25x/sungai 1,25x,
   tambah kota kepadatan nomor 2, sungai utuh >=120 km
   busur semua wilayah format "Nama R.") adalah acuan
@@ -817,8 +821,13 @@ ulang still episode 1.
   map-timeline §"Visual region map TERKUNCI FINAL"; skill
   ini tidak menyalinnya. Angka riwayat yang bertentangan
   (fill +0,06, banner 0,65x final, shield castle, laut
-  parchment/cream, sungai ambang derajat) basi, jangan
-  tampilkan sebagai terkunci. War/tactical/world belum
+  parchment/cream, sungai ambang derajat, glyph gunung
+  tampil di region + sungai region terang, shield tanpa
+  kompensasi busur, Baghdad dua titik) basi, jangan
+  tampilkan sebagai terkunci. **Tactical = region map zoom
+  lebih dekat + gunung muncul + inset keymap** (Skipper
+  20:02 WIB, label wilayah maks 2); vonis visual final
+  tactical tersendiri belum diberikan. War/world belum
   dikunci visual ini. Episode 1 apa adanya.
 - **Variasi tempat/peristiwa:** still dinilai dari variasi, bukan hanya
   jumlah. Jangan mengulang kota yang sama beruntun (pelajaran Blok 18:

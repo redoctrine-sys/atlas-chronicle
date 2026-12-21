@@ -54,7 +54,13 @@ diubah. Digambar di sumbernya di lapisan label engine, bukan inpaint.
 7. Peristiwa opsi C iterasi2: label langsung di titik peristiwa,
    didaftarkan subjek keras keep-out (panel_gate.HARD_KINDS
    "label_peristiwa") supaya slot panel still dilarang menutupnya.
-   Tag sobek pensiun episode 2+.
+   Tag sobek pensiun episode 2+. Perbaikan Skipper 2026-12-21
+   20:09-20:11: shield dihitung dari titik tertinggi busur label
+   negara (jarak konstan label pendek/panjang, region+tactical);
+   peristiwa di kota penting yang sama tidak diberi titik kedua,
+   cincin peristiwa mengelilingi kastil pada koordinat kota dan
+   label ditempel di bawahnya; gate preflight memperingatkan
+   titik peristiwa bernama kota penting >5 km dari kotanya.
 """
 import json, math, os
 
@@ -384,3 +390,43 @@ def draw_label_peristiwa(layer, cx, cy, text, fnt, col, alpha=255):
     lay = _tracked_layer(text, fnt, 0, tuple(col[:3]) + (alpha,),
                          halo_alpha=int(220 * alpha / 255))
     return _put(layer, lay, cx, cy)
+
+
+def jarak_km(lon1, lat1, lon2, lat2):
+    """Jarak haversine km untuk gate peristiwa/kota penting."""
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    dp, dl = p2 - p1, math.radians(lon2 - lon1)
+    h = (math.sin(dp / 2) ** 2
+         + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2)
+    return 2 * 6371.0 * math.asin(min(1.0, math.sqrt(h)))
+
+
+def peristiwa_kota_penting(nama, lon, lat, cities, penting):
+    """Kota penting yang disebut nama peristiwa, atau None.
+
+    cities: [(nama, lon, lat, ...)], penting: nama kota penting.
+    Bila cocok, peristiwa ditempel ke kastil kota itu (cincin +
+    label), bukan titik kedua di koordinat geseran manual.
+    Mengembalikan dict kota/lon/lat/jarak_km dari titik asal.
+    """
+    import re as _re
+    import unicodedata as _ud
+
+    def _norm(t):
+        t = ''.join(c for c in _ud.normalize('NFD', str(t))
+                    if _ud.category(c) != 'Mn')
+        return _re.sub(r'[^a-z0-9]+', ' ', t.casefold()).strip()
+
+    nama_n = ' ' + _norm(nama) + ' '
+    penting_n = {_norm(x) for x in (penting or ())}
+    for kota in cities or ():
+        if not kota or len(kota) < 3:
+            continue
+        kota_n = _norm(kota[0])
+        if kota_n not in penting_n:
+            continue
+        if (' ' + kota_n + ' ') in nama_n:
+            return dict(kota=kota[0], lon=float(kota[1]),
+                        lat=float(kota[2]),
+                        jarak_km=jarak_km(lon, lat, kota[1], kota[2]))
+    return None

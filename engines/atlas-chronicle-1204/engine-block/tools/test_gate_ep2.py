@@ -48,7 +48,7 @@ def shot_pembuka(kode='B1-01', **kw):
     return shot(kode, **kw)
 
 
-def config_blok(n):
+def config_blok(n, style_extra=None):
     return dict(
         block=dict(number=n, expected_shots=0, snapshot_year=1258, tail_s=1.2),
         inputs=dict(format='format/v6.5.json', shot_plan='shot_plan.json',
@@ -56,7 +56,7 @@ def config_blok(n):
                     fonts_dir='peta/fonts', world_map='peta/world.png',
                     cliopatria='peta/cliopatria.geojson',
                     still_dir='still', vo_dir='vo'),
-        style=dict(short={}, cities=[], landscape=dict(on=True)),
+        style={**dict(short={}, cities=[], landscape=dict(on=True)), **(style_extra or {})},
         rail=dict(title='1251-1264', subtitle='', names=[]),
         legend=dict(max_rows=3),
         gates_qa=dict(landscape_gate='fail', fullscreen_gate='fail',
@@ -65,7 +65,7 @@ def config_blok(n):
 
 def run_preflight(shots, rows, episode=2, blocks='1', config_blocks=(1,),
                   still_files=('still/B1-01.jpg',), rusak_data_shot=False,
-                  plan_blok=None):
+                  plan_blok=None, style_extra=None):
     d = tempfile.mkdtemp(prefix='gate-ep2-')
     try:
         assets = os.path.join(d, 'assets')
@@ -91,7 +91,7 @@ def run_preflight(shots, rows, episode=2, blocks='1', config_blocks=(1,),
             os.makedirs(os.path.dirname(p), exist_ok=True)
             open(p, 'wb').write(b'\xff\xd8\xff\xd9')  # isi tidak dibaca preflight
         for n in config_blocks:
-            json.dump(config_blok(n), open(os.path.join(
+            json.dump(config_blok(n, style_extra), open(os.path.join(
                 epdir, 'engine-block', 'configs', 'blok%02d.json' % n), 'w'))
         json.dump(dict(entries=[dict(match='Yuan Dynasty', kind='polity',
                                      not_before=1271, status='terverifikasi',
@@ -245,6 +245,22 @@ def main():
         [pembuka(), baris('B1-02', 'The region waits.', offset=10)])
     cek('POSITIF region tanpa inset = tanpa warn inset_keymap (tidak wajib)',
         rc == 0 and 'inset_keymap' not in gates(t, 'warn') and not gates(t),
+        'rc=%s %s' % (rc, gates(t, 'warn')))
+
+    # 0a6. peristiwa kota penting sama >5 km = warn peristiwa_kota (Baghdad dua titik)
+    _style_kota = dict(cities=[['Baghdad', 44.36, 33.31]],
+                       city_priority=dict(penting=['Baghdad']))
+    rc, t, out = run_preflight(
+        [shot_pembuka(pins=[['Baghdad 1258', 44.90, 33.00, [168, 52, 38], 'r']])],
+        [pembuka()], style_extra=_style_kota)
+    cek('peristiwa Baghdad 61 km dari kota = warn peristiwa_kota, exit 0',
+        rc == 0 and 'peristiwa_kota' in gates(t, 'warn') and not gates(t),
+        'rc=%s %s %s' % (rc, gates(t, 'warn'), out[-300:]))
+    rc, t, out = run_preflight(
+        [shot_pembuka(pins=[['Baghdad 1258', 44.36, 33.31, [168, 52, 38], 'r']])],
+        [pembuka()], style_extra=_style_kota)
+    cek('POSITIF peristiwa Baghdad di koordinat kota = tanpa warn peristiwa_kota',
+        rc == 0 and 'peristiwa_kota' not in gates(t, 'warn') and not gates(t),
         'rc=%s %s' % (rc, gates(t, 'warn')))
 
     # 0b. positif panel terikat kata kunci tepat waktu

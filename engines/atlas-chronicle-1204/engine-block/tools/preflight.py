@@ -25,6 +25,7 @@ Gate:
   label_deny      label polity/kota ada di daftar deny (data/label-deny-list.json); status verifikasi dicatat
   wash_near       wash digambar hanya via toleransi (kepemilikan salah di tahun shot) -> butuh keputusan/data Muse
   snapshot_pin    snapshot_year terkunci beda jauh dari chip tahun shot (kilas balik)
+  peristiwa_kota  warn ep2+: titik peristiwa bernama kota penting >5 km dari kota itu (Skipper 20:09-20:11 Baghdad dua titik; renderer menempel cincin ke kastil, data tetap diperingatkan)
   rail_span       rail.title tidak mencakup tahun shot blok (engine memperbaiki otomatis; hanya info)
 
 Gate keras ep2+ (2026-12-21, sesudah rakit final ep1; ep1 legacy = warn/info
@@ -296,6 +297,21 @@ def run_block(assets, n, deny, over, plan):
                     if max(gaps_) > 180:
                         add(k, 'encirclement', 'error',
                             'ring tertutup diklaim tetapi celah bearing terbesar %.0f derajat (>180): blok hanya di satu sisi sasaran, tidak encircled' % max(gaps_))
+        # peristiwa kota penting sama (Skipper 2026-12-21 20:09
+        # Baghdad dua titik, 20:11 "Oke oerbaiki"): pin bernama kota
+        # penting wajib di koordinat kota itu; >5 km = warn, renderer
+        # menempel cincin peristiwa ke kastil tanpa titik kedua.
+        if EPISODE[0] >= 2 and s.get('pins'):
+            sys.path.insert(0, ENG); sys.path.insert(0, os.path.join(ENG, 'mapstyle'))
+            from mapstyle.label_hierarki import peristiwa_kota_penting as _pkp
+            _cp = cfg.get('style', {}).get('city_priority', {})
+            _penting = _cp.get('penting', _cp.get('rank', []))
+            for _pn, _plo, _pla, *_rest in s.get('pins', []):
+                _hit = _pkp(_pn, _plo, _pla, cfg.get('style', {}).get('cities', []), _penting)
+                if _hit and _hit['jarak_km'] > 5:
+                    add(k, 'peristiwa_kota', 'warn',
+                        'titik peristiwa "%s" %.0f km dari kota penting %s (>5 km): peristiwa kota sama ditempel cincin ke kastil pada koordinat kota, bukan titik kedua; perbaiki koordinat pin data-shot'
+                        % (_pn, _hit['jarak_km'], _hit['kota']))
         # inset keymap region (aturan Skipper 2026-12-21 15:20: "Di war
         # map. Pastikan ada region map key map. Kecil di pojokan agar
         # orang tau lokasi dimana. Begitupun tactical map"): shot war/

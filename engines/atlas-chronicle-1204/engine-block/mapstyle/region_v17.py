@@ -21,7 +21,7 @@ VIS = [1.0, 1.0]   # visible share of the map canvas (engine: rail on the right,
 VASSAL_DENS = 0.35   # vassal of an event party: same colour family, below the event realm's 0.55   # background (non-event) realms: coloured, clearly below the event realms' 0.55 (Ridho 2026-12-16)
 GAIN = 0.34
 
-def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, strait=None, grey=(), hide_names=(), auto_labels=(), city_fn=None, avoid=(), inside=None, tidy=True, gradasi=None, label_hierarki=False, label_laut=(), label_sungai=(), base_feel=None):   # label_hierarki ep2+ terkunci (Skipper 2026-12-21 18:04-18:11), skala region opsi A 0,75x (18:18); label_laut/label_sungai dari data-shot, tidak dikarang
+def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, strait=None, grey=(), hide_names=(), auto_labels=(), city_fn=None, avoid=(), inside=None, tidy=True, gradasi=None, label_hierarki=False, label_laut=(), label_sungai=(), base_feel=None, maks_label_wilayah=3, level_sungai='region'):   # label_hierarki ep2+ terkunci (Skipper 2026-12-21 18:04-18:11), skala region opsi A 0,75x (18:18); label_laut/label_sungai dari data-shot, tidak dikarang
     """v: mapstyle View. clio: list of dict(name, member, geom). labels: [(text 'A|B', lon, lat, size, track)].
     cities: [(name, lon, lat, charge)]. city_col: {name: rgb}. Returns dict(base=RGBA, names=RGBA, boxes=..., land=bool, wash=..., metrics)."""
     wash = build_washes(v, clio)
@@ -42,7 +42,7 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
     _ku = 1.55 if label_hierarki else 1.0   # skala simbol region nomor 3 terkunci (Skipper 19:06/19:11): kota utama 1,55x
     _kk = 2.10 if label_hierarki else 1.0   # kota kecil 2,10x; banner 0,52x di symbols, event 1,80x di block_engine
     fl = lambda sz: font(sz * S, bold=True)
-    lab_paths = []; lab_gid = []; lab_geom = {}   # gid -> (x, y, sz) untuk shield di atas nama negara ep2+ terkunci 19:16
+    lab_paths = []; lab_gid = []; lab_geom = {}   # gid -> (x, y, sz, bow_baris_atas) shield di atas nama negara; bow dikompensasi 20:11 supaya jarak shield-huruf tengah konstan
     px_labels = []
     for txt, geom, two in auto_labels:   # shot-specific: placed by pole of inaccessibility, shrunk to fit (info.label_fit), same arc/halo drawing as the mockup labels
         if inside: from partition import geom_inside_box; geom = geom_inside_box(v, geom, inside)
@@ -63,7 +63,9 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
             if any(not (bx_[2] <= q[0] or q[2] <= bx_[0] or bx_[3] <= q[1] or q[3] <= bx_[1]) for q in list(taken) + list(avoid)):
                 dropped.append((t.replace('|', ' '), 'avoid zone' if any(not (bx_[2] <= q[0] or q[2] <= bx_[0] or bx_[3] <= q[1] or q[3] <= bx_[1]) for q in avoid) else 'overlaps label')); continue
             taken.append(bx_)
-        f = fl(sz); lines = t.split('|'); lab_geom[t] = (x, y, sz)
+        f = fl(sz); lines = t.split('|')
+        _bow = 0.10 * text_w(f, lines[0], tr * S)   # kenaikan tengah busur baris teratas (arc_through bow=0,10*L)
+        lab_geom[t] = (x, y, sz, _bow)
         for i, ln in enumerate(lines):
             L_ = text_w(f, ln, tr * S); yy = y + (i - (len(lines) - 1) / 2) * sz * S * 1.15
             lab_paths.append((arc_through(x, yy, L_, 0.10 * L_), ln, f, tr * S)); lab_gid.append(t)
@@ -97,11 +99,11 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
     if _drop_gid:
         _keep_i = [i for i, gid in enumerate(lab_gid) if gid not in _drop_gid]
         lab_paths = [lab_paths[i] for i in _keep_i]; lab_boxes = [lab_boxes[i] for i in _keep_i]; lab_gid = [lab_gid[i] for i in _keep_i]
-    if label_hierarki:   # wilayah A: maks 3 label wilayah/frame region (urutan auto: aktif dulu dari engine, lalu luas)
-        _cap = list(dict.fromkeys(lab_gid))[:3]
+    if label_hierarki:   # wilayah A: maks 3 label wilayah/frame region, dikurangi tactical dari region (maks 2); urutan auto aktif dulu lalu luas
+        _cap = list(dict.fromkeys(lab_gid))[:maks_label_wilayah]
         _keep_i = [i for i, gid in enumerate(lab_gid) if gid in _cap]
         for gid in dict.fromkeys(lab_gid):
-            if gid not in _cap: dropped.append((gid.replace('|', ' '), 'label wilayah >3 hierarki ep2+'))
+            if gid not in _cap: dropped.append((gid.replace('|', ' '), 'label wilayah >%d hierarki ep2+' % maks_label_wilayah))
         lab_paths = [lab_paths[i] for i in _keep_i]; lab_boxes = [lab_boxes[i] for i in _keep_i]; lab_gid = [lab_gid[i] for i in _keep_i]
     for b in lab_boxes: kbox(b, 4 * S)
     grp_pre = {}
@@ -197,7 +199,7 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
                     lab_paths = [(pth + [_dx, _dy], ln, f, tr) if gid == _gid else (pth, ln, f, tr) for (pth, ln, f, tr), gid in zip(lab_paths, lab_gid)]
                     lab_boxes = [(b[0] + _dx, b[1] + _dy, b[2] + _dx, b[3] + _dy) if gid == _gid else b for b, gid in zip(lab_boxes, lab_gid)]
                     grp_pre[_gid] = (_b[0] + _dx, _b[1] + _dy, _b[2] + _dx, _b[3] + _dy)
-                    if _gid in lab_geom: lab_geom[_gid] = (lab_geom[_gid][0] + _dx, lab_geom[_gid][1] + _dy, lab_geom[_gid][2])
+                    if _gid in lab_geom: lab_geom[_gid] = (lab_geom[_gid][0] + _dx, lab_geom[_gid][1] + _dy, lab_geom[_gid][2], lab_geom[_gid][3] if len(lab_geom[_gid]) > 3 else 0)
         keep_l = [i for i, (b, gid) in enumerate(zip(lab_boxes, lab_gid)) if not any(ovb(grp_pre[gid], z) for z in kb_) and not any(ovb(grp_pre[gid], z) for z in avoid) and grp_pre[gid][0] >= 4 * S and grp_pre[gid][1] >= 4 * S and grp_pre[gid][2] <= W * VIS[0] - 4 * S and grp_pre[gid][3] <= H * VIS[1] - 4 * S]   # also: label cut by the frame edge = not drawn (no cut text)
         for i in range(len(lab_gid)):
             if i not in keep_l and lab_gid[i] not in [lab_gid[j] for j in keep_l]: dropped.append((lab_gid[i].replace('|', ' '), 'label: crosses city or frame edge'))
@@ -287,13 +289,13 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
         _d = ImageDraw.Draw(lay)
         for _gid in dict.fromkeys(lab_gid):
             if _gid not in lab_geom: continue
-            _x, _y, _sz = lab_geom[_gid]; _baris = _gid.count('|') + 1
+            _x, _y, _sz = lab_geom[_gid][:3]; _bow = lab_geom[_gid][3] if len(lab_geom[_gid]) > 3 else 0; _baris = _gid.count('|') + 1
             _tok = set(_gid.replace('|', ' ').upper().split())
             _cand = [w for w in wash if _tok and (_tok <= set(w['name'].upper().replace('-', ' ').split()) or set(w['name'].upper().replace('-', ' ').split()) <= _tok)]
             _col = min(_cand, key=lambda w: w['geom'].area)['color'] if _cand else (120, 95, 60)
             _w, _h = 26 * _sk * S, 32 * _sk * S   # 2x shield castle lama, terbaca di atas label (sheet shield-negara/samping)
             _atas = _y - (_baris - 1) / 2 * _sz * S * 1.15
-            _dsk(_d, _x, _atas - _sz * S * 1.05 - _h / 2 - 3 * S - _shield_naik * S, _w, _h, _col)   # posisi shield terhadap font dinaikkan sedikit (19:23/19:27 nomor 2)
+            _dsk(_d, _x, _atas - _bow - _sz * S * 1.05 - _h / 2 - 3 * S - _shield_naik * S, _w, _h, _col)   # shield dari titik tertinggi busur label: jarak konstan label pendek/panjang (Skipper 20:09-20:11); naik 8xS nomor 2 tetap
     _extra_boxes = []
     if label_hierarki:
         from label_hierarki import draw_label_laut, draw_label_sungai, skala_font as _sf, SEA_REGION_JELAS as _sea_jelas
@@ -301,7 +303,7 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
             _lx, _ly = P(lb['lon'], lb['lat'])
             _extra_boxes.append(draw_label_laut(lay, _lx, _ly, lb['text'], font(16 * _sk * _sf('region', 'laut') * S, italic=True), 7 * _sk * _sf('region', 'laut') * S, angle=lb.get('angle', 5), alpha=255, color=_sea_jelas))   # nama laut diperjelas opsi B terkunci 19:31: 1,25x alpha penuh warna tegas, region saja
         from label_hierarki import sungai_tergambar
-        for lb in sungai_tergambar(v.bbox, DATA, 'region', sungai_cerita=label_sungai or ()):   # nama sungai "Nama R." TERKUNCI 19:26: river route diperbaiki 19:51 semua wilayah region ep2+: seleksi sungai utuh ambang 120 km busur river_route sama dengan garis landscape sungai_route utuh-km-ep2, sungai cerita data-shot label_sungai eksplisit, nama ganda seragam, anchor tengah busur
+        for lb in sungai_tergambar(v.bbox, DATA, level_sungai, sungai_cerita=label_sungai or ()):   # nama sungai "Nama R." TERKUNCI 19:26: river route diperbaiki 19:51 semua wilayah region ep2+: seleksi sungai utuh ambang 120 km busur river_route sama dengan garis landscape sungai_route utuh-km-ep2, sungai cerita data-shot label_sungai eksplisit, nama ganda seragam, anchor tengah busur
             _pts = [P(lo_, la_) for lo_, la_ in lb['pts']]
             _hind = [b_tx for _n,_x,_y,_ch,_bs,b_tx in city_geo if b_tx] + [(x-34*S,y-34*S,x+34*S,y+34*S) for _n,x,y,_ch,_bs,_bt in city_geo] + list(_extra_boxes)
             _b = draw_label_sungai(lay, _pts, lb['text'], font(14 * _sk * _sf('region', 'sungai') * S, italic=True), track=S * _sk, hindari=_hind)   # anchor tengah busur digeser bila menabrak kota/label (Seine/Paris)   # font sungai dinaikkan opsi B terkunci 19:31: 1,25x region saja

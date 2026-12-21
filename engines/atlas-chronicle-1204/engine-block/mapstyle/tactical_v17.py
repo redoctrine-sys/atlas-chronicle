@@ -132,14 +132,24 @@ def render_tactical(v, clio, active, labels=(), cities=(), grey=(), auto_labels=
             _extra_boxes.append(draw_label_laut(lay, _lx, _ly, lb['text'], font(16 * S, italic=True), 7 * S, angle=lb.get('angle', 5)))
         d = ImageDraw.Draw(lay)
     for (t, x, y, sz, tr), b in placed:
-        if label_hierarki: draw_label(d, x, y, t, min(sz, 16), tr, col=(120, 95, 60))   # wilayah A renggang sepia, diperkecil di tactical
+        if label_hierarki:
+            draw_label(d, x, y, t, min(sz, 16), tr, col=(120, 95, 60))   # wilayah A renggang sepia, diperkecil di tactical
+            # shield di atas nama negara, bukan di castle (terkunci 19:16; perbaikan 20:11 region+tactical):
+            # label tactical datar (bow=0), jarak shield ke huruf konstan seperti region sesudah kompensasi busur.
+            from label_hierarki import draw_shield_kecil as _dsk, SHIELD_NAIK_REGION as _shield_naik
+            _tok = set(t.replace(chr(10), ' ').upper().split())
+            _cand = [w for w in wash if _tok and (_tok <= set(w['name'].upper().replace('-', ' ').split()) or set(w['name'].upper().replace('-', ' ').split()) <= _tok)]
+            _col = min(_cand, key=lambda w: w['geom'].area)['color'] if _cand else (120, 95, 60)
+            _sz = min(sz, 16); _baris = t.count(chr(10)) + 1
+            _w, _h = 26 * S, 32 * S
+            _atas = y - (_baris - 1) / 2 * _sz * S * 1.15
+            draw_shield_kecil(d, x, _atas - _sz * S * 1.05 - _h / 2 - 3 * S - _shield_naik * S, _w, _h, _col)
         else: draw_label(d, x, y, t, sz, tr)
     for n, x, y, kind, b in city_geo:
         _fc = fc_penting if (label_hierarki and kind == 'star') else (fc_biasa if label_hierarki else fc)
         if label_hierarki and kind == 'star':
-            from label_hierarki import draw_kastil_lingkaran_merah, draw_shield_kecil
-            draw_kastil_lingkaran_merah(d, x, y, 17 * S)
-            draw_shield_kecil(d, x + 20 * S, y - 15 * S, 13 * S, 16 * S, (city_col or {}).get(n, (150, 130, 100)))
+            from label_hierarki import draw_kastil_lingkaran_merah
+            draw_kastil_lingkaran_merah(d, x, y, 17 * S)   # shield castle dihapus; shield di atas nama negara (19:16, region+tactical 20:11)
         elif label_hierarki:
             from label_hierarki import draw_titik_kota_merah
             draw_titik_kota_merah(d, x, y, 4 * S)

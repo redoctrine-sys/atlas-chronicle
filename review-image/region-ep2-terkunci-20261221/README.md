@@ -1,10 +1,16 @@
-# Acuan visual region episode 2+ — TERKUNCI FINAL, dikunci lagi 2026-12-21 20:00 WIB
+# Acuan visual region episode 2+ — TERKUNCI FINAL, dikunci lagi 2026-12-21 20:00 WIB, dikunci ulang 20:02-20:11 WIB
 
 Vonis Skipper 2026-12-21 19:35 WIB: "Oke kunci visual ini untuk
 region map". Sesudah perbaikan gunung layering, tambah kota,
 font negara, dan river route, Skipper 20:00 WIB: "Oke berarti
 region udah aku kunci lagi. Dan juga perbaikan perbaikannya udah
 dirapikan ya?" lalu "Jangan sampai yang basi membingungkan".
+Sesudah itu Skipper 20:02 WIB: region tetap ada gunung namun
+tidak ditampilkan di region, tampilan gunung muncul di
+tactical, tactical memakai region map zoom lebih dekat, warna
+sungai region direndahkan, kunci ulang region sesudahnya.
+Skipper 20:09 WIB menunjuk shield Mesopotamia terlalu dekat
+font dan Baghdad dua titik; 20:11 WIB "Oke oerbaiki".
 
 ## Acuan yang berlaku
 
@@ -13,20 +19,33 @@ dirapikan ya?" lalu "Jangan sampai yang basi membingungkan".
 - `france-b1-03-region.png`
 - `konstantinopel-b8-03-region.png`
 - `mesopotamia-baghdad-1258-region.png`
+- `contact-sheet-tactical-region.png` — region kiri, tactical
+  zoom dekat kanan (France + Konstantinopel + Mesopotamia).
+- `france-tactical.png`, `konstantinopel-tactical.png`,
+  `mesopotamia-baghdad-tactical.png`
 
 Ciri terverifikasi dari gambar: parchment ivory bertekstur B++;
 border gradasi rembes lebar + fill tengah +0,15 + celah
 antarwilayah dibagi wilayah terdekat; laut pale blue-grey light
-242,247,248; gunung single rapat volume 0,85x outline -20%
-sebagai layer di atas wash dan di bawah sungai/label/banner/
-shield; hierarki label skala region 0,75x; kastil lingkaran
-merah penuh bersih tanpa shield di castle; shield di atas nama
-negara; font negara 1,40x; banner 0,52x; logo kota utama
+242,247,248; **tanpa glyph gunung di region** (data gunung
+single rapat volume 0,85x outline -20% tetap dihitung, tidak
+ditampilkan; relief base tetap); **sungai region redup 0,62**;
+hierarki label skala region 0,75x; kastil lingkaran merah
+penuh bersih tanpa shield di castle; **Baghdad satu kastil +
+cincin peristiwa + label "Baghdad 1258" tanpa titik kedua**;
+shield di atas nama negara **jarak konstan dari titik
+tertinggi busur label** (MESOPOTAMIA sama jauhnya dengan
+PERSIA); font negara 1,40x; banner 0,52x; logo kota utama
 1,55x, event 1,80x, kota kecil 2,10x; font kota besar 1,67x,
 kota kecil 1,65x, pasukan 1,30x, laut 1,25x, sungai 1,25x;
 kota tambahan kepadatan nomor 2; sungai utuh ambang >=120 km
 busur semua wilayah region, format "Nama R." mengikuti alur
 (Sakarya, Schelde, Yonne, Euphrates, Tigris tampil).
+Tactical pendamping: region map zoom lebih dekat, glyph
+gunung muncul layer atas wash (Anatolia/Zagros jelas, France
+Paris-Champagne dataran rendah jarang), sungai normal, label
+wilayah maks 2, inset keymap region pojok kiri bawah + kotak
+merah area tactical.
 
 Rumah aturan: `skills/map-timeline/SKILL.md`
 §"Visual region map TERKUNCI FINAL".
@@ -37,6 +56,11 @@ Acuan dan angka berikut adalah riwayat vonis/contact sheet uji,
 bukan acuan final. Bila bertentangan dengan paket di atas, paket
 di atas yang berlaku:
 
+- Visual region paket 20:00 WIB dengan glyph gunung tampil di
+  region, sungai region terang, shield dihitung anchor datar
+  tanpa kompensasi busur (MESOPOTAMIA dekat font), dan
+  Baghdad dua titik (kastil + titik peristiwa terpisah).
+  Folder ini sudah ditimpa visual kunci ulang 20:02-20:11.
 - Visual dua panel France + Konstantinopel sebelum gunung
   layering nomor 2, tambah kota nomor 2, font negara nomor 3,
   dan perbaikan river route. Folder ini sudah ditimpa visual
@@ -70,5 +94,7 @@ di atas yang berlaku:
   stepa. Region tanpa pohon; war pohon siluet miniatur olive
   pudar terkunci terpisah, war belum dikunci visual region ini.
 
-War, tactical, dan world belum dikunci visual region ini.
-Episode 1 apa adanya.
+Arah tactical terkunci perintah Skipper 20:02 WIB (region
+zoom dekat + gunung muncul + inset); vonis visual final
+tactical tersendiri belum diberikan. War dan world belum
+dikunci visual region ini. Episode 1 apa adanya.
