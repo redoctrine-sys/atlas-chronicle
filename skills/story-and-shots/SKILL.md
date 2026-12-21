@@ -778,6 +778,16 @@ ulang still episode 1.
   kontak, terbaca 1080p, ukuran uji contact sheet) di
   map-timeline §"Inset keymap region di war/tactical"; skill
   ini tidak menyalinnya. Episode 1 apa adanya.
+- **Tactical 1000 terkunci, region 2000 belum** (Skipper
+  2026-12-21 20:36 "1000 sebagai tactical map kunci. Yang
+  region map belum. Fontnya terlalu besar"): shot tactical
+  ep2+ lebar kamera 1000 km lintang pusat, proporsi region
+  terkunci sebelumnya acuan, pohon/gunung data tetap tidak
+  ditampilkan region/tactical dan muncul war nanti; di luar
+  toleransi 5% wajib `alasan_zoom` tertulis (warn preflight
+  `zoom_tactical`). Region 2000 hanya uji font lebih kecil,
+  belum kunci. Rumah aturan map-timeline §"Visual region map
+  TERKUNCI FINAL"; skill ini tidak menyalinnya.
 - **Gaya peta ep2+ terkunci varian B "Aquilan" (vonis Skipper
   2026-12-21 15:28 WIB, "Better no 2 sih"; border dikunci
   17:15 WIB "Oke kunci"):** parchment tua,

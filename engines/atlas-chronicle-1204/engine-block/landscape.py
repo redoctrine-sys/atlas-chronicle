@@ -150,10 +150,12 @@ def _sprite_pool(variants):
 
 def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0, keepout=None):
     lv = dict(LV.get(level, LV['region'])); opt = (style or {})
-    _tactical_saja = opt.get('gunung_level') == 'tactical-saja' and level in ('region', 'tactical')   # Skipper 20:02: data gunung region tetap, glyph tidak ditampilkan di region, muncul di tactical (region map zoom lebih dekat); kunci ulang region 20:02-20:11
-    _rapat = opt.get('kerapatan_gunung') == 'rapat-ep2' and (level == 'region' or _tactical_saja)
-    _gunung = opt.get('gunung') == 'single-085-outline20' and (level == 'region' or _tactical_saja)
-    _layer = opt.get('gunung_layer') == 'atas-wash' and (level == 'region' or _tactical_saja)   # ep2+ region TERKUNCI layering nomor 2 (Skipper 2026-12-21 19:35 "posisi gunung di region map ini sebagai layering mode", 19:40 atas contact-sheet-gunung-layering "2"): gunung layer terpisah di atas wash gradasi, di bawah sungai/label kota/banner/shield, keep-out kotak label negara/kota/banner/peristiwa; visual region terkunci final tetap, tactical/war/world/ep1 tidak diubah   # ep2+ region TERKUNCI (Skipper 2026-12-21 18:55 "No 2"): gunung single opsi 1 volume 0,85x outline -20% (landscape_sketch.peak_outline20/range_outline20), kerapatan rapat tetap; tactical/war/world/ep1 tidak diubah
+    _tactical_saja = opt.get('gunung_level') == 'tactical-saja' and level in ('region', 'tactical')   # riwayat 20:02; digantikan war-saja 20:31-20:36
+    _war_saja = opt.get('gunung_level') == 'war-saja' and level in ('region', 'tactical', 'war')   # Skipper 20:31 pohon+gunung tidak ditampilkan region+tactical namun data tetap, muncul war acuan lokasi region/tactical; 20:36 tactical 1000 kunci
+    _ep2_gunung = _tactical_saja or (_war_saja and level in ('region', 'tactical'))
+    _rapat = opt.get('kerapatan_gunung') == 'rapat-ep2' and (level == 'region' or _ep2_gunung)
+    _gunung = opt.get('gunung') == 'single-085-outline20' and (level == 'region' or _ep2_gunung)
+    _layer = opt.get('gunung_layer') == 'atas-wash' and (level == 'region' or _ep2_gunung)   # ep2+ region TERKUNCI layering nomor 2 (Skipper 2026-12-21 19:35 "posisi gunung di region map ini sebagai layering mode", 19:40 atas contact-sheet-gunung-layering "2"): gunung layer terpisah di atas wash gradasi, di bawah sungai/label kota/banner/shield, keep-out kotak label negara/kota/banner/peristiwa; visual region terkunci final tetap, tactical/war/world/ep1 tidak diubah   # ep2+ region TERKUNCI (Skipper 2026-12-21 18:55 "No 2"): gunung single opsi 1 volume 0,85x outline -20% (landscape_sketch.peak_outline20/range_outline20), kerapatan rapat tetap; tactical/war/world/ep1 tidak diubah
     if _rapat:   # ep2+ region (Skipper 2026-12-21 18:23 "Pegununan dan gunung. Cek kerapatannya. Sekarang jedanya jarang jarang sekali"): model gunung versi sebelumnya tetap, ambang DEM diturunkan + grid dirapatkan supaya membentuk pegunungan seperti reference, bukan glyph jarang; tactical/war/ep1 tidak diubah
         lv.update(peak=1000, sp=22, g=10)
     Wd, Hd = L.size
@@ -319,7 +321,7 @@ def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0
         mount_arr = arr.copy(); mount_arr[river_m] = 0
         mount_arr[blk_m & ~blk] = 0   # piksel gunung di kotak keep-out label/kota dibuang, sungai tetap
         river_arr = np.zeros_like(arr); river_arr[river_m] = arr[river_m]
-        _gunung_tampil = not (_tactical_saja and level == 'region')
+        _gunung_tampil = not ((_tactical_saja and level == 'region') or (_war_saja and level in ('region', 'tactical')))   # data peaks tetap dihitung/log, glyph hanya war pada war-saja
         if _gunung_tampil:
             out.alpha_composite(Image.fromarray(mount_arr))
         # warna sungai region direndahkan sedikit agar tidak terlalu highlight (Skipper 20:02): alpha + desaturasi ke parchment, tactical normal

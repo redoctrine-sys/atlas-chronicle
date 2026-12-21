@@ -26,6 +26,7 @@ Gate:
   wash_near       wash digambar hanya via toleransi (kepemilikan salah di tahun shot) -> butuh keputusan/data Muse
   snapshot_pin    snapshot_year terkunci beda jauh dari chip tahun shot (kilas balik)
   peristiwa_kota  warn ep2+: titik peristiwa bernama kota penting >5 km dari kota itu (Skipper 20:09-20:11 Baghdad dua titik; renderer menempel cincin ke kastil, data tetap diperingatkan)
+  zoom_tactical   warn ep2+: tactical terkunci 1000 km lebar kamera lintang pusat (Skipper 20:36); di luar toleransi 5% wajib alasan_zoom tertulis
   rail_span       rail.title tidak mencakup tahun shot blok (engine memperbaiki otomatis; hanya info)
 
 Gate keras ep2+ (2026-12-21, sesudah rakit final ep1; ep1 legacy = warn/info
@@ -328,6 +329,21 @@ def run_block(assets, n, deny, over, plan):
                 add(k, 'inset_keymap', 'warn',
                     'shot %s tanpa inset_keymap: war/tactical ep2+ wajib inset keymap region kecil di pojok (penanda kotak/titik area zoom) agar penonton tahu lokasi; isi field inset_keymap di shot plan (aturan Skipper 2026-12-21 15:20)'
                     % _shot_level(s, cfg))
+        # zoom tactical TERKUNCI 1000 km (Skipper 2026-12-21 20:36
+        # "1000 sebagai tactical map kunci. Yang region map belum.
+        # Fontnya terlalu besar"): lebar kamera diukur km pada
+        # lintang pusat; toleransi 5%; pengecualian hanya
+        # alasan_zoom tertulis data-shot/shot plan. Region 2000
+        # belum dikunci, tidak digate di sini.
+        _tdr = cfg.get('style', {}).get('tactical_dari_region')
+        _zoom_km = _tdr.get('zoom_km') if isinstance(_tdr, dict) else None
+        if EPISODE[0] >= 2 and _zoom_km and _shot_level(s, cfg) == 'tactical':
+            _lebar_km = s['cam'][2] * 111.32 * _math.cos(_math.radians(s['cam'][1]))
+            _alasan_zoom = s.get('alasan_zoom') or (r_ or {}).get('alasan_zoom')
+            if abs(_lebar_km - float(_zoom_km)) > 0.05 * float(_zoom_km) and not str(_alasan_zoom or '').strip():
+                add(k, 'zoom_tactical', 'warn',
+                    'tactical lebar kamera %.0f km, terkunci %.0f km (toleransi 5%%): samakan cam ke %.0f km pada lintang pusat atau isi alasan_zoom tertulis'
+                    % (_lebar_km, float(_zoom_km), float(_zoom_km)))
         if s.get('panel') == 'still' and EPISODE[0] >= 2:
             # sumber tunggal panel_* = data-shot; hanya di plan = engine mengabaikan -> ERROR
             _plan_only = [f for f in ('panel_kata_kunci', 'panel_start_dtk', 'panel_kata_kunci_dtk')

@@ -1155,3 +1155,20 @@ sebelum hal-hal itu diperiksa.
   Baghdad dua titik) basi digantikan. Vonis visual final
   tactical tersendiri belum diberikan; war/world belum
   dikunci visual ini.
+
+- **Tactical 1000 TERKUNCI, region 2000 belum — 2026-12-21
+  20:27-20:36 WIB** atas perintah Skipper ("Gini region buat
+  2000. Lalu tactical buat 1000"; proporsi font/logo region
+  dan tactical acuan region terkunci sebelumnya; pohon/gunung
+  tidak ditampilkan region+tactical namun tetap ada, muncul
+  war acuan lokasi region/tactical, war jangan dibuat dulu;
+  20:36 "1000 sebagai tactical map kunci. Yang region map
+  belum. Fontnya terlalu besar"): tactical lebar kamera
+  1000 km lintang pusat, konfigurasi
+  `style.tactical_dari_region: {on: true, zoom_km: 1000}` +
+  `style.landscape.gunung_level: "war-saja"` template Baghdad
+  + 24 config, gate `zoom_tactical` warn di luar 5% tanpa
+  `alasan_zoom`. Region 2000 + proporsi sheet hanya uji;
+  font dikecilkan contact sheet region2000-font-kecil
+  (sekarang / 0,85x / 0,70x), menunggu vonis. Gunung muncul
+  tactical (20:02) basi/digantikan.

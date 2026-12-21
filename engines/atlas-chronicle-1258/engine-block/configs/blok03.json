@@ -30,7 +30,7 @@
    "gunung": "single-085-outline20",
    "gunung_layer": "atas-wash",
    "sungai_route": "utuh-km-ep2",
-   "gunung_level": "tactical-saja",
+   "gunung_level": "war-saja",
    "sungai_region_redup": 0.62
   },
   "border_gradasi": {
@@ -45,7 +45,10 @@
   "kota_tambah": {
    "level": 2
   },
-  "tactical_dari_region": true
+  "tactical_dari_region": {
+   "on": true,
+   "zoom_km": 1000
+  }
  },
  "rail": {
   "title": "TODO rentang tahun blok",

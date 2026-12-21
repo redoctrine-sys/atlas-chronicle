@@ -247,6 +247,35 @@ def main():
         rc == 0 and 'inset_keymap' not in gates(t, 'warn') and not gates(t),
         'rc=%s %s' % (rc, gates(t, 'warn')))
 
+    # 0a5b. zoom tactical TERKUNCI 1000 km (Skipper 20:36)
+    _style_tac = dict(tactical_dari_region=dict(on=True, zoom_km=1000))
+    _deg1000 = 1000 / (111.32 * 0.7660444431)  # lat 40
+    rc, t, out = run_preflight(
+        [shot_pembuka(), shot('B1-02', level='tactical', cam=[30.0, 40.0, 20.0],
+                              inset_keymap='pojok kiri bawah')],
+        [pembuka(), baris('B1-02', 'The siege tightens.', offset=10)],
+        style_extra=_style_tac)
+    cek('tactical bukan 1000 km tanpa alasan_zoom = warn zoom_tactical, exit 0',
+        rc == 0 and 'zoom_tactical' in gates(t, 'warn') and not gates(t),
+        'rc=%s %s' % (rc, gates(t, 'warn')))
+    rc, t, out = run_preflight(
+        [shot_pembuka(), shot('B1-02', level='tactical', cam=[30.0, 40.0, _deg1000],
+                              inset_keymap='pojok kiri bawah')],
+        [pembuka(), baris('B1-02', 'The siege tightens.', offset=10)],
+        style_extra=_style_tac)
+    cek('POSITIF tactical 1000 km = tanpa warn zoom_tactical',
+        rc == 0 and 'zoom_tactical' not in gates(t, 'warn') and not gates(t),
+        'rc=%s %s' % (rc, gates(t, 'warn')))
+    rc, t, out = run_preflight(
+        [shot_pembuka(), shot('B1-02', level='tactical', cam=[30.0, 40.0, 20.0],
+                              inset_keymap='pojok kiri bawah',
+                              alasan_zoom='dua teater sekaligus (fixture)')],
+        [pembuka(), baris('B1-02', 'The siege tightens.', offset=10)],
+        style_extra=_style_tac)
+    cek('POSITIF tactical bukan 1000 km beralasan_zoom = tanpa warn zoom_tactical',
+        rc == 0 and 'zoom_tactical' not in gates(t, 'warn') and not gates(t),
+        'rc=%s %s' % (rc, gates(t, 'warn')))
+
     # 0a6. peristiwa kota penting sama >5 km = warn peristiwa_kota (Baghdad dua titik)
     _style_kota = dict(cities=[['Baghdad', 44.36, 33.31]],
                        city_priority=dict(penting=['Baghdad']))

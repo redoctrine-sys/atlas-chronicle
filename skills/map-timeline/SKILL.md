@@ -745,12 +745,15 @@ dengan acuan ini:
   outline -20% (1,25k->1,00k, ridge ikut -20%), kerapatan
   rapat `rapat-ep2` tetap dihitung engine (`gunung_data_peaks`,
   `gunung_tampil: false` region), tetapi layer glyph tidak
-  dikomposit ke frame region. Glyph yang sama **muncul di
-  tactical** (`gunung_tampil: true`). Relief/shading base
-  tetap — yang hilang glyph gunung, bukan tekstur relief.
-  Konfigurasi `style.landscape.gunung_level:
-  "tactical-saja"` template Baghdad + 24 config; tanpa itu
-  jalur lama persis. Bukan gunung bertumpuk.
+  dikomposit ke frame region. **Digantikan 20:31-20:36:**
+  pohon + gunung tidak ditampilkan di region **dan tactical**,
+  data lokasi tetap (`gunung_tampil: false` keduanya), muncul
+  di war nanti mengacu lokasi region/tactical; war belum
+  dibuat. Relief/shading base tetap — yang hilang glyph,
+  bukan tekstur relief. Konfigurasi
+  `style.landscape.gunung_level: "war-saja"` template Baghdad
+  + 24 config; tanpa itu jalur lama persis. Bukan gunung
+  bertumpuk; `tactical-saja` basi/digantikan.
 - Gunung region **layering mode nomor 2** (Skipper
   2026-12-21 19:35 WIB "Aku ingin posisi gunung di region
   map ini sebagai layering mode", 19:40 atas
@@ -763,8 +766,8 @@ dengan acuan ini:
   Konfigurasi `style.landscape.gunung_layer: "atas-wash"`
   region + tactical dari region episode 2+; tanpa itu jalur
   lama persis, war/world/episode 1 tidak diubah. Di region
-  layer gunung tidak ditampilkan (20:02), di tactical layer
-  itu tampil di atas wash keep-out label/kota. Acuan gambar
+  dan tactical layer gunung tidak ditampilkan (20:31-20:36),
+  data/keep-out tetap dihitung untuk acuan war. Acuan gambar
   final visual tiga panel terbaru penguncian ulang
   20:02-20:11 WIB; visual region berglyph gunung + sungai
   terang + shield dekat busur + Baghdad dua titik
@@ -901,21 +904,40 @@ dengan acuan ini:
   `review-image/region-ep2-terkunci-20261221/README.md`
   §"Basi — DIGANTIKAN". Bila bertentangan, sub-bagian final
   ini yang berlaku.
-- **Tactical = region map zoom lebih dekat** (Skipper
-  20:02 WIB): paket visual region yang sama (base, gradasi,
-  hierarki label, kota tambahan, shield busur, peristiwa
-  cincin kastil), kamera lebih dekat, label wilayah
-  dikurangi maks 2, glyph gunung muncul layer atas wash,
-  sungai normal, inset keymap region pojok + kotak area
-  tactical wajib. Konfigurasi `style.tactical_dari_region:
-  true` template Baghdad + 24 config; tanpa itu tactical
-  lama episode 1 persis. Arah tactical ini terkunci
-  perintah Skipper; vonis visual final tactical tersendiri
-  belum diberikan — jangan klaim lebih dari itu.
-- **Hanya region yang dikunci ulang final vonis ini** +
-  arah tactical di atas. War dan world belum dikunci visual
-  ini: war masih ditunda ("War map nanti", 18:18), world
-  tidak diubah ("World menurutku dah oke", 15:30).
+- **Tactical 1000 TERKUNCI** (Skipper 2026-12-21 20:27
+  "Gini region buat 2000. Lalu tactical buat 1000", 20:31
+  proporsi font/logo region + tactical acuan region terkunci
+  sebelumnya, pohon/gunung tidak ditampilkan keduanya namun
+  tetap ada dan muncul war acuan lokasi region/tactical, war
+  jangan dibuat dulu, 20:36 "1000 sebagai tactical map kunci.
+  Yang region map belum. Fontnya terlalu besar"): tactical =
+  region map **lebar kamera 1000 km pada lintang pusat**,
+  paket visual + **proporsi font/logo region terkunci
+  sebelumnya sebagai acuan** (render_region yang sama, skala
+  label region 0,75x dan faktor simbol/font terkunci), label
+  wilayah maks 2, sungai normal, inset keymap region pojok +
+  kotak area tactical wajib. **Pohon + gunung tidak
+  ditampilkan di region/tactical, data lokasi tetap ada**
+  (`gunung_level: "war-saja"`, log peaks/trees; pohon memang
+  war saja), muncul di war nanti; war belum dibuat/dikunci.
+  Konfigurasi `style.tactical_dari_region: {on: true,
+  zoom_km: 1000}` template Baghdad + 24 config, masuk hash
+  cache; gate preflight `zoom_tactical` warn ep2+ bila lebar
+  tactical di luar toleransi 5% dari 1000 km tanpa
+  `alasan_zoom` tertulis. Tanpa konfigurasi tactical lama
+  episode 1 persis.
+- **Region 2000 BELUM dikunci** (20:36 font terlalu besar):
+  lebar 2000 km dan proporsi sheet zoom 2000/1000 (negara+
+  shield 1,30x, kota utama+logo 1,15x, kota kecil/logo/laut/
+  sungai/banner 0,85x, pasukan 0,90x) hanya uji, bukan kunci.
+  Font region dikecilkan di contact sheet
+  `contact-sheet-region2000-font-kecil-20261221.png`
+  (1 sekarang, 2 font 0,85x, 3 font 0,70x, logo tetap);
+  menunggu vonis mata Skipper. Jangan tampilkan region 2000
+  sebagai terkunci.
+- War dan world belum dikunci visual ini: war masih ditunda
+  ("War map nanti", 18:18; 20:31 war jangan dibuat dulu),
+  world tidak diubah ("World menurutku dah oke", 15:30).
   Episode 1 apa adanya.
 
 ### Pohon war TERKUNCI (vonis Skipper 2026-12-21 sore)
