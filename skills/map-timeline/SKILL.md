@@ -710,6 +710,59 @@ Yang terkunci untuk **region episode 2+**:
   `visual-terkunci-region-20261221.png` sesudah perbaikan ini
   harus ivory pucat yang sama, bukan berwarna.
 
+### Visual region map TERKUNCI FINAL (vonis Skipper 2026-12-21 19:35 WIB)
+
+Kata Skipper persis atas visual terkunci region France +
+Konstantinopel: "Oke kunci visual ini untuk region map".
+Visual itu adalah **acuan final region map episode 2+** —
+paket utuh berikut tidak diutak-atik lagi tanpa vonis baru
+Skipper, dan render region berikutnya wajib cocok ciri
+dengan acuan ini:
+
+- Gradasi border rembes lebar ±16 px skala uji + fill tengah
+  +0,15 + penutup celah antarwilayah varian 3 (wilayah
+  terdekat); bukan outline mentah, bukan wash penuh ep1.
+- Base parchment ivory feel tingkat 2 + tekstur B++ (tex
+  1,30, mottling 0,14, kontur 0,30, gain relief 0,38);
+  wash laut pale blue-grey light 242,247,248, terbaca beda
+  dari land, bukan cream.
+- Gunung region single opsi 1 volume 0,85x outline -20%
+  (1,25k->1,00k, ridge ikut -20%), kerapatan rapat
+  `rapat-ep2` membentuk pegunungan; bukan bertumpuk.
+- Hierarki label skala region 0,75x: wilayah renggang sepia
+  maks 3, kota penting kastil lingkaran merah penuh + serif
+  besar tanpa shield di castle, shield faksi di atas nama
+  negara posisi dinaikkan sedikit (8xS), kota cerita titik
+  merah italic, peristiwa label langsung di titik subjek
+  keras keep-out, tag sobek pensiun.
+- Skala simbol region: banner pasukan 0,52x, logo kota
+  utama 1,55x, event 1,80x, kota kecil 2,10x.
+- Font region: kota besar 1,67x, nama kota kecil 1,65x,
+  nama pasukan 1,30x, nama laut 1,25x alpha penuh warna
+  tegas, font sungai 1,25x.
+- Nama sungai format "Nama R." R. di belakang mengikuti
+  alur, setiap sungai yang benar-benar digambar bernama
+  dari data Natural Earth; label tanpa garis tidak tampil.
+- Acuan visual terkunci di repo:
+  `review-image/region-ep2-terkunci-20261221/`
+  (`visual-terkunci-region.png` France B1-03 +
+  Konstantinopel B8-03, panel terpisah
+  `france-b1-03-region.png` dan
+  `konstantinopel-b8-03-region.png`), ciri terverifikasi
+  dari gambar sebelum dicatat: parchment ivory bertekstur,
+  gradasi ungu Champagne/Byzantium, laut light, gunung
+  rapat kecil, kastil merah Paris/Constantinople bersih,
+  shield di atas FRANCE/CHAMPAGNE/BULGARIA/BYZANTINE
+  EMPIRE/RUM, banner Crusaders kecil, sungai "Nama R.",
+  nama laut jelas.
+- **Hanya region yang dikunci final vonis ini.** War,
+  tactical, dan world belum dikunci visual ini: war masih
+  ditunda ("War map nanti", 18:18), world tidak diubah
+  ("World menurutku dah oke", 15:30), tactical mengikuti
+  bagian yang sudah terkunci untuknya (gradasi, hierarki
+  label dikurangi) sampai vonis visualnya sendiri.
+  Episode 1 apa adanya.
+
 ### Pohon war TERKUNCI (vonis Skipper 2026-12-21 sore)
 
 Kata Skipper persis: 17:15 WIB "Untuk landacape. Pohonnya aku
