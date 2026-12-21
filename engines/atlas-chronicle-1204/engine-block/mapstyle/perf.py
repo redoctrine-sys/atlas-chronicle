@@ -63,3 +63,54 @@ class BaseCache:
             img.save(p)
         self._mem[k] = img
         return img.copy()
+
+
+class VectorMask:
+    """Mask wilayah dari poligon vektor (ring lon/lat -> px lewat proj).
+
+    Wash dan outline digambar DARI mask ini, jadi mengganti gaya
+    (wash penuh <-> outline lembut + wash sangat tipis gaya B ep2+,
+    ketebalan/tegas wilayah dibahas) tidak perlu render ulang base:
+    cukup gambar ulang lapisan wilayah dari mask yang sama.
+    Mask diraster sekali per (poligon, ukuran, proj) lalu disimpan.
+    """
+
+    def __init__(self, rings_px, size):
+        """rings_px: [ [(x,y),...] ring luar, [(x,y),...] lubang, ... ]
+        (ring pertama luar, sisanya lubang), size=(lebar, tinggi) px."""
+        self.rings = rings_px
+        self.size = size
+        self._mask = None
+
+    @classmethod
+    def from_lonlat(cls, rings_lonlat, proj, size):
+        return cls([[(float(x), float(y)) for x, y in (proj(lon, lat) for lon, lat in ring)]
+                    for ring in rings_lonlat], size)
+
+    def mask(self):
+        """Raster mask 'L' (255 di dalam wilayah), dibuat sekali."""
+        if self._mask is None:
+            m = Image.new('L', self.size, 0)
+            d = ImageDraw.Draw(m)
+            for i, ring in enumerate(self.rings):
+                if len(ring) >= 3:
+                    d.polygon(ring, fill=255 if i == 0 else 0)
+            self._mask = m
+        return self._mask
+
+    def wash_layer(self, color, dens):
+        """Lapisan RGBA wash: warna wilayah dengan alpha = dens di dalam mask."""
+        lay = Image.new('RGBA', self.size, tuple(color) + (0,))
+        lay.putalpha(self.mask().point(lambda v: int(v * dens)))
+        return lay
+
+    def outline_layer(self, color, width=2, alpha=255):
+        """Lapisan RGBA outline: garis tepi poligon vektor (bukan tepi raster),
+        jadi ketebalan/warna outline bisa diganti tanpa menyentuh base/wash."""
+        lay = Image.new('RGBA', self.size, (0, 0, 0, 0))
+        d = ImageDraw.Draw(lay)
+        for ring in self.rings:
+            if len(ring) >= 2:
+                d.line(list(ring) + [ring[0]], fill=tuple(color) + (alpha,),
+                       width=max(1, int(width)), joint='curve')
+        return lay
