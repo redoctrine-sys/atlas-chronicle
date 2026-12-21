@@ -636,6 +636,23 @@ ulang still episode 1.
   kata "jeda" tanpa kualifikasi ini.
   Keterlambatan 2,4 dtk adalah penyumbang besar rasa "still jarang"
   walau total waktu layar episode 1 ±30%.
+- **Sinkron VO–subtitle–visual (diukur di file final ep1
+  2026-12-21, pertanyaan Skipper 14:04 WIB):** subtitle burn-in dan
+  transisi visual berubah tepat di awal shot (median 0 ms, ±1 frame
+  33 ms, sampel 39 shot tersebar), sedangkan ucapan VO baru mulai
+  **median +105 ms sesudahnya** (346 baris, p10 +55, p90 +165 ms) —
+  subtitle/visual mendahului suara ±0,1 dtk, bukan suara yang telat.
+  Sebabnya file VO membawa hening awal ±76–111 ms. Tidak ada drift:
+  median sepertiga awal/tengah/akhir 120/110/80 ms. Koreksi ep2+:
+  **pangkas hening awal file VO sampai onset ucapan 20–40 ms**
+  (tahap persiapan VO, sebelum shot plan/render; jeda antarbaris
+  0,4 dtk tidak berubah), subtitle cue tetap di awal shot, transisi
+  shot tidak digeser. QC ep2+: ukur onset ucapan per baris terhadap
+  awal shot; median di luar 0–60 ms = perbaiki di persiapan VO,
+  bukan menggeser subtitle/visual. Yang terasa telat di ep1 adalah
+  panel ±2,4 dtk (aturan lama), ditangani lag kata kunci di atas —
+  target panel tiba ≤300 ms sesudah kata kunci disebut (usulan
+  Kowalski, di dalam batas gate ≤1 dtk).
 - **Gate selang panel ≥6,0 dtk hanya legacy ep1/pilot, tidak berlaku ep2+**:
   panel ep2 boleh rapat mengikuti kata kunci VO; `rencana_cek.py panel6`
   hanya menegakkannya untuk ep1.
