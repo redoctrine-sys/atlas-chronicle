@@ -563,7 +563,7 @@ def main():
                 jn = r.get('jeda_napas_dtk')
                 if not isinstance(jn, (int, float)) or jn <= 0:
                     allf.append(dict(block=bn, shot=k, gate='jeda_napas', severity='warn',
-                                     msg='batas blok %d tanpa jeda napas (jeda_napas_dtk kosong/nol): selingan pembuka wajib hening summary+transisi ep2+' % bn))
+                                     msg='batas blok %d tanpa jeda napas (jeda_napas_dtk kosong/nol): selingan pembuka wajib jeda napas ep2+: baris ringkasan VO di naskah + hening singkat' % bn))
                 # pembeda jeda napas (Skipper 2026-12-21 14:41): quote + judul babak
                 _quote = (r.get('quote') or '').strip()
                 _sumber = r.get('sumber_quote') or r.get('teks_selingan_sumber')
