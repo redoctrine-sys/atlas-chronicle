@@ -154,7 +154,7 @@ Perbaikan Sonnet saja, jangan Opus. Tes contact sheet sebelum render video.
 - [x] B3-02 kilas balik 1195 (chip 1195→1203, caption "Isaac II: deposed and blinded, 1195", snapshot Blok 3 = 1203) — `year_dec: 1195.0` di data-shot blok03.
 - [x] B16-01 adegan kini 1208 (chip 1198→1208, VO "In 1208 ... ten years before", snapshot Blok 16 = 1209) — `year_dec: 1208.0` di data-shot blok16; 1198 hanya sebutan, bukan tahun peta.
 - [x] Gate snapshot_pin: chip rentang cocok bila tahun peta cocok dengan salah satu ujung; uji negatif (year_dec dilepas → ERROR) + preflight bersih sesudah dipulihkan; aturan masuk skill atlas-chronicle-engine.
-- [ ] Render ulang Blok 3 + Blok 16 saja 1280×720, rakit ulang episode penuh, QA + frame bukti B3-02/B16-01.
+- [x] Render ulang Blok 3 + Blok 16 saja 1280×720 (Blok 3 exit 0; Blok 16 resume sesudah VM restart, exit 0), rakit ulang episode penuh QA PASS + CREDITS PASS, frame bukti B3-02/B16-01 di render-final-1280-20261220/bukti/; file final 794.594.657 byte sha256 5c73705b…b3bb, −16,1 LUFS, TP −1,0.
 
 ## Pembersihan sampah skill + aturan still ep2 (2026-12-21, vonis Skipper)
 - [x] Aturan still ep2 masuk story-and-shots/map-timeline/atlas-chronicle-engine; ep1 apa adanya, tidak render ulang still.
