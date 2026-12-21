@@ -31,7 +31,7 @@
   "border_gradasi": {
    "on": true,
    "lebar_px": 16,
-   "fill_tengah": 0.06
+   "fill_tengah": 0.15
   },
   "perf_layers": {
    "on": true

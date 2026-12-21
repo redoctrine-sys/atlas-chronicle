@@ -38,9 +38,12 @@ PAPER_LAND = np.array([238, 229, 208], np.float32)
 # Border GRADASI ep2+ TERKUNCI (vonis Skipper 2026-12-21 16:47 "gradasi lebar
 # ini oke... opasitasnya dinaikkan dikit, untuk yang tengahnya bukan untuk yang
 # border gradasinya", 17:14 "Oke cocok saran kowalski", 17:15 "Oke kunci";
+# fill dinaikkan lagi 18:55 "Lalu, untuk fill colour wash nya. Dinaikan lagi",
+# 18:59 atas contact sheet fill wash naik memilih nomor 3: "No 3";
 # penutup celah antarwilayah varian GAP B 17:33 "Variasi no 3"):
 # warna wilayah rembes dari tepi, paling pekat di garis batas, memudar
-# eksponensial ke interior; fill tengah = lantai opasitas interior +0.06.
+# eksponensial ke interior; fill tengah = lantai opasitas interior +0.15
+# (naik dari +0.06, gradasi lebar 16 px tetap tidak diperkuat).
 # Celah antarpoligon tetangga yang tidak berhimpitan dimiliki wilayah
 # terdekat (maks 10 px skala final): gradasi merembes ke celah dan bertemu
 # tetangga di tengah celah, puncak tetap di tepi asli poligon.
@@ -48,7 +51,7 @@ PAPER_LAND = np.array([238, 229, 208], np.float32)
 # style.border_gradasi; tanpa konfigurasi itu jalur ep1 tidak berubah.
 # lebar_px dalam px skala frame final (dist/S); skala 1080p diturunkan
 # proporsional dari lebar area peta dan diverifikasi contact sheet Baghdad.
-GRADASI_EP2 = dict(lebar_px=16.0, fill_tengah=0.06,
+GRADASI_EP2 = dict(lebar_px=16.0, fill_tengah=0.15,
                    peak=dict(act=0.62, bg=0.42, vas=0.50, grey=0.34))
 
 # Base feel Aquilan tingkat 2 ep2+ (panel uji gradasi/paket align yang

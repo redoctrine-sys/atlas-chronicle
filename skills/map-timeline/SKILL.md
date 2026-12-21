@@ -569,6 +569,9 @@ fill: "Oke cocok saran kowalski". 17:15 WIB: "Oke kunci".
 Tapi di kadang, wolayah france itu ga sepenuhnya berhinpitan
 bprdernya dengan wilayah sebelahanua". 17:33 WIB atas contact
 sheet celah antarwilayah, memilih varian 3: "Variasi no 3".
+18:55 WIB: "Lalu, untuk fill colour wash nya. Dinaikan lagi".
+18:59 WIB atas contact sheet fill wash naik memilih nomor 3
+(fill +0,15): "No 3".
 
 Yang terkunci:
 
@@ -581,13 +584,16 @@ Yang terkunci:
   uji itu; skala 1080p diturunkan proporsional dari lebar area
   peta dan diverifikasi contact sheet Baghdad sebelum render
   episode.
-- **Fill tengah lantai opasitas +0,06**: interior jauh dari
-  batas naik ke lantai 0,06, bukan bidang warna penuh. Rumus
+- **Fill tengah lantai opasitas +0,15**: interior jauh dari
+  batas naik ke lantai 0,15, bukan bidang warna penuh. Rumus
   engine `a = max(dens*grad, fill*ext) * mott` — di tepi
-  gradasi di atas lantai fill, jadi **border gradasi tidak
-  diperkuat** oleh fill. Angka +0,06 usulan Kowalski yang
-  disetujui Skipper ("Oke cocok saran kowalski" lalu "Oke
-  kunci"), terkunci sebagai angka.
+  gradasi di atas lantai fill, jadi **border gradasi lebar
+  16 px tidak diperkuat** oleh fill. Angka awal +0,06 usulan
+  Kowalski yang disetujui Skipper ("Oke cocok saran kowalski"
+  lalu "Oke kunci"), lalu dinaikkan Skipper 18:55 WIB "Lalu,
+  untuk fill colour wash nya. Dinaikan lagi" dan 18:59 WIB
+  memilih nomor 3 contact sheet fill wash naik ("No 3"):
+  **+0,15 terkunci sebagai angka**.
 - **Penutup celah antarwilayah varian GAP B** (vonis Skipper
   17:33 WIB "Variasi no 3"): poligon tetangga yang tidak
   sepenuhnya berhimpitan meninggalkan strip parchment tak
@@ -605,14 +611,15 @@ Yang terkunci:
   15:30 WIB: "World menurutku dah oke").
 - Engine: konfigurasi gaya episode `style.border_gradasi`
   (`{on, lebar_px, fill_tengah}`; template ep2 1258 menyala
-  16/0,06), diteruskan `block_engine.py` ke
+  16/0,15), diteruskan `block_engine.py` ke
   `render_region`/`render_tactical` → `kit.render_base`
   (`GRADASI_EP2`, dens = peak di garis batas: aktif 0,62,
   latar 0,42, vasal 0,50, grey 0,34; warna dilembutkan ke
   kertas). Tanpa konfigurasi itu jalur ep1 tidak berubah;
   konfigurasi masuk hash cache shot.
-- Acuan visual: `~/workspace/your_files/contact-sheet-border-gradasi-fill-20261221.png`
-  (kolom +0,06) dan `contact-sheet-border-gradasi-20261221.png`
+- Acuan visual: `~/workspace/your_files/contact-sheet-fill-wash-naik-20261221.png`
+  (nomor 3, fill +0,15), `contact-sheet-border-gradasi-fill-20261221.png`
+  (kolom +0,06 lama) dan `contact-sheet-border-gradasi-20261221.png`
   (panel lebar), shot asli B8-03 + war B8-06; penutup celah
   `contact-sheet-border-gap-20261221.png` (panel GAP B),
   France B1-03 + Konstantinopel B8-03.
@@ -640,7 +647,7 @@ Yang terkunci untuk **region episode 2+**:
   (140,122,98) alpha 0,35. Warna hanya dari gradasi border
   wilayah, ikon/label, dan sungai — bukan bidang tanah
   hijau/cokelat.
-- Gradasi lebar ±16 px + fill tengah +0,06 + penutup celah
+- Gradasi lebar ±16 px + fill tengah +0,15 + penutup celah
   GAP B, hierarki label, dan skala region opsi A 0,75× tetap
   persis terkunci di atas feel ini.
 - Engine: konfigurasi gaya episode
@@ -688,9 +695,9 @@ Yang terkunci untuk **region episode 2+**:
   Tactical, war, dan world tidak diubah vonis ini. Acuan
   visual: `contact-sheet-gunung-outline20-20261221.png`
   nomor 2.
-- Acuan visual: `~/workspace/your_files/contact-sheet-paket-align-20261221.png`
-  (panel region) dan `contact-sheet-border-gradasi-fill-20261221.png`
-  (kolom +0,06); render ulang
+- Acuan visual: `~/workspace/your_files/contact-sheet-fill-wash-naik-20261221.png`
+  (nomor 3 fill +0,15) dan `contact-sheet-paket-align-20261221.png`
+  (panel region); render ulang
   `visual-terkunci-region-20261221.png` sesudah perbaikan ini
   harus ivory pucat yang sama, bukan berwarna.
 
@@ -856,7 +863,7 @@ bagian ini yang berlaku bila bertentangan dengan L12/§4 soal
 wash/border/pohon/laut; aturan lain L12 (proyeksi, border hanya
 polity event aktif + tetangga, dsb.) tidak diubah bagian ini.
 Angka border gradasi terkunci di sub-bagian di atas (±16 px
-skala uji, fill +0,06); angka lain (ukuran ikon/kompas di 1080p)
+skala uji, fill +0,15); angka lain (ukuran ikon/kompas di 1080p)
 disetel di render tes Baghdad dan vonis mata Skipper. Cek visual
 contact sheet wajib sebelum render episode: frame harus terbaca
 sebagai gaya B gradasi, bukan A, C, atau outline mentah.
