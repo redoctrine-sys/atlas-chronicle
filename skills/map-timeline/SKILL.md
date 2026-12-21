@@ -865,76 +865,61 @@ dengan acuan ini:
   tambahan**. Tanpa konfigurasi jalur lama persis;
   war/world/episode 1 tidak diubah; tactical dari region
   memakai kota tambahan yang sama.
+- **Region 2000 + tactical 1000 TERKUNCI** (Skipper
+  2026-12-21 20:57-22:14 WIB): font region nomor 2 (0,85x;
+  nomor 3 dikoreksi Skipper sendiri), jumlah kota region
+  dikurangi lalu **tersebar di semua wilayah dalam frame**
+  (bukan hanya area event), **banner pasukan hanya tactical
+  dan war** (region tanpa banner dan tanpa nama pasukan;
+  shield di atas nama negara tetap), camp/event kecil hanya
+  tactical/war (cincin peristiwa kota penting tetap region),
+  font kota 2000+1000 naik 20%, lalu di 2000 font+logo kota
+  besar turun 20% dan kota kecil naik 20%, **font kota kecil
+  region+tactical naik 25%** dari sheet itu, **font sungai
+  tactical naik 30%**, **kota tactical penuh semua screen**
+  seperti volume awal region, **inset tactical pojok kanan
+  atas**. Skipper 22:13 "Kunci. Tapi itu kok champagne ya?
+  Bukan HRE?" dan 22:14 "Oke. Mungkin analisa juga
+  peletakan negara dan vassal label itu".
+- **Analisa label negara/vassal terkunci:** anchor label
+  negara/vassal wajib di dalam poligonnya sendiri
+  (pole-of-inaccessibility/polylabel), geseran menghindari
+  kota/label lain hanya diterima bila pusat label tetap di
+  poligon sendiri; vassal sempit tidak hilang diam-diam
+  (fallback anchor polylabel ukuran hierarki lebih kecil,
+  teks boleh menjulur tepi sempit selama anchor+shield di
+  wilayahnya). Hierarki maks 3 region / 2 tactical:
+  **negara aktif > vassal aktif/cerita > negara tetangga >
+  vassal tetangga**, lalu luas poligon terlihat. Temuan
+  label manual lama yang salah dan basi: CHAMPAGNE di
+  6,7/48,15 jatuh di HRE (Champagne benar anchor
+  4,23/48,70 Troyes/Reims, HRE dilabeli di timur);
+  FRANCE lama jatuh di Angevin; BULGARIA lama jatuh di
+  Byzantine; MESOPOTAMIA/PERSIA adalah label geografis,
+  bukan label negara (diganti ABBASID/ZENGID/MONGOL
+  EMPIRE sesuai poligon). Label eksplisit harness lama
+  jangan dipakai sebagai acuan.
+- Proporsi terkunci di `label_hierarki.py` per level
+  (`skala_font`/`skala_simbol` region vs tactical), data
+  kota resmi tersebar/penuh di
+  `data/kota-kecil-region.json` (region France 11 /
+  Konstantinopel 12 / Mesopotamia 11; tactical 19/17/16
+  frame acuan, peran penting/cerita/tambahan),
+  konfigurasi `style.region_tactical_terkunci` template
+  Baghdad + 24 config, gate preflight `zoom_region`,
+  `zoom_tactical`, `banner_region`, inset tactical wajib
+  deklarasi kanan atas; pengecualian zoom hanya
+  `alasan_zoom` tertulis.
 - Acuan visual terkunci di repo:
-  `review-image/region-ep2-terkunci-20261221/` + `README.md`
-  di folder itu (`visual-terkunci-region.png` tiga panel
-  France B1-03 + Konstantinopel B8-03 + Mesopotamia Baghdad
-  1258, panel terpisah `france-b1-03-region.png`,
-  `konstantinopel-b8-03-region.png`, dan
-  `mesopotamia-baghdad-1258-region.png`), ciri terverifikasi
-  dari gambar sebelum dicatat: parchment ivory bertekstur,
-  gradasi ungu Champagne/Byzantium dan Mesopotamia/Persia,
-  laut light, **tanpa glyph gunung di region**, sungai
-  redup, kastil merah Paris/Constantinople/Baghdad bersih,
-  **Baghdad satu kastil + cincin peristiwa + label
-  "Baghdad 1258" tanpa titik kedua**, shield di atas nama
-  negara jarak konstan (MESOPOTAMIA sama jauhnya dengan
-  PERSIA), banner kecil, kota tambahan, sungai utuh
-  "Nama R." termasuk Sakarya/Euphrates/Tigris, nama laut
-  jelas. Panel tactical acuan pendamping
-  `contact-sheet-tactical-region.png` +
-  `*-tactical.png`: region map zoom lebih dekat, glyph
-  gunung muncul (Anatolia/Zagros jelas, France
-  Paris-Champagne dataran rendah jujur jarang), sungai
-  normal, inset keymap region pojok kiri bawah + kotak
-  merah area tactical.
-- **Yang basi jangan membingungkan** (Skipper 20:00 WIB):
-  angka dan acuan riwayat di sub-bagian sebelum ini yang
-  digantikan paket final — fill +0,06, banner 0,65x sebagai
-  final, font kota 1,45x/1,30x sebagai final, font negara
-  1,20x nomor 2, shield di castle/samping, laut parchment/
-  cream, gunung bertumpuk/tipis/rapi/di bawah wash, **glyph
-  gunung tampil di region + sungai region terang (paket
-  20:00)**, **shield dihitung dari anchor datar tanpa
-  kompensasi busur**, **Baghdad dua titik/titik peristiwa
-  kota sama terpisah**, kota hanya penting/cerita, label
-  negara hilang/terpotong, dan sungai per potongan ambang
-  derajat — adalah riwayat vonis,
-  **bukan acuan terkunci**. Daftar basi lengkap di
-  `review-image/region-ep2-terkunci-20261221/README.md`
-  §"Basi — DIGANTIKAN". Bila bertentangan, sub-bagian final
-  ini yang berlaku.
-- **Tactical 1000 TERKUNCI** (Skipper 2026-12-21 20:27
-  "Gini region buat 2000. Lalu tactical buat 1000", 20:31
-  proporsi font/logo region + tactical acuan region terkunci
-  sebelumnya, pohon/gunung tidak ditampilkan keduanya namun
-  tetap ada dan muncul war acuan lokasi region/tactical, war
-  jangan dibuat dulu, 20:36 "1000 sebagai tactical map kunci.
-  Yang region map belum. Fontnya terlalu besar"): tactical =
-  region map **lebar kamera 1000 km pada lintang pusat**,
-  paket visual + **proporsi font/logo region terkunci
-  sebelumnya sebagai acuan** (render_region yang sama, skala
-  label region 0,75x dan faktor simbol/font terkunci), label
-  wilayah maks 2, sungai normal, inset keymap region pojok +
-  kotak area tactical wajib. **Pohon + gunung tidak
-  ditampilkan di region/tactical, data lokasi tetap ada**
-  (`gunung_level: "war-saja"`, log peaks/trees; pohon memang
-  war saja), muncul di war nanti; war belum dibuat/dikunci.
-  Konfigurasi `style.tactical_dari_region: {on: true,
-  zoom_km: 1000}` template Baghdad + 24 config, masuk hash
-  cache; gate preflight `zoom_tactical` warn ep2+ bila lebar
-  tactical di luar toleransi 5% dari 1000 km tanpa
-  `alasan_zoom` tertulis. Tanpa konfigurasi tactical lama
-  episode 1 persis.
-- **Region 2000 BELUM dikunci** (20:36 font terlalu besar):
-  lebar 2000 km dan proporsi sheet zoom 2000/1000 (negara+
-  shield 1,30x, kota utama+logo 1,15x, kota kecil/logo/laut/
-  sungai/banner 0,85x, pasukan 0,90x) hanya uji, bukan kunci.
-  Font region dikecilkan di contact sheet
-  `contact-sheet-region2000-font-kecil-20261221.png`
-  (1 sekarang, 2 font 0,85x, 3 font 0,70x, logo tetap);
-  menunggu vonis mata Skipper. Jangan tampilkan region 2000
-  sebagai terkunci.
+  `review-image/region-tactical-ep2-terkunci-20261221/`
+  (contact sheet + panel France/Konstantinopel/Mesopotamia
+  region 2000 dan tactical 1000, dropped kosong semua
+  panel, ciri dicek dari gambar: Champagne di
+  Troyes/Reims + HRE timur, region tanpa banner/camp,
+  tactical kota penuh banner+nama inset kanan atas,
+  Baghdad satu kastil bercincin). Folder
+  `review-image/region-ep2-terkunci-20261221/` basi/
+  digantikan, jangan tampilkan sebagai terkunci.
 - War dan world belum dikunci visual ini: war masih ditunda
   ("War map nanti", 18:18; 20:31 war jangan dibuat dulu),
   world tidak diubah ("World menurutku dah oke", 15:30).

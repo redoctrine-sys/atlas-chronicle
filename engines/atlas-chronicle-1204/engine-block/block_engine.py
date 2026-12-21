@@ -65,6 +65,14 @@ def _fix_shot(s):
             _pins.append((n, lo, la, c, sd))
         s['pins'] = _pins; s['pin_kota'] = _pin_kota; s['pin_kota_info'] = _pin_kota_info
     if 'shields' in s: s['shields'] = [(n, lo, la, (tuple(c[0]), tuple(c[1])), e) for n, lo, la, c, e in s['shields']]
+    _rt = CFG.get('style', {}).get('region_tactical_terkunci') or {}
+    if isinstance(_rt, dict) and _rt.get('banner_hanya') == ['tactical', 'war'] and s.get('shields'):
+        _wkm = s['cam'][2] * 111.32 * math.cos(math.radians(s['cam'][1]))
+        _lvl0 = s.get('level') or ('region' if _wkm >= 1500 else ('war' if _wkm < 150 else 'tactical'))
+        if _lvl0 == 'region':   # banner pasukan hanya tactical/war (Skipper 21:55); shield negara di atas nama negara tetap, shield pasukan region tidak digambar
+            try: _negara = set(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'shield-kinds.json'), encoding='utf-8'))['negara'])
+            except Exception: _negara = set()
+            s['shields'] = [x for x in s['shields'] if x[0] in _negara]
     if s.get('shields'):   # rule 25.16: a shield belongs to the pin of the same name -> sits on the pin's coordinates, shifted up SHIELD_DY px, no caption
         import unicodedata as _ud
         _nz=lambda t:''.join(c for c in _ud.normalize('NFD',t) if _ud.category(c)!='Mn').casefold()
@@ -702,6 +710,8 @@ def _cache_extra():   # engine.py (land mask / sea fix), terrain layer module + 
         b_+=b'TACTREG1'+json.dumps(CFG['style']['tactical_dari_region'],sort_keys=True,default=str).encode()
     if CFG.get('style',{}).get('label_event_kota'):   # event kota penting nomor 3 TERKUNCI 20:20: konfigurasi masuk hash, cache label dobel lama tidak dipakai
         b_+=b'EVENTKOTA3'+json.dumps(CFG['style']['label_event_kota'],sort_keys=True,default=str).encode()
+    if CFG.get('style',{}).get('region_tactical_terkunci'):   # region 2000 + tactical 1000 TERKUNCI 22:13: konfigurasi masuk hash
+        b_+=b'REGTACT2000'+json.dumps(CFG['style']['region_tactical_terkunci'],sort_keys=True,default=str).encode()
     return b_
 def _cache_key(si):   # palette/short/deny-box in key: config colour/label edits must invalidate cached maps (G4/G7)
     src = open(os.path.join(BASE, IN['regional_module'] if IN.get('regional_module') else 'peta/regional/render_peta_regional_uji90.py'), 'rb').read() if True else b''
@@ -772,7 +782,7 @@ for si,s in enumerate(SHOTS):
         _w0=_info.build_washes(_v,clio_dicts_for(shot_year(si),shot_year_dec(si)))
         _auto=[]; _auto_src=[]; _auto_w=[]
         _noauto=s.get('no_auto_labels')
-        for _w in ([] if _noauto is True else sorted(_w0,key=lambda w:((w['name'] not in _act) if _label_hierarki_on() else False,-w['geom'].area))):   # hierarki ep2+: wilayah aktif dulu, cap 3 di region   # shot 'today'/modern (B13-15): no medieval polity labels on a present-day frame; a list drops only those names
+        for _w in ([] if _noauto is True else sorted(_w0,key=lambda w:((__import__('mapstyle.label_hierarki',fromlist=['peringkat_label_negara']).peringkat_label_negara(w['name'] in _act,w.get('lord'),w['name']) if _label_hierarki_on() else 0),-w['geom'].area))):   # hierarki label negara/vassal 22:14: negara aktif > vassal aktif > negara tetangga > vassal tetangga, lalu luas; cap 3 region/2 tactical   # shot 'today'/modern (B13-15): no medieval polity labels on a present-day frame; a list drops only those names
             if len(_auto)>=10: break
             _t=short_name(_w['name'])
             if isinstance(_noauto,(list,tuple)) and _t in _noauto: continue
@@ -808,12 +818,13 @@ for si,s in enumerate(SHOTS):
             if _label_hierarki_on() and (shot_level(s)=='region' or (shot_level(s)=='tactical' and CFG.get('style',{}).get('tactical_dari_region'))) and _kt.get('level'):
                 from mapstyle.kota_region import kota_tambahan as _kota_tambahan
                 _ada={str(_c[0]).lower() for _c in _kota}
-                _extra=[_c for _c in _kota_tambahan(_kt.get('level'),_v.bbox) if _c[0].lower() not in _ada]
-                RV.CITY_TAMBAHAN[:]=[c[0] for c in _extra]
-                RV.CITY_CERITA[:]=list(dict.fromkeys(RV.CITY_CERITA+RV.CITY_TAMBAHAN))
-                if not RV.CITY_RANK: RV.CITY_RANK[:]=list(dict.fromkeys(RV.CITY_PENTING+RV.CITY_LITE+RV.CITY_TAMBAHAN))
-                else: RV.CITY_RANK[:]=list(dict.fromkeys(RV.CITY_RANK+RV.CITY_TAMBAHAN))
-                _kota+=_extra   # data resmi per region nomor 2; kota penting/cerita tetap di depan, tambahan mengalah ke label negara di region_v17
+                _extra=[_c for _c in _kota_tambahan(_kt.get('level'),_v.bbox,level_peta=shot_level(s)) if _c[0].lower() not in _ada]
+                RV.CITY_TAMBAHAN[:]=[c[0] for c in _extra if len(c)>3 and c[3]=='tambahan']
+                RV.CITY_PENTING[:]=list(dict.fromkeys(RV.CITY_PENTING+[c[0] for c in _extra if len(c)>3 and c[3]=='penting']))
+                RV.CITY_CERITA[:]=list(dict.fromkeys(RV.CITY_CERITA+[c[0] for c in _extra if len(c)>3 and c[3] in ('cerita','tambahan')]))
+                if not RV.CITY_RANK: RV.CITY_RANK[:]=list(dict.fromkeys(RV.CITY_PENTING+RV.CITY_LITE+[c[0] for c in _extra]))
+                else: RV.CITY_RANK[:]=list(dict.fromkeys(RV.CITY_RANK+[c[0] for c in _extra]))
+                _kota+=[c[:3] for c in _extra]   # data resmi: region kota tersebar semua wilayah frame, tactical kota penuh semua screen (Skipper 21:05/21:59)
             _event_kota_nama={str(_v_.get('kota','')).lower() for _v_ in (s.get('pin_kota_info') or {}).values()}
             for nama,lon,lat in _kota:
                 if nama.upper() in {str(_p_).upper() for _p_ in _pins}: continue
@@ -847,7 +858,7 @@ for si,s in enumerate(SHOTS):
                 RR['terrain_fn']=_terrain_fn
         elif shot_level(s)=='tactical' and _label_hierarki_on() and CFG.get('style',{}).get('tactical_dari_region'):   # tactical ep2+ = region map zoom lebih dekat (Skipper 20:02), paket visual region sama, label wilayah dikurangi maks 2, gunung muncul di landscape tactical
             from mapstyle.kit import gradasi_cfg as _gradasi_cfg
-            RR=RV.render_region(_v,clio_dicts_for(shot_year(si),shot_year_dec(si)),_act,TERR_SEEDS+[(28.0,40.75)],[],[],{},strait=None,grey=_grey,auto_labels=_auto,city_fn=_cityfn,avoid=_avoid,inside=_inside,gradasi=_gradasi_cfg(CFG.get('style',{}).get('border_gradasi')),label_hierarki=True,label_laut=s.get('label_laut',()),label_sungai=s.get('label_sungai',()),base_feel=_base_feel_cfg(),maks_label_wilayah=2,level_sungai='tactical',event_kota=_event_kota_map(s))
+            RR=RV.render_region(_v,clio_dicts_for(shot_year(si),shot_year_dec(si)),_act,TERR_SEEDS+[(28.0,40.75)],[],[],{},strait=None,grey=_grey,auto_labels=_auto,city_fn=_cityfn,avoid=_avoid,inside=_inside,gradasi=_gradasi_cfg(CFG.get('style',{}).get('border_gradasi')),label_hierarki=True,label_laut=s.get('label_laut',()),label_sungai=s.get('label_sungai',()),base_feel=_base_feel_cfg(),maks_label_wilayah=2,level_sungai='tactical',event_kota=_event_kota_map(s),level='tactical')
         elif shot_level(s)=='tactical':   # locked v17 tactical mockup (build_tactical16.py as a function): beige DEM base, trees, rivers, straight halo labels, dot/star cities
             import mapstyle.tactical_v17 as TV
             _event_kota_nama={str(_v_.get('kota','')).lower() for _v_ in (s.get('pin_kota_info') or {}).values()}
@@ -856,7 +867,7 @@ for si,s in enumerate(SHOTS):
             RR=TV.render_tactical(_v,clio_dicts_for(shot_year(si),shot_year_dec(si)),_act,auto_labels=_auto,cities=_cits,grey=_grey,seeds=TERR_SEEDS,avoid=_avoid,inside=_inside,trees_on=False,gradasi=_gradasi_cfg(CFG.get('style',{}).get('border_gradasi')),label_hierarki=_label_hierarki_on(),label_laut=s.get('label_laut',()),sungai_cerita=s.get('sungai_cerita',()),event_kota=_event_kota_map(s))   # Skipper 2026-12-19: tactical TANPA pohon; gradasi + hierarki label ep2+ dari konfigurasi gaya, tanpa itu jalur ep1
         else:
             from mapstyle.kit import gradasi_cfg as _gradasi_cfg
-            RR=RV.render_region(_v,clio_dicts_for(shot_year(si),shot_year_dec(si)),_act,TERR_SEEDS+[(28.0,40.75)],[],[],{},strait=(RV.STRAIT_1204 if shot_level(s)=='region' else None),grey=_grey,auto_labels=_auto,city_fn=_cityfn,avoid=_avoid,inside=_inside,gradasi=_gradasi_cfg(CFG.get('style',{}).get('border_gradasi')),label_hierarki=_label_hierarki_on(),label_laut=s.get('label_laut',()),label_sungai=s.get('label_sungai',()),base_feel=_base_feel_cfg(),event_kota=_event_kota_map(s))   # gradasi + hierarki label + base feel L2 ep2+ terkunci dari konfigurasi gaya; war/world tidak lewat sini
+            RR=RV.render_region(_v,clio_dicts_for(shot_year(si),shot_year_dec(si)),_act,TERR_SEEDS+[(28.0,40.75)],[],[],{},strait=(RV.STRAIT_1204 if shot_level(s)=='region' else None),grey=_grey,auto_labels=_auto,city_fn=_cityfn,avoid=_avoid,inside=_inside,gradasi=_gradasi_cfg(CFG.get('style',{}).get('border_gradasi')),label_hierarki=_label_hierarki_on(),label_laut=s.get('label_laut',()),label_sungai=s.get('label_sungai',()),base_feel=_base_feel_cfg(),event_kota=_event_kota_map(s),level='region')   # gradasi + hierarki label + base feel L2 ep2+ terkunci dari konfigurasi gaya; war/world tidak lewat sini
         _lsc=CFG.get('style',{}).get('landscape')
         if _lsc and not (isinstance(_lsc,dict) and _lsc.get('off')) and not s.get('no_landscape'):   # Skipper 2026-12-18: landscape on every map level, separate layer, default OFF (style.landscape)
             _prev_fn=RR.get('terrain_fn')

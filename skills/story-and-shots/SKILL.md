@@ -771,23 +771,28 @@ ulang still episode 1.
   2026-12-21 15:20 WIB):** kata Skipper persis: "Di war map.
   Pastikan ada region map key map. Kecil di pojokan agar orang
   tau lokasi dimana. Begitupun tactical map" — shot war dan
-  tactical ep2+ wajib inset keymap region kecil di pojok dengan
+  tactical ep2+ wajib inset keymap region kecil di pojok
+  (tactical terkunci kanan atas) dengan
   penanda area zoom, dideklarasikan field `inset_keymap` shot
   plan; world/region tidak wajib. Rumah aturan dan penjabaran
   Kowalski (posisi konsisten, tidak menutupi subjek/pasukan/
   kontak, terbaca 1080p, ukuran uji contact sheet) di
   map-timeline §"Inset keymap region di war/tactical"; skill
   ini tidak menyalinnya. Episode 1 apa adanya.
-- **Tactical 1000 terkunci, region 2000 belum** (Skipper
-  2026-12-21 20:36 "1000 sebagai tactical map kunci. Yang
-  region map belum. Fontnya terlalu besar"): shot tactical
-  ep2+ lebar kamera 1000 km lintang pusat, proporsi region
-  terkunci sebelumnya acuan, pohon/gunung data tetap tidak
-  ditampilkan region/tactical dan muncul war nanti; di luar
-  toleransi 5% wajib `alasan_zoom` tertulis (warn preflight
-  `zoom_tactical`). Region 2000 hanya uji font lebih kecil,
-  belum kunci. Rumah aturan map-timeline §"Visual region map
-  TERKUNCI FINAL"; skill ini tidak menyalinnya.
+- **Region 2000 + tactical 1000 terkunci** (Skipper
+  2026-12-21 22:13 "Kunci", analisa label negara/vassal
+  22:14): shot region ep2+ lebar kamera 2000 km, tactical
+  1000 km lintang pusat; di luar toleransi 5% wajib
+  `alasan_zoom` tertulis. Banner pasukan hanya tactical/
+  war, camp/event kecil hanya tactical/war, kota region
+  tersebar semua wilayah frame, kota tactical penuh semua
+  screen, inset tactical pojok kanan atas dideklarasikan
+  di `inset_keymap`. Label negara/vassal anchor di
+  poligon sendiri, hierarki negara aktif > vassal aktif >
+  negara tetangga > vassal tetangga, maks 3 region / 2
+  tactical; label geografis bukan label negara. Rumah
+  aturan map-timeline §"Visual region map TERKUNCI
+  FINAL"; skill ini tidak menyalinnya.
 - **Gaya peta ep2+ terkunci varian B "Aquilan" (vonis Skipper
   2026-12-21 15:28 WIB, "Better no 2 sih"; border dikunci
   17:15 WIB "Oke kunci"):** parchment tua,

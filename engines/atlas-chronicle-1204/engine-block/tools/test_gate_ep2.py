@@ -276,6 +276,62 @@ def main():
         rc == 0 and 'zoom_tactical' not in gates(t, 'warn') and not gates(t),
         'rc=%s %s' % (rc, gates(t, 'warn')))
 
+    # 0a5c. region 2000 TERKUNCI + inset tactical kanan atas + banner region
+    _style_rt = dict(tactical_dari_region=dict(on=True, zoom_km=1000),
+                     region_tactical_terkunci=dict(on=True, zoom_region_km=2000,
+                                                   banner_hanya=['tactical', 'war']))
+    _deg2000 = 2000 / (111.32 * 0.7660444431)
+    rc, t, out = run_preflight(
+        [shot_pembuka(), shot('B1-02', level='region', cam=[30.0, 40.0, 20.0])],
+        [pembuka(), baris('B1-02', 'The region waits.', offset=10)],
+        style_extra=_style_rt)
+    cek('region bukan 2000 km tanpa alasan_zoom = warn zoom_region, exit 0',
+        rc == 0 and 'zoom_region' in gates(t, 'warn') and not gates(t),
+        'rc=%s %s' % (rc, gates(t, 'warn')))
+    rc, t, out = run_preflight(
+        [shot_pembuka(cam=[30.0, 40.0, _deg2000]), shot('B1-02', level='region', cam=[30.0, 40.0, _deg2000])],
+        [pembuka(), baris('B1-02', 'The region waits.', offset=10)],
+        style_extra=_style_rt)
+    cek('POSITIF region 2000 km = tanpa warn zoom_region',
+        rc == 0 and 'zoom_region' not in gates(t, 'warn') and not gates(t),
+        'rc=%s %s' % (rc, gates(t, 'warn')))
+    rc, t, out = run_preflight(
+        [shot_pembuka(), shot('B1-02', level='tactical', cam=[30.0, 40.0, _deg1000],
+                              inset_keymap='pojok kiri bawah')],
+        [pembuka(), baris('B1-02', 'The siege tightens.', offset=10)],
+        style_extra=_style_rt)
+    cek('inset tactical bukan kanan atas = warn inset_keymap, exit 0',
+        rc == 0 and 'inset_keymap' in gates(t, 'warn') and not gates(t),
+        'rc=%s %s' % (rc, gates(t, 'warn')))
+    rc, t, out = run_preflight(
+        [shot_pembuka(cam=[30.0, 40.0, _deg2000]), shot('B1-02', level='region', cam=[30.0, 40.0, _deg2000],
+                              shields=[['Crusaders', 30.0, 40.0, [[1,2,3],[4,5,6]], 'cross']])],
+        [pembuka(), baris('B1-02', 'The Crusaders army waits.', offset=10)],
+        style_extra=_style_rt)
+    cek('banner pasukan di region = warn banner_region, exit 0',
+        rc == 0 and 'banner_region' in gates(t, 'warn'),
+        'rc=%s %s %s' % (rc, gates(t, 'warn'), gates(t)))
+    # hierarki label negara/vassal + data kota resmi
+    sys.path.insert(0, os.path.join(HERE, '..')); sys.path.insert(0, os.path.join(HERE, '..', 'mapstyle'))
+    from mapstyle.label_hierarki import peringkat_label_negara as _pln, skala_font as _sf, skala_simbol as _ss
+    cek('hierarki label: negara aktif < vassal aktif < negara tetangga < vassal tetangga',
+        [_pln(True, 'Kingdom of France', 'Kingdom of France'),
+         _pln(True, 'Kingdom of France', 'County of Champagne'),
+         _pln(False, 'Holy Roman Empire', 'Holy Roman Empire'),
+         _pln(False, 'Kingdom of France', 'County of Toulouse')] == [0, 1, 2, 3], '')
+    cek('proporsi region/tactical terkunci font kota kecil + sungai tactical',
+        abs(_sf('region', 'kota_kecil') - 2.1458) < 1e-9
+        and abs(_sf('tactical', 'kota_kecil') - 2.475) < 1e-9
+        and abs(_sf('tactical', 'sungai') - 1.625) < 1e-9
+        and abs(_ss('region', 'kota_utama') - 1.426) < 1e-9, '')
+    from mapstyle.kota_region import kota_tambahan as _kt
+    _reg = _kt(2, (-12, 43, 16, 54), level_peta='region')
+    _tac = _kt(2, (-5, 46, 9, 52), level_peta='tactical')
+    cek('data kota resmi region tersebar + tactical penuh France',
+        len(_reg) >= 11 and len(_tac) >= 19
+        and any(c[0] == 'Venice' for c in _reg)
+        and any(c[0] == 'Strasbourg' for c in _tac), '%s %s' % (len(_reg), len(_tac)))
+
     # 0a6. peristiwa kota penting sama >5 km = warn peristiwa_kota (Baghdad dua titik)
     _style_kota = dict(cities=[['Baghdad', 44.36, 33.31]],
                        city_priority=dict(penting=['Baghdad']))

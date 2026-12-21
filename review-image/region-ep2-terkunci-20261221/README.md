@@ -1,3 +1,7 @@
+# Basi — DIGANTIKAN, jangan tampilkan sebagai terkunci
+
+Digantikan acuan region 2000 + tactical 1000 terkunci Skipper 2026-12-21 22:13 + analisa label negara/vassal 22:14 di `review-image/region-tactical-ep2-terkunci-20261221/`. Folder ini riwayat: label manual lama (Champagne di HRE, France di Angevin, Bulgaria di Byzantine, Mesopotamia/Persia geografis), banner region, kota/font lama, inset kiri bawah.
+
 # Acuan visual region episode 2+ — TERKUNCI FINAL, dikunci lagi 2026-12-21 20:00 WIB, dikunci ulang 20:02-20:11 WIB
 
 Vonis Skipper 2026-12-21 19:35 WIB: "Oke kunci visual ini untuk

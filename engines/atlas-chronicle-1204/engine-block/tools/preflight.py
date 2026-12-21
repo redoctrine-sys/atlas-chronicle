@@ -27,6 +27,8 @@ Gate:
   snapshot_pin    snapshot_year terkunci beda jauh dari chip tahun shot (kilas balik)
   peristiwa_kota  warn ep2+: titik peristiwa bernama kota penting >5 km dari kota itu (Skipper 20:09-20:11 Baghdad dua titik; renderer menempel cincin ke kastil, data tetap diperingatkan)
   zoom_tactical   warn ep2+: tactical terkunci 1000 km lebar kamera lintang pusat (Skipper 20:36); di luar toleransi 5% wajib alasan_zoom tertulis
+  zoom_region     warn ep2+: region terkunci 2000 km lebar kamera lintang pusat (Skipper 22:13 Kunci); di luar toleransi 5% wajib alasan_zoom tertulis
+  banner_region   warn ep2+: banner/shield pasukan di region dilarang, hanya tactical/war (Skipper 21:55)
   rail_span       rail.title tidak mencakup tahun shot blok (engine memperbaiki otomatis; hanya info)
 
 Gate keras ep2+ (2026-12-21, sesudah rakit final ep1; ep1 legacy = warn/info
@@ -329,21 +331,33 @@ def run_block(assets, n, deny, over, plan):
                 add(k, 'inset_keymap', 'warn',
                     'shot %s tanpa inset_keymap: war/tactical ep2+ wajib inset keymap region kecil di pojok (penanda kotak/titik area zoom) agar penonton tahu lokasi; isi field inset_keymap di shot plan (aturan Skipper 2026-12-21 15:20)'
                     % _shot_level(s, cfg))
-        # zoom tactical TERKUNCI 1000 km (Skipper 2026-12-21 20:36
-        # "1000 sebagai tactical map kunci. Yang region map belum.
-        # Fontnya terlalu besar"): lebar kamera diukur km pada
-        # lintang pusat; toleransi 5%; pengecualian hanya
-        # alasan_zoom tertulis data-shot/shot plan. Region 2000
-        # belum dikunci, tidak digate di sini.
+            elif _shot_level(s, cfg) == 'tactical' and 'kanan atas' not in str(_inset).lower():
+                add(k, 'inset_keymap', 'warn',
+                    'inset tactical wajib pojok kanan atas (Skipper 2026-12-21 21:44), deklarasi sekarang: %r' % (_inset,))
+        # zoom region 2000 + tactical 1000 TERKUNCI (Skipper
+        # 20:27 region 2000 tactical 1000; 20:36 tactical kunci;
+        # 22:13 "Kunci" region): lebar kamera km lintang pusat,
+        # toleransi 5%, pengecualian alasan_zoom tertulis.
         _tdr = cfg.get('style', {}).get('tactical_dari_region')
-        _zoom_km = _tdr.get('zoom_km') if isinstance(_tdr, dict) else None
-        if EPISODE[0] >= 2 and _zoom_km and _shot_level(s, cfg) == 'tactical':
-            _lebar_km = s['cam'][2] * 111.32 * _math.cos(_math.radians(s['cam'][1]))
-            _alasan_zoom = s.get('alasan_zoom') or (r_ or {}).get('alasan_zoom')
-            if abs(_lebar_km - float(_zoom_km)) > 0.05 * float(_zoom_km) and not str(_alasan_zoom or '').strip():
-                add(k, 'zoom_tactical', 'warn',
-                    'tactical lebar kamera %.0f km, terkunci %.0f km (toleransi 5%%): samakan cam ke %.0f km pada lintang pusat atau isi alasan_zoom tertulis'
-                    % (_lebar_km, float(_zoom_km), float(_zoom_km)))
+        _rt = cfg.get('style', {}).get('region_tactical_terkunci') or {}
+        for _lvl_z, _zoom_km, _gate_z in (
+                ('tactical', _tdr.get('zoom_km') if isinstance(_tdr, dict) else None, 'zoom_tactical'),
+                ('region', _rt.get('zoom_region_km') if isinstance(_rt, dict) else None, 'zoom_region')):
+            if EPISODE[0] >= 2 and _zoom_km and _shot_level(s, cfg) == _lvl_z:
+                _lebar_km = s['cam'][2] * 111.32 * _math.cos(_math.radians(s['cam'][1]))
+                _alasan_zoom = s.get('alasan_zoom') or (r_ or {}).get('alasan_zoom')
+                if abs(_lebar_km - float(_zoom_km)) > 0.05 * float(_zoom_km) and not str(_alasan_zoom or '').strip():
+                    add(k, _gate_z, 'warn',
+                        '%s lebar kamera %.0f km, terkunci %.0f km (toleransi 5%%): samakan cam ke %.0f km pada lintang pusat atau isi alasan_zoom tertulis'
+                        % (_lvl_z, _lebar_km, float(_zoom_km), float(_zoom_km)))
+        # banner pasukan hanya tactical/war (Skipper 21:55):
+        # shield pasukan di region diperingatkan; engine tidak
+        # menggambarnya bila region_tactical_terkunci menyala.
+        if EPISODE[0] >= 2 and _shot_level(s, cfg) == 'region' and s.get('shields'):
+            _kinds_r = [classify_shield(x[0], txt) for x in s['shields']]
+            if 'pasukan' in _kinds_r:
+                add(k, 'banner_region', 'warn',
+                    'banner/shield pasukan di region: hanya tactical/war (Skipper 21:55); pindahkan ke tactical atau hapus dari data-shot region')
         if s.get('panel') == 'still' and EPISODE[0] >= 2:
             # sumber tunggal panel_* = data-shot; hanya di plan = engine mengabaikan -> ERROR
             _plan_only = [f for f in ('panel_kata_kunci', 'panel_start_dtk', 'panel_kata_kunci_dtk')

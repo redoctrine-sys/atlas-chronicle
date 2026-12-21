@@ -21,7 +21,7 @@ VIS = [1.0, 1.0]   # visible share of the map canvas (engine: rail on the right,
 VASSAL_DENS = 0.35   # vassal of an event party: same colour family, below the event realm's 0.55   # background (non-event) realms: coloured, clearly below the event realms' 0.55 (Ridho 2026-12-16)
 GAIN = 0.34
 
-def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, strait=None, grey=(), hide_names=(), auto_labels=(), city_fn=None, avoid=(), inside=None, tidy=True, gradasi=None, label_hierarki=False, label_laut=(), label_sungai=(), base_feel=None, maks_label_wilayah=3, level_sungai='region', event_kota=None):   # label_hierarki ep2+ terkunci (Skipper 2026-12-21 18:04-18:11), skala region opsi A 0,75x (18:18); label_laut/label_sungai dari data-shot, tidak dikarang
+def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, strait=None, grey=(), hide_names=(), auto_labels=(), city_fn=None, avoid=(), inside=None, tidy=True, gradasi=None, label_hierarki=False, label_laut=(), label_sungai=(), base_feel=None, maks_label_wilayah=3, level_sungai='region', event_kota=None, level='region'):   # label_hierarki ep2+ terkunci (Skipper 2026-12-21 18:04-18:11), skala region opsi A 0,75x (18:18); label_laut/label_sungai dari data-shot, tidak dikarang
     """v: mapstyle View. clio: list of dict(name, member, geom). labels: [(text 'A|B', lon, lat, size, track)].
     cities: [(name, lon, lat, charge)]. city_col: {name: rgb}. Returns dict(base=RGBA, names=RGBA, boxes=..., land=bool, wash=..., metrics)."""
     wash = build_washes(v, clio)
@@ -38,17 +38,31 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
     P = lambda lo, la: tuple(float(a) for a in v.proj(lo, la))
     _sk = 0.75 if label_hierarki else 1.0   # skala region opsi A terkunci (Skipper 2026-12-21 18:18); tanpa hierarki ep1 persis
     from label_hierarki import skala_font as _skala_font_negara
-    _fn = _skala_font_negara('region', 'negara') if label_hierarki else 1.0   # font negara nomor 3 terkunci 19:44 'No 3 deh' (nomor 2 dibatalkan): ukuran+tracking label negara 1,40x, shield mengikuti sz label
-    _ku = 1.55 if label_hierarki else 1.0   # skala simbol region nomor 3 terkunci (Skipper 19:06/19:11): kota utama 1,55x
-    _kk = 2.10 if label_hierarki else 1.0   # kota kecil 2,10x; banner 0,52x di symbols, event 1,80x di block_engine
+    _fn = _skala_font_negara(level, 'negara') if label_hierarki else 1.0   # font negara nomor 3 terkunci 19:44 'No 3 deh' (nomor 2 dibatalkan): ukuran+tracking label negara 1,40x, shield mengikuti sz label
+    from label_hierarki import skala_simbol as _skala_simbol
+    _ku = _skala_simbol(level, 'kota_utama') if label_hierarki else 1.0   # region 2000 kota besar logo -20% dari 1,55x; tactical acuan lama
+    _kk = _skala_simbol(level, 'kota_kecil') if label_hierarki else 1.0   # region kota kecil logo +20% dari proporsi sheet; tactical 2,10x
     fl = lambda sz: font(sz * S, bold=True)
     lab_paths = []; lab_gid = []; lab_geom = {}   # gid -> (x, y, sz, bow_baris_atas) shield di atas nama negara; bow dikompensasi 20:11 supaya jarak shield-huruf tengah konstan
-    px_labels = []
+    px_labels = []; _auto_geom = {}
     for txt, geom, two in auto_labels:   # shot-specific: placed by pole of inaccessibility, shrunk to fit (info.label_fit), same arc/halo drawing as the mockup labels
         if inside: from partition import geom_inside_box; geom = geom_inside_box(v, geom, inside)
         if avoid: from partition import geom_minus_boxes; geom = geom_minus_boxes(v, geom, avoid)   # free spot of the polygon, away from tag/shield zones
-        r_ = label_fit(v, geom, txt, 20 * _sk * _fn, 5 * _sk * _fn, min_size=10 * _sk * _fn, two_line=two, inside=inside)   # wilayah A region 0,75x, font negara 1,40x terkunci 19:44
-        if r_: x_, y_, sz_, ln_ = r_; px_labels.append((ln_.replace(chr(10), '|'), x_, y_, sz_, max(2, round(sz_ * 0.27))))
+        r_ = label_fit(v, geom, txt, 20 * _sk * _fn, 5 * _sk * _fn, min_size=10 * _sk * _fn, two_line=two, inside=inside)   # wilayah A region 0,75x, font negara terkunci
+        if not r_ and label_hierarki:
+            # Vassal sempit (Champagne region 2000): label_fit
+            # menolak karena teks lebih lebar dari lingkaran
+            # dalam poligon. Label aktif tidak hilang diam-diam:
+            # anchor polylabel di dalam poligon, ukuran minimum
+            # hierarki vassal, teks boleh menjulur melewati tepi
+            # sempit selama anchor + shield di wilayahnya.
+            from shapely.ops import polylabel as _polylabel
+            _pieces = sorted(geoms_of(geom), key=lambda g: -g.area)
+            if _pieces:
+                _pt = _polylabel(_pieces[0], tolerance=0.01)
+                _x, _y = v.proj(_pt.x, _pt.y)
+                r_ = (float(_x), float(_y), 13 * _sk * _fn, txt)
+        if r_: x_, y_, sz_, ln_ = r_; px_labels.append((ln_.replace(chr(10), '|'), x_, y_, sz_, max(2, round(sz_ * 0.27)))); _auto_geom[ln_.replace(chr(10), '|')] = geom
     if city_fn: cities, city_col = city_fn(wash)
     dropped = []
     items = [(t, *P(lo, la), sz * _sk * _fn, tr * _sk * _fn, False) for t, lo, la, sz, tr in labels] + [(*p_, True) for p_ in px_labels]   # label eksplisit ikut skala region opsi A + font negara 1,40x terkunci 19:44; auto sudah diskalakan di label_fit
@@ -61,7 +75,27 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
             ls_ = t.split('|'); wd_ = max(text_w(fl(sz), ln, tr * S) for ln in ls_); ht_ = sz * S * 1.3 * len(ls_)
             bx_ = (x - wd_ / 2 - 6 * S, y - ht_ / 2 - 4 * S, x + wd_ / 2 + 6 * S, y + ht_ / 2 + 4 * S)
             if any(not (bx_[2] <= q[0] or q[2] <= bx_[0] or bx_[3] <= q[1] or q[3] <= bx_[1]) for q in list(taken) + list(avoid)):
-                dropped.append((t.replace('|', ' '), 'avoid zone' if any(not (bx_[2] <= q[0] or q[2] <= bx_[0] or bx_[3] <= q[1] or q[3] <= bx_[1]) for q in avoid) else 'overlaps label')); continue
+                # Label negara/vassal aktif tidak langsung gugur
+                # karena label negara lain: geser anchor di dalam
+                # poligonnya sendiri dulu (Champagne tactical vs
+                # FRANCE, analisis Skipper 22:14).
+                _geom_label = _auto_geom.get(t); _found = None
+                if _geom_label is not None:
+                    from shapely.geometry import Point as _PtGeser
+                    _cands = []
+                    for _dy in range(-220, 221, 10):
+                        for _dx in range(-320, 321, 10):
+                            _x2, _y2 = x + _dx * S, y + _dy * S
+                            if not (40 < _x2 < W - 40 and 30 < _y2 < H - 30): continue
+                            _lon, _lat = v.unproj(_x2, _y2)
+                            if not _geom_label.contains(_PtGeser(float(_lon), float(_lat))): continue
+                            _b2 = (_x2 - wd_ / 2 - 6 * S, _y2 - ht_ / 2 - 4 * S, _x2 + wd_ / 2 + 6 * S, _y2 + ht_ / 2 + 4 * S)
+                            if any(not (_b2[2] <= q[0] or q[2] <= _b2[0] or _b2[3] <= q[1] or q[3] <= _b2[1]) for q in list(taken) + list(avoid)): continue
+                            _cands.append((abs(_dx) + abs(_dy) * 1.4, _x2, _y2, _b2))
+                    if _cands: _found = min(_cands)
+                if _found is None:
+                    dropped.append((t.replace('|', ' '), 'avoid zone' if any(not (bx_[2] <= q[0] or q[2] <= bx_[0] or bx_[3] <= q[1] or q[3] <= bx_[1]) for q in avoid) else 'overlaps label')); continue
+                _, x, y, bx_ = _found
             taken.append(bx_)
         f = fl(sz); lines = t.split('|')
         _bow = 0.10 * text_w(f, lines[0], tr * S)   # kenaikan tengah busur baris teratas (arc_through bow=0,10*L)
@@ -71,8 +105,8 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
             lab_paths.append((arc_through(x, yy, L_, 0.10 * L_), ln, f, tr * S)); lab_gid.append(t)
     fc = font(14.625 * S)
     from label_hierarki import skala_font as _skala_font
-    _fb = _skala_font('region', 'kota_besar') if label_hierarki else 1.0   # opsi B terkunci 19:31: kota besar 1,67x (opsi C 1,45x +15%) region saja
-    _fk = _skala_font('region', 'kota_kecil') if label_hierarki else 1.0   # kota kecil 1,65x dibesarkan lagi di atas opsi B
+    _fb = _skala_font(level, 'kota_besar') if label_hierarki else 1.0   # opsi B terkunci 19:31: kota besar 1,67x (opsi C 1,45x +15%) region saja
+    _fk = _skala_font(level, 'kota_kecil') if label_hierarki else 1.0   # kota kecil 1,65x dibesarkan lagi di atas opsi B
     fc_penting = font(19 * _sk * _fb * S, bold=True)   # serif besar kota penting hierarki ep2+, region 0,75x font opsi B 1,67x
     fc_event_tahun = font(19 * _sk * _fb * 0.62 * S, bold=True)   # tahun kecil sejajar nama kota penting event nomor 3 TERKUNCI 20:20
     _event_kota = {str(k).lower(): v for k, v in (event_kota or {}).items()} if label_hierarki else {}
@@ -84,7 +118,8 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
         cv2.rectangle(keep, (int(b[0] - m), int(b[1] - m)), (int(b[2] + m), int(b[3] + m)), 1, -1); boxes.append(b)
     lab_boxes = []
     for pth, ln, f, tr in lab_paths:
-        pad = f.size * 0.62; b = (pth[:, 0].min() - pad * 0.3, pth[:, 1].min() - pad, pth[:, 0].max() + pad * 0.3, pth[:, 1].max() + pad); lab_boxes.append(b)
+        pad = f.size * 0.62; b = (pth[:, 0].min() - pad * 0.3, pth[:, 1].min() - pad, pth[:, 0].max() + pad * 0.3, pth[:, 1].max() + pad)   # kotak ikut shield di atas nama negara
+        lab_boxes.append(b)
     # dedup + collision on the REAL arc boxes (G5, 2026-12-19): the pre-check box
     # underestimated arc labels, so KHWAREZMID EMPIRE ran into TIBET (FRAGMENTED)
     # on B21-12; same text twice is dropped too. Earlier (larger wash) label wins.
@@ -189,14 +224,30 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
                             or any(ovb(_bb, q) for g2, q in grp_pre.items() if g2 != _gid))
                 if not _bad(_b): continue
                 _cands = []
+                _geom_label = _auto_geom.get(_gid)
+                _cx0, _cy0 = lab_geom.get(_gid, ((_b[0]+_b[2])/2, (_b[1]+_b[3])/2))[:2]
                 for _dy in range(-160, 161, 8):
                     for _dx in range(-260, 261, 8):
                         _bb = (_b[0] + _dx * S, _b[1] + _dy * S, _b[2] + _dx * S, _b[3] + _dy * S)
+                        if _geom_label is not None:
+                            # Anchor label negara/vassal WAJIB tetap di
+                            # poligonnya sendiri (analisis Skipper
+                            # 22:14; Champagne harness jatuh di HRE,
+                            # FRANCE di Angevin, BULGARIA di
+                            # Byzantine). Geser demi kota tidak boleh
+                            # memindahkan label ke wilayah lain.
+                            from shapely.geometry import Point as _PtLabel
+                            _lon, _lat = v.unproj(_cx0 + _dx * S, _cy0 + _dy * S)
+                            if not _geom_label.contains(_PtLabel(float(_lon), float(_lat))):
+                                continue
                         if not _bad(_bb): _cands.append((abs(_dx) + abs(_dy) * 1.4, _dx * S, _dy * S))
-                if not _cands:   # tidak ada tempat bebas penuh: clamp ke frame saja, label tetap tampil
-                    _dx = min(max(4 * S - _b[0], 0), W * VIS[0] - 4 * S - _b[2]) if _b[0] < 4 * S or _b[2] > W * VIS[0] - 4 * S else 0
-                    _dy = min(max(52 * S - _b[1], 0), H * VIS[1] - 4 * S - _b[3]) if _b[1] < 52 * S or _b[3] > H * VIS[1] - 4 * S else 0
-                    _cands = [(0, _dx, _dy)]
+                if not _cands:
+                    if _geom_label is not None:
+                        _cands = [(0, 0, 0)]   # tetap di anchor poligon sendiri; overlap kota lebih jujur daripada label di negara lain
+                    else:   # label eksplisit lama: clamp ke frame saja
+                        _dx = min(max(4 * S - _b[0], 0), W * VIS[0] - 4 * S - _b[2]) if _b[0] < 4 * S or _b[2] > W * VIS[0] - 4 * S else 0
+                        _dy = min(max(52 * S - _b[1], 0), H * VIS[1] - 4 * S - _b[3]) if _b[1] < 52 * S or _b[3] > H * VIS[1] - 4 * S else 0
+                        _cands = [(0, _dx, _dy)]
                 _, _dx, _dy = min(_cands)
                 if _dx or _dy:
                     lab_paths = [(pth + [_dx, _dy], ln, f, tr) if gid == _gid else (pth, ln, f, tr) for (pth, ln, f, tr), gid in zip(lab_paths, lab_gid)]
@@ -288,7 +339,7 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
     lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     for pth, ln, f, tr in lab_paths: text_on_path(lay, pth, ln, f, (120, 95, 60, 220) if label_hierarki else (48, 36, 28, 255), track=tr)   # wilayah A renggang sepia ep2+
     if label_hierarki:   # shield di ATAS nama negara nomor 1 TERKUNCI (Skipper 2026-12-21 19:08 shield dipindah dari castle ke nama negara, 19:12 samping kiri/kanan diuji, 19:16 '1 aja' memilih di atas); shield castle dihapus di bawah
-        from label_hierarki import draw_shield_kecil as _dsk, SHIELD_NAIK_REGION as _shield_naik   # shield naik 8*S nomor 2 terkunci 19:27
+        from label_hierarki import draw_shield_kecil as _dsk, SHIELD_NAIK_REGION as _shield_naik, skala_simbol as _skala_shield   # shield naik 8*S nomor 2 terkunci 19:27
         _d = ImageDraw.Draw(lay)
         for _gid in dict.fromkeys(lab_gid):
             if _gid not in lab_geom: continue
@@ -296,7 +347,7 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
             _tok = set(_gid.replace('|', ' ').upper().split())
             _cand = [w for w in wash if _tok and (_tok <= set(w['name'].upper().replace('-', ' ').split()) or set(w['name'].upper().replace('-', ' ').split()) <= _tok)]
             _col = min(_cand, key=lambda w: w['geom'].area)['color'] if _cand else (120, 95, 60)
-            _w, _h = 26 * _sk * S, 32 * _sk * S   # 2x shield castle lama, terbaca di atas label (sheet shield-negara/samping)
+            _shx = _skala_shield(level, 'shield_negara'); _w, _h = 26 * _sk * S * _shx, 32 * _sk * S * _shx   # 2x shield castle lama, terbaca di atas label (sheet shield-negara/samping)
             _atas = _y - (_baris - 1) / 2 * _sz * S * 1.15
             _dsk(_d, _x, _atas - _bow - _sz * S * 1.05 - _h / 2 - 3 * S - _shield_naik * S, _w, _h, _col)   # shield dari titik tertinggi busur label: jarak konstan label pendek/panjang (Skipper 20:09-20:11); naik 8xS nomor 2 tetap
     _extra_boxes = []
@@ -304,12 +355,12 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
         from label_hierarki import draw_label_laut, draw_label_sungai, skala_font as _sf, SEA_REGION_JELAS as _sea_jelas
         for lb in label_laut or ():   # laut italic sejajar ombak dari data-shot: {text, lon, lat, angle}
             _lx, _ly = P(lb['lon'], lb['lat'])
-            _extra_boxes.append(draw_label_laut(lay, _lx, _ly, lb['text'], font(16 * _sk * _sf('region', 'laut') * S, italic=True), 7 * _sk * _sf('region', 'laut') * S, angle=lb.get('angle', 5), alpha=255, color=_sea_jelas))   # nama laut diperjelas opsi B terkunci 19:31: 1,25x alpha penuh warna tegas, region saja
+            _extra_boxes.append(draw_label_laut(lay, _lx, _ly, lb['text'], font(16 * _sk * _sf(level, 'laut') * S, italic=True), 7 * _sk * _sf(level, 'laut') * S, angle=lb.get('angle', 5), alpha=255, color=_sea_jelas))   # nama laut diperjelas opsi B terkunci 19:31: 1,25x alpha penuh warna tegas, region saja
         from label_hierarki import sungai_tergambar
         for lb in sungai_tergambar(v.bbox, DATA, level_sungai, sungai_cerita=label_sungai or ()):   # nama sungai "Nama R." TERKUNCI 19:26: river route diperbaiki 19:51 semua wilayah region ep2+: seleksi sungai utuh ambang 120 km busur river_route sama dengan garis landscape sungai_route utuh-km-ep2, sungai cerita data-shot label_sungai eksplisit, nama ganda seragam, anchor tengah busur
             _pts = [P(lo_, la_) for lo_, la_ in lb['pts']]
             _hind = [b_tx for _n,_x,_y,_ch,_bs,b_tx in city_geo if b_tx] + [(x-34*S,y-34*S,x+34*S,y+34*S) for _n,x,y,_ch,_bs,_bt in city_geo] + list(_extra_boxes)
-            _b = draw_label_sungai(lay, _pts, lb['text'], font(14 * _sk * _sf('region', 'sungai') * S, italic=True), track=S * _sk, hindari=_hind)   # anchor tengah busur digeser bila menabrak kota/label (Seine/Paris)   # font sungai dinaikkan opsi B terkunci 19:31: 1,25x region saja
+            _b = draw_label_sungai(lay, _pts, lb['text'], font(14 * _sk * _sf(level, 'sungai') * S, italic=True), track=S * _sk, hindari=_hind)   # anchor tengah busur digeser bila menabrak kota/label (Seine/Paris)   # font sungai dinaikkan opsi B terkunci 19:31: 1,25x region saja
             if _b: _extra_boxes.append(_b)
         d = ImageDraw.Draw(lay)
     for n, x, y, ch, b_sh, b_tx in city_geo:

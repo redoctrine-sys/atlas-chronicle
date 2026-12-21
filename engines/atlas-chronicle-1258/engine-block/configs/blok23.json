@@ -48,6 +48,23 @@
   "tactical_dari_region": {
    "on": true,
    "zoom_km": 1000
+  },
+  "region_tactical_terkunci": {
+   "on": true,
+   "zoom_region_km": 2000,
+   "zoom_tactical_km": 1000,
+   "banner_hanya": [
+    "tactical",
+    "war"
+   ],
+   "inset_tactical": "pojok kanan atas",
+   "camp_event_kecil_hanya": [
+    "tactical",
+    "war"
+   ],
+   "label_negara_vassal": "anchor di poligon sendiri; hierarki negara aktif>vassal aktif>negara tetangga>vassal tetangga; maks 3 region/2 tactical",
+   "kota_region": "tersebar semua wilayah frame",
+   "kota_tactical": "penuh semua screen"
   }
  },
  "rail": {

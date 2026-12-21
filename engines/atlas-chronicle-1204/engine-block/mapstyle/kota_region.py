@@ -26,8 +26,8 @@ def _data():
     return _CACHE
 
 
-def kota_tambahan(level, bbox=None):
-    """[(nama, lon, lat)] kota tambahan level terkunci.
+def kota_tambahan(level, bbox=None, level_peta="region"):
+    """[(nama, lon, lat, peran)] kota resmi level terkunci.
 
     bbox=(lon0, lat0, lon1, lat1) membatasi ke region yang
     kotaknya beririsan frame; tanpa bbox semua region level itu.
@@ -37,14 +37,16 @@ def kota_tambahan(level, bbox=None):
     if int(level or 0) != int(data.get('level_terkunci', 0)):
         return []
     out = []
-    for reg in data.get('region', {}).values():
+    for reg in data.get(level_peta, data.get('region', {})).values():
         rb = reg.get('bbox')
         if bbox and rb and (rb[2] < bbox[0] or rb[0] > bbox[2]
                             or rb[3] < bbox[1] or rb[1] > bbox[3]):
             continue
-        for nama, lon, lat in reg.get('kota', []):
+        for kota in reg.get('kota', []):
+            nama, lon, lat = kota[:3]
+            peran = kota[3] if len(kota) > 3 else 'tambahan'
             if bbox and not (bbox[0] <= lon <= bbox[2]
                              and bbox[1] <= lat <= bbox[3]):
                 continue
-            out.append((nama, float(lon), float(lat)))
+            out.append((nama, float(lon), float(lat), peran))
     return out

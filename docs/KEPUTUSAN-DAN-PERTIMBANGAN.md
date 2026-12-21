@@ -1172,3 +1172,28 @@ sebelum hal-hal itu diperiksa.
   font dikecilkan contact sheet region2000-font-kecil
   (sekarang / 0,85x / 0,70x), menunggu vonis. Gunung muncul
   tactical (20:02) basi/digantikan.
+
+- **Region 2000 + tactical 1000 TERKUNCI + analisa label
+  negara/vassal — 2026-12-21 20:57-22:14 WIB** atas vonis
+  Skipper (font region nomor 2; kota region dikurangi dan
+  tersebar semua wilayah frame; banner hanya tactical/war;
+  camp/event kecil hanya tactical/war; font kota naik,
+  kota besar region turun 20%, kota kecil naik, font kota
+  kecil +25%, sungai tactical +30%; kota tactical penuh
+  semua screen; inset tactical kanan atas; 22:13 "Kunci.
+  Tapi itu kok champagne ya? Bukan HRE?"; 22:14 analisa
+  peletakan negara/vassal): Champagne anchor benar
+  4,23/48,70 Troyes/Reims dan HRE dilabeli di timur;
+  label manual lama FRANCE di Angevin, BULGARIA di
+  Byzantine, MESOPOTAMIA/PERSIA label geografis bukan
+  negara — semua basi. Anchor label wajib di poligon
+  sendiri, geseran tidak boleh keluar poligon, vassal
+  sempit fallback polylabel tidak hilang diam-diam,
+  hierarki negara aktif > vassal aktif > negara tetangga
+  > vassal tetangga, maks 3 region / 2 tactical. Data
+  kota resmi tersebar/penuh, konfigurasi
+  `region_tactical_terkunci` template + 24 config, gate
+  zoom region/tactical + banner region + inset kanan
+  atas. Acuan `review-image/region-tactical-ep2-terkunci-20261221/`;
+  folder region-ep2 lama basi/digantikan. War belum
+  dibuat, world tidak diubah, episode 1 apa adanya.

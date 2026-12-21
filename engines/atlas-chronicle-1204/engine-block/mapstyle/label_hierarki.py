@@ -93,8 +93,20 @@ SKALA_LEVEL = {'region': 0.75, 'tactical': 1.0, 'war': 1.0}
 # banner-shield-naik): banner 0,65x -> 0,52x. Faktor relatif
 # terhadap ukuran sesudah SKALA_LEVEL region 0,75x. Region saja;
 # tactical/war 1,0x (war ditunda), world tidak diubah.
-SKALA_SIMBOL_REGION = {'banner': 0.52, 'kota_utama': 1.55,
-                       'event': 1.80, 'kota_kecil': 2.10}
+# Region 2000 + tactical 1000 TERKUNCI Skipper 2026-12-21
+# 20:57-22:14: region font nomor 2 (0,85x dari proporsi uji
+# 2000), kota dikurangi dan tersebar semua wilayah frame,
+# banner hanya tactical/war; font kota 2000+1000 naik 20%,
+# lalu region kota besar font+logo -20% dan kota kecil
+# font+logo +20%; font kota kecil region+tactical +25%,
+# sungai tactical +30%. Faktor di bawah = faktor terkunci
+# sebelumnya x proporsi sheet final yang dikunci Skipper.
+SKALA_SIMBOL_REGION = {'banner': 0.52, 'kota_utama': 1.426,
+                       'event': 1.80, 'kota_kecil': 2.5704,
+                       'shield_negara': 1.105}
+SKALA_SIMBOL_TACTICAL = {'banner': 0.52, 'kota_utama': 1.55,
+                         'event': 1.80, 'kota_kecil': 2.10,
+                         'shield_negara': 1.0}
 
 # Posisi shield terhadap font nama negara dinaikkan sedikit
 # nomor 2 TERKUNCI (Skipper 2026-12-21 19:23 "posisi shield
@@ -105,9 +117,11 @@ SHIELD_NAIK_REGION = 8
 
 
 def skala_simbol(level, jenis):
-    if level != 'region':
-        return 1.0
-    return SKALA_SIMBOL_REGION.get(jenis, 1.0)
+    if level == 'region':
+        return SKALA_SIMBOL_REGION.get(jenis, 1.0)
+    if level == 'tactical':
+        return SKALA_SIMBOL_TACTICAL.get(jenis, 1.0)
+    return 1.0
 
 
 # Font opsi C TERKUNCI (Skipper 2026-12-21 19:16 atur font nama
@@ -130,15 +144,23 @@ def skala_simbol(level, jenis):
 # frame, tidak ter-drop karena kota/tepi. Faktor relatif
 # terhadap font sesudah SKALA_LEVEL region 0,75x. Region saja;
 # tactical/war 1,0x (war ditunda), world tidak diubah.
-SKALA_FONT_REGION = {'kota_besar': 1.67, 'kota_kecil': 1.65,
-                     'pasukan': 1.30, 'laut': 1.25, 'sungai': 1.25,
-                     'negara': 1.40}
+SKALA_FONT_REGION = {'kota_besar': 1.5671, 'kota_kecil': 2.1458,
+                     'pasukan': 0.9945, 'laut': 0.9031,
+                     'sungai': 0.9031, 'negara': 1.547}
+# Tactical acuan proporsi region terkunci sebelumnya, lalu
+# kota besar +20%, kota kecil +20% lalu +25% (=1,50x dari
+# acuan), sungai +30% (Skipper 21:37-22:00).
+SKALA_FONT_TACTICAL = {'kota_besar': 2.004, 'kota_kecil': 2.475,
+                       'pasukan': 1.30, 'laut': 1.25,
+                       'sungai': 1.625, 'negara': 1.40}
 
 
 def skala_font(level, jenis):
-    if level != 'region':
-        return 1.0
-    return SKALA_FONT_REGION.get(jenis, 1.0)
+    if level == 'region':
+        return SKALA_FONT_REGION.get(jenis, 1.0)
+    if level == 'tactical':
+        return SKALA_FONT_TACTICAL.get(jenis, 1.0)
+    return 1.0
 
 
 def skala_level(level):
@@ -454,3 +476,16 @@ def peristiwa_kota_penting(nama, lon, lat, cities, penting):
                         lat=float(kota[2]),
                         jarak_km=jarak_km(lon, lat, kota[1], kota[2]))
     return None
+
+
+def peringkat_label_negara(aktif, lord, nama):
+    """Hierarki label negara/vassal region+tactical terkunci
+    analisis Skipper 2026-12-21 22:14: negara aktif, vassal
+    aktif (cerita), negara tetangga, vassal tetangga. Vassal
+    tetangga tidak mengalahkan negara tetangga hanya karena
+    poligonnya besar; label geografis (Mesopotamia/Persia)
+    bukan label negara dan tidak memakai peringkat ini."""
+    vassal = bool(lord) and lord != nama
+    if aktif:
+        return 1 if vassal else 0
+    return 3 if vassal else 2
