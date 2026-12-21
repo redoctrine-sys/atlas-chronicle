@@ -449,6 +449,7 @@ skema engine episode itu, isinya tidak boleh hilang):
 | `mode_peta` | Mode/level peta shot: world / region / tactical / war (+ kanvas + alasan level) |
 | `still` | `panel` / `selingan` (fullscreen) / `tidak ada`; still war wajib `aksi_cerita` (tembok-jebol, kota-jatuh, pemimpin-tewas-tertangkap, pasukan-kabur, perjanjian-menyerah) — gerak rutin tanpa still |
 | `tahun_chip` | Tahun yang tampil di layar/rail shot itu ([TAHUN: …], tidak dibaca VO) |
+| `teks_selingan` | Wajib ep2+ untuk selingan fullscreen pembuka blok (termasuk blok pertama tiap babak): isi tulisan singkat/quote + sumber bila quote (aturan di §Aturan still episode 2+) |
 | `year_dec` | Wajib bila shot flashback/flash-forward atau tahun petanya menyimpang dari snapshot blok: tahun desimal peta shot itu sendiri, tanpa mengarang presisi (titik tengah range bila range); gate `snapshot_pin` |
 
 Keadaan skema saat definisi ini ditulis (2026-12-21): plan pilot
@@ -456,7 +457,7 @@ sudah bersarang `blok[].shots[]` dengan `babak` di tingkat blok dan
 `proyek` di tingkat atas; `year_dec` hidup di data-shot per blok.
 Field per shot yang belum eksplisit di skema engine — `episode` dan
 `babak` per shot (kini warisan blok), `still` sebagai enum
-panel/selingan/tidak-ada, dan `aksi_cerita` — adalah antrean engine
+panel/selingan/tidak-ada, `aksi_cerita`, dan `teks_selingan` — adalah antrean engine
 sesudah render ulang Blok 3/16 selesai, sebelum shot plan episode 2
 (tercatat di `CHECKLIST-PERBAIKAN-1204.md` antrean gate); definisi ini
 mengikat isi plan sejak sekarang, kode menyusul tanpa mengubah
@@ -519,6 +520,22 @@ ulang still episode 1.
   perjanjian/menyerah). Ini melonggarkan aturan terkunci 2026-12-18 atas
   vonis eksplisit Skipper 2026-12-21. Selingan tidak menutupi kontak
   yang sedang berlangsung, pasukan, atau panah.
+- **Tulisan singkat/quote pada selingan pembuka (aturan baru Skipper
+  2026-12-21 11:07 WIB, berlaku ep2+):** selingan fullscreen pembuka
+  blok — termasuk blok pertama tiap babak — disertai tulisan singkat
+  di layar: nama peristiwa + tahun, atau quote singkat mengenai
+  peristiwa itu bila ada quote terverifikasi sumbernya. Quote tidak
+  dikarang; atribusi penulis/sumber wajib; cek masa berlaku untuk
+  quote maupun tulisannya. Tulisan tidak menutupi subjek utama still,
+  terbaca di 1280×720, huruf Alegreya selaras layout v6.5, durasi
+  tampil mengikuti selingan (3–4 dtk; war beraksi maks 3 dtk). Babak
+  tetap tanpa kartu babak tersendiri — tulisan ini menempel pada
+  selingan pembuka blok pertama babak, bukan shot baru. Episode 1 apa
+  adanya tanpa tulisan ini, tidak render ulang. Field shot plan
+  `teks_selingan` (isi + sumber bila quote) wajib untuk selingan
+  pembuka blok ep2+; lint engine-nya antre sesudah render Blok 3/16
+  selesai, sebelum shot plan ep2 — sebelum lint ada, dicek manual di
+  shot plan.
 - **Ambang diagnosis, bukan gerbang angka:** 2,0–3,0 kemunculan
   still/menit per episode; 25–40% waktu layar per episode; per blok
   ≥20% kecuali blok ditandai `napas` dengan alasan (napas diletakkan

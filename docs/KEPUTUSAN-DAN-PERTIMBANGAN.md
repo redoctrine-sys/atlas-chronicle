@@ -217,6 +217,18 @@ Klasifikasikan setiap temuan sebelum memutuskan; kelas menentukan tindakan.
   selingan 3–4 dtk = 21 antarblok + 16 shot ≥12 dtk statis; ep2+
   war beraksi maks 3 dtk, §3.5). Panel still semua mode, syarat aksi
   cerita hanya war.
+- Tulisan singkat/quote selingan pembuka (aturan baru Skipper
+  2026-12-21 11:07 WIB, ep2+): selingan fullscreen pembuka blok —
+  termasuk blok pertama tiap babak — disertai tulisan singkat nama
+  peristiwa + tahun, atau quote singkat mengenai peristiwa itu bila
+  terverifikasi sumbernya (quote tidak dikarang, atribusi wajib, cek
+  masa berlaku); tidak menutupi subjek utama still, terbaca
+  1280×720, Alegreya layout v6.5, tampil mengikuti selingan 3–4 dtk
+  (war beraksi maks 3 dtk). Babak tetap tanpa kartu tersendiri —
+  tulisan menempel pada selingan pembuka, bukan shot baru. Ep1 apa
+  adanya tanpa tulisan ini, tidak render ulang. Field `teks_selingan`
+  wajib ep2+, lint engine antre sesudah render Blok 3/16 sebelum shot
+  plan ep2.
 - Satu kebenaran rinci: story-and-shots §"Pohon produksi, judul,
   thumbnail" + §"Aturan still episode 2+"; map-timeline merujuk.
 - Status: terkunci.

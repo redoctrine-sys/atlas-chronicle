@@ -594,7 +594,8 @@ tampil di semua mode world/region/tactical/war, syarat aksi cerita
 hanya di war. Shot plan didefinisikan mengikuti pohon yang sama —
 bersarang episode → babak → blok → shot → baris VO, tiap shot membawa
 field episode/babak/blok/kode/baris VO/mode peta/still
-(panel/selingan/tidak ada + `aksi_cerita` bila war)/tahun chip +
+(panel/selingan/tidak ada + `aksi_cerita` bila war)/`teks_selingan`
+(selingan pembuka blok ep2+)/tahun chip +
 `year_dec` bila flashback/flash-forward (definisi lengkap:
 story-and-shots §"Definisi shot plan"; field skema yang belum
 eksplisit = antrean engine sesudah render Blok 3/16).
@@ -622,6 +623,16 @@ ulang still episode 1.
   perjanjian/menyerah). Ini melonggarkan aturan terkunci 2026-12-18 atas
   vonis eksplisit Skipper 2026-12-21. Selingan tidak menutupi kontak
   yang sedang berlangsung, pasukan, atau panah.
+- **Tulisan singkat/quote selingan pembuka (Skipper 2026-12-21
+  11:07 WIB, ep2+):** selingan fullscreen pembuka blok (termasuk blok
+  pertama tiap babak) disertai tulisan singkat nama peristiwa + tahun,
+  atau quote singkat terverifikasi sumbernya dengan atribusi wajib —
+  quote tidak dikarang, cek masa berlaku. Tidak menutupi subjek utama
+  still, terbaca 1280×720, Alegreya layout v6.5, tampil mengikuti
+  selingan 3–4 dtk (war beraksi maks 3 dtk). Bukan kartu babak dan
+  bukan shot baru; ep1 apa adanya tanpa tulisan ini. Field
+  `teks_selingan` wajib di shot plan ep2+, lint engine antre sesudah
+  render Blok 3/16 (aturan lengkap story-and-shots).
 - **Ambang diagnosis, bukan gerbang angka:** 2,0–3,0 kemunculan
   still/menit per episode; 25–40% waktu layar per episode; per blok
   ≥20% kecuali blok ditandai `napas` dengan alasan (napas diletakkan
