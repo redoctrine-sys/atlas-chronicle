@@ -55,3 +55,6 @@ atlas-chronicle-engine). Semuanya dapat dipulihkan dari riwayat git.
 Keputusan Skipper menang atas saran reviewer/skill lama. Setiap perbaikan
 produksi disertai perbaikan engine/data + skill terkait + checklist.
 Repo ini publik: video episode yang belum rilis tidak boleh di-push ke sini.
+Dua mp4 lama (`prolog-final-r5.mp4`, `war_test_6s.mp4` v16) dikeluarkan
+dari tracking branch aktif 2026-12-21; riwayat git masih memuatnya —
+tulis-ulang riwayat hanya sesudah pilot terbit atas perintah Skipper.
