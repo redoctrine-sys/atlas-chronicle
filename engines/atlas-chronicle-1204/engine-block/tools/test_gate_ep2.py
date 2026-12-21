@@ -143,6 +143,15 @@ def main():
         rc == 0 and 'jeda_napas' in gates(t, 'warn') and not gates(t),
         'rc=%s %s' % (rc, gates(t, 'warn')))
 
+    # 0a3. hibrida still/keymap: >90 dtk visual_utama=still = warn tanpa_peta
+    rc, t, out = run_preflight(
+        [shot_pembuka()],
+        [pembuka(visual_utama='still'),
+         baris('B1-02', 'Still continues.', offset=100, visual_utama='peta')])
+    cek('>90 dtk tanpa peta = warn tanpa_peta, exit 0',
+        rc == 0 and 'tanpa_peta' in gates(t, 'warn') and not gates(t),
+        'rc=%s %s' % (rc, gates(t, 'warn')))
+
     # 0b. positif panel terikat kata kunci tepat waktu
     rc, t, out = run_preflight(
         [shot_pembuka(),

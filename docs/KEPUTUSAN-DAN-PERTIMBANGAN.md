@@ -363,6 +363,18 @@ Klasifikasikan setiap temuan sebelum memutuskan; kelas menentukan tindakan.
   vonis mata contact sheet ep2, bukan aturan Skipper dan bukan
   gerbang angka/kuota; lint jeda antar-panel sudah ditegakkan gate
   ep2+ (lane A).
+- Hibrida still/keymap per mode (Skipper 2026-12-21 14:40 WIB,
+  "Oke. Bisa dicoba dimasukan ke aturan baru", sesudah konsultasi
+  Opus): bukan balik penuh — peta tampil saat peta bekerja, still
+  saat cerita tentang manusia; region still-dominan/peta keymap,
+  world peta-dominan, tactical seimbang, war jangan dibalik;
+  panel diperbesar diuji 960×540/1152×648 di 1080p. Angka %layar
+  per mode satu rumah di story-and-shots §"Aturan still episode
+  2+" sebagai target uji contact sheet Baghdad (usulan
+  Opus/Kowalski disetujui dicoba, bukan gerbang FAIL); batas
+  identitas still >±60%/episode atau >90 dtk tanpa peta =
+  peringatan diagnosis. Rail di atas still fullscreen **belum
+  diputuskan Skipper — terbuka**.
 - Status: terkunci; pelonggaran + diagnosis episode 2 di atas vonis
   Skipper 2026-12-21.
 

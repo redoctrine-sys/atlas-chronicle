@@ -568,6 +568,7 @@ skema engine episode itu, isinya tidak boleh hilang):
 | `baris_vo` | Baris VO shot itu: teks terkunci + berkas/durasi/onset dari vo-manifest |
 | `mode_peta` | Mode/level peta shot: world / region / tactical / war (+ kanvas + alasan level) |
 | `still` | `panel` / `selingan` (fullscreen) / `tidak ada`; still war wajib `aksi_cerita` (tembok-jebol, kota-jatuh, pemimpin-tewas-tertangkap, pasukan-kabur, perjanjian-menyerah) — gerak rutin tanpa still |
+| `visual_utama` | Ep2+ hibrida still/keymap: `peta` / `still` — visual dominan shot itu (panel besar/fullscreen still = `still`; peta bekerja/keymap orientasi = `peta`); dipakai diagnosis %layar per mode + peringatan >90 dtk tanpa peta (aturan hibrida di §Aturan still episode 2+) |
 | `tahun_chip` | Tahun yang tampil di layar/rail shot itu ([TAHUN: …], tidak dibaca VO) |
 | `teks_selingan` + `teks_selingan_sumber` | Wajib ep2+ untuk selingan fullscreen pembuka blok (termasuk blok pertama tiap babak): isi tulisan singkat/quote yang diarahkan jadi ringkasan blok sebelumnya + jembatan ke blok berikutnya (aturan jeda napas di §Aturan still episode 2+); sumber/atribusi wajib bila quote |
 | `jeda_napas_dtk` | Ep2+ di baris pembuka blok: durasi hening tanpa VO selama selingan jeda napas antarblok; kosong/nol = peringatan preflight (aturan di §Aturan still episode 2+) |
@@ -656,16 +657,22 @@ ulang still episode 1.
 - **Gate selang panel ≥6,0 dtk hanya legacy ep1/pilot, tidak berlaku ep2+**:
   panel ep2 boleh rapat mengikuti kata kunci VO; `rencana_cek.py panel6`
   hanya menegakkannya untuk ep1.
-- **Ukuran panel tetap 560×315**, menyusut bertahap untuk menghindari
-  subjek keras (STILL-HARD): lantai biasa 440×248, tetapi **di war
-  panel boleh lebih kecil dari 440×248, sampai lebar 320** (tinggi
+- **Ukuran panel:** episode 1 tetap 560×315. Episode 2+ panel
+  **diperbesar dan diuji di contact sheet Baghdad pada 1080p:
+  960×540 atau 1152×648** (hibrida still/keymap di bawah; panel
+  560×315 hanya 8,5% layar 1080p sehingga terasa jarang) — ukuran
+  final menunggu vonis mata Skipper di contact sheet, bukan dikunci
+  di sini. Panel menyusut bertahap untuk menghindari subjek keras
+  (STILL-HARD): lantai biasa 440×248 pada skala ep1 (diskalakan
+  proporsional di 1080p), tetapi **di war panel boleh lebih kecil
+  dari lantai biasa, sampai lebar 320 pada skala ep1** (tinggi
   proporsional 16:9), bila itu yang dibutuhkan agar subjek keras
   (pasukan/kontak/panah) tidak tertutup — **vonis Skipper 2026-12-21
-  14:00 WIB, "gapap lebih kecil"**; bukan lantai 440 mutlak. Engine
-  sudah begitu (`war_min_w: 320`, lantai biasa `min_w: 440`); jangan
-  "memperbaiki" engine ke lantai 440. Lebih besar dari 560×315
-  ditolak: bertabrakan STILL-HARD dan membalik keputusan penurunan
-  830→560. Posisi dinamis per shot, bukan bawah-kiri terkunci.
+  14:00 WIB, "gapap lebih kecil"**; bukan lantai mutlak. Larangan
+  lama "lebih besar dari 560×315 ditolak" berlaku ep1 saja dan
+  digantikan uji panel besar ep2+ ini; STILL-HARD tetap berlaku
+  pada ukuran berapa pun. Posisi dinamis per shot, bukan
+  bawah-kiri terkunci.
 - **Fullscreen = selingan, bukan fase:** still fullscreen adalah
   selingan singkat di dalam shot, lalu kembali ke peta — bukan fase
   gambar penuh yang lama. Hitungan ep1: 3–4 dtk, hanya perpindahan
@@ -754,6 +761,46 @@ ulang still episode 1.
   ±45 dtk–5 menit. Diagnosis longgar: angka ini alat menilai rasa
   "panel jarang", bukan gerbang kaku dan bukan kuota yang memaksa
   panel ditambah demi angka.
+- **Hibrida still/keymap per mode (aturan baru, disetujui Skipper
+  untuk dicoba 2026-12-21 14:40 WIB: "Oke. Bisa dicoba dimasukan
+  ke aturan baru"; sumber konsultasi Opus
+  `konsultasi-opus-still-keymap-20261221.md`):** bukan balik penuh.
+  Prinsipnya: **peta tampil saat peta sedang bekerja, still saat
+  cerita tentang manusia.** Peta bekerja = ada yang berubah di peta
+  (batas/wash/panah/pasukan/zoom) atau VO menjawab "di mana";
+  di luar itu layar milik still dan peta turun jadi **keymap**
+  orientasi. Per mode (target diagnosis % waktu layar still,
+  dihitung dari field `visual_utama` shot plan):
+  - **Region still-dominan 55–70%**, peta jadi keymap: peta penuh
+    hanya saat batas berubah, perpindahan arc, atau ada gerakan;
+    segmen **hidup orang biasa 80–95% still**.
+  - **World tetap peta-dominan, still 25–35%** (kilasan tak terkait
+    boleh pola keymap: peta menunjuk lokasi sebentar, still
+    bercerita).
+  - **Tactical seimbang, still 35–45%** (peta wajib menjelaskan
+    tata letak/gerakan; jeda pengepungan/hidup di balik tembok
+    peluang still; ring encircled tetap terkunci).
+  - **War jangan dibalik, still 20–30%** (panel mengikuti aksi,
+    tidak menutupi pasukan/panah/kontak; aturan war terkunci utuh).
+  - **Rata-rata episode still 45–55%** layar; panel diperbesar
+    (uji 960×540 / 1152×648 di 1080p, bullet ukuran panel di atas)
+    dan masuk dekat kata kunci VO (lag ≤1 dtk, target ≤300 ms).
+  **Status angka:** target uji contact sheet Baghdad — usulan
+  Opus/Kowalski yang disetujui Skipper **untuk dicoba**, bukan
+  gerbang FAIL dan bukan kuota; vonis akhir mata Skipper di
+  contact sheet sebelum dianggap pas. **Batas identitas (peringatan
+  diagnosis, bukan FAIL):** still >±60% satu episode, atau
+  **>90 dtk tanpa peta** (preflight ep2+ memperingatkan
+  `tanpa_peta` dari rentang `visual_utama=still` berurutan;
+  segmen orang biasa yang sengaja intim boleh melampauinya dengan
+  alasan tercatat di shot plan) — di atas itu seri mulai terasa
+  video still yang kebetulan punya peta dan pembeda CK3/EU4 rusak.
+  Yang tidak boleh dibalik: aturan war, orientasi world pembuka
+  episode/ringkasan blok, perubahan wilayah selalu di peta, wash
+  dan zoom ekonomis. **Rail timeline di atas still fullscreen:
+  BELUM diputuskan Skipper — terbuka**, jangan dikunci sepihak;
+  uji contact sheet menampilkan kedua varian untuk vonisnya.
+  Episode 1 apa adanya, tidak render ulang untuk aturan ini.
 - **Variasi tempat/peristiwa:** still dinilai dari variasi, bukan hanya
   jumlah. Jangan mengulang kota yang sama beruntun (pelajaran Blok 18:
   5 panel Samarkand terasa miskin still walau 10/19 shot berpanel).

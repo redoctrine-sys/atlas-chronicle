@@ -38,7 +38,8 @@ exception gate ep2+ = ERROR (ep1 warn tercatat), blok tanpa config ERROR,
 plan kosong ERROR, offset_global_dtk hilang ERROR, selingan pembuka blok
 wajib (shot pertama tiap blok still.jenis=selingan + teks_selingan summary+transisi jeda napas, jeda_napas_dtk kosong = warn; quote
 segala bentuk kutip wajib teks_selingan_sumber), jeda still >45 dtk warn /
->90 dtk wajib alasan_jeda_still. Panel kata kunci VO: field panel_* sumber
+>90 dtk wajib alasan_jeda_still; hibrida still/keymap: >90 dtk tanpa peta
+(visual_utama=still berurutan) = warn diagnosis tanpa_peta, bukan FAIL. Panel kata kunci VO: field panel_* sumber
 tunggal = data-shot (hanya di shot_plan = ERROR ep2+, engine tidak
 membacanya); panel_kata_kunci wajib kata utuh di teks VO + panel_start_dtk +
 panel_kata_kunci_dtk (detik kata kunci disebut di dalam shot) dengan
@@ -569,6 +570,24 @@ def main():
             if bn and bn not in seen_blok:
                 allf.append(dict(block=bn, shot='*', gate='teks_selingan', severity='error',
                                  msg='blok %d ada di plan.blok tetapi tanpa baris/shot pembuka (selingan pembuka wajib)' % bn))
+    # hibrida still/keymap (Skipper setuju dicoba 2026-12-21 14:40):
+    # >90 dtk tanpa peta = peringatan diagnosis tanpa_peta (bukan FAIL),
+    # dari rentang visual_utama=still berurutan di shot plan ep2+.
+    if EPISODE[0] >= 2:
+        _rows = sorted((r for r in baris if r.get('offset_global_dtk') is not None),
+                       key=lambda r: float(r['offset_global_dtk']))
+        _run_start = None; _run_kode = None
+        for r in _rows + [None]:
+            _still = r is not None and r.get('visual_utama') == 'still'
+            if _still and _run_start is None:
+                _run_start = float(r['offset_global_dtk']); _run_kode = r.get('kode', '?')
+            if not _still and _run_start is not None:
+                _end = float(r['offset_global_dtk']) if r is not None else _run_start
+                if _end - _run_start > 90:
+                    allf.append(dict(block=0, shot=_run_kode, gate='tanpa_peta', severity='warn',
+                                     msg='%.0f dtk tanpa peta sejak %s (>90 dtk): batas identitas hibrida still/keymap, diagnosis bukan FAIL; segmen orang biasa intim boleh dengan alasan tercatat'
+                                     % (_end - _run_start, _run_kode)))
+                _run_start = None
     # jeda still: >45 dtk warn, >90 dtk wajib alasan (ep2 ERROR bila kosong)
     times = sorted(STILL_TIMES)
     for (t0, k0, _a0), (t1, k1, a1) in zip(times, times[1:]):
