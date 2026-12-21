@@ -134,9 +134,16 @@ def _label_skala(s):
     if not _label_hierarki_on() or s.get('world'): return 1.0
     from mapstyle.label_hierarki import skala_level
     return skala_level(shot_level(s))
-def _peristiwa_box(x,y,nama,sk=1.0):
+def _event_skala(s):
+    # Skala simbol region nomor 3 TERKUNCI (Skipper 2026-12-21 19:06
+    # logo kota event lebih besar; 19:11 "Ini nomor 3"): event region
+    # 1,80x; tactical/war/world 1,0x.
+    if not _label_hierarki_on() or s.get('world') or shot_level(s)!='region': return 1.0
+    from mapstyle.label_hierarki import skala_simbol
+    return skala_simbol('region','event')
+def _peristiwa_box(x,y,nama,sk=1.0,ev=1.0):
     from mapstyle.label_hierarki import label_peristiwa_box
-    return label_peristiwa_box(x,y+27*sk,nama,map_font(20*sk,True))   # label langsung di bawah titik peristiwa (opsi C iterasi2), region 0,75x
+    return label_peristiwa_box(x,y+27*sk*ev,nama,map_font(20*sk*(0.7+0.3*ev),True))   # label langsung di bawah titik peristiwa (opsi C iterasi2), region 0,75x, event nomor 3 1,80x (font ikut 1,24x seperti panel uji)
 def _route_label_box(x,y,teks,sk=1.0):
     _d=ImageDraw.Draw(Image.new('RGBA',(10,10))); _tw=_d.textlength(teks,font=map_font(17*sk,True))
     return (x,y,x+_tw+8*sk,y+26*sk)
@@ -707,7 +714,7 @@ for si,s in enumerate(SHOTS):
         for _n_,_lo_,_la_,_c_,_sd_ in s.get('pins',[]):   # event tag zone: tag width from name, on its side + 36 px the other side; baked labels keep out
             _px,_py=fr.p1(_lo_,_la_); _tw=(len(_n_)*10+48)*_fx
             if _label_hierarki_on():   # peristiwa opsi C: zona titik + label langsung di bawahnya, baked label menjauh
-                _pb=_peristiwa_box(_px,_py,_n_,_label_skala(s)); _avoid.append((min(_px-18*_fx,_pb[0]*_fx)*_kz,(_py-18*_fx)*_kz,max(_px+18*_fx,_pb[2]*_fx)*_kz,(_pb[3]*_fx)*_kz)); continue
+                _ev=_event_skala(s); _pb=_peristiwa_box(_px,_py,_n_,_label_skala(s),_ev); _avoid.append((min(_px-18*_ev*_fx,_pb[0]*_fx)*_kz,(_py-18*_ev*_fx)*_kz,max(_px+18*_ev*_fx,_pb[2]*_fx)*_kz,(_pb[3]*_fx)*_kz)); continue   # zona event mengikuti logo 1,80x nomor 3
             _x0,_x1=(_px-36*_fx,_px+_tw) if _sd_=='r' else (_px-_tw,_px+36*_fx)
             _avoid.append((_x0*_kz,(_py-34*_fx)*_kz,_x1*_kz,(_py+30*_fx)*_kz))
         for _n_,_lo_,_la_,_c_,_e_ in s.get('shields',[]):   # shield + its caption
@@ -1242,7 +1249,7 @@ def event_boxes(si, war=True, lt=None, tagged=False):
         r = 16
         boxes.append(('pin',(x - r, y - r, x + r, y + r)))
         if _label_hierarki_on():   # peristiwa opsi C: label langsung di titik = subjek keras keep-out panel still
-            boxes.append(('label_peristiwa',_peristiwa_box(x,y,nama,_label_skala(s_)))); continue
+            boxes.append(('label_peristiwa',_peristiwa_box(x,y,nama,_label_skala(s_),_event_skala(s_)))); continue
         lab = label(nama, col)
         lx = int(x + r + 12) if side == 'r' else int(x - r - 12 - lab.width)
         lx = min(max(lx, 4), MW - lab.width - 4); ly = int(min(max(y - lab.height / 2, 4), MH - lab.height - 4))
@@ -1654,10 +1661,10 @@ for i in _times:
             d.ellipse([x-5,y-5,x+5,y+5],fill=col+(int(255*u),),outline=CREAM+(int(255*u),),width=2)
             if _label_hierarki_on():   # peristiwa opsi C: label langsung di titik, keep-out keras; tag sobek pensiun ep2+
                 from mapstyle.label_hierarki import draw_label_peristiwa
-                _sk=_label_skala(s); _pb=_peristiwa_box(x,y,nama,_sk)
-                if u>0: draw_label_peristiwa(frame,x,y+27*_sk,nama,map_font(20*_sk,True),col,alpha=int(255*u)); d=ImageDraw.Draw(frame,'RGBA')   # peristiwa region 0,75x, tactical/war 1,0x
+                _sk=_label_skala(s); _ev=_event_skala(s); _pb=_peristiwa_box(x,y,nama,_sk,_ev)
+                if u>0: draw_label_peristiwa(frame,x,y+27*_sk*_ev,nama,map_font(20*_sk*(0.7+0.3*_ev),True),col,alpha=int(255*u)); d=ImageDraw.Draw(frame,'RGBA')   # peristiwa region 0,75x event 1,80x nomor 3, tactical/war 1,0x
                 d.ellipse([x-r,y-r,x+r,y+r],outline=(255,240,200,int(255*u)),width=3)
-                d.ellipse([x-5,y-5,x+5,y+5],fill=col+(int(255*u),),outline=CREAM+(int(255*u),),width=2)
+                _rd=5*_ev; d.ellipse([x-_rd,y-_rd,x+_rd,y+_rd],fill=col+(int(255*u),),outline=CREAM+(int(255*u),),width=2)   # titik event membesar 1,80x region
                 lab=Image.new('RGBA',(max(1,int(_pb[2]-_pb[0])),max(1,int(_pb[3]-_pb[1])))); lx,ly=int(_pb[0]),int(_pb[1]); _moved=False
                 if u>0.9: LABEL_LOG.setdefault(si,{})[nama]=dict(dist_px=0.0,moved=False,leader=False)
             else:

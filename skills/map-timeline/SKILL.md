@@ -810,6 +810,17 @@ opsi D 18:09. 18:18 WIB atas contact sheet skala label:
 elemen label/ikon **region opsi A = 0,75× lebih kecil**;
 **tactical dan war tetap 1,0×** sampai vonis terpisah, skala
 war ditunda Skipper ("War map nanti"), jangan ubah skala war.
+19:06 WIB: "simbol pasukan lebih kecil (banner), logo kota
+lebih besar baik kota utama dan kota event, logo kota kecil
+juga diperbesar"; 19:11 WIB atas contact sheet skala simbol:
+"Ini nomor 3" — **skala simbol region nomor 3 terkunci:
+banner 0,65×, kota utama 1,55×, event 1,80×, kota kecil
+2,10×**, faktor relatif sesudah skala region 0,75×, region
+episode 2+ saja; tactical/war tetap 1,0×, world tidak diubah.
+Posisi teks kota, kotak glyph, zona avoid, dan keep-out
+peristiwa digeser mengikuti logo yang membesar. Shield tetap
+di castle; shield di atas nama negara **belum divonis**,
+jangan kunci/pindah shield dulu.
 
 Yang terkunci, satu paket:
 
@@ -859,7 +870,14 @@ shot. Skala per level di `label_hierarki.SKALA_LEVEL`
 (region 0,75× opsi A vonis 18:18, tactical/war 1,0×):
 `region_v17` menskalakan wilayah/kota penting/kota biasa/
 laut/sungai, `block_engine` menskalakan label peristiwa dan
-label rute hanya pada shot region (world tidak diubah). Acuan visual:
+label rute hanya pada shot region (world tidak diubah).
+Skala simbol nomor 3 di `label_hierarki.SKALA_SIMBOL_REGION`
+(banner 0,65× lewat `symbols.banner_size_region`/
+`banner_size(..., skala=0,65)`, kota utama 1,55× dan kota
+kecil 2,10× di `region_v17`, event 1,80× titik+offset label
+dengan font 1,24× di `block_engine`); acuan
+`~/workspace/your_files/contact-sheet-skala-simbol-20261221.png`
+panel 3. Acuan visual:
 `~/workspace/your_files/contact-sheet-variasi-label-20261221.png`,
 `contact-sheet-label-iterasi2-20261221.png` (peristiwa opsi C),
 dan `contact-sheet-kastil-lingkaran-20261221-merah-kota.png`

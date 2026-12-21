@@ -13,7 +13,13 @@ contact-sheet-kastil-lingkaran-20261221-merah-kota.png).
 Skala region opsi A 18:18 "Region map dulu. War map nanti.
 Region map opsi A" atas contact sheet skala label: elemen
 label/ikon region 0,75x; tactical dan war tetap 1,0x sampai
-vonis terpisah (war ditunda Skipper).
+vonis terpisah (war ditunda Skipper). Skala simbol region
+nomor 3 terkunci 19:06 "simbol pasukan lebih kecil (banner),
+logo kota lebih besar baik kota utama dan kota event, logo
+kota kecil juga diperbesar" dan 19:11 "Ini nomor 3" atas
+contact-sheet-skala-simbol: banner 0,65x, kota utama 1,55x,
+event 1,80x, kota kecil 2,10x, region episode 2+ saja;
+shield tetap di castle (shield negara belum divonis).
 
 Paket terkunci, aktif hanya lewat style.label_hierarki="terkunci-ep2"
 (template ep2 1258 menyala); tanpa konfigurasi itu jalur ep1 persis
@@ -52,6 +58,20 @@ RIVER = (70, 110, 140)       # label sungai italic biru
 # "Region map dulu. War map nanti. Region map opsi A"): region opsi
 # A = 0,75x lebih kecil; tactical/war tetap 1,0x, war ditunda.
 SKALA_LEVEL = {'region': 0.75, 'tactical': 1.0, 'war': 1.0}
+
+# Skala simbol region nomor 3 TERKUNCI (Skipper 2026-12-21 19:06
+# banner lebih kecil, logo kota utama/event/kecil lebih besar;
+# 19:11 "Ini nomor 3" contact-sheet-skala-simbol): faktor relatif
+# terhadap ukuran sesudah SKALA_LEVEL region 0,75x. Region saja;
+# tactical/war 1,0x (war ditunda), world tidak diubah.
+SKALA_SIMBOL_REGION = {'banner': 0.65, 'kota_utama': 1.55,
+                       'event': 1.80, 'kota_kecil': 2.10}
+
+
+def skala_simbol(level, jenis):
+    if level != 'region':
+        return 1.0
+    return SKALA_SIMBOL_REGION.get(jenis, 1.0)
 
 
 def skala_level(level):

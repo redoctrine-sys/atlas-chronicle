@@ -13,7 +13,7 @@ episode:
 
 style:   # gaya episode 2+ terkunci; rumah aturan map-timeline
   base_feel: "aquilan-l2"   # koreksi Skipper 2026-12-21 18:22 "Base mapnua sekarang berwarna. Sedangkan tadi tidak": base region parchment ivory pucat feel tingkat 2 + tekstur B++ terkunci (Skipper 18:32 "Opsi 3": tex 1,30 mott 0,14 kontur 0,30 gain 0,38) + wash laut pale blue-grey light 242,247,248 terkunci (Skipper 18:59 laut lebih light agar tidak mirip land, 19:06 "Better no 1 ya" nomor 1 no3 blue), bukan sage/cokelat lama; region saja, tactical/war/world tidak diubah
-  label_hierarki: "terkunci-ep2"   # vonis Skipper 2026-12-21 18:04-18:11: wilayah A, kota penting kastil lingkaran merah, kota cerita titik merah, pasukan bawah banner, laut italic sejajar ombak, sungai italic alur, peristiwa label langsung keep-out keras; tag sobek pensiun
+  label_hierarki: "terkunci-ep2"   # vonis Skipper 2026-12-21 18:04-18:11: wilayah A, kota penting kastil lingkaran merah, kota cerita titik merah, pasukan bawah banner, laut italic sejajar ombak, sungai italic alur, peristiwa label langsung keep-out keras; tag sobek pensiun; skala simbol region nomor 3 terkunci 19:06/19:11 "Ini nomor 3": banner 0,65x, kota utama 1,55x, event 1,80x, kota kecil 2,10x region saja, shield tetap di castle (shield negara belum divonis)
   pasukan: "banner-shield"   # vonis Skipper 2026-12-21 17:47 WIB "Aki suka no 3": banner tegak + shield kecil di kain, power tetap logo sekarang
   border_gradasi:   # vonis Skipper 2026-12-21 17:15 WIB "Oke kunci"; fill naik 18:55 "Lalu, untuk fill colour wash nya. Dinaikan lagi", 18:59 "No 3"
     on: true

@@ -36,6 +36,8 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
         img, land, rel, fac = render_base(v, seeds, wash, gain=GAIN, palette='sage', carve=strait, tint=0.4, sea=(241, 236, 225), contour=500, contour_alpha=0.3, coast_alpha=0.6, gradasi=gradasi)
     P = lambda lo, la: tuple(float(a) for a in v.proj(lo, la))
     _sk = 0.75 if label_hierarki else 1.0   # skala region opsi A terkunci (Skipper 2026-12-21 18:18); tanpa hierarki ep1 persis
+    _ku = 1.55 if label_hierarki else 1.0   # skala simbol region nomor 3 terkunci (Skipper 19:06/19:11): kota utama 1,55x
+    _kk = 2.10 if label_hierarki else 1.0   # kota kecil 2,10x; banner 0,65x di symbols, event 1,80x di block_engine
     fl = lambda sz: font(sz * S, bold=True)
     lab_paths = []; lab_gid = []
     px_labels = []
@@ -111,10 +113,10 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
             city_kind[n] = kind
             if kind == 'penting':   # kastil lingkaran merah di titik kota + shield kecil faksi kanan-atas glyph
                 tw = text_w(fc_penting, n)
-                b_sh = (x - 21 * _sk * S, y - 21 * _sk * S, x + 27 * _sk * S, y + 21 * _sk * S); b_tx = (x + 31 * _sk * S, y - 13 * _sk * S, x + 33 * _sk * S + tw, y + 13 * _sk * S)
+                b_sh = (x - 31 * _sk * S, y - 32 * _sk * S, x + 37 * _sk * S, y + 31 * _sk * S); b_tx = (x + 41 * _sk * S, y - 13 * _sk * S, x + 43 * _sk * S + tw, y + 13 * _sk * S)   # kotak mengikuti kastil 1,55x + shield membesar; teks digeser keluar logo
             else:   # titik merah kota cerita
                 tw = text_w(fc_biasa, n)
-                b_sh = (x - 5 * _sk * S, y - 5 * _sk * S, x + 5 * _sk * S, y + 5 * _sk * S); b_tx = (x + 9 * _sk * S, y - 9 * _sk * S, x + 11 * _sk * S + tw, y + 9 * _sk * S)
+                b_sh = (x - 9 * _sk * S, y - 9 * _sk * S, x + 9 * _sk * S, y + 9 * _sk * S); b_tx = (x + 13 * _sk * S, y - 9 * _sk * S, x + 15 * _sk * S + tw, y + 9 * _sk * S)   # kotak mengikuti titik kota kecil 2,10x
             if b_tx[2] > _vis[2] - 4 * S:
                 b_tx = (b_sh[0] - 4 * S - tw, b_tx[1], b_sh[0] - 2 * S, b_tx[3])
                 if b_tx[0] < _vis[0] + 4 * S: dropped.append((n, 'city: name outside frame')); continue
@@ -132,9 +134,16 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
         for g_ in sorted(city_geo, key=lambda g: (rk.get(g[0].lower(), 999), city_geo.index(g))):   # importance first, then data order
             if any(ovb(g_[5], z) for z in avoid + kb_) and not any(ovb(g_[4], z) for z in avoid):   # name collides but shield/dot is free: MOVE the name (left/above/below the dot), never delete it for a collision (review v3 N2)
                 _tw = g_[5][2] - g_[5][0]
-                for _alt in [(g_[1] - 10 * S - _tw, g_[2] - 10 * S, g_[1] - 8 * S, g_[2] + 10 * S),
+                if label_hierarki and g_[4]:   # nama pindah menghindar logo membesar nomor 3
+                    _gx0, _gy0, _gx1, _gy1 = g_[4]
+                    _alts = [(_gx0 - 4 * S - _tw, g_[2] - 10 * S, _gx0 - 2 * S, g_[2] + 10 * S),
+                             (g_[1] - _tw / 2, _gy0 - 22 * S, g_[1] + _tw / 2, _gy0 - 2 * S),
+                             (g_[1] - _tw / 2, _gy1 + 2 * S, g_[1] + _tw / 2, _gy1 + 22 * S)]
+                else:   # ep1 persis
+                    _alts = [(g_[1] - 10 * S - _tw, g_[2] - 10 * S, g_[1] - 8 * S, g_[2] + 10 * S),
                              (g_[1] - _tw / 2, g_[2] - 32 * S, g_[1] + _tw / 2, g_[2] - 12 * S),
-                             (g_[1] - _tw / 2, g_[2] + 14 * S, g_[1] + _tw / 2, g_[2] + 34 * S)]:
+                             (g_[1] - _tw / 2, g_[2] + 14 * S, g_[1] + _tw / 2, g_[2] + 34 * S)]
+                for _alt in _alts:
                     if _alt[0] >= _vis[0] + 4 * S and _alt[1] >= _vis[1] + 4 * S and _alt[2] <= _vis[2] - 4 * S and _alt[3] <= _vis[3] - 4 * S and not any(ovb(_alt, z) for z in avoid + kb_ + list(grp_pre.values())) and not any(ovb(g_[4], z) for z in grp_pre.values()):   # a moved city name (or its newly-kept shield) must not kill a realm label (PARIS/FRANCE B20-10, GEORGIA B9-08)
                         g_ = (g_[0], g_[1], g_[2], g_[3], g_[4], _alt); break
             if any(ovb(g_[4], z) or ovb(g_[5], z) for z in avoid):
@@ -247,11 +256,11 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
         _fc = fc_penting if _kind == 'penting' else (fc_biasa if _kind == 'biasa' else fc)
         if _kind == 'penting':
             from label_hierarki import draw_kastil_lingkaran_merah, draw_shield_kecil
-            draw_kastil_lingkaran_merah(d, x, y, 17 * _sk * S)
-            draw_shield_kecil(d, x + 20 * _sk * S, y - 15 * _sk * S, 13 * _sk * S, 16 * _sk * S, city_col[n])
+            draw_kastil_lingkaran_merah(d, x, y, 17 * _sk * S * _ku)   # kota utama 1,55x nomor 3; shield tetap di castle (shield negara belum divonis)
+            draw_shield_kecil(d, x + (20 + (_ku - 1) * 13 * 0.9) * _sk * S, y - (15 + (_ku - 1) * 16 * 0.5) * _sk * S, 13 * _sk * S * _ku, 16 * _sk * S * _ku, city_col[n])
         elif _kind == 'biasa':
             from label_hierarki import draw_titik_kota_merah
-            draw_titik_kota_merah(d, x, y, 4 * _sk * S)
+            draw_titik_kota_merah(d, x, y, 4 * _sk * S * _kk)   # kota kecil 2,10x nomor 3
         else:
             d.ellipse([x - 3 * S, y - 3 * S, x + 3 * S, y + 3 * S], fill=GOLD, outline=(90, 60, 20, 255), width=S)
             if b_sh is not None: sx, sy = (b_sh[0] + b_sh[2]) / 2, (b_sh[1] + b_sh[3]) / 2; shield(d, sx, sy, 13 * S, 17 * S, tuple(int(c * 0.7) for c in city_col[n]), ch)
