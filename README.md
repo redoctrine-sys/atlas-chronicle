@@ -1,7 +1,8 @@
 # Atlas Chronicle
 
 Repo seri dokumenter peta-timeline **Atlas Chronicle** ("The World When …"):
-engine render, data episode, dan 12 skill inti produksinya. Keputusan Skipper
+engine render, data episode, 11 skill inti produksinya, dan 1 skill
+pendukung (footage-finder, diturunkan dari inti 2026-12-21). Keputusan Skipper
 2026-12-20: repo lama `redoctrine-video-skills` di-rename menjadi
 `atlas-chronicle`; skill umum non-Atlas dipindah ke custom-skills Muse.
 
@@ -19,7 +20,7 @@ engine render, data episode, dan 12 skill inti produksinya. Keputusan Skipper
    adalah keputusan Skipper terpisah).
 6. `CHECKLIST-PERBAIKAN-1204.md` — checklist perbaikan pilot 1204.
 
-## Skill inti (12)
+## Skill inti (11)
 
 | Skill | Peran |
 |---|---|
@@ -31,10 +32,15 @@ engine render, data episode, dan 12 skill inti produksinya. Keputusan Skipper
 | [produksi-vo](skills/produksi-vo/) | Rekam VO (Helio) + gerbang G-VO |
 | [pencipta-bgm-sfx](skills/pencipta-bgm-sfx/) | Musik latar + SFX |
 | [nano-banana-artwork](skills/nano-banana-artwork/) | Generate still/artwork |
-| [footage-finder](skills/footage-finder/) | Footage/gambar asli + verifikasi lisensi |
-| [review_kontinuitas](skills/review_kontinuitas/) | Review kontinuitas |
-| [video-qa](skills/video-qa/) | QA video |
+| [review_kontinuitas](skills/review_kontinuitas/) | Kontinuitas antar-shot/antar-blok sebelum render final: cerita, wash/label, cek masa, still, transisi |
+| [video-qa](skills/video-qa/) | QA hasil akhir sesudah render/rakit: frame QC, loudness, subtitle, sambungan, gate credits, klaim layar vs VO |
 | [assembly-and-delivery](skills/assembly-and-delivery/) | Perakitan akhir + delivery |
+
+## Skill pendukung (1)
+
+| Skill | Peran |
+|---|---|
+| [footage-finder](skills/footage-finder/) | Penjaga lisensi + cek masa gambar asli/footage. Footage tidak wajib di format Atlas dan pencarian footage jarang (episode 1 hampir semua still generatif), jadi bukan inti; naik lagi jadi inti bila episode memakai footage/still asli sebagai bahan utama. Tetap di repo, rumah kanonik sama, symlink custom-skills sama. |
 
 `map-collage-events` diarsipkan 2026-12-21 ke
 [docs/arsip/map-collage-events/](docs/arsip/map-collage-events/) sesudah

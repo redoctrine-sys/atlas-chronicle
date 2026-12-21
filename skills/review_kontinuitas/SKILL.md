@@ -21,11 +21,29 @@ description: "Periksa kewajaran isi frame hasil generate terhadap cerita, lembar
 
 v1.0.1 (2026-12-15, sisa review Duet 132362e): posisi panel still **560×315 posisi dinamis per shot** (keputusan Skipper, menggantikan panel CK 830×467).
 
-Review kontinuitas adalah pemeriksaan kewajaran ISI frame terhadap cerita, lembar fakta, dan shot bersaudara — pekerjaan script supervisor di produksi film. Jalankan pada setiap gambar produksi sebelum perakitan dan pada frame sampel sesudah render.
+Review kontinuitas adalah pemeriksaan kewajaran ISI frame terhadap cerita, lembar fakta, dan shot bersaudara — pekerjaan script supervisor di produksi film. Jalankan pada setiap gambar produksi dan frame sampel per blok **sebelum render final**; pemeriksaan file hasil akhir sesudah render/rakit milik video-qa (lihat batas di bawah).
 
 - Bedakan tiga gerbang yang saling melengkapi: audit piksel mengukur WARNA dan mood (porsi hangat/dingin, saturasi, kepadatan tepi), gerbang konsistensi mengukur IDENTITAS tokoh utama terhadap sheet terkunci, review kontinuitas mengukur apakah isi gambar MASUK AKAL untuk adegannya.
 
-- Lengkapi juga review kontinuitas antar-potongan milik skill video-qa (identitas, geografi, cahaya, arah gerak, suara di setiap sambungan klip); skill ini memeriksa satu frame terhadap cerita, video-qa memeriksa sambungan antar-frame.
+- Sambungan hasil rakit (identitas, geografi, cahaya, arah gerak, suara di sambungan antar-blok) milik video-qa; skill ini memeriksa isi dan kontinuitas antar-shot/antar-blok sebelum render final.
+## Batas dengan video-qa (dipertajam 2026-12-21, vonis Skipper)
+
+Satu cek satu pemilik; tidak ada kewajiban dobel yang sama persis di
+kedua skill.
+
+| | review_kontinuitas (skill ini) | video-qa |
+|---|---|---|
+| Kapan | **Sebelum render final** — aset, contact sheet, frame sampel per blok | **Sesudah render/rakit** — file episode/blok hasil akhir |
+| Miliknya | Kontinuitas antar-shot/antar-blok: cerita masuk akal, wash/label menurut fakta & zaman, cek masa/anakronisme still, gaya & wajah/glif still, transisi antar-shot direncanakan benar | Hasil akhir: frame QC berkala, loudness/true peak, subtitle, sambungan antar-blok (frame hitam/ghost), gate credits `--final`, klaim layar vs VO, sinkron panel–rail–narasi ter-render |
+| Bukan miliknya | Loudness, subtitle ter-burn, sambungan hasil rakit, credits gate — itu video-qa | Mengulang cek masa/wajah/glif/gaya still yang sudah divonis di sini — cukup verifikasi label kredit/AI terlihat di frame akhir dan putusan review ini terlampir |
+
+**Serah terima:** review ini menyerahkan daftar putusan per shot/still
+(LULUS/PERBAIKI/GAGAL + cacat yang diterima Skipper sebagai keputusan,
+bukan kelulusan) ke video-qa sebelum render final. Cacat isi yang baru
+ketahuan video-qa di hasil akhir dikembalikan ke sini sebagai temuan
+kontinuitas (diperbaiki di data/aset + skill), bukan divonis ulang
+sebagai cek baru di video-qa.
+
 
 ## Pencegahan: aturan hidup di hulu, bukan di review
 
@@ -79,12 +97,11 @@ Periksa frame hasil rakitan episode map-timeline terhadap peta v4 dan layout v6.
 - **Warna event.** Tiap wilayah ber-event memakai SATU warna bold yang berbeda dari wilayah event lain (8 warna pada pilot 1204, termasuk Southern Song; map-timeline §4); dua wilayah event beda warna yang sama, atau warna event yang tenggelam di darat hijau (tidak kontras), = GAGAL. Warna event TIDAK butuh entri legenda (diputuskan Skipper 2026-12-08): warna memperjelas border, bukan legenda negara. Tiap wilayah berwarna wajib memuat label nama polity kecil langsung di peta (ala CK3); wilayah berwarna tanpa label nama = GAGAL.
 - **M1/M2 sembunyi default.** Partisi Bizantium (M1) dan zona Kerait/Naiman (M2) TIDAK tampil kecuali pada segmennya (M1 saat event Bizantium, M2 hanya segmen Temujin/Mongol); tampil di luar segmennya = GAGAL.
 - **Kewajaran peta vs fakta.** Warna event menutupi wilayah yang benar menurut lembar fakta (bukan wilayah tetangga); label kota/faksi di posisi yang benar; garis batas perkiraan wajib garis putus-putus + label — batas tegas tanpa sumber = GAGAL.
-- **Bingkai dan rel.** Periksa terhadap map-timeline §0 L13/§4 + `format/v<versi>.json` episode. Angka tidak disalin ke skill ini. Yang selalu berlaku: rel di KANAN; event aktif di slot bawah dan sama dengan event panel/kartu yang tampil (map-collage-events §7 butir rel); event masa depan tidak tampil; panel/kartu tidak menutupi kartu kiri atas atau band subtitle; ticker/kartu kiri atas mengikuti event aktif; panel↔rel↔ticker 0 frame; awal transisi visual ↔ onset suara −0,20 dtk (diterima −0,40 s.d. +0,10).
+- **Bingkai dan rel (rencana, sebelum render).** Rel di KANAN, event aktif sama dengan event panel/kartu yang direncanakan, event masa depan tidak tampil. Sinkron ter-render panel↔rel↔ticker dan offset visual↔suara di file akhir milik video-qa, bukan dicek dobel di sini.
 - **Panel vs lokasi.** Garis dot menghubungkan panel ke lokasi event yang benar di peta; marker event tetap di lokasi sesudah panel memudar; panel yang menunjuk lokasi yang salah = GAGAL.
 - **Keadaan wilayah menurut waktu.** Wilayah event aktif berwarna penuh; wilayah event lampau diencerkan (k = 0,45); wilayah event masa depan TIDAK berwarna (darat pucat biasa). Wilayah masa depan yang sudah berwarna = GAGAL (membocorkan masa depan).
 - **Border menurut waktu.** Border tetangga lebih redup dari border polity aktif (×0,6) dan hilang saat event menjadi lampau; border event lampau yang masih tampil = GAGAL.
-- **Label peta vs rel.** Tidak ada label kota/faksi di dalam atau menempel ke zona rel kanan (lebar dari format episode), terutama saat pull-back (cacat v4 "Adrianople") = GAGAL bila ada.
-- **Legenda jujur.** Tidak ada entri legenda untuk simbol yang tidak digambar. Legenda 3 baris (Capital/City/Battle); entri "Approx. border" DIHAPUS (#10). Batas perkiraan dibaca dari label di peta (M1 tinta putus-putus; M2 "approximate zones"), bukan dari legenda.
+- **Label vs rel + legenda ter-render** milik video-qa (frame akhir); di sini cukup pastikan rencana label/legenda tidak dirancang menabrak rel dan tidak memuat simbol yang tidak digambar.
 - **Rel tidak sepi.** Rel memuat 10–20 event **setelah terisi (±4 mnt)**; kurang dari itu = GAGAL. Rel mulai dari 1 baris dan terisi bertahap (event masa depan disembunyikan — diputuskan Opus 2026-12-08) — rel sepi di menit-menit awal BUKAN cacat.
 - **Cek masa / anakronisme still (L7, aturan Skipper 2026-12-08).** Berlaku
   untuk semua still — panel, selingan fullscreen, peta perang; generate baru

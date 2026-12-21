@@ -5,6 +5,13 @@ description: "Mencari dan membuktikan footage/aset visual (foto arsip, klip stok
 
 # Footage Finder
 
+> **Status di Atlas Chronicle: skill PENDUKUNG** (diturunkan dari inti
+> 2026-12-21, vonis Skipper) — penjaga lisensi + cek masa gambar asli.
+> Footage tidak wajib di format Atlas dan pencarian footage jarang
+> (episode 1 hampir semua still generatif); naik lagi jadi inti bila
+> episode memakai footage/still asli sebagai bahan utama. Tetap di repo,
+> tidak diarsip.
+>
 > Rumah kanonik: repo atlas-chronicle `skills/footage-finder`. Keputusan & pertimbangan: `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md`; serah terima: `docs/CHECKLIST-SERAH-TERIMA.md`.
 
 **Status [T]** — v0.2: kerangka dari pelajaran dua produksi Juliane + serapan open-source 2026-12-02 (§11); serapan metode bukan validasi — skill ini belum pernah menjalankan produksi nyata dan belum tervalidasi (efisiensi C9/EC-8, 2026-12-03). v0.3 (2026-12-03): rute **REKONSTRUKSI** bernama di §3.5 (mesin PARALLAX-2.5D + THREEJS-3D) — temuan A1 kritik gabungan tiga kacamata (film Juliane-Fern nol rekonstruksi); status tetap [T], belum ada produksi yang memakai rute ini. v0.4 (2026-12-04): bab **§13 Hak-pakai saduran** ditanam dari riset hak cipta tiga putaran (perintah Owner 2026-12-04) — lapisan hak-pakai di samping verifikasi lisensi per berkas §4.2: prinsip dua lapis (sah hukum ≠ aman klaim), matriks putusan per jenis sumber, daftar periksa hak-pakai, atribusi baku, batas porsi internal, daftar hitam + mitos yang ditolak, dan dua standar perlakuan Owner (kelas POTONGAN-KORAN; tulisan sumber kecil); pendalamannya di `references/hak-cipta-saduran.md`; status tetap [T]. v0.5 (2026-12-08): **§14 Khusus format map-timeline** — urutan pencarian §5 map-timeline, satu gaya Delacroix, larangan potret Maimonides/Fibonacci, lantai panel ≥1.280 px, satu gambar per event.

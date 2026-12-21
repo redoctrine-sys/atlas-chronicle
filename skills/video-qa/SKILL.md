@@ -32,6 +32,23 @@ Gate gagal render: bantalan <1.250 px, marker panel di luar x 914–1104 atau te
 
 Version 1.1.2 (2026-12-15, diadaptasi dari GeoStory Studio Pack v2.2, ditulis ulang; paket tanpa lisensi, tidak ada kode/teks/aset yang disalin; berlaku episode berikutnya, pilot 1204 tidak diubah): render peta di-QC dengan **contact sheet cadence tetap tiap 0,5 detik** (di samping contact sheet batas klip/beat yang sudah ada), plus cek frame pertama dan terakhir tiap shot untuk tepi kanvas yang terlihat. Tepi kanvas terlihat = FAIL.
 
+
+## Boundary with review_kontinuitas (sharpened 2026-12-21, Skipper verdict)
+
+One check, one owner; no identical double obligation in both skills.
+
+| | review_kontinuitas | video-qa (this skill) |
+|---|---|---|
+| When | **Before final render** — assets, contact sheets, per-block sample frames | **After render/assembly** — final episode/block files |
+| Owns | Cross-shot/cross-block continuity: story plausibility, wash/labels vs fact and period, cek masa / still anachronism, still style/face/glyph, planned transitions | Final result: periodic frame QC, loudness/true peak, subtitles, block joins (black frames/ghost), credits gate `--final`, on-screen claim vs VO, rendered panel–rail–narration sync |
+| Does not own | Loudness, burned subtitles, assembled joins, credits gate | Re-running cek masa/face/glyph/still-style verdicts already made by review_kontinuitas — here only verify credit/AI labels are visible in final frames and the review verdict list is attached |
+
+**Handoff:** review_kontinuitas hands its per-shot/still verdict list
+(PASS/FIX/FAIL + defects Skipper accepted as a decision, not a pass)
+to this skill before final render. Content defects first found here in
+the final file go back to review_kontinuitas as continuity findings
+(fixed in data/assets + skill), not re-judged as a new check here.
+
 Every AI clip gets reviewed before it ships. Not watched, but reviewed: against
 its brief, frame by frame where it matters, with a written verdict. The
 review is short, but it's written down, because "looked fine" is how bad
@@ -105,9 +122,10 @@ note, when it misses.
 - **Map v4 (world canvas only).** Base map shows NO polity borders (borders only for the active
   polity + its direct neighbors); colour is **per party** (L19, no fixed colour count); M1/M2 hidden by default; sea = uncolored paper; no piano-key
   frame, no globe edge line. Regional/tactical/battle canvases follow the L33(0) matrix instead (regional: all territories washed 0.20 background / 0.55 event, only the territory under discussion lit full 0.55 until its window ends — passing mention = label+border only — party border solid, province/vassal dashed; battle ±60–100 km: NO wash, dashed borders, volume blocks, arrows allowed max 2 per side fading at ✕; world/prolog: NO arrows) — applying world-canvas border/wash/rail rules to them is a QC error.
-- **Panel images.** One style only (original Delacroix + Delacroix-style
-  AI); a different image per event; generated images labeled
-  "AI generated" on screen at ≥14 px apparent height; no alternating original-painting styles.
+- **Panel images.** Style/per-event/face/glyph verdicts belong to
+  review_kontinuitas (before final render); here only verify the
+  "AI generated" label is visible in final frames at ≥14 px apparent
+  height and the review verdict list is attached.
 - **Panel text vs footer.** Panel text must not overlap the footer/subtitle
   band. Event colors need NO legend entry (decided by Skipper 2026-12-08):
   colors clarify borders, not a country legend; each colored region must
@@ -135,9 +153,9 @@ note, when it misses.
 - **Rail content — rail is always full.** Rail shows 10–20 events once filled, full during arcs and curtains alike; no future events (future events hidden, decided by Opus 2026-12-08). An absent/sparse/year-only rail mid-arc is a FAIL.
 - **Legend honesty.** No legend entry for a symbol that is not drawn; max 3 entries, first appearance only, inside the safe zone y 24–607 (never in the subtitle band). "Approx. border" was removed (#10).
 - **Labels vs rail/safe zone.** No map label inside or touching the rail zone when the rail shows (width from the episode format), and no information element outside the L33(0) safe zone (y 24–607), especially at pull-backs.
-- **Panel credit line.** Original paintings carry painter + year
-  (e.g. Delacroix, 1840) in the panel credit line; generated stills carry
-  "AI generated".
+- **Panel credit line (final frame only).** Painter+year / "AI generated"
+  credit is visible and unclipped in the rendered frame; whether the
+  credit is correct was judged by review_kontinuitas.
 - **Reference warning.** `proyek-pilot/peta/tes-90-detik-v4.mp4` is NOT the
   locked map v4 / layout v6.4. Never compare against it.
 - Verdict per shot: ship / fix (one variable) / cut — same as above.
@@ -153,22 +171,7 @@ Version 1.1.1 (review Opus 02:50 §9/§16: fullscreen [DIGANTIKAN riwayat: penge
 - **Arrowhead joined, never reversed (L33(3)).** Regional/long-distance arrow = ONE silhouette (left ribbon edge → wing → tip → wing → right ribbon edge); halo/ink/core are the same silhouette widened in steps. Separate head polygon, outline cutting/pinching the join, detached head, or head tangent off the ribbon centreline = FAIL. Head always at the DESTINATION end, arrow grows origin→destination: reversed head, pointing back at the origin, or mid-motion flip = FAIL. Battle zoom arrows allowed (max 2 per side, grow before blocks move, fade when ✕ appears; blocks also move directly, red ✕ only on contact). Arrows on world/prolog = FAIL.
 - **Flat blocks, not 3D (L33(2)).** Regional/tactical: NO troop blocks; shield only in two options — state shield at its capital only, or troop shield following troops in war action; a named-figure shield without war action/troops and not representing a state = FAIL; any regional block = FAIL. Battle: small flat axis-aligned blocks, count proportional to volume scale (legend states the scale). Rotated/orthogonal blocks, multi-box grid at regional scale, gradient/shadow/bevel reading as 3D or diamond = FAIL. Leader shield option C (curved heater shield, flat 2D) on battle only following its troops; regional/tactical shields only the two options above.
 - **Leader in the correct territory.** (The shield itself must first pass the two-option rule above; a figure shield without troops/war action fails before position is judged.) Block/shield + leader name stand in the correct territory and group position per fact sheet/shot plan on the frame date — not in enemy, neighbouring, or across-border territory. Regional/tactical: party name on/beside its shield plate, no pointer line; battle: name attached beside the shield near its front/contact formation. Leader in the wrong territory, name detached from block/shield, or a pointer line on a person label = FAIL.
-- **Stills: only named figures hide their faces.** NAMED figures in AI stills are from behind/far/silhouette, face not visible (incl. partial profile/three-quarter) — visible = FAIL (exception: original paintings, e.g. Delacroix, with painter+year credit). Anonymous extras MAY face the camera; a dominant anonymous group with backs to camera and no narrative reason (facing subject/altar/throne/prisoners, walking away) = FAIL (K1-B). Never invert the two rules.
+- **Still content verdicts (named faces, cek masa/anachronism incl. mail-vs-plate, glyphs/signatures, style).** Owned by review_kontinuitas before final render — not re-judged here (one check, one owner, 2026-12-21). This skill only verifies the review verdict list is attached and credit/AI labels are visible in final frames; a content defect first spotted here goes back to review_kontinuitas as a continuity finding.
 - **Facing/movement direction.** Subjects move the way they face: nose/front line leads, tail-first = FAIL, judged across frames for the whole clip, not one frame. Troop-block front faces the opponent/target city; arrows/tokens/ships move toward the narrated destination, never away or reversing without an event. Listener/crowd groups face the subject they attend to.
-- **Mail, not plate armour.** Pilot-period (1198–1215) still armour = chainmail (ring hauberk, mail coif, surcoat over it where the territory's facts support it). Full plate (cuirass/plate harness of the 14th–15th century onward), later closed plate helmets, or shiny modern plate = anachronism = FAIL, even if the Delacroix style passes.
-- **Cek masa / anti-anakronisme still (aturan Skipper 2026-12-08).** Gate
-  umum di balik contoh mail-vs-plate di atas, untuk semua still (panel,
-  selingan fullscreen, peta perang; generate maupun pakai ulang): tiap
-  kategori profil zaman episode (pakaian, zirah/senjata, kapal, arsitektur,
-  heraldik, benda sehari-hari, material/teknologi, teks tercetak) cocok
-  dengan tahun + wilayah event; gaya anchor (Delacroix) tidak membenarkan isi
-  anakronistik, termasuk busana Orientalis abad ke-19. Still generate
-  anakronistik = FAIL, dibuat ulang, bukan catatan dan tidak diselamatkan
-  label (label tanggal hanya untuk lukisan/potret asli). Batch dicek
-  semuanya, bukan sampel — contact sheet berlabel kode shot plus cek ukuran
-  penuh per still, putusan tercatat per still. Rincian: `story-and-shots`
-  "Cek masa / anti-anakronisme still", `review_kontinuitas` gerbang yang
-  sama, `nano-banana-artwork` profil zaman.
-- **No invented signatures.** Any glyph in an AI still (letters, numerals, signature, writing in a book/scroll) = FAIL. AI must not fabricate replicas of signatures, coins, or manuscripts; such artefacts appear only as a sourced original artefact panel, only when narration cites the object as evidence, with mandatory credit. A generator-invented signature — legible or not — = FAIL, not decoration.
 - **Gate fakta + bingkai (ww)–(ggg), salinan map-timeline L33 v0.3.22 — GAGAL bila:** (ww) sungai tidak mengikuti lembah: garis wajib dari vektor bersumber (NE/HydroRIVERS) atau ditelusur dari DEM, dan di frame ber-DEM ≥95% panjangnya ≤15 m di atas dasar lembah terdekat (±3 km) [T]; titik manual ditolak; (xx) posisi pasukan/leader tanpa sumber: tiap blok dan perisai punya catatan sumber + status (pasti/perkiraan/skematis); pihak yang terkepung digambar DI DALAM bentengnya, bukan berbaris dari luar; jumlah blok yang tak bersumber tidak boleh menyiratkan rasio kekuatan; (yy) batas wilayah dibuat dari ambang koordinat/piksel (`y > 565`) atau digeser supaya terbaca; (zz) keadaan peta mendahului atau tertinggal dari tanggal baris VO (polity, warna, panah, tanggal kartus); satu frame hanya satu tanggal, frame bukti tidak ditempeli tahun baru di atas tanggal lama; (aaa) formasi pertempuran disalin dari templat: letak, arah hadap, dan titik ✕ dua pertempuran berbeda identik tanpa dasar sumber, atau blok berada di laut padahal pasukan darat; (bbb) koordinat lokasi belum dicek silang ≥2 sumber; (ccc) frame pertempuran memakai relief dunia SR_50M, bukan DEM lokasi; (ddd) elemen informasi di luar zona aman L33(0) (y 24–607; y 623–720 milik subtitle), atau panel menutupi lokasi aktif/✕/medan kontak; (eee) simbol tanpa peristiwa (mis. kapal di selat tanpa armada yang dinarasikan); (fff) label wilayah masih nama mentah dataset, polity yang sudah tidak ada pada tahun frame, atau kota yang belum berdiri; (ggg) kanvas uji/keluarga gaya lama masuk ke rakitan, atau `mt.frame_km` berbeda dari `mt.peta_baru.kanvas.frame_km`.
 - **4 publish blockers.** S4–S10 standard: the episode does NOT publish with any one of (1) a wrong fact or VO contradicting the visual/text; (2) visible/audible damage (broken frames, defective audio, broken motion); (3) an important name spoken in narration not shown on screen; (4) a copyright breach or missing AI label (generated still without "AI generated", original painting without credit). Anything else is a recorded warning — not a blocker, and not a silent pass either.

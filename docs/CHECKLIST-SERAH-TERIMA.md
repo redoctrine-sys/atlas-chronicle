@@ -22,7 +22,10 @@ dokumen ini hanya soal penyerahannya antar-agent.
 - [ ] Dokumen keputusan & pertimbangan masuk repo sebagai
       `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md`, dirujuk dari skill
       atlas-chronicle-engine, story-and-shots, script-forge, checklist.
-- [ ] Skill repo tinggal 12 inti Atlas: 6 skill keluar dari repo
+- [ ] Skill repo tinggal 11 inti + 1 pendukung Atlas
+      (footage-finder pendukung sejak 2026-12-21: penjaga lisensi +
+      cek masa gambar asli, footage tidak wajib format Atlas):
+      6 skill keluar dari repo
       (5 skill umum pindah ke custom-skills lalu dihapus dari repo:
       redoctrine-video, render-video, video-creator, video-analyzer,
       video-prompt-craft; duplikat atlas-chronicle-engine-muse
@@ -70,7 +73,8 @@ dokumen ini hanya soal penyerahannya antar-agent.
 - [ ] Ingatan percakapan terpilih hanya atas izin Skipper
       (MEMORY.md, memory/topics/pilot-1204-*, catatan harian);
       minimal dokumen pertimbangan + checklist + skill.
-- [ ] Kanonik per skill dinyatakan: 12 inti di repo; 6 skill keluar
+- [ ] Kanonik per skill dinyatakan: 11 inti + 1 pendukung
+      (footage-finder) di repo; 6 skill keluar
       (5 skill umum di custom-skills, sudah disinkronkan 2026-12-20,
       + duplikat atlas-chronicle-engine-muse dihapus);
       map-collage-events di docs/arsip/map-collage-events/.
