@@ -28,7 +28,7 @@ is your job, and it gets planned before anyone touches a prompt.
    in the story (`references/beats-and-shot-lists.md`). If you can't list the
    beats, you don't have a story yet.
 2. **Shot-list every beat.** One beat is usually one to three shots. Each shot
-   gets a shot-brief (`../video-prompt-craft/`). No shot exists without a
+   gets a shot-brief (skill video-prompt-craft, kini di custom-skills Muse, bukan repo ini). No shot exists without a
    brief; no brief exists without a beat.
 3. **Board it (for anything complex).** Sketch the sequence visually
    (`references/storyboard.md`). Storyboards catch screen-direction flips and
