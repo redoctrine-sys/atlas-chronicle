@@ -404,5 +404,123 @@ class HardSubject(unittest.TestCase):
         self.assertLess(s.index('\nCUR={'), s.index('def event_boxes'))
 
 
+
+class MicroLevel(unittest.TestCase):
+    """Micro level resmi ep2+ 60 km (Skipper 2026-12-22 13:29 zoom cukup):
+    engine mengenal micro, sungai/landscape tidak jatuh default region;
+    banner/pohon/gunung micro terbuka -> ditahan, bukan diputuskan."""
+
+    def test_tables_know_micro(self):
+        from mapstyle import river_route as RR, terrarium as TM, label_hierarki as LH
+        import landscape as LS
+        self.assertEqual(RR.AMBANG_KM['micro'], 8.0)
+        self.assertEqual(TM.ZMAX['micro'], 15)
+        self.assertEqual(LH.SKALA_LEVEL['micro'], 1.0)
+        self.assertIn('micro', LS.LV)
+        self.assertEqual(VG.panel_floor('micro', PNL), 320)
+
+    def test_baghdad_micro_river_not_filtered(self):
+        # frame micro Baghdad 60x33,3 km: busur Tigris +-45 km harus lolos
+        # ambang micro (dulu gugur jatuh ambang region 120 km, panel kosong)
+        from mapstyle.river_route import pilih_sungai
+        data = os.path.join(ENG, 'mapstyle', 'fonts')
+        bbox = (44.10, 33.18, 44.74, 33.48)
+        names = [r['nama'] for r in pilih_sungai(bbox, data, level='micro')]
+        self.assertIn('Tigris', names)
+
+    def test_dispatch_source(self):
+        src = open(os.path.join(ENG, 'block_engine.py'), encoding='utf-8').read()
+        self.assertIn("shot_level(s)=='micro' and s.get('war')", src)
+        self.assertIn("pasukan=_pasukan_cfg(s)", src)   # banner micro ditahan lewat helper (audit 2026-12-22)
+        self.assertIn("level_sungai=_lvl_else", src)
+
+
+class AuditMicro20261222(unittest.TestCase):
+    """Celah audit micro ditutup 2026-12-22: animasi pasukan micro +
+    morph grid->organik, cut bersih war<->micro, renderer inset keymap,
+    cache invalidation, shield/font micro, data-shot B4-09/B4-10."""
+
+    SRC = open(os.path.join(ENG, 'block_engine.py'), encoding='utf-8').read()
+
+    def test_war_anim_gate_micro(self):
+        # war_spec + gambar frame + kotak statis + gate still: war DAN micro
+        self.assertIn("shot_level(s_) not in ('war','micro')", self.SRC)
+        self.assertIn("shot_level(s) in ('war','micro') and s.get('war')", self.SRC)
+        self.assertIn("shot_level(SHOTS[k]) not in ('war','micro')", self.SRC)
+        self.assertNotIn("shot_level(s)=='war' and s.get('war')", self.SRC)
+
+    def test_cut_bersih_war_micro_saja(self):
+        # blend + interpolasi pin + cam_at semua digate _cut_bersih;
+        # sambungan lain (region->tactical L18) tidak disentuh
+        self.assertIn("== {'war', 'micro'}", self.SRC)
+        self.assertEqual(self.SRC.count('not _cut_bersih(SHOTS[si-1]'), 2)
+        self.assertIn('if _cut_bersih(SHOTS[i-1], SHOTS[i]): return cur', self.SRC)
+
+    def test_cache_invalidation_micro(self):
+        for m in ('terrarium.py', 'river_route.py', 'label_hierarki.py',
+                  'visual_gate.py', 'war_anim.py', 'inset_keymap.py'):
+            self.assertIn("'%s'" % m, self.SRC)
+        self.assertIn("os.path.join(_d,'landscape.py')", self.SRC)
+        self.assertIn("war_micro_terkunci", self.SRC.split('def _cache_key')[0].split('def _cache_extra')[1])
+        self.assertIn("shot_level(SHOTS[si]) in ('war','micro')", self.SRC)   # war_v18 ikut hash micro
+
+    def test_shield_dan_font_micro(self):
+        self.assertIn("if _lvl0 in ('region', 'micro')", self.SRC)   # shield pasukan micro di-strip, negara tetap
+        rv = open(os.path.join(ENG, 'mapstyle', 'region_v17.py'), encoding='utf-8').read()
+        self.assertIn("_sk = 1.0 if level == 'micro'", rv)   # font kota micro tidak kena 0,75 region
+
+    def test_inset_keymap_renderer(self):
+        from PIL import Image, ImageDraw
+        from mapstyle import inset_keymap as IK
+        box = IK.inset_box(1120, 630)
+        self.assertEqual(box[2], 1120 - IK.MARGIN)   # pojok kanan atas
+        self.assertEqual(box[1], IK.MARGIN)
+        zr = IK.zoom_rect(box, 60, 350)   # micro di dalam war
+        self.assertAlmostEqual((zr[2] - zr[0]) / (box[2] - box[0]), 60 / 350, places=3)
+        zr2 = IK.zoom_rect(box, 1000, 2000)   # tactical di dalam region
+        self.assertAlmostEqual((zr2[2] - zr2[0]) / (box[2] - box[0]), 0.5, places=3)
+        im = Image.new('RGBA', (1120, 630), (0, 0, 0, 255))
+        out = IK.draw_inset(ImageDraw.Draw(im), 1120, 630, 60, 350, 'WAR')
+        self.assertEqual(out, box)
+        self.assertNotEqual(im.getpixel((box[0] + 2, box[1] + 2))[:3], (0, 0, 0))
+        self.assertIn("from mapstyle.inset_keymap import draw_inset", self.SRC)
+        self.assertIn("def _inset_parent(s):", self.SRC)
+
+    def test_morph_grid_organik_saat_kontak(self):
+        import numpy as np
+        from PIL import Image
+        from mapstyle import war_anim as WA
+        war = dict(contact=dict(lon=44.36, lat=33.31), blocks=[
+            dict(side='a', lon=44.30, lat=33.31, color=[170, 60, 40], len_km=4,
+                 thick_km=1.2, angle_deg=0, path=[[44.20, 33.31]]),
+            dict(side='b', lon=44.42, lat=33.31, color=[60, 80, 160], len_km=4,
+                 thick_km=1.2, angle_deg=0, path=[[44.52, 33.31]])])
+        sp = WA.spec(war, pasukan=None)   # micro: banner ditahan, blok grid
+        to_px = lambda lo, la: (560 + (lo - 44.36) * 1400, 315 - (la - 33.31) * 1400)
+        base = Image.new('RGB', (1120, 630), (238, 229, 208))
+        # lt = T0+2.9: blok sudah tiba, kontak X belum -> grid rapi
+        grid = np.asarray(WA.draw(base.copy(), sp, WA.T0 + 2.9, to_px)).astype(int)
+        # lt = T0+4.5: sesudah kontak -> sel menyebar organik (piksel berubah
+        # di luar X kontak pun), deterministik antar render
+        org1 = np.asarray(WA.draw(base.copy(), sp, WA.T0 + 4.5, to_px)).astype(int)
+        org2 = np.asarray(WA.draw(base.copy(), sp, WA.T0 + 4.5, to_px)).astype(int)
+        self.assertTrue((org1 == org2).all())
+        jauh_dari_x = np.ones(grid.shape[:2], bool); jauh_dari_x[280:350, 525:595] = False
+        berubah = (np.abs(org1 - grid).sum(2) > 0) & jauh_dari_x
+        self.assertGreater(int(berubah.sum()), 200)
+
+    def test_data_shot_b4_micro_format_engine(self):
+        import math
+        p = os.path.normpath(os.path.join(
+            ENG, '..', '..', 'atlas-chronicle-1258', 'data-shot', 'blok04.json'))
+        d = json.load(open(p, encoding='utf-8'))
+        for kode in ('B4-09', 'B4-10'):
+            sh = [x for x in d['shots'] if x['kode'] == kode][0]
+            self.assertEqual(sh['level'], 'micro')
+            lon, lat, deg = sh['cam_engine']
+            self.assertEqual([lon, lat], sh['cam']['pusat_lonlat'])
+            self.assertAlmostEqual(deg * 111.32 * math.cos(math.radians(lat)), 60, delta=0.1)
+            self.assertIn('BELUM VERIFIED', sh['catatan_format_engine'])
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

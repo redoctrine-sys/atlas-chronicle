@@ -369,11 +369,11 @@ def run_block(assets, n, deny, over, plan):
         # banner pasukan hanya tactical/war (Skipper 21:55):
         # shield pasukan di region diperingatkan; engine tidak
         # menggambarnya bila region_tactical_terkunci menyala.
-        if EPISODE[0] >= 2 and _shot_level(s, cfg) == 'region' and s.get('shields'):
+        if EPISODE[0] >= 2 and _shot_level(s, cfg) in ('region', 'micro') and s.get('shields'):   # micro banner terbuka/ditahan: shield pasukan micro di-strip engine seperti region (audit 2026-12-22)
             _kinds_r = [classify_shield(x[0], txt) for x in s['shields']]
             if 'pasukan' in _kinds_r:
                 add(k, 'banner_region', 'error',
-                    'banner/shield pasukan di region: hanya tactical/war (Skipper 21:55); pindahkan ke tactical atau hapus dari data-shot region')
+                    'banner/shield pasukan di %s: hanya tactical/war (Skipper 21:55; micro ditahan); pindahkan ke tactical/war atau hapus dari data-shot' % _shot_level(s, cfg))
         # camp/event kecil hanya tactical/war (Skipper 21:37-21:55):
         # pin region bukan kota penting/kota resmi = camp/event kecil.
         if EPISODE[0] >= 2 and _shot_level(s, cfg) == 'region' and s.get('pins'):

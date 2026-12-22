@@ -137,7 +137,10 @@ Aturan proses yang mengikat di semua tahap:
   `engines/ship-v4-terkunci/`. Micro TERKUNCI (Skipper
   2026-12-22 setuju rekomendasi A Case 5): 60 km, grid →
   organik saat kontak, transisi war→micro cut bersih;
-  gate `zoom_micro` lolos / alasan_zoom tertulis.
+  gate `zoom_micro` lolos / alasan_zoom tertulis. Shot micro
+  memakai level resmi `micro` 60 km (Skipper 13:29 zoom
+  cukup), inset micro = war; banner/pohon/gunung micro tidak
+  tampil sebelum vonis Skipper.
 - [ ] Transisi region 2000 → tactical 1000 dalam arc:
   zoom saja 0,8 dtk tanpa blend/pan, jangkar kota titik layar
   sama (TERKUNCI Skipper 2026-12-22 memilih C klip uji 1);

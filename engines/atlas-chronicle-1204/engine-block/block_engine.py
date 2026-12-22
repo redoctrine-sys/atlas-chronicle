@@ -69,7 +69,7 @@ def _fix_shot(s):
     if isinstance(_rt, dict) and _rt.get('banner_hanya') == ['tactical', 'war'] and s.get('shields'):
         _wkm = s['cam'][2] * 111.32 * math.cos(math.radians(s['cam'][1]))
         _lvl0 = s.get('level') or ('region' if _wkm >= 1500 else ('war' if _wkm < 150 else 'tactical'))
-        if _lvl0 == 'region':   # banner pasukan hanya tactical/war (Skipper 21:55); shield negara di atas nama negara tetap, shield pasukan region tidak digambar
+        if _lvl0 in ('region', 'micro'):   # banner pasukan hanya tactical/war (Skipper 21:55); micro banner terbuka/ditahan (2026-12-22) jadi shield pasukan micro di-strip seperti region; shield negara tetap
             try: _negara = set(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'shield-kinds.json'), encoding='utf-8'))['negara'])
             except Exception: _negara = set()
             s['shields'] = [x for x in s['shields'] if x[0] in _negara]
@@ -108,6 +108,27 @@ def shot_level(s):
     if s.get('level'): return s['level']
     c = s['cam']; wkm = c[2] * 111.32 * math.cos(math.radians(c[1]))
     return 'region' if wkm >= LVL_RULE['region_min_km'] else ('war' if wkm < LVL_RULE['war_max_km'] else 'tactical')
+def _pasukan_cfg(s):
+    # banner pasukan micro terbuka/ditahan (Skipper 2026-12-22): micro tanpa banner
+    # di renderer war, animasi pasukan, dan kotak statis; tactical/war apa adanya.
+    return None if shot_level(s) == 'micro' else CFG.get('style', {}).get('pasukan')
+def _cut_bersih(prev, cur):
+    # transisi war<->micro ep2+ cut bersih (Skipper 2026-12-22 rekomendasi A):
+    # tanpa crossfade 1,6 dtk, tanpa interpolasi kamera/pin. Sambungan lain
+    # (termasuk region->tactical zoom terkunci L18) tidak diubah. Micro hanya
+    # ada bila level eksplisit, jadi ep1 tidak tersentuh.
+    return {shot_level(prev), shot_level(cur)} == {'war', 'micro'}
+def _inset_parent(s):
+    # inset keymap (Skipper 2026-12-21 15:20 + 21:44 kanan atas; micro inset=war
+    # 2026-12-22): hanya shot tactical/war/micro ber-deklarasi inset_keymap.
+    # Return (label induk, lebar induk km) atau None.
+    if s.get('world') or not s.get('inset_keymap'): return None
+    _lvl = shot_level(s); _st = CFG.get('style', {})
+    if _lvl == 'micro':
+        return ('WAR', float((_st.get('war_micro_terkunci') or {}).get('zoom_war_km', 350)))
+    if _lvl in ('tactical', 'war'):
+        return ('REGION', float((_st.get('region_tactical_terkunci') or {}).get('zoom_region_km', 2000)))
+    return None
 
 PAPER = (238, 229, 208); LAND = (168, 184, 128); INK = (52, 40, 28); CREAM = (252, 242, 222)
 ST = CFG['style']
@@ -273,6 +294,7 @@ def cam_at(i,t):
     if i==0:
         u=smoother(t/2.4); return (cur[0],cur[1],cur[2]*(1.25-0.25*u))
     prev=SHOTS[i-1]['cam']; lt=t-rows[i]['offset_lokal_dtk']
+    if _cut_bersih(SHOTS[i-1], SHOTS[i]): return cur   # war<->micro cut bersih: kamera langsung shot baru
     if lt>=2.4: return cur
     pan=smoother(lt/0.96) if lt<0.96 else 1.0
     zoom=smoother((lt-0.96)/1.44) if lt>0.96 else 0.0
@@ -650,7 +672,7 @@ def fast_mask(fr,polys):
             if len(hp)>=3: d.polygon(hp.ravel().tolist(),fill=0)
     return np.asarray(im)>0
 TERR=bool(FIX.get('terrarium')) and not args.legacy_compat
-TERR_WASH={**dict(active=0.55,inactive=0.20),**CFG.get('style',{}).get('terrarium_wash',{})}; TERR_GAIN={**dict(region=0.34,tactical=0.30,war=0.30),**CFG.get('style',{}).get('terrarium_gain',{})}
+TERR_WASH={**dict(active=0.55,inactive=0.20),**CFG.get('style',{}).get('terrarium_wash',{})}; TERR_GAIN={**dict(region=0.34,tactical=0.30,war=0.30,micro=0.30),**CFG.get('style',{}).get('terrarium_gain',{})}
 if TERR:
     sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import mapstyle.terrarium as TM
     TW,TH=int(R.W*(1+2*CFG.get('panel',{}).get('pan_margin',0.2))),int(R.H*(1+2*CFG.get('panel',{}).get('pan_margin',0.2)))
@@ -674,7 +696,7 @@ def terr_relief(v,land):
     # fixed gain (2026-12-18): relief contrast must not be renormalised from this frame's
     # gradient percentile/std, or the same terrain changes texture between shots at one zoom.
     hs=TM.E.hillshade(es/220.0,1.0,1.0,0.01); dv=hs-0.5
-    _g={'region':0.22,'tactical':0.18,'war':0.14}.get(globals().get('_LVL','region'),0.22)  # gain tetap per level
+    _g={'region':0.22,'tactical':0.18,'war':0.14,'micro':0.14}.get(globals().get('_LVL','region'),0.22)  # gain tetap per level
     S_=np.clip(dv/_g,-2.5,2.5).astype(np.float32)
     RUG=np.clip((R.fblur(np.abs(S_),4*R.K)-0.4)/1.0,0,1).astype(np.float32)
     return S_,RUG
@@ -683,7 +705,7 @@ FRAMES=[]; variants=[]; gate_region=[]; variants_nl=[]   # variants_nl: same map
 import hashlib as _hl
 PAN_P = CFG.get('panel', {}).get('pan_margin', 0.2)
 def _cache_extra():   # engine.py (land mask / sea fix), terrain layer module + its block data + on/off flag now invalidate cached shots (2026-12-18: engine fixes used to reuse stale renders)
-    _d=os.path.dirname(os.path.abspath(__file__)); from mapstyle import visual_gate as _VG; b_=_VG.cache_source_bytes(open(os.path.abspath(__file__),'rb').read())+b''.join(open(os.path.join(_d,'mapstyle',_m),'rb').read() for _m in ('visual_gate.py','engine.py','info.py','kit.py','partition.py','sym16.py'))   # only the map-building slice of block_engine.py (before CUR={) + map-building modules: panel/gate/transition edits must not hangus semua cache, label/wash module edits must (2026-12-19)
+    _d=os.path.dirname(os.path.abspath(__file__)); from mapstyle import visual_gate as _VG; b_=_VG.cache_source_bytes(open(os.path.abspath(__file__),'rb').read())+b''.join(open(os.path.join(_d,'mapstyle',_m),'rb').read() for _m in ('visual_gate.py','engine.py','info.py','kit.py','partition.py','sym16.py','terrarium.py','river_route.py','label_hierarki.py','war_anim.py','inset_keymap.py'))+open(os.path.join(_d,'landscape.py'),'rb').read()+b'WARMICRO1'+json.dumps(CFG.get('style',{}).get('war_micro_terkunci'),sort_keys=True,default=str).encode()   # audit 2026-12-22: terrarium/landscape/river_route/label_hierarki/visual_gate + renderer micro (war_anim/inset) + config war_micro_terkunci selalu masuk hash, bukan hanya bila flag gaya menyala   # only the map-building slice of block_engine.py (before CUR={) + map-building modules: panel/gate/transition edits must not hangus semua cache, label/wash module edits must (2026-12-19)
     if CFG.get('style',{}).get('terrain_layer'):
         b_+=b'TL1'+open(os.path.join(_d,'mapstyle','terrain_layer.py'),'rb').read()
         _g=os.path.join(_d,'..','data-medan-war','blok%02d.geojson'%BLK)
@@ -715,7 +737,7 @@ def _cache_extra():   # engine.py (land mask / sea fix), terrain layer module + 
     return b_
 def _cache_key(si):   # palette/short/deny-box in key: config colour/label edits must invalidate cached maps (G4/G7)
     src = open(os.path.join(BASE, IN['regional_module'] if IN.get('regional_module') else 'peta/regional/render_peta_regional_uji90.py'), 'rb').read() if True else b''
-    return _hl.md5(json.dumps([SHOTS[si], shot_year(si), round(shot_year_dec(si),2), R.W, R.H, 'v3', PAN_P if (FIX.get('still_pan') and si in stills) else 0, bool(FIX.get('terrarium')) and not args.legacy_compat, 'terr5', 'v17draw24', LVL_RULE, CFG.get('style',{}).get('label_visibility_rule',{}), CFG.get('style',{}).get('carve_straits',[]),_hl.md5(json.dumps(POLITY_OVERRIDE,sort_keys=True).encode()).hexdigest(), 'lblnear', json.dumps(_NYNB,sort_keys=True), json.dumps(_DENY_LBL,sort_keys=True), _hl.md5(json.dumps(CITIES,default=str).encode()).hexdigest(), CFG.get('style',{}).get('near_year_tol_label',0), CFG.get('style',{}).get('near_year_tol',5), json.dumps(CFG.get('style',{}).get('realm_palette',{}),sort_keys=True), json.dumps(CFG.get('style',{}).get('short',{}),sort_keys=True,default=str), json.dumps(_DENY_BOX,sort_keys=True,default=str)], sort_keys=True, default=str).encode() + src + open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','region_v17.py'),'rb').read()+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','tactical_v17.py'),'rb').read()+(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','war_v18.py'),'rb').read() if (SHOTS[si].get('war') or shot_level(SHOTS[si])=='war') else b'')+_cache_extra()).hexdigest()[:16]
+    return _hl.md5(json.dumps([SHOTS[si], shot_year(si), round(shot_year_dec(si),2), R.W, R.H, 'v3', PAN_P if (FIX.get('still_pan') and si in stills) else 0, bool(FIX.get('terrarium')) and not args.legacy_compat, 'terr5', 'v17draw24', LVL_RULE, CFG.get('style',{}).get('label_visibility_rule',{}), CFG.get('style',{}).get('carve_straits',[]),_hl.md5(json.dumps(POLITY_OVERRIDE,sort_keys=True).encode()).hexdigest(), 'lblnear', json.dumps(_NYNB,sort_keys=True), json.dumps(_DENY_LBL,sort_keys=True), _hl.md5(json.dumps(CITIES,default=str).encode()).hexdigest(), CFG.get('style',{}).get('near_year_tol_label',0), CFG.get('style',{}).get('near_year_tol',5), json.dumps(CFG.get('style',{}).get('realm_palette',{}),sort_keys=True), json.dumps(CFG.get('style',{}).get('short',{}),sort_keys=True,default=str), json.dumps(_DENY_BOX,sort_keys=True,default=str)], sort_keys=True, default=str).encode() + src + open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','region_v17.py'),'rb').read()+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','tactical_v17.py'),'rb').read()+(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'mapstyle','war_v18.py'),'rb').read() if (SHOTS[si].get('war') or shot_level(SHOTS[si]) in ('war','micro')) else b'')+_cache_extra()).hexdigest()[:16]
 def _release_view(fr):
     v=getattr(fr,'v',None)
     if v is not None: v.mos=None; v.elev=None  # proj/p1 need only z/x0/y0/cx/cy/k; mosaic+elev are the RAM hogs
@@ -834,7 +856,7 @@ for si,s in enumerate(SHOTS):
                 key=(own['lord'] if own else '').lower()
                 _ch=next((c for k,c in CHARGES.items() if k in key),None) or CFG.get('style',{}).get('shield',{}).get('fallback_charge'); SHIELD_BLANK.setdefault(globals().get('CUR',{}).get('si'),[]).extend([nama] if _ch is None else []); out.append((nama,lon,lat,_ch)); col[nama]=own['color'] if own else (150,130,100)
             return out,col
-        if shot_level(s)=='war':   # v18-hybrid war reference as a function (mapstyle/war_v18.py), driven by shot['war']
+        if shot_level(s)=='war' or (shot_level(s)=='micro' and s.get('war')):   # v18-hybrid war reference (mapstyle/war_v18.py) driven by shot['war']; micro resmi ep2+ 60 km (Skipper 2026-12-22 13:29 zoom cukup) memakai renderer war bila spec war ada, banner+pohon/gunung micro ditahan (terbuka)
             import mapstyle.war_v18 as WV
             _war=dict(s.get('war') or {}); _pn_={str(p_[0]).strip().lower() for p_ in s.get('pins',[])}; _lb0=list(_war.get('labels',[]))
             _terr_lbl=set(); import re as _re2; _tok=lambda x: frozenset(_re2.findall(r'[a-z]+',str(x).lower()))-{'to','the','of'}
@@ -843,7 +865,7 @@ for si,s in enumerate(SHOTS):
                 _terr_lbl={_tok(f_['properties'].get('label_en','')) for f_ in json.load(open(_tg,encoding='utf8'))['features'] if s['kode'] in f_['properties'].get('shots',[])}
             _war['labels']=[l_ for l_ in _lb0 if str(l_.get('text','')).strip().lower() not in _pn_ and _tok(l_.get('text','')) not in _terr_lbl]   # war label repeating a pin tag (SEINE) or the terrain layer's own label ('Toulouse road' under 'Road to Toulouse' B19-12, G5) is redundant
             if len(_war['labels'])!=len(_lb0): print('war label duplicates pin tag, dropped:',[l_.get('text') for l_ in _lb0 if l_ not in _war['labels']],flush=True)
-            RR=WV.render_war(_v,clio_dicts_for(shot_year(si),shot_year_dec(si)),_war,seeds=TERR_SEEDS,avoid=_avoid,grey=_grey,inside=_inside,pasukan=CFG.get('style',{}).get('pasukan'),label_hierarki=_label_hierarki_on())   # banner pasukan + hierarki label ep2+ dari konfigurasi gaya; tanpa itu blok ep1 persis, logo power tidak diganti
+            RR=WV.render_war(_v,clio_dicts_for(shot_year(si),shot_year_dec(si)),_war,seeds=TERR_SEEDS,avoid=_avoid,grey=_grey,inside=_inside,pasukan=_pasukan_cfg(s),label_hierarki=_label_hierarki_on(),level=shot_level(s))   # banner pasukan + hierarki label ep2+ dari konfigurasi gaya; tanpa itu blok ep1 persis, logo power tidak diganti
             if CFG.get('style',{}).get('terrain_layer'):   # M5 terrain layer (roads, bridges, hill/forest labels), applied AFTER RR['finish'] so rivers/relief never paint over its labels; default OFF (style.terrain_layer)
                 def _terrain_fn(L_,_v=_v,_avoid=list(_avoid)+[tuple(b_) for b_ in RR.get('block_boxes',[])],_RR=RR,_s=s,_si=si,_fx=_fx,_kz=_kz):
                     import mapstyle.terrain_layer as _TL
@@ -867,7 +889,8 @@ for si,s in enumerate(SHOTS):
             RR=TV.render_tactical(_v,clio_dicts_for(shot_year(si),shot_year_dec(si)),_act,auto_labels=_auto,cities=_cits,grey=_grey,seeds=TERR_SEEDS,avoid=_avoid,inside=_inside,trees_on=False,gradasi=_gradasi_cfg(CFG.get('style',{}).get('border_gradasi')),label_hierarki=_label_hierarki_on(),label_laut=s.get('label_laut',()),sungai_cerita=s.get('sungai_cerita',()),event_kota=_event_kota_map(s))   # Skipper 2026-12-19: tactical TANPA pohon; gradasi + hierarki label ep2+ dari konfigurasi gaya, tanpa itu jalur ep1
         else:
             from mapstyle.kit import gradasi_cfg as _gradasi_cfg
-            RR=RV.render_region(_v,clio_dicts_for(shot_year(si),shot_year_dec(si)),_act,TERR_SEEDS+[(28.0,40.75)],[],[],{},strait=(RV.STRAIT_1204 if shot_level(s)=='region' else None),grey=_grey,auto_labels=_auto,city_fn=_cityfn,avoid=_avoid,inside=_inside,gradasi=_gradasi_cfg(CFG.get('style',{}).get('border_gradasi')),label_hierarki=_label_hierarki_on(),label_laut=s.get('label_laut',()),label_sungai=s.get('label_sungai',()),base_feel=_base_feel_cfg(),event_kota=_event_kota_map(s),level='region')   # gradasi + hierarki label + base feel L2 ep2+ terkunci dari konfigurasi gaya; war/world tidak lewat sini
+            _lvl_else=shot_level(s) if shot_level(s) in ('region','micro') else 'region'
+            RR=RV.render_region(_v,clio_dicts_for(shot_year(si),shot_year_dec(si)),_act,TERR_SEEDS+[(28.0,40.75)],[],[],{},strait=(RV.STRAIT_1204 if shot_level(s)=='region' else None),grey=_grey,auto_labels=_auto,city_fn=_cityfn,avoid=_avoid,inside=_inside,gradasi=_gradasi_cfg(CFG.get('style',{}).get('border_gradasi')),label_hierarki=_label_hierarki_on(),label_laut=s.get('label_laut',()),label_sungai=s.get('label_sungai',()),base_feel=_base_feel_cfg(),maks_label_wilayah=(1 if _lvl_else=='micro' else 3),level_sungai=_lvl_else,event_kota=_event_kota_map(s),level=_lvl_else)   # micro tanpa spec war: level micro resmi (sungai ambang micro, label maks 1), bukan jatuh region; gradasi+hierarki ep2+ dari konfigurasi
         _lsc=CFG.get('style',{}).get('landscape')
         if _lsc and not (isinstance(_lsc,dict) and _lsc.get('off')) and not s.get('no_landscape'):   # Skipper 2026-12-18: landscape on every map level, separate layer, default OFF (style.landscape)
             _prev_fn=RR.get('terrain_fn')
@@ -1155,7 +1178,7 @@ def screen_xy(lon,lat,cam,shift,settled=False):
     si=shift; x,y=_xy(FRAMES[si],lon,lat)
     if settled: return x,y   # layout/gate geometry: no pan, no transition interpolation (those depend on CUR and made event boxes wrong)
     dx,dy=pan_off(si,CUR['lt'] if si==CUR['si'] else 1e9); x+=dx; y+=dy
-    if si>0 and si==CUR['si'] and CUR['lt']<1.6 and not SHOTS[si].get('world'):
+    if si>0 and si==CUR['si'] and CUR['lt']<1.6 and not SHOTS[si].get('world') and not _cut_bersih(SHOTS[si-1], SHOTS[si]):
         px,py=_xy(FRAMES[si-1],lon,lat); pdx,pdy=pan_off(si-1,1e9); px+=pdx; py+=pdy; u=smoother(CUR['lt']/1.6)
         return px+(x-px)*u,py+(y-py)*u
     return x,y
@@ -1275,10 +1298,10 @@ def _seg_pts(pts, step=8):
 def war_spec(si):
     """army-animation spec of a shot (None when the shot has no animated platoons)"""
     s_=SHOTS[si]
-    if shot_level(s_)!='war' or not s_.get('war'): return None
+    if shot_level(s_) not in ('war','micro') or not s_.get('war'): return None   # animasi pasukan micro ber-spec war (2026-12-22), banner micro ditahan
     import mapstyle.war_anim as _WA
     if not _WA.has_anim(s_): return None
-    if si not in WAR_ANIM: WAR_ANIM[si]=_WA.spec(s_['war'],pasukan=CFG.get('style',{}).get('pasukan'))
+    if si not in WAR_ANIM: WAR_ANIM[si]=_WA.spec(s_['war'],pasukan=_pasukan_cfg(s_))
     return WAR_ANIM[si]
 def event_boxes(si, war=True, lt=None, tagged=False):
     """screen-space rects (x0,y0,x1,y1) of everything the shot draws on the map, with the same
@@ -1365,9 +1388,9 @@ def event_boxes(si, war=True, lt=None, tagged=False):
             lab = label(s_['route_label']['text'], tuple(s_['route_label']['color']))
             x = min(max(x, 4), MW - lab.width - 4); y = min(max(y, 4), MH - lab.height - 4)
             boxes.append(('route_label',(x, y, x + lab.width, y + lab.height)))
-    if war and shot_level(s_) == 'war' and s_.get('war'):
+    if war and shot_level(s_) in ('war','micro') and s_.get('war'):
         import mapstyle.war_anim as _WA
-        boxes += [('war_static',b) for b in _WA.static_boxes(s_['war'], lambda lo, la: XY(lo, la), pasukan=CFG.get('style',{}).get('pasukan'))]
+        boxes += [('war_static',b) for b in _WA.static_boxes(s_['war'], lambda lo, la: XY(lo, la), pasukan=_pasukan_cfg(s_))]
     _sp = war_spec(si) if war else None
     if _sp:   # platoons (whole path), war arrows and contact X: a still never covers the troops/contact
         import mapstyle.war_anim as _WA
@@ -1588,7 +1611,7 @@ for i in _times:
         _du=min(lt/max(rows[si]['vo']['durasi_dtk'],1),1); _sc=1.015-0.015*_du
         _cw,_ch=int(MW/_sc),int(MH/_sc)
         mp=mp.crop(((MW-_cw)//2,(MH-_ch)//2,(MW+_cw)//2,(MH+_ch)//2)).resize((MW,MH),Image.BILINEAR)
-        if si>0 and lt<1.6 and not SHOTS[si-1].get('world'):
+        if si>0 and lt<1.6 and not SHOTS[si-1].get('world') and not _cut_bersih(SHOTS[si-1], s):   # war<->micro cut bersih tanpa blend; sambungan lain crossfade 1,6 dtk apa adanya
             _cur_names={str(_p_[0]).upper() for _p_ in s.get('pins',[])}|{str(_p_[0]).upper() for _p_ in s.get('shields',[])}
             _prev_pins={str(_p_[0]).upper() for _p_ in SHOTS[si-1].get('pins',[])}
             _city_names={str(_c_[0]).upper() for _c_ in CITIES}
@@ -1625,10 +1648,10 @@ for i in _times:
             prog=smoother(min(max((lt-rt[0])/rt[1],0),1))
             col=tuple(RS['color'])
             draw_route(d,pts,cam,shift,prog,col,dashed=bool(RS.get('dashed')),width=RS['width'])   # route_style kind 'flow' (money, goods, tribute): dashed, not a troop arrow
-        if shot_level(s)=='war' and s.get('war'):   # army animation (Pillow, per frame): blocks with 'path' move, arrows grow, contact X, one side breaks; static war shots skip this
+        if shot_level(s) in ('war','micro') and s.get('war'):   # army animation (Pillow, per frame): blocks with 'path' move, arrows grow, contact X, one side breaks; static war/micro shots skip this
             import mapstyle.war_anim as _WA
             if _WA.has_anim(s):
-                if si not in WAR_ANIM: WAR_ANIM[si]=_WA.spec(s['war'],pasukan=CFG.get('style',{}).get('pasukan'))
+                if si not in WAR_ANIM: WAR_ANIM[si]=_WA.spec(s['war'],pasukan=_pasukan_cfg(s))
                 _reg=frame.crop((0,0,MW,MH)); frame.paste(_WA.draw(_reg,WAR_ANIM[si],lt,lambda lo,la: ((lambda p:(MW/2+(p[0]-MW/2)*_sc, MH/2+(p[1]-MH/2)*_sc))(screen_xy(lo,la,cam,si)))),(0,0))   # units follow the same slow drift/zoom (_sc) as the map crop; d=ImageDraw.Draw(frame,'RGBA')
         if s.get('route_label'):
             RL=s['route_label']; ex,ey=screen_xy(RL['lon'],RL['lat'],cam,shift)
@@ -1882,6 +1905,10 @@ for i in _times:
             leg_symbol(d,frame,lx+6,ly+k*26+8,_kd,tuple(s['pins'][0][3]) if s.get('pins') else (150,110,50))
             d.text((lx+30,ly+k*26),txt,font=font(15),fill=INK+(255,))
     if FIX.get('compass') and not s.get('card'): draw_compass(d)
+    _ip=_inset_parent(s)
+    if _ip and not s.get('card') and not _fs_on:   # inset keymap kanan atas (di bawah kompas bila ada); micro inset=war, tactical/war inset=region
+        from mapstyle.inset_keymap import draw_inset as _draw_inset
+        _draw_inset(d,MW,MH,s['cam'][2]*111.32*math.cos(math.radians(s['cam'][1])),_ip[1],_ip[0],y0=(98 if FIX.get('compass') else 14),font=font(11,True))
     # tahun layar kiri atas
     yr=rows[si]['tahun_layar']; f=font(20,True); tw=d.textlength(yr,font=f)
     d=torn_rect(frame,16,14,int(tw+28),38,fill=(74,63,50))
@@ -1969,11 +1996,11 @@ def run_gates():
             if d_<GT['pin_still_min_px']: fails.append(f"{kode}: pin {nm} only {d_} px from the still (min {GT['pin_still_min_px']})")
     for k,v in sorted(SLOT_REPORT.items()):   # still must not cover platoons / arrows / contact X while it is on screen (Ridho 2026-12-17)
         _sp=war_spec(k)
-        if shot_level(SHOTS[k])!='war' or not SHOTS[k].get('war'): continue
+        if shot_level(SHOTS[k]) not in ('war','micro') or not SHOTS[k].get('war'): continue
         import mapstyle.war_anim as _WA
         _t0=still_in(k) if v.get('war_delay') else 0.0; _t1=max(_t0, _WA.T0+_WA.DUR); _c=cam_at(k,rows[k]['offset_lokal_dtk']+_t0); _dx=v.get('pan_dx',0.0); _mt=PNL['mat']
         PAN_ON[0]=False
-        try: _fp=(_WA.footprint(_sp,lambda lo,la: screen_xy(lo,la,_c,k,settled=True),_t0,_t1) if _sp else [])+_WA.static_boxes(SHOTS[k]['war'],lambda lo,la: screen_xy(lo,la,_c,k,settled=True),pasukan=CFG.get('style',{}).get('pasukan'))
+        try: _fp=(_WA.footprint(_sp,lambda lo,la: screen_xy(lo,la,_c,k,settled=True),_t0,_t1) if _sp else [])+_WA.static_boxes(SHOTS[k]['war'],lambda lo,la: screen_xy(lo,la,_c,k,settled=True),pasukan=_pasukan_cfg(SHOTS[k]))
         finally: PAN_ON[0]=True
         _fp+= [b for _lt in (0.0,0.8,1.6) for b in event_boxes(k,lt=_lt)]   # troops/contact while the camera still moves into the shot, not only settled
         _R=(v['x']-_mt,v['y']-_mt,v['x']+v['w']+_mt,v['y']+v['h']+_mt)

@@ -83,7 +83,7 @@ EVENT_KOTA_PENTING = 'font-event-tahun-kecil'  # nomor 3 TERKUNCI 20:20: nama ko
 # Skala elemen label/ikon per level (vonis Skipper 2026-12-21 18:18
 # "Region map dulu. War map nanti. Region map opsi A"): region opsi
 # A = 0,75x lebih kecil; tactical/war tetap 1,0x, war ditunda.
-SKALA_LEVEL = {'region': 0.75, 'tactical': 1.0, 'war': 1.0}
+SKALA_LEVEL = {'region': 0.75, 'tactical': 1.0, 'war': 1.0, 'micro': 1.0}   # micro resmi ep2+ 60 km; skala label micro belum divonis terpisah, ikut war 1,0x
 
 # Skala simbol region nomor 3 TERKUNCI (Skipper 2026-12-21 19:06
 # banner lebih kecil, logo kota utama/event/kecil lebih besar;

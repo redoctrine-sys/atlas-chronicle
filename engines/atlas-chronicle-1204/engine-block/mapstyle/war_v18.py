@@ -28,7 +28,7 @@ def _calib():
     if _CAL is None: _CAL = json.load(open(os.path.join(HERE, 'calib_war.json')))
     return _CAL
 
-def render_war(v, clio, war, seeds=None, avoid=(), grey=(), inside=None, pasukan=None, label_hierarki=False):   # pasukan='banner-shield' + label_hierarki ep2+ terkunci (Skipper 2026-12-21 17:47/18:04-18:11)
+def render_war(v, clio, war, seeds=None, avoid=(), grey=(), inside=None, pasukan=None, label_hierarki=False, level='war'):   # pasukan='banner-shield' + label_hierarki ep2+ terkunci (Skipper 2026-12-21 17:47/18:04-18:11); level='micro' resmi ep2+ 60 km (Skipper 2026-12-22 13:29): blok/sungai/label sama, pohon+gunung ditahan sampai vonis terbuka, banner ditahan pemanggil
     CAL = _calib(); F = lambda t: t * S
     P = lambda lo, la: tuple(float(a) for a in v.proj(lo, la))
     kmpx = 1000.0 / v.mpp                                   # working px per km
@@ -148,8 +148,11 @@ def render_war(v, clio, war, seeds=None, avoid=(), grey=(), inside=None, pasukan
             p = vp[i]; td.line([(p[0] - F(4), p[1]), (p[0] + F(4), p[1])], fill=(226, 238, 242, 200), width=max(1, S))
     keep_m = cv2.dilate(keep.astype(np.uint8), np.ones((int(F(34)), int(F(34))), np.uint8)) > 0
     PLH = Placer((keep_m | rmask).astype(np.uint8), seed=17); hmL = Image.new('RGBA', (W, H), (0, 0, 0, 0)); hd = ImageDraw.Draw(hmL); rng_h = np.random.default_rng(17)
-    n_mtn = PLH.scatter('mountain', land & (tan > 0.18) & (hab > 10), lambda x, y: F(95), F(14), lambda x, y, r: mountain_cluster(hd, x, y, float(rng_h.uniform(4.5, 6.5)) * S, rng_h), n_try=60000)
-    n_hill = PLH.scatter('hill', land & (hab > 6) & (tan > 0.05) & (tan <= 0.18), lambda x, y: F(62), F(9), lambda x, y, r: hill_ink(hd, x, y, float(r.uniform(5, 7)) * S, r), n_try=80000)
+    if level == 'micro':   # gunung/bukit micro terbuka belum vonis: jangan putuskan diam-diam
+        n_mtn = n_hill = 0
+    else:
+        n_mtn = PLH.scatter('mountain', land & (tan > 0.18) & (hab > 10), lambda x, y: F(95), F(14), lambda x, y, r: mountain_cluster(hd, x, y, float(rng_h.uniform(4.5, 6.5)) * S, rng_h), n_try=60000)
+        n_hill = PLH.scatter('hill', land & (hab > 6) & (tan > 0.05) & (tan <= 0.18), lambda x, y: F(62), F(9), lambda x, y, r: hill_ink(hd, x, y, float(r.uniform(5, 7)) * S, r), n_try=80000)
     hm_occ = cv2.dilate((np.asarray(hmL.getchannel('A')) > 0).astype(np.uint8), np.ones((int(F(16)), int(F(16))), np.uint8)) > 0
     keep_h |= hm_occ; keep_t |= hm_occ
     step = int(F(9))
@@ -173,6 +176,7 @@ def render_war(v, clio, war, seeds=None, avoid=(), grey=(), inside=None, pasukan
     for y in range(tstep, H - tstep, tstep):
         for x in range(tstep, W - tstep, tstep):
             xx = int(x + rng.uniform(-tstep / 2, tstep / 2)); yy = int(y + rng.uniform(-tstep / 2, tstep / 2))
+            if level == 'micro': continue   # pohon micro terbuka belum vonis Skipper
             if not land[yy, xx] or keep_t[yy, xx] or rdist[yy, xx] < F(14): continue
             t = tan[yy, xx]; ok = (0.08 < t < 0.6 and hab[yy, xx] > 6 and rng.random() < 0.55) or (wood[yy, xx] > 1.15 and t < 0.25 and rng.random() < 0.7)
             if ok: trees.append((yy, xx))

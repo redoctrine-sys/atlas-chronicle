@@ -62,7 +62,7 @@ Bila produksi memakai skill `map-timeline`, angka tampilan, layout, gerak, kamer
   - **Tingkat atas:** `format: "map-timeline"` (WAJIB; tanpa kunci ini `rencana_cek.py` tidak menerapkan cek map-timeline), `versi_rencana`, `versi_skema`, `naskah {berkas, sha256, baris[]}`, `fps`, `target_durasi`, `durasi_bicara_dtk`, `faktor_jeda`, `rentang_bab`, `perangkat`, `tag_tanpa_vo`, `shots[]`.
   - **Per shot:** `id`, `baris[]`, `bab`, `t_mulai_s`, `t_selesai_s`, `durasi`, `wav`, `durasi_wav_dtk`, `onset_s`, `onset_metode`, `jeda_pra_vo_dtk`, `jeda_alasan` (WAJIB bila `jeda_pra_vo_dtk` > 0; ∈ {`sapuan_bab`, `transit_z`, `lompat_narasi`}, map-timeline §4 S7), `kelas`, `metode`, `pengeksekusi`, `rute`, `aset_ref`, `klaim_narasi`, `bukti_visual`, `benda_bergerak_utama`, `gerak`, `peran_ritme`, `subtitle`, `event`, `mt`.
   - **`event`:** `id`, `direktori`, `keluarga`, `mode` (panel|kolase), `baris`, `sumber_baris` (WAJIB), `tanggal_sumber`, `tanggal_presisi`, `ticker`, `offset_s`, `offset_sumber`, `pendamping_dari`, `polity_pihak`, `rel` (`{tanggal, teks, keluarga, kilas_balik, lompat_maju, tahun_cerita?}` — `tahun_cerita` opsional, desimal tahun, v6.5 `rel.kini`; atau `null` untuk kartu pendamping), dan `panel {mode, judul, teks, status_teks, kredit, asal, label_ai, aset, masuk_s, masuk_s_aktual, s7_geser_dtk, tahan_dtk, tampil_dtk, fase_peta_dtk, tunggu_dtk, gerak, reframe, digabung_ke, sinkron_keputusan, sumber_baris}`.
-  - **`mt`:** `ketuk`, `polity_aktif`, `border_tampak`, `k`, `wash`, `m1_m2`, `marker[]`, `marker_lampau`, `rel {aktif, keluarga, tampil[]}`, `kamera {zoom, zoom_dari, mulai_s, gerak_durasi_s, easing, transit_z, transit_durasi_s, sapuan_bab, sapuan_tahan_dtk, drift_pct_per_dtk}`, `ticker`, `panel`, `transisi`, `sfx_popup`, **plus wajib per shot peta: `tingkat_zoom` (dunia|region|zoom-state-taktis|perang), `kanvas {id, frame_km, kanvas_km, status, sumber}`, `alasan_detail` (kenapa level itu), dan `frame_km` yang WAJIB sama dengan `kanvas.frame_km`** (gate ggg). Plan tanpa medan itu = belum lengkap; lint wajib menolak: level/kanvas/alasan kosong, `frame_km` ≠ `kanvas.frame_km`, wash/opacity wash di level perang, perisai leader di regional/taktis, simbol pertempuran `nama: null`, tempat-aktif tidak sama dengan tempat yang disebut VO.
+  - **`mt`:** `ketuk`, `polity_aktif`, `border_tampak`, `k`, `wash`, `m1_m2`, `marker[]`, `marker_lampau`, `rel {aktif, keluarga, tampil[]}`, `kamera {zoom, zoom_dari, mulai_s, gerak_durasi_s, easing, transit_z, transit_durasi_s, sapuan_bab, sapuan_tahan_dtk, drift_pct_per_dtk}`, `ticker`, `panel`, `transisi`, `sfx_popup`, **plus wajib per shot peta: `tingkat_zoom` (dunia|region|zoom-state-taktis|perang|micro), `kanvas {id, frame_km, kanvas_km, status, sumber}`, `alasan_detail` (kenapa level itu), dan `frame_km` yang WAJIB sama dengan `kanvas.frame_km`** (gate ggg). Plan tanpa medan itu = belum lengkap; lint wajib menolak: level/kanvas/alasan kosong, `frame_km` ≠ `kanvas.frame_km`, wash/opacity wash di level perang, perisai leader di regional/taktis, simbol pertempuran `nama: null`, tempat-aktif tidak sama dengan tempat yang disebut VO.
   - Medan baru yang diputuskan skill lain (mis. `jeda_alasan` S7, tahun cerita rel, mode rel v6.5) ditambahkan ke daftar ini dalam perubahan yang sama. `rel.warna_wilayah` DILARANG (L15).
 - **Teks rel, panel, ticker, dan tag dimiliki skill ini** (Opus 2026-12-08). Isi panel = kartu fakta (map-timeline §4; Opus 5–9 #1). Batas panjang dibaca dari `format/v<versi>.json` (blok `teks`/`rel`); jangan disalin ke sini dan jangan dikarang. `klaim_narasi` tetap klaim shot untuk uji klaim, bukan teks panel.
 - **Kartu basi dikosongkan di shot montase/putar (aturan kartu basi; DIPUTUSKAN Skipper 2026-12-11 08:33; aturan hidupnya di akhir skill ini; asal arsip `docs/arsip/map-collage-events/` §7).** Berlaku segmen 2 ke atas; segmen 1 v4 tidak diubah retroaktif (residu 5 pelanggaran `cek_rel` tetap sebagai cacat yang diketahui). Plan segmen 2 sudah dicek — aturan tidak terpicu (tidak ada shot montase/putar; 12/12 kartu terisi).
@@ -78,7 +78,7 @@ Bila produksi memakai skill `map-timeline`, angka tampilan, layout, gerak, kamer
 **Atlas Chronicles — shot plan per baris, zoom, simbol regional (catatan Skipper pilot 1204, 2026-12-14).** Plan melayani konsep script-forge §5.3: kondisi dunia pada potongan linimasa, family utuh siapa–kenapa–efek dengan ironi terang, tersusun blok per babak tahun (pilot: 21 blok, 4 babak) — peristiwa judul penanda waktu, bukan pusat yang semua shot mengorbit padanya. Struktur babak/blok dari peta beat naskah dicatat apa adanya di plan (`rentang_bab` per babak, blok per family); plan tidak menyusun ulang family menjadi potongan pendek.
 
 - **Shot plan per baris.** Tiap baris narasi terkunci punya entri shot-nya sendiri di plan; penggabungan beberapa baris dalam satu shot hanya bila dinyatakan eksplisit di `baris[]` shot itu. Tidak ada baris yatim tanpa shot dan tidak ada shot narasi tanpa baris sumber. Onset/durasi per baris tetap dibaca dari `vo-manifest.json` (urutan masuk di atas).
-- **4 level zoom per event.** Tiap event ditetapkan level zoom-nya dari empat level — (1) dunia/konteks luas, (2) regional, (3) **zoom-state/taktis** (tempat event + sekitarnya terbaca), (4) **pertempuran ±60–100 km** (blok volume, terrain DEM lokal, jalan/penyeberangan) — dan level itu dicatat per shot event tersebut beserta kanvas + alasan (kontrak `mt` di atas). Level dipilih menurut skala yang harus terbaca pada event itu; berpindah level mengikuti aturan zoom hemat (hanya saat pindah arc/area jauh), bukan naik-turun level tiap baris.
+- **5 level zoom per event ep2+** (4 level ep1/riwayat). Tiap event ditetapkan level zoom-nya — (1) dunia/konteks luas, (2) region 2000, (3) **tactical 1000**, (4) **war 350 kandidat belum terkunci**, (5) **micro 60 terkunci** (Skipper 2026-12-22 13:29 zoom cukup; hanya bila detail perang menentukan hasil, inset micro = war, banner/pohon micro terbuka) — dan level itu dicatat per shot event tersebut beserta kanvas + alasan (kontrak `mt` di atas). Level dipilih menurut skala yang harus terbaca pada event itu; berpindah level mengikuti aturan zoom hemat (hanya saat pindah arc/area jauh), bukan naik-turun level tiap baris.
 - **Simbol regional/taktis: tanpa blok pasukan (v1.1.3).** Gerak ditunjukkan panah jalur asli + cincin kota aktif/X kontak; blok pasukan hanya di battle.
 - **Pertempuran tanpa wash, panah boleh (keputusan Skipper 2026-12-15).** Panah perang tumbuh sebelum blok bergerak, maks 2/pihak, berhenti garis kontak, memudar saat X muncul. Blok volume datar (1 blok = 1 kompi relatif) bergerak langsung, perisai leader datar + nama menempel, border wilayah putus-putus, terrain ditonjolkan. X merah tanpa border/halo putih hanya muncul saat kontak, blok kontak menempel dekat X.
 - **Panah regional: kepala menyambung.** Panah gerak/rute di skala regional wajib **kepalanya menyambung** ke badan panah dan berhenti di tujuannya — kepala panah tidak terpisah, melayang, atau berhenti sebelum tujuan.
@@ -476,11 +476,11 @@ skema engine episode itu, isinya tidak boleh hilang):
 | `blok` | Nomor + nama blok pemilik shot |
 | `kode` | Kode shot unik dalam episode (mis. B8-05) |
 | `baris_vo` | Baris VO shot itu: teks terkunci + berkas/durasi/onset dari vo-manifest |
-| `mode_peta` | Mode/level peta shot: world / region / tactical / war (+ kanvas + alasan level) |
+| `mode_peta` | Mode/level peta shot: world / region / tactical / war / micro (+ kanvas + alasan level) |
 | `still` | `panel` / `selingan` (fullscreen) / `tidak ada`; still war wajib `aksi_cerita` (§Aturan still episode 2+, bullet Still war) — gerak rutin tanpa still |
 | `visual_utama` | Ep2+ hibrida still/keymap: `peta` / `still` — visual dominan shot itu (panel besar/fullscreen still = `still`; peta bekerja/keymap orientasi = `peta`); dipakai diagnosis %layar per mode + peringatan >90 dtk tanpa peta (aturan hibrida di §Aturan still episode 2+) |
 | `aksi_peta` + `alasan_peta_diam` | Ep2+ prinsip inti Skipper 14:45 WIB (peta kosong tanpa action tidak boleh lama): `aksi_peta` mencatat action shot itu menurut definisi Skipper 14:49 WIB ("tidak ada pindah lokasi, tidak ada aktivitas map animation dll"): pindah lokasi (pan/zoom/pindah arc bermakna) atau aktivitas animasi peta (pasukan/rute/panah bergerak, wilayah berubah warna, pin/tag muncul, kontak); kosong = jam peta diam berjalan; rentang `visual_utama=peta` tanpa `aksi_cerita`/`aksi_peta` dan tanpa still >3 dtk = warn `peta_diam`, >6 dtk wajib `alasan_peta_diam` tertulis atau ganti visual (vonis Skipper 14:47 WIB "Jangan 8s lebih singkat", condong 3 detik, disetujui Kowalski; §Aturan still episode 2+) |
-| `inset_keymap` | Ep2+ wajib shot war/tactical (aturan Skipper 2026-12-21 15:20 WIB): deklarasi inset keymap region kecil di pojok (pojok + area zoom yang ditandai kotak/titik) agar penonton tahu lokasi; world/region tidak wajib; kosong di war/tactical = warn preflight `inset_keymap` (rumah aturan: map-timeline §"Inset keymap region di war/tactical") |
+| `inset_keymap` | Ep2+ wajib shot war/tactical/micro, inset micro = war (aturan Skipper 2026-12-21 15:20 WIB): deklarasi inset keymap region kecil di pojok (pojok + area zoom yang ditandai kotak/titik) agar penonton tahu lokasi; world/region tidak wajib; kosong di war/tactical/micro = ERROR preflight ep2+ `inset_keymap` (rumah aturan: map-timeline §"Inset keymap region di war/tactical") |
 | `tahun_chip` | Tahun yang tampil di layar/rail shot itu ([TAHUN: …], tidak dibaca VO) |
 | `teks_selingan` + `quote` + `sumber_quote` + `judul_babak` | Wajib ep2+ untuk selingan fullscreen pembuka blok (jeda napas antar-babak/antar-blok, termasuk blok pertama tiap babak): `teks_selingan` = penanda singkat ringkasan+transisi (ringkasan penuhnya baris naskah yang diucapkan VO di batas blok/babak, koreksi Skipper 14:42 WIB; tidak wajib teks layar penuh); `judul_babak` = judul babak yang tampil di selingan itu; `quote` = quote terverifikasi yang tampil, `sumber_quote` = sumber/atribusinya (wajib bila quote ada; alias lama `teks_selingan_sumber` tetap diterima gate). Tanpa quote layak: `quote` kosong + alasan tercatat di shot plan. Quote+judul babak inilah pembeda selingan jeda napas dari fullscreen/still lain (Skipper 2026-12-21 14:41 WIB; aturan jeda napas di §Aturan still episode 2+) |
 | `jeda_napas_dtk` | Ep2+ di baris pembuka blok: durasi hening jeda napas, **terkunci 3 dtk** (Skipper memilih A klip uji 2 JN4 2026-12-22 13:28 WIB; takaran visual tanpa VO/BGM, konfirmasi saat VO/BGM ada; urutan pass B belum divonis); kosong/nol = peringatan preflight, menyimpang dari 3 dtk tanpa `alasan_jeda_napas` = ERROR ep2+ (aturan di §Aturan still episode 2+) |
@@ -642,7 +642,7 @@ ulang still episode 1.
   fase gambar penuh yang lama; hanya perpindahan antarblok + shot
   ≥12 dtk tanpa perpindahan pasukan/lokasi (hitungan ep1 di
   `references/riwayat.md`).
-- **Panel still tampil di semua mode** (world/region/tactical/war);
+- **Panel still tampil di semua mode** (world/region/tactical/war/micro);
   syarat aksi cerita hanya berlaku di shot war (di bawah), di mode
   lain still mengikuti yang sedang diceritakan.
 - **Selingan fullscreen** 3–4 dtk di dalam shot: perpindahan antarblok,
@@ -880,7 +880,7 @@ ulang still episode 1.
   22:14): shot region ep2+ lebar kamera 2000 km, tactical
   1000 km lintang pusat; di luar toleransi 5% wajib
   `alasan_zoom` tertulis. Banner pasukan hanya tactical/
-  war, camp/event kecil hanya tactical/war, kota region
+  war (micro terbuka belum diizinkan), camp/event kecil hanya tactical/war, kota region
   tersebar semua wilayah frame, kota tactical penuh semua
   screen, inset tactical pojok kanan atas dideklarasikan
   di `inset_keymap`. Label negara/vassal anchor di
@@ -939,7 +939,7 @@ ulang still episode 1.
   tampil di region + sungai region terang, shield tanpa
   kompensasi busur, Baghdad dua titik, label dobel
   Baghdad hitam + Baghdad 1258 merah) basi, jangan
-  tampilkan sebagai terkunci. **Tactical lama = region map zoom lebih dekat + gunung muncul — DIGANTIKAN:** tactical 1000 terkunci, pohon+gunung tidak ditampilkan region/tactical (data tetap, muncul war), banner hanya tactical/war, inset kanan atas. War/world belum
+  tampilkan sebagai terkunci. **Tactical lama = region map zoom lebih dekat + gunung muncul — DIGANTIKAN:** tactical 1000 terkunci, pohon+gunung tidak ditampilkan region/tactical (data tetap, muncul war; micro terbuka ditahan), banner hanya tactical/war (micro terbuka), inset kanan atas. War/world belum
   dikunci visual ini. Episode 1 apa adanya.
 - **Variasi tempat/peristiwa:** still dinilai dari variasi, bukan hanya
   jumlah. Jangan mengulang kota yang sama beruntun (pelajaran Blok 18:
@@ -1022,6 +1022,11 @@ sana. **Episode 1 apa adanya**, tidak render ulang karena bagian ini.
   `beegnyc-editing-taste` adalah kerangka uji, bukan gerbang;
   contoh timeline baru draft, jangan klaim assembly/render
   sebelum file render + VO/BGM + QC ada.
+- **Micro level resmi kelima ep2+** (60 km cukup, Skipper
+  2026-12-22 13:29 WIB; engine mengenal `level: micro`,
+  banner/pohon micro terbuka ditahan sampai vonis). Target
+  still hibrida micro belum ada angkanya — jangan salin angka
+  war diam-diam, tandai terbuka di shot plan.
 - War detail menentukan still: bila micro war menjelaskan taktik,
   still pertempuran berkurang dan menunjukkan akibat/sisi manusia,
   bukan mengulang gerak pasukan. Shot plan war wajib menandai

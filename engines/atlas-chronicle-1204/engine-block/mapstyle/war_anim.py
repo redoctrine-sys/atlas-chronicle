@@ -91,6 +91,10 @@ def draw(frame, sp, lt, to_px):
         poly = _arrow_poly(P, frac, 5 * S, 14 * S, 26 * S)
         if poly:
             al = int(255 * 0.85 * fade_a); d.polygon(poly, fill=ar['fill'] + (al,), outline=ar['edge'] + (al,))
+    # formasi grid->organik saat kontak (micro resmi ep2+ 2026-12-22 rekomendasi A;
+    # berlaku juga war ber-contact): sel grid rapi sebelum kontak, menyebar organik
+    # deterministik sesudah X kontak muncul (3.0-3.8). Pihak breaks tetap scatter+fade.
+    morph = _ease((t - 3.0) / 0.8) if sp['contact'] else 0.0
     # platoons
     for u in sp['units']:
         P = np.array([to_px(lo, la) for lo, la in u['path']]) * S
@@ -117,10 +121,16 @@ def draw(frame, sp, lt, to_px):
                 bx += off[0] * brk; by += off[1] * brk; al = int(255 * (1 - 0.45 * brk))
             w_, h_ = banner_size(L, S); draw_banner(d, bx, by, u['fill'], w_, h_, alpha=al)
             continue
+        rng_m = np.random.default_rng(7700 + u['k'] + 31 * len(u['side']))   # rng terpisah: urutan rng breaks lama tidak berubah
+        org = [(rng_m.normal(0, 0.38), rng_m.normal(0, 0.38), rng_m.normal(0, 0.20))
+               for _ in range(u['cols'] * u['rows'])]
         for i in range(u['cols']):
             for j in range(u['rows']):
                 uu = -L / 2 + cw * (i + .5); vv = -T / 2 + ch * (j + .5)
                 px, py = pos[0] + uu * c - vv * s, pos[1] + uu * s + vv * c; rot = ang; al = 255
+                if morph > 0:
+                    ox, oy, orot = org[i * u['rows'] + j]
+                    px += ox * cw * morph; py += oy * ch * morph; rot = ang + orot * morph
                 if brk > 0 and cx_:
                     off = dv * rng.uniform(34, 96) * S / 2 + rng.normal(0, 16 * S / 2, 2); r_ = float(rng.uniform(-1.2, 1.2))
                     px += off[0] * brk; py += off[1] * brk; rot = ang + r_ * brk; al = int(255 * (1 - 0.45 * brk))
@@ -154,6 +164,7 @@ def footprint(sp, to_px, t_from=None, t_to=None):
             w_ = max(18.0, min(30.0, u['len_km'] * ppk * 0.35)); h_ = w_ * 104.0 / 38.0; base_ = pos[1] + u['thick_km'] * ppk / 2
             return (pos[0] - 7 * w_ / 38 - 4 - extra, base_ - h_ - 11 * h_ / 104 - 4 - extra,
                     pos[0] + 3 * w_ / 38 + w_ + 5 * w_ / 38 + 4 + extra, base_ + 5 * h_ / 104 + 4 + extra)
+        if sp['contact']: extra += 12   # morph grid->organik: sel menyebar +-0,4 sel sesudah kontak
         pts = _poly_sq(pos[0], pos[1], u['len_km'] * ppk, u['thick_km'] * ppk, ang)
         return (min(p[0] for p in pts) - 4 - extra, min(p[1] for p in pts) - 4 - extra, max(p[0] for p in pts) + 4 + extra, max(p[1] for p in pts) + 4 + extra)
     for u in sp['units']:

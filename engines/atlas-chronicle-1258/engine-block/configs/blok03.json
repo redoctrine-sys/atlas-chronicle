@@ -76,7 +76,9 @@
    "formasi": "grid-ke-organik-saat-kontak",
    "transisi_war_micro": "cut-bersih",
    "inset_micro": "war pojok kanan atas",
-   "vonis": "Skipper setuju rekomendasi A Case 5 2026-12-22 12:41 WIB (micro 60, grid ke organik, cut bersih); war 350 tetap kandidat, laut Petrion dan banner/pohon micro tetap terbuka"
+   "vonis": "Skipper setuju rekomendasi A Case 5 2026-12-22 12:41 WIB (micro 60, grid ke organik, cut bersih); war 350 tetap kandidat, laut Petrion dan banner/pohon micro tetap terbuka; Skipper 2026-12-22 13:29 WIB micro zoom 60 cukup, level micro resmi masuk engine+skill",
+   "level_resmi": "micro",
+   "engine": "level micro dikenal engine (sungai ambang 8km, landscape/terrarium micro, dispatch war bila spec war); banner/pohon/gunung micro ditahan terbuka"
   },
   "jeda_napas_terkunci": {
    "on": true,

@@ -36,7 +36,7 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
     else:
         img, land, rel, fac = render_base(v, seeds, wash, gain=GAIN, palette='sage', carve=strait, tint=0.4, sea=(241, 236, 225), contour=500, contour_alpha=0.3, coast_alpha=0.6, gradasi=gradasi)
     P = lambda lo, la: tuple(float(a) for a in v.proj(lo, la))
-    _sk = 0.75 if label_hierarki else 1.0   # skala region opsi A terkunci (Skipper 2026-12-21 18:18); tanpa hierarki ep1 persis
+    _sk = 1.0 if level == 'micro' else (0.75 if label_hierarki else 1.0)   # skala region opsi A terkunci (Skipper 2026-12-21 18:18); micro 1,0x ikut war (SKALA_LEVEL), font kota micro tidak kena faktor 0,75 region (audit 2026-12-22); tanpa hierarki ep1 persis
     from label_hierarki import skala_font as _skala_font_negara
     _fn = _skala_font_negara(level, 'negara') if label_hierarki else 1.0   # font negara nomor 3 terkunci 19:44 'No 3 deh' (nomor 2 dibatalkan): ukuran+tracking label negara 1,40x, shield mengikuti sz label
     from label_hierarki import skala_simbol as _skala_simbol

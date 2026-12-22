@@ -452,6 +452,9 @@
    "kode": "B4-09",
    "vo_teks_terkunci": "Before the siege, Mongol troops broke the canal dikes and flooded the caliph's field army in its camp. The siege itself then lasted less than two weeks.",
    "mode": "micro",
+   "level": "micro",
+   "cam_engine": [44.36, 33.31, 0.6449],
+   "catatan_format_engine": "data-shot Blok 4 format rencana scaffold (mode/cam.pusat_lonlat/pins objek), bukan format engine; level+cam_engine [lon,lat,deg] di sampingnya adalah cermin format yang engine baca (deg = 60 km pada lintang 33.31). Konversi penuh shot scaffold->engine belum dilakukan; posisi tetap schematic BELUM VERIFIED, kata VO terkunci tidak diubah.",
    "cam": {
     "pusat_lonlat": [
      44.36,
@@ -510,6 +513,10 @@
    "kode": "B4-10",
    "vo_teks_terkunci": "On 10 February 1258, Baghdad surrendered. The caliph came out and gave up his city.",
    "mode": "micro->war",
+   "level": "micro",
+   "cam_engine": [44.36, 33.31, 0.6449],
+   "transisi_keluar": "cut bersih micro->war (shot berikutnya level war)",
+   "catatan_format_engine": "data-shot Blok 4 format rencana scaffold (mode/cam.pusat_lonlat/pins objek), bukan format engine; level+cam_engine [lon,lat,deg] di sampingnya adalah cermin format yang engine baca (deg = 60 km pada lintang 33.31). Konversi penuh shot scaffold->engine belum dilakukan; posisi tetap schematic BELUM VERIFIED, kata VO terkunci tidak diubah.",
    "cam": {
     "pusat_lonlat": [
      44.36,

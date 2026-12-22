@@ -1235,6 +1235,16 @@ sebelum hal-hal itu diperiksa.
   `war_micro_terkunci` template + 24 config, gate `zoom_micro`
   + inset micro=war. Tetap terbuka: war 350, laut Petrion,
   banner/pohon micro, detail fase schematic/[BELUM VERIFIED].
+- **Micro level resmi kelima + zoom cukup 2026-12-22 13:29
+  WIB:** Skipper atas panel micro Baghdad v2: micro zoom 60 km
+  cukup. Level `micro` masuk engine (sungai ambang 8 km —
+  busur Tigris ±45 km tidak lagi gugur ambang region 120 km —
+  landscape/terrarium micro, dispatch renderer war bila spec
+  war, tanpa spec label maks 1; dinyatakan eksplisit di
+  data-shot) + skill map-timeline/story-and-shots/
+  atlas-chronicle-engine + config template/24 blok
+  `level_resmi: micro`. Banner/pohon/gunung micro tetap
+  terbuka, engine menahannya; war 350 tetap kandidat.
 - **Transisi region→tactical TERKUNCI zoom saja
   2026-12-22 13:07 WIB:** klip uji 1 satu variabel Blok 4
   (B4-02 region 2000 → B4-03 tactical 1000; A cut bersih,

@@ -13,7 +13,7 @@ def panel_floor(level, pnl):
     shrinking stops at min_w (440) on ordinary shots. Only war shots may go to
     war_min_w (320) rather than cover troops/contact. A config asking for a
     smaller floor than the locked one does not lower it."""
-    if level == 'war':
+    if level in ('war', 'micro'):   # micro 60 km: panel tidak menutup mekanisme, lantai sama war
         return max(320, min(int(pnl.get('war_min_w', 320)), int(pnl.get('min_w', 440))))
     return max(440, int(pnl.get('min_w', 440)))
 
@@ -194,7 +194,7 @@ def leg_drawn(shot, kind, level):
     # beige terrain with NO wash (war_v18 dens=0) and world shots draw
     # none either -- a wash row there explained a colour that is not on
     # the map (B8-05..10 "Realm colour" purple swatch, review v2 G8).
-    return (level in ('region', 'tactical') and not shot.get('world')
+    return ((level in ('region', 'tactical') or (level == 'micro' and not shot.get('war'))) and not shot.get('world')
             and bool(shot.get('act')))
 
 

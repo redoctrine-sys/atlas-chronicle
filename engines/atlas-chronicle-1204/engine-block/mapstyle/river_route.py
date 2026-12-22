@@ -32,7 +32,10 @@ import os
 # Ambang km busur per level (region terkunci 120 km; tactical/war
 # setara kasar ambang derajat lama, ikut satuan km supaya adil
 # arah mata angin, visual tactical/war belum dikunci terpisah).
-AMBANG_KM = {'region': 120.0, 'tactical': 60.0, 'war': 25.0}
+# Micro level resmi ep2+ (Skipper 2026-12-22 13:29 zoom 60 km cukup):
+# ambang 8 km supaya sungai mekanisme (mis. busur Tigris +-45 km di frame
+# micro Baghdad) tidak gugur jatuh ke ambang region 120 km.
+AMBANG_KM = {'region': 120.0, 'tactical': 60.0, 'war': 25.0, 'micro': 8.0}
 # Nama ganda satu sungai -> satu nama tampil.
 NAMA_SERAGAM = {'Rhin': 'Rhine', 'Rhein': 'Rhine',
                 'Al Furat': 'Euphrates'}
