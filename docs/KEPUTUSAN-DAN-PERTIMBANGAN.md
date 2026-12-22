@@ -1464,3 +1464,11 @@ Skipper atas acuan region inset world: "Untuk lebar dari legend map di region in
 
 - Skipper mengoreksi entri 22:31 di atas: "Lah? Ke bawahnya. Bukan sampingnya". Lebar legend region **tetap 272 px/1080p persis inset** kedua tepi sejajar (304 px samping dibatalkan); yang ditambah **tinggi 100 -> 112 px ke bawah** (x1560..1832, y254..366), baris 27 -> 30 px, supaya logo baris bawah tidak terlalu nempel border bawah. Shield Mongol di bawahnya (atas y372) tidak tertutup.
 - Propagasi renderer `frame_furniture` (`REGION_LEGEND_W=272`, `REGION_LEGEND_TINGGI_ACUAN=112`, `legend_rect(level='region')` tinggi acuan 112), config `region_inset_world_terkunci.legend_lebar_px_1080p=272` + `legend_tinggi_px_1080p=112` 24 blok + episode yaml, gate `region_inset_world` ERROR ep2+ menolak lebar 304/tinggi 100 lama, skill map-timeline/story-and-shots/atlas-chronicle-engine/video-qa, checklist. Acuan region2000-inset-world-legend-tinggi112-20261222.png.
+
+## Judul atas region babak + arc + nama blok — TERKUNCI 2026-12-22 22:41 WIB
+
+Skipper: "di bagian atas region map ada babak, arc dan block name... judul atasnya Act 2. Baghdad: the fall of baghdad... Aturan namanya di lock gitu ya".
+
+- Aturan nama persis `Act {babak}. {Arc}: {Nama blok}`, contoh terkunci Act 2. Baghdad: The Fall of Baghdad. Babak angka Arab; arc benang cerita; nama blok gerakan/peristiwa spesifik; tanpa nomor blok/rentang tahun/judul babak puitis di judul atas (judul babak tetap selingan jeda napas); kapitalisasi data apa adanya, tanpa title-case otomatis.
+- Plakat atas-kiri x88 y36 tinggi64/1080p, lebar teks+padding32, kanan maks x1528 sebelum inset world, AlegreyaSC-Bold 34px menyusut min24px, plakat sama box subtitle/legend/inset, zona judul keep-out label. Scope region ep2+ saja, episode 1 apa adanya; menggantikan aturan lama nama babak tidak tampil di frame biasa khusus judul atas region.
+- Propagasi renderer frame_furniture judul_atas_region/draw_judul_atas_region, config 24 blok + episode yaml, data-shot blok04 judul_atas, gate judul_atas_region ERROR ep2+ + tes positif/negatif, skill map-timeline/story-and-shots/atlas-chronicle-engine/video-qa, checklist. Acuan region2000-judul-atas-act2-baghdad-20261222.png.

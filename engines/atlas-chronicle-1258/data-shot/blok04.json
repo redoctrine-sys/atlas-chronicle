@@ -1,6 +1,13 @@
 {
  "_status": "MASUK REPO 2026-12-22 sesudah vonis Skipper 'Shot plan oke' 13:04 WIB — data-shot Blok 4 dari shot plan yang divonis; BUKAN siap render: scaffold/dataset belum lengkap (warna Abbasid/Armenia belum ada, Georgia tanpa polygon, posisi schematic BELUM VERIFIED, timing panel null karena VO belum diproduksi, still belum ada, war 350 TERKUNCI generatif style micro 20:32). Kata VO terkunci v1.0 tidak diubah.",
  "blok": "Blok 4 — Baghdad I: kepung, menyerah, jarah (1258)",
+ "judul_atas": {
+  "babak": 2,
+  "arc": "Baghdad",
+  "blok": "The Fall of Baghdad",
+  "teks": "Act 2. Baghdad: The Fall of Baghdad",
+  "aturan": "TERKUNCI Skipper 2026-12-22 22:41 format Act {babak}. {arc}: {blok} di atas region map"
+ },
  "sumber": {
   "shot_plan": "~/workspace/your_files/shot-plan-blok4-baghdad-20261222.md",
   "naskah": "naskah terkunci v1.0 2026-12-21 (kata VO apa adanya)",

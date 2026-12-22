@@ -86,7 +86,10 @@ def config_blok(n, style_extra=None):
                           border_pattern='plakat-subtitle-radius8-garis-ganda-sepia'),
                       label_sea_presisi_terkunci=dict(
                           on=True,
-                          model='presisi-footprint-di-air-river-anchor-tengah-busur')),
+                          model='presisi-footprint-di-air-river-anchor-tengah-busur'),
+                      judul_atas_region_terkunci=dict(
+                          on=True, model='act-arc-blok-plakat-atas-kiri',
+                          format_nama='Act {babak}. {arc}: {blok}')),
                **(style_extra or {})},
         rail=dict(title='1251-1264', subtitle='', names=[]),
         legend=dict(max_rows=3),
@@ -384,6 +387,34 @@ def main():
         [pembuka()])
     cek('POSITIF region inset world legend 272x112 border plakat subtitle = tanpa ERROR',
         rc == 0 and not gates(t), 'rc=%s %s' % (rc, gates(t)))
+    # 0a1h. judul atas region babak+arc+nama blok (Skipper 22:41)
+    rc, t, out = run_preflight(
+        [shot_pembuka()], [pembuka()],
+        style_extra=dict(judul_atas_region_terkunci=dict(
+            on=True, model='tanpa-judul', format_nama='Babak II — Baghdad')))
+    cek('config judul atas region format lama = ERROR judul_atas_region',
+        rc == 2 and 'judul_atas_region' in gates(t), 'rc=%s %s' % (rc, gates(t)))
+    rc, t, out = run_preflight(
+        [shot_pembuka(judul_atas=dict(babak=2, arc='Baghdad',
+                                      blok='The Fall of Baghdad',
+                                      teks='Babak II. Baghdad — The Fall of Baghdad (1258)'))],
+        [pembuka()])
+    cek('deklarasi judul atas bukan format terkunci = ERROR judul_atas_region',
+        rc == 2 and 'judul_atas_region' in gates(t), 'rc=%s %s' % (rc, gates(t)))
+    rc, t, out = run_preflight(
+        [shot_pembuka(judul_atas=dict(babak=2, arc='Baghdad',
+                                      blok='The Fall of Baghdad',
+                                      teks='Act 2. Baghdad: The Fall of Baghdad'))],
+        [pembuka()])
+    cek('POSITIF judul atas Act 2. Baghdad: The Fall of Baghdad = tanpa ERROR',
+        rc == 0 and not gates(t), 'rc=%s %s' % (rc, gates(t)))
+    from mapstyle.frame_furniture import (judul_atas_region as _jar,
+        JUDUL_ATAS_REGION_FORMAT as _jaf)
+    cek('renderer format judul atas region terkunci',
+        _jaf == 'Act {babak}. {arc}: {blok}'
+        and _jar(2, 'Baghdad', 'The Fall of Baghdad')
+        == 'Act 2. Baghdad: The Fall of Baghdad',
+        'format=%s teks=%s' % (_jaf, _jar(2, 'Baghdad', 'The Fall of Baghdad')))
     from mapstyle.frame_furniture import (INSET_PARENT as _ip, INSET_BORDER as _ib,
                                          REGION_LEGEND_W as _rlw,
                                          REGION_LEGEND_TINGGI_ACUAN as _rlt,

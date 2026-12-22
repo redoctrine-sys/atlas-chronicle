@@ -16,7 +16,9 @@ garis dalam inset 4 px radius 6 alpha 140, gradasi krem, bayangan
 lembut); inset SAMA plakat subtitle juga (Skipper 22:24 inset
 region=world, border sama legend/subtitle; bukan polos tajam lagi);
 region inset parent=world, legend region di bawahnya;
-timeline bar TIDAK ADA (dihapus Skipper 21:19). Subtitle A font 24
+timeline bar TIDAK ADA (dihapus Skipper 21:19). Judul atas region
+TERKUNCI Skipper 22:41: "Act {babak}. {Arc}: {Nama blok}" di plakat
+atas-kiri (contoh Act 2. Baghdad: The Fall of Baghdad). Subtitle A font 24
 (21:35) dasar y=1029 (dinaikkan 3 px Skipper 22:02). World B parchment olive TANPA legend
 (21:33 "B. Tapi tanpa legend", 21:34 "Oke"); legend level lain tetap.
 Geometri di sini acuan 1920x1080; skala proporsional untuk resolusi lain.
@@ -181,4 +183,70 @@ def draw_inset_panel(img, rect, map_img, skala=1.0):
         [0, 0, mw - 1, mh - 1], radius=round(5 * skala), fill=255)
     img.paste(m, (inner[0], inner[1]), mask)
     draw_inset_border(img, rect, skala)
+    return rect
+
+
+# Judul atas region TERKUNCI (Skipper 2026-12-22 22:41): di bagian atas
+# region map ada babak, arc, dan nama blok. Aturan nama persis:
+# "Act {nomor babak}. {Arc}: {Nama blok}" — contoh terkunci
+# "Act 2. Baghdad: The Fall of Baghdad". Nomor babak angka Arab,
+# Arc = benang/keluarga cerita blok itu, Nama blok = gerakan/peristiwa
+# spesifik blok itu; tanpa nomor blok, tanpa rentang tahun, tanpa
+# judul babak puitis di judul atas ini (judul babak tetap di selingan
+# jeda napas). Kapitalisasi nama tampil apa adanya dari data, jangan
+# title-case otomatis (nama orang/tempat bisa rusak).
+JUDUL_ATAS_REGION_MODEL = "act-arc-blok-plakat-atas-kiri"
+JUDUL_ATAS_REGION_FORMAT = "Act {babak}. {arc}: {blok}"
+JUDUL_ATAS_REGION_X = 88
+JUDUL_ATAS_REGION_Y = 36
+JUDUL_ATAS_REGION_TINGGI = 64
+JUDUL_ATAS_REGION_FONT_PX = 34
+JUDUL_ATAS_REGION_FONT_MIN_PX = 24
+JUDUL_ATAS_REGION_PADDING_X = 32
+JUDUL_ATAS_REGION_KANAN_MAKS = 1528  # 32px sebelum inset x1560
+
+def judul_atas_region(babak, arc, blok):
+    """Teks judul atas region menurut aturan nama terkunci 22:41."""
+    if not isinstance(babak, int) or isinstance(babak, bool) or babak < 1:
+        raise ValueError("babak judul atas wajib bilangan bulat >= 1")
+    arc = str(arc).strip()
+    blok = str(blok).strip()
+    if not arc or not blok or "\n" in arc or "\n" in blok:
+        raise ValueError("arc dan nama blok judul atas wajib satu baris terisi")
+    return JUDUL_ATAS_REGION_FORMAT.format(babak=babak, arc=arc, blok=blok)
+
+def draw_judul_atas_region(img, babak, arc, blok, skala=1.0):
+    """Plakat judul atas region: bahasa plakat subtitle/legend/inset,
+    atas-kiri x88 y36 tinggi64/1080p, lebar mengikuti teks + padding
+    32px tiap sisi, font AlegreyaSC-Bold 34px (menyusut hanya sampai
+    24px bila nama panjang; lebih panjang dari itu = data harus
+    dipendekkan, bukan font dikecilkan lagi). Tepi kanan tidak boleh
+    masuk zona inset (maks x1528/1080p)."""
+    import os
+    from PIL import ImageDraw, ImageFont
+    teks = judul_atas_region(babak, arc, blok)
+    font_path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                             "fonts", "AlegreyaSC-Bold.ttf")
+    d = ImageDraw.Draw(img)
+    maks_lebar = (JUDUL_ATAS_REGION_KANAN_MAKS - JUDUL_ATAS_REGION_X
+                  - 2 * JUDUL_ATAS_REGION_PADDING_X) * skala
+    ukuran = JUDUL_ATAS_REGION_FONT_PX
+    while ukuran > JUDUL_ATAS_REGION_FONT_MIN_PX:
+        font = ImageFont.truetype(font_path, round(ukuran * skala))
+        if d.textlength(teks, font=font) <= maks_lebar:
+            break
+        ukuran -= 1
+    font = ImageFont.truetype(font_path, round(ukuran * skala))
+    lebar_teks = d.textlength(teks, font=font)
+    if lebar_teks > maks_lebar:
+        raise ValueError("judul atas region terlalu panjang: %r" % teks)
+    x0 = round(JUDUL_ATAS_REGION_X * skala)
+    y0 = round(JUDUL_ATAS_REGION_Y * skala)
+    x1 = round(x0 + lebar_teks + 2 * JUDUL_ATAS_REGION_PADDING_X * skala)
+    y1 = round(y0 + JUDUL_ATAS_REGION_TINGGI * skala)
+    rect = (x0, y0, x1, y1)
+    draw_subtitle_style_panel(img, rect, skala)
+    d = ImageDraw.Draw(img)
+    d.text(((x0 + x1) / 2, (y0 + y1) / 2 + 1 * skala), teks,
+           font=font, fill=(58, 40, 24), anchor="mm")
     return rect

@@ -200,3 +200,15 @@ Skipper atas acuan font river/sea presisi: "Revert untuk river. Untuk sea simpan
 - Laut tetap presisi: footprint teks+ombak wajib di air bila mask ada, jarak pantai dimaksimalkan, anchor data-shot digeser secukupnya, area aman, bebas tabrakan.
 - Renderer `tempat_label_sungai` dihapus, `draw_label_sungai` lama dipulihkan; `tempat_label_laut`/`LABEL_SEA_PRESISI` dipertahankan. Config `style.label_sea_presisi_terkunci` model `presisi-footprint-di-air-river-anchor-tengah-busur` 24 blok + episode yaml; gate `label_sea_presisi` ERROR ep2+ menolak deklarasi river presisi maupun sea tidak presisi.
 - Acuan visual: `~/workspace/your_files/region2000-river-revert-sea-presisi-20261222.png` (label river piksel lama utuh, PERSIAN GULF di air). Episode 1 apa adanya.
+
+## Judul atas region: babak + arc + nama blok — TERKUNCI 2026-12-22 22:41 WIB
+
+Skipper: "di bagian atas region map ada babak, arc dan block name. Jadi misal babak 2 arc baghdad block diserang. Jadi judul atasnya Act 2. Baghdad: the fall of baghdad. Misalnya gitu. Aturan namanya di lock gitu ya".
+
+- **Aturan nama persis: `Act {babak}. {Arc}: {Nama blok}`.** Contoh terkunci: **Act 2. Baghdad: The Fall of Baghdad**.
+- Babak = nomor babak **angka Arab** (bukan Romawi naskah). Arc = benang/keluarga cerita blok itu. Nama blok = gerakan/peristiwa spesifik blok itu.
+- Di judul atas **tanpa nomor blok, tanpa rentang tahun, tanpa judul babak puitis**; judul babak + quote tetap milik selingan jeda napas. Kapitalisasi nama tampil apa adanya dari data — jangan title-case otomatis (nama orang/tempat bisa rusak).
+- Posisi/bentuk: plakat atas-kiri region map x88 y36 tinggi 64 px/1080p, lebar mengikuti teks + padding 32 px tiap sisi, tepi kanan maks x1528 (sebelum inset world x1560), font AlegreyaSC-Bold 34 px/1080p menyusut hanya sampai 24 px; nama lebih panjang dipendekkan di data, bukan font dikecilkan lagi. Plakat sama bahasa box subtitle/legend/inset (perkamen radius 8, garis ganda sepia, gradasi krem, bayangan lembut). Zona judul adalah keep-out label kota/negara/sungai.
+- Scope vonis ini **region map ep2+ saja**; world/tactical/war/micro/still tidak diubah tanpa vonis Skipper. Episode 1 apa adanya. Ini menggantikan aturan lama "nama babak tidak tampil di frame peta biasa" khusus judul atas region.
+- Renderer `mapstyle/frame_furniture.py` `judul_atas_region()`/`draw_judul_atas_region()`; config `style.judul_atas_region_terkunci` model `act-arc-blok-plakat-atas-kiri` format `Act {babak}. {arc}: {blok}` di 24 blok + episode yaml; deklarasi data-shot `judul_atas {babak, arc, blok, teks}` dengan teks persis format; gate `judul_atas_region` ERROR ep2+.
+- Acuan visual: `~/workspace/your_files/region2000-judul-atas-act2-baghdad-20261222.png` (inset world + legend 272×112 utuh, Edessa tidak tertutup).

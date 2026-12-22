@@ -314,6 +314,31 @@ def run_block(assets, n, deny, over, plan):
             add('blok%02d' % n, 'region_inset_world', 'error',
                 'style.region_inset_world_terkunci %r: wajib region-inset-world-border-plakat-subtitle parent world border plakat subtitle legend_lebar_px_1080p=272 legend_tinggi_px_1080p=112 (TERKUNCI Skipper 2026-12-22 22:24 inset region=world, 22:34 koreksi legend region ke bawah bukan sampingnya: lebar tetap 272 tinggi 100->112 supaya logo bawah tidak nempel border)' % (_ri,))
 
+    # judul atas region babak+arc+nama blok (Skipper 22:41).
+    if EPISODE[0] >= 2:
+        _ja = cfg.get('style', {}).get('judul_atas_region_terkunci') or {}
+        if not (_ja.get('on') is True
+                and _ja.get('model') == 'act-arc-blok-plakat-atas-kiri'
+                and _ja.get('format_nama') == 'Act {babak}. {arc}: {blok}'):
+            add('blok%02d' % n, 'judul_atas_region', 'error',
+                'style.judul_atas_region_terkunci %r: wajib act-arc-blok-plakat-atas-kiri format Act {babak}. {arc}: {blok} (TERKUNCI Skipper 2026-12-22 22:41 babak+arc+block name di atas region map, contoh Act 2. Baghdad: The Fall of Baghdad)' % (_ja,))
+        _dek_ja = ds.get('judul_atas')
+        if _dek_ja is not None:
+            _teks_wajib = None
+            if isinstance(_dek_ja, dict):
+                try:
+                    _teks_wajib = 'Act %d. %s: %s' % (
+                        int(_dek_ja.get('babak')),
+                        str(_dek_ja.get('arc') or '').strip(),
+                        str(_dek_ja.get('blok') or '').strip())
+                except Exception:
+                    _teks_wajib = None
+            if (not _teks_wajib or not str(_dek_ja.get('arc') or '').strip()
+                    or not str(_dek_ja.get('blok') or '').strip()
+                    or _dek_ja.get('teks') != _teks_wajib):
+                add('blok%02d' % n, 'judul_atas_region', 'error',
+                    'judul_atas %r: wajib {babak, arc, blok, teks} teks persis Act {babak}. {arc}: {blok} (TERKUNCI Skipper 2026-12-22 22:41)' % (_dek_ja,))
+
     for _si, s in enumerate(ds['shots']):
         k = s['kode']
         txt = textof.get(k, '')
@@ -393,6 +418,22 @@ def run_block(assets, n, deny, over, plan):
             if _dek_ri and _dek_ri != 'world':
                 add(k, 'region_inset_world', 'error',
                     'region_inset %r: wajib world (TERKUNCI Skipper 2026-12-22 22:24)' % (_dek_ri,))
+            _dek_judul = s.get('judul_atas') or (r_ or {}).get('judul_atas')
+            if _dek_judul is not None:
+                _tw = None
+                if isinstance(_dek_judul, dict):
+                    try:
+                        _tw = 'Act %d. %s: %s' % (
+                            int(_dek_judul.get('babak')),
+                            str(_dek_judul.get('arc') or '').strip(),
+                            str(_dek_judul.get('blok') or '').strip())
+                    except Exception:
+                        _tw = None
+                if (not _tw or not str(_dek_judul.get('arc') or '').strip()
+                        or not str(_dek_judul.get('blok') or '').strip()
+                        or _dek_judul.get('teks') != _tw):
+                    add(k, 'judul_atas_region', 'error',
+                        'judul_atas %r: wajib teks persis Act {babak}. {arc}: {blok} (TERKUNCI Skipper 2026-12-22 22:41)' % (_dek_judul,))
             _dek_rp = s.get('region_style') or (r_ or {}).get('region_style')
             if _dek_rp and _dek_rp != 'A-parchment-penuh-wash-hard-H3':
                 add(k, 'region_parchment', 'error',
