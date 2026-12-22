@@ -801,8 +801,8 @@
    "quote": null,
    "judul_babak": "BABAK II — 1258–1259 · THE BILL ARRIVES (judul babak berjalan; vonis tampilan Skipper)",
    "alasan_tanpa_quote": "Quote batas JN4 belum terverifikasi; Sa'di JANGAN TAMPILKAN sampai terjemahan/edisi terverifikasi dibuka (naskah terkunci v1.0). Hanya quote Juwayni yang terverifikasi, dan itu di JN3, bukan batas ini.",
-   "jeda_napas_dtk": null,
-   "catatan_jeda": "Durasi hening usulan +/-3-5 dtk menunggu vonis Skipper (skill atlas-chronicle-engine)"
+   "jeda_napas_dtk": 3,
+   "catatan_jeda": "TERKUNCI 3 dtk: Skipper memilih A klip uji 2 JN4 2026-12-22 13:28 WIB (B 5 dtk ditolak); takaran visual tanpa VO/BGM, konfirmasi saat VO/BGM ada"
   }
  ],
  "belum_bisa_diisi_dari_dataset": [
@@ -811,7 +811,7 @@
   "Posisi pasukan Hulagu, posisi blok ring, lokasi tanggul/kamp B4-09, asal persis kontingen: schematic/[BELUM VERIFIED], titik belum ada",
   "panel_start_dtk/panel_kata_kunci_dtk/kontak_selesai_dtk: VO belum diproduksi",
   "snapshot_year config blok04 masih null (template); mask koreksi recolor Baghdad Feb 1258 belum dibuat",
-  "teks_selingan pembuka blok + jeda_napas_dtk final: menunggu shot_plan/VO + vonis Skipper",
+  "teks_selingan pembuka blok: menunggu shot_plan/VO (jeda_napas_dtk JN4 terkunci 3 dtk 2026-12-22)",
   "Banner/pohon di micro: interpretasi terbuka, belum diizinkan (skill map-timeline)"
  ]
 }

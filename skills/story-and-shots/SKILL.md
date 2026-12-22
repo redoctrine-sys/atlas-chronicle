@@ -483,7 +483,7 @@ skema engine episode itu, isinya tidak boleh hilang):
 | `inset_keymap` | Ep2+ wajib shot war/tactical (aturan Skipper 2026-12-21 15:20 WIB): deklarasi inset keymap region kecil di pojok (pojok + area zoom yang ditandai kotak/titik) agar penonton tahu lokasi; world/region tidak wajib; kosong di war/tactical = warn preflight `inset_keymap` (rumah aturan: map-timeline §"Inset keymap region di war/tactical") |
 | `tahun_chip` | Tahun yang tampil di layar/rail shot itu ([TAHUN: …], tidak dibaca VO) |
 | `teks_selingan` + `quote` + `sumber_quote` + `judul_babak` | Wajib ep2+ untuk selingan fullscreen pembuka blok (jeda napas antar-babak/antar-blok, termasuk blok pertama tiap babak): `teks_selingan` = penanda singkat ringkasan+transisi (ringkasan penuhnya baris naskah yang diucapkan VO di batas blok/babak, koreksi Skipper 14:42 WIB; tidak wajib teks layar penuh); `judul_babak` = judul babak yang tampil di selingan itu; `quote` = quote terverifikasi yang tampil, `sumber_quote` = sumber/atribusinya (wajib bila quote ada; alias lama `teks_selingan_sumber` tetap diterima gate). Tanpa quote layak: `quote` kosong + alasan tercatat di shot plan. Quote+judul babak inilah pembeda selingan jeda napas dari fullscreen/still lain (Skipper 2026-12-21 14:41 WIB; aturan jeda napas di §Aturan still episode 2+) |
-| `jeda_napas_dtk` | Ep2+ di baris pembuka blok: durasi hening singkat sesudah baris ringkasan VO jeda napas (urutan usulan Kowalski, belum dikunci); kosong/nol = peringatan preflight (aturan di §Aturan still episode 2+) |
+| `jeda_napas_dtk` | Ep2+ di baris pembuka blok: durasi hening jeda napas, **terkunci 3 dtk** (Skipper memilih A klip uji 2 JN4 2026-12-22 13:28 WIB; takaran visual tanpa VO/BGM, konfirmasi saat VO/BGM ada; urutan pass B belum divonis); kosong/nol = peringatan preflight, menyimpang dari 3 dtk tanpa `alasan_jeda_napas` = ERROR ep2+ (aturan di §Aturan still episode 2+) |
 | `year_dec` | Wajib bila shot flashback/flash-forward atau tahun petanya menyimpang dari snapshot blok: tahun desimal peta shot itu sendiri, tanpa mengarang presisi (titik tengah range bila range); gate `snapshot_pin` |
 
 Field pohon/gate ep2+ di atas **ditegakkan preflight** (ERROR ep2+,
@@ -692,10 +692,13 @@ ulang still episode 1.
     memang dirancang begitu. **Urutan usulan Kowalski, belum dikunci
     Skipper:** ringkasan VO → hening singkat dengan quote+judul babak
     tampil → blok berikutnya (alternatif hening dulu baru ringkasan;
-    vonis Skipper di tes Baghdad). **Durasi usulan Kowalski, bukan
-    aturan Skipper:** total jeda napas ±3–5 dtk di batas blok, di luar
-    durasi shot narasi — menunggu vonis mata/telinga Skipper di
-    contact sheet/render tes Baghdad sebelum dianggap pas.
+    vonis Skipper di tes Baghdad).     **Durasi TERKUNCI 2026-12-22:** hening jeda napas **3 dtk**
+    di batas blok, di luar durasi shot narasi (Skipper 13:28 WIB
+    memilih varian A klip uji 2 JN4 Blok 4→5; B hening 5 dtk
+    ditolak). Klip uji tanpa VO/BGM: ini vonis takaran visual,
+    dikonfirmasi lagi saat VO/BGM ada; urutan pass B (hening dulu
+    vs ringkasan dulu) belum divonis. Penyimpangan dari 3 dtk
+    wajib `alasan_jeda_napas` tertulis.
   - **Field + gate.** Di baris pembuka blok: `teks_selingan`, `quote`,
     `sumber_quote` (alias lama `teks_selingan_sumber` diterima),
     `judul_babak`, dan `jeda_napas_dtk` (durasi heningnya). Preflight

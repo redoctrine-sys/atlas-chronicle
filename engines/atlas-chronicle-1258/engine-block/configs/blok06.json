@@ -77,6 +77,11 @@
    "transisi_war_micro": "cut-bersih",
    "inset_micro": "war pojok kanan atas",
    "vonis": "Skipper setuju rekomendasi A Case 5 2026-12-22 12:41 WIB (micro 60, grid ke organik, cut bersih); war 350 tetap kandidat, laut Petrion dan banner/pohon micro tetap terbuka"
+  },
+  "jeda_napas_terkunci": {
+   "on": true,
+   "hening_dtk": 3,
+   "vonis": "Skipper 2026-12-22 13:28 WIB memilih A klip uji 2 JN4: hening 3 dtk (B 5 dtk ditolak); takaran visual tanpa VO/BGM, dikonfirmasi lagi saat VO/BGM ada; urutan pass B belum divonis"
   }
  },
  "rail": {

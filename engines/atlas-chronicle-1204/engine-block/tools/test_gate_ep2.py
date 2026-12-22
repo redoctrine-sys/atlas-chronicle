@@ -37,7 +37,7 @@ def pembuka(kode='B1-01', teks='Baghdad falls.', **kw):
     kw.setdefault('quote', 'We came from the east.')
     kw.setdefault('sumber_quote', 'sumber terverifikasi (fixture)')
     kw.setdefault('judul_babak', 'BABAK I — 1251-1257')
-    kw.setdefault('jeda_napas_dtk', 4.0)
+    kw.setdefault('jeda_napas_dtk', 3.0)
     return baris(kode, teks, **kw)
 
 
@@ -145,6 +145,19 @@ def main():
     cek('tanpa jeda_napas_dtk = warn jeda_napas, exit 0',
         rc == 0 and 'jeda_napas' in gates(t, 'warn') and not gates(t),
         'rc=%s %s' % (rc, gates(t, 'warn')))
+
+    # 0a2a. hening jeda napas terkunci 3 dtk (Skipper memilih A klip
+    # uji 2 JN4 2026-12-22): menyimpang tanpa alasan = ERROR jeda_napas
+    r = pembuka(jeda_napas_dtk=5.0)
+    rc, t, out = run_preflight([shot_pembuka()], [r])
+    cek('jeda_napas_dtk 5 tanpa alasan = ERROR jeda_napas',
+        rc == 2 and 'jeda_napas' in gates(t),
+        'rc=%s %s' % (rc, gates(t)))
+    r = pembuka(jeda_napas_dtk=5.0,
+                alasan_jeda_napas='batas babak besar (fixture)')
+    rc, t, out = run_preflight([shot_pembuka()], [r])
+    cek('POSITIF jeda_napas_dtk 5 beralasan tercatat = tanpa ERROR',
+        rc == 0 and not gates(t), 'rc=%s %s' % (rc, gates(t)))
 
     # 0a2b. pembeda jeda napas (Skipper 14:41): tanpa quote/judul_babak = warn
     r = pembuka(); del r['quote'], r['judul_babak']

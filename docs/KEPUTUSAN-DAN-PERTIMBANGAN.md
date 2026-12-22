@@ -235,16 +235,19 @@ Klasifikasikan setiap temuan sebelum memutuskan; kelas menentukan tindakan.
   selanjutnya. Jadi ada hening begitu". Selingan fullscreen batas
   blok = jeda napas: `teks_selingan` diarahkan summary blok
   sebelumnya + transisi ke blok berikutnya, VO hening sejenak, BGM
-  boleh mereda. Durasi ±3–5 dtk adalah usulan Kowalski menunggu
-  vonis mata/telinga Skipper, bukan aturan Skipper. Field
+  boleh mereda. Durasi TERKUNCI 2026-12-22: hening 3 dtk
+  (Skipper 13:28 WIB memilih A klip uji 2 JN4 Blok 4→5, B 5 dtk
+  ditolak; klip tanpa VO/BGM = vonis takaran visual, dikonfirmasi
+  lagi saat VO/BGM ada; urutan pass B belum divonis; menyimpang
+  wajib `alasan_jeda_napas`). Field
   `jeda_napas_dtk`; preflight ep2+ memperingatkan batas blok tanpa
   jeda napas. Bukan kartu babak tersendiri. Ep1 apa adanya.
   Koreksi Skipper 14:42 WIB: "Ringkasan blok atau babak ini nanti
   di script dan boice overnya loh" — ringkasan ditulis di naskah
   dan diucapkan VO sebagai baris tersendiri di batas blok/babak,
   bukan hanya teks selingan; teks layar tetap quote+judul babak.
-  Urutan ringkasan VO → hening singkat usulan Kowalski, belum
-  dikunci Skipper. Rinci
+  Urutan ringkasan VO → hening 3 dtk adalah urutan klip uji 2
+  pass A yang divonis durasinya; urutan pass B belum divonis. Rinci
   satu rumah: story-and-shots §"Aturan still episode 2+".
 - Pembeda selingan jeda napas (aturan baru Skipper 2026-12-21
   14:41 WIB, ep2+): "Beda full screen antar babak, antar blok

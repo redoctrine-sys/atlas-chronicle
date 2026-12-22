@@ -43,7 +43,7 @@ still enum, teks_selingan pembuka blok), label periode anakronis di teks shot
 ERROR, subtitle cue >2 baris ERROR. Celah ditutup 2026-12-21 (review Code):
 exception gate ep2+ = ERROR (ep1 warn tercatat), blok tanpa config ERROR,
 plan kosong ERROR, offset_global_dtk hilang ERROR, selingan pembuka blok
-wajib (shot pertama tiap blok still.jenis=selingan + teks_selingan summary+transisi jeda napas, jeda_napas_dtk kosong = warn; pembeda
+wajib (shot pertama tiap blok still.jenis=selingan + teks_selingan summary+transisi jeda napas, jeda_napas_dtk kosong = warn, terkunci 3 dtk Skipper memilih A klip uji 2 JN4 2026-12-22 menyimpang tanpa alasan_jeda_napas = ERROR; pembeda
 jeda napas Skipper 2026-12-21 14:41: quote+judul_babak tampil di selingan antar-babak/antar-blok, tanpa quote/judul_babak = warn
 jeda_napas, quote segala bentuk kutip wajib sumber_quote/teks_selingan_sumber), jeda still >45 dtk warn /
 >90 dtk wajib alasan_jeda_still; hibrida still/keymap: >90 dtk tanpa peta
@@ -659,7 +659,13 @@ def main():
                 jn = r.get('jeda_napas_dtk')
                 if not isinstance(jn, (int, float)) or jn <= 0:
                     allf.append(dict(block=bn, shot=k, gate='jeda_napas', severity='warn',
-                                     msg='batas blok %d tanpa jeda napas (jeda_napas_dtk kosong/nol): selingan pembuka wajib jeda napas ep2+: baris ringkasan VO di naskah + hening singkat' % bn))
+                                     msg='batas blok %d tanpa jeda napas (jeda_napas_dtk kosong/nol): selingan pembuka wajib jeda napas ep2+: baris ringkasan VO di naskah + hening terkunci 3 dtk' % bn))
+                elif abs(float(jn) - 3.0) > 0.05 and not (r.get('alasan_jeda_napas') or '').strip():
+                    # hening jeda napas TERKUNCI 3 dtk (Skipper memilih A
+                    # klip uji 2 JN4 2026-12-22 13:28 WIB, B 5 dtk ditolak;
+                    # takaran visual tanpa VO/BGM, konfirmasi saat VO/BGM ada)
+                    sadd('jeda_napas',
+                         'jeda_napas_dtk %s menyimpang dari kunci 3 dtk tanpa alasan_jeda_napas tertulis (Skipper memilih A klip uji 2 JN4 2026-12-22)' % jn)
                 # pembeda jeda napas (Skipper 2026-12-21 14:41): quote + judul babak
                 _quote = (r.get('quote') or '').strip()
                 _sumber = r.get('sumber_quote') or r.get('teks_selingan_sumber')
