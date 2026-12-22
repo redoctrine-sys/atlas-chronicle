@@ -88,8 +88,10 @@ def config_blok(n, style_extra=None):
                           on=True,
                           model='presisi-footprint-di-air-river-anchor-tengah-busur'),
                       judul_atas_region_terkunci=dict(
-                          on=True, model='act-arc-blok-tahun-divider-acanthus-atas-garis-bawah-center',
-                          format_nama='Act {babak}. {arc}: {blok} ({tahun})'),
+                          on=True, model='act-arc-blok-tahun-divider-acanthus-atas-garis-bawah-center-skala90-bawah-border',
+                          format_nama='Act {babak}. {arc}: {blok} ({tahun})',
+                          format_prolog_epilog='Prologue: {blok} ({tahun}) / Epilogue: {blok} ({tahun})',
+                          skala=0.9, y_1080p=62),
                       font_legend_inset_terkunci=dict(
                           on=True, model='alegreya-sama-subtitle-size-disesuaikan',
                           font_family='Alegreya'),
@@ -98,8 +100,9 @@ def config_blok(n, style_extra=None):
                           acuan=['war', 'micro'],
                           level_digrade=['world', 'region', 'tactical']),
                       sea_region_terkunci=dict(
-                          on=True, model='sea-region-warna-sungai-war',
-                          warna_sea_region=[212, 197, 164]),
+                          on=True, model='sea-kebiruan-pale-blue-grey-region-tactical',
+                          warna_sea_region=[172, 196, 201],
+                          level=['region', 'tactical']),
                       castle_micro_terkunci=dict(
                           on=True, model='denah-datar-tampak-atas-footprint-dinding-menara-persegi-gerbang-blok-atap-jalan', zoom_micro_km=10),
                       lima_level_terkunci=dict(
@@ -433,6 +436,20 @@ def main():
     cek('POSITIF judul atas Act 2. Baghdad: The Fall of Baghdad (1258) = tanpa ERROR',
         rc == 0 and not gates(t), 'rc=%s %s' % (rc, gates(t)))
     rc, t, out = run_preflight(
+        [shot_pembuka()], [pembuka()],
+        style_extra=dict(judul_atas_region_terkunci=dict(
+            on=True, model='act-arc-blok-tahun-divider-acanthus-atas-garis-bawah-center',
+            format_nama='Act {babak}. {arc}: {blok} ({tahun})')))
+    cek('config judul model skala lama y8 = ERROR judul_atas_region',
+        rc == 2 and 'judul_atas_region' in gates(t), 'rc=%s %s' % (rc, gates(t)))
+    rc, t, out = run_preflight(
+        [shot_pembuka(judul_atas=dict(jenis='Prologue',
+                                      blok='The World Before', tahun=1251,
+                                      teks='Prologue: The World Before (1251)'))],
+        [pembuka()])
+    cek('POSITIF judul atas Prologue: {blok} ({tahun}) = tanpa ERROR',
+        rc == 0 and not gates(t), 'rc=%s %s' % (rc, gates(t)))
+    rc, t, out = run_preflight(
         [shot_pembuka(legend_font='Alegreya Sans')], [pembuka()])
     cek('deklarasi legend_font Sans = ERROR font_legend_inset',
         rc == 2 and 'font_legend_inset' in gates(t), 'rc=%s %s' % (rc, gates(t)))
@@ -482,12 +499,13 @@ def main():
     rc, t, out = run_preflight([shot_pembuka()], [pembuka()],
         style_extra=dict(sea_region_terkunci=dict(
             on=True, model='sea-region-warna-sungai-war',
-            warna_sea_region=[240, 220, 178])))
-    cek('config warna sea menyimpang = ERROR sea_region',
+            warna_sea_region=[212, 197, 164], level=['region'])))
+    cek('config sea model sungai-war lama 23:24 = ERROR sea_region',
         rc == 2 and 'sea_region' in gates(t), 'rc=%s %s' % (rc, gates(t)))
     rc, t, out = run_preflight(
-        [shot_pembuka(sea_region_style='krem-terang-lama')], [pembuka()])
-    cek('deklarasi sea_region_style lama = ERROR sea_region',
+        [shot_pembuka(sea_region_style='sea-region-warna-sungai-war',
+                      sea_tactical_style='krem-terang-lama')], [pembuka()])
+    cek('deklarasi sea_region_style/sea_tactical_style lama = ERROR sea_region',
         rc == 2 and 'sea_region' in gates(t), 'rc=%s %s' % (rc, gates(t)))
     rc, t, out = run_preflight([shot_pembuka()], [pembuka()],
         style_extra=dict(castle_micro_terkunci=dict(
@@ -506,22 +524,32 @@ def main():
     _mask = _Im2.new('L', (8, 8), 255)
     _hasil = _rsr(_sea, _mask).getpixel((4, 4))
     _luar = _rsr(_sea, _Im2.new('L', (8, 8), 0)).getpixel((4, 4))
-    cek('renderer sea region = warna sungai war, luar mask utuh',
-        _srm == 'sea-region-warna-sungai-war' and _srw == (212, 197, 164)
+    cek('renderer sea kebiruan region+tactical B>R, luar mask utuh',
+        _srm == 'sea-kebiruan-pale-blue-grey-region-tactical'
+        and _srw == (172, 196, 201) and _srw[2] > _srw[0]
         and all(abs(_hasil[c] - _srw[c]) <= 2 for c in range(3))
         and _luar == (246, 224, 182),
         'model=%s warna=%s hasil=%s luar=%s' % (_srm, _srw, _hasil, _luar))
     from mapstyle.frame_furniture import (judul_atas_region as _jar,
+        judul_atas_prolog_epilog as _jpe,
         JUDUL_ATAS_REGION_FORMAT as _jaf, JUDUL_ATAS_REGION_MODEL as _jam,
-        JUDUL_ATAS_REGION_POSISI as _jap, furniture_font as _ff,
+        JUDUL_ATAS_REGION_POSISI as _jap, JUDUL_ATAS_REGION_SKALA as _jsk,
+        JUDUL_ATAS_REGION_Y as _jy, JUDUL_ATAS_REGION_TINGGI as _jtg,
+        JUDUL_ATAS_REGION_FONT_PX as _jfp,
+        JUDUL_ATAS_REGION_PADDING_X as _jpx, furniture_font as _ff,
         LEGEND_TITLE_FONT_PX as _lt, LEGEND_LABEL_FONT_PX as _ll,
         INSET_TAB_FONT_PX as _it)
-    cek('renderer format judul atas region + font legend/inset Alegreya terkunci',
+    cek('renderer format judul atas skala90 bawah border + prolog/epilog + font legend/inset Alegreya terkunci',
         _jaf == 'Act {babak}. {arc}: {blok} ({tahun})'
-        and _jam == 'act-arc-blok-tahun-divider-acanthus-atas-garis-bawah-center'
-        and _jap == 'center-atas'
+        and _jam == 'act-arc-blok-tahun-divider-acanthus-atas-garis-bawah-center-skala90-bawah-border'
+        and _jap == 'center-atas-bawah-border'
+        and (_jsk, _jy, _jtg, _jfp, _jpx) == (0.9, 62, 92, 31, 81)
         and _jar(2, 'Baghdad', 'The Fall of Baghdad', 1258)
         == 'Act 2. Baghdad: The Fall of Baghdad (1258)'
+        and _jpe('Prologue', 'The World Before', 1251)
+        == 'Prologue: The World Before (1251)'
+        and _jpe('Epilogue', 'After the Fall', 1264)
+        == 'Epilogue: After the Fall (1264)'
         and (_lt, _ll, _it) == (19, 18, 15)
         and _ff(_lt, weight='Bold').getname()[0] == 'Alegreya'
         and _ff(_ll, weight='Medium').getname()[0] == 'Alegreya',

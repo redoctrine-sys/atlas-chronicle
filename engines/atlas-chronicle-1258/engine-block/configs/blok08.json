@@ -245,17 +245,23 @@
   },
   "judul_atas_region_terkunci": {
    "on": true,
-   "model": "act-arc-blok-tahun-divider-acanthus-atas-garis-bawah-center",
+   "model": "act-arc-blok-tahun-divider-acanthus-atas-garis-bawah-center-skala90-bawah-border",
    "format_nama": "Act {babak}. {arc}: {blok} ({tahun})",
    "aturan_nama": "babak = nomor babak angka Arab; arc = benang/keluarga cerita blok itu; blok = nama gerakan/peristiwa spesifik blok itu; tahun = tahun peristiwa blok itu dari data, tanggal ditulis jujur (contoh Baghdad 1258); tanpa nomor blok, tanpa rentang tahun, tanpa judul babak puitis di judul atas (judul babak tetap di selingan jeda napas); kapitalisasi nama tampil apa adanya dari data, jangan title-case otomatis; contoh Act 2. Baghdad: The Fall of Baghdad (1258)",
-   "posisi": "CENTER atas region map, pusat x960/1080p y8 tinggi102px, lebar mengikuti teks + padding90px tiap sisi, tepi kanan maks x1528 sebelum inset world; zona judul keep-out label peta",
-   "font": "AlegreyaSC-Bold 34px/1080p, menyusut hanya sampai 24px bila nama panjang; lebih panjang = nama dipendekkan di data",
+   "posisi": "CENTER atas, pusat x960/1080p y62 tinggi92px skala 0,90 di bawah tepi dalam border floral atas (~y56 terukur) agar ornamen+teks+garis utuh di dalam area peta tidak bertumbukan border, lebar mengikuti teks + padding81px tiap sisi, tepi kanan maks x1528 sebelum inset; zona judul keep-out label peta (label digeser ke bawah garis judul)",
+   "font": "AlegreyaSC-Bold 31px/1080p (34 x skala 0,90), menyusut hanya sampai 22px bila nama panjang; lebih panjang = nama dipendekkan di data",
    "border": "divider acanthus referensi Skipper 23:02: ornamen simetris sepia-emas di atas teks seperti semula, bagian bawah hanya garis lurus divider (tanpa ornamen/cermin bawah), tanpa border samping/panel persegi; aset ornamen sekali generate original (mapstyle/assets/divider-acanthus-sepia.png, bukan salinan gambar referensi), teks+posisi rakit code",
    "scope": "semua level map ep2+ (region dikunci, tactical apply semua Skipper 23:09; world/war/micro paket furniture sama)",
    "renderer": "mapstyle/frame_furniture.py judul_atas_region()/draw_judul_atas_region()/draw_divider_title_panel()",
    "deklarasi_data_shot": "judul_atas {babak, arc, blok, tahun, teks} dengan teks persis format; gate judul_atas_region ERROR ep2+",
-   "acuan_visual": "~/workspace/your_files/border-judul-divider-atas-garis-bawah-20261222.png",
-   "vonis": "Skipper 2026-12-22 22:41 judul atas dikunci; 22:49 tambah tahun; 22:51 border ornamental center; 23:02 border diganti divider acanthus referensi atas-bawah (Pakai ini saja), opsi pita/scroll sudut sebelumnya tidak dipakai"
+   "acuan_visual": "~/workspace/your_files/contact-sheet-judul-skala90-sea-kebiruan-20261222.png",
+   "vonis": "Skipper 2026-12-22 22:41 judul atas dikunci; 22:49 tambah tahun; 22:51 border ornamental center; 23:02 border diganti divider acanthus referensi atas-bawah (Pakai ini saja), opsi pita/scroll sudut sebelumnya tidak dipakai; 23:06 bawah hanya garis atas seperti semula; 23:29-23:30 scale lebih kecil 10% dan letakkan judul mengikuti border agar tidak bertumbukan dengan border peta (skala 0,90, y62 di bawah border floral), prolog/epilog Prologue: {blok} ({tahun}) / Epilogue: {blok} ({tahun})",
+   "format_prolog_epilog": "Prologue: {blok} ({tahun}) / Epilogue: {blok} ({tahun})",
+   "skala": 0.9,
+   "y_1080p": 62,
+   "tinggi_px_1080p": 92,
+   "font_px_1080p": 31,
+   "padding_x_px_1080p": 81
   },
   "font_legend_inset_terkunci": {
    "on": true,
@@ -272,7 +278,7 @@
    "on": true,
    "model": "lima-level-terkunci-region-final-tactical-apply-region",
    "vonis": "Skipper 2026-12-22 23:09 'Setelah ini kunci region map. Tactical map apply ini semua juga. Setelah itu update semua repo berkaitan dengan world map terkunci, region map terkunci, tactical map terkunci, war map, dan micro map'",
-   "paket_furniture": "satu bahasa furniture semua level: border sobekan plat buku A fill luar putih, judul atas divider acanthus ornamen atas+garis bawah saja center Act {babak}. {arc}: {blok} ({tahun}) AlegreyaSC-Bold34, subtitle A plakat perkamen Alegreya24 dasar y1029 box faktor1.30, inset parent asli 272x154 kanan atas border plakat subtitle, legend B ringkas 272 di bawah inset gap20 border plakat subtitle font Alegreya tanpa entri Shield, tanpa timeline bar",
+   "paket_furniture": "satu bahasa furniture semua level: border sobekan plat buku A fill luar putih, judul atas divider acanthus ornamen atas+garis bawah saja center Act {babak}. {arc}: {blok} ({tahun}) skala 0,90 AlegreyaSC-Bold31 y62 di bawah border floral, subtitle A plakat perkamen Alegreya24 dasar y1029 box faktor1.30, inset parent asli 272x154 kanan atas border plakat subtitle, legend B ringkas 272 di bawah inset gap20 border plakat subtitle font Alegreya tanpa entri Shield, tanpa timeline bar",
    "world": "B parchment olive tanpa legend/inset; judul+subtitle+border paket terkunci; acuan world-terkunci-final-20261222.png",
    "region": "2000 A parchment penuh wash HARD H3, inset WORLD, legend 272x112, shield polos terverifikasi ukuran lama 50x61, river revert anchor tengah, sea presisi, kota penting tanpa ring; acuan region2000-terkunci-final-20261222.png",
    "tactical": "1000 APPLY SEMUA paket region: parchment A wash H3, border sobekan, judul divider center, inset REGION, legend di bawah inset tanpa Shield, font furniture Alegreya, subtitle A24 y1029, shield polos terverifikasi, kota penting tanpa ring; banner/camp/event kecil tetap hanya tactical+war, kota penuh; acuan tactical1000-apply-region-terkunci-20261222.png",
@@ -323,17 +329,22 @@
   },
   "sea_region_terkunci": {
    "on": true,
-   "model": "sea-region-warna-sungai-war",
+   "model": "sea-kebiruan-pale-blue-grey-region-tactical",
    "warna_sea_region": [
-    212,
-    197,
-    164
+    172,
+    196,
+    201
    ],
-   "acuan": "median ribbon sungai Tigris war350 terkunci regrading (band x765-815 y120-380)",
-   "coloring": "sea di region (Mediterania, Persian Gulf, strip Dead Sea) disamakan warnanya dengan sungai di war map (212,197,164) abu-tan pucat, menggantikan krem terang lama ~(240,220,178); recolor diskalakan rasio luminansi supaya tekstur/kontur sea tetap; label sea biru, garis pantai/kontur gelap, wash pink pesisir, furniture/border/subtitle/legend/inset tidak berubah; inset world tidak diubah (perintah hanya sea region); mask dari pemanggil: produksi land mask asli, frame contoh polygon pantai+terang",
-   "renderer": "mapstyle/sea_region.py recolor_sea_region()",
-   "acuan_visual": "~/workspace/your_files/contact-sheet-sea-region-sungai-war-20261222.png",
-   "vonis": "Skipper 2026-12-22 23:24 WIB 'Bagian sea di region samakan warnanya dengan sungai di war map' membalas contact sheet lima level regrading; hanya dimensi warna sea region berubah, kunci lain tetap"
+   "acuan": "target kebiruan pucat sekeluarga parchment (172,196,201) pale blue-grey, B>R; menggantikan warna sungai war (212,197,164) 23:24",
+   "coloring": "sea kebiruan di region DAN tactical (Mediterania, Persian Gulf, strip Dead Sea bila tampak) = (172,196,201) pale blue-grey, menggantikan abu-tan sungai war (212,197,164) 23:24 dan krem terang lama ~(240,220,178); recolor diskalakan rasio luminansi supaya tekstur/kontur sea tetap, label sea biru (PERSIAN GULF) tetap terbaca; label sea, garis pantai/kontur gelap, wash pink pesisir, furniture/border/subtitle/legend tidak berubah; inset parent ikut kebiruan bila sea tampak (inset world di region, inset region di tactical); frame contoh tactical Baghdad map utama daratan semua sea tidak tampak, sea-nya di inset region; mask dari pemanggil: produksi land mask asli, frame contoh polygon pantai+terang",
+   "renderer": "mapstyle/sea_region.py recolor_sea_kebiruan()",
+   "acuan_visual": "~/workspace/your_files/contact-sheet-judul-skala90-sea-kebiruan-20261222.png",
+   "vonis": "Skipper 2026-12-22 23:26 WIB 'Di tactical juga. Kunci.' + 23:29-23:30 WIB 'Sea kebiruan.' menggantikan 23:24 sea region = warna sungai war; hanya dimensi warna sea region+tactical berubah, kunci lain tetap",
+   "level": [
+    "region",
+    "tactical"
+   ],
+   "inset_ikut_kebiruan": true
   },
   "castle_micro_terkunci": {
    "on": true,

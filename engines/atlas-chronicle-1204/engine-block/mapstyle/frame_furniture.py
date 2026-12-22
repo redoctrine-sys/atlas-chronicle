@@ -17,12 +17,16 @@ lembut); inset SAMA plakat subtitle juga (Skipper 22:24 inset
 region=world, border sama legend/subtitle; bukan polos tajam lagi);
 region inset parent=world, legend region di bawahnya;
 timeline bar TIDAK ADA (dihapus Skipper 21:19). Judul atas region
-TERKUNCI Skipper 22:41, diubah 22:49-22:53 (tiga perubahan):
-"Act {babak}. {Arc}: {Nama blok} ({tahun})" di CENTER atas dengan
-border ornamental gaya referensi Skipper (garis ganda sepia, scroll
-acanthus empat sudut, ornamen tengah atas-bawah; contoh Act 2.
-Baghdad: The Fall of Baghdad (1258) — tahun dari data, tanggal
-ditulis jujur). Font legend + inset SAMA dengan font subtitle
+TERKUNCI Skipper 22:41, diubah 22:49-22:53 (tiga perubahan),
+lalu 23:29-23:30 skala lebih kecil 10% dan diletakkan mengikuti
+border supaya tidak bertumbukan dengan border floral peta:
+"Act {babak}. {Arc}: {Nama blok} ({tahun})" di CENTER atas,
+skala 0,90 menyeluruh (font 31, tinggi 92, padding 81/1080p),
+y0=62 di bawah tepi dalam border floral atas (~y56 terukur),
+ornamen+teks+garis utuh di dalam area peta; prolog/epilog
+"Prologue: {blok} ({tahun})" / "Epilogue: {blok} ({tahun})".
+Contoh Act 2. Baghdad: The Fall of Baghdad (1258) — tahun dari
+data, tanggal ditulis jujur. Font legend + inset SAMA dengan font subtitle
 (Alegreya), ukuran disesuaikan: legend judul Bold 19, label Medium
 18, tab inset Bold 15, subtitle Regular 24 (22:53). Subtitle A font 24
 (21:35) dasar y=1029 (dinaikkan 3 px Skipper 22:02). World B parchment olive TANPA legend
@@ -222,6 +226,18 @@ def draw_inset_panel(img, rect, map_img, skala=1.0):
 # Bagian atas seperti itu": ornamen simetris sepia-emas di ATAS teks
 # persis seperti semula, BAWAH hanya garis lurus divider (ornamen/
 # cermin bawah dihapus), tanpa border samping/panel persegi.
+# Lalu 23:29-23:30 dua perintah: judul scale lebih kecil 10% dan
+# letakkan judul mengikuti border agar tidak bertumbukan dengan
+# border peta. Di frame region2000-sea-sungai-war ornamen judul
+# lama (y8) bertumbukan border floral atas; tepi dalam border
+# floral atas terukur ~y56/1080p (garis dalam di bawah pita
+# floral y~15-55), jadi judul skala 0,90 menyeluruh digeser ke
+# y0=62 (6 px di bawah tepi dalam border): ornamen y62..105,
+# pusat teks y~126, garis bawah y~148, rect 62..154 — utuh di
+# dalam area peta, tidak menyentuh border. Center tetap x960,
+# tepi kanan maks x1528 (32 px sebelum inset x1560). Zona judul
+# keep-out label peta: label kota/sungai di rect judul digeser
+# ke bawah garis (produksi), bukan ditimpa judul.
 # Aset ornamen digenerate sekali (original, bukan salinan gambar
 # referensi) di assets/divider-acanthus-sepia.png; teks + posisi
 # dirakit code supaya berulang persis tiap blok.
@@ -232,16 +248,26 @@ def draw_inset_panel(img, rect, map_img, skala=1.0):
 # 1258). Nomor babak angka Arab, Arc = benang/keluarga cerita blok,
 # Nama blok = gerakan/peristiwa spesifik; tanpa nomor blok, tanpa
 # rentang tahun, tanpa judul babak puitis. Kapitalisasi apa adanya.
-JUDUL_ATAS_REGION_MODEL = "act-arc-blok-tahun-divider-acanthus-atas-garis-bawah-center"
+# Prolog/epilog tanpa Act/arc: "Prologue: {Nama blok} ({tahun})" /
+# "Epilogue: {Nama blok} ({tahun})" (dicatat 23:29-23:30).
+JUDUL_ATAS_REGION_MODEL = "act-arc-blok-tahun-divider-acanthus-atas-garis-bawah-center-skala90-bawah-border"
 JUDUL_ATAS_REGION_FORMAT = "Act {babak}. {arc}: {blok} ({tahun})"
-JUDUL_ATAS_REGION_Y = 8
-JUDUL_ATAS_REGION_TINGGI = 102
-JUDUL_ATAS_REGION_FONT_PX = 34
-JUDUL_ATAS_REGION_FONT_MIN_PX = 24
-JUDUL_ATAS_REGION_PADDING_X = 90  # divider lebih lebar dari teks
+JUDUL_ATAS_PROLOG_FORMAT = "Prologue: {blok} ({tahun})"
+JUDUL_ATAS_EPILOG_FORMAT = "Epilogue: {blok} ({tahun})"
+JUDUL_ATAS_REGION_SKALA = 0.90        # 10% lebih kecil (Skipper 23:29)
+JUDUL_BORDER_ATAS_TEPI_DALAM_Y = 56   # tepi dalam border floral atas, terukur frame region2000
+JUDUL_ATAS_REGION_Y = 62              # di bawah tepi dalam border (bukan y8 lama yang bertumbukan)
+JUDUL_ATAS_REGION_TINGGI = 92         # 102 * 0,90
+JUDUL_ATAS_REGION_FONT_PX = 31        # 34 * 0,90
+JUDUL_ATAS_REGION_FONT_MIN_PX = 22    # 24 * 0,90
+JUDUL_ATAS_REGION_PADDING_X = 81      # 90 * 0,90, divider lebih lebar dari teks
 JUDUL_ATAS_REGION_KANAN_MAKS = 1528  # 32px sebelum inset x1560
+JUDUL_ORNAMEN_TINGGI = 43             # 48 * 0,90
+JUDUL_PUSAT_TEKS_DY = 63              # 70 * 0,90 dari tepi atas rect
+JUDUL_TEKS_DY = 63.9                  # 71 * 0,90
+JUDUL_GARIS_DY = 86.4                 # 96 * 0,90
 JUDUL_ATAS_REGION_BORDER = "divider-acanthus-atas-garis-bawah-referensi"
-JUDUL_ATAS_REGION_POSISI = "center-atas"
+JUDUL_ATAS_REGION_POSISI = "center-atas-bawah-border"
 
 def judul_atas_region(babak, arc, blok, tahun):
     """Teks judul atas region: Act {babak}. {arc}: {blok} ({tahun})."""
@@ -255,6 +281,20 @@ def judul_atas_region(babak, arc, blok, tahun):
         raise ValueError("arc dan nama blok judul atas wajib satu baris terisi")
     return JUDUL_ATAS_REGION_FORMAT.format(
         babak=babak, arc=arc, blok=blok, tahun=tahun)
+
+def judul_atas_prolog_epilog(jenis, blok, tahun):
+    """Teks judul atas prolog/epilog: Prologue/Epilogue: {blok} ({tahun}),
+    tanpa Act dan tanpa arc."""
+    if jenis not in ("Prologue", "Epilogue"):
+        raise ValueError("jenis judul atas wajib Prologue atau Epilogue")
+    if not isinstance(tahun, int) or isinstance(tahun, bool) or tahun < 1:
+        raise ValueError("tahun judul atas wajib bilangan bulat >= 1")
+    blok = str(blok).strip()
+    if not blok or "\n" in blok:
+        raise ValueError("nama blok judul atas wajib satu baris terisi")
+    fmt = (JUDUL_ATAS_PROLOG_FORMAT if jenis == "Prologue"
+           else JUDUL_ATAS_EPILOG_FORMAT)
+    return fmt.format(blok=blok, tahun=tahun)
 
 def _daun(d, cx, cy, panjang, lebar, sudut_deg, ink):
     import math
@@ -334,33 +374,33 @@ def draw_divider_title_panel(img, rect, skala=1.0):
     from PIL import Image, ImageDraw, ImageFilter
     x0, y0, x1, y1 = rect
     lebar = x1 - x0
-    # pusat teks tetap 70px/1080p dari tepi atas rect (posisi lama),
-    # bukan tengah rect baru yang lebih pendek
-    pusat_teks_y = y0 + 70 * skala
+    # pusat teks 63px/1080p dari tepi atas rect (70 * skala judul
+    # 0,90, Skipper 23:29), bukan tengah rect
+    pusat_teks_y = y0 + JUDUL_PUSAT_TEKS_DY * skala
     halo = Image.new("RGBA", img.size, (0, 0, 0, 0))
     hd = ImageDraw.Draw(halo)
-    hh = 46 * skala
+    hh = 41.4 * skala  # 46 * 0,90
     hd.rounded_rectangle(
-        [x0 + 60 * skala, pusat_teks_y - hh / 2,
-         x1 - 60 * skala, pusat_teks_y + hh / 2],
+        [x0 + 54 * skala, pusat_teks_y - hh / 2,
+         x1 - 54 * skala, pusat_teks_y + hh / 2],
         radius=hh / 2, fill=(246, 236, 210, 95))
-    halo = halo.filter(ImageFilter.GaussianBlur(10 * skala))
+    halo = halo.filter(ImageFilter.GaussianBlur(9 * skala))
     base = img.convert("RGBA")
     base.alpha_composite(halo)
     aset = Image.open(os.path.join(
         os.path.dirname(os.path.abspath(__file__)), "assets",
         "divider-acanthus-sepia.png")).convert("RGBA")
-    # tinggi ornamen atas tetap 48px/1080p seperti versi atas-bawah
-    tinggi_orn = round(48 * skala)
+    # tinggi ornamen atas 43px/1080p (48 * skala judul 0,90)
+    tinggi_orn = round(JUDUL_ORNAMEN_TINGGI * skala)
     orn = aset.resize((round(lebar), tinggi_orn), Image.LANCZOS)
     base.alpha_composite(orn, (round(x0), round(y0)))
-    # bawah: hanya garis lurus divider di posisi garis lama
-    # (y0+96px/1080p), rentang x mengikuti garis pada aset
+    # bawah: hanya garis lurus divider di y0+86,4px/1080p
+    # (96 * skala judul 0,90), rentang x mengikuti garis pada aset
     bd = ImageDraw.Draw(base)
-    garis_y = y0 + 96 * skala
+    garis_y = y0 + JUDUL_GARIS_DY * skala
     bd.line([(x0 + lebar * 11 / 1200, garis_y),
              (x0 + lebar * 1188 / 1200, garis_y)],
-            fill=(96, 71, 43, 255), width=max(1, round(2 * skala)))
+            fill=(96, 71, 43, 255), width=max(1, round(1.8 * skala)))
     img.paste(base.convert(img.mode) if img.mode in ("RGB", "RGBA")
               else base.convert("RGB"), (0, 0))
     return rect
@@ -368,17 +408,17 @@ def draw_divider_title_panel(img, rect, skala=1.0):
 # nama lama dipertahankan sebagai alias
 draw_ornamental_title_panel = draw_divider_title_panel
 
-def draw_judul_atas_region(img, babak, arc, blok, tahun, skala=1.0):
-    """Judul atas region CENTER atas: border divider acanthus
-    referensi Skipper 23:02 diubah 23:06 (ornamen atas seperti
-    semula, bawah hanya garis), y8 tinggi102/1080p,
-    lebar teks + padding90 tiap sisi, font AlegreyaSC-Bold 34px
-    menyusut min24.
-    Tepi kanan tidak masuk zona inset (maks x1528/1080p); zona judul
-    adalah keep-out label peta di produksi."""
+def draw_judul_atas_teks(img, teks, skala=1.0):
+    """Judul atas CENTER skala 0,90 di bawah border floral
+    (Skipper 23:29-23:30): border divider acanthus referensi
+    23:02 diubah 23:06 (ornamen atas seperti semula, bawah hanya
+    garis), y62 tinggi92/1080p di bawah tepi dalam border atas
+    (~y56), lebar teks + padding81 tiap sisi, font
+    AlegreyaSC-Bold 31px menyusut min22. Center x960, tepi kanan
+    tidak masuk zona inset (maks x1528/1080p); zona judul adalah
+    keep-out label peta di produksi."""
     import os
     from PIL import ImageDraw, ImageFont
-    teks = judul_atas_region(babak, arc, blok, tahun)
     font_path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                              "fonts", "AlegreyaSC-Bold.ttf")
     d = ImageDraw.Draw(img)
@@ -403,9 +443,21 @@ def draw_judul_atas_region(img, babak, arc, blok, tahun, skala=1.0):
     rect = (x0, y0, x1, y1)
     draw_divider_title_panel(img, rect, skala)
     d = ImageDraw.Draw(img)
-    d.text(((x0 + x1) / 2, y0 + 71 * skala), teks,
+    d.text(((x0 + x1) / 2, y0 + JUDUL_TEKS_DY * skala), teks,
            font=font, fill=(58, 40, 24), anchor="mm")
     return rect
+
+def draw_judul_atas_region(img, babak, arc, blok, tahun, skala=1.0):
+    """Judul atas Act {babak}. {arc}: {blok} ({tahun}), skala 0,90
+    di bawah border (Skipper 23:29-23:30)."""
+    return draw_judul_atas_teks(
+        img, judul_atas_region(babak, arc, blok, tahun), skala)
+
+def draw_judul_atas_prolog_epilog(img, jenis, blok, tahun, skala=1.0):
+    """Judul atas Prologue/Epilogue: {blok} ({tahun}), skala 0,90
+    di bawah border."""
+    return draw_judul_atas_teks(
+        img, judul_atas_prolog_epilog(jenis, blok, tahun), skala)
 
 
 # Lima level terkunci (Skipper 2026-12-22 23:09): region dikunci,

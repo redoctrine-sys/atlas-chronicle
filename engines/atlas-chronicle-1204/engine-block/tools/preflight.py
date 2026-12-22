@@ -42,10 +42,10 @@ Gate:
   world_parchment ERROR ep2+: world B parchment olive TANPA legend TERKUNCI (Skipper 2026-12-22 21:33 'B. Tapi tanpa legend', 21:34 'Oke'); daratan olive-sage, laut krem hangat, wash watercolor muted; config style.world_parchment_terkunci wajib B-parchment-olive-tanpa-legend, deklarasi world_style/legend world menyimpang = ERROR; region/tactical tidak diubah
   shield_river_floral ERROR ep2+: shield negara terverifikasi/polos + river curve + border legend+inset plakat sama seperti box subtitle radius8 garis ganda sepia (inset region=world 22:24) tanpa floral + kota penting tanpa ring TERKUNCI (Skipper 2026-12-22 21:52, floral dibatalkan 22:07); charge hanya terverifikasi entitas+tanggal sumber tercatat, ragu=polos, salib bukan default, sabit bukan Muslim generik, legend tanpa entri Shield, river Chaikin bukan poligon tajam, ring kota penting dihapus; config style.shield_river_floral_terkunci wajib model itu + border_pattern plakat-subtitle-radius8-garis-ganda-sepia + inset_border_pattern plakat-subtitle-radius8-garis-ganda-sepia, deklarasi shield_style/river_style/legend_shield/event_ring/legend_border/inset_border menyimpang = ERROR
   label_sea_presisi ERROR ep2+: letak font SEA PRESISI (Skipper 2026-12-22 22:12; river DIBATALKAN 22:24 "Revert untuk river. Untuk sea simpan" -- label sungai kembali anchor tengah busur lama); laut footprint teks+ombak wajib di air bila mask darat ada dan jauh dari pantai, anchor/sumbu data-shot digeser secukupnya, seluruh footprint di area aman border; ukuran font tidak berubah; config style.label_sea_presisi_terkunci wajib model presisi-footprint-di-air-river-anchor-tengah-busur, deklarasi river_label_style selain anchor-tengah-busur / sea_label_style selain presisi-footprint-di-air = ERROR
-  judul_atas_region ERROR ep2+: judul atas region TERKUNCI (Skipper 2026-12-22 22:41, diubah 22:49 tambah tahun + 23:02 border divider acanthus referensi atas seperti semula bawah hanya garis di CENTER atas); format Act {babak}. {arc}: {blok} ({tahun}), tahun dari data tanggal jujur, border divider acanthus simetris sepia-emas di atas seperti semula + bawah hanya garis lurus tanpa border samping/panel persegi, aset sekali generate rakit code; config style.judul_atas_region_terkunci wajib model act-arc-blok-tahun-divider-acanthus-atas-garis-bawah-center, deklarasi judul_atas tanpa tahun/teks menyimpang = ERROR
+  judul_atas_region ERROR ep2+: judul atas region TERKUNCI (Skipper 2026-12-22 22:41, diubah 22:49 tambah tahun + 23:02 border divider acanthus referensi atas seperti semula bawah hanya garis di CENTER atas, diubah 23:29-23:30 scale lebih kecil 10% dan diletakkan mengikuti border agar tidak bertumbukan dengan border peta); format Act {babak}. {arc}: {blok} ({tahun}), prolog/epilog Prologue: {blok} ({tahun}) / Epilogue: {blok} ({tahun}), tahun dari data tanggal jujur, skala 0,90 menyeluruh font31 tinggi92 padding81/1080p y62 di bawah tepi dalam border floral atas (~y56) center x960 tepi kanan maks x1528, border divider acanthus simetris sepia-emas di atas seperti semula + bawah hanya garis lurus tanpa border samping/panel persegi, aset sekali generate rakit code, zona judul keep-out label; config style.judul_atas_region_terkunci wajib model act-arc-blok-tahun-divider-acanthus-atas-garis-bawah-center-skala90-bawah-border skala 0.9 y_1080p 62, deklarasi judul_atas tanpa tahun/teks menyimpang/model skala lama y8 = ERROR
   lima_level ERROR ep2+: lima level TERKUNCI (Skipper 2026-12-22 23:09 kunci region, tactical apply semua paket region, update world/region/tactical/war/micro); config style.lima_level_terkunci wajib model lima-level-terkunci-region-final-tactical-apply-region zoom region2000 tactical1000 war350 micro10 inset parent region=world tactical=region war=tactical micro=war; micro20 denah bukan terkunci
   regrading_war_micro ERROR ep2+: regrading warna map acuan war+micro TERKUNCI (Skipper 2026-12-22 23:19 "Regrading warna mapnya. Acuannya adalah war map dan micro map"); world/region/tactical digrade ke tan-sepia hangat war350/micro10 (B turun kuat, G sedang, saturasi+kontras lembut, hue wash pembeda dipertahankan dalam keluarga sepia, sungai/teal biru-dominan dilindungi sebagian, plakat furniture dilindungi, luar plat putih tetap), war/micro acuan TIDAK digrade ulang, isi inset parent ikut digrade (inset tactical di war juga); config style.regrading_war_micro_terkunci wajib model regrading-acuan-war-micro-tan-sepia acuan [war, micro] level_digrade [world, region, tactical], deklarasi map_grade_style menyimpang/model lama tanpa regrading = ERROR; hanya dimensi warna map, kunci lain tetap
-  sea_region ERROR ep2+: warna sea region = warna sungai war TERKUNCI (Skipper 2026-12-22 23:24 "Bagian sea di region samakan warnanya dengan sungai di war map"); sea region (Mediterania/Persian Gulf/Dead Sea) = (212,197,164) median ribbon sungai Tigris war350, bukan krem terang lama; label sea/garis pantai/wash pink/furniture/inset world tidak berubah; config style.sea_region_terkunci wajib model sea-region-warna-sungai-war warna_sea_region [212,197,164], deklarasi sea_region_style menyimpang/warna menyimpang = ERROR; hanya dimensi warna sea region, kunci lain tetap
+  sea_region ERROR ep2+: sea KEBIRUAN region+tactical TERKUNCI (Skipper 2026-12-22 23:26 "Di tactical juga. Kunci." + 23:29-23:30 "Sea kebiruan.", menggantikan 23:24 sea region = warna sungai war (212,197,164)); sea region+tactical (Mediterania/Persian Gulf/Dead Sea bila tampak) = (172,196,201) pale blue-grey sekeluarga parchment B>R, label sea biru tetap terbaca, tekstur sea dipertahankan skala luminansi; inset parent ikut kebiruan bila sea tampak (inset world di region, inset region di tactical); label sea/garis pantai/wash pink/furniture tidak berubah; config style.sea_region_terkunci wajib model sea-kebiruan-pale-blue-grey-region-tactical warna_sea_region [172,196,201] level [region, tactical], deklarasi sea_region_style/sea_style/sea_tactical_style menyimpang/model sungai-war lama = ERROR; hanya dimensi warna sea, kunci lain tetap
   castle_micro ERROR ep2+: castle/building micro = DENAH datar tampak atas TERKUNCI bentuk (Skipper 2026-12-22 23:33 'Micro denah castle', meneruskan 20:38 building seperti denah); footprint dinding keliling+menara persegi+gerbang+blok atap/footprint bangunan+jalan+jembatan datar, BUKAN kastel piktorial 3D/menara berdiri; berlaku di zoom micro berapa pun, kunci zoom micro tetap 10 km (frame contoh denah 20 km bukan vonis zoom); config style.castle_micro_terkunci wajib model denah-datar-tampak-atas-footprint-dinding-menara-persegi-gerbang-blok-atap-jalan zoom_micro_km 10, deklarasi castle_style/building_style micro menyimpang/piktorial = ERROR
   font_legend_inset ERROR ep2+: font legend + inset SAMA Alegreya seperti subtitle, size disesuaikan (Skipper 2026-12-22 22:53); subtitle Regular 24, legend judul Bold 19 label Medium 18, tab inset Bold 15; config style.font_legend_inset_terkunci wajib model alegreya-sama-subtitle-size-disesuaikan, deklarasi legend_font/inset_font bukan Alegreya = ERROR
   camp_region     ERROR ep2+: camp/event kecil di region dilarang, hanya tactical/war (cincin event kota penting tetap): banner/shield pasukan di region dilarang, hanya tactical/war (Skipper 21:55)
@@ -325,27 +325,38 @@ def run_block(assets, n, deny, over, plan):
     if EPISODE[0] >= 2:
         _ja = cfg.get('style', {}).get('judul_atas_region_terkunci') or {}
         if not (_ja.get('on') is True
-                and _ja.get('model') == 'act-arc-blok-tahun-divider-acanthus-atas-garis-bawah-center'
-                and _ja.get('format_nama') == 'Act {babak}. {arc}: {blok} ({tahun})'):
+                and _ja.get('model') == 'act-arc-blok-tahun-divider-acanthus-atas-garis-bawah-center-skala90-bawah-border'
+                and _ja.get('format_nama') == 'Act {babak}. {arc}: {blok} ({tahun})'
+                and _ja.get('format_prolog_epilog') == 'Prologue: {blok} ({tahun}) / Epilogue: {blok} ({tahun})'
+                and _ja.get('skala') == 0.9
+                and _ja.get('y_1080p') == 62):
             add('blok%02d' % n, 'judul_atas_region', 'error',
-                'style.judul_atas_region_terkunci %r: wajib act-arc-blok-tahun-divider-acanthus-atas-garis-bawah-center format Act {babak}. {arc}: {blok} ({tahun}) (TERKUNCI Skipper 2026-12-22 22:41, diubah 22:49 tambah tahun + 23:02 border divider acanthus referensi center atas, diubah 23:06 bawah hanya garis atas seperti semula, contoh Act 2. Baghdad: The Fall of Baghdad (1258))' % (_ja,))
+                'style.judul_atas_region_terkunci %r: wajib act-arc-blok-tahun-divider-acanthus-atas-garis-bawah-center-skala90-bawah-border format Act {babak}. {arc}: {blok} ({tahun}) prolog/epilog Prologue: {blok} ({tahun}) / Epilogue: {blok} ({tahun}) skala 0.9 y_1080p 62 (TERKUNCI Skipper 2026-12-22 22:41, diubah 22:49 tambah tahun + 23:02 border divider acanthus referensi center atas, diubah 23:06 bawah hanya garis atas seperti semula, diubah 23:29-23:30 scale lebih kecil 10%% di bawah border floral agar tidak bertumbukan, contoh Act 2. Baghdad: The Fall of Baghdad (1258); model skala lama y8 ditolak)' % (_ja,))
         _dek_ja = ds.get('judul_atas')
         if _dek_ja is not None:
             _teks_wajib = None
             if isinstance(_dek_ja, dict):
                 try:
-                    _teks_wajib = 'Act %d. %s: %s (%d)' % (
-                        int(_dek_ja.get('babak')),
-                        str(_dek_ja.get('arc') or '').strip(),
-                        str(_dek_ja.get('blok') or '').strip(),
-                        int(_dek_ja.get('tahun')))
+                    if _dek_ja.get('jenis') in ('Prologue', 'Epilogue'):
+                        _teks_wajib = '%s: %s (%d)' % (
+                            _dek_ja.get('jenis'),
+                            str(_dek_ja.get('blok') or '').strip(),
+                            int(_dek_ja.get('tahun')))
+                    else:
+                        _teks_wajib = 'Act %d. %s: %s (%d)' % (
+                            int(_dek_ja.get('babak')),
+                            str(_dek_ja.get('arc') or '').strip(),
+                            str(_dek_ja.get('blok') or '').strip(),
+                            int(_dek_ja.get('tahun')))
                 except Exception:
                     _teks_wajib = None
-            if (not _teks_wajib or not str(_dek_ja.get('arc') or '').strip()
+            if (not _teks_wajib
+                    or (_dek_ja.get('jenis') not in ('Prologue', 'Epilogue')
+                        and not str(_dek_ja.get('arc') or '').strip())
                     or not str(_dek_ja.get('blok') or '').strip()
                     or _dek_ja.get('teks') != _teks_wajib):
                 add('blok%02d' % n, 'judul_atas_region', 'error',
-                    'judul_atas %r: wajib {babak, arc, blok, tahun, teks} teks persis Act {babak}. {arc}: {blok} ({tahun}) (TERKUNCI Skipper 2026-12-22 22:41, tahun 22:49)' % (_dek_ja,))
+                    'judul_atas %r: wajib {babak, arc, blok, tahun, teks} teks persis Act {babak}. {arc}: {blok} ({tahun}) atau {jenis: Prologue|Epilogue, blok, tahun, teks} teks persis Prologue: {blok} ({tahun}) / Epilogue: {blok} ({tahun}) (TERKUNCI Skipper 2026-12-22 22:41, tahun 22:49, prolog/epilog dicatat 23:29-23:30)' % (_dek_ja,))
         # lima level terkunci, tactical apply region (23:09)
         _ll = cfg.get('style', {}).get('lima_level_terkunci') or {}
         if not (_ll.get('on') is True
@@ -362,13 +373,15 @@ def run_block(assets, n, deny, over, plan):
                 and _rg.get('level_digrade') == ['world', 'region', 'tactical']):
             add('blok%02d' % n, 'regrading_war_micro', 'error',
                 'style.regrading_war_micro_terkunci %r: wajib regrading-acuan-war-micro-tan-sepia acuan [war, micro] level_digrade [world, region, tactical] (TERKUNCI Skipper 2026-12-22 23:19 regrading warna map acuan war map dan micro map; war/micro tidak digrade ulang, model lama tanpa regrading ditolak)' % (_rg,))
-        # sea region = warna sungai war (Skipper 23:24)
+        # sea kebiruan region+tactical (Skipper 23:26 + 23:29-23:30,
+        # menggantikan sea = warna sungai war 23:24)
         _sr = cfg.get('style', {}).get('sea_region_terkunci') or {}
         if not (_sr.get('on') is True
-                and _sr.get('model') == 'sea-region-warna-sungai-war'
-                and list(_sr.get('warna_sea_region') or []) == [212, 197, 164]):
+                and _sr.get('model') == 'sea-kebiruan-pale-blue-grey-region-tactical'
+                and list(_sr.get('warna_sea_region') or []) == [172, 196, 201]
+                and _sr.get('level') == ['region', 'tactical']):
             add('blok%02d' % n, 'sea_region', 'error',
-                'style.sea_region_terkunci %r: wajib sea-region-warna-sungai-war warna_sea_region [212, 197, 164] (TERKUNCI Skipper 2026-12-22 23:24 sea region samakan warnanya dengan sungai war map; krem terang lama ditolak)' % (_sr,))
+                'style.sea_region_terkunci %r: wajib sea-kebiruan-pale-blue-grey-region-tactical warna_sea_region [172, 196, 201] level [region, tactical] (TERKUNCI Skipper 2026-12-22 23:26 di tactical juga + 23:29-23:30 sea kebiruan; model sungai-war 23:24 dan krem terang lama ditolak)' % (_sr,))
         # castle micro denah datar, zoom tetap 10 (Skipper 23:33)
         _cm = cfg.get('style', {}).get('castle_micro_terkunci') or {}
         if not (_cm.get('on') is True
@@ -468,18 +481,26 @@ def run_block(assets, n, deny, over, plan):
                 _tw = None
                 if isinstance(_dek_judul, dict):
                     try:
-                        _tw = 'Act %d. %s: %s (%d)' % (
-                            int(_dek_judul.get('babak')),
-                            str(_dek_judul.get('arc') or '').strip(),
-                            str(_dek_judul.get('blok') or '').strip(),
-                            int(_dek_judul.get('tahun')))
+                        if _dek_judul.get('jenis') in ('Prologue', 'Epilogue'):
+                            _tw = '%s: %s (%d)' % (
+                                _dek_judul.get('jenis'),
+                                str(_dek_judul.get('blok') or '').strip(),
+                                int(_dek_judul.get('tahun')))
+                        else:
+                            _tw = 'Act %d. %s: %s (%d)' % (
+                                int(_dek_judul.get('babak')),
+                                str(_dek_judul.get('arc') or '').strip(),
+                                str(_dek_judul.get('blok') or '').strip(),
+                                int(_dek_judul.get('tahun')))
                     except Exception:
                         _tw = None
-                if (not _tw or not str(_dek_judul.get('arc') or '').strip()
+                if (not _tw
+                        or (_dek_judul.get('jenis') not in ('Prologue', 'Epilogue')
+                            and not str(_dek_judul.get('arc') or '').strip())
                         or not str(_dek_judul.get('blok') or '').strip()
                         or _dek_judul.get('teks') != _tw):
                     add(k, 'judul_atas_region', 'error',
-                        'judul_atas %r: wajib teks persis Act {babak}. {arc}: {blok} ({tahun}) (TERKUNCI Skipper 2026-12-22 22:41, tahun 22:49)' % (_dek_judul,))
+                        'judul_atas %r: wajib teks persis Act {babak}. {arc}: {blok} ({tahun}) atau Prologue: {blok} ({tahun}) / Epilogue: {blok} ({tahun}) (TERKUNCI Skipper 2026-12-22 22:41, tahun 22:49, prolog/epilog dicatat 23:29-23:30)' % (_dek_judul,))
             for _fk in ('legend_font', 'inset_font'):
                 _fv = s.get(_fk) or (r_ or {}).get(_fk)
                 if _fv and str(_fv).strip().lower() != 'alegreya':
@@ -497,10 +518,12 @@ def run_block(assets, n, deny, over, plan):
             if _dek_rg and _dek_rg != 'regrading-acuan-war-micro-tan-sepia':
                 add(k, 'regrading_war_micro', 'error',
                     'map_grade_style %r: wajib regrading-acuan-war-micro-tan-sepia (TERKUNCI Skipper 2026-12-22 23:19 acuan war+micro; warna map lama tanpa regrading ditolak)' % (_dek_rg,))
-            _dek_sr = s.get('sea_region_style') or (r_ or {}).get('sea_region_style')
-            if _dek_sr and _dek_sr != 'sea-region-warna-sungai-war':
-                add(k, 'sea_region', 'error',
-                    'sea_region_style %r: wajib sea-region-warna-sungai-war (TERKUNCI Skipper 2026-12-22 23:24 sea region = warna sungai war (212,197,164); krem terang lama ditolak)' % (_dek_sr,))
+            for _fld_sr in ('sea_region_style', 'sea_style',
+                            'sea_tactical_style'):
+                _dek_sr = s.get(_fld_sr) or (r_ or {}).get(_fld_sr)
+                if _dek_sr and _dek_sr != 'sea-kebiruan-pale-blue-grey-region-tactical':
+                    add(k, 'sea_region', 'error',
+                        '%s %r: wajib sea-kebiruan-pale-blue-grey-region-tactical (TERKUNCI Skipper 2026-12-22 23:26 di tactical juga + 23:29-23:30 sea kebiruan (172,196,201) region+tactical; model sungai-war 23:24 dan krem terang lama ditolak)' % (_fld_sr, _dek_sr))
             if (s.get('level') == 'world' or s.get('world')) and (s.get('legend') or (r_ or {}).get('legend')):
                 add(k, 'world_parchment', 'error',
                     'legend di world: world TANPA legend TERKUNCI Skipper 2026-12-22 21:33 (legend level lain tetap)')
