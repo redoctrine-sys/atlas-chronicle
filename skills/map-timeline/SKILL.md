@@ -126,7 +126,7 @@ Subjek film = **kondisi dunia pada potongan linimasa itu**; peristiwa judul hany
   - **Dilarang:** mengambil terrain dari Cliopatria (datanya tidak ada) · menghaluskan tiap poligon sendiri (membuka celah dan tumpang tindih) · batas administratif modern sebagai batas 1204 · peta/terrain hasil generate AI · panah pasukan sebagai PNG jadi.
   - **Gate frame kunci (tambahan L29–L31):** GAGAL bila (aa) ikon di luar keluarga PNG, terpotong, atau tak dikenali di 40 px; (bb) terrain tanpa sumber/versi/lisensi, atau lebih kasar dari butir (3); (cc) relief menyeberang ke laut, atau pihak/label jadi tak terbaca; (dd) garis border dan tepi wash terpisah >2 px, ada celah/tumpang tindih >0 px antarwilayah bersebelahan, atau masih bertangga; (ee) geseran border tidak dicatat, atau titik kota pindah pihak sesudah dihaluskan; (ff) provinsi tanpa sumber + tanggal + status.
 
-- **L33 HIERARKI ZOOM EMPAT TINGKAT [ep2+: LIMA level — world, region 2000, tactical 1000, war 350 kandidat, micro 30 terkunci B 2026-12-22 16:05 sungai Cannae khusus micro; kolom pertempuran lama terbelah war/micro, lihat §War/micro 2026-12-22]** + SIMBOL PASUKAN PER SKALA (keputusan Skipper 2026-12-14 malam; menggantikan bagian L26 (cakram), L29(3)–(4), L30(1)/(3), L31(4), L32(2), dan tiga tingkat zoom §4 yang disebut di bawah). Status: arah perintah Skipper; angka [T] dikunci sesudah uji ponsel + review Opus.**
+- **L33 HIERARKI ZOOM EMPAT TINGKAT [ep2+: LIMA level — world, region 2000, tactical 1000, war 350 kandidat, micro 10 terkunci B 2026-12-22 16:05 sungai Cannae khusus micro; kolom pertempuran lama terbelah war/micro, lihat §War/micro 2026-12-22]** + SIMBOL PASUKAN PER SKALA (keputusan Skipper 2026-12-14 malam; menggantikan bagian L26 (cakram), L29(3)–(4), L30(1)/(3), L31(4), L32(2), dan tiga tingkat zoom §4 yang disebut di bawah). Status: arah perintah Skipper; angka [T] dikunci sesudah uji ponsel + review Opus.**
   - **(0) MATRIKS BERLAKU (v0.3.22, diperbaiki v0.3.47) — baca ini dulu; prioritas: keputusan Skipper 15 Des > matriks ini > teks lama.**
 
     | Elemen | Dunia | Regional / taktis | Pertempuran ±60–100 km |
@@ -1330,14 +1330,14 @@ keterbatasan bahan uji, bukan bagian kunci.
 **Micro war map: formasi + transisi TERKUNCI 2026-12-22 12:41 WIB**
 (Skipper setuju rekomendasi A Case 5): **formasi grid → titik
 organik hanya saat kontak**, **transisi war→micro cut bersih**.
-**Zoom + sungai micro TERKUNCI ulang 2026-12-22 16:05 WIB** —
-Skipper memilih **B** atas sheet peta asli zoom sungai Cannae
-(A micro 60 vs B zoom 30): **micro 30 km** menggantikan 60 km
-(12:41/13:29 riwayat), dan **sungai gaya Cannae khusus micro
+**Zoom micro TERKUNCI ulang 2026-12-22 20:32 WIB** — Skipper:
+"Micro war perlu zoom in lagi deh" lalu memilih **10**:
+**micro 10 km** menggantikan 30 km (B 16:05; sebelumnya 60 km
+12:41/13:29 riwayat), dan **sungai gaya Cannae khusus micro
 map saja**: lebar berlapis pale blue-grey + arsir tepi cokelat,
 jalur dari data geojson engine; **region/tactical/war/world
 sungai dan zoom tidak berubah**. Konfigurasi
-`style.war_micro_terkunci` (`zoom_micro_km: 30`,
+`style.war_micro_terkunci` (`zoom_micro_km: 10`,
 `sungai_micro_terkunci: cannae-*`) + `landscape.sungai_micro`
 template + 24 config blok; gate preflight `zoom_micro` ERROR
 ep2+ di luar toleransi 5% tanpa `alasan_zoom` tertulis, gate
@@ -1418,7 +1418,7 @@ ribbon lebar khusus `level == 'micro'` (micro ber-spec war).
   Integrasi base generatif war ke render produksi belum
   selesai — jangan klaim render produksi sudah memakainya.
 **Micro = level peta resmi kelima ep2+** (world, region 2000,
-tactical 1000, war 350 TERKUNCI generatif 20:32, micro 30);
+tactical 1000, war 350 TERKUNCI generatif 20:32, micro 10);
 level `micro` dikenal engine
 (sungai ambang 8 km, landscape/terrarium micro, dispatch
 renderer war bila spec `war` ada, tanpa spec war label maks 1
@@ -1443,7 +1443,7 @@ DIPUTUSKAN: tidak ada (unit terkunci di bawah); kunci lama
   bukan satu blok tunggal (Skipper: "Aku ingin ini tidak single
   blok gini", acuan Cannae). War 350 km TERKUNCI generatif gaya micro
   Skipper 2026-12-22 20:32 (bullet base war di bawah). Micro hanya bila detail perang
-  ada dan menentukan hasil; skala micro **30 km TERKUNCI**
+  ada dan menentukan hasil; skala micro **10 km TERKUNCI**
   (Skipper 2026-12-22 16:05 memilih B, menggantikan 60 km;
   sungai Cannae lebar pale blue-grey tepi arsir khusus micro;
   laut Petrion ±8 km

@@ -554,7 +554,7 @@ class AuditMicro20261222(unittest.TestCase):
             self.assertEqual(sh['level'], 'micro')
             lon, lat, deg = sh['cam_engine']
             self.assertEqual([lon, lat], sh['cam']['pusat_lonlat'])
-            self.assertAlmostEqual(deg * 111.32 * math.cos(math.radians(lat)), 30, delta=0.1)   # micro 30 TERKUNCI B 2026-12-22 16:05
+            self.assertAlmostEqual(deg * 111.32 * math.cos(math.radians(lat)), 10, delta=0.1)   # micro 10 TERKUNCI zoom in lagi Skipper 2026-12-22 20:32
             self.assertIn('BELUM VERIFIED', sh['catatan_format_engine'])
 
 if __name__ == '__main__':

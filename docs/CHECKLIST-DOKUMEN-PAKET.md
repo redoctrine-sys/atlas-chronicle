@@ -138,11 +138,11 @@ Aturan proses yang mengikat di semua tahap:
   2026-12-22 setuju rekomendasi A Case 5): grid →
   organik saat kontak, transisi war→micro cut bersih.
   Zoom+sungai micro TERKUNCI ulang Skipper 2026-12-22 16:05
-  memilih B: micro **30 km** (menggantikan 60) + sungai
+  memilih B: micro 30 km (menggantikan 60), lalu zoom in lagi **10 km TERKUNCI 20:32** + sungai
   Cannae lebar pale blue-grey tepi arsir **khusus micro**
   (region/tactical/war/world tidak berubah); gate
   `zoom_micro` + `sungai_micro` lolos / alasan_zoom tertulis.
-  Shot micro memakai level resmi `micro` 30 km, inset
+  Shot micro memakai level resmi `micro` 10 km, inset
   micro = war. Base micro TERKUNCI map generatif Skipper
   2026-12-22 20:25 "Oke kunci. Sekarang aturan untuk micro
   map adalah map generatif dengan style begitu": generatif

@@ -75,7 +75,7 @@
   },
   "war_micro_terkunci": {
    "on": true,
-   "zoom_micro_km": 30,
+   "zoom_micro_km": 10,
    "formasi": "grid-ke-organik-saat-kontak",
    "transisi_war_micro": "cut-bersih",
    "inset_micro": "war pojok kanan atas",

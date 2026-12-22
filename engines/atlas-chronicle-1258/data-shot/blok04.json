@@ -14,7 +14,7 @@
   "micro_formasi": "grid->organik saat kontak",
   "transisi_war_micro": "cut bersih",
   "sungai_micro": "cannae-lebar-pale-blue-grey-tepi-arsir-khusus-micro",
-  "vonis_micro": "Skipper 2026-12-22 16:05 WIB memilih B atas sheet peta asli zoom sungai Cannae: micro zoom 30 km (menggantikan 60 km) + sungai gaya Cannae lebar pale blue-grey berlapis tepi arsir, KHUSUS micro map saja (region/tactical/war/world tidak berubah)",
+  "vonis_micro": "Skipper 2026-12-22 20:32 WIB: Micro war perlu zoom in lagi deh -> 10; micro zoom 10 km menggantikan 30 km (B 16:05, sebelumnya 60 km); sungai gaya Cannae khusus micro tetap, region/tactical/war/world tidak berubah",
   "war_km": 350,
   "war_status": "TERKUNCI generatif style micro (Skipper 2026-12-22 20:32)",
   "banner_hanya": [
@@ -473,16 +473,16 @@
    "cam_engine": [
     44.36,
     33.31,
-    0.3225
+    0.1075
    ],
-   "catatan_format_engine": "data-shot Blok 4 format rencana scaffold (mode/cam.pusat_lonlat/pins objek), bukan format engine; level+cam_engine [lon,lat,deg] di sampingnya adalah cermin format yang engine baca (deg = 30 km pada lintang 33.31). Konversi penuh shot scaffold->engine belum dilakukan; posisi tetap schematic BELUM VERIFIED, kata VO terkunci tidak diubah.",
+   "catatan_format_engine": "data-shot Blok 4 format rencana scaffold (mode/cam.pusat_lonlat/pins objek), bukan format engine; level+cam_engine [lon,lat,deg] di sampingnya adalah cermin format yang engine baca (deg = 10 km pada lintang 33.31). Konversi penuh shot scaffold->engine belum dilakukan; posisi tetap schematic BELUM VERIFIED, kata VO terkunci tidak diubah.",
    "cam": {
     "pusat_lonlat": [
      44.36,
      33.31
     ],
-    "zoom_km": 30,
-    "status_zoom": "TERKUNCI B zoom 30 sungai Cannae khusus micro (Skipper 2026-12-22 16:05, menggantikan micro 60)"
+    "zoom_km": 10,
+    "status_zoom": "TERKUNCI zoom 10 km khusus micro (Skipper 2026-12-22 20:32, menggantikan micro 30 B 16:05)"
    },
    "act": [
     "Mongol Empire",
@@ -510,7 +510,7 @@
     }
    ],
    "visual_utama": "peta",
-   "aksi": "Cut bersih war->micro 30 sungai Cannae khusus micro; blok grid bergerak kaku sepanjang panah; morph grid->organik hanya saat kontak banjir/kamp; air satu pop; schematic/[BELUM VERIFIED]",
+   "aksi": "Cut bersih war->micro 10 sungai Cannae khusus micro; blok grid bergerak kaku sepanjang panah; morph grid->organik hanya saat kontak banjir/kamp; air satu pop; schematic/[BELUM VERIFIED]",
    "panel": null,
    "panel_kata_kunci": "flooded",
    "panel_start_dtk": null,
@@ -541,17 +541,17 @@
    "cam_engine": [
     44.36,
     33.31,
-    0.3225
+    0.1075
    ],
    "transisi_keluar": "cut bersih micro->war (shot berikutnya level war)",
-   "catatan_format_engine": "data-shot Blok 4 format rencana scaffold (mode/cam.pusat_lonlat/pins objek), bukan format engine; level+cam_engine [lon,lat,deg] di sampingnya adalah cermin format yang engine baca (deg = 30 km pada lintang 33.31). Konversi penuh shot scaffold->engine belum dilakukan; posisi tetap schematic BELUM VERIFIED, kata VO terkunci tidak diubah.",
+   "catatan_format_engine": "data-shot Blok 4 format rencana scaffold (mode/cam.pusat_lonlat/pins objek), bukan format engine; level+cam_engine [lon,lat,deg] di sampingnya adalah cermin format yang engine baca (deg = 10 km pada lintang 33.31). Konversi penuh shot scaffold->engine belum dilakukan; posisi tetap schematic BELUM VERIFIED, kata VO terkunci tidak diubah.",
    "cam": {
     "pusat_lonlat": [
      44.36,
      33.31
     ],
-    "zoom_km": 30,
-    "status_zoom": "micro 30 TERKUNCI B sungai Cannae khusus micro (Skipper 2026-12-22 16:05); war 350 KANDIDAT BELUM TERKUNCI"
+    "zoom_km": 10,
+    "status_zoom": "micro 10 TERKUNCI zoom in lagi (Skipper 2026-12-22 20:32, menggantikan 30 B 16:05); war 350 TERKUNCI generatif 20:32"
    },
    "act": [
     "Mongol Empire",

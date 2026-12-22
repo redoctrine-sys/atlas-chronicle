@@ -331,30 +331,30 @@ def main():
         style_extra=_style_rt)
     cek('camp di region = ERROR camp_region', rc != 0 and 'camp_region' in gates(t),
         'rc=%s %s' % (rc, gates(t)))
-    # 0a5d. micro 30 TERKUNCI (Skipper 2026-12-22 16:05 memilih B zoom 30 sungai Cannae khusus micro, menggantikan 60)
-    _style_micro = dict(war_micro_terkunci=dict(on=True, zoom_micro_km=30, sungai_micro_terkunci='cannae-lebar-pale-blue-grey-tepi-arsir-khusus-micro', base_micro_terkunci=dict(model='generatif-terrain-landscape-gaya-cannae-sepia-rumput-hatch-pohon-wash-lembut')), landscape=dict(sungai_micro='cannae-lebar-pale-blue-grey-tepi-arsir-khusus-micro', base_micro='generatif-terrain-landscape-gaya-cannae-sepia-rumput-hatch-pohon-wash-lembut'))
-    _deg60 = 30 / (111.32 * 0.7660444431)   # nama lama, nilai micro 30 km terkunci B 16:05
+    # 0a5d. micro 10 TERKUNCI (Skipper 2026-12-22 20:32 zoom in lagi -> 10, menggantikan 30 B 16:05)
+    _style_micro = dict(war_micro_terkunci=dict(on=True, zoom_micro_km=10, sungai_micro_terkunci='cannae-lebar-pale-blue-grey-tepi-arsir-khusus-micro', base_micro_terkunci=dict(model='generatif-terrain-landscape-gaya-cannae-sepia-rumput-hatch-pohon-wash-lembut')), landscape=dict(sungai_micro='cannae-lebar-pale-blue-grey-tepi-arsir-khusus-micro', base_micro='generatif-terrain-landscape-gaya-cannae-sepia-rumput-hatch-pohon-wash-lembut'))
+    _deg60 = 10 / (111.32 * 0.7660444431)   # nama lama, nilai micro 10 km terkunci 20:32
     rc, t, out = run_preflight(
         [shot_pembuka(), shot('B1-02', level='micro', cam=[30.0, 40.0, 2.0],
                               inset_keymap='war pojok kanan atas')],
         [pembuka(), baris('B1-02', 'The wings close.', offset=10)],
         style_extra=_style_micro)
-    cek('micro bukan 30 km tanpa alasan_zoom = ERROR zoom_micro',
+    cek('micro bukan 10 km tanpa alasan_zoom = ERROR zoom_micro',
         rc != 0 and 'zoom_micro' in gates(t), 'rc=%s %s' % (rc, gates(t, 'warn')))
     rc, t, out = run_preflight(
         [shot_pembuka(), shot('B1-02', level='micro', cam=[30.0, 40.0, _deg60],
                               inset_keymap='war pojok kanan atas')],
         [pembuka(), baris('B1-02', 'The wings close.', offset=10)],
         style_extra=_style_micro)
-    cek('POSITIF micro 30 km + inset war + sungai Cannae = tanpa ERROR zoom_micro/inset/sungai_micro',
+    cek('POSITIF micro 10 km + inset war + sungai Cannae = tanpa ERROR zoom_micro/inset/sungai_micro',
         rc == 0 and 'zoom_micro' not in gates(t, 'warn') and not gates(t),
         'rc=%s %s' % (rc, gates(t, 'warn')))
     rc, t, out = run_preflight(
-        [shot_pembuka(), shot('B1-02', level='micro', cam=[30.0, 40.0, _deg60 * 2],
+        [shot_pembuka(), shot('B1-02', level='micro', cam=[30.0, 40.0, _deg60 * 3],
                               inset_keymap='war pojok kanan atas')],
         [pembuka(), baris('B1-02', 'The wings close.', offset=10)],
         style_extra=_style_micro)
-    cek('micro 60 km lama tanpa alasan_zoom = ERROR zoom_micro (digantikan 30 km B 16:05)',
+    cek('micro 30 km lama tanpa alasan_zoom = ERROR zoom_micro (digantikan 10 km 20:32)',
         rc != 0 and 'zoom_micro' in gates(t), 'rc=%s %s' % (rc, gates(t, 'warn')))
     _style_sungai_salah = dict(_style_micro, landscape=dict(sungai_micro='garis-biru-tipis', base_micro='generatif-terrain-landscape-gaya-cannae-sepia-rumput-hatch-pohon-wash-lembut'))
     rc, t, out = run_preflight(
