@@ -177,7 +177,7 @@
    "legend": {
     "model": "B ringkas kontekstual IN THIS BATTLE, hanya simbol yang benar-benar dipakai di shot itu",
     "posisi": "tepat di bawah inset, jarak 20px dari dasar inset",
-    "lebar": "persis lebar inset 272px/1080p kedua tepi sejajar inset; PENGECUALIAN region 304px (Skipper 22:31 dilebarkan sedikit dari 272, melebar ke kiri tepi kanan tetap sejajar inset, isi digeser naik supaya logo baris bawah tidak terlalu nempel border bawah, tinggi tetap acuan 100px)",
+    "lebar": "persis lebar inset 272px/1080p kedua tepi sejajar inset semua level termasuk region (koreksi Skipper 22:34 'Ke bawahnya. Bukan sampingnya': lebar 304px samping dibatalkan, tinggi region 100->112px ke bawah supaya logo baris bawah tidak terlalu nempel border bawah)",
     "border": "SAMA SEPERTI BOX SUBTITLE plakat perkamen sudut membulat radius 8, garis luar sepia (116,84,50) 2px, garis dalam inset 4 radius 6 alpha140, gradasi krem, bayangan lembut (Skipper 22:08/22:10 legend, 22:24 inset region); bukan floral, bukan polos persegi tajam",
     "parchment_base": "persis inset solid (237,208,159)",
     "tinggi_acuan_px_1080p": 173,
@@ -200,7 +200,7 @@
    "on": true,
    "model": "A-parchment-penuh-wash-hard-H3",
    "coloring": "A parchment penuh: terrain tan/sepia perkamen (hue target 36, shift 0.65, terrain_sat_keep 0.82), laut krem hangat (hue42 sat0.07), wash politik HARD H3 fill+border: saturasi wash asli dipertahankan penuh hue dipertahankan (wash_sat_keep 1.00, campur parchment 0.00), kertas/desert netral hangat tipis, tekstur terrain dipertahankan + grain halus; B parchment olive tidak dipilih untuk region; label tinta/titik kota merah/garis sungai jenuh dilindungi",
-   "legend": "tetap ada di region (B ringkas kontekstual lebar 304 kanan atas di bawah inset world, ikon Territory tan parchment); penghapusan legend hanya world",
+   "legend": "tetap ada di region (B ringkas kontekstual lebar 272 persis inset tinggi 112 kanan atas di bawah inset world, ikon Territory tan parchment); penghapusan legend hanya world",
    "renderer": "mapstyle/region_parchment.py recolor_region_a(); geografi/label/titik kota dari map region asli, coloring A yang dipakai",
    "acuan_visual": "~/workspace/your_files/region2000-a-wash-hard-h3-20261222.png",
    "vonis": "Skipper 2026-12-22 21:36 'Jika coloring dibuat parchment style juga gimana?' lalu 21:38 'A' atas contact sheet region parchment A penuh vs B olive — region 2000 A parchment penuh TERKUNCI ep2+, lalu 21:39 'Wash area dibuat lebih hard. Baik fill atau bordernya' dan 21:40 'H3' atas dosis A lembut/H1/H2/H3 — wash HARD H3 fill+border saturasi asli 1.00/0.00 TERKUNCI; tactical coloring tidak diubah vonis ini (pertanyaan tactical belum dijawab), shield salib Abbasid/Mongol/Mosul data emblem lama tetap perlu diganti sebelum produksi"
@@ -235,12 +235,12 @@
    "isi": "world map coloring terkunci B parchment olive, kotak merah wilayah region + titik pusat, tab WORLD; label/wash produksi ep2 digambar ulang dari data 1258",
    "border": "SAMA SEPERTI BOX SUBTITLE plakat perkamen sudut membulat radius 8, garis luar sepia (116,84,50) 2px, garis dalam inset 4 radius 6 alpha140, gradasi krem, bayangan lembut (Skipper 22:08/22:10 legend, 22:24 inset region); bukan floral, bukan polos persegi tajam",
    "border_pattern": "plakat-subtitle-radius8-garis-ganda-sepia",
-   "legend": "legend region tepat di bawah inset jarak 20px, lebar 304px (dilebarkan sedikit dari 272 Skipper 22:31, melebar ke kiri tepi kanan sejajar inset), border sama plakat subtitle; tinggi tetap acuan 100px, isi digeser naik (title32 baris27 padding bawah lebih lega) supaya logo baris bawah tidak nempel border bawah dan stack tidak menutup shield/label di bawahnya",
+   "legend": "legend region tepat di bawah inset jarak 20px, lebar tetap 272px persis inset kedua tepi sejajar (koreksi Skipper 22:34 bukan sampingnya, 304px dibatalkan), border sama plakat subtitle; tinggi 100->112px ke bawah (title32 baris30 padding bawah lebih lega) supaya logo baris bawah tidak nempel border bawah dan stack tidak menutup shield/label di bawahnya",
    "inset_lain": "border inset tactical/war/micro disamakan plakat subtitle juga (satu bahasa furniture legend/subtitle/inset); parent tactical=region, war=tactical asli, micro=war",
    "renderer": "mapstyle/frame_furniture.py draw_inset_panel/draw_inset_border + INSET_PARENT",
-   "acuan_visual": "~/workspace/your_files/region2000-inset-world-legend-lebar304-20261222.png",
-   "vonis": "Skipper 2026-12-22 22:24 'Di map region berikan inset map world. Bordernya sama dengan border legend dan subtitle'; 22:31 Skipper legend region dilebarkan sedikit agar bagian bawah tidak terlalu nempel logo-logo — 272->304px",
-   "legend_lebar_px_1080p": 304
+   "acuan_visual": "~/workspace/your_files/region2000-inset-world-legend-tinggi112-20261222.png",
+   "vonis": "Skipper 2026-12-22 22:24 'Di map region berikan inset map world. Bordernya sama dengan border legend dan subtitle'; 22:31 Skipper legend region dilebarkan sedikit agar bagian bawah tidak terlalu nempel logo-logo; 22:34 koreksi 'Ke bawahnya. Bukan sampingnya' — lebar tetap 272px, tinggi 100->112px",
+   "legend_lebar_px_1080p": 272, "legend_tinggi_px_1080p": 112
   }
  },
  "rail": {

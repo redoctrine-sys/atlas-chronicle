@@ -308,10 +308,11 @@ def run_block(assets, n, deny, over, plan):
         if not (_ri.get('on') is True
                 and _ri.get('model') == 'region-inset-world-border-plakat-subtitle'
                 and _ri.get('parent') == 'world'
-                and _ri.get('legend_lebar_px_1080p') == 304
+                and _ri.get('legend_lebar_px_1080p') == 272
+                and _ri.get('legend_tinggi_px_1080p') == 112
                 and _ri.get('border_pattern') == 'plakat-subtitle-radius8-garis-ganda-sepia'):
             add('blok%02d' % n, 'region_inset_world', 'error',
-                'style.region_inset_world_terkunci %r: wajib region-inset-world-border-plakat-subtitle parent world border plakat subtitle legend_lebar_px_1080p=304 (TERKUNCI Skipper 2026-12-22 22:24 inset region=world, 22:31 legend region dilebarkan 272->304 tepi kanan sejajar inset supaya logo bawah tidak nempel border)' % (_ri,))
+                'style.region_inset_world_terkunci %r: wajib region-inset-world-border-plakat-subtitle parent world border plakat subtitle legend_lebar_px_1080p=272 legend_tinggi_px_1080p=112 (TERKUNCI Skipper 2026-12-22 22:24 inset region=world, 22:34 koreksi legend region ke bawah bukan sampingnya: lebar tetap 272 tinggi 100->112 supaya logo bawah tidak nempel border)' % (_ri,))
 
     for _si, s in enumerate(ds['shots']):
         k = s['kode']
@@ -382,9 +383,13 @@ def run_block(assets, n, deny, over, plan):
                         '%s %r: wajib %s (TERKUNCI Skipper 2026-12-22 22:12 sea, 22:24 river revert)' % (_fld, _dek, _wajib))
             _dek_ri = s.get('region_inset') or (r_ or {}).get('region_inset')
             _dek_rl = s.get('region_legend_lebar_px') or (r_ or {}).get('region_legend_lebar_px')
-            if _dek_rl and int(_dek_rl) != 304:
+            if _dek_rl and int(_dek_rl) != 272:
                 add(k, 'region_inset_world', 'error',
-                    'region_legend_lebar_px %r: wajib 304 (TERKUNCI Skipper 2026-12-22 22:31 legend region 272->304)' % (_dek_rl,))
+                    'region_legend_lebar_px %r: wajib 272 persis inset (TERKUNCI koreksi Skipper 2026-12-22 22:34 bukan sampingnya, 304 dibatalkan)' % (_dek_rl,))
+            _dek_rt = s.get('region_legend_tinggi_px') or (r_ or {}).get('region_legend_tinggi_px')
+            if _dek_rt and int(_dek_rt) != 112:
+                add(k, 'region_inset_world', 'error',
+                    'region_legend_tinggi_px %r: wajib 112 ke bawah (TERKUNCI koreksi Skipper 2026-12-22 22:34, tinggi lama 100 digantikan)' % (_dek_rt,))
             if _dek_ri and _dek_ri != 'world':
                 add(k, 'region_inset_world', 'error',
                     'region_inset %r: wajib world (TERKUNCI Skipper 2026-12-22 22:24)' % (_dek_ri,))
