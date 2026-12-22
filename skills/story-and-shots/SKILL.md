@@ -750,10 +750,28 @@ ulang still episode 1.
   sesudah puncak, bukan di puncaknya); jeda antar-panel **>45 dtk =
   peringatan** (usulan Kowalski), >90 dtk
   wajib field alasan di shot plan (`war-gerak-rutin`/`napas-sengaja`)
-  — lint FAIL hanya bila alasan kosong; jarak antar-fullscreen
+  — lint FAIL hanya bila field alasan kosong: **yang gagal
+  adalah disiplin dokumentasinya (field alasan kosong), bukan
+  angka >90 dtk itu sendiri** (angka usulan Kowalski, bukan
+  gerbang taste/aturan terkunci Skipper); jarak antar-fullscreen
   ±45 dtk–5 menit. Diagnosis longgar: angka ini alat menilai rasa
   "panel jarang", bukan gerbang kaku dan bukan kuota yang memaksa
   panel ditambah demi angka.
+  **Dua angka still, scope beda (didamaikan 2026-12-22, tanpa
+  angka baru):** 35–45% di atas = waktu layar **panel+selingan**
+  per episode (panel still + selingan fullscreen, diagnosis
+  panel ep2+); 45–55% di bullet hibrida di bawah = rata-rata
+  **still total** per episode dari target per mode
+  (region/world/tactical/war, dihitung dari `visual_utama`,
+  termasuk still-dominan/keymap). Keduanya [usulan uji]/target
+  diagnosis, bukan gerbang FAIL. **Kesimpulan audit B
+  (2026-12-22): angka per episode/per mode jangan dijadikan
+  kuota per blok** — per blok ≥20% di atas pun diagnosis longgar
+  dengan pengecualian `napas`, bukan kuota yang memaksa
+  panel/still ditambah demi angka. Bila dua scope ini diukur
+  pada shot plan nyata dan hasilnya bertabrakan, konfliknya
+  dicatat terbuka untuk vonis mata Skipper, bukan didamaikan
+  dengan angka karangan.
 - **Hibrida still/keymap per mode (aturan baru, disetujui Skipper
   untuk dicoba 2026-12-21 14:40 WIB: "Oke. Bisa dicoba dimasukan
   ke aturan baru"; sumber konsultasi Opus

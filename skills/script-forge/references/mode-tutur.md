@@ -31,7 +31,7 @@ Tanda: **[T]** = target rancangan, belum diukur pada kanal nyata. Data terukur d
 4. **Bab 3 Titik perdebatan**: konflik antar sumber dinyatakan terbuka; apa yang diketahui vs tak diketahui.
 5. **Bab 4 Dampak/penyelidikan**: laporan resmi, konsekuensi.
 6. **Penutup**: refleksi faktual + objek loop. Jembatan antar bab berupa pertanyaan/taruhan yang dijawab bab berikutnya.
-7. **Kait ulang (re-hook)** (perbaikan C2/A1-A3, 2026-12-03): pertanyaan/taruhan baru (`kait=PERTANYAAN`, boleh di tengah bab) minimal tiap ±90 dtk waktu ucap [T]. `naskah_cek.py ukur` melaporkan `jarak_loop_maks` (kata dan dtk) antar baris bertag `kait=` CLIFF/PERTANYAAN.
+7. **Kait ulang (re-hook)** (perbaikan C2/A1-A3, 2026-12-03): pertanyaan/taruhan baru (`kait=PERTANYAAN`, boleh di tengah bab) minimal tiap ±90 dtk waktu ucap [T]. `naskah_cek.py ukur` melaporkan `jarak_loop_maks` (kata dan dtk) antar baris bertag `kait=` CLIFF/PERTANYAAN. **Cakupan Atlas:** diagnosis `jarak_loop_maks` saja, **bukan gerbang FAIL Atlas dan bukan aturan terkunci Skipper** (script-forge §6.6/§7.1); menjadikannya gerbang Atlas atau mengecualikan Atlas secara resmi menunggu vonis Skipper.
 
 ### 2.2 DRAMATIS (mid-form 5–7 mnt)
 1. **Cold open** (adegan puncak, kala kini).

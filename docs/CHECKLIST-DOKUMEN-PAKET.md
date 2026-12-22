@@ -137,9 +137,11 @@ Aturan proses yang mengikat di semua tahap:
   `engines/ship-v4-terkunci/`.
 - [ ] Editing taste [usulan uji, bukan aturan — vonis Skipper
   2026-12-22 "Jangan jadi aturan dulu"]: tiap cut dijawab
-  what-breaks + dua sisi cut sebagai bahan uji, klaim tahap
-  draft/assembly/render/signoff tidak dilompat, QC
-  bisu/hanya-SFX/VO+BGM/320px sebagai cek uji sebelum signoff.
+  what-breaks + dua sisi cut sebagai bahan uji; kejujuran
+  klaim tahap tetap mengikat (jangan klaim draft/assembly/
+  render/signoff yang belum terbukti), sedangkan tahapan itu
+  sebagai gerbang + QC bisu/hanya-SFX/VO+BGM/320px =
+  [usulan uji], bukan syarat FAIL.
   Angka taste (hold ≥1 dtk, fade ≤0,15 dtk, ±2 frame) bukan
   gerbang; aturan terkunci terpisah tetap berlaku.
 - [ ] Three.js bila dipakai: case-by-case tercatat, label/base

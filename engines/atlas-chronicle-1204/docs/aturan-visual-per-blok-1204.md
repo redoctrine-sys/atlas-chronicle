@@ -565,7 +565,7 @@ Sumber audio yang sudah ada: L1 (−16 LUFS), §3.9/§8 gate loudness (satu gain
 | SFX di atas kata ≥12 LU di bawah VO | 50% | — | Stem, momentary 400 ms di tiap cue → 100% lolos | 85% |
 | BGM saat jeda 8–10 LU di bawah VO referensi | 50% | — | Stem + rasa telinga Skipper di 3 jeda | 75% |
 | ≤6 SFX/mnt, ≤1 per 5 dtk | 60% (Blok 1 ±5,2/mnt) | Hitung `sfx_cues.json` per menit → semua menit ≤6 | Skipper menonton Blok 1 dan tidak menandai SFX berlebihan | 80% |
-| Tanpa SFX ±0,15 dtk dari kata pukulan | 55% | Timestamp kata (U6) vs `sfx_cues.json` → 0 pelanggaran | Dengar 5 baris pukulan | 80% |
+| Tanpa SFX transien ±0,15 dtk dari onset kata pukulan, kecuali SFX itu sendiri penanda kata tersebut (§15.1) | 55% | Timestamp kata (U6) vs `sfx_cues.json` → 0 pelanggaran (0 transien tak-terdeklarasi sebagai penanda di dalam jendela; definisi penanda di video-qa/pencipta-bgm-sfx [usulan uji]) | Dengar 5 baris pukulan | 80% |
 | Ganti trek di blok pertama sesudah tirai | **85%** (dikoreksi; v6.5 dan pencipta L344 sepakat) | Grep ketiga sumber → satu rumusan | — | 95% |
 
 ### 19.3 Ukuran dan transisi (§17–§18)

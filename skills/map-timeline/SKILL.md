@@ -1342,7 +1342,7 @@ Skipper belum terkunci** — jangan klaim terkunci.
   `beegnyc-editing-taste`):** metode postingan beegnyc bukan
   tutorial Three.js — 22 tutorial editing ditengok, tiap cut
   dijawab "what breaks if removed" + dua sisi cut, disimpan
-  sebagai skill + gate bertahap draft→assembly→render→signoff.
+  sebagai skill + tahapan uji draft→assembly→render→signoff [usulan uji, bukan gate].
   **Vonis Skipper 2026-12-22: "Jangan jadi aturan dulu"** —
   butir taste berikut [usulan uji] untuk war map, bukan gerbang:
   beat bukan cut tiap 2–3 dtk (angka usulan agent), jangkar bentuk
@@ -1351,7 +1351,7 @@ Skipper belum terkunci** — jangan klaim terkunci.
   melambat untuk reveal, transisi bertujuan atau cut bersih/fade
   ≤0,15 dtk, warna muted pop satu-dua (merah event + pasukan
   aktif), hold hasil ≥1 dtk, QC bisu/hanya-SFX/VO+BGM/320px.
-  Contoh Ain Jalut/Baghdad/laut baru lolos gate **draft**;
+  Contoh Ain Jalut/Baghdad/laut baru terbukti setara tahap **draft** [usulan uji, bukan gate];
   assembly/render/signoff belum terbukti sampai benar-benar
   dirakit — jangan dilaporkan sebagai sudah dirakit.
   Sumber tutorial 08/17–22 belum terverifikasi live, tidak boleh

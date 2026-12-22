@@ -56,7 +56,8 @@ Repo ini publik: mp4 episode yang belum rilis tidak boleh di-push.
 - `ship-v4-terkunci/` — ship war/micro v4 terkunci Skipper:
   kode, 18 PNG faksi war48/micro86/besar300, sheet, README aturan.
 - Repo terpisah (tidak dimerge ke atlas): `beegnyc-editing-taste`
-  (skill+gate editing) dan `threejs-skill-lab` (Three.js
+  (skill + tahapan uji editing [usulan uji, bukan gate]) dan
+  `threejs-skill-lab` (Three.js
   case-by-case). Editing taste berstatus **[usulan uji], bukan
   aturan** (vonis Skipper 2026-12-22: "Jangan jadi aturan
   dulu"); catatan statusnya ada di skill map-timeline,
