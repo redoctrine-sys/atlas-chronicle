@@ -3,7 +3,7 @@ Rules (Ridho 2026-12-15/16): DEM = Terrarium only; min tile zoom region z8 / tac
 when the frame is so wide that the density rule is already met); sea = paper; region wash 0.20 inactive / 0.55 active; region has NO terrain symbols."""
 import os, sys, math
 HERE = os.path.dirname(os.path.abspath(__file__))
-ZMAX = {'region': 10, 'tactical': 11, 'war': 15, 'micro': 15}   # micro level resmi ep2+ 60 km (Skipper 2026-12-22 13:29), plafon tile sama war   # ceilings only; the 1.5x frame-density rule picks the zoom (floors region z8 / tactical z9 / war z12 only drop when the rule is already met)
+ZMAX = {'region': 10, 'tactical': 11, 'war': 15, 'micro': 15}   # micro level resmi ep2+ 30 km (Skipper 2026-12-22 16:05 B, menggantikan 60 km), plafon tile sama war   # ceilings only; the 1.5x frame-density rule picks the zoom (floors region z8 / tactical z9 / war z12 only drop when the rule is already met)
 def setup(W, H, tiles, data, S=1):
     os.environ['MAP_W'] = str(W); os.environ['MAP_H'] = str(H); os.environ['MAP_S'] = str(S); os.environ['MAP_TILES'] = tiles; os.environ['MAP_DATA'] = data
     os.environ.setdefault('MAP_OUT', os.path.join(tiles, '_out'))

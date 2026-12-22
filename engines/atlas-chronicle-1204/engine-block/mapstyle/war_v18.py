@@ -28,7 +28,7 @@ def _calib():
     if _CAL is None: _CAL = json.load(open(os.path.join(HERE, 'calib_war.json')))
     return _CAL
 
-def render_war(v, clio, war, seeds=None, avoid=(), grey=(), inside=None, pasukan=None, label_hierarki=False, level='war'):   # pasukan='banner-shield' + label_hierarki ep2+ terkunci (Skipper 2026-12-21 17:47/18:04-18:11); level='micro' resmi ep2+ 60 km (Skipper 2026-12-22 13:29): blok/sungai/label sama, pohon+gunung ditahan sampai vonis terbuka, banner ditahan pemanggil
+def render_war(v, clio, war, seeds=None, avoid=(), grey=(), inside=None, pasukan=None, label_hierarki=False, level='war'):   # pasukan='banner-shield' + label_hierarki ep2+ terkunci (Skipper 2026-12-21 17:47/18:04-18:11); level='micro' resmi ep2+ 30 km (Skipper 2026-12-22 16:05 memilih B zoom 30 + sungai Cannae KHUSUS micro, menggantikan 60 km): blok/label sama, sungai micro lebar pale blue-grey tepi arsir, pohon+gunung ditahan sampai vonis terbuka, banner ditahan pemanggil
     CAL = _calib(); F = lambda t: t * S
     P = lambda lo, la: tuple(float(a) for a in v.proj(lo, la))
     kmpx = 1000.0 / v.mpp                                   # working px per km
@@ -135,15 +135,20 @@ def render_war(v, clio, war, seeds=None, avoid=(), grey=(), inside=None, pasukan
     ter = Image.new('RGBA', (W, H), (0, 0, 0, 0)); td = ImageDraw.Draw(ter)
     sym = Image.new('RGBA', (W, H), (0, 0, 0, 0)); sd = ImageDraw.Draw(sym); rng = np.random.default_rng(11)
     for _rn, vp in river:
-        river_ribbon(td, vp, F(8))
+        if level == 'micro':   # sungai Cannae TERKUNCI khusus micro (Skipper 2026-12-22 16:05 B): lebar +-44/1920 lebar frame, pale blue-grey berlapis; war tidak berubah
+            _rw = W * 44.0 / 1920.0
+            river_ribbon(td, vp, _rw, fill=(158, 176, 172), edge=(92, 78, 58), under=(196, 178, 140))
+            _off1, _off2, _tick0, _tick1 = _rw * 0.62, _rw * 0.85, _rw * 0.58, _rw * 0.82
+        else:
+            river_ribbon(td, vp, F(8)); _off1, _off2, _tick0, _tick1 = F(10), F(15), F(12), F(17)
         t_ = np.gradient(vp, axis=0); t_ /= np.hypot(t_[:, 0], t_[:, 1])[:, None] + 1e-9; nr = np.stack([-t_[:, 1], t_[:, 0]], 1)
         seg = np.hypot(*np.diff(vp, axis=0).T); cum = np.r_[0, np.cumsum(seg)]
-        for off in (F(10), F(15), -F(10), -F(15)):
+        for off in (_off1, _off2, -_off1, -_off2):
             wv = off + np.sign(off) * F(1.6) * np.sin(cum / F(7) * 1.0)
-            td.line([tuple(p) for p in vp + nr * wv[:, None]], fill=(96, 120, 132, 150 if abs(off) < F(12) else 90), width=max(1, S), joint='curve')
+            td.line([tuple(p) for p in vp + nr * wv[:, None]], fill=(96, 120, 132, 150 if abs(off) < _off2 else 90), width=max(1, S), joint='curve')
         for i in range(0, len(vp), int(F(11)) // 3 + 1):
             for sgn in (1, -1):
-                p = vp[i] + nr[i] * sgn * F(12); q = vp[i] + nr[i] * sgn * F(17); td.line([tuple(p), tuple(q)], fill=(104, 84, 60, 120), width=max(1, S))
+                p = vp[i] + nr[i] * sgn * _tick0; q = vp[i] + nr[i] * sgn * _tick1; td.line([tuple(p), tuple(q)], fill=(110, 92, 66, 220) if level == 'micro' else (104, 84, 60, 120), width=max(1, S))
         for i in range(0, len(vp), int(F(16)) // 3 + 1):
             p = vp[i]; td.line([(p[0] - F(4), p[1]), (p[0] + F(4), p[1])], fill=(226, 238, 242, 200), width=max(1, S))
     keep_m = cv2.dilate(keep.astype(np.uint8), np.ones((int(F(34)), int(F(34))), np.uint8)) > 0

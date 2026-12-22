@@ -135,11 +135,15 @@ Aturan proses yang mengikat di semua tahap:
   kecil, rout hollow, inset keymap, detail [BELUM VERIFIED]
   schematic, benteng tidak diregenerate, ship v4 dari
   `engines/ship-v4-terkunci/`. Micro TERKUNCI (Skipper
-  2026-12-22 setuju rekomendasi A Case 5): 60 km, grid →
-  organik saat kontak, transisi war→micro cut bersih;
-  gate `zoom_micro` lolos / alasan_zoom tertulis. Shot micro
-  memakai level resmi `micro` 60 km (Skipper 13:29 zoom
-  cukup), inset micro = war; pohon/gunung micro tidak
+  2026-12-22 setuju rekomendasi A Case 5): grid →
+  organik saat kontak, transisi war→micro cut bersih.
+  Zoom+sungai micro TERKUNCI ulang Skipper 2026-12-22 16:05
+  memilih B: micro **30 km** (menggantikan 60) + sungai
+  Cannae lebar pale blue-grey tepi arsir **khusus micro**
+  (region/tactical/war/world tidak berubah); gate
+  `zoom_micro` + `sungai_micro` lolos / alasan_zoom tertulis.
+  Shot micro memakai level resmi `micro` 30 km, inset
+  micro = war; pohon/gunung micro tidak
   tampil sebelum vonis Skipper. Unit micro TERKUNCI
   2026-12-22 13:45: blok titik kecil memanjang atas-bawah
   tegak 0°, kerapatan sama, satu logo unit OUTLINE pojok kanan atas

@@ -41,7 +41,7 @@ LV = {
     'region':   dict(peak=1600, hill=700, g=11, sp=34, a_m=0.62, a_t=0.50, a_g=0.42, riv=2.6, tsp=30),
     'tactical': dict(peak=1100, hill=450, g=14, sp=40, a_m=0.62, a_t=0.36, a_g=0.40, riv=3.4, tsp=48),
     'war':      dict(peak=700,  hill=300, g=16, sp=48, a_m=0.42, a_t=0.34, a_g=0.28, riv=3.0, tsp=44),   # war: calm background, story elements stay clearest
-    'micro':    dict(peak=700,  hill=300, g=16, sp=48, a_m=0.42, a_t=0.34, a_g=0.28, riv=3.0, tsp=44),   # micro resmi ep2+ 60 km (Skipper 2026-12-22 13:29 zoom cukup): parameter tenang war, BUKAN jatuh default region; pohon/marsh/gunung micro tetap terbuka (tidak digambar sampai vonis)
+    'micro':    dict(peak=700,  hill=300, g=16, sp=48, a_m=0.42, a_t=0.34, a_g=0.28, riv=3.0, tsp=44),   # micro resmi ep2+ 30 km (Skipper 2026-12-22 16:05 memilih B zoom 30 sungai Cannae khusus micro, menggantikan 60 km): parameter tenang war, BUKAN jatuh default region; pohon/marsh/gunung micro tetap terbuka (tidak digambar sampai vonis)
 }
 _RIV = None
 
@@ -147,6 +147,31 @@ def _sprite_pool(variants):
         from mapstyle.perf import SpriteStamp
         _SPRITE_POOLS[variants] = SpriteStamp(variants=variants)
     return _SPRITE_POOLS[variants]
+
+
+def _sungai_cannae_micro(dr, pts, k):
+    """Sungai gaya Cannae TERKUNCI khusus level micro (Skipper
+    2026-12-22 16:05 memilih B sheet peta asli zoom sungai Cannae,
+    zoom micro 30 km): lebar berlapis pale blue-grey + arsir tepi,
+    jalur sungai dari data geojson engine. Lebar acuan frame 1920
+    (58/52/44/30/12 px) diskalakan k=Wd/1280. KHUSUS micro:
+    region/tactical/war/world memakai garis sungai lama."""
+    if len(pts) < 2: return
+    for _w, _c in ((39, (92, 78, 58, 255)), (35, (196, 178, 140, 255)),
+                   (29, (158, 176, 172, 255)), (20, (178, 194, 190, 255)),
+                   (8, (200, 212, 206, 180))):
+        dr.line(pts, fill=_c, width=max(1, int(round(_w * k))), joint='curve')
+    _acc = 0.0
+    for _p, _q in zip(pts, pts[1:]):
+        _acc += math.hypot(_q[0] - _p[0], _q[1] - _p[1])
+        if _acc < 17 * k: continue
+        _acc = 0.0
+        _vx, _vy = _q[0] - _p[0], _q[1] - _p[1]
+        _L = max(math.hypot(_vx, _vy), 1e-9); _nx, _ny = -_vy / _L, _vx / _L
+        for _side in (-1, 1):
+            _x0, _y0 = _p[0] + _side * _nx * 16 * k, _p[1] + _side * _ny * 16 * k
+            dr.line([(_x0, _y0), (_x0 + _side * _nx * 7 * k, _y0 + _side * _ny * 7 * k)],
+                    fill=(110, 92, 66, 220), width=max(1, int(round(1.4 * k))))
 
 
 def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0, keepout=None):
@@ -293,8 +318,11 @@ def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0
                     c = np.array(cs); x, y = v.proj(c[:, 0], c[:, 1])
                     pts = [(float(a) * Wd / v.elev.shape[1], float(b) * Hd / v.elev.shape[0]) for a, b in zip(x, y)]
                     if len(pts) < 2: continue
-                    dr.line(pts, fill=RIVER_D + (int(255 * 0.55),), width=max(2, int(lv['riv'] * k) + 1), joint='curve')
-                    dr.line(pts, fill=RIVER + (int(255 * 0.85),), width=max(1, int(lv['riv'] * k)), joint='curve')
+                    if level == 'micro' and str(opt.get('sungai_micro') or '').startswith('cannae'):
+                        _sungai_cannae_micro(dr, pts, k); log['sungai_micro'] = 'cannae-khusus-micro'
+                    else:
+                        dr.line(pts, fill=RIVER_D + (int(255 * 0.55),), width=max(2, int(lv['riv'] * k) + 1), joint='curve')
+                        dr.line(pts, fill=RIVER + (int(255 * 0.85),), width=max(1, int(lv['riv'] * k)), joint='curve')
         else:
             from shapely.geometry import box
             bb = box(*v.bbox); mn = {'region': 3.0, 'tactical': 0.9, 'war': 0.3, 'micro': 0.05}.get(level, 1.0)
@@ -304,8 +332,11 @@ def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0
                     if ls.is_empty or ls.geom_type != 'LineString' or ls.length < mn: continue
                     c = np.array(ls.coords); x, y = v.proj(c[:, 0], c[:, 1])
                     pts = [(float(a) * Wd / v.elev.shape[1], float(b) * Hd / v.elev.shape[0]) for a, b in zip(x, y)]
-                    dr.line(pts, fill=RIVER_D + (int(255 * 0.55),), width=max(2, int(lv['riv'] * k) + 1), joint='curve')
-                    dr.line(pts, fill=RIVER + (int(255 * 0.85),), width=max(1, int(lv['riv'] * k)), joint='curve')
+                    if level == 'micro' and str(opt.get('sungai_micro') or '').startswith('cannae'):
+                        _sungai_cannae_micro(dr, pts, k); log['sungai_micro'] = 'cannae-khusus-micro'
+                    else:
+                        dr.line(pts, fill=RIVER_D + (int(255 * 0.55),), width=max(2, int(lv['riv'] * k) + 1), joint='curve')
+                        dr.line(pts, fill=RIVER + (int(255 * 0.85),), width=max(1, int(lv['riv'] * k)), joint='curve')
     except Exception as ex:   # missing river file must not stop a render
         log['river_error'] = str(ex)[:80]
     a = np.asarray(lay)[..., 3] > 0
@@ -318,7 +349,7 @@ def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0
     out = L.convert('RGBA').copy()
     if _layer:   # layering mode: gunung layer sendiri di atas wash (L sudah finish/wash), sungai di atas gunung, label/kota/banner/shield digambar pemanggil sesudahnya di atas semua
         arr = np.asarray(lay).copy()
-        river_m = (arr[..., 2].astype(int) > arr[..., 0].astype(int) + 25) & (arr[..., 3] > 0)
+        river_m = (arr[..., 2].astype(int) > arr[..., 0].astype(int) + (5 if level == 'micro' else 25)) & (arr[..., 3] > 0)   # micro sungai Cannae pale blue-grey (B-R kecil) tetap terdeteksi sungai di layer; level lain ambang lama
         mount_arr = arr.copy(); mount_arr[river_m] = 0
         mount_arr[blk_m & ~blk] = 0   # piksel gunung di kotak keep-out label/kota dibuang, sungai tetap
         river_arr = np.zeros_like(arr); river_arr[river_m] = arr[river_m]

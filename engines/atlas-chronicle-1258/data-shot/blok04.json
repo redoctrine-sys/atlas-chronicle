@@ -10,9 +10,11 @@
  "aturan_terkunci": {
   "region_km": 2000,
   "tactical_km": 1000,
-  "micro_km": 60,
+  "micro_km": 30,
   "micro_formasi": "grid->organik saat kontak",
   "transisi_war_micro": "cut bersih",
+  "sungai_micro": "cannae-lebar-pale-blue-grey-tepi-arsir-khusus-micro",
+  "vonis_micro": "Skipper 2026-12-22 16:05 WIB memilih B atas sheet peta asli zoom sungai Cannae: micro zoom 30 km (menggantikan 60 km) + sungai gaya Cannae lebar pale blue-grey berlapis tepi arsir, KHUSUS micro map saja (region/tactical/war/world tidak berubah)",
   "war_km": 350,
   "war_status": "KANDIDAT BELUM TERKUNCI",
   "banner_hanya": [
@@ -453,15 +455,15 @@
    "vo_teks_terkunci": "Before the siege, Mongol troops broke the canal dikes and flooded the caliph's field army in its camp. The siege itself then lasted less than two weeks.",
    "mode": "micro",
    "level": "micro",
-   "cam_engine": [44.36, 33.31, 0.6449],
-   "catatan_format_engine": "data-shot Blok 4 format rencana scaffold (mode/cam.pusat_lonlat/pins objek), bukan format engine; level+cam_engine [lon,lat,deg] di sampingnya adalah cermin format yang engine baca (deg = 60 km pada lintang 33.31). Konversi penuh shot scaffold->engine belum dilakukan; posisi tetap schematic BELUM VERIFIED, kata VO terkunci tidak diubah.",
+   "cam_engine": [44.36, 33.31, 0.3225],
+   "catatan_format_engine": "data-shot Blok 4 format rencana scaffold (mode/cam.pusat_lonlat/pins objek), bukan format engine; level+cam_engine [lon,lat,deg] di sampingnya adalah cermin format yang engine baca (deg = 30 km pada lintang 33.31). Konversi penuh shot scaffold->engine belum dilakukan; posisi tetap schematic BELUM VERIFIED, kata VO terkunci tidak diubah.",
    "cam": {
     "pusat_lonlat": [
      44.36,
      33.31
     ],
-    "zoom_km": 60,
-    "status_zoom": "TERKUNCI (rekomendasi A, Skipper 2026-12-22 12:41)"
+    "zoom_km": 30,
+    "status_zoom": "TERKUNCI B zoom 30 sungai Cannae khusus micro (Skipper 2026-12-22 16:05, menggantikan micro 60)"
    },
    "act": [
     "Mongol Empire",
@@ -489,14 +491,14 @@
     }
    ],
    "visual_utama": "peta",
-   "aksi": "Cut bersih war->micro 60; blok grid bergerak kaku sepanjang panah; morph grid->organik hanya saat kontak banjir/kamp; air satu pop; schematic/[BELUM VERIFIED]",
+   "aksi": "Cut bersih war->micro 30 sungai Cannae khusus micro; blok grid bergerak kaku sepanjang panah; morph grid->organik hanya saat kontak banjir/kamp; air satu pop; schematic/[BELUM VERIFIED]",
    "panel": null,
    "panel_kata_kunci": "flooded",
    "panel_start_dtk": null,
    "panel_kata_kunci_dtk": null,
    "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
    "catatan": null,
-   "zoom_micro": 60,
+   "zoom_micro": 30,
    "inset_keymap": {
     "posisi": "pojok kanan atas",
     "isi": "war, penanda area micro"
@@ -514,16 +516,16 @@
    "vo_teks_terkunci": "On 10 February 1258, Baghdad surrendered. The caliph came out and gave up his city.",
    "mode": "micro->war",
    "level": "micro",
-   "cam_engine": [44.36, 33.31, 0.6449],
+   "cam_engine": [44.36, 33.31, 0.3225],
    "transisi_keluar": "cut bersih micro->war (shot berikutnya level war)",
-   "catatan_format_engine": "data-shot Blok 4 format rencana scaffold (mode/cam.pusat_lonlat/pins objek), bukan format engine; level+cam_engine [lon,lat,deg] di sampingnya adalah cermin format yang engine baca (deg = 60 km pada lintang 33.31). Konversi penuh shot scaffold->engine belum dilakukan; posisi tetap schematic BELUM VERIFIED, kata VO terkunci tidak diubah.",
+   "catatan_format_engine": "data-shot Blok 4 format rencana scaffold (mode/cam.pusat_lonlat/pins objek), bukan format engine; level+cam_engine [lon,lat,deg] di sampingnya adalah cermin format yang engine baca (deg = 30 km pada lintang 33.31). Konversi penuh shot scaffold->engine belum dilakukan; posisi tetap schematic BELUM VERIFIED, kata VO terkunci tidak diubah.",
    "cam": {
     "pusat_lonlat": [
      44.36,
      33.31
     ],
-    "zoom_km": 60,
-    "status_zoom": "micro 60 TERKUNCI; war 350 KANDIDAT BELUM TERKUNCI"
+    "zoom_km": 30,
+    "status_zoom": "micro 30 TERKUNCI B sungai Cannae khusus micro (Skipper 2026-12-22 16:05); war 350 KANDIDAT BELUM TERKUNCI"
    },
    "act": [
     "Mongol Empire",
@@ -550,7 +552,7 @@
    "panel_kata_kunci_dtk": null,
    "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
    "catatan": null,
-   "zoom_micro": 60,
+   "zoom_micro": 30,
    "inset_keymap": {
     "posisi": "pojok kanan atas",
     "isi": "war saat micro; region saat war"

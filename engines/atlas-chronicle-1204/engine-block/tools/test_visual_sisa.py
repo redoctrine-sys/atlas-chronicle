@@ -406,7 +406,7 @@ class HardSubject(unittest.TestCase):
 
 
 class MicroLevel(unittest.TestCase):
-    """Micro level resmi ep2+ 60 km (Skipper 2026-12-22 13:29 zoom cukup):
+    """Micro level resmi ep2+ 30 km (Skipper 2026-12-22 16:05 B zoom 30 sungai Cannae khusus micro, menggantikan 60):
     engine mengenal micro, sungai/landscape tidak jatuh default region;
     banner/pohon/gunung micro terbuka -> ditahan, bukan diputuskan."""
 
@@ -420,13 +420,21 @@ class MicroLevel(unittest.TestCase):
         self.assertEqual(VG.panel_floor('micro', PNL), 320)
 
     def test_baghdad_micro_river_not_filtered(self):
-        # frame micro Baghdad 60x33,3 km: busur Tigris +-45 km harus lolos
+        # frame micro Baghdad 30 km: busur Tigris harus lolos
         # ambang micro (dulu gugur jatuh ambang region 120 km, panel kosong)
         from mapstyle.river_route import pilih_sungai
         data = os.path.join(ENG, 'mapstyle', 'fonts')
-        bbox = (44.10, 33.18, 44.74, 33.48)
+        bbox = (44.20, 33.23, 44.52, 33.41)   # frame micro 30 km Baghdad
         names = [r['nama'] for r in pilih_sungai(bbox, data, level='micro')]
         self.assertIn('Tigris', names)
+
+    def test_sungai_cannae_khusus_micro(self):
+        ls = open(os.path.join(ENG, 'landscape.py'), encoding='utf-8').read()
+        self.assertIn("level == 'micro' and str(opt.get('sungai_micro')", ls)
+        self.assertIn('_sungai_cannae_micro', ls)
+        wv = open(os.path.join(ENG, 'mapstyle', 'war_v18.py'), encoding='utf-8').read()
+        self.assertIn("if level == 'micro':   # sungai Cannae", wv)
+        self.assertIn('W * 44.0 / 1920.0', wv)
 
     def test_dispatch_source(self):
         src = open(os.path.join(ENG, 'block_engine.py'), encoding='utf-8').read()
@@ -475,12 +483,12 @@ class AuditMicro20261222(unittest.TestCase):
         box = IK.inset_box(1120, 630)
         self.assertEqual(box[2], 1120 - IK.MARGIN)   # pojok kanan atas
         self.assertEqual(box[1], IK.MARGIN)
-        zr = IK.zoom_rect(box, 60, 350)   # micro di dalam war
-        self.assertAlmostEqual((zr[2] - zr[0]) / (box[2] - box[0]), 60 / 350, places=3)
+        zr = IK.zoom_rect(box, 30, 350)   # micro 30 di dalam war
+        self.assertAlmostEqual((zr[2] - zr[0]) / (box[2] - box[0]), 30 / 350, places=3)
         zr2 = IK.zoom_rect(box, 1000, 2000)   # tactical di dalam region
         self.assertAlmostEqual((zr2[2] - zr2[0]) / (box[2] - box[0]), 0.5, places=3)
         im = Image.new('RGBA', (1120, 630), (0, 0, 0, 255))
-        out = IK.draw_inset(ImageDraw.Draw(im), 1120, 630, 60, 350, 'WAR')
+        out = IK.draw_inset(ImageDraw.Draw(im), 1120, 630, 30, 350, 'WAR')
         self.assertEqual(out, box)
         self.assertNotEqual(im.getpixel((box[0] + 2, box[1] + 2))[:3], (0, 0, 0))
         self.assertIn("from mapstyle.inset_keymap import draw_inset", self.SRC)
@@ -546,7 +554,7 @@ class AuditMicro20261222(unittest.TestCase):
             self.assertEqual(sh['level'], 'micro')
             lon, lat, deg = sh['cam_engine']
             self.assertEqual([lon, lat], sh['cam']['pusat_lonlat'])
-            self.assertAlmostEqual(deg * 111.32 * math.cos(math.radians(lat)), 60, delta=0.1)
+            self.assertAlmostEqual(deg * 111.32 * math.cos(math.radians(lat)), 30, delta=0.1)   # micro 30 TERKUNCI B 2026-12-22 16:05
             self.assertIn('BELUM VERIFIED', sh['catatan_format_engine'])
 
 if __name__ == '__main__':

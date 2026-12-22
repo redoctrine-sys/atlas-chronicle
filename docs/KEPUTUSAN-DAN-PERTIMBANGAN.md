@@ -1266,6 +1266,24 @@ sebelum hal-hal itu diperiksa.
   produksi); pohon/gunung micro tetap terbuka. Koreksi
   Skipper 13:49: "Oke kunci" atas sheet logo outline adalah
   kunci logo outline, bukan panah.
+- **Micro 30 + sungai Cannae KHUSUS micro TERKUNCI
+  2026-12-22 16:05 WIB:** Skipper memilih **B** atas sheet
+  peta asli zoom sungai Cannae (A micro 60 vs B zoom 30),
+  lalu menegaskan khusus micro map. Zoom micro **30 km**
+  menggantikan 60 km (kunci 12:41/13:29 jadi riwayat);
+  sungai micro gaya Cannae: lebar berlapis pale blue-grey +
+  arsir tepi cokelat, jalur data geojson engine.
+  **Region/tactical/war/world zoom dan sungai tidak
+  berubah.** Propagasi: config `zoom_micro_km: 30` +
+  `sungai_micro_terkunci`/`landscape.sungai_micro` cannae-*
+  template + 24 blok, data-shot Blok 4 B4-09/B4-10 cam 30 km,
+  gate preflight `zoom_micro` (30 km) + `sungai_micro` baru
+  + tes, engine `landscape._sungai_cannae_micro` (micro
+  tanpa spec war) + `war_v18` ribbon lebar `level=='micro'`
+  saja (micro ber-spec war), skill map-timeline/
+  story-and-shots/atlas-chronicle-engine, checklist.
+  Pohon/gunung micro tetap terbuka; war 350 tetap kandidat;
+  renderer blok titik micro tetap belum selesai.
 - **Panah micro TERKUNCI gradasi A alpha 2026-12-22 13:50
   WIB:** Skipper "Kunci" atas sheet panah gradasi
   (rekomendasi A alpha; B warna dan C taper+alpha tidak

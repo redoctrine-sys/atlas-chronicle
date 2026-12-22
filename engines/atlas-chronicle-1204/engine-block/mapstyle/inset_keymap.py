@@ -28,7 +28,7 @@ def inset_box(mw, mh, y0=MARGIN):
 def zoom_rect(box, cam_km, parent_km):
     """Kotak area zoom di tengah inset: fraksi lebar = cam/induk,
     fraksi tinggi sama (aspek frame sama), minimum 6 px agar terbaca
-    (micro 60/350 = 0,17; war 350/2000 = 0,175; tactical 1000/2000 = 0,5)."""
+    (micro 30/350 = 0,086; war 350/2000 = 0,175; tactical 1000/2000 = 0,5)."""
     frac = min(max(float(cam_km) / float(parent_km), 0.0), 1.0) if parent_km else 1.0
     bw, bh = box[2] - box[0], box[3] - box[1]
     w = max(6.0, bw * frac)

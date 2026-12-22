@@ -78,7 +78,7 @@ Bila produksi memakai skill `map-timeline`, angka tampilan, layout, gerak, kamer
 **Atlas Chronicles — shot plan per baris, zoom, simbol regional (catatan Skipper pilot 1204, 2026-12-14).** Plan melayani konsep script-forge §5.3: kondisi dunia pada potongan linimasa, family utuh siapa–kenapa–efek dengan ironi terang, tersusun blok per babak tahun (pilot: 21 blok, 4 babak) — peristiwa judul penanda waktu, bukan pusat yang semua shot mengorbit padanya. Struktur babak/blok dari peta beat naskah dicatat apa adanya di plan (`rentang_bab` per babak, blok per family); plan tidak menyusun ulang family menjadi potongan pendek.
 
 - **Shot plan per baris.** Tiap baris narasi terkunci punya entri shot-nya sendiri di plan; penggabungan beberapa baris dalam satu shot hanya bila dinyatakan eksplisit di `baris[]` shot itu. Tidak ada baris yatim tanpa shot dan tidak ada shot narasi tanpa baris sumber. Onset/durasi per baris tetap dibaca dari `vo-manifest.json` (urutan masuk di atas).
-- **5 level zoom per event ep2+** (4 level ep1/riwayat). Tiap event ditetapkan level zoom-nya — (1) dunia/konteks luas, (2) region 2000, (3) **tactical 1000**, (4) **war 350 kandidat belum terkunci**, (5) **micro 60 terkunci** (Skipper 2026-12-22 13:29 zoom cukup; hanya bila detail perang menentukan hasil, inset micro = war, unit micro terkunci 13:45 tanpa banner, pohon/gunung micro terbuka) — dan level itu dicatat per shot event tersebut beserta kanvas + alasan (kontrak `mt` di atas). Level dipilih menurut skala yang harus terbaca pada event itu; berpindah level mengikuti aturan zoom hemat (hanya saat pindah arc/area jauh), bukan naik-turun level tiap baris.
+- **5 level zoom per event ep2+** (4 level ep1/riwayat). Tiap event ditetapkan level zoom-nya — (1) dunia/konteks luas, (2) region 2000, (3) **tactical 1000**, (4) **war 350 kandidat belum terkunci**, (5) **micro 30 terkunci** (Skipper 2026-12-22 16:05 memilih B zoom 30 + sungai Cannae khusus micro, menggantikan 60; hanya bila detail perang menentukan hasil, inset micro = war, unit micro terkunci 13:45 tanpa banner, pohon/gunung micro terbuka) — dan level itu dicatat per shot event tersebut beserta kanvas + alasan (kontrak `mt` di atas). Level dipilih menurut skala yang harus terbaca pada event itu; berpindah level mengikuti aturan zoom hemat (hanya saat pindah arc/area jauh), bukan naik-turun level tiap baris.
 - **Simbol regional/taktis: tanpa blok pasukan (v1.1.3).** Gerak ditunjukkan panah jalur asli + cincin kota aktif/X kontak; blok pasukan hanya di battle.
 - **Pertempuran tanpa wash, panah boleh (keputusan Skipper 2026-12-15).** Panah perang tumbuh sebelum blok bergerak, maks 2/pihak, berhenti garis kontak, memudar saat X muncul. Blok volume datar (1 blok = 1 kompi relatif) bergerak langsung, perisai leader datar + nama menempel, border wilayah putus-putus, terrain ditonjolkan. X merah tanpa border/halo putih hanya muncul saat kontak, blok kontak menempel dekat X.
 - **Panah regional: kepala menyambung.** Panah gerak/rute di skala regional wajib **kepalanya menyambung** ke badan panah dan berhenti di tujuannya — kepala panah tidak terpisah, melayang, atau berhenti sebelum tujuan.
@@ -1022,8 +1022,14 @@ sana. **Episode 1 apa adanya**, tidak render ulang karena bagian ini.
   `beegnyc-editing-taste` adalah kerangka uji, bukan gerbang;
   contoh timeline baru draft, jangan klaim assembly/render
   sebelum file render + VO/BGM + QC ada.
-- **Micro level resmi kelima ep2+** (60 km cukup, Skipper
-  2026-12-22 13:29 WIB; engine mengenal `level: micro`;
+- **Micro level resmi kelima ep2+** (30 km, Skipper
+  2026-12-22 16:05 WIB memilih B atas sheet peta asli zoom
+  sungai Cannae, menggantikan 60 km; **sungai gaya Cannae
+  lebar pale blue-grey berlapis tepi arsir khusus micro map
+  saja**, region/tactical/war/world tidak berubah; deklarasi
+  config `sungai_micro_terkunci`/`landscape.sungai_micro`
+  cannae-*, gate `zoom_micro` + `sungai_micro`; engine
+  mengenal `level: micro`;
   pohon/gunung micro terbuka ditahan sampai vonis).
   **Unit micro TERKUNCI 13:45** ("Oke nice. Lock unit"):
   blok titik kecil memanjang atas-bawah tegak lurus kamera

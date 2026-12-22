@@ -31,7 +31,8 @@ Gate:
   banner_region   ERROR ep2+
   panah_micro     ERROR ep2+: panah micro TERKUNCI gradasi A alpha Skipper 2026-12-22 13:50 "Kunci" (ekor transparan -> kepala pekat, rout terbalik); blok micro ber-arrow wajib deklarasi arrow_tipe (serang|flank|mundur|rout|tembakan) + arrow_style=gradasi-alpha-A
   unit_micro      ERROR ep2+: unit micro TERKUNCI Skipper 2026-12-22 13:45 (blok titik memanjang atas-bawah tegak 0, satu logo unit pojok kanan atas infanteri tanpa, leader shield emblem power di posisi logo unit, TANPA banner, kiri vs kanan map rotate utara menyesuaikan); blok micro ber-banner / leader >1 per pihak / leader+logo_unit bersamaan / gaya logo unit bukan outline / gaya shield leader bukan solid = ERROR (vonis final logo outline Skipper 13:49 'Oke kunci'; panah micro gradasi A terkunci 13:50, gate panah_micro)
-  zoom_micro      ERROR ep2+: micro terkunci 60 km (Skipper setuju rekomendasi A Case 5 2026-12-22); di luar toleransi 5% wajib alasan_zoom tertulis (laut Petrion pengecualian beralasan)
+  zoom_micro      ERROR ep2+: micro terkunci 30 km (Skipper 2026-12-22 16:05 memilih B zoom 30 sungai Cannae khusus micro, menggantikan 60 km); di luar toleransi 5% wajib alasan_zoom tertulis (laut Petrion pengecualian beralasan)
+  sungai_micro    ERROR ep2+: sungai micro TERKUNCI gaya Cannae lebar pale blue-grey berlapis tepi arsir KHUSUS micro (Skipper 2026-12-22 16:05 B); config landscape.sungai_micro wajib cannae-* bila war_micro menguncinya, deklarasi sungai_style/sungai_micro shot micro bukan cannae = ERROR; level lain tidak kena gate ini
   transisi_region_tactical ERROR ep2+: region->tactical dalam arc = zoom saja 0,8 dtk tanpa blend/pan (Skipper memilih C klip uji 1 Blok 4 2026-12-22); shot tactical sesudah region wajib deklarasi transisi_dari_sebelumnya=zoom-saja bila config menguncinya
   camp_region     ERROR ep2+: camp/event kecil di region dilarang, hanya tactical/war (cincin event kota penting tetap): banner/shield pasukan di region dilarang, hanya tactical/war (Skipper 21:55)
   rail_span       rail.title tidak mencakup tahun shot blok (engine memperbaiki otomatis; hanya info)
@@ -427,6 +428,18 @@ def run_block(assets, n, deny, over, plan):
                 if _gaya != 'gradasi-alpha-A':
                     add(k, 'panah_micro', 'error',
                         'arrow_style panah micro %r: wajib gradasi-alpha-A, ekor transparan -> kepala pekat (TERKUNCI Skipper 13:50 Kunci; B warna/C taper tidak dipilih)' % (_gaya,))
+        # sungai micro TERKUNCI gaya Cannae KHUSUS micro (Skipper
+        # 2026-12-22 16:05 memilih B zoom 30): lebar pale blue-grey
+        # berlapis tepi arsir; region/tactical/war/world tidak berubah.
+        if EPISODE[0] >= 2 and _shot_level(s, cfg) == 'micro' and _wm.get('sungai_micro_terkunci'):
+            _ls_sungai = (cfg.get('style', {}).get('landscape') or {}).get('sungai_micro')
+            if not str(_ls_sungai or '').startswith('cannae'):
+                add(k, 'sungai_micro', 'error',
+                    'landscape.sungai_micro %r: wajib cannae-* sungai lebar pale blue-grey tepi arsir KHUSUS micro (TERKUNCI Skipper 2026-12-22 16:05 B)' % (_ls_sungai,))
+            _dek_sungai = s.get('sungai_style') or s.get('sungai_micro') or (r_ or {}).get('sungai_style')
+            if _dek_sungai and not str(_dek_sungai).startswith('cannae'):
+                add(k, 'sungai_micro', 'error',
+                    'deklarasi sungai micro %r: wajib gaya Cannae khusus micro (TERKUNCI Skipper 2026-12-22 16:05 B)' % (_dek_sungai,))
         # camp/event kecil hanya tactical/war (Skipper 21:37-21:55):
         # pin region bukan kota penting/kota resmi = camp/event kecil.
         if EPISODE[0] >= 2 and _shot_level(s, cfg) == 'region' and s.get('pins'):
