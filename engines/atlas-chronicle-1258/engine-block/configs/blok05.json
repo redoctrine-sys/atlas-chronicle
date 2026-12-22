@@ -240,21 +240,33 @@
    "renderer": "mapstyle/frame_furniture.py draw_inset_panel/draw_inset_border + INSET_PARENT",
    "acuan_visual": "~/workspace/your_files/region2000-inset-world-legend-tinggi112-20261222.png",
    "vonis": "Skipper 2026-12-22 22:24 'Di map region berikan inset map world. Bordernya sama dengan border legend dan subtitle'; 22:31 Skipper legend region dilebarkan sedikit agar bagian bawah tidak terlalu nempel logo-logo; 22:34 koreksi 'Ke bawahnya. Bukan sampingnya' — lebar tetap 272px, tinggi 100->112px",
-   "legend_lebar_px_1080p": 272, "legend_tinggi_px_1080p": 112
+   "legend_lebar_px_1080p": 272,
+   "legend_tinggi_px_1080p": 112
   },
   "judul_atas_region_terkunci": {
    "on": true,
-   "model": "act-arc-blok-plakat-atas-kiri",
-   "format_nama": "Act {babak}. {arc}: {blok}",
-   "aturan_nama": "babak = nomor babak angka Arab; arc = benang/keluarga cerita blok itu; blok = nama gerakan/peristiwa spesifik blok itu; tanpa nomor blok, tanpa rentang tahun, tanpa judul babak puitis di judul atas (judul babak tetap di selingan jeda napas); kapitalisasi nama tampil apa adanya dari data, jangan title-case otomatis; contoh terkunci Act 2. Baghdad: The Fall of Baghdad",
-   "posisi": "atas-kiri region map x88 y36 tinggi64px/1080p, lebar mengikuti teks + padding32px tiap sisi, tepi kanan maks x1528 sebelum inset world",
+   "model": "act-arc-blok-tahun-border-ornamental-center",
+   "format_nama": "Act {babak}. {arc}: {blok} ({tahun})",
+   "aturan_nama": "babak = nomor babak angka Arab; arc = benang/keluarga cerita blok itu; blok = nama gerakan/peristiwa spesifik blok itu; tahun = tahun peristiwa blok itu dari data, tanggal ditulis jujur (contoh Baghdad 1258); tanpa nomor blok, tanpa rentang tahun, tanpa judul babak puitis di judul atas (judul babak tetap di selingan jeda napas); kapitalisasi nama tampil apa adanya dari data, jangan title-case otomatis; contoh Act 2. Baghdad: The Fall of Baghdad (1258)",
+   "posisi": "CENTER atas region map, pusat x960/1080p y32 tinggi80px, lebar mengikuti teks + padding64px tiap sisi, tepi kanan maks x1528 sebelum inset world; zona judul keep-out label peta",
    "font": "AlegreyaSC-Bold 34px/1080p, menyusut hanya sampai 24px bila nama panjang; lebih panjang = nama dipendekkan di data",
-   "plakat": "sama seperti box subtitle/legend/inset: perkamen sudut membulat radius8, garis luar sepia (116,84,50) 2px, garis dalam inset4 radius6 alpha140, gradasi krem, bayangan lembut",
+   "border": "ornamental gaya referensi Skipper 22:51: isi plakat perkamen subtitle + garis ganda sepia persegi + scroll acanthus empat sudut + ornamen kunci tengah atas-bawah + diamond seperempat tepi, digambar code di engine (bukan generate per blok)",
    "scope": "region map ep2+; level lain tidak diubah vonis ini; episode 1 apa adanya",
-   "renderer": "mapstyle/frame_furniture.py judul_atas_region()/draw_judul_atas_region()",
-   "deklarasi_data_shot": "judul_atas {babak, arc, blok, teks} dengan teks persis format; gate judul_atas_region ERROR ep2+",
-   "acuan_visual": "~/workspace/your_files/region2000-judul-atas-act2-baghdad-20261222.png",
-   "vonis": "Skipper 2026-12-22 22:41 WIB: di bagian atas region map ada babak, arc dan block name; contoh Act 2. Baghdad : the fall of baghdad; aturan namanya dikunci begitu"
+   "renderer": "mapstyle/frame_furniture.py judul_atas_region()/draw_judul_atas_region()/draw_ornamental_title_panel()",
+   "deklarasi_data_shot": "judul_atas {babak, arc, blok, tahun, teks} dengan teks persis format; gate judul_atas_region ERROR ep2+",
+   "acuan_visual": "~/workspace/your_files/region2000-judul-center-ornamental-tahun-font-alegreya-20261222.png",
+   "vonis": "Skipper 2026-12-22 22:41 judul atas dikunci; 22:49 tambah tahun; 22:51 border judul style referensi + letak center; 22:53 tiga perubahan dilakukan"
+  },
+  "font_legend_inset_terkunci": {
+   "on": true,
+   "model": "alegreya-sama-subtitle-size-disesuaikan",
+   "font_family": "Alegreya",
+   "subtitle": "Alegreya Regular 24px/1080p (tidak berubah)",
+   "legend_title": "Alegreya Bold 19px/1080p",
+   "legend_label": "Alegreya Medium 18px/1080p",
+   "inset_tab": "Alegreya Bold 15px/1080p",
+   "aturan": "font legend dan inset SAMA keluarga Alegreya dengan subtitle, ukuran/weight disesuaikan konteks furniture (bukan Alegreya Sans, bukan 24px semua); renderer frame_furniture furniture_font() + konstanta LEGEND_TITLE_FONT_PX/LEGEND_LABEL_FONT_PX/INSET_TAB_FONT_PX; gate font_legend_inset ERROR ep2+",
+   "vonis": "Skipper 2026-12-22 22:53: font dari legend dan inset samakan dengan font subtitle, sizenya sesuaikan"
   }
  },
  "rail": {

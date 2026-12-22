@@ -42,6 +42,8 @@ Gate:
   world_parchment ERROR ep2+: world B parchment olive TANPA legend TERKUNCI (Skipper 2026-12-22 21:33 'B. Tapi tanpa legend', 21:34 'Oke'); daratan olive-sage, laut krem hangat, wash watercolor muted; config style.world_parchment_terkunci wajib B-parchment-olive-tanpa-legend, deklarasi world_style/legend world menyimpang = ERROR; region/tactical tidak diubah
   shield_river_floral ERROR ep2+: shield negara terverifikasi/polos + river curve + border legend+inset plakat sama seperti box subtitle radius8 garis ganda sepia (inset region=world 22:24) tanpa floral + kota penting tanpa ring TERKUNCI (Skipper 2026-12-22 21:52, floral dibatalkan 22:07); charge hanya terverifikasi entitas+tanggal sumber tercatat, ragu=polos, salib bukan default, sabit bukan Muslim generik, legend tanpa entri Shield, river Chaikin bukan poligon tajam, ring kota penting dihapus; config style.shield_river_floral_terkunci wajib model itu + border_pattern plakat-subtitle-radius8-garis-ganda-sepia + inset_border_pattern plakat-subtitle-radius8-garis-ganda-sepia, deklarasi shield_style/river_style/legend_shield/event_ring/legend_border/inset_border menyimpang = ERROR
   label_sea_presisi ERROR ep2+: letak font SEA PRESISI (Skipper 2026-12-22 22:12; river DIBATALKAN 22:24 "Revert untuk river. Untuk sea simpan" -- label sungai kembali anchor tengah busur lama); laut footprint teks+ombak wajib di air bila mask darat ada dan jauh dari pantai, anchor/sumbu data-shot digeser secukupnya, seluruh footprint di area aman border; ukuran font tidak berubah; config style.label_sea_presisi_terkunci wajib model presisi-footprint-di-air-river-anchor-tengah-busur, deklarasi river_label_style selain anchor-tengah-busur / sea_label_style selain presisi-footprint-di-air = ERROR
+  judul_atas_region ERROR ep2+: judul atas region TERKUNCI (Skipper 2026-12-22 22:41, diubah 22:49-22:53 tambah tahun + border ornamental referensi di CENTER atas); format Act {babak}. {arc}: {blok} ({tahun}), tahun dari data tanggal jujur, border garis ganda sepia scroll acanthus sudut ornamen kunci tengah digambar code; config style.judul_atas_region_terkunci wajib model act-arc-blok-tahun-border-ornamental-center, deklarasi judul_atas tanpa tahun/teks menyimpang = ERROR
+  font_legend_inset ERROR ep2+: font legend + inset SAMA Alegreya seperti subtitle, size disesuaikan (Skipper 2026-12-22 22:53); subtitle Regular 24, legend judul Bold 19 label Medium 18, tab inset Bold 15; config style.font_legend_inset_terkunci wajib model alegreya-sama-subtitle-size-disesuaikan, deklarasi legend_font/inset_font bukan Alegreya = ERROR
   camp_region     ERROR ep2+: camp/event kecil di region dilarang, hanya tactical/war (cincin event kota penting tetap): banner/shield pasukan di region dilarang, hanya tactical/war (Skipper 21:55)
   rail_span       rail.title tidak mencakup tahun shot blok (engine memperbaiki otomatis; hanya info)
 
@@ -314,30 +316,39 @@ def run_block(assets, n, deny, over, plan):
             add('blok%02d' % n, 'region_inset_world', 'error',
                 'style.region_inset_world_terkunci %r: wajib region-inset-world-border-plakat-subtitle parent world border plakat subtitle legend_lebar_px_1080p=272 legend_tinggi_px_1080p=112 (TERKUNCI Skipper 2026-12-22 22:24 inset region=world, 22:34 koreksi legend region ke bawah bukan sampingnya: lebar tetap 272 tinggi 100->112 supaya logo bawah tidak nempel border)' % (_ri,))
 
-    # judul atas region babak+arc+nama blok (Skipper 22:41).
+    # judul atas region babak+arc+nama blok+tahun, border ornamental
+    # referensi di center (Skipper 22:41, diubah 22:49-22:53).
     if EPISODE[0] >= 2:
         _ja = cfg.get('style', {}).get('judul_atas_region_terkunci') or {}
         if not (_ja.get('on') is True
-                and _ja.get('model') == 'act-arc-blok-plakat-atas-kiri'
-                and _ja.get('format_nama') == 'Act {babak}. {arc}: {blok}'):
+                and _ja.get('model') == 'act-arc-blok-tahun-border-ornamental-center'
+                and _ja.get('format_nama') == 'Act {babak}. {arc}: {blok} ({tahun})'):
             add('blok%02d' % n, 'judul_atas_region', 'error',
-                'style.judul_atas_region_terkunci %r: wajib act-arc-blok-plakat-atas-kiri format Act {babak}. {arc}: {blok} (TERKUNCI Skipper 2026-12-22 22:41 babak+arc+block name di atas region map, contoh Act 2. Baghdad: The Fall of Baghdad)' % (_ja,))
+                'style.judul_atas_region_terkunci %r: wajib act-arc-blok-tahun-border-ornamental-center format Act {babak}. {arc}: {blok} ({tahun}) (TERKUNCI Skipper 2026-12-22 22:41, diubah 22:49 tambah tahun + 22:51 border ornamental referensi center atas, contoh Act 2. Baghdad: The Fall of Baghdad (1258))' % (_ja,))
         _dek_ja = ds.get('judul_atas')
         if _dek_ja is not None:
             _teks_wajib = None
             if isinstance(_dek_ja, dict):
                 try:
-                    _teks_wajib = 'Act %d. %s: %s' % (
+                    _teks_wajib = 'Act %d. %s: %s (%d)' % (
                         int(_dek_ja.get('babak')),
                         str(_dek_ja.get('arc') or '').strip(),
-                        str(_dek_ja.get('blok') or '').strip())
+                        str(_dek_ja.get('blok') or '').strip(),
+                        int(_dek_ja.get('tahun')))
                 except Exception:
                     _teks_wajib = None
             if (not _teks_wajib or not str(_dek_ja.get('arc') or '').strip()
                     or not str(_dek_ja.get('blok') or '').strip()
                     or _dek_ja.get('teks') != _teks_wajib):
                 add('blok%02d' % n, 'judul_atas_region', 'error',
-                    'judul_atas %r: wajib {babak, arc, blok, teks} teks persis Act {babak}. {arc}: {blok} (TERKUNCI Skipper 2026-12-22 22:41)' % (_dek_ja,))
+                    'judul_atas %r: wajib {babak, arc, blok, tahun, teks} teks persis Act {babak}. {arc}: {blok} ({tahun}) (TERKUNCI Skipper 2026-12-22 22:41, tahun 22:49)' % (_dek_ja,))
+        # font legend+inset sama Alegreya seperti subtitle (22:53)
+        _fl = cfg.get('style', {}).get('font_legend_inset_terkunci') or {}
+        if not (_fl.get('on') is True
+                and _fl.get('model') == 'alegreya-sama-subtitle-size-disesuaikan'
+                and _fl.get('font_family') == 'Alegreya'):
+            add('blok%02d' % n, 'font_legend_inset', 'error',
+                'style.font_legend_inset_terkunci %r: wajib alegreya-sama-subtitle-size-disesuaikan font_family Alegreya (TERKUNCI Skipper 2026-12-22 22:53 font legend+inset samakan subtitle sizenya sesuaikan: legend Bold19/Medium18, tab inset Bold15, subtitle Regular24)' % (_fl,))
 
     for _si, s in enumerate(ds['shots']):
         k = s['kode']
@@ -423,17 +434,23 @@ def run_block(assets, n, deny, over, plan):
                 _tw = None
                 if isinstance(_dek_judul, dict):
                     try:
-                        _tw = 'Act %d. %s: %s' % (
+                        _tw = 'Act %d. %s: %s (%d)' % (
                             int(_dek_judul.get('babak')),
                             str(_dek_judul.get('arc') or '').strip(),
-                            str(_dek_judul.get('blok') or '').strip())
+                            str(_dek_judul.get('blok') or '').strip(),
+                            int(_dek_judul.get('tahun')))
                     except Exception:
                         _tw = None
                 if (not _tw or not str(_dek_judul.get('arc') or '').strip()
                         or not str(_dek_judul.get('blok') or '').strip()
                         or _dek_judul.get('teks') != _tw):
                     add(k, 'judul_atas_region', 'error',
-                        'judul_atas %r: wajib teks persis Act {babak}. {arc}: {blok} (TERKUNCI Skipper 2026-12-22 22:41)' % (_dek_judul,))
+                        'judul_atas %r: wajib teks persis Act {babak}. {arc}: {blok} ({tahun}) (TERKUNCI Skipper 2026-12-22 22:41, tahun 22:49)' % (_dek_judul,))
+            for _fk in ('legend_font', 'inset_font'):
+                _fv = s.get(_fk) or (r_ or {}).get(_fk)
+                if _fv and str(_fv).strip().lower() != 'alegreya':
+                    add(k, 'font_legend_inset', 'error',
+                        '%s %r: wajib Alegreya sama seperti subtitle (TERKUNCI Skipper 2026-12-22 22:53, size disesuaikan)' % (_fk, _fv))
             _dek_rp = s.get('region_style') or (r_ or {}).get('region_style')
             if _dek_rp and _dek_rp != 'A-parchment-penuh-wash-hard-H3':
                 add(k, 'region_parchment', 'error',

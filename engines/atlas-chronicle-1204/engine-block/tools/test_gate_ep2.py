@@ -88,8 +88,11 @@ def config_blok(n, style_extra=None):
                           on=True,
                           model='presisi-footprint-di-air-river-anchor-tengah-busur'),
                       judul_atas_region_terkunci=dict(
-                          on=True, model='act-arc-blok-plakat-atas-kiri',
-                          format_nama='Act {babak}. {arc}: {blok}')),
+                          on=True, model='act-arc-blok-tahun-border-ornamental-center',
+                          format_nama='Act {babak}. {arc}: {blok} ({tahun})'),
+                      font_legend_inset_terkunci=dict(
+                          on=True, model='alegreya-sama-subtitle-size-disesuaikan',
+                          font_family='Alegreya')),
                **(style_extra or {})},
         rail=dict(title='1251-1264', subtitle='', names=[]),
         legend=dict(max_rows=3),
@@ -406,15 +409,40 @@ def main():
                                       blok='The Fall of Baghdad',
                                       teks='Act 2. Baghdad: The Fall of Baghdad'))],
         [pembuka()])
-    cek('POSITIF judul atas Act 2. Baghdad: The Fall of Baghdad = tanpa ERROR',
+    cek('POSITIF judul atas tanpa tahun = ERROR judul_atas_region',
+        rc == 2 and 'judul_atas_region' in gates(t), 'rc=%s %s' % (rc, gates(t)))
+    rc, t, out = run_preflight(
+        [shot_pembuka(judul_atas=dict(babak=2, arc='Baghdad',
+                                      blok='The Fall of Baghdad', tahun=1258,
+                                      teks='Act 2. Baghdad: The Fall of Baghdad (1258)'))],
+        [pembuka()])
+    cek('POSITIF judul atas Act 2. Baghdad: The Fall of Baghdad (1258) = tanpa ERROR',
         rc == 0 and not gates(t), 'rc=%s %s' % (rc, gates(t)))
+    rc, t, out = run_preflight(
+        [shot_pembuka(legend_font='Alegreya Sans')], [pembuka()])
+    cek('deklarasi legend_font Sans = ERROR font_legend_inset',
+        rc == 2 and 'font_legend_inset' in gates(t), 'rc=%s %s' % (rc, gates(t)))
+    rc, t, out = run_preflight(
+        [shot_pembuka()], [pembuka()],
+        style_extra=dict(font_legend_inset_terkunci=dict(
+            on=True, model='sans', font_family='Alegreya Sans')))
+    cek('config font legend/inset Sans = ERROR font_legend_inset',
+        rc == 2 and 'font_legend_inset' in gates(t), 'rc=%s %s' % (rc, gates(t)))
     from mapstyle.frame_furniture import (judul_atas_region as _jar,
-        JUDUL_ATAS_REGION_FORMAT as _jaf)
-    cek('renderer format judul atas region terkunci',
-        _jaf == 'Act {babak}. {arc}: {blok}'
-        and _jar(2, 'Baghdad', 'The Fall of Baghdad')
-        == 'Act 2. Baghdad: The Fall of Baghdad',
-        'format=%s teks=%s' % (_jaf, _jar(2, 'Baghdad', 'The Fall of Baghdad')))
+        JUDUL_ATAS_REGION_FORMAT as _jaf, JUDUL_ATAS_REGION_MODEL as _jam,
+        JUDUL_ATAS_REGION_POSISI as _jap, furniture_font as _ff,
+        LEGEND_TITLE_FONT_PX as _lt, LEGEND_LABEL_FONT_PX as _ll,
+        INSET_TAB_FONT_PX as _it)
+    cek('renderer format judul atas region + font legend/inset Alegreya terkunci',
+        _jaf == 'Act {babak}. {arc}: {blok} ({tahun})'
+        and _jam == 'act-arc-blok-tahun-border-ornamental-center'
+        and _jap == 'center-atas'
+        and _jar(2, 'Baghdad', 'The Fall of Baghdad', 1258)
+        == 'Act 2. Baghdad: The Fall of Baghdad (1258)'
+        and (_lt, _ll, _it) == (19, 18, 15)
+        and _ff(_lt, weight='Bold').getname()[0] == 'Alegreya'
+        and _ff(_ll, weight='Medium').getname()[0] == 'Alegreya',
+        'format=%s model=%s posisi=%s' % (_jaf, _jam, _jap))
     from mapstyle.frame_furniture import (INSET_PARENT as _ip, INSET_BORDER as _ib,
                                          REGION_LEGEND_W as _rlw,
                                          REGION_LEGEND_TINGGI_ACUAN as _rlt,

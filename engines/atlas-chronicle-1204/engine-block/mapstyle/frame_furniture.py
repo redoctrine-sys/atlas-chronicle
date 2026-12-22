@@ -17,8 +17,14 @@ lembut); inset SAMA plakat subtitle juga (Skipper 22:24 inset
 region=world, border sama legend/subtitle; bukan polos tajam lagi);
 region inset parent=world, legend region di bawahnya;
 timeline bar TIDAK ADA (dihapus Skipper 21:19). Judul atas region
-TERKUNCI Skipper 22:41: "Act {babak}. {Arc}: {Nama blok}" di plakat
-atas-kiri (contoh Act 2. Baghdad: The Fall of Baghdad). Subtitle A font 24
+TERKUNCI Skipper 22:41, diubah 22:49-22:53 (tiga perubahan):
+"Act {babak}. {Arc}: {Nama blok} ({tahun})" di CENTER atas dengan
+border ornamental gaya referensi Skipper (garis ganda sepia, scroll
+acanthus empat sudut, ornamen tengah atas-bawah; contoh Act 2.
+Baghdad: The Fall of Baghdad (1258) — tahun dari data, tanggal
+ditulis jujur). Font legend + inset SAMA dengan font subtitle
+(Alegreya), ukuran disesuaikan: legend judul Bold 19, label Medium
+18, tab inset Bold 15, subtitle Regular 24 (22:53). Subtitle A font 24
 (21:35) dasar y=1029 (dinaikkan 3 px Skipper 22:02). World B parchment olive TANPA legend
 (21:33 "B. Tapi tanpa legend", 21:34 "Oke"); legend level lain tetap.
 Geometri di sini acuan 1920x1080; skala proporsional untuk resolusi lain.
@@ -61,6 +67,29 @@ SUBTITLE_Y_BAWAH = 1029  # dinaikkan 3 px dari 1032 (Skipper 22:02)
 SUBTITLE_FONT_PX_1080P = 24
 WORLD_MODEL = "B-parchment-olive-tanpa-legend"
 WORLD_LEGEND = None  # world tanpa legend; level lain legend B tetap
+# Font legend + inset SAMA dengan font subtitle (Skipper 22:53
+# "font dari legend dan inset samakan dengan font subtitle. Tapi
+# sizenya sesuaikan"): keluarga Alegreya (subtitle Regular 24px),
+# ukuran/weight disesuaikan konteks furniture, bukan 24 semua.
+FURNITURE_FONT_FAMILY = "Alegreya"
+FURNITURE_FONT_FILE = "Alegreya-VF.ttf"
+LEGEND_TITLE_FONT_PX = 19   # Alegreya Bold
+LEGEND_LABEL_FONT_PX = 18   # Alegreya Medium
+INSET_TAB_FONT_PX = 15      # Alegreya Bold
+
+def furniture_font(size_px, skala=1.0, weight="Regular"):
+    """Font furniture Alegreya, keluarga yang sama dengan subtitle
+    (22:53). weight: Regular|Medium|Bold|ExtraBold|Black (VF)."""
+    import os
+    from PIL import ImageFont
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                        "fonts", FURNITURE_FONT_FILE)
+    font = ImageFont.truetype(path, max(1, round(size_px * skala)))
+    try:
+        font.set_variation_by_name(weight)
+    except Exception:
+        pass
+    return font
 
 def inset_rect(frame_w=1920, border_tepi_dalam_x=None, border_tepi_dalam_y=0, skala=1.0):
     """Rect inset (x0,y0,x1,y1): tepi kanan 32px dari tepi dalam border."""
@@ -186,50 +215,160 @@ def draw_inset_panel(img, rect, map_img, skala=1.0):
     return rect
 
 
-# Judul atas region TERKUNCI (Skipper 2026-12-22 22:41): di bagian atas
-# region map ada babak, arc, dan nama blok. Aturan nama persis:
-# "Act {nomor babak}. {Arc}: {Nama blok}" — contoh terkunci
-# "Act 2. Baghdad: The Fall of Baghdad". Nomor babak angka Arab,
-# Arc = benang/keluarga cerita blok itu, Nama blok = gerakan/peristiwa
-# spesifik blok itu; tanpa nomor blok, tanpa rentang tahun, tanpa
-# judul babak puitis di judul atas ini (judul babak tetap di selingan
-# jeda napas). Kapitalisasi nama tampil apa adanya dari data, jangan
-# title-case otomatis (nama orang/tempat bisa rusak).
-JUDUL_ATAS_REGION_MODEL = "act-arc-blok-plakat-atas-kiri"
-JUDUL_ATAS_REGION_FORMAT = "Act {babak}. {arc}: {blok}"
-JUDUL_ATAS_REGION_X = 88
-JUDUL_ATAS_REGION_Y = 36
-JUDUL_ATAS_REGION_TINGGI = 64
+# Judul atas region TERKUNCI (Skipper 2026-12-22 22:41), diubah
+# 22:49-22:53 tiga perubahan: (1) tahun ditambah, (2) border judul
+# gaya ornamental referensi Skipper (frame plat buku: garis ganda
+# sepia, scroll acanthus besar di empat sudut, ornamen kunci kecil
+# di tengah atas+bawah) dan diletakkan di CENTER, (3) font legend/
+# inset sama Alegreya seperti subtitle (konstanta di atas).
+# Aturan nama persis: "Act {nomor babak}. {Arc}: {Nama blok} ({tahun})"
+# — contoh "Act 2. Baghdad: The Fall of Baghdad (1258)". Tahun =
+# tahun peristiwa blok itu dari data (tanggal ditulis jujur; contoh
+# perintah 1293 tidak dipakai untuk Baghdad karena Baghdad jatuh
+# 1258). Nomor babak angka Arab, Arc = benang/keluarga cerita blok,
+# Nama blok = gerakan/peristiwa spesifik; tanpa nomor blok, tanpa
+# rentang tahun, tanpa judul babak puitis. Kapitalisasi apa adanya.
+JUDUL_ATAS_REGION_MODEL = "act-arc-blok-tahun-border-ornamental-center"
+JUDUL_ATAS_REGION_FORMAT = "Act {babak}. {arc}: {blok} ({tahun})"
+JUDUL_ATAS_REGION_Y = 32
+JUDUL_ATAS_REGION_TINGGI = 80
 JUDUL_ATAS_REGION_FONT_PX = 34
 JUDUL_ATAS_REGION_FONT_MIN_PX = 24
-JUDUL_ATAS_REGION_PADDING_X = 32
+JUDUL_ATAS_REGION_PADDING_X = 64  # ruang scroll sudut ornamental
 JUDUL_ATAS_REGION_KANAN_MAKS = 1528  # 32px sebelum inset x1560
+JUDUL_ATAS_REGION_BORDER = "ornamental-referensi-scroll-acanthus"
+JUDUL_ATAS_REGION_POSISI = "center-atas"
 
-def judul_atas_region(babak, arc, blok):
-    """Teks judul atas region menurut aturan nama terkunci 22:41."""
+def judul_atas_region(babak, arc, blok, tahun):
+    """Teks judul atas region: Act {babak}. {arc}: {blok} ({tahun})."""
     if not isinstance(babak, int) or isinstance(babak, bool) or babak < 1:
         raise ValueError("babak judul atas wajib bilangan bulat >= 1")
+    if not isinstance(tahun, int) or isinstance(tahun, bool) or tahun < 1:
+        raise ValueError("tahun judul atas wajib bilangan bulat >= 1")
     arc = str(arc).strip()
     blok = str(blok).strip()
     if not arc or not blok or "\n" in arc or "\n" in blok:
         raise ValueError("arc dan nama blok judul atas wajib satu baris terisi")
-    return JUDUL_ATAS_REGION_FORMAT.format(babak=babak, arc=arc, blok=blok)
+    return JUDUL_ATAS_REGION_FORMAT.format(
+        babak=babak, arc=arc, blok=blok, tahun=tahun)
 
-def draw_judul_atas_region(img, babak, arc, blok, skala=1.0):
-    """Plakat judul atas region: bahasa plakat subtitle/legend/inset,
-    atas-kiri x88 y36 tinggi64/1080p, lebar mengikuti teks + padding
-    32px tiap sisi, font AlegreyaSC-Bold 34px (menyusut hanya sampai
-    24px bila nama panjang; lebih panjang dari itu = data harus
-    dipendekkan, bukan font dikecilkan lagi). Tepi kanan tidak boleh
-    masuk zona inset (maks x1528/1080p)."""
+def _daun(d, cx, cy, panjang, lebar, sudut_deg, ink):
+    import math
+    a = math.radians(sudut_deg)
+    ux, uy = math.cos(a), math.sin(a)
+    vx, vy = -uy, ux
+    pts = []
+    for t in [i / 12 for i in range(13)]:
+        w = lebar * math.sin(math.pi * t) ** 0.8
+        pts.append((cx + ux * panjang * t + vx * w,
+                    cy + uy * panjang * t + vy * w))
+    for t in [i / 12 for i in range(12, -1, -1)]:
+        w = lebar * math.sin(math.pi * t) ** 0.8
+        pts.append((cx + ux * panjang * t - vx * w,
+                    cy + uy * panjang * t - vy * w))
+    d.polygon(pts, fill=ink)
+
+def _scroll_sudut(d, x, y, sx, sy, skala, ink):
+    """Scroll acanthus satu sudut: spiral + sulur sepanjang dua tepi
+    + daun-daun kecil, meniru bahasa border referensi Skipper."""
+    import math
+    # spiral utama di sudut
+    cx, cy = x + sx * 26 * skala, y + sy * 22 * skala
+    pts = []
+    for i in range(61):
+        t = i / 60
+        ang = t * math.pi * 4.2
+        r = (15 - 11 * t) * skala
+        pts.append((cx + sx * r * math.cos(ang),
+                    cy + sy * r * math.sin(ang) * 0.78))
+    d.line(pts, fill=ink, width=max(1, round(2.2 * skala)), joint="curve")
+    # sulur horizontal + vertikal menjauhi sudut, bergelombang
+    for arah in ("h", "v"):
+        pts = []
+        for i in range(41):
+            t = i / 40
+            gel = math.sin(t * math.pi * 2.4) * 5 * skala * (1 - t * 0.5)
+            if arah == "h":
+                pts.append((x + sx * (14 + 52 * t) * skala,
+                            y + sy * 13 * skala + sy * gel))
+            else:
+                pts.append((x + sx * 13 * skala + sx * gel,
+                            y + sy * (12 + 30 * t) * skala))
+        d.line(pts, fill=ink, width=max(1, round(2 * skala)), joint="curve")
+    # daun acanthus
+    _daun(d, x + sx * 30 * skala, y + sy * 10 * skala,
+          20 * skala, 5.5 * skala, 0 if sx > 0 else 180, ink)
+    _daun(d, x + sx * 10 * skala, y + sy * 26 * skala,
+          15 * skala, 5 * skala, 90 if sy > 0 else -90, ink)
+    _daun(d, x + sx * 44 * skala, y + sy * 18 * skala,
+          14 * skala, 4.5 * skala, (35 if sx > 0 else 145) * sy, ink)
+    d.ellipse([cx - 2.5 * skala, cy - 2.5 * skala,
+               cx + 2.5 * skala, cy + 2.5 * skala], fill=ink)
+
+def _ornamen_tengah(d, cx, cy, skala, ink):
+    """Ornamen kunci kecil tengah tepi (referensi: kunci di tengah
+    atas+bawah frame): diamond + lingkaran + dua gigi."""
+    s = skala
+    d.polygon([(cx, cy - 11 * s), (cx + 8 * s, cy), (cx, cy + 11 * s),
+               (cx - 8 * s, cy)], outline=ink, width=max(1, round(2 * s)))
+    d.ellipse([cx - 3 * s, cy - 3 * s, cx + 3 * s, cy + 3 * s], fill=ink)
+    for dx in (-16, 16):
+        d.line([(cx + dx * s - 5 * s, cy), (cx + dx * s + 5 * s, cy)],
+               fill=ink, width=max(1, round(2 * s)))
+        d.ellipse([cx + dx * s - 2 * s, cy - 2 * s,
+                   cx + dx * s + 2 * s, cy + 2 * s], fill=ink)
+
+def draw_ornamental_title_panel(img, rect, skala=1.0):
+    """Panel judul border ornamental gaya referensi Skipper 22:51:
+    isi plakat perkamen subtitle, lalu garis ganda sepia persegi,
+    scroll acanthus empat sudut, ornamen kunci tengah atas+bawah,
+    diamond kecil seperempat tepi. Digambar code (bukan generate)
+    supaya masuk engine dan berulang persis tiap blok."""
+    from PIL import Image, ImageDraw
+    draw_subtitle_style_panel(img, rect, skala)
+    ss = 3
+    ov = Image.new("RGBA", (img.size[0] * ss, img.size[1] * ss), (0, 0, 0, 0))
+    d = ImageDraw.Draw(ov)
+    x0, y0, x1, y1 = [v * ss for v in rect]
+    k = skala * ss
+    ink = (94, 64, 36, 255)
+    ink2 = (116, 84, 50, 220)
+    d.rectangle([x0 + 5 * k, y0 + 5 * k, x1 - 5 * k, y1 - 5 * k],
+                outline=ink, width=max(1, round(2.4 * k)))
+    d.rectangle([x0 + 10 * k, y0 + 10 * k, x1 - 10 * k, y1 - 10 * k],
+                outline=ink2, width=max(1, round(1.2 * k)))
+    for (x, y, sx, sy) in [(x0, y0, 1, 1), (x1, y0, -1, 1),
+                           (x0, y1, 1, -1), (x1, y1, -1, -1)]:
+        _scroll_sudut(d, x, y, sx, sy, k, ink)
+    _ornamen_tengah(d, (x0 + x1) / 2, y0 + 5 * k, k, ink)
+    _ornamen_tengah(d, (x0 + x1) / 2, y1 - 5 * k, k, ink)
+    for fx in (0.25, 0.75):
+        for yy in (y0 + 5 * k, y1 - 5 * k):
+            cx = x0 + (x1 - x0) * fx
+            d.polygon([(cx, yy - 4 * k), (cx + 4 * k, yy),
+                       (cx, yy + 4 * k), (cx - 4 * k, yy)], fill=ink2)
+    ov = ov.resize(img.size, Image.LANCZOS)
+    base = img.convert("RGBA")
+    base.alpha_composite(ov)
+    img.paste(base.convert(img.mode) if img.mode in ("RGB", "RGBA")
+              else base.convert("RGB"), (0, 0))
+    return rect
+
+def draw_judul_atas_region(img, babak, arc, blok, tahun, skala=1.0):
+    """Judul atas region CENTER atas (22:51): border ornamental gaya
+    referensi, y32 tinggi80/1080p, lebar teks + padding64 tiap sisi
+    (ruang scroll sudut), font AlegreyaSC-Bold 34px menyusut min24.
+    Tepi kanan tidak masuk zona inset (maks x1528/1080p); zona judul
+    adalah keep-out label peta di produksi."""
     import os
     from PIL import ImageDraw, ImageFont
-    teks = judul_atas_region(babak, arc, blok)
+    teks = judul_atas_region(babak, arc, blok, tahun)
     font_path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                              "fonts", "AlegreyaSC-Bold.ttf")
     d = ImageDraw.Draw(img)
-    maks_lebar = (JUDUL_ATAS_REGION_KANAN_MAKS - JUDUL_ATAS_REGION_X
-                  - 2 * JUDUL_ATAS_REGION_PADDING_X) * skala
+    pusat_x = img.size[0] / 2
+    maks_lebar = 2 * (JUDUL_ATAS_REGION_KANAN_MAKS * skala - pusat_x) \
+        - 2 * JUDUL_ATAS_REGION_PADDING_X * skala
     ukuran = JUDUL_ATAS_REGION_FONT_PX
     while ukuran > JUDUL_ATAS_REGION_FONT_MIN_PX:
         font = ImageFont.truetype(font_path, round(ukuran * skala))
@@ -240,12 +379,13 @@ def draw_judul_atas_region(img, babak, arc, blok, skala=1.0):
     lebar_teks = d.textlength(teks, font=font)
     if lebar_teks > maks_lebar:
         raise ValueError("judul atas region terlalu panjang: %r" % teks)
-    x0 = round(JUDUL_ATAS_REGION_X * skala)
+    lebar = lebar_teks + 2 * JUDUL_ATAS_REGION_PADDING_X * skala
+    x0 = round(pusat_x - lebar / 2)
+    x1 = round(pusat_x + lebar / 2)
     y0 = round(JUDUL_ATAS_REGION_Y * skala)
-    x1 = round(x0 + lebar_teks + 2 * JUDUL_ATAS_REGION_PADDING_X * skala)
     y1 = round(y0 + JUDUL_ATAS_REGION_TINGGI * skala)
     rect = (x0, y0, x1, y1)
-    draw_subtitle_style_panel(img, rect, skala)
+    draw_ornamental_title_panel(img, rect, skala)
     d = ImageDraw.Draw(img)
     d.text(((x0 + x1) / 2, (y0 + y1) / 2 + 1 * skala), teks,
            font=font, fill=(58, 40, 24), anchor="mm")

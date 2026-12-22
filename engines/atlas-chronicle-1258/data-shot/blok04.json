@@ -5,8 +5,9 @@
   "babak": 2,
   "arc": "Baghdad",
   "blok": "The Fall of Baghdad",
-  "teks": "Act 2. Baghdad: The Fall of Baghdad",
-  "aturan": "TERKUNCI Skipper 2026-12-22 22:41 format Act {babak}. {arc}: {blok} di atas region map"
+  "tahun": 1258,
+  "teks": "Act 2. Baghdad: The Fall of Baghdad (1258)",
+  "aturan": "TERKUNCI Skipper 2026-12-22 22:41 format Act {babak}. {arc}: {blok}, diubah 22:49-22:53 tambah tahun + border ornamental referensi di center atas; tahun Baghdad 1258 (perintah menyebut 1293, tidak dipakai karena tanggal ditulis jujur)"
  },
  "sumber": {
   "shot_plan": "~/workspace/your_files/shot-plan-blok4-baghdad-20261222.md",
