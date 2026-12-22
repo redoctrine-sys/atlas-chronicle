@@ -147,7 +147,7 @@
    "on": true,
    "model": "A-plakat-perkamen-di-atas-timeline-scroll",
    "scope": "episode-2-plus-semua-level-map-dan-still; episode-1-apa-adanya-tidak-dirender-ulang",
-   "posisi": "bawah-tengah; tepi bawah plakat 14px di atas timeline scroll (1920x1080: y_bawah=934, scroll_top=948)",
+   "posisi": "bawah-tengah, dasar plakat y=1032/1080p, tanpa timeline bar (dihapus Skipper 21:19)",
    "font": "Alegreya",
    "font_px_1080p": 40,
    "maks_baris": 2,
@@ -159,6 +159,29 @@
    "deklarasi_data_shot": "subtitle_style=A-plakat-perkamen-di-atas-timeline-scroll bila dideklarasikan; gate subtitle_plakat ERROR ep2+",
    "acuan_visual": "~/workspace/your_files/subtitle-a-plakat-perkamen-micro20-20261222.png",
    "vonis": "Skipper 2026-12-22 21:17 WIB 'a ini bagus' atas contact sheet subtitle (A plakat perkamen, B klasik krem outline, C tinta halo); B/C tidak dipilih. Border sobekan plat buku + timeline scroll pada frame acuan belum dikunci oleh vonis ini"
+  },
+  "frame_furniture_terkunci": {
+   "on": true,
+   "model": "sobekan-plat-buku-A-inset272-legend-sama-tanpa-timeline",
+   "border": "A plat buku ikut tersobek: garis ganda ramping + motif simpul satu baris + ornamen sudut kecil dicetak di tepi frame di atas map fullscreen lalu seluruh lembar dipotong siluet sobekan (border termakan sobekan di sudut/tepi); fill luar sobekan putih murni (255,255,255) karena YouTube tidak support alpha/transparan; outline edge sobekan gradasi lembut 8px ke dalam + 5px ke luar, peak alpha 0.52, tinta (116,84,50), tanpa line sepia dalam terpisah dan tanpa wash/noda band tepi; semua level map ep2+",
+   "inset": {
+    "posisi": "pojok kanan atas, jarak 32px dari tepi dalam border kanan dan atas (tidak menempel/menimpa border)",
+    "lebar_px_1080p": 272,
+    "tinggi_px_1080p": 154,
+    "skala": "80% dari 340x192, satu faktor skala lebar+tinggi menjaga rasio",
+    "isi": "parent map asli (war=tactical asli, micro=war), parchment sepia bukan putih"
+   },
+   "legend": {
+    "model": "B ringkas kontekstual IN THIS BATTLE, hanya simbol yang benar-benar dipakai di shot itu",
+    "posisi": "tepat di bawah inset, jarak 20px dari dasar inset",
+    "lebar": "persis lebar inset 272px/1080p, kedua tepi sejajar inset",
+    "border": "persis inset: persegi sudut tajam, tinta (62,44,28), tebal 3px",
+    "parchment_base": "persis inset solid (237,208,159)",
+    "tinggi_acuan_px_1080p": 173
+   },
+   "timeline_bar": "tidak ada — dihapus atas perintah Skipper 2026-12-22 21:19 'Pertama. Timeline bar hapus dulu'; scroll paper tidak dipakai",
+   "subtitle_posisi": "A plakat perkamen bawah-tengah, dasar plakat y=1032/1080p (bekas posisi dasar scroll), tanpa timeline di bawahnya",
+   "vonis": "Skipper 2026-12-22 21:26 'Oke lock' atas inset 272 (rekomendasi Kowalski dari dosis 300/272/240) sesudah rangkaian: border sobekan plat buku A, timeline dihapus 21:19, inset dijauhkan dari tepi border 21:20, legend di bawah inset 21:21, lebar/border/parchment legend disamakan inset 21:22, inset diperkecil satu faktor skala + legend mengikuti 21:25"
   }
  },
  "rail": {

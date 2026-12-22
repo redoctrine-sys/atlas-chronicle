@@ -627,7 +627,7 @@ ulang still episode 1.
   Shot plan/data-shot tidak perlu mendeklarasikan gaya per shot;
   bila `subtitle_style` ditulis wajib
   `A-plakat-perkamen-di-atas-timeline-scroll` (gate
-  `subtitle_plakat`). Border sobekan plat buku + timeline scroll
+  `subtitle_plakat`). Border/inset/legend/timeline dikunci 21:26.
   frame acuan belum dikunci vonis ini; integrasi frame final
   menunggu vonisnya. Rinci: map-timeline §Subtitle A.
 - **Gate selang panel ≥6,0 dtk hanya legacy ep1/pilot, tidak berlaku ep2+**:
@@ -1091,3 +1091,5 @@ sana. **Episode 1 apa adanya**, tidak render ulang karena bagian ini.
   thumbnail atas adalah asal aset, bukan acuan produksi baru.
   Thumbnail episode 1 border+map sudah live 2026-12-22, jangan
   ganti tanpa perintah Skipper.
+
+- Frame furniture TERKUNCI ep2+ (Skipper 2026-12-22 21:26 "Oke lock" inset 272): border A sobekan plat buku ikut tersobek fill luar putih outline gradasi lembut 8/5px semua level, inset pojok kanan atas 272x154 jarak 32px tepi dalam border parent asli, legend B ringkas kontekstual di bawah inset 20px lebar/border/parchment persis inset, timeline bar TIDAK ADA (dihapus 21:19), subtitle A dasar y=1032; config style.frame_furniture_terkunci, renderer mapstyle/frame_furniture.py, gate frame_furniture ERROR ep2+; integrasi border render produksi belum selesai.

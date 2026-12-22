@@ -137,7 +137,7 @@ ERROR, subtitle cue >2 baris ERROR ep2+; panel terikat kata kunci VO
 (`panel_kata_kunci`+`panel_start_dtk`, engine `still_in` memakainya)
 = warning bila belum diikat; qc_*/cek masa/log-usage =
 `tools/cek_qc_log.py --final` FAIL; loudness −16±0,5 FAIL di perakit,
-subtitle rakit FAIL bila config `targets.subtitle_gate='fail'` (ep2+); subtitle A plakat perkamen TERKUNCI ep2+ (Skipper 2026-12-22 21:17 'a ini bagus') — config `style.subtitle_terkunci` 24 blok, renderer `mapstyle/subtitle_plakat.py`, gate `subtitle_plakat` ERROR ep2+ (config hilang/menyimpang atau `subtitle_style` bukan A); B/C tidak dipilih, border+timeline frame acuan belum dikunci, integrasi frame final menunggu vonisnya.
+subtitle rakit FAIL bila config `targets.subtitle_gate='fail'` (ep2+); subtitle A plakat perkamen TERKUNCI ep2+ (Skipper 2026-12-22 21:17 'a ini bagus') — config `style.subtitle_terkunci` 24 blok, renderer `mapstyle/subtitle_plakat.py`, gate `subtitle_plakat` ERROR ep2+ (config hilang/menyimpang atau `subtitle_style` bukan A); B/C tidak dipilih, border/inset/legend/timeline dikunci 21:26 (frame_furniture).
 Frekuensi/%layar still tetap diagnosis, bukan gate angka.
 Celah lolos-diam-diam ditutup 2026-12-21 (review Code Sonnet): exception
 gate ep2+ ERROR (ep1 warn tercatat), blok tanpa config ERROR (termasuk

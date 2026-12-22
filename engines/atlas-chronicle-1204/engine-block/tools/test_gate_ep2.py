@@ -61,7 +61,12 @@ def config_blok(n, style_extra=None):
                           on=True,
                           model='A-plakat-perkamen-di-atas-timeline-scroll',
                           font='Alegreya', font_px_1080p=40,
-                          maks_baris=2, maks_karakter_per_baris=42)),
+                          maks_baris=2, maks_karakter_per_baris=42),
+                      frame_furniture_terkunci=dict(
+                          on=True,
+                          model='sobekan-plat-buku-A-inset272-legend-sama-tanpa-timeline',
+                          inset=dict(lebar_px_1080p=272, tinggi_px_1080p=154),
+                          timeline_bar='tidak ada')),
                **(style_extra or {})},
         rail=dict(title='1251-1264', subtitle='', names=[]),
         legend=dict(max_rows=3),
@@ -188,6 +193,32 @@ def main():
             _tolak = True
         cek('renderer subtitle A menolak cue %s' % ('>2 baris' if len(_lines) > 2 else '>42 kar'),
             _tolak, '')
+
+    # 0a1b. frame furniture TERKUNCI (Skipper 2026-12-22 21:26
+    # "Oke lock" inset 272; border A, legend sama inset, tanpa timeline)
+    rc, t, out = run_preflight(
+        [shot_pembuka()], [pembuka()],
+        style_extra=dict(frame_furniture_terkunci=dict(
+            on=True, model='bleed-crop-D', inset=dict(lebar_px_1080p=340, tinggi_px_1080p=192),
+            timeline_bar='scroll')))
+    cek('config frame bleed/inset340/timeline = ERROR frame_furniture',
+        rc == 2 and 'frame_furniture' in gates(t), 'rc=%s %s' % (rc, gates(t)))
+    rc, t, out = run_preflight(
+        [shot_pembuka(timeline_bar='scroll-paper')], [pembuka()])
+    cek('deklarasi timeline_bar = ERROR frame_furniture',
+        rc == 2 and 'frame_furniture' in gates(t), 'rc=%s %s' % (rc, gates(t)))
+    rc, t, out = run_preflight(
+        [shot_pembuka(frame_style='sobekan-plat-buku-A-inset272-legend-sama-tanpa-timeline')],
+        [pembuka()])
+    cek('POSITIF frame furniture terkunci = tanpa ERROR',
+        rc == 0 and not gates(t), 'rc=%s %s' % (rc, gates(t)))
+    from mapstyle.frame_furniture import inset_rect as _ins_r, legend_rect as _leg_r, TIMELINE_BAR as _tl
+    _ins = _ins_r(1920, border_tepi_dalam_x=1864, border_tepi_dalam_y=56)
+    _leg = _leg_r(_ins)
+    cek('renderer frame: inset 272x154 jarak32, legend lebar sama 20px di bawah, tanpa timeline',
+        _ins[2]-_ins[0] == 272 and _ins[3]-_ins[1] == 154 and _ins[2] == 1864-32
+        and _leg[0] == _ins[0] and _leg[2] == _ins[2] and _leg[1]-_ins[3] == 20
+        and _tl is None, 'inset=%s legend=%s' % (_ins, _leg))
 
     # 0a2. batas blok tanpa jeda napas = peringatan jeda_napas (bukan ERROR)
     r = pembuka(); del r['jeda_napas_dtk']

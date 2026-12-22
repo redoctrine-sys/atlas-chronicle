@@ -1560,8 +1560,8 @@ DIPUTUSKAN: tidak ada (unit terkunci di bawah); kunci lama
 ## Subtitle A plakat perkamen — TERKUNCI episode 2+ (vonis Skipper 2026-12-22 21:17 WIB)
 
 Skipper atas contact sheet subtitle A/B/C: **"a ini bagus"**. Yang
-terkunci hanya **subtitle A**; border sobekan plat buku dan timeline
-scroll pada frame acuan **belum dikunci oleh vonis ini**.
+terkunci vonis ini hanya **subtitle A**; border/inset/legend/
+timeline dikunci terpisah 21:26 (seksi Frame furniture).
 
 - **Bentuk A:** plakat parchment semi-opaque gradasi krem
   `(250,242,222) -> (232,214,178)` alpha 238, garis ganda sepia
@@ -1571,11 +1571,9 @@ scroll pada frame acuan **belum dikunci oleh vonis ini**.
   maks **2 baris × 42 karakter**. Lebar plakat mengikuti cue
   terpanjang + padding, persis frame A yang divonis; lebar tetap
   belum divonis.
-- **Posisi:** bawah-tengah sebagai satu tumpukan furniture dengan
-  timeline scroll; tepi bawah plakat **14 px di atas timeline
-  scroll** (acuan 1080p: `y_bawah=934`, `scroll_top=948`). Subtitle
-  tidak ditaruh di bawah scroll, supaya tidak tertimpa kontrol/
-  progress bar YouTube.
+- **Posisi:** bawah-tengah; semula 14 px di atas timeline scroll
+  (`y_bawah=934`), **digantikan 21:19/21:26**: timeline bar
+  dihapus, dasar plakat **y=1032/1080p** (seksi Frame furniture).
 - **Tidak dipilih:** B klasik krem Alegreya Sans Bold outline cokelat
   tanpa plakat dan C tinta Alegreya halo perkamen tanpa plakat.
   Band cokelat-hitam ep1 tetap hanya episode 1 apa adanya, tidak
@@ -1588,8 +1586,59 @@ scroll pada frame acuan **belum dikunci oleh vonis ini**.
   `draw_subtitle_plakat()`; gate preflight `subtitle_plakat` ERROR
   ep2+ bila config hilang/menyimpang atau deklarasi
   `subtitle_style` bukan `A-plakat-perkamen-di-atas-timeline-scroll`.
-  Integrasi plakat ke frame final menunggu vonis border + timeline
-  scroll; jangan klaim frame final sudah memakai A sebelum integrasi
-  itu benar-benar dirender dan dicek mata.
+  Integrasi plakat + border ke frame final belum selesai; jangan
+  klaim frame final sudah memakainya sebelum dirender dan dicek mata.
 - **Acuan visual:** `~/workspace/your_files/subtitle-a-plakat-perkamen-micro20-20261222.png`
   dan contact sheet `contact-sheet-subtitle-frame-20261222.png`.
+
+## Frame furniture — TERKUNCI episode 2+ (vonis Skipper 2026-12-22 21:26 WIB "Oke lock")
+
+Rangkaian vonis malam 2026-12-22: border sobekan plat buku A →
+timeline dihapus (21:19 "Pertama. Timeline bar hapus dulu") → inset
+dijauhkan dari tepi border (21:20) → legend di bawah inset (21:21) →
+lebar/border/parchment legend disamakan inset (21:22) → inset
+diperkecil satu faktor skala, legend mengikuti (21:25) → **"Oke
+lock" atas inset 272** (21:26, rekomendasi Kowalski dari dosis
+300/272/240).
+
+- **Border semua level map ep2+:** A plat buku **ikut tersobek** —
+  garis ganda ramping + motif simpul satu baris + ornamen sudut
+  kecil dicetak di tepi frame di atas map fullscreen, lalu seluruh
+  lembar dipotong siluet sobekan (border termakan sobekan di
+  sudut/tepi). Fill luar sobekan **putih murni** (YouTube tidak
+  support alpha/transparan). Outline edge sobekan **gradasi lembut
+  8 px ke dalam + 5 px ke luar, peak alpha 0.52, tinta
+  (116,84,50)**; tanpa line sepia dalam terpisah, tanpa wash/noda
+  band tepi. B plat utuh di dalam sobekan tidak dipilih.
+- **Inset:** pojok kanan atas, **272×154 px/1080p** (80% dari
+  340×192; lebar+tinggi satu faktor skala, rasio tetap), jarak
+  **32 px dari tepi dalam border** kanan dan atas — tidak
+  menempel/menimpa border. Isi parent map asli (war = tactical
+  asli, micro = war), parchment sepia bukan putih.
+- **Legend:** B ringkas kontekstual — hanya simbol yang
+  benar-benar dipakai di shot itu (A penuh permanen dan C tag
+  tanpa kotak tidak dipilih). Posisi tepat **di bawah inset,
+  jarak 20 px** dari dasar inset. **Lebar persis inset** (272 px,
+  kedua tepi sejajar), **border persis inset** (persegi sudut
+  tajam, tinta (62,44,28), 3 px), **parchment base persis inset**
+  solid (237,208,159).
+- **Timeline bar: tidak ada.** Scroll paper tidak dipakai;
+  jangan gambar timeline bar di frame ep2+. Subtitle A plakat
+  perkamen tetap, dasar plakat **y=1032/1080p** bawah-tengah
+  tanpa timeline di bawahnya (menggantikan posisi 14 px di atas
+  scroll pada kunci subtitle 21:17).
+- **Scope:** ep2+ semua level map; ep1 apa adanya. Kunci ini
+  **tidak** mengubah zoom micro (tetap 10 km terkunci 20:32;
+  frame acuan micro 20 denah bukan vonis zoom) dan tidak
+  mengunci building denah.
+- **Engine/gate:** config `style.frame_furniture_terkunci` 24 blok
+  ep2 + episode yaml; renderer `mapstyle/frame_furniture.py`
+  (geometri inset/legend + konstanta border); gate preflight
+  `frame_furniture` ERROR ep2+ bila config hilang/menyimpang,
+  deklarasi `frame_style` menyimpang, atau `timeline_bar`
+  dideklarasikan. Integrasi border sobekan ke render produksi
+  final belum selesai — jangan klaim frame final sudah memakainya
+  sebelum dirender dan dicek mata.
+- **Acuan visual:** `~/workspace/your_files/inset272-legend-sama-micro20-20261222.png`,
+  contact sheet `contact-sheet-inset-lebih-kecil-legend-sama-20261222.png`,
+  border `contact-sheet-border-sobekan-plat-buku-semua-map-20261222.png`.

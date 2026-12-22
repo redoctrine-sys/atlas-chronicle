@@ -166,3 +166,5 @@ di atas BGM) ≠ **signoff** (QC bisu, hanya-SFX, VO+BGM, layar
 Contoh schematic yang belum assembly/render/signoff tidak boleh
 dilaporkan sebagai sudah dirakit/dirender. Motion v3 Ain Jalut
 bermasalah = eskalasi ke Skipper, bukan alasan mengubah v3.
+
+- Frame furniture TERKUNCI ep2+ (Skipper 2026-12-22 21:26 "Oke lock" inset 272): border A sobekan plat buku ikut tersobek fill luar putih outline gradasi lembut 8/5px semua level, inset pojok kanan atas 272x154 jarak 32px tepi dalam border parent asli, legend B ringkas kontekstual di bawah inset 20px lebar/border/parchment persis inset, timeline bar TIDAK ADA (dihapus 21:19), subtitle A dasar y=1032; config style.frame_furniture_terkunci, renderer mapstyle/frame_furniture.py, gate frame_furniture ERROR ep2+; integrasi border render produksi belum selesai.
