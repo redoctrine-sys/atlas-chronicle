@@ -334,6 +334,15 @@
    "renderer": "mapstyle/sea_region.py recolor_sea_region()",
    "acuan_visual": "~/workspace/your_files/contact-sheet-sea-region-sungai-war-20261222.png",
    "vonis": "Skipper 2026-12-22 23:24 WIB 'Bagian sea di region samakan warnanya dengan sungai di war map' membalas contact sheet lima level regrading; hanya dimensi warna sea region berubah, kunci lain tetap"
+  },
+  "castle_micro_terkunci": {
+   "on": true,
+   "model": "denah-datar-tampak-atas-footprint-dinding-menara-persegi-gerbang-blok-atap-jalan",
+   "zoom_micro_km": 10,
+   "bentuk": "castle/building micro = DENAH datar tampak atas: footprint dinding keliling + menara persegi + gerbang + blok atap/footprint bangunan + jalan + jembatan datar; BUKAN kastel piktorial 3D/menara berdiri/atap oranye berdiri",
+   "berlaku": "bentuk denah terkunci untuk micro di zoom berapa pun; kunci zoom micro tetap 10 km (e49cefa) tidak berubah oleh kunci bentuk ini; frame contoh Baghdad memakai base denah kandidat 20 km supaya denah kota terbaca utuh, zoom frame 20 km bukan vonis zoom baru",
+   "acuan_visual": "~/workspace/your_files/micro-baghdad-denah-castle-20261222.png + contact-sheet-micro-denah-castle-20261222.png (sebelum kastel piktorial micro10 vs sesudah denah frame 20km)",
+   "vonis": "Skipper 2026-12-22 23:33 WIB 'Micro denah castle', meneruskan 20:38 '20km. Tapi castle jangan berbentuk seperti itu. Building ada seperti denah'; yang dikunci BENTUK denah castle micro, zoom tetap 10 terkunci; posisi pasukan schematic BELUM VERIFIED"
   }
  },
  "rail": {

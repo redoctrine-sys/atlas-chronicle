@@ -539,7 +539,8 @@
    "catatan_aksi_cerita": "Banjir kamp bukan enum aksi_cerita war; kontak_selesai_dtk diisi saat klip uji",
    "base_micro_style": "generatif-terrain-landscape-gaya-cannae-sepia-rumput-hatch-pohon-wash-lembut",
    "moving_objects": "code-bulat-kecil-warna-wash",
-   "acuan_base_micro": "base map kita/map lain/source lain di titik Baghdad pada 1258; representatif tidak presisi, terrain penentu event dijaga (Tigris penghalang, Baghdad tepi timur, penyeberangan, marsh/kurma); posisi pasukan schematic [BELUM VERIFIED]"
+   "acuan_base_micro": "base map kita/map lain/source lain di titik Baghdad pada 1258; representatif tidak presisi, terrain penentu event dijaga (Tigris penghalang, Baghdad tepi timur, penyeberangan, marsh/kurma); posisi pasukan schematic [BELUM VERIFIED]",
+   "castle_style": "denah-datar-tampak-atas-footprint-dinding-menara-persegi-gerbang-blok-atap-jalan"
   },
   {
    "kode": "B4-10",
@@ -602,7 +603,8 @@
    "aksi_cerita": "perjanjian-menyerah",
    "base_micro_style": "generatif-terrain-landscape-gaya-cannae-sepia-rumput-hatch-pohon-wash-lembut",
    "moving_objects": "code-bulat-kecil-warna-wash",
-   "acuan_base_micro": "base map kita/map lain/source lain di titik Baghdad pada 1258; representatif tidak presisi, terrain penentu event dijaga (Tigris penghalang, Baghdad tepi timur, penyeberangan, marsh/kurma); posisi pasukan schematic [BELUM VERIFIED]"
+   "acuan_base_micro": "base map kita/map lain/source lain di titik Baghdad pada 1258; representatif tidak presisi, terrain penentu event dijaga (Tigris penghalang, Baghdad tepi timur, penyeberangan, marsh/kurma); posisi pasukan schematic [BELUM VERIFIED]",
+   "castle_style": "denah-datar-tampak-atas-footprint-dinding-menara-persegi-gerbang-blok-atap-jalan"
   },
   {
    "kode": "B4-11",

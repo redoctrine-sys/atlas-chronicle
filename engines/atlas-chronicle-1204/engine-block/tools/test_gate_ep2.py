@@ -100,6 +100,8 @@ def config_blok(n, style_extra=None):
                       sea_region_terkunci=dict(
                           on=True, model='sea-region-warna-sungai-war',
                           warna_sea_region=[212, 197, 164]),
+                      castle_micro_terkunci=dict(
+                          on=True, model='denah-datar-tampak-atas-footprint-dinding-menara-persegi-gerbang-blok-atap-jalan', zoom_micro_km=10),
                       lima_level_terkunci=dict(
                           on=True, model='lima-level-terkunci-region-final-tactical-apply-region',
                           zoom_km=dict(region=2000, tactical=1000, war=350, micro=10),
@@ -487,6 +489,16 @@ def main():
         [shot_pembuka(sea_region_style='krem-terang-lama')], [pembuka()])
     cek('deklarasi sea_region_style lama = ERROR sea_region',
         rc == 2 and 'sea_region' in gates(t), 'rc=%s %s' % (rc, gates(t)))
+    rc, t, out = run_preflight([shot_pembuka()], [pembuka()],
+        style_extra=dict(castle_micro_terkunci=dict(
+            on=True, model='kastel-piktorial-3d-menara-berdiri', zoom_micro_km=10)))
+    cek('config castle piktorial = ERROR castle_micro',
+        rc == 2 and 'castle_micro' in gates(t), 'rc=%s %s' % (rc, gates(t)))
+    rc, t, out = run_preflight([shot_pembuka()], [pembuka()],
+        style_extra=dict(castle_micro_terkunci=dict(
+            on=True, model='denah-datar-tampak-atas-footprint-dinding-menara-persegi-gerbang-blok-atap-jalan', zoom_micro_km=20)))
+    cek('config castle denah zoom 20 = ERROR castle_micro (zoom tetap 10)',
+        rc == 2 and 'castle_micro' in gates(t), 'rc=%s %s' % (rc, gates(t)))
     from mapstyle.sea_region import (MODEL as _srm,
         WARNA_SEA_REGION as _srw, recolor_sea_region as _rsr)
     from PIL import Image as _Im2

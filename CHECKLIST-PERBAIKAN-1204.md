@@ -193,3 +193,14 @@ Perbaikan Sonnet saja, jangan Opus. Tes contact sheet sebelum render video.
 ## Sea region = warna sungai war 2026-12-22 23:24 WIB
 - [x] Sea region (Mediterania/Persian Gulf/Dead Sea) direcolor ke warna sungai war (212,197,164) skala luminansi; label/garis pantai/wash pink/furniture/inset world utuh; median sea inti (246,224,182)->(213,198,165), diff luar polygon sea 0 (frame contoh polygon+terang, produksi land mask asli).
 - [x] Propagasi: mapstyle/sea_region.py + config 24 blok + episode yaml + gate sea_region ERROR ep2+ + tes + 4 skill + keputusan.
+
+## Judul skala 90% di bawah border + sea kebiruan region/tactical 2026-12-22 23:26 + 23:29-23:30 WIB
+- [x] Judul divider skala 0,90 menyeluruh (font31 tinggi92 padding81 ornamen43) digeser y8->y62 di bawah tepi dalam border floral atas (~y56), rect Act 2 x585-1335 y62-154 center x960 kanan maks x1528; format Act {babak}. {arc}: {blok} ({tahun}) tetap + Prologue/Epilogue: {blok} ({tahun}); label keep-out Maragheh/Kirkuk digeser ke bawah garis judul.
+- [x] Sea kebiruan (172,196,201) pale blue-grey region+tactical menggantikan sungai war (212,197,164); inset parent ikut bila sea tampak (inset world region, inset region tactical); median sea region (246,224,182)->(175,197,201), inset world ->(173,197,200), inset tactical ->(184,203,203), B>R; map utama tactical contoh daratan sea tidak tampak dicatat jujur; label PERSIAN GULF terbaca, tekstur sea dipertahankan.
+- [x] Propagasi: frame_furniture.py + sea_region.py + config 24 blok + episode yaml + gate judul_atas_region/sea_region ERROR ep2+ (model lama ditolak) + tes + 4 skill + keputusan.
+- [ ] Label ZENGID frame 1257 salah entitas (Mosul di bawah Lu'lu' 1234-1259) tetap terbuka, tidak beres oleh judul/sea ini.
+
+## Micro denah castle 2026-12-22 23:33 WIB
+- [x] Castle/building micro = denah datar tampak atas (dinding keliling, menara persegi, gerbang, blok atap/footprint, jalan, jembatan datar), bukan kastel piktorial; bentuk terkunci semua zoom micro, zoom micro tetap 10 km terkunci (frame contoh 20 km bukan vonis zoom).
+- [x] Frame micro-baghdad-denah-castle-20261222.png + contact-sheet-micro-denah-castle-20261222.png; config 24 blok + episode yaml + data-shot B4-09/B4-10 + gate castle_micro ERROR ep2+ + tes + 4 skill + keputusan.
+- [ ] Integrasi renderer denah castle ke render produksi; posisi pasukan schematic BELUM VERIFIED.

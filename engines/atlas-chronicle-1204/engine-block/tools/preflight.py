@@ -46,6 +46,7 @@ Gate:
   lima_level ERROR ep2+: lima level TERKUNCI (Skipper 2026-12-22 23:09 kunci region, tactical apply semua paket region, update world/region/tactical/war/micro); config style.lima_level_terkunci wajib model lima-level-terkunci-region-final-tactical-apply-region zoom region2000 tactical1000 war350 micro10 inset parent region=world tactical=region war=tactical micro=war; micro20 denah bukan terkunci
   regrading_war_micro ERROR ep2+: regrading warna map acuan war+micro TERKUNCI (Skipper 2026-12-22 23:19 "Regrading warna mapnya. Acuannya adalah war map dan micro map"); world/region/tactical digrade ke tan-sepia hangat war350/micro10 (B turun kuat, G sedang, saturasi+kontras lembut, hue wash pembeda dipertahankan dalam keluarga sepia, sungai/teal biru-dominan dilindungi sebagian, plakat furniture dilindungi, luar plat putih tetap), war/micro acuan TIDAK digrade ulang, isi inset parent ikut digrade (inset tactical di war juga); config style.regrading_war_micro_terkunci wajib model regrading-acuan-war-micro-tan-sepia acuan [war, micro] level_digrade [world, region, tactical], deklarasi map_grade_style menyimpang/model lama tanpa regrading = ERROR; hanya dimensi warna map, kunci lain tetap
   sea_region ERROR ep2+: warna sea region = warna sungai war TERKUNCI (Skipper 2026-12-22 23:24 "Bagian sea di region samakan warnanya dengan sungai di war map"); sea region (Mediterania/Persian Gulf/Dead Sea) = (212,197,164) median ribbon sungai Tigris war350, bukan krem terang lama; label sea/garis pantai/wash pink/furniture/inset world tidak berubah; config style.sea_region_terkunci wajib model sea-region-warna-sungai-war warna_sea_region [212,197,164], deklarasi sea_region_style menyimpang/warna menyimpang = ERROR; hanya dimensi warna sea region, kunci lain tetap
+  castle_micro ERROR ep2+: castle/building micro = DENAH datar tampak atas TERKUNCI bentuk (Skipper 2026-12-22 23:33 'Micro denah castle', meneruskan 20:38 building seperti denah); footprint dinding keliling+menara persegi+gerbang+blok atap/footprint bangunan+jalan+jembatan datar, BUKAN kastel piktorial 3D/menara berdiri; berlaku di zoom micro berapa pun, kunci zoom micro tetap 10 km (frame contoh denah 20 km bukan vonis zoom); config style.castle_micro_terkunci wajib model denah-datar-tampak-atas-footprint-dinding-menara-persegi-gerbang-blok-atap-jalan zoom_micro_km 10, deklarasi castle_style/building_style micro menyimpang/piktorial = ERROR
   font_legend_inset ERROR ep2+: font legend + inset SAMA Alegreya seperti subtitle, size disesuaikan (Skipper 2026-12-22 22:53); subtitle Regular 24, legend judul Bold 19 label Medium 18, tab inset Bold 15; config style.font_legend_inset_terkunci wajib model alegreya-sama-subtitle-size-disesuaikan, deklarasi legend_font/inset_font bukan Alegreya = ERROR
   camp_region     ERROR ep2+: camp/event kecil di region dilarang, hanya tactical/war (cincin event kota penting tetap): banner/shield pasukan di region dilarang, hanya tactical/war (Skipper 21:55)
   rail_span       rail.title tidak mencakup tahun shot blok (engine memperbaiki otomatis; hanya info)
@@ -368,6 +369,13 @@ def run_block(assets, n, deny, over, plan):
                 and list(_sr.get('warna_sea_region') or []) == [212, 197, 164]):
             add('blok%02d' % n, 'sea_region', 'error',
                 'style.sea_region_terkunci %r: wajib sea-region-warna-sungai-war warna_sea_region [212, 197, 164] (TERKUNCI Skipper 2026-12-22 23:24 sea region samakan warnanya dengan sungai war map; krem terang lama ditolak)' % (_sr,))
+        # castle micro denah datar, zoom tetap 10 (Skipper 23:33)
+        _cm = cfg.get('style', {}).get('castle_micro_terkunci') or {}
+        if not (_cm.get('on') is True
+                and _cm.get('model') == 'denah-datar-tampak-atas-footprint-dinding-menara-persegi-gerbang-blok-atap-jalan'
+                and _cm.get('zoom_micro_km') == 10):
+            add('blok%02d' % n, 'castle_micro', 'error',
+                'style.castle_micro_terkunci %r: wajib denah-datar-tampak-atas-footprint-dinding-menara-persegi-gerbang-blok-atap-jalan zoom_micro_km 10 (TERKUNCI bentuk Skipper 2026-12-22 23:33 Micro denah castle; kastel piktorial micro ditolak, zoom micro tetap 10)' % (_cm,))
         # font legend+inset sama Alegreya seperti subtitle (22:53)
         _fl = cfg.get('style', {}).get('font_legend_inset_terkunci') or {}
         if not (_fl.get('on') is True
@@ -693,6 +701,12 @@ def run_block(assets, n, deny, over, plan):
             if _dek_moving and _dek_moving != 'code-bulat-kecil-warna-wash':
                 add(k, 'base_micro', 'error',
                     'moving_objects micro %r: wajib code-bulat-kecil-warna-wash di atas base generatif, bukan massa wash/solid/generatif (Skipper 20:22, TERKUNCI 20:25)' % (_dek_moving,))
+        # castle micro denah datar (Skipper 23:33): deklarasi menyimpang/piktorial ERROR
+        if EPISODE[0] >= 2 and _shot_level(s, cfg) == 'micro':
+            _dek_castle = s.get('castle_style') or s.get('building_style') or (r_ or {}).get('castle_style')
+            if _dek_castle and _dek_castle != 'denah-datar-tampak-atas-footprint-dinding-menara-persegi-gerbang-blok-atap-jalan':
+                add(k, 'castle_micro', 'error',
+                    'castle_style micro %r: wajib denah-datar-tampak-atas-footprint-dinding-menara-persegi-gerbang-blok-atap-jalan denah datar tampak atas, bukan kastel piktorial 3D/menara berdiri (TERKUNCI Skipper 2026-12-22 23:33)' % (_dek_castle,))
         # base war TERKUNCI generatif style micro (Skipper 2026-12-22
         # 20:32 'Oke kunci untuk war map ini'): generatif hanya
         # terrain/landscape base kosong, moving object code bulat
