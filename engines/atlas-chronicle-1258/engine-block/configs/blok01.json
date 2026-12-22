@@ -21,6 +21,7 @@
   "cities": [],
   "pasukan": "banner-shield",
   "label_hierarki": "terkunci-ep2",
+  "polity_override_file": "data/polity-override.json",
   "label_event_kota": "font-event-tahun-kecil",
   "landscape": {
    "on": true,

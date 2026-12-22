@@ -114,7 +114,11 @@ dibersihkan dan tidak boleh diikuti:
 - Label ZENGID Mosul 1257 sudah dikoreksi 2026-12-23: deny-list
   `not_after` 1233 + polity-override MOSUL 1251-1259 (shield polos wash);
   snapshot Cliopatria eksternal masih bernama Zengid Dynasty, koreksi
-  hanya lapisan repo, batas polygon schematic snapshot.
+  hanya lapisan repo, batas polygon schematic snapshot. Vonis Skipper
+  2026-12-23 06:02 WIB: "MOSUL oke, warna wash lama dipertahankan" —
+  warna wash lama dipertahankan sesuai vonis itu, bukan kunci warna
+  baru terpisah; override tersambung di 24 config episode 2
+  (`polity_override_file: data/polity-override.json`).
 - Bila vonis Skipper baru mengubah kunci, perbarui berkas ini, config,
   gate, dan seksi `SKILL.md` terkait pada saat yang sama; jangan
   biarkan indeks ini jadi lapisan basi berikutnya.

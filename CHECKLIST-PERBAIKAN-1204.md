@@ -217,3 +217,8 @@ Perbaikan Sonnet saja, jangan Opus. Tes contact sheet sebelum render video.
 - [x] Beat map Blok 4 terukur `tools/beat_map.py` + `data-shot/beat-map-blok04.json`: 17 shot, 314 kata VO, estimasi 145,73 dtk (VO 142,73 + jeda 3), info baru 15, cue terencana 0 — peringatan audio masih kertas (BGM/SFX kosong). Diagnosis pra-VO, bukan gerbang/aturan; tes PASS.
 - [x] String basi config dibersihkan (judul tinggi108, laut dasar ditandai digantikan sea wash) 24 blok + episode yaml; `test_gate_ep2.py` jalan dari direktori mana pun; komentar micro 10 di visual_gate.
 - [ ] Integrasi render produksi dari base/data kita + klip Blok 4 utuh ber-VO/BGM/SFX vonis mata/telinga Skipper (jalur fix terpisah, belum diklaim beres oleh perbaikan ini).
+
+## Vonis MOSUL 2026-12-23 06:02 WIB (Skipper: "MOSUL oke, warna wash lama dipertahankan. Commit perubahan lokalnya.")
+- [x] Label MOSUL (pengganti ZENGID salah entitas 1257, shield polos) divonis oke; warna wash lama dipertahankan sesuai vonis, bukan kunci warna baru terpisah.
+- [x] Override Mosul disambungkan ke 24 config episode 2 (`polity_override_file: data/polity-override.json`); acuan region2000-mosul-fix-20261223.png + crop-mosul-sebelum-sesudah-20261223.png.
+- [ ] Push commit vonis ini menunggu perintah eksplisit Skipper.

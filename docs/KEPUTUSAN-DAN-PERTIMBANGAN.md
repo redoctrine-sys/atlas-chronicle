@@ -1563,3 +1563,15 @@ depan supaya produksi cepat), bukan kesalahan urutan.
   taste tetap [usulan uji, BUKAN aturan].
 - Belum beres: integrasi render produksi base/data kita dan klip Blok 4
   bersuara untuk vonis Skipper.
+
+## Vonis MOSUL — 2026-12-23 06:02 WIB
+
+Skipper: "MOSUL oke, warna wash lama dipertahankan. Commit perubahan
+lokalnya." Label MOSUL menggantikan ZENGID yang salah entitas untuk
+1257 (Mosul di bawah Badr al-Din Lu'lu' 1234-1259), shield polos.
+Warna wash lama dipertahankan sesuai vonis ini — bukan kunci warna
+baru yang terpisah dari vonis. Override Mosul disambungkan ke 24
+config episode 2 (`polity_override_file: data/polity-override.json`).
+Acuan: `~/workspace/proactivity/region2000-mosul-fix-20261223.png` +
+`~/workspace/proactivity/crop-mosul-sebelum-sesudah-20261223.png`.
+Commit atas perintah Skipper; push menunggu perintah eksplisitnya.
