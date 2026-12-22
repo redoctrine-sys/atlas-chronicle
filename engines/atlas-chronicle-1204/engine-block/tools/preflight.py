@@ -40,7 +40,7 @@ Gate:
   frame_furniture ERROR ep2+: border/inset/legend/timeline TERKUNCI (Skipper 2026-12-22 21:26 'Oke lock' inset 272); border A sobekan plat buku fill luar putih outline gradasi lembut 8/5px semua level, inset 272x154 jarak 32px tepi dalam border parent asli, legend B ringkas di bawah inset 20px lebar/border/parchment persis inset (world TANPA legend), timeline bar tidak ada; config style.frame_furniture_terkunci wajib model itu, deklarasi frame_style/timeline_bar menyimpang = ERROR
   region_parchment ERROR ep2+: region 2000 A parchment penuh TERKUNCI (Skipper 2026-12-22 21:38 'A'); terrain tan/sepia, laut krem hangat, wash HARD H3 fill+border saturasi asli penuh (1,00/0,00), legend region tetap; config style.region_parchment_terkunci wajib A-parchment-penuh-wash-hard-H3, deklarasi region_style menyimpang = ERROR; B olive tidak dipilih region, tactical tidak diubah
   world_parchment ERROR ep2+: world B parchment olive TANPA legend TERKUNCI (Skipper 2026-12-22 21:33 'B. Tapi tanpa legend', 21:34 'Oke'); daratan olive-sage, laut krem hangat, wash watercolor muted; config style.world_parchment_terkunci wajib B-parchment-olive-tanpa-legend, deklarasi world_style/legend world menyimpang = ERROR; region/tactical tidak diubah
-  shield_river_floral ERROR ep2+: shield negara terverifikasi/polos + river curve + border legend plakat sama seperti box subtitle radius8 garis ganda sepia (inset polos persegi tajam 3px) tanpa floral + kota penting tanpa ring TERKUNCI (Skipper 2026-12-22 21:52, floral dibatalkan 22:07); charge hanya terverifikasi entitas+tanggal sumber tercatat, ragu=polos, salib bukan default, sabit bukan Muslim generik, legend tanpa entri Shield, river Chaikin bukan poligon tajam, ring kota penting dihapus; config style.shield_river_floral_terkunci wajib model itu + border_pattern plakat-subtitle-radius8-garis-ganda-sepia + inset_border_pattern polos-persegi-tajam-3px, deklarasi shield_style/river_style/legend_shield/event_ring/legend_border/inset_border menyimpang = ERROR
+  shield_river_floral ERROR ep2+: shield negara terverifikasi/polos + river curve + border legend+inset plakat sama seperti box subtitle radius8 garis ganda sepia (inset region=world 22:24) tanpa floral + kota penting tanpa ring TERKUNCI (Skipper 2026-12-22 21:52, floral dibatalkan 22:07); charge hanya terverifikasi entitas+tanggal sumber tercatat, ragu=polos, salib bukan default, sabit bukan Muslim generik, legend tanpa entri Shield, river Chaikin bukan poligon tajam, ring kota penting dihapus; config style.shield_river_floral_terkunci wajib model itu + border_pattern plakat-subtitle-radius8-garis-ganda-sepia + inset_border_pattern plakat-subtitle-radius8-garis-ganda-sepia, deklarasi shield_style/river_style/legend_shield/event_ring/legend_border/inset_border menyimpang = ERROR
   label_sea_presisi ERROR ep2+: letak font SEA PRESISI (Skipper 2026-12-22 22:12; river DIBATALKAN 22:24 "Revert untuk river. Untuk sea simpan" -- label sungai kembali anchor tengah busur lama); laut footprint teks+ombak wajib di air bila mask darat ada dan jauh dari pantai, anchor/sumbu data-shot digeser secukupnya, seluruh footprint di area aman border; ukuran font tidak berubah; config style.label_sea_presisi_terkunci wajib model presisi-footprint-di-air-river-anchor-tengah-busur, deklarasi river_label_style selain anchor-tengah-busur / sea_label_style selain presisi-footprint-di-air = ERROR
   camp_region     ERROR ep2+: camp/event kecil di region dilarang, hanya tactical/war (cincin event kota penting tetap): banner/shield pasukan di region dilarang, hanya tactical/war (Skipper 21:55)
   rail_span       rail.title tidak mencakup tahun shot blok (engine memperbaiki otomatis; hanya info)
@@ -289,9 +289,9 @@ def run_block(assets, n, deny, over, plan):
         if not (_sr.get('on') is True
                 and _sr.get('model') == 'shield-terverifikasi-polos-river-curve-legend-plakat-subtitle-tanpa-ring'
                 and _sr.get('border_pattern') == 'plakat-subtitle-radius8-garis-ganda-sepia'
-                and _sr.get('inset_border_pattern') == 'polos-persegi-tajam-3px'):
+                and _sr.get('inset_border_pattern') == 'plakat-subtitle-radius8-garis-ganda-sepia'):
             add('blok%02d' % n, 'shield_river_floral', 'error',
-                'style.shield_river_floral_terkunci %r: wajib shield-terverifikasi-polos-river-curve-legend-plakat-subtitle-tanpa-ring + border_pattern plakat-subtitle-radius8-garis-ganda-sepia + inset_border_pattern polos-persegi-tajam-3px (TERKUNCI Skipper 2026-12-22 21:52, floral dibatalkan 22:07, legend sama box subtitle 22:08/22:10)' % (_sr,))
+                'style.shield_river_floral_terkunci %r: wajib shield-terverifikasi-polos-river-curve-legend-plakat-subtitle-tanpa-ring + border_pattern plakat-subtitle-radius8-garis-ganda-sepia + inset_border_pattern plakat-subtitle-radius8-garis-ganda-sepia (TERKUNCI Skipper 2026-12-22 21:52, floral dibatalkan 22:07, legend sama box subtitle 22:08/22:10, inset sama legend/subtitle 22:24)' % (_sr,))
 
     # font SEA presisi, river revert (Skipper 2026-12-22 22:24).
     if EPISODE[0] >= 2:
@@ -300,6 +300,17 @@ def run_block(assets, n, deny, over, plan):
                 and _lp.get('model') == 'presisi-footprint-di-air-river-anchor-tengah-busur'):
             add('blok%02d' % n, 'label_sea_presisi', 'error',
                 'style.label_sea_presisi_terkunci %r: wajib presisi-footprint-di-air-river-anchor-tengah-busur (TERKUNCI Skipper 2026-12-22 22:12 sea presisi, 22:24 river revert anchor tengah busur lama; laut footprint teks+ombak di air, area aman border, ukuran font tetap)' % (_lp,))
+
+
+    # region inset world + border inset plakat subtitle (Skipper 22:24).
+    if EPISODE[0] >= 2:
+        _ri = cfg.get('style', {}).get('region_inset_world_terkunci') or {}
+        if not (_ri.get('on') is True
+                and _ri.get('model') == 'region-inset-world-border-plakat-subtitle'
+                and _ri.get('parent') == 'world'
+                and _ri.get('border_pattern') == 'plakat-subtitle-radius8-garis-ganda-sepia'):
+            add('blok%02d' % n, 'region_inset_world', 'error',
+                'style.region_inset_world_terkunci %r: wajib region-inset-world-border-plakat-subtitle parent world border plakat subtitle (TERKUNCI Skipper 2026-12-22 22:24 inset region=world, legend di bawah inset)' % (_ri,))
 
     for _si, s in enumerate(ds['shots']):
         k = s['kode']
@@ -357,17 +368,21 @@ def run_block(assets, n, deny, over, plan):
                                  ('legend_shield', 'tidak ada'),
                                  ('event_ring', 'tidak ada'),
                                  ('legend_border', 'plakat-subtitle-radius8-garis-ganda-sepia'),
-                                 ('inset_border', 'polos-persegi-tajam-3px')):
+                                 ('inset_border', 'plakat-subtitle-radius8-garis-ganda-sepia')):
                 _dek = s.get(_fld) or (r_ or {}).get(_fld)
                 if _dek and not str(_dek).startswith(_wajib):
                     add(k, 'shield_river_floral', 'error',
-                        '%s %r: wajib %s (TERKUNCI Skipper 2026-12-22 21:52, floral dibatalkan 22:07, legend sama box subtitle 22:08/22:10)' % (_fld, _dek, _wajib))
+                        '%s %r: wajib %s (TERKUNCI Skipper 2026-12-22 21:52, floral dibatalkan 22:07, legend sama box subtitle 22:08/22:10, inset sama 22:24)' % (_fld, _dek, _wajib))
             for _fld, _wajib in (('river_label_style', 'anchor-tengah-busur'),
                                  ('sea_label_style', 'presisi-footprint-di-air')):
                 _dek = s.get(_fld) or (r_ or {}).get(_fld)
                 if _dek and not str(_dek).startswith(_wajib):
                     add(k, 'label_sea_presisi', 'error',
                         '%s %r: wajib %s (TERKUNCI Skipper 2026-12-22 22:12 sea, 22:24 river revert)' % (_fld, _dek, _wajib))
+            _dek_ri = s.get('region_inset') or (r_ or {}).get('region_inset')
+            if _dek_ri and _dek_ri != 'world':
+                add(k, 'region_inset_world', 'error',
+                    'region_inset %r: wajib world (TERKUNCI Skipper 2026-12-22 22:24)' % (_dek_ri,))
             _dek_rp = s.get('region_style') or (r_ or {}).get('region_style')
             if _dek_rp and _dek_rp != 'A-parchment-penuh-wash-hard-H3':
                 add(k, 'region_parchment', 'error',
@@ -441,7 +456,8 @@ def run_block(assets, n, deny, over, plan):
         # tactical ep2+ wajib inset keymap region kecil di pojok dengan
         # penanda kotak/titik area zoom agar penonton tahu lokasi;
         # deklarasi field inset_keymap di shot plan (cermin data-shot
-        # diterima). World/region tidak wajib. ERROR ep2+ (audit Sonnet 22:36).
+        # diterima). World tidak wajib; region inset=world TERKUNCI 22:24
+        # (gate region_inset_world config/deklarasi). ERROR ep2+.
         if EPISODE[0] >= 2 and (_shot_level(s, cfg) in ('war', 'tactical', 'micro')
                                 or s.get('war')):
             _inset = s.get('inset_keymap')

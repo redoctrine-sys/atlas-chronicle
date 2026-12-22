@@ -171,17 +171,17 @@
     "lebar_px_1080p": 272,
     "tinggi_px_1080p": 154,
     "skala": "80% dari 340x192, satu faktor skala lebar+tinggi menjaga rasio",
-    "isi": "parent map asli (war=tactical asli, micro=war), parchment sepia bukan putih",
-    "border": "pattern rantai medali simpul teranyam berseling daun + sulur acanthus sudut mirip border map plat buku, persegi utuh TANPA efek sobek/gradasi sobekan (Skipper 2026-12-22 22:02; sobekan hanya border frame map)"
+    "isi": "parent map asli (region=world, tactical=region, war=tactical asli, micro=war), parchment sepia bukan putih",
+    "border": "SAMA SEPERTI BOX SUBTITLE plakat perkamen sudut membulat radius 8, garis luar sepia (116,84,50) 2px, garis dalam inset 4 radius 6 alpha140, gradasi krem, bayangan lembut (Skipper 22:08/22:10 legend, 22:24 inset region); bukan floral, bukan polos persegi tajam"
    },
    "legend": {
     "model": "B ringkas kontekstual IN THIS BATTLE, hanya simbol yang benar-benar dipakai di shot itu",
     "posisi": "tepat di bawah inset, jarak 20px dari dasar inset",
     "lebar": "persis lebar inset 272px/1080p, kedua tepi sejajar inset",
-    "border": "pattern rantai medali simpul teranyam berseling daun + sulur acanthus sudut mirip border map plat buku, persegi utuh TANPA efek sobek/gradasi sobekan (Skipper 2026-12-22 22:02; sobekan hanya border frame map)",
+    "border": "SAMA SEPERTI BOX SUBTITLE plakat perkamen sudut membulat radius 8, garis luar sepia (116,84,50) 2px, garis dalam inset 4 radius 6 alpha140, gradasi krem, bayangan lembut (Skipper 22:08/22:10 legend, 22:24 inset region); bukan floral, bukan polos persegi tajam",
     "parchment_base": "persis inset solid (237,208,159)",
     "tinggi_acuan_px_1080p": 173,
-    "pengecualian_world": "world TANPA legend (Skipper 21:33 B tapi tanpa legend); region/tactical/war/micro legend B tetap"
+    "pengecualian_world": "world TANPA legend (Skipper 21:33); region legend di bawah inset world (22:24), tactical/war/micro legend B tetap"
    },
    "timeline_bar": "tidak ada — dihapus atas perintah Skipper 2026-12-22 21:19 'Pertama. Timeline bar hapus dulu'; scroll paper tidak dipakai",
    "subtitle_posisi": "A plakat perkamen font24 bawah-tengah, dasar plakat y=1029/1080p, tanpa timeline",
@@ -211,11 +211,11 @@
    "shield_negara": "bentuk shield token UI peta, bukan klaim coat of arms; charge/emblem hanya bila terverifikasi untuk entitas+tanggal itu dan sumber tercatat di registry SHIELD_NEGARA label_hierarki; ragu/tidak ada bukti = polos warna dinasti terdokumentasi atau warna wash; salib bukan default dan hanya kekuasaan Kristen terverifikasi; bulan sabit bukan penanda Muslim generik abad 12-13; elang Saladin/Zengid tidak terkonfirmasi jangan digambar; teks syahadat bukan glyph shield; Abbasid hitam polos, Mongol putih polos (tamga Hulagu bentuk belum diverifikasi dari koin), Mosul polos wash (1257 Lu'lu' bukan Zengid, emblem tidak terverifikasi)",
    "legend": "tanpa entri Shield (shield terbaca dari nama negara); ikon event city cakram kastel tanpa ring; ikon river kurva mulus",
    "river": "curve mulus Chaikin pada centerline sumber semua level, bukan poligon/garis patah tajam; jalur tidak dipindah dari data sumber",
-   "border_legend_inset": "legend SAMA SEPERTI BOX SUBTITLE plakat perkamen radius 8 garis luar sepia (116,84,50) 2px garis dalam inset 4 radius 6 alpha140 gradasi krem bayangan lembut (Skipper 22:08/22:10), bukan floral bukan polos tajam; inset tetap polos persegi tajam 3px (62,44,28) parchment (237,208,159)",
+   "border_legend_inset": "legend + inset SAMA SEPERTI BOX SUBTITLE plakat perkamen sudut membulat radius 8, garis luar sepia (116,84,50) 2px, garis dalam inset 4 radius 6 alpha140, gradasi krem, bayangan lembut (Skipper 22:08/22:10 legend, 22:24 inset region); bukan floral, bukan polos persegi tajam",
    "kota_penting": "logo kastel cakram merah saja, ring dihapus seluruhnya",
-   "vonis": "Skipper 2026-12-22 21:52 shield riset sungguh-sungguh jangan salah, Abbasid shield + padahal Muslim, legend shield tidak perlu, river curve bukan poligon tajam, border legend+inset floral (dibatalkan 22:07), ring kota penting dihapus; 22:02 Skipper 'Floral pattern legend itu mirip border map kita. Tapi tanpa efek sobek' — pattern itu DIBATALKAN 22:07 Skipper 'Tidak jadi. Legend seperti semula. Tanpa floral border' — border legend/inset kembali polos; 22:08 Skipper 'Buat bordernya mirip subtitle border' 22:10 'sama seperti box subtitle?' — border legend plakat subtitle radius8 garis ganda sepia, inset tetap polos",
+   "vonis": "Skipper 2026-12-22 21:52 shield riset sungguh-sungguh jangan salah, Abbasid shield + padahal Muslim, legend shield tidak perlu, river curve bukan poligon tajam, border legend+inset floral (dibatalkan 22:07), ring kota penting dihapus; 22:02 Skipper 'Floral pattern legend itu mirip border map kita. Tapi tanpa efek sobek' — pattern itu DIBATALKAN 22:07 Skipper 'Tidak jadi. Legend seperti semula. Tanpa floral border' — border legend/inset kembali polos; 22:08 Skipper 'Buat bordernya mirip subtitle border' 22:10 'sama seperti box subtitle?' — border legend plakat subtitle radius8 garis ganda sepia, inset tetap polos; 22:24 Skipper inset region=world border sama legend/subtitle — inset tidak polos lagi",
    "border_pattern": "plakat-subtitle-radius8-garis-ganda-sepia",
-   "inset_border_pattern": "polos-persegi-tajam-3px"
+   "inset_border_pattern": "plakat-subtitle-radius8-garis-ganda-sepia"
   },
   "label_sea_presisi_terkunci": {
    "on": true,
@@ -226,6 +226,20 @@
    "renderer": "mapstyle/label_hierarki.py draw_label_sungai (lama) / tempat_label_laut+draw_label_laut (presisi); region/tactical memasok land mask + hindari + aman untuk laut",
    "acuan_visual": "~/workspace/your_files/region2000-river-revert-sea-presisi-20261222.png",
    "vonis": "Skipper 2026-12-22 22:12 sea presisi; 22:24 'Revert untuk river. Untuk sea simpan'"
+  },
+  "region_inset_world_terkunci": {
+   "on": true,
+   "model": "region-inset-world-border-plakat-subtitle",
+   "parent": "world",
+   "posisi": "pojok kanan atas 272x154px/1080p, jarak 32px dari tepi dalam border kanan+atas (x1560..1832 y80..234 acuan 1080p)",
+   "isi": "world map coloring terkunci B parchment olive, kotak merah wilayah region + titik pusat, tab WORLD; label/wash produksi ep2 digambar ulang dari data 1258",
+   "border": "SAMA SEPERTI BOX SUBTITLE plakat perkamen sudut membulat radius 8, garis luar sepia (116,84,50) 2px, garis dalam inset 4 radius 6 alpha140, gradasi krem, bayangan lembut (Skipper 22:08/22:10 legend, 22:24 inset region); bukan floral, bukan polos persegi tajam",
+   "border_pattern": "plakat-subtitle-radius8-garis-ganda-sepia",
+   "legend": "legend region tepat di bawah inset jarak 20px, lebar persis inset 272, border sama plakat subtitle; tinggi dipadatkan (acuan 100px) supaya stack inset+legend tidak menutup shield/label di bawahnya",
+   "inset_lain": "border inset tactical/war/micro disamakan plakat subtitle juga (satu bahasa furniture legend/subtitle/inset); parent tactical=region, war=tactical asli, micro=war",
+   "renderer": "mapstyle/frame_furniture.py draw_inset_panel/draw_inset_border + INSET_PARENT",
+   "acuan_visual": "~/workspace/your_files/region2000-inset-world-20261222.png",
+   "vonis": "Skipper 2026-12-22 22:24 'Di map region berikan inset map world. Bordernya sama dengan border legend dan subtitle'"
   }
  },
  "rail": {

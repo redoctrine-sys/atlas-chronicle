@@ -1440,3 +1440,13 @@ Skipper atas acuan font river/sea presisi: "Revert untuk river. Untuk sea simpan
 - Laut tetap presisi: footprint teks+ombak wajib di air bila mask ada, jarak pantai dimaksimalkan, anchor data-shot digeser secukupnya, area aman, bebas tabrakan.
 - Renderer `tempat_label_sungai` dihapus, `draw_label_sungai` lama dipulihkan; `tempat_label_laut`/`LABEL_SEA_PRESISI` dipertahankan. Config `style.label_sea_presisi_terkunci` model `presisi-footprint-di-air-river-anchor-tengah-busur` 24 blok + episode yaml; gate `label_sea_presisi` ERROR ep2+ menolak deklarasi river presisi maupun sea tidak presisi.
 - Acuan visual: `~/workspace/your_files/region2000-river-revert-sea-presisi-20261222.png` (label river piksel lama utuh, PERSIAN GULF di air). Episode 1 apa adanya.
+
+## Region inset world, border inset sama legend/subtitle — TERKUNCI 2026-12-22 22:24 WIB
+
+Skipper: "Di map region berikan inset map world. Bordernya sama dengan border legend dan subtitle".
+
+- Region sekarang punya inset parent **world** pojok kanan atas 272x154 px/1080p, jarak 32 px dari tepi dalam border (x1560..1832 y80..234), isi world coloring terkunci B parchment olive + kotak merah wilayah region + titik pusat + tab WORLD. Sebelumnya region tanpa inset, slot kanan atas hanya legend.
+- Border inset SAMA seperti legend/subtitle: plakat perkamen sudut membulat radius 8, garis luar sepia (116,84,50) 2px, garis dalam inset 4 radius 6 alpha 140, gradasi krem, bayangan lembut. Bukan polos persegi tajam lagi (keadaan 22:10 digantikan), bukan floral. Border inset tactical/war/micro disamakan plakat subtitle juga supaya satu bahasa furniture; parent tactical=region, war=tactical asli, micro=war.
+- Legend region pindah tepat di bawah inset (jarak 20 px, lebar persis inset 272, border sama); tingginya dipadatkan acuan 100 px (dari 144) supaya stack inset+legend y80..354 tidak menutup shield Mongol di bawahnya. Isi/font legend tidak berubah.
+- Propagasi renderer `frame_furniture` (`draw_inset_panel`/`draw_inset_border`/`INSET_PARENT`), config `style.region_inset_world_terkunci` + `inset_border_pattern` plakat di 24 blok + episode yaml, gate `region_inset_world` ERROR ep2+ (config/deklarasi region_inset menyimpang) + gate `shield_river_floral` menolak inset polos lama, skill map-timeline/story-and-shots/atlas-chronicle-engine/video-qa, checklist.
+- Acuan visual: `~/workspace/your_files/region2000-inset-world-20261222.png` (base river-revert + sea-presisi) + contact sheet sebelum/sesudah + zoom. Label/wash world acuan masih ep1; produksi ep2 digambar ulang data 1258. Episode 1 apa adanya.

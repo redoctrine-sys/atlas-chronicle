@@ -78,7 +78,12 @@ def config_blok(n, style_extra=None):
                           on=True,
                           model='shield-terverifikasi-polos-river-curve-legend-plakat-subtitle-tanpa-ring',
                           border_pattern='plakat-subtitle-radius8-garis-ganda-sepia',
-                          inset_border_pattern='polos-persegi-tajam-3px'),
+                          inset_border_pattern='plakat-subtitle-radius8-garis-ganda-sepia'),
+                      region_inset_world_terkunci=dict(
+                          on=True,
+                          model='region-inset-world-border-plakat-subtitle',
+                          parent='world',
+                          border_pattern='plakat-subtitle-radius8-garis-ganda-sepia'),
                       label_sea_presisi_terkunci=dict(
                           on=True,
                           model='presisi-footprint-di-air-river-anchor-tengah-busur')),
@@ -329,9 +334,9 @@ def main():
     rc, t, out = run_preflight(
         [shot_pembuka(shield_style='terverifikasi-polos', river_style='curve-chaikin',
                       legend_border='plakat-subtitle-radius8-garis-ganda-sepia',
-                      inset_border='polos-persegi-tajam-3px')],
+                      inset_border='plakat-subtitle-radius8-garis-ganda-sepia')],
         [pembuka()])
-    cek('POSITIF shield polos river curve legend plakat subtitle inset polos = tanpa ERROR',
+    cek('POSITIF shield polos river curve legend+inset plakat subtitle = tanpa ERROR',
         rc == 0 and not gates(t), 'rc=%s %s' % (rc, gates(t)))
     # 0a1f. font SEA presisi, river revert (Skipper 2026-12-22 22:24)
     rc, t, out = run_preflight(
@@ -350,6 +355,31 @@ def main():
                       sea_label_style='presisi-footprint-di-air')], [pembuka()])
     cek('POSITIF river anchor lama + sea presisi = tanpa ERROR',
         rc == 0 and not gates(t), 'rc=%s %s' % (rc, gates(t)))
+
+    # 0a1g. region inset world + border inset plakat subtitle (22:24)
+    rc, t, out = run_preflight(
+        [shot_pembuka()], [pembuka()],
+        style_extra=dict(region_inset_world_terkunci=dict(
+            on=True, model='region-tanpa-inset', parent='tidak ada')))
+    cek('config region tanpa inset world = ERROR region_inset_world',
+        rc == 2 and 'region_inset_world' in gates(t), 'rc=%s %s' % (rc, gates(t)))
+    rc, t, out = run_preflight(
+        [shot_pembuka(region_inset='tactical',
+                      inset_border='polos-persegi-tajam-3px')], [pembuka()])
+    cek('deklarasi region inset bukan world/inset polos = ERROR',
+        rc == 2 and 'region_inset_world' in gates(t)
+        and 'shield_river_floral' in gates(t), 'rc=%s %s' % (rc, gates(t)))
+    rc, t, out = run_preflight(
+        [shot_pembuka(region_inset='world',
+                      inset_border='plakat-subtitle-radius8-garis-ganda-sepia')],
+        [pembuka()])
+    cek('POSITIF region inset world border plakat subtitle = tanpa ERROR',
+        rc == 0 and not gates(t), 'rc=%s %s' % (rc, gates(t)))
+    from mapstyle.frame_furniture import INSET_PARENT as _ip, INSET_BORDER as _ib
+    cek('renderer inset parent region=world border plakat subtitle',
+        _ip.get('region') == 'world'
+        and _ib.get('pattern') == 'plakat-subtitle-radius8-garis-ganda-sepia',
+        'parent=%s border=%s' % (_ip, _ib))
     from mapstyle.label_hierarki import (tempat_label_laut as _tll,
         LABEL_SEA_PRESISI as _lsp)
     import mapstyle.label_hierarki as _lh
@@ -370,26 +400,27 @@ def main():
     from mapstyle.label_hierarki import shield_negara as _sn
     from mapstyle.frame_furniture import (LEGEND_TANPA_SHIELD as _lts,
         EVENT_KOTA_RING as _ekr, LEGEND_BORDER as _lb, INSET_BORDER as _ib,
-        SUBTITLE_Y_BAWAH as _syb, draw_plain_border as _dfb, PARCHMENT as _parch,
-        draw_legend_panel as _dlp)
+        SUBTITLE_Y_BAWAH as _syb, PARCHMENT as _parch,
+        draw_legend_panel as _dlp, draw_inset_panel as _dip)
     _panel = _Image.new('RGB', (340, 220), (232, 222, 198))
     _dlp(_panel, (34, 34, 306, 34), tinggi=143)  # legend plakat subtitle
     _inset = _Image.new('RGB', (340, 220), (232, 222, 198))
-    _d = __import__('PIL.ImageDraw', fromlist=['ImageDraw']).Draw(_inset)
-    _d.rectangle([34, 34, 305, 177], fill=_parch)
-    _dfb(_inset, (34, 34, 305, 177))
+    _dip(_inset, (34, 34, 306, 188),
+         _Image.new('RGB', (272, 154), (170, 180, 140)))
     _band_px = sum(1 for _x in range(60, 290)
                    if _panel.getpixel((_x, 43)) != _parch)
-    cek('renderer shield/legend plakat subtitle: Abbasid hitam polos, Mongol putih polos, legend tanpa shield/ring, border legend sama box subtitle radius8 garis ganda sepia, inset polos, subtitle y=1029',
+    cek('renderer shield/legend plakat subtitle: Abbasid hitam polos, Mongol putih polos, legend tanpa shield/ring, border legend+inset sama box subtitle radius8 garis ganda sepia, subtitle y=1029',
         _sn('abbasid', (0, 150, 150)) == ((24, 22, 20), None)
         and _sn('mongol', (90, 160, 90)) == ((246, 239, 222), None)
         and _lts is True and _ekr is None and _syb == 1029
         and _lb.get('pattern') == 'plakat-subtitle-radius8-garis-ganda-sepia' and _lb.get('radius_px') == 8
-        and _ib.get('pattern') == 'polos-persegi-tajam-3px'
+        and _ib.get('pattern') == 'plakat-subtitle-radius8-garis-ganda-sepia'
         and _panel.getpixel((34, 34)) == (232, 222, 198)
         and _panel.getpixel((170, 54)) != _parch and _band_px > 0
         and abs(_panel.getpixel((170, 54))[0] - 116) < 25
-        and _inset.getpixel((170, 34)) == (62, 44, 28),
+        and abs(_inset.getpixel((34, 34))[0] - 232) < 12
+        and abs(_inset.getpixel((170, 34))[0] - 116) < 25
+        and _inset.getpixel((170, 110)) == (170, 180, 140),
         'sudut=%s/%s tengah=%s band_px=%s' % (
             _panel.getpixel((34, 34)), _panel.getpixel((305, 177)),
             _panel.getpixel((170, 105)), _band_px))

@@ -10,8 +10,9 @@ bawah inset jarak 20 px, lebar persis inset, border sama seperti box
 subtitle (Skipper 22:08-22:10: bukan floral, bukan polos tajam — plakat
 perkamen sudut membulat radius 8, garis luar sepia (116,84,50) 2 px,
 garis dalam inset 4 px radius 6 alpha 140, gradasi krem, bayangan
-lembut); inset tetap polos persegi tajam (62,44,28) 3 px parchment
-solid (237,208,159);
+lembut); inset SAMA plakat subtitle juga (Skipper 22:24 inset
+region=world, border sama legend/subtitle; bukan polos tajam lagi);
+region inset parent=world, legend region di bawahnya;
 timeline bar TIDAK ADA (dihapus Skipper 21:19). Subtitle A font 24
 (21:35) dasar y=1029 (dinaikkan 3 px Skipper 22:02). World B parchment olive TANPA legend
 (21:33 "B. Tapi tanpa legend", 21:34 "Oke"); legend level lain tetap.
@@ -34,9 +35,16 @@ LEGEND_BORDER = dict(warna=(116, 84, 50), tebal_px=2, sudut="membulat",
 # garis luar sepia 2px, garis dalam inset 4 radius 6 alpha 140,
 # gradasi krem (250,242,222)->(232,214,178), bayangan lembut.
 # Bukan floral (dibatalkan 22:07), bukan polos persegi tajam.
-# Inset TIDAK diubah: tetap polos persegi tajam 3px (62,44,28).
-INSET_BORDER = dict(warna=(62, 44, 28), tebal_px=3, sudut="tajam",
-                    pattern="polos-persegi-tajam-3px")
+# Inset SAMA plakat subtitle (Skipper 2026-12-22 22:24 "Di map
+# region berikan inset map world. Bordernya sama dengan border
+# legend dan subtitle"): satu bahasa furniture legend/subtitle/inset.
+INSET_BORDER = dict(LEGEND_BORDER)
+# Parent inset per level: region=world (22:24), tactical=region,
+# war=tactical asli, micro=war. World tanpa inset/legend.
+INSET_PARENT = {"region": "world", "tactical": "region",
+                "war": "tactical", "micro": "war"}
+REGION_LEGEND_TINGGI_ACUAN = 100  # dipadatkan dari 144 supaya stack
+# inset+legend region (y80..354) tidak menutup shield di bawahnya
 LEGEND_TANPA_SHIELD = True   # Skipper 21:52: keterangan shield tidak perlu di legend, shield terbaca dari nama negara
 EVENT_KOTA_RING = None       # Skipper 21:52: ring kota penting dihapus, logo kastel cakram merah saja tanpa ring
 SUNGAI_CURVE = "chaikin"     # Skipper 21:52: river bukan poligon tajam tapi curve, termasuk ikon legend
@@ -61,8 +69,8 @@ def legend_rect(inset, tinggi=173, skala=1.0):
     return (x0, atas, x1, atas + round(tinggi*skala))
 
 def draw_plain_border(img, rect, skala=1.0):
-    """Border inset polos persegi tajam 3px (62,44,28), tanpa
-    floral/pattern/sobek. Legend TIDAK memakai ini lagi (22:10)."""
+    """Border polos persegi tajam lama. TIDAK dipakai legend (22:10)
+    maupun inset (22:24) lagi; dipertahankan hanya untuk kompatibilitas."""
     from PIL import ImageDraw
     d = ImageDraw.Draw(img)
     d.rectangle(rect, outline=INSET_BORDER["warna"],
@@ -122,6 +130,43 @@ def draw_legend_panel(img, inset, tinggi=173, skala=1.0):
     return r
 
 def draw_inset_border(img, rect, skala=1.0):
-    """Border inset polos persegi tajam 3px (tidak diubah 22:10;
-    yang jadi plakat subtitle hanya legend)."""
-    return draw_plain_border(img, rect, skala)
+    """Garis border inset SAMA seperti legend/subtitle (22:24):
+    garis luar sepia (116,84,50) 2px sudut membulat radius 8 +
+    garis dalam inset 4px radius 6 alpha 140, digambar di atas
+    tepi map inset yang sudah ditempel."""
+    from PIL import Image, ImageDraw
+    x0, y0, x1, y1 = rect
+    ov = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(ov)
+    d.rounded_rectangle(rect, radius=round(8 * skala),
+                        outline=(116, 84, 50, 255),
+                        width=max(1, round(2 * skala)))
+    i = round(4 * skala)
+    d.rounded_rectangle([x0 + i, y0 + i, x1 - i, y1 - i],
+                        radius=round(6 * skala),
+                        outline=(116, 84, 50, 140),
+                        width=max(1, round(skala)))
+    base = img.convert("RGBA")
+    base.alpha_composite(ov)
+    img.paste(base.convert(img.mode) if img.mode in ("RGB", "RGBA")
+              else base.convert("RGB"), (0, 0))
+    return rect
+
+def draw_inset_panel(img, rect, map_img, skala=1.0):
+    """Panel inset lengkap: plakat subtitle (gradasi krem, bayangan
+    lembut) + map parent dipotong sudut membulat di dalamnya +
+    border plakat di atas tepi map. Region: map_img=world B
+    parchment olive (22:24). Kotak wilayah/tab label oleh pemanggil."""
+    from PIL import Image, ImageDraw
+    draw_subtitle_style_panel(img, rect, skala)
+    x0, y0, x1, y1 = rect
+    pad = round(7 * skala)
+    inner = (x0 + pad, y0 + pad, x1 - pad, y1 - pad)
+    mw, mh = inner[2] - inner[0], inner[3] - inner[1]
+    m = map_img.convert("RGB").resize((mw, mh), Image.LANCZOS)
+    mask = Image.new("L", (mw, mh), 0)
+    ImageDraw.Draw(mask).rounded_rectangle(
+        [0, 0, mw - 1, mh - 1], radius=round(5 * skala), fill=255)
+    img.paste(m, (inner[0], inner[1]), mask)
+    draw_inset_border(img, rect, skala)
+    return rect
