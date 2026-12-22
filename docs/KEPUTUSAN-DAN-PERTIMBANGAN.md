@@ -1450,3 +1450,12 @@ Skipper: "Di map region berikan inset map world. Bordernya sama dengan border le
 - Legend region pindah tepat di bawah inset (jarak 20 px, lebar persis inset 272, border sama); tingginya dipadatkan acuan 100 px (dari 144) supaya stack inset+legend y80..354 tidak menutup shield Mongol di bawahnya. Isi/font legend tidak berubah.
 - Propagasi renderer `frame_furniture` (`draw_inset_panel`/`draw_inset_border`/`INSET_PARENT`), config `style.region_inset_world_terkunci` + `inset_border_pattern` plakat di 24 blok + episode yaml, gate `region_inset_world` ERROR ep2+ (config/deklarasi region_inset menyimpang) + gate `shield_river_floral` menolak inset polos lama, skill map-timeline/story-and-shots/atlas-chronicle-engine/video-qa, checklist.
 - Acuan visual: `~/workspace/your_files/region2000-inset-world-20261222.png` (base river-revert + sea-presisi) + contact sheet sebelum/sesudah + zoom. Label/wash world acuan masih ep1; produksi ep2 digambar ulang data 1258. Episode 1 apa adanya.
+
+## Legend region dilebarkan 304 — 2026-12-22 22:31 WIB
+
+Skipper atas acuan region inset world: "Untuk lebar dari legend map di region ini. Lebarkan sedikit. Agar bagian bawah tidak terlalu nempel dengan logo logo".
+
+- Legend region saja: lebar 272 -> **304 px/1080p**, melebar ke kiri, tepi kanan tetap sejajar inset world (x1528..1832, y254..354). Level lain lebar legend tetap persis inset 272; inset tidak berubah.
+- Isi legend digeser naik (title 32, baris 27) dan padding bawah diperlega supaya logo baris bawah (Event city/River) tidak terlalu nempel border bawah; tinggi tetap 100 px sehingga stack inset+legend tetap y80..354 dan tidak menutup shield Mongol di bawahnya. Isi/font/border plakat subtitle tidak berubah.
+- Propagasi renderer `frame_furniture` (`REGION_LEGEND_W=304`, `legend_rect/draw_legend_panel(level='region')`), config `region_inset_world_terkunci.legend_lebar_px_1080p=304` 24 blok + episode yaml, gate `region_inset_world` ERROR ep2+ menolak config/deklarasi legend region 272 lama, skill map-timeline/story-and-shots/atlas-chronicle-engine/video-qa, checklist.
+- Acuan visual: `~/workspace/your_files/region2000-inset-world-legend-lebar304-20261222.png` + contact sheet sebelum/sesudah + zoom. Episode 1 apa adanya.

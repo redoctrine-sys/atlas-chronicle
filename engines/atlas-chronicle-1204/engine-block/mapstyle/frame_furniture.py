@@ -6,7 +6,9 @@ peak alpha 0.52 tinta (116,84,50), tanpa line/wash tepi terpisah) semua level
 map; inset pojok kanan atas 272x154 px/1080p (80% dari 340x192, satu faktor
 skala) jarak 32 px dari tepi dalam border, parent map asli, parchment bukan
 putih; legend B ringkas kontekstual (hanya simbol dipakai shot) tepat di
-bawah inset jarak 20 px, lebar persis inset, border sama seperti box
+bawah inset jarak 20 px, lebar persis inset (pengecualian region:
+304 px, melebar ke kiri tepi kanan sejajar inset, Skipper 22:31
+supaya logo baris bawah tidak nempel border bawah), border sama seperti box
 subtitle (Skipper 22:08-22:10: bukan floral, bukan polos tajam — plakat
 perkamen sudut membulat radius 8, garis luar sepia (116,84,50) 2 px,
 garis dalam inset 4 px radius 6 alpha 140, gradasi krem, bayangan
@@ -25,6 +27,7 @@ INSET_W, INSET_H = 272, 154          # 80% dari 340x192, satu faktor skala
 INSET_JARAK_BORDER = 32              # px dari tepi dalam border kanan+atas
 LEGEND_JARAK_INSET = 20
 LEGEND_W = INSET_W                   # lebar persis inset, kedua tepi sejajar
+REGION_LEGEND_W = 304                # region saja 272->304 (Skipper 22:31), tepi kanan sejajar inset
 LEGEND_BORDER = dict(warna=(116, 84, 50), tebal_px=2, sudut="membulat",
                      radius_px=8, garis_dalam_inset_px=4,
                      garis_dalam_radius_px=6, garis_dalam_alpha=140,
@@ -62,9 +65,13 @@ def inset_rect(frame_w=1920, border_tepi_dalam_x=None, border_tepi_dalam_y=0, sk
     atas = border_tepi_dalam_y + round(INSET_JARAK_BORDER*skala)
     return (kanan-w, atas, kanan, atas+h)
 
-def legend_rect(inset, tinggi=173, skala=1.0):
-    """Rect legend: lebar persis inset, 20px di bawah dasar inset."""
+def legend_rect(inset, tinggi=173, skala=1.0, level=None):
+    """Rect legend: lebar persis inset, 20px di bawah dasar inset.
+    Pengecualian region (Skipper 22:31): lebar 304px, melebar ke
+    kiri, tepi kanan tetap sejajar inset."""
     x0, _y0, x1, y1 = inset
+    if level == "region":
+        x0 = x1 - round(REGION_LEGEND_W * skala)
     atas = y1 + round(LEGEND_JARAK_INSET*skala)
     return (x0, atas, x1, atas + round(tinggi*skala))
 
@@ -120,12 +127,12 @@ def draw_subtitle_style_panel(img, rect, skala=1.0):
     img.paste(base.convert(img.mode) if img.mode in ("RGB", "RGBA") else base.convert("RGB"), (0, 0))
     return rect
 
-def draw_legend_panel(img, inset, tinggi=173, skala=1.0):
+def draw_legend_panel(img, inset, tinggi=173, skala=1.0, level=None):
     """Panel legend kosong: plakat sama seperti box subtitle (22:10),
-    lebar persis inset. Isi simbol oleh pemanggil; entri Shield
+    lebar persis inset (region 304px, Skipper 22:31). Isi simbol oleh pemanggil; entri Shield
     DILARANG (21:52), ikon event city cakram kastel tanpa ring,
     ikon river kurva mulus."""
-    r = legend_rect(inset, tinggi, skala)
+    r = legend_rect(inset, tinggi, skala, level=level)
     draw_subtitle_style_panel(img, r, skala)
     return r
 

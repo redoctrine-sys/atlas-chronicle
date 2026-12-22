@@ -82,7 +82,7 @@ def config_blok(n, style_extra=None):
                       region_inset_world_terkunci=dict(
                           on=True,
                           model='region-inset-world-border-plakat-subtitle',
-                          parent='world',
+                          parent='world', legend_lebar_px_1080p=304,
                           border_pattern='plakat-subtitle-radius8-garis-ganda-sepia'),
                       label_sea_presisi_terkunci=dict(
                           on=True,
@@ -373,13 +373,25 @@ def main():
         [shot_pembuka(region_inset='world',
                       inset_border='plakat-subtitle-radius8-garis-ganda-sepia')],
         [pembuka()])
-    cek('POSITIF region inset world border plakat subtitle = tanpa ERROR',
+    rc, t, out = run_preflight(
+        [shot_pembuka(region_legend_lebar_px=272)], [pembuka()])
+    cek('deklarasi legend region 272 lama = ERROR region_inset_world',
+        rc == 2 and 'region_inset_world' in gates(t), 'rc=%s %s' % (rc, gates(t)))
+    rc, t, out = run_preflight(
+        [shot_pembuka(region_inset='world', region_legend_lebar_px=304,
+                      inset_border='plakat-subtitle-radius8-garis-ganda-sepia')],
+        [pembuka()])
+    cek('POSITIF region inset world legend 304 border plakat subtitle = tanpa ERROR',
         rc == 0 and not gates(t), 'rc=%s %s' % (rc, gates(t)))
-    from mapstyle.frame_furniture import INSET_PARENT as _ip, INSET_BORDER as _ib
-    cek('renderer inset parent region=world border plakat subtitle',
+    from mapstyle.frame_furniture import (INSET_PARENT as _ip, INSET_BORDER as _ib,
+                                         REGION_LEGEND_W as _rlw, legend_rect as _lr)
+    cek('renderer inset parent region=world border plakat subtitle legend region 304',
         _ip.get('region') == 'world'
-        and _ib.get('pattern') == 'plakat-subtitle-radius8-garis-ganda-sepia',
-        'parent=%s border=%s' % (_ip, _ib))
+        and _ib.get('pattern') == 'plakat-subtitle-radius8-garis-ganda-sepia'
+        and _rlw == 304
+        and _lr((1560, 80, 1832, 234), tinggi=100, level='region') == (1528, 254, 1832, 354)
+        and _lr((1560, 80, 1832, 234), tinggi=100) == (1560, 254, 1832, 354),
+        'parent=%s border=%s rlw=%s' % (_ip, _ib, _rlw))
     from mapstyle.label_hierarki import (tempat_label_laut as _tll,
         LABEL_SEA_PRESISI as _lsp)
     import mapstyle.label_hierarki as _lh
