@@ -207,14 +207,15 @@
   },
   "shield_river_floral_terkunci": {
    "on": true,
-   "model": "shield-terverifikasi-polos-river-curve-border-polos-tanpa-ring",
+   "model": "shield-terverifikasi-polos-river-curve-legend-plakat-subtitle-tanpa-ring",
    "shield_negara": "bentuk shield token UI peta, bukan klaim coat of arms; charge/emblem hanya bila terverifikasi untuk entitas+tanggal itu dan sumber tercatat di registry SHIELD_NEGARA label_hierarki; ragu/tidak ada bukti = polos warna dinasti terdokumentasi atau warna wash; salib bukan default dan hanya kekuasaan Kristen terverifikasi; bulan sabit bukan penanda Muslim generik abad 12-13; elang Saladin/Zengid tidak terkonfirmasi jangan digambar; teks syahadat bukan glyph shield; Abbasid hitam polos, Mongol putih polos (tamga Hulagu bentuk belum diverifikasi dari koin), Mosul polos wash (1257 Lu'lu' bukan Zengid, emblem tidak terverifikasi)",
    "legend": "tanpa entri Shield (shield terbaca dari nama negara); ikon event city cakram kastel tanpa ring; ikon river kurva mulus",
    "river": "curve mulus Chaikin pada centerline sumber semua level, bukan poligon/garis patah tajam; jalur tidak dipindah dari data sumber",
-   "border_legend_inset": "semula polos persegi tajam 3px (62,44,28) parchment (237,208,159), TANPA floral border (Skipper 2026-12-22 22:07 membatalkan floral 21:52/22:02), legend dan inset sama",
+   "border_legend_inset": "legend SAMA SEPERTI BOX SUBTITLE plakat perkamen radius 8 garis luar sepia (116,84,50) 2px garis dalam inset 4 radius 6 alpha140 gradasi krem bayangan lembut (Skipper 22:08/22:10), bukan floral bukan polos tajam; inset tetap polos persegi tajam 3px (62,44,28) parchment (237,208,159)",
    "kota_penting": "logo kastel cakram merah saja, ring dihapus seluruhnya",
-   "vonis": "Skipper 2026-12-22 21:52 shield riset sungguh-sungguh jangan salah, Abbasid shield + padahal Muslim, legend shield tidak perlu, river curve bukan poligon tajam, border legend+inset floral (dibatalkan 22:07), ring kota penting dihapus; 22:02 Skipper 'Floral pattern legend itu mirip border map kita. Tapi tanpa efek sobek' — pattern itu DIBATALKAN 22:07 Skipper 'Tidak jadi. Legend seperti semula. Tanpa floral border' — border legend/inset kembali polos persegi tajam 3px",
-   "border_pattern": "polos-persegi-tajam-3px"
+   "vonis": "Skipper 2026-12-22 21:52 shield riset sungguh-sungguh jangan salah, Abbasid shield + padahal Muslim, legend shield tidak perlu, river curve bukan poligon tajam, border legend+inset floral (dibatalkan 22:07), ring kota penting dihapus; 22:02 Skipper 'Floral pattern legend itu mirip border map kita. Tapi tanpa efek sobek' — pattern itu DIBATALKAN 22:07 Skipper 'Tidak jadi. Legend seperti semula. Tanpa floral border' — border legend/inset kembali polos; 22:08 Skipper 'Buat bordernya mirip subtitle border' 22:10 'sama seperti box subtitle?' — border legend plakat subtitle radius8 garis ganda sepia, inset tetap polos",
+   "border_pattern": "plakat-subtitle-radius8-garis-ganda-sepia",
+   "inset_border_pattern": "polos-persegi-tajam-3px"
   }
  },
  "rail": {
