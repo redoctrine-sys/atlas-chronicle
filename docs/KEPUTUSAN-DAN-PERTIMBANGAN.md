@@ -1232,6 +1232,21 @@ sebelum hal-hal itu diperiksa.
   `war_micro_terkunci` template + 24 config, gate `zoom_micro`
   + inset micro=war. Tetap terbuka: war 350, laut Petrion,
   banner/pohon micro, detail fase schematic/[BELUM VERIFIED].
+- **Transisi region→tactical TERKUNCI zoom saja
+  2026-12-22 13:07 WIB:** klip uji 1 satu variabel Blok 4
+  (B4-02 region 2000 → B4-03 tactical 1000; A cut bersih,
+  B fade 0,15 dtk, C zoom saja 0,8 dtk tanpa blend/pan,
+  Baghdad jangkar titik layar sama) — Skipper: "Paling
+  terakhir" = C. Scope hanya sambungan region→tactical dalam
+  arc yang sama; war→micro tetap cut bersih Case 5, L18
+  family/blok tidak dibuka, sambungan lain belum divonis.
+  Propagasi: `transisi_region_tactical: "zoom-saja"` +
+  durasi 0,8 config template + 24 blok, gate preflight
+  `transisi_region_tactical`, skill map-timeline/
+  story-and-shots, checklist, data-shot Blok 4 B4-03.
+  Pop label di akhir zoom klip uji = keterbatasan render
+  frame terkunci, bukan bagian kunci; engine final
+  menggambar ulang label skala tactical.
 - **Editing taste [usulan uji, BUKAN aturan]:** repo terpisah
   `beegnyc-editing-taste` (metode 22 tutorial, bukan Three.js),
   skill production grade + gate draft→assembly→render→signoff,

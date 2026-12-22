@@ -138,6 +138,13 @@ Aturan proses yang mengikat di semua tahap:
   2026-12-22 setuju rekomendasi A Case 5): 60 km, grid →
   organik saat kontak, transisi war→micro cut bersih;
   gate `zoom_micro` lolos / alasan_zoom tertulis.
+- [ ] Transisi region 2000 → tactical 1000 dalam arc:
+  zoom saja 0,8 dtk tanpa blend/pan, jangkar kota titik layar
+  sama (TERKUNCI Skipper 2026-12-22 memilih C klip uji 1);
+  shot tactical sesudah region mendeklarasikan
+  `transisi_dari_sebelumnya: "zoom-saja"`, gate
+  `transisi_region_tactical` lolos. War→micro tetap cut
+  bersih; sambungan lain belum divonis uji ini.
 - [ ] Editing taste [usulan uji, bukan aturan — vonis Skipper
   2026-12-22 "Jangan jadi aturan dulu"]: tiap cut dijawab
   what-breaks + dua sisi cut sebagai bahan uji; kejujuran

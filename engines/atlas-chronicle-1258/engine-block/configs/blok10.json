@@ -65,7 +65,10 @@
    ],
    "label_negara_vassal": "anchor di poligon sendiri; hierarki negara aktif>vassal aktif>negara tetangga>vassal tetangga; maks 3 region/2 tactical",
    "kota_region": "tersebar semua wilayah frame",
-   "kota_tactical": "penuh semua screen"
+   "kota_tactical": "penuh semua screen",
+   "transisi_region_tactical": "zoom-saja",
+   "transisi_region_tactical_dtk": 0.8,
+   "vonis_transisi_region_tactical": "Skipper 2026-12-22 13:07 WIB memilih C klip uji 1 Blok 4: zoom saja tanpa blend/pan, jangkar titik layar sama; hanya region->tactical dalam arc"
   },
   "war_micro_terkunci": {
    "on": true,

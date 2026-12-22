@@ -30,6 +30,7 @@ Gate:
   zoom_region     ERROR ep2+: region terkunci 2000 km lebar kamera lintang pusat (Skipper 22:13 Kunci); di luar toleransi 5% wajib alasan_zoom tertulis
   banner_region   ERROR ep2+
   zoom_micro      ERROR ep2+: micro terkunci 60 km (Skipper setuju rekomendasi A Case 5 2026-12-22); di luar toleransi 5% wajib alasan_zoom tertulis (laut Petrion pengecualian beralasan)
+  transisi_region_tactical ERROR ep2+: region->tactical dalam arc = zoom saja 0,8 dtk tanpa blend/pan (Skipper memilih C klip uji 1 Blok 4 2026-12-22); shot tactical sesudah region wajib deklarasi transisi_dari_sebelumnya=zoom-saja bila config menguncinya
   camp_region     ERROR ep2+: camp/event kecil di region dilarang, hanya tactical/war (cincin event kota penting tetap): banner/shield pasukan di region dilarang, hanya tactical/war (Skipper 21:55)
   rail_span       rail.title tidak mencakup tahun shot blok (engine memperbaiki otomatis; hanya info)
 
@@ -222,7 +223,7 @@ def run_block(assets, n, deny, over, plan):
     def add(kode, gate, sev, msg):
         out.append(dict(block=n, shot=kode, gate=gate, severity=sev, msg=msg))
 
-    for s in ds['shots']:
+    for _si, s in enumerate(ds['shots']):
         k = s['kode']
         txt = textof.get(k, '')
         yr = int(float(s['year_dec'])) if s.get('year_dec') else (shot_years(rows, k, pin) if rows else (pin or 1200))
@@ -354,6 +355,17 @@ def run_block(assets, n, deny, over, plan):
                     add(k, _gate_z, 'error',
                         '%s lebar kamera %.0f km, terkunci %.0f km (toleransi 5%%): samakan cam ke %.0f km pada lintang pusat atau isi alasan_zoom tertulis'
                         % (_lvl_z, _lebar_km, float(_zoom_km), float(_zoom_km)))
+        # transisi region->tactical TERKUNCI zoom saja (Skipper
+        # 2026-12-22 memilih C klip uji 1 Blok 4): hanya bila config
+        # menguncinya; deklarasi di data-shot (cermin plan diterima).
+        if (EPISODE[0] >= 2 and _si > 0
+                and _rt.get('transisi_region_tactical') == 'zoom-saja'
+                and _shot_level(ds['shots'][_si - 1], cfg) == 'region'
+                and _shot_level(s, cfg) == 'tactical'):
+            _tr = s.get('transisi_dari_sebelumnya') or (r_ or {}).get('transisi_dari_sebelumnya')
+            if _tr != 'zoom-saja':
+                add(k, 'transisi_region_tactical', 'error',
+                    'transisi region->tactical wajib zoom saja 0,8 dtk tanpa blend/pan (TERKUNCI Skipper memilih C klip uji 1 2026-12-22); deklarasikan transisi_dari_sebelumnya=zoom-saja di data-shot, deklarasi sekarang: %r' % (_tr,))
         # banner pasukan hanya tactical/war (Skipper 21:55):
         # shield pasukan di region diperingatkan; engine tidak
         # menggambarnya bila region_tactical_terkunci menyala.

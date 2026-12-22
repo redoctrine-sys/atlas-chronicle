@@ -20,7 +20,8 @@
    "war"
   ],
   "editing_taste": "[usulan uji] bukan aturan/gate",
-  "quote_sadi": "JANGAN TAMPILKAN"
+  "quote_sadi": "JANGAN TAMPILKAN",
+  "transisi_region_tactical": "zoom saja 0,8 dtk tanpa blend/pan (TERKUNCI Skipper 2026-12-22 13:07 memilih C klip uji 1)"
  },
  "shots": [
   {
@@ -147,7 +148,7 @@
     }
    ],
    "visual_utama": "peta",
-   "aksi": "Cut bersih region->tactical, Baghdad jangkar titik layar sama [usulan uji editing taste]; panah tuntutan dari arah Hulagu digambar dulu; banner hanya tactical/war",
+   "aksi": "Zoom saja 0,8 dtk region->tactical tanpa blend/pan, Baghdad jangkar titik layar sama (TERKUNCI Skipper 2026-12-22 memilih C klip uji 1); panah tuntutan dari arah Hulagu digambar dulu; banner hanya tactical/war",
    "panel": null,
    "panel_kata_kunci": "submission",
    "panel_start_dtk": null,
@@ -163,7 +164,9 @@
     "schematic": true,
     "titik": null,
     "catatan": "Arah/titik asal Hulagu [BELUM VERIFIED]/[BELUM ADA DI DATASET]"
-   }
+   },
+   "transisi_dari_sebelumnya": "zoom-saja",
+   "transisi_durasi_dtk": 0.8
   },
   {
    "kode": "B4-04",

@@ -721,12 +721,22 @@ ulang still episode 1.
   0,3 dtk masuk/keluar — ketiganya bukan sumber tumpukan.
   **Sebagian TERKUNCI 2026-12-22:** transisi war→micro **cut
   bersih** (Skipper setuju rekomendasi A Case 5; fade 0,15 dtk
-  varian D ditolak untuk sambungan itu). Sisanya **usulan
+  varian D ditolak untuk sambungan itu); transisi
+  **region 2000 → tactical 1000 dalam arc yang sama = satu
+  gerak kamera zoom saja** tanpa blend/pan, 0,8 dtk, kota
+  jangkar di titik layar sama (Skipper 13:07 WIB memilih
+  varian C "Paling terakhir" klip uji 1 Blok 4 B4-02→B4-03;
+  cut bersih dan fade 0,15 dtk ditolak untuk sambungan itu).
+  Shot plan/data-shot shot tactical sesudah region wajib
+  mendeklarasikan `transisi_dari_sebelumnya: "zoom-saja"`
+  (gate preflight `transisi_region_tactical` ERROR ep2+).
+  Kunci ini tidak diperluas ke perpindahan family/blok (L18)
+  atau sambungan lain yang belum diuji. Sisanya **usulan
   Kowalski episode 2+, menunggu vonis Skipper:** hilangkan
-  tumpukan — antarshot dalam arc yang sama **cut bersih**
+  tumpukan — antarshot lain dalam arc yang sama **cut bersih**
   (0 dtk) atau fade ≤0,15 dtk (≤5 frame) tanpa dua
-  peta terbaca bersamaan; kamera pan/zoom hanya untuk pindah
-  arc/area jauh, satu gerak saja (pan ATAU zoom, bukan berurutan
+  peta terbaca bersamaan; kamera pan/zoom untuk pindah
+  arc/area jauh satu gerak saja (pan ATAU zoom, bukan berurutan
   2,4 dtk), durasi usulan 0,8–1,2 dtk, dan selama gerak kamera
   peta yang tampil satu (crop kamera bergerak, bukan blend dua
   kanvas); selingan jeda napas tetap fade singkat usulan 0,2 dtk.

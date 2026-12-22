@@ -343,6 +343,31 @@ def main():
     cek('micro tanpa inset_keymap = ERROR inset_keymap',
         rc != 0 and 'inset_keymap' in gates(t), 'rc=%s %s' % (rc, gates(t, 'warn')))
 
+    # 0a5e. transisi region->tactical TERKUNCI zoom saja (Skipper memilih C klip uji 1 2026-12-22)
+    _style_tr = dict(tactical_dari_region=dict(on=True, zoom_km=1000),
+                     region_tactical_terkunci=dict(on=True, zoom_region_km=2000,
+                                                   transisi_region_tactical='zoom-saja',
+                                                   transisi_region_tactical_dtk=0.8))
+    rc, t, out = run_preflight(
+        [shot_pembuka(cam=[30.0, 40.0, _deg2000]),
+         shot('B1-02', level='tactical', cam=[30.0, 40.0, _deg1000],
+              inset_keymap='pojok kanan atas')],
+        [pembuka(), baris('B1-02', 'The demand arrives.', offset=10)],
+        style_extra=_style_tr)
+    cek('region->tactical tanpa deklarasi zoom-saja = ERROR transisi_region_tactical',
+        rc != 0 and 'transisi_region_tactical' in gates(t),
+        'rc=%s %s' % (rc, gates(t, 'warn')))
+    rc, t, out = run_preflight(
+        [shot_pembuka(cam=[30.0, 40.0, _deg2000]),
+         shot('B1-02', level='tactical', cam=[30.0, 40.0, _deg1000],
+              inset_keymap='pojok kanan atas',
+              transisi_dari_sebelumnya='zoom-saja', transisi_durasi_dtk=0.8)],
+        [pembuka(), baris('B1-02', 'The demand arrives.', offset=10)],
+        style_extra=_style_tr)
+    cek('POSITIF region->tactical zoom-saja = tanpa ERROR transisi',
+        rc == 0 and 'transisi_region_tactical' not in gates(t, 'warn') and not gates(t),
+        'rc=%s %s' % (rc, gates(t, 'warn')))
+
     # hierarki label negara/vassal + data kota resmi
     sys.path.insert(0, os.path.join(HERE, '..')); sys.path.insert(0, os.path.join(HERE, '..', 'mapstyle'))
     from mapstyle.label_hierarki import peringkat_label_negara as _pln, skala_font as _sf, skala_simbol as _ss

@@ -1304,8 +1304,30 @@ berubah.
 
 Sumber keputusan: loop war/micro malam 2026-12-21, review beda
 referensi Cannae + Sonnet, regenerasi Opus v3, vonis Skipper
-2026-12-22. **War map belum terkunci. Micro war map: tiga
-dimensi TERKUNCI 2026-12-22 12:41 WIB** — Skipper setuju
+2026-12-22. **War map belum terkunci. Transisi region→tactical
+TERKUNCI 2026-12-22 13:07 WIB** — Skipper memilih varian C
+klip uji 1 transisi Blok 4 ("Paling terakhir"): perpindahan
+region 2000 → tactical 1000 **dalam arc yang sama** memakai
+**satu gerak kamera zoom saja** (tanpa blend/crossfade, tanpa
+pan), 0,8 dtk sebagaimana klip yang divonis, kota jangkar tetap
+di titik layar yang sama. Bukan cut bersih, bukan fade 0,15 dtk
+untuk sambungan itu. Scope kunci hanya sambungan
+region→tactical dalam arc; tidak diperluas diam-diam ke
+perpindahan family/blok (L18 tetap: kamera pan/zoom transisi
+family), war→micro tetap cut bersih terkunci Case 5, dan
+sambungan lain (tactical→war, war→tactical, peta→still) belum
+divonis dari uji ini. Konfigurasi
+`style.region_tactical_terkunci.transisi_region_tactical =
+"zoom-saja"` + `transisi_region_tactical_dtk = 0.8` template +
+24 config blok; gate preflight `transisi_region_tactical`
+ERROR ep2+ bila shot tactical sesudah region tidak
+mendeklarasikan `transisi_dari_sebelumnya: "zoom-saja"` di
+data-shot/shot plan. Keterbatasan klip uji dicatat jujur:
+zoom pada frame terkunci membuat label membesar lalu pop di
+akhir zoom; render engine final menggambar ulang label pada
+skala tactical — vonis Skipper atas geraknya, pop itu
+keterbatasan bahan uji, bukan bagian kunci.
+**Micro war map: tiga dimensi TERKUNCI 2026-12-22 12:41 WIB** — Skipper setuju
 rekomendasi A Case 5 atas klip tes Ain Jalut A–D: **micro
 60 km** (bukan 100), **formasi grid → titik organik hanya saat
 kontak** (bukan organik terus), **transisi war→micro cut
@@ -1358,7 +1380,9 @@ belum terkunci: war 350 km, skala laut Petrion ±8 km
   utama tetap di titik layar sama antar-skala (extent box), arah
   flank/jangkar menyambung, kecepatan blok sama antar-cut lalu
   melambat untuk reveal, transisi bertujuan atau cut bersih/fade
-  ≤0,15 dtk, warna muted pop satu-dua (merah event + pasukan
+  ≤0,15 dtk (kecuali sambungan yang sudah divonis Skipper:
+  war→micro cut bersih dan region→tactical zoom saja terkunci
+  di atas — keduanya bukan lagi [usulan uji]), warna muted pop satu-dua (merah event + pasukan
   aktif), hold hasil ≥1 dtk, QC bisu/hanya-SFX/VO+BGM/320px.
   Contoh Ain Jalut/Baghdad/laut baru terbukti setara tahap **draft** [usulan uji, bukan gate];
   assembly/render/signoff belum terbukti sampai benar-benar
