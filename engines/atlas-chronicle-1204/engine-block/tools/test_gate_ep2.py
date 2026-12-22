@@ -92,7 +92,12 @@ def config_blok(n, style_extra=None):
                           format_nama='Act {babak}. {arc}: {blok} ({tahun})'),
                       font_legend_inset_terkunci=dict(
                           on=True, model='alegreya-sama-subtitle-size-disesuaikan',
-                          font_family='Alegreya')),
+                          font_family='Alegreya'),
+                      lima_level_terkunci=dict(
+                          on=True, model='lima-level-terkunci-region-final-tactical-apply-region',
+                          zoom_km=dict(region=2000, tactical=1000, war=350, micro=10),
+                          inset_parent=dict(region='world', tactical='region',
+                                            war='tactical', micro='war'))),
                **(style_extra or {})},
         rail=dict(title='1251-1264', subtitle='', names=[]),
         legend=dict(max_rows=3),
@@ -428,6 +433,14 @@ def main():
             on=True, model='sans', font_family='Alegreya Sans')))
     cek('config font legend/inset Sans = ERROR font_legend_inset',
         rc == 2 and 'font_legend_inset' in gates(t), 'rc=%s %s' % (rc, gates(t)))
+    rc, t, out = run_preflight([shot_pembuka()], [pembuka()],
+        style_extra=dict(lima_level_terkunci=dict(
+            on=True, model='lima-level-terkunci-region-final-tactical-apply-region',
+            zoom_km=dict(region=2000, tactical=1000, war=350, micro=20),
+            inset_parent=dict(region='world', tactical='region',
+                              war='tactical', micro='war'))))
+    cek('config micro20 sebagai terkunci = ERROR lima_level',
+        rc == 2 and 'lima_level' in gates(t), 'rc=%s %s' % (rc, gates(t)))
     from mapstyle.frame_furniture import (judul_atas_region as _jar,
         JUDUL_ATAS_REGION_FORMAT as _jaf, JUDUL_ATAS_REGION_MODEL as _jam,
         JUDUL_ATAS_REGION_POSISI as _jap, furniture_font as _ff,

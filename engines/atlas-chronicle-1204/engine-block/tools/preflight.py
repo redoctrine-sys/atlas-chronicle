@@ -43,6 +43,7 @@ Gate:
   shield_river_floral ERROR ep2+: shield negara terverifikasi/polos + river curve + border legend+inset plakat sama seperti box subtitle radius8 garis ganda sepia (inset region=world 22:24) tanpa floral + kota penting tanpa ring TERKUNCI (Skipper 2026-12-22 21:52, floral dibatalkan 22:07); charge hanya terverifikasi entitas+tanggal sumber tercatat, ragu=polos, salib bukan default, sabit bukan Muslim generik, legend tanpa entri Shield, river Chaikin bukan poligon tajam, ring kota penting dihapus; config style.shield_river_floral_terkunci wajib model itu + border_pattern plakat-subtitle-radius8-garis-ganda-sepia + inset_border_pattern plakat-subtitle-radius8-garis-ganda-sepia, deklarasi shield_style/river_style/legend_shield/event_ring/legend_border/inset_border menyimpang = ERROR
   label_sea_presisi ERROR ep2+: letak font SEA PRESISI (Skipper 2026-12-22 22:12; river DIBATALKAN 22:24 "Revert untuk river. Untuk sea simpan" -- label sungai kembali anchor tengah busur lama); laut footprint teks+ombak wajib di air bila mask darat ada dan jauh dari pantai, anchor/sumbu data-shot digeser secukupnya, seluruh footprint di area aman border; ukuran font tidak berubah; config style.label_sea_presisi_terkunci wajib model presisi-footprint-di-air-river-anchor-tengah-busur, deklarasi river_label_style selain anchor-tengah-busur / sea_label_style selain presisi-footprint-di-air = ERROR
   judul_atas_region ERROR ep2+: judul atas region TERKUNCI (Skipper 2026-12-22 22:41, diubah 22:49 tambah tahun + 23:02 border divider acanthus referensi atas seperti semula bawah hanya garis di CENTER atas); format Act {babak}. {arc}: {blok} ({tahun}), tahun dari data tanggal jujur, border divider acanthus simetris sepia-emas di atas seperti semula + bawah hanya garis lurus tanpa border samping/panel persegi, aset sekali generate rakit code; config style.judul_atas_region_terkunci wajib model act-arc-blok-tahun-divider-acanthus-atas-garis-bawah-center, deklarasi judul_atas tanpa tahun/teks menyimpang = ERROR
+  lima_level ERROR ep2+: lima level TERKUNCI (Skipper 2026-12-22 23:09 kunci region, tactical apply semua paket region, update world/region/tactical/war/micro); config style.lima_level_terkunci wajib model lima-level-terkunci-region-final-tactical-apply-region zoom region2000 tactical1000 war350 micro10 inset parent region=world tactical=region war=tactical micro=war; micro20 denah bukan terkunci
   font_legend_inset ERROR ep2+: font legend + inset SAMA Alegreya seperti subtitle, size disesuaikan (Skipper 2026-12-22 22:53); subtitle Regular 24, legend judul Bold 19 label Medium 18, tab inset Bold 15; config style.font_legend_inset_terkunci wajib model alegreya-sama-subtitle-size-disesuaikan, deklarasi legend_font/inset_font bukan Alegreya = ERROR
   camp_region     ERROR ep2+: camp/event kecil di region dilarang, hanya tactical/war (cincin event kota penting tetap): banner/shield pasukan di region dilarang, hanya tactical/war (Skipper 21:55)
   rail_span       rail.title tidak mencakup tahun shot blok (engine memperbaiki otomatis; hanya info)
@@ -342,6 +343,14 @@ def run_block(assets, n, deny, over, plan):
                     or _dek_ja.get('teks') != _teks_wajib):
                 add('blok%02d' % n, 'judul_atas_region', 'error',
                     'judul_atas %r: wajib {babak, arc, blok, tahun, teks} teks persis Act {babak}. {arc}: {blok} ({tahun}) (TERKUNCI Skipper 2026-12-22 22:41, tahun 22:49)' % (_dek_ja,))
+        # lima level terkunci, tactical apply region (23:09)
+        _ll = cfg.get('style', {}).get('lima_level_terkunci') or {}
+        if not (_ll.get('on') is True
+                and _ll.get('model') == 'lima-level-terkunci-region-final-tactical-apply-region'
+                and (_ll.get('zoom_km') or {}).get('micro') == 10
+                and (_ll.get('inset_parent') or {}).get('tactical') == 'region'):
+            add('blok%02d' % n, 'lima_level', 'error',
+                'style.lima_level_terkunci %r: wajib lima-level-terkunci-region-final-tactical-apply-region zoom micro=10 inset tactical=region (TERKUNCI Skipper 2026-12-22 23:09 kunci region, tactical apply semua, world/region/tactical/war/micro; micro20 denah bukan terkunci)' % (_ll,))
         # font legend+inset sama Alegreya seperti subtitle (22:53)
         _fl = cfg.get('style', {}).get('font_legend_inset_terkunci') or {}
         if not (_fl.get('on') is True

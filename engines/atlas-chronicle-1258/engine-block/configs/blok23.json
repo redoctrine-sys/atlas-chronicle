@@ -193,7 +193,7 @@
    "coloring": "B parchment olive: daratan olive-sage perkamen (hue target 58, land_sat_keep 0.62), laut krem hangat (hue42), wash politik watercolor muted hue dipertahankan (wash_sat_keep 0.60, campur parchment 0.18), tekstur kertas dipertahankan + grain/vignette sepia tipis; A parchment penuh tan/sepia tidak dipilih; hijau modern lama digantikan khusus world",
    "legend": "tidak ada di world; slot kanan atas kosong (legend level lain tetap)",
    "renderer": "mapstyle/world_parchment.py recolor_world_b(); label/wash produksi ep2 digambar ulang dari data 1258, coloring B yang dipakai — acuan masih label/wash ep1 1204-an",
-   "acuan_visual": "~/workspace/your_files/world-b-subtitle-box-lebar-a-total30-20261222.png",
+   "acuan_visual": "~/workspace/your_files/world-terkunci-final-20261222.png",
    "vonis": "Skipper 2026-12-22 21:30 tanya world parchment, 21:33 'B. Tapi tanpa legend', 21:34 'Oke' — world B parchment olive tanpa legend TERKUNCI ep2+; region/tactical coloring tidak diubah vonis ini"
   },
   "region_parchment_terkunci": {
@@ -202,7 +202,7 @@
    "coloring": "A parchment penuh: terrain tan/sepia perkamen (hue target 36, shift 0.65, terrain_sat_keep 0.82), laut krem hangat (hue42 sat0.07), wash politik HARD H3 fill+border: saturasi wash asli dipertahankan penuh hue dipertahankan (wash_sat_keep 1.00, campur parchment 0.00), kertas/desert netral hangat tipis, tekstur terrain dipertahankan + grain halus; B parchment olive tidak dipilih untuk region; label tinta/titik kota merah/garis sungai jenuh dilindungi",
    "legend": "tetap ada di region (B ringkas kontekstual lebar 272 persis inset tinggi 112 kanan atas di bawah inset world, ikon Territory tan parchment); penghapusan legend hanya world",
    "renderer": "mapstyle/region_parchment.py recolor_region_a(); geografi/label/titik kota dari map region asli, coloring A yang dipakai",
-   "acuan_visual": "~/workspace/your_files/region2000-a-wash-hard-h3-20261222.png",
+   "acuan_visual": "~/workspace/your_files/region2000-terkunci-final-20261222.png",
    "vonis": "Skipper 2026-12-22 21:36 'Jika coloring dibuat parchment style juga gimana?' lalu 21:38 'A' atas contact sheet region parchment A penuh vs B olive — region 2000 A parchment penuh TERKUNCI ep2+, lalu 21:39 'Wash area dibuat lebih hard. Baik fill atau bordernya' dan 21:40 'H3' atas dosis A lembut/H1/H2/H3 — wash HARD H3 fill+border saturasi asli 1.00/0.00 TERKUNCI; tactical coloring tidak diubah vonis ini (pertanyaan tactical belum dijawab), shield salib Abbasid/Mongol/Mosul data emblem lama tetap perlu diganti sebelum produksi"
   },
   "shield_river_floral_terkunci": {
@@ -251,7 +251,7 @@
    "posisi": "CENTER atas region map, pusat x960/1080p y8 tinggi102px, lebar mengikuti teks + padding90px tiap sisi, tepi kanan maks x1528 sebelum inset world; zona judul keep-out label peta",
    "font": "AlegreyaSC-Bold 34px/1080p, menyusut hanya sampai 24px bila nama panjang; lebih panjang = nama dipendekkan di data",
    "border": "divider acanthus referensi Skipper 23:02: ornamen simetris sepia-emas di atas teks seperti semula, bagian bawah hanya garis lurus divider (tanpa ornamen/cermin bawah), tanpa border samping/panel persegi; aset ornamen sekali generate original (mapstyle/assets/divider-acanthus-sepia.png, bukan salinan gambar referensi), teks+posisi rakit code",
-   "scope": "region map ep2+; level lain tidak diubah vonis ini; episode 1 apa adanya",
+   "scope": "semua level map ep2+ (region dikunci, tactical apply semua Skipper 23:09; world/war/micro paket furniture sama)",
    "renderer": "mapstyle/frame_furniture.py judul_atas_region()/draw_judul_atas_region()/draw_divider_title_panel()",
    "deklarasi_data_shot": "judul_atas {babak, arc, blok, tahun, teks} dengan teks persis format; gate judul_atas_region ERROR ep2+",
    "acuan_visual": "~/workspace/your_files/border-judul-divider-atas-garis-bawah-20261222.png",
@@ -267,6 +267,32 @@
    "inset_tab": "Alegreya Bold 15px/1080p",
    "aturan": "font legend dan inset SAMA keluarga Alegreya dengan subtitle, ukuran/weight disesuaikan konteks furniture (bukan Alegreya Sans, bukan 24px semua); renderer frame_furniture furniture_font() + konstanta LEGEND_TITLE_FONT_PX/LEGEND_LABEL_FONT_PX/INSET_TAB_FONT_PX; gate font_legend_inset ERROR ep2+",
    "vonis": "Skipper 2026-12-22 22:53: font dari legend dan inset samakan dengan font subtitle, sizenya sesuaikan"
+  },
+  "lima_level_terkunci": {
+   "on": true,
+   "model": "lima-level-terkunci-region-final-tactical-apply-region",
+   "vonis": "Skipper 2026-12-22 23:09 'Setelah ini kunci region map. Tactical map apply ini semua juga. Setelah itu update semua repo berkaitan dengan world map terkunci, region map terkunci, tactical map terkunci, war map, dan micro map'",
+   "paket_furniture": "satu bahasa furniture semua level: border sobekan plat buku A fill luar putih, judul atas divider acanthus ornamen atas+garis bawah saja center Act {babak}. {arc}: {blok} ({tahun}) AlegreyaSC-Bold34, subtitle A plakat perkamen Alegreya24 dasar y1029 box faktor1.30, inset parent asli 272x154 kanan atas border plakat subtitle, legend B ringkas 272 di bawah inset gap20 border plakat subtitle font Alegreya tanpa entri Shield, tanpa timeline bar",
+   "world": "B parchment olive tanpa legend/inset; judul+subtitle+border paket terkunci; acuan world-terkunci-final-20261222.png",
+   "region": "2000 A parchment penuh wash HARD H3, inset WORLD, legend 272x112, shield polos terverifikasi ukuran lama 50x61, river revert anchor tengah, sea presisi, kota penting tanpa ring; acuan region2000-terkunci-final-20261222.png",
+   "tactical": "1000 APPLY SEMUA paket region: parchment A wash H3, border sobekan, judul divider center, inset REGION, legend di bawah inset tanpa Shield, font furniture Alegreya, subtitle A24 y1029, shield polos terverifikasi, kota penting tanpa ring; banner/camp/event kecil tetap hanya tactical+war, kota penuh; acuan tactical1000-apply-region-terkunci-20261222.png",
+   "war": "350 base generatif gaya micro Cannae sepia + moving code wash dot groups, inset TACTICAL, legend battle, judul/subtitle/border paket terkunci; acuan war350-terkunci-final-20261222.png",
+   "micro": "10 km base generatif Cannae sepia rumput hatch pohon wash + moving code, inset WAR kanan atas, legend battle, judul/subtitle/border paket terkunci; micro 20 denah BUKAN terkunci; acuan micro10-terkunci-final-20261222.png",
+   "acuan_visual": "~/workspace/your_files/contact-sheet-lima-level-terkunci-20261222.png",
+   "belum_selesai": "integrasi renderer produksi base generatif war/micro, dot-block micro, border sobekan, inset parent geografi asli; posisi pasukan/jalan schematic BELUM VERIFIED; kompas/scale bar belum seragam final; timing legend belum divonis",
+   "zoom_km": {
+    "world": null,
+    "region": 2000,
+    "tactical": 1000,
+    "war": 350,
+    "micro": 10
+   },
+   "inset_parent": {
+    "region": "world",
+    "tactical": "region",
+    "war": "tactical",
+    "micro": "war"
+   }
   }
  },
  "rail": {

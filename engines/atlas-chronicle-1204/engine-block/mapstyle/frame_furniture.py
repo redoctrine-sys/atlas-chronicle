@@ -406,3 +406,19 @@ def draw_judul_atas_region(img, babak, arc, blok, tahun, skala=1.0):
     d.text(((x0 + x1) / 2, y0 + 71 * skala), teks,
            font=font, fill=(58, 40, 24), anchor="mm")
     return rect
+
+
+# Lima level terkunci (Skipper 2026-12-22 23:09): region dikunci,
+# tactical apply semua paket region; world/war/micro paket furniture sama.
+LIMA_LEVEL_TERKUNCI = {
+    "model": "lima-level-terkunci-region-final-tactical-apply-region",
+    "zoom_km": {"region": 2000, "tactical": 1000, "war": 350, "micro": 10},
+    "inset_parent": {"region": "world", "tactical": "region",
+                     "war": "tactical", "micro": "war"},
+    "world_legend_inset": False,
+    "micro_20_denah_terkunci": False,
+}
+
+# Judul atas berlaku semua level; nama lama dipertahankan untuk gate/config.
+judul_atas = judul_atas_region
+draw_judul_atas = draw_judul_atas_region

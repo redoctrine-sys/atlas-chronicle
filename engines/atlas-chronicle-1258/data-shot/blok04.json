@@ -863,5 +863,22 @@
   "snapshot_year config blok04 masih null (template); mask koreksi recolor Baghdad Feb 1258 belum dibuat",
   "teks_selingan pembuka blok: menunggu shot_plan/VO (jeda_napas_dtk JN4 terkunci 3 dtk 2026-12-22)",
   "Banner micro: tidak ada (unit terkunci 13:45); pohon/gunung micro: bagian base generatif terkunci 20:25, bukan glyph code; renderer blok titik micro + integrasi base generatif ke render produksi belum selesai"
- ]
+ ],
+ "lima_level_terkunci": {
+  "model": "lima-level-terkunci-region-final-tactical-apply-region",
+  "zoom_km": {
+   "region": 2000,
+   "tactical": 1000,
+   "war": 350,
+   "micro": 10
+  },
+  "inset_parent": {
+   "region": "world",
+   "tactical": "region",
+   "war": "tactical",
+   "micro": "war"
+  },
+  "acuan": "contact-sheet-lima-level-terkunci-20261222.png",
+  "catatan": "tactical apply semua paket region; micro20 denah bukan terkunci; posisi schematic BELUM VERIFIED"
+ }
 }
