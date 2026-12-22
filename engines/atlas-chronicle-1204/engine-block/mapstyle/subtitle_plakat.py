@@ -3,13 +3,13 @@
 
 Vonis Skipper 2026-12-22 21:17 WIB: "a ini bagus" atas contact sheet
 subtitle A/B/C. A = band parchment semi-opaque, garis ganda sepia,
-teks tinta Alegreya 40 px pada 1920x1080, rata tengah di bawah-tengah,
-tepi bawah plakat 14 px di atas timeline scroll (y=934 bila scroll
-mulai y=948). B klasik krem outline dan C tinta halo tidak dipilih.
-
-Border sobekan plat buku dan timeline scroll pada frame acuan TIDAK
-dikunci oleh vonis subtitle ini; helper ini hanya menggambar plakat
-subtitle. Integrasi ke frame final menunggu vonis border/timeline.
+teks tinta Alegreya 40 px semula, rata tengah di bawah-tengah.
+B klasik krem outline dan C tinta halo tidak dipilih. Timeline
+scroll dihapus 21:19, dasar plakat y=1032. Skipper 21:34 minta
+font+box dikecilkan sekitar 30%, 21:35 "Font buat 24", lalu
+"24 px": font TERKUNCI 24 px/1080p, box proporsional (acuan cue
+2 baris 396x71 px), padding 26x9, line gap 5, radius 8, garis
+dalam inset 4 radius 6. Integrasi frame final belum selesai.
 """
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
@@ -18,20 +18,20 @@ INK = (58, 40, 24)
 SEPIA = (116, 84, 50)
 CREAM_TOP = (250, 242, 222)
 CREAM_BOTTOM = (232, 214, 178)
-FONT_PX_1080P = 40
+FONT_PX_1080P = 24
 MAKS_BARIS = 2
 MAKS_KARAKTER = 42
-JARAK_KE_SCROLL_PX_1080P = 14
-SCROLL_TOP_PX_1080P = 948
+DASAR_Y_1080P = 1032  # tanpa timeline (dihapus 21:19)
 
 
 def draw_subtitle_plakat(frame, lines, font_path, scroll_top=None):
     """Gambar subtitle A pada salinan frame; kembalikan (frame, bbox).
 
     ``lines`` wajib 1-2 baris, masing-masing <=42 karakter. Lebar plakat
-    mengikuti baris terpanjang + padding, persis frame A yang divonis;
-    lebar tetap belum divonis Skipper. ``scroll_top`` dalam piksel frame
-    tujuan; bila kosong dipakai proporsi acuan 948/1080 tinggi frame.
+    mengikuti baris terpanjang + padding; lebar tetap belum divonis.
+    ``scroll_top`` dipertahankan untuk kompatibilitas pemanggil lama:
+    bila diisi, dasar plakat = scroll_top - 14px skala; bila kosong
+    dasar y=1032/1080p terkunci.
     """
     lines = [str(x) for x in lines]
     if not 1 <= len(lines) <= MAKS_BARIS:
@@ -47,24 +47,23 @@ def draw_subtitle_plakat(frame, lines, font_path, scroll_top=None):
     d = ImageDraw.Draw(ov)
     font = ImageFont.truetype(font_path, max(1, round(FONT_PX_1080P * scale * ss)))
     text_w = max(d.textlength(x, font=font) for x in lines)
-    pad_x = 44 * scale * ss
-    pad_y = 16 * scale * ss
-    line_gap = 8 * scale * ss
+    pad_x = 26 * scale * ss
+    pad_y = 9 * scale * ss
+    line_gap = 5 * scale * ss
     line_h = font.size + line_gap
     box_h = line_h * len(lines) + pad_y * 2 - line_gap
-    if scroll_top is None:
-        scroll_top = SCROLL_TOP_PX_1080P * scale
-    y1 = (scroll_top - JARAK_KE_SCROLL_PX_1080P * scale) * ss
+    y1 = (DASAR_Y_1080P * scale if scroll_top is None
+          else scroll_top - 14 * scale) * ss
     y0 = y1 - box_h
     x0 = (w * ss - text_w) / 2 - pad_x
     x1 = (w * ss + text_w) / 2 + pad_x
-    radius = 12 * scale * ss
+    radius = 8 * scale * ss
 
     shadow = Image.new("RGBA", ov.size, (0, 0, 0, 0))
     ImageDraw.Draw(shadow).rounded_rectangle(
-        [x0, y0 + 5 * scale * ss, x1, y1 + 5 * scale * ss],
+        [x0, y0 + 4 * scale * ss, x1, y1 + 4 * scale * ss],
         radius=radius, fill=(60, 40, 20, 100))
-    ov.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(5 * scale * ss)))
+    ov.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(4 * scale * ss)))
 
     d = ImageDraw.Draw(ov)
     # Gradasi parchment vertikal, dipotong mengikuti sudut membulat.
@@ -82,12 +81,12 @@ def draw_subtitle_plakat(frame, lines, font_path, scroll_top=None):
     d = ImageDraw.Draw(ov)
     d.rounded_rectangle([x0, y0, x1, y1], radius=radius,
                         outline=SEPIA + (255,), width=max(1, round(2 * scale * ss)))
-    inset = 6 * scale * ss
+    inset = 4 * scale * ss
     d.rounded_rectangle([x0 + inset, y0 + inset, x1 - inset, y1 - inset],
-                        radius=8 * scale * ss, outline=SEPIA + (140,),
+                        radius=6 * scale * ss, outline=SEPIA + (140,),
                         width=max(1, round(scale * ss)))
 
-    y = y1 - pad_y + 4 * scale * ss - line_h * len(lines)
+    y = y1 - pad_y + 3 * scale * ss - line_h * len(lines)
     for line in lines:
         d.text((w * ss / 2, y), line, font=font, fill=INK + (255,), anchor="ma")
         y += line_h

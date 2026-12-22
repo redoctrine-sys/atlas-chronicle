@@ -149,16 +149,16 @@
    "scope": "episode-2-plus-semua-level-map-dan-still; episode-1-apa-adanya-tidak-dirender-ulang",
    "posisi": "bawah-tengah, dasar plakat y=1032/1080p, tanpa timeline bar (dihapus Skipper 21:19)",
    "font": "Alegreya",
-   "font_px_1080p": 40,
+   "font_px_1080p": 24,
    "maks_baris": 2,
    "maks_karakter_per_baris": 42,
    "teks": "tinta sepia gelap (58,40,24), rata tengah",
-   "plakat": "parchment semi-opaque gradasi (250,242,222)->(232,214,178) alpha238, garis ganda sepia (116,84,50), radius12px, garis dalam inset6px alpha140, padding44x16px, bayangan lembut",
+   "plakat": "parchment semi-opaque gradasi (250,242,222)->(232,214,178) alpha238, garis ganda sepia (116,84,50), radius8px, garis dalam inset4px alpha140 radius6px, padding26x9px, line_gap5px, bayangan lembut; box acuan cue 2 baris 396x71px/1080p (font+box dikecilkan dari 40px/662x120 atas perintah 21:34 sekitar 30%, lalu font 24 21:35)",
    "lebar": "mengikuti cue terpanjang + padding, persis frame A yang divonis; lebar tetap belum divonis",
-   "renderer": "mapstyle/subtitle_plakat.py draw_subtitle_plakat(); integrasi frame final menunggu vonis border+timeline scroll",
+   "renderer": "mapstyle/subtitle_plakat.py draw_subtitle_plakat() font24 dasar y=1032; integrasi frame final belum selesai",
    "deklarasi_data_shot": "subtitle_style=A-plakat-perkamen-di-atas-timeline-scroll bila dideklarasikan; gate subtitle_plakat ERROR ep2+",
-   "acuan_visual": "~/workspace/your_files/subtitle-a-plakat-perkamen-micro20-20261222.png",
-   "vonis": "Skipper 2026-12-22 21:17 WIB 'a ini bagus' atas contact sheet subtitle (A plakat perkamen, B klasik krem outline, C tinta halo); B/C tidak dipilih. Border sobekan plat buku + timeline scroll pada frame acuan belum dikunci oleh vonis ini"
+   "acuan_visual": "~/workspace/your_files/world-b-subtitle-font24-20261222.png",
+   "vonis": "Skipper 2026-12-22 21:17 WIB 'a ini bagus' atas contact sheet subtitle (A plakat perkamen, B klasik krem outline, C tinta halo); B/C tidak dipilih. Border sobekan plat buku + timeline scroll pada frame acuan belum dikunci oleh vonis ini; Skipper 2026-12-22 21:34 'font subtitle dan ukuran box subtitlenya kecilkan sekitar 30%', 21:35 'Font buat 24', lalu '24 px' — font 24px + box proporsional TERKUNCI ep2+ semua level map+still menggantikan 40px"
   },
   "frame_furniture_terkunci": {
    "on": true,
@@ -177,11 +177,30 @@
     "lebar": "persis lebar inset 272px/1080p, kedua tepi sejajar inset",
     "border": "persis inset: persegi sudut tajam, tinta (62,44,28), tebal 3px",
     "parchment_base": "persis inset solid (237,208,159)",
-    "tinggi_acuan_px_1080p": 173
+    "tinggi_acuan_px_1080p": 173,
+    "pengecualian_world": "world TANPA legend (Skipper 21:33 B tapi tanpa legend); region/tactical/war/micro legend B tetap"
    },
    "timeline_bar": "tidak ada — dihapus atas perintah Skipper 2026-12-22 21:19 'Pertama. Timeline bar hapus dulu'; scroll paper tidak dipakai",
-   "subtitle_posisi": "A plakat perkamen bawah-tengah, dasar plakat y=1032/1080p (bekas posisi dasar scroll), tanpa timeline di bawahnya",
+   "subtitle_posisi": "A plakat perkamen font24 bawah-tengah, dasar plakat y=1032/1080p, tanpa timeline",
    "vonis": "Skipper 2026-12-22 21:26 'Oke lock' atas inset 272 (rekomendasi Kowalski dari dosis 300/272/240) sesudah rangkaian: border sobekan plat buku A, timeline dihapus 21:19, inset dijauhkan dari tepi border 21:20, legend di bawah inset 21:21, lebar/border/parchment legend disamakan inset 21:22, inset diperkecil satu faktor skala + legend mengikuti 21:25"
+  },
+  "world_parchment_terkunci": {
+   "on": true,
+   "model": "B-parchment-olive-tanpa-legend",
+   "coloring": "B parchment olive: daratan olive-sage perkamen (hue target 58, land_sat_keep 0.62), laut krem hangat (hue42), wash politik watercolor muted hue dipertahankan (wash_sat_keep 0.60, campur parchment 0.18), tekstur kertas dipertahankan + grain/vignette sepia tipis; A parchment penuh tan/sepia tidak dipilih; hijau modern lama digantikan khusus world",
+   "legend": "tidak ada di world; slot kanan atas kosong (legend level lain tetap)",
+   "renderer": "mapstyle/world_parchment.py recolor_world_b(); label/wash produksi ep2 digambar ulang dari data 1258, coloring B yang dipakai — acuan masih label/wash ep1 1204-an",
+   "acuan_visual": "~/workspace/your_files/world-b-subtitle-font24-20261222.png",
+   "vonis": "Skipper 2026-12-22 21:30 tanya world parchment, 21:33 'B. Tapi tanpa legend', 21:34 'Oke' — world B parchment olive tanpa legend TERKUNCI ep2+; region/tactical coloring tidak diubah vonis ini"
+  },
+  "region_parchment_terkunci": {
+   "on": true,
+   "model": "A-parchment-penuh-wash-hard-H3",
+   "coloring": "A parchment penuh: terrain tan/sepia perkamen (hue target 36, shift 0.65, terrain_sat_keep 0.82), laut krem hangat (hue42 sat0.07), wash politik HARD H3 fill+border: saturasi wash asli dipertahankan penuh hue dipertahankan (wash_sat_keep 1.00, campur parchment 0.00), kertas/desert netral hangat tipis, tekstur terrain dipertahankan + grain halus; B parchment olive tidak dipilih untuk region; label tinta/titik kota merah/garis sungai jenuh dilindungi",
+   "legend": "tetap ada di region (B ringkas kontekstual 272 kanan atas, ikon Territory tan parchment); penghapusan legend hanya world",
+   "renderer": "mapstyle/region_parchment.py recolor_region_a(); geografi/label/titik kota dari map region asli, coloring A yang dipakai",
+   "acuan_visual": "~/workspace/your_files/region2000-a-wash-hard-h3-20261222.png",
+   "vonis": "Skipper 2026-12-22 21:36 'Jika coloring dibuat parchment style juga gimana?' lalu 21:38 'A' atas contact sheet region parchment A penuh vs B olive — region 2000 A parchment penuh TERKUNCI ep2+, lalu 21:39 'Wash area dibuat lebih hard. Baik fill atau bordernya' dan 21:40 'H3' atas dosis A lembut/H1/H2/H3 — wash HARD H3 fill+border saturasi asli 1.00/0.00 TERKUNCI; tactical coloring tidak diubah vonis ini (pertanyaan tactical belum dijawab), shield salib Abbasid/Mongol/Mosul data emblem lama tetap perlu diganti sebelum produksi"
   }
  },
  "rail": {

@@ -60,13 +60,19 @@ def config_blok(n, style_extra=None):
                       subtitle_terkunci=dict(
                           on=True,
                           model='A-plakat-perkamen-di-atas-timeline-scroll',
-                          font='Alegreya', font_px_1080p=40,
+                          font='Alegreya', font_px_1080p=24,
                           maks_baris=2, maks_karakter_per_baris=42),
                       frame_furniture_terkunci=dict(
                           on=True,
                           model='sobekan-plat-buku-A-inset272-legend-sama-tanpa-timeline',
                           inset=dict(lebar_px_1080p=272, tinggi_px_1080p=154),
-                          timeline_bar='tidak ada')),
+                          timeline_bar='tidak ada'),
+                      world_parchment_terkunci=dict(
+                          on=True, model='B-parchment-olive-tanpa-legend',
+                          legend='tidak ada di world'),
+                      region_parchment_terkunci=dict(
+                          on=True, model='A-parchment-penuh-wash-hard-H3',
+                          legend='tetap ada di region')),
                **(style_extra or {})},
         rail=dict(title='1251-1264', subtitle='', names=[]),
         legend=dict(max_rows=3),
@@ -172,6 +178,15 @@ def main():
     cek('POSITIF subtitle A plakat perkamen = tanpa ERROR subtitle_plakat',
         rc == 0 and 'subtitle_plakat' not in gates(t, 'warn') and not gates(t),
         'rc=%s %s' % (rc, gates(t, 'warn')))
+    rc, t, out = run_preflight(
+        [shot_pembuka()], [pembuka()],
+        style_extra=dict(subtitle_terkunci=dict(
+            on=True, model='A-plakat-perkamen-di-atas-timeline-scroll',
+            font='Alegreya', font_px_1080p=40,
+            maks_baris=2, maks_karakter_per_baris=42)))
+    cek('config subtitle font lama 40px = ERROR subtitle_plakat',
+        rc == 2 and 'subtitle_plakat' in gates(t),
+        'rc=%s %s' % (rc, gates(t)))
     # renderer plakat: geometri persis acuan 1080p + tolak cue melanggar
     sys.path.insert(0, os.path.join(HERE, '..'))
     from PIL import Image as _Image
@@ -181,10 +196,12 @@ def main():
         _Image.new('RGB', (1920, 1080), (30, 25, 20)),
         ['By 1257, Baghdad was old, rich, and',
          'certain of its own importance.'], _font)
-    cek('renderer subtitle A: bawah y=934, tengah x=960, plakat terang',
-        _bbox[3] == 934 and abs((_bbox[0] + _bbox[2]) / 2 - 960) <= 1
-        and sum(_frame.getpixel((960, 925))) > 500,
-        'bbox=%s piksel=%s' % (_bbox, _frame.getpixel((960, 925))))
+    cek('renderer subtitle A font24: bawah y=1032, tengah x=960, box ~396x71, plakat terang',
+        _bbox[3] == 1032 and abs((_bbox[0] + _bbox[2]) / 2 - 960) <= 1
+        and 380 <= _bbox[2] - _bbox[0] <= 412
+        and 64 <= _bbox[3] - _bbox[1] <= 78
+        and sum(_frame.getpixel((960, 1024))) > 500,
+        'bbox=%s piksel=%s' % (_bbox, _frame.getpixel((960, 1024))))
     for _lines in (['satu', 'dua', 'tiga'], ['x' * 43]):
         try:
             _draw_sub(_Image.new('RGB', (1920, 1080)), _lines, _font)
@@ -219,6 +236,51 @@ def main():
         _ins[2]-_ins[0] == 272 and _ins[3]-_ins[1] == 154 and _ins[2] == 1864-32
         and _leg[0] == _ins[0] and _leg[2] == _ins[2] and _leg[1]-_ins[3] == 20
         and _tl is None, 'inset=%s legend=%s' % (_ins, _leg))
+
+    # 0a1c. world B parchment olive TANPA legend TERKUNCI (Skipper
+    # 2026-12-22 21:33 "B. Tapi tanpa legend", 21:34 "Oke")
+    rc, t, out = run_preflight(
+        [shot_pembuka()], [pembuka()],
+        style_extra=dict(world_parchment_terkunci=dict(
+            on=True, model='A-parchment-penuh-wash-hard-H3', legend='ada')))
+    cek('config world A/legend = ERROR world_parchment',
+        rc == 2 and 'world_parchment' in gates(t), 'rc=%s %s' % (rc, gates(t)))
+    rc, t, out = run_preflight(
+        [shot_pembuka(level='world', legend=['Territory'])], [pembuka()])
+    cek('legend di shot world = ERROR world_parchment',
+        rc == 2 and 'world_parchment' in gates(t), 'rc=%s %s' % (rc, gates(t)))
+    rc, t, out = run_preflight(
+        [shot_pembuka(world_style='B-parchment-olive-tanpa-legend')], [pembuka()])
+    cek('POSITIF world B tanpa legend = tanpa ERROR',
+        rc == 0 and not gates(t), 'rc=%s %s' % (rc, gates(t)))
+    from mapstyle.world_parchment import recolor_world_b as _rw, LEGEND as _wleg
+    _green = _Image.new('RGB', (64, 64), (90, 140, 70))
+    _out = _rw(_green, size=(64, 64)).getpixel((32, 32))
+    cek('renderer world B: hijau modern -> olive-sage, legend None',
+        _wleg is None and _out[0] > 90 and _out[2] < _out[1],
+        'piksel=%s' % (_out,))
+
+    # 0a1d. region A parchment penuh TERKUNCI (Skipper 2026-12-22 21:38 "A")
+    rc, t, out = run_preflight(
+        [shot_pembuka()], [pembuka()],
+        style_extra=dict(region_parchment_terkunci=dict(
+            on=True, model='B-parchment-olive', legend='tetap ada di region')))
+    cek('config region B olive = ERROR region_parchment',
+        rc == 2 and 'region_parchment' in gates(t), 'rc=%s %s' % (rc, gates(t)))
+    rc, t, out = run_preflight(
+        [shot_pembuka(region_style='B-parchment-olive')], [pembuka()])
+    cek('deklarasi region_style B = ERROR region_parchment',
+        rc == 2 and 'region_parchment' in gates(t), 'rc=%s %s' % (rc, gates(t)))
+    rc, t, out = run_preflight(
+        [shot_pembuka(region_style='A-parchment-penuh-wash-hard-H3')], [pembuka()])
+    cek('POSITIF region A parchment penuh = tanpa ERROR',
+        rc == 0 and not gates(t), 'rc=%s %s' % (rc, gates(t)))
+    from mapstyle.region_parchment import recolor_region_a as _rr, LEGEND as _rleg
+    _teal = _Image.new('RGB', (64, 64), (120, 190, 185))
+    _rout = _rr(_teal, size=(64, 64)).getpixel((32, 32))
+    cek('renderer region A H3: wash teal hard saturasi asli, legend tetap',
+        _rleg == 'tetap' and _rout[1] > _rout[0] and _rout[2] > _rout[0],
+        'piksel=%s' % (_rout,))
 
     # 0a2. batas blok tanpa jeda napas = peringatan jeda_napas (bukan ERROR)
     r = pembuka(); del r['jeda_napas_dtk']

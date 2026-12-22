@@ -26,7 +26,7 @@ Hanya user yang boleh mengubah butir ini, secara eksplisit, dan perubahannya dic
 
 Subjek film = **kondisi dunia pada potongan linimasa itu**; peristiwa judul hanya penanda waktu, bukan pusat, dan jendela-jendela setara. Hidup orang biasa wajib hadir, bukan hanya penguasa. **Durasi bebas: jangan mengatur seleksi ke durasi** (S5). Aturan turunannya S1–S6 di L4/L5 (sumber: saduran Opus 2026-12-13 §4). Berlaku penuh mulai episode 1258; pilot 1204 memakai S3, S5, S6 (kilasan pilot ±16% VO diterima Skipper dalam paket 8,6) tanpa merombak arc lagi.
 
-- **L1 Format:** landscape 16:9, **1280×720**, mp4, audio loudness satu pemilik angka di `assembly-and-delivery` (−16 LUFS ±0,5, TP ≤ −1,0); **subtitle wajib — burn-in TERKUNCI** (ep1 band subtitle 97 px bingkai v6.5; ep2+ subtitle A plakat perkamen terkunci 2026-12-22 21:17, lihat §Subtitle A; satu-satunya pengecualian: disembunyikan selama kartu kutipan kertas tampil, maks 2 kali, L27); SRT/VTT tetap dihasilkan sebagai berkas pendamping.
+- **L1 Format:** landscape 16:9, **1280×720**, mp4, audio loudness satu pemilik angka di `assembly-and-delivery` (−16 LUFS ±0,5, TP ≤ −1,0); **subtitle wajib — burn-in TERKUNCI** (ep1 band subtitle 97 px bingkai v6.5; ep2+ subtitle A plakat perkamen font 24 terkunci 2026-12-22 21:17/21:35, lihat §Subtitle A; satu-satunya pengecualian: disembunyikan selama kartu kutipan kertas tampil, maks 2 kali, L27); SRT/VTT tetap dihasilkan sebagai berkas pendamping.
 - **L2 Bahasa & register:** diputuskan **sebelum** naskah ditulis dan dicatat di header naskah. Bahasa tidak mengikat (EN/ID setara — keputusan terkunci Skipper). Pilot: narasi **Bahasa Inggris**, register **formal** (Skipper 2026-12-07; "mungkin formal" — masih bisa diubah sebelum naskah). **Narator terkunci per seri: Helio (Shortwave TTS).**
 - **L3 Judul:** pola **"Dunia saat [event] ([rentang])"** — EN: **"The World When [event] ([range])"**. Judul membawa ketiganya sekaligus: dunianya (cakupan), eventnya (pengait), rentangnya (isi sebenarnya). Tahun jangkar di dalam judul mencegah salah sangka (mis. "runtuhnya Konstantinopel" di kepala kebanyakan orang itu 1453, bukan 1204). Pilot: **"The World When Constantinople Fell (1198–1215)"** (rentang dikunci Skipper 2026-12-13; sebelumnya 1198–1210). **Ditegaskan Skipper 2026-12-12 11:44:** range tahun + dunia adalah konsep channel dan **tidak dibuang dari judul** demi klik; tanpa tambahan pembeda ("to Christians" ditolak — judul sudah menjelaskan; 46 karakter muat utuh di ponsel). Hook ironis episode hidup di thumbnail/deskripsi, bukan menggantikan templat.
 - **L4 Struktur episode = S1 + S2 + S6.** Satu potongan linimasa + rentangnya + panggung seluruh dunia; babak adalah pengelompokan rentang tahun dan penanda waktu, bukan tangga menuju satu pusat (ep1: 4 babak tahun; nama babak 1204 bukan pola wajib episode lain). Tidak ada penutup fast-forward atau what-if di luar rentang episode.
@@ -318,7 +318,7 @@ Tunjukkan v1 + catatan revisi + laporan QC + jam/biaya aktual. Skipper menonton 
 - **Nama kota di VO tidak otomatis memicu label kerajaan (temuan Opus review v10, utang v11).** Kasus: SH016 VO "the Muslim power that held Jerusalem" menyebut KOTA-nya, tetapi label "Kingdom of Jerusalem" tampil (berasal dari teks shot/cue memuat kata "Jerusalem") padahal kerajaan Tentara Salib itu baru disebut di SH020. **Aturan:** label polity bernama kota hanya tampil di shot yang VO/teksnya memang menamai POLITY-nya, bukan sekadar kotanya; sebutan kota saja tidak memicu label kerajaan. Perbaikan v11: Jerusalem `tampil: false` di SH016, dipertahankan di SH020. **Gerbang:** cek mata + manifest: tiap entri label polity bernama kota menunjuk baris VO yang menamai polity-nya; GAGAL bila label tampil hanya karena nama kota disebut.
 - **Daftar timeline event — DI KANAN, penuh, rel 160 px (v6.5; v6.4: 224 px).** Daftar vertikal event (tahun + label singkat, tanpa thumbnail — ruang tidak muat) di KANAN peta, penuh dari atas ke bawah (full height), rel abu hangat (84,74,62) opacity 80% dengan teks krem, lebar 160 px (12,5% dari 1280); daftar tampil di mode zoom in dan disembunyikan di mode zoom out (K12) — keputusan Skipper 2026-12-08 (layout v4 yang menaruh timeline di kiri SALAH). Event aktif disorot dan TETAP TERLIHAT. Ini daftar dokumenter, BUKAN panel quest (tanpa nomor urut gaya game, tanpa kotak panel permanen). **Bagian bawah layar juga dipotong untuk subtitle** — kotak subtitle 97 px, cokelat-hitam (38,30,22) solid, tepi-ke-tepi di bawah area peta dan terpotong di rel timeline; dua baris sama 22 px krem, terpusat sebagai blok.
 - **Panel pop-up posisi dinamis per shot menghindari subjek keras (ukuran panel mengikuti `story-and-shots` §"Aturan still episode 2+" (ep1 560×315 dinamis; ep2+ uji panel besar di 1080p, ukuran final menunggu vonis mata; menyusut menghindari subjek keras, di war boleh di bawah lantai 440 sampai lebar 320 skala ep1); vonis war Skipper 2026-12-21 14:00 WIB) [menggantikan 640×360 v0.3.52 dan 830×467 lama; bukan kiri/bawah-kiri terkunci].** Isi: gambar + kolom info dengan rasio 2:1; kartu perkamen dengan border sepia 2 px radius 10; kolom info perkamen (246,239,222) opacity 80%, teks 100%; judul Alegreya 25 bold, tanggal Alegreya Sans Medium 13 terakota huruf besar, deskripsi Alegreya 16, kredit Alegreya Sans 11.
-- **Font sistem: Alegreya + Alegreya Sans.** Serif hanya untuk konten historis (judul + deskripsi panel); tanggal memakai Alegreya Sans — Medium 13 px di panel dan rel, Bold 18 px huruf besar di ticker (nilai berlaku di `format/v6.5.json`); subtitle ep1, label rel, legenda, dan kredit memakai sans regular; subtitle ep2+ Alegreya 40 px/1080p di plakat perkamen A (§Subtitle A). DejaVu hanya stand-in mockup, bukan font produksi.
+- **Font sistem: Alegreya + Alegreya Sans.** Serif hanya untuk konten historis (judul + deskripsi panel); tanggal memakai Alegreya Sans — Medium 13 px di panel dan rel, Bold 18 px huruf besar di ticker (nilai berlaku di `format/v6.5.json`); subtitle ep1, label rel, legenda, dan kredit memakai sans regular; subtitle ep2+ Alegreya 24 px/1080p di plakat perkamen A (§Subtitle A). DejaVu hanya stand-in mockup, bukan font produksi.
 - **Daftar timeline memuat 10–20 event (tidak boleh sepi) — perilaku seperti feed/chat.** Isi dari inventaris event episode — termasuk event negara lain di tahun yang sama, bukan hanya sub-event jendela aktif. **Event aktif/current DIPATOK di slot paling bawah; highlight-nya DIAM di situ, tidak bergerak ke atas. Yang bergeser ke atas adalah LIST-nya** — event baru masuk dari bawah, event terlama di atas hilang bila terdesak event baru. Di mockup v6.4 event masa depan tidak tampil dan spine berhenti di titik aktif — **DIPUTUSKAN Opus 2026-12-08: event masa depan disembunyikan** (lihat butir perilaku rel di atas). Kapasitas tampak 12 baris di mode zoom in (baris 44 px, `list_top` 60, pusat baris teratas y82, slot aktif y566; v6.5). Di mode zoom out daftar disembunyikan dan diganti 7 jalur cerita (K12). **Catatan:** rel terisi bertahap dari 1 baris — aturan "rel memuat 10–20 event" di review_kontinuitas berlaku untuk rel yang sudah terisi (±4 mnt), bukan di awal episode.
 - **Dua ketuk berlaku per event, bukan hanya per jendela.** Tiap event (termasuk sub-event dalam satu jendela) mendapat pop-up panel ala CK saat event berganti — urutannya: pop-up muncul (event aktif, timeline diperbarui) → garis dot ke lokasi → panel mengecil/memudar → peta. Bila lokasi berbeda, event diberi logo/marker sendiri di peta. Untuk sub-event dalam satu jendela yang sama, tiap sub-event memakai gambar yang BERBEDA (satu gaya; generate bila tidak ada gambar asli).
 **Kartu pendamping (DIPUTUSKAN Skipper 2026-12-09 20:31–20:32, K2=B):** satu entri rel per event yang punya tanggal + tempat + tindakan sendiri di lembar fakta. Panel/still tambahan yang menguraikan event yang sama (orang yang hadir, akibat langsung di tempat yang sama) adalah **kartu pendamping**: gambar berbeda tetap wajib, tetapi tanpa entri rel baru dan tanpa langkah rel. Di plan, kartu pendamping ditulis `event.rel: null` + `event.pendamping_dari: <id event induk>`, dan ticker = ticker induk. Pilot Écry (ev_004–ev_010, sebelumnya tujuh entri "28 Nov 1199") menjadi 2 entri rel: "28 Nov 1199 · Écry" dan "1198–1199 · Fulk preaches". Panel lain menjadi pendamping.
@@ -1557,20 +1557,21 @@ DIPUTUSKAN: tidak ada (unit terkunci di bawah); kunci lama
   engine karena terlihat modern.
 
 
-## Subtitle A plakat perkamen — TERKUNCI episode 2+ (vonis Skipper 2026-12-22 21:17 WIB)
+## Subtitle A plakat perkamen font 24 — TERKUNCI episode 2+ (vonis Skipper 2026-12-22 21:17 + 21:35 WIB)
 
-Skipper atas contact sheet subtitle A/B/C: **"a ini bagus"**. Yang
-terkunci vonis ini hanya **subtitle A**; border/inset/legend/
-timeline dikunci terpisah 21:26 (seksi Frame furniture).
+Skipper atas contact sheet subtitle A/B/C: **"a ini bagus"** (21:17).
+21:34 "font subtitle dan ukuran box subtitlenya kecilkan sekitar
+30%", 21:35 "Font buat 24", lalu "24 px" — **font 24 px + box
+proporsional terkunci menggantikan 40 px** semua level map + still.
 
 - **Bentuk A:** plakat parchment semi-opaque gradasi krem
   `(250,242,222) -> (232,214,178)` alpha 238, garis ganda sepia
-  `(116,84,50)`, radius 12 px, garis dalam inset 6 px alpha 140,
-  padding 44×16 px, bayangan lembut. Teks tinta sepia gelap
-  `(58,40,24)`, **Alegreya 40 px pada 1920×1080**, rata tengah,
+  `(116,84,50)`, radius 8 px, garis dalam inset 4 px alpha 140
+  radius 6 px, padding 26×9 px, line gap 5 px, bayangan lembut;
+  box acuan cue 2 baris **396×71 px/1080p**. Teks tinta sepia gelap
+  `(58,40,24)`, **Alegreya 24 px pada 1920×1080**, rata tengah,
   maks **2 baris × 42 karakter**. Lebar plakat mengikuti cue
-  terpanjang + padding, persis frame A yang divonis; lebar tetap
-  belum divonis.
+  terpanjang + padding; lebar tetap belum divonis.
 - **Posisi:** bawah-tengah; semula 14 px di atas timeline scroll
   (`y_bawah=934`), **digantikan 21:19/21:26**: timeline bar
   dihapus, dasar plakat **y=1032/1080p** (seksi Frame furniture).
@@ -1588,8 +1589,8 @@ timeline dikunci terpisah 21:26 (seksi Frame furniture).
   `subtitle_style` bukan `A-plakat-perkamen-di-atas-timeline-scroll`.
   Integrasi plakat + border ke frame final belum selesai; jangan
   klaim frame final sudah memakainya sebelum dirender dan dicek mata.
-- **Acuan visual:** `~/workspace/your_files/subtitle-a-plakat-perkamen-micro20-20261222.png`
-  dan contact sheet `contact-sheet-subtitle-frame-20261222.png`.
+- **Acuan visual:** `~/workspace/your_files/world-b-subtitle-font24-20261222.png`
+  dan contact sheet `contact-sheet-subtitle-font24-20261222.png`.
 
 ## Frame furniture — TERKUNCI episode 2+ (vonis Skipper 2026-12-22 21:26 WIB "Oke lock")
 
@@ -1617,7 +1618,8 @@ lock" atas inset 272** (21:26, rekomendasi Kowalski dari dosis
   asli, micro = war), parchment sepia bukan putih.
 - **Legend:** B ringkas kontekstual — hanya simbol yang
   benar-benar dipakai di shot itu (A penuh permanen dan C tag
-  tanpa kotak tidak dipilih). Posisi tepat **di bawah inset,
+  tanpa kotak tidak dipilih). **Pengecualian world: TANPA legend**
+  (21:33 "B. Tapi tanpa legend"); legend level lain tetap. Posisi tepat **di bawah inset,
   jarak 20 px** dari dasar inset. **Lebar persis inset** (272 px,
   kedua tepi sejajar), **border persis inset** (persegi sudut
   tajam, tinta (62,44,28), 3 px), **parchment base persis inset**
@@ -1642,3 +1644,57 @@ lock" atas inset 272** (21:26, rekomendasi Kowalski dari dosis
 - **Acuan visual:** `~/workspace/your_files/inset272-legend-sama-micro20-20261222.png`,
   contact sheet `contact-sheet-inset-lebih-kecil-legend-sama-20261222.png`,
   border `contact-sheet-border-sobekan-plat-buku-semua-map-20261222.png`.
+
+## World B parchment olive tanpa legend — TERKUNCI episode 2+ (vonis Skipper 2026-12-22 21:33/21:34 WIB)
+
+Skipper 21:30 tanya world parchment; A parchment penuh tan/sepia
+vs B parchment olive ditampilkan, 21:33 **"B. Tapi tanpa legend"**,
+21:34 **"Oke"**.
+
+- **Coloring B:** daratan **olive-sage perkamen** (hue target 58,
+  land_sat_keep 0,62), laut **krem hangat** (hue 42), wash politik
+  **watercolor muted** hue dipertahankan (wash_sat_keep 0,60,
+  campur parchment 0,18), tekstur kertas dipertahankan + grain/
+  vignette sepia tipis. A parchment penuh dan hijau modern lama
+  tidak dipilih untuk world. **Region/tactical coloring tidak
+  diubah vonis ini.**
+- **Legend world: tidak ada**, slot kanan atas kosong; legend
+  region/tactical/war/micro tetap B ringkas kontekstual.
+- **Engine/gate:** config `style.world_parchment_terkunci` 24 blok
+  + episode yaml; renderer `mapstyle/world_parchment.py`
+  `recolor_world_b()`; gate `world_parchment` ERROR ep2+ bila
+  config hilang/menyimpang, `world_style` menyimpang, atau legend
+  dideklarasikan di shot world. Label/wash acuan masih ep1
+  1204-an — produksi ep2 digambar ulang dari data 1258, coloring
+  B yang dipakai; integrasi render final belum selesai.
+- **Acuan visual:** `~/workspace/your_files/world-b-subtitle-font24-20261222.png`,
+  contact sheet `contact-sheet-world-parchment-20261222.png`.
+
+## Region A parchment penuh wash HARD H3 — TERKUNCI episode 2+ (vonis Skipper 2026-12-22 21:38/21:40 WIB)
+
+- Skipper 21:36 "Jika coloring dibuat parchment style juga gimana?"
+  atas region 2000; A parchment penuh vs B parchment olive
+  ditampilkan, 21:38 Skipper memilih **"A"**, 21:39 "Wash area
+  dibuat lebih hard. Baik fill atau bordernya", dosis
+  A lembut/H1/H2/H3 ditampilkan, 21:40 Skipper memilih **"H3"**.
+- **A parchment penuh:** terrain tan/sepia perkamen (hue target 36,
+  shift 0,65, terrain_sat_keep 0,82), laut krem hangat (hue 42),
+  wash politik HARD H3 fill+border: saturasi wash asli
+  dipertahankan penuh hue dipertahankan
+  (wash_sat_keep 1,00, campur parchment 0,00), kertas/desert
+  netral hangat tipis, tekstur terrain dipertahankan + grain
+  halus; label tinta/titik kota merah/garis sungai jenuh
+  dilindungi. B olive tidak dipilih untuk region (world tetap B
+  olive tanpa legend, vonis terpisah 21:33/21:34).
+- **Legend region tetap** B ringkas kontekstual 272 kanan atas,
+  ikon Territory tan parchment; penghapusan legend hanya world.
+- **Tactical coloring tidak diubah vonis ini** — pertanyaan
+  tactical sekalian parchment belum dijawab Skipper.
+- Shield salib Abbasid/Mongol/Mosul adalah data emblem lama,
+  tetap wajib diganti emblem power benar sebelum produksi.
+- **Engine/gate:** config `style.region_parchment_terkunci` 24 blok
+  + episode yaml; renderer `mapstyle/region_parchment.py`
+  `recolor_region_a()`; gate `region_parchment` ERROR ep2+ bila
+  config/deklarasi `region_style` menyimpang dari
+  `A-parchment-penuh-wash-hard-H3`. Acuan
+  `~/workspace/your_files/region2000-a-wash-hard-h3-20261222.png`.

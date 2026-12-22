@@ -8,7 +8,9 @@ skala) jarak 32 px dari tepi dalam border, parent map asli, parchment bukan
 putih; legend B ringkas kontekstual (hanya simbol dipakai shot) tepat di
 bawah inset jarak 20 px, lebar persis inset, border persis inset (persegi
 tajam (62,44,28) 3 px), parchment persis inset solid (237,208,159);
-timeline bar TIDAK ADA (dihapus Skipper 21:19). Subtitle A dasar y=1032.
+timeline bar TIDAK ADA (dihapus Skipper 21:19). Subtitle A font 24
+(21:35) dasar y=1032. World B parchment olive TANPA legend
+(21:33 "B. Tapi tanpa legend", 21:34 "Oke"); legend level lain tetap.
 Geometri di sini acuan 1920x1080; skala proporsional untuk resolusi lain.
 """
 MODEL = "sobekan-plat-buku-A-inset272-legend-sama-tanpa-timeline"
@@ -22,6 +24,9 @@ LEGEND_BORDER = dict(warna=(62, 44, 28), tebal_px=3, sudut="tajam")
 PARCHMENT = (237, 208, 159)          # persis inset, solid
 TIMELINE_BAR = None                  # dihapus, jangan digambar
 SUBTITLE_Y_BAWAH = 1032
+SUBTITLE_FONT_PX_1080P = 24
+WORLD_MODEL = "B-parchment-olive-tanpa-legend"
+WORLD_LEGEND = None  # world tanpa legend; level lain legend B tetap
 
 def inset_rect(frame_w=1920, border_tepi_dalam_x=None, border_tepi_dalam_y=0, skala=1.0):
     """Rect inset (x0,y0,x1,y1): tepi kanan 32px dari tepi dalam border."""

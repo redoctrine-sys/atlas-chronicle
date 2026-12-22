@@ -36,8 +36,10 @@ Gate:
   base_micro      ERROR ep2+: base micro TERKUNCI map generatif terrain/landscape gaya Cannae sepia (Skipper 2026-12-22 20:25 'Oke kunci. Sekarang aturan untuk micro map adalah map generatif dengan style begitu'); acuan geografi base map kita/map lain/source lain di titik+saat kejadian, representatif tidak presisi, terrain penentu event dijaga, rumput hatch halus, pohon massa wash lembut bukan arsir; moving object code bulat kecil warna wash (bukan massa wash/solid); config landscape.base_micro wajib generatif-* bila war_micro menguncinya, deklarasi base_micro_style/moving_objects shot micro menyimpang = ERROR; khusus micro, level lain tidak kena gate ini
   base_war        ERROR ep2+: base war 350 TERKUNCI map generatif terrain/landscape gaya micro Cannae sepia (Skipper 2026-12-22 20:32 'Oke kunci untuk war map ini'); acuan base map kita/map lain/source lain di titik+saat kejadian, representatif, terrain penentu event dijaga, rumput hatch, pohon wash lembut bukan arsir; moving object code bulat kecil warna wash; kompas+inset parchment sepia BUKAN putih, inset war = tactical map asli; config landscape.base_war wajib generatif-* bila war_micro menguncinya, deklarasi base_war_style/moving_objects/furniture_war shot war menyimpang = ERROR; khusus war
   transisi_region_tactical ERROR ep2+: region->tactical dalam arc = zoom saja 0,8 dtk tanpa blend/pan (Skipper memilih C klip uji 1 Blok 4 2026-12-22); shot tactical sesudah region wajib deklarasi transisi_dari_sebelumnya=zoom-saja bila config menguncinya
-  subtitle_plakat ERROR ep2+: subtitle A TERKUNCI plakat perkamen (Skipper 2026-12-22 21:17 'a ini bagus'), dasar y=1032 tanpa timeline (dihapus 21:19); config style.subtitle_terkunci wajib model A + Alegreya 40px/1080p + maks 2 baris/42 kar, deklarasi subtitle_style menyimpang = ERROR; B klasik krem outline/C tinta halo tidak dipilih
-  frame_furniture ERROR ep2+: border/inset/legend/timeline TERKUNCI (Skipper 2026-12-22 21:26 'Oke lock' inset 272); border A sobekan plat buku fill luar putih outline gradasi lembut 8/5px semua level, inset 272x154 jarak 32px tepi dalam border parent asli, legend B ringkas di bawah inset 20px lebar/border/parchment persis inset, timeline bar tidak ada; config style.frame_furniture_terkunci wajib model itu, deklarasi frame_style/timeline_bar menyimpang = ERROR
+  subtitle_plakat ERROR ep2+: subtitle A TERKUNCI plakat perkamen (Skipper 2026-12-22 21:17 'a ini bagus', font 24px 21:35), dasar y=1032 tanpa timeline (dihapus 21:19); config style.subtitle_terkunci wajib model A + Alegreya 24px/1080p + maks 2 baris/42 kar, deklarasi subtitle_style menyimpang = ERROR; B klasik krem outline/C tinta halo tidak dipilih
+  frame_furniture ERROR ep2+: border/inset/legend/timeline TERKUNCI (Skipper 2026-12-22 21:26 'Oke lock' inset 272); border A sobekan plat buku fill luar putih outline gradasi lembut 8/5px semua level, inset 272x154 jarak 32px tepi dalam border parent asli, legend B ringkas di bawah inset 20px lebar/border/parchment persis inset (world TANPA legend), timeline bar tidak ada; config style.frame_furniture_terkunci wajib model itu, deklarasi frame_style/timeline_bar menyimpang = ERROR
+  region_parchment ERROR ep2+: region 2000 A parchment penuh TERKUNCI (Skipper 2026-12-22 21:38 'A'); terrain tan/sepia, laut krem hangat, wash HARD H3 fill+border saturasi asli penuh (1,00/0,00), legend region tetap; config style.region_parchment_terkunci wajib A-parchment-penuh-wash-hard-H3, deklarasi region_style menyimpang = ERROR; B olive tidak dipilih region, tactical tidak diubah
+  world_parchment ERROR ep2+: world B parchment olive TANPA legend TERKUNCI (Skipper 2026-12-22 21:33 'B. Tapi tanpa legend', 21:34 'Oke'); daratan olive-sage, laut krem hangat, wash watercolor muted; config style.world_parchment_terkunci wajib B-parchment-olive-tanpa-legend, deklarasi world_style/legend world menyimpang = ERROR; region/tactical tidak diubah
   camp_region     ERROR ep2+: camp/event kecil di region dilarang, hanya tactical/war (cincin event kota penting tetap): banner/shield pasukan di region dilarang, hanya tactical/war (Skipper 21:55)
   rail_span       rail.title tidak mencakup tahun shot blok (engine memperbaiki otomatis; hanya info)
 
@@ -239,12 +241,12 @@ def run_block(assets, n, deny, over, plan):
             _sub.get('on') is True
             and _sub.get('model') == 'A-plakat-perkamen-di-atas-timeline-scroll'
             and _sub.get('font') == 'Alegreya'
-            and _sub.get('font_px_1080p') == 40
+            and _sub.get('font_px_1080p') == 24
             and _sub.get('maks_baris') == 2
             and _sub.get('maks_karakter_per_baris') == 42)
         if not _sub_ok:
             add('blok%02d' % n, 'subtitle_plakat', 'error',
-                'style.subtitle_terkunci %r: wajib A-plakat-perkamen-di-atas-timeline-scroll, Alegreya 40px/1080p, maks 2 baris/42 kar (TERKUNCI Skipper 2026-12-22 21:17 a ini bagus; B klasik krem outline/C tinta halo tidak dipilih)' % (_sub,))
+                'style.subtitle_terkunci %r: wajib A-plakat-perkamen-di-atas-timeline-scroll, Alegreya 24px/1080p, maks 2 baris/42 kar (TERKUNCI Skipper 2026-12-22 21:17 a ini bagus, font 24 21:35 menggantikan 40px; B klasik krem outline/C tinta halo tidak dipilih)' % (_sub,))
 
     # frame furniture TERKUNCI (Skipper 2026-12-22 21:26 "Oke lock"):
     # border A sobekan plat buku, inset 272, legend sama inset, tanpa timeline.
@@ -257,6 +259,25 @@ def run_block(assets, n, deny, over, plan):
                 and str(_ff.get('timeline_bar', '')).startswith('tidak ada')):
             add('blok%02d' % n, 'frame_furniture', 'error',
                 'style.frame_furniture_terkunci %r: wajib sobekan-plat-buku-A-inset272-legend-sama-tanpa-timeline, inset 272x154, timeline tidak ada (TERKUNCI Skipper 2026-12-22 21:26 Oke lock)' % (_ff,))
+
+    # world B parchment olive TANPA legend TERKUNCI (Skipper
+    # 2026-12-22 21:33 "B. Tapi tanpa legend", 21:34 "Oke").
+    if EPISODE[0] >= 2:
+        _wp = cfg.get('style', {}).get('world_parchment_terkunci') or {}
+        if not (_wp.get('on') is True
+                and _wp.get('model') == 'B-parchment-olive-tanpa-legend'
+                and str(_wp.get('legend', '')).startswith('tidak ada')):
+            add('blok%02d' % n, 'world_parchment', 'error',
+                'style.world_parchment_terkunci %r: wajib B-parchment-olive-tanpa-legend, world tanpa legend (TERKUNCI Skipper 2026-12-22 21:33/21:34; A parchment penuh tidak dipilih)' % (_wp,))
+
+    # region A parchment penuh TERKUNCI (Skipper 2026-12-22 21:38 "A").
+    if EPISODE[0] >= 2:
+        _rp = cfg.get('style', {}).get('region_parchment_terkunci') or {}
+        if not (_rp.get('on') is True
+                and _rp.get('model') == 'A-parchment-penuh-wash-hard-H3'
+                and str(_rp.get('legend', '')).startswith('tetap')):
+            add('blok%02d' % n, 'region_parchment', 'error',
+                'style.region_parchment_terkunci %r: wajib A-parchment-penuh-wash-hard-H3, legend region tetap (TERKUNCI Skipper 2026-12-22 21:38; B olive tidak dipilih region, tactical tidak diubah)' % (_rp,))
 
     for _si, s in enumerate(ds['shots']):
         k = s['kode']
@@ -309,6 +330,17 @@ def run_block(assets, n, deny, over, plan):
             if s.get('timeline_bar') or (r_ or {}).get('timeline_bar'):
                 add(k, 'frame_furniture', 'error',
                     'timeline_bar digambar: timeline bar dihapus TERKUNCI Skipper 2026-12-22 21:19/21:26')
+            _dek_rp = s.get('region_style') or (r_ or {}).get('region_style')
+            if _dek_rp and _dek_rp != 'A-parchment-penuh-wash-hard-H3':
+                add(k, 'region_parchment', 'error',
+                    'region_style %r: wajib A-parchment-penuh-wash-hard-H3 (TERKUNCI Skipper 2026-12-22 21:38)' % (_dek_rp,))
+            _dek_wp = s.get('world_style') or (r_ or {}).get('world_style')
+            if _dek_wp and _dek_wp != 'B-parchment-olive-tanpa-legend':
+                add(k, 'world_parchment', 'error',
+                    'world_style %r: wajib B-parchment-olive-tanpa-legend (TERKUNCI Skipper 2026-12-22 21:33/21:34)' % (_dek_wp,))
+            if (s.get('level') == 'world' or s.get('world')) and (s.get('legend') or (r_ or {}).get('legend')):
+                add(k, 'world_parchment', 'error',
+                    'legend di world: world TANPA legend TERKUNCI Skipper 2026-12-22 21:33 (legend level lain tetap)')
         dur_ = ((r_ or {}).get('vo') or {}).get('durasi_dtk') or 0
         fd_ = float(s.get('fullscreen_dur') or 0); f0_ = float(s.get('fullscreen_start') or 0)
         static_ = not (s.get('war') or s.get('route') or s.get('routes') or s.get('world'))
