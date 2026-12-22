@@ -93,6 +93,10 @@ def config_blok(n, style_extra=None):
                       font_legend_inset_terkunci=dict(
                           on=True, model='alegreya-sama-subtitle-size-disesuaikan',
                           font_family='Alegreya'),
+                      regrading_war_micro_terkunci=dict(
+                          on=True, model='regrading-acuan-war-micro-tan-sepia',
+                          acuan=['war', 'micro'],
+                          level_digrade=['world', 'region', 'tactical']),
                       lima_level_terkunci=dict(
                           on=True, model='lima-level-terkunci-region-final-tactical-apply-region',
                           zoom_km=dict(region=2000, tactical=1000, war=350, micro=10),
@@ -441,6 +445,29 @@ def main():
                               war='tactical', micro='war'))))
     cek('config micro20 sebagai terkunci = ERROR lima_level',
         rc == 2 and 'lima_level' in gates(t), 'rc=%s %s' % (rc, gates(t)))
+    rc, t, out = run_preflight([shot_pembuka()], [pembuka()],
+        style_extra=dict(regrading_war_micro_terkunci=dict(
+            on=True, model='tanpa-regrading-warna-lama',
+            acuan=['war', 'micro'],
+            level_digrade=['world', 'region', 'tactical'])))
+    cek('config model lama tanpa regrading = ERROR regrading_war_micro',
+        rc == 2 and 'regrading_war_micro' in gates(t), 'rc=%s %s' % (rc, gates(t)))
+    rc, t, out = run_preflight(
+        [shot_pembuka(map_grade_style='abu-beige-pucat-lama')], [pembuka()])
+    cek('deklarasi map_grade_style lama = ERROR regrading_war_micro',
+        rc == 2 and 'regrading_war_micro' in gates(t), 'rc=%s %s' % (rc, gates(t)))
+    from mapstyle.regrading_war_micro import (MODEL as _rgm, ACUAN as _rga,
+        LEVEL_DIGRADE as _rgl, grade_map_image as _gmi)
+    from PIL import Image as _Im
+    _px = _Im.new('RGB', (4, 4), (228, 217, 189))
+    cek('renderer regrading acuan war/micro tidak digrade ulang',
+        _rgm == 'regrading-acuan-war-micro-tan-sepia'
+        and _rga == ['war', 'micro']
+        and _rgl == ['world', 'region', 'tactical']
+        and _gmi(_px, 'war').getpixel((0, 0)) == (228, 217, 189)
+        and _gmi(_px, 'micro').getpixel((0, 0)) == (228, 217, 189)
+        and _gmi(_px, 'region').getpixel((0, 0))[2] < 189 - 20,
+        'model=%s acuan=%s level=%s' % (_rgm, _rga, _rgl))
     from mapstyle.frame_furniture import (judul_atas_region as _jar,
         JUDUL_ATAS_REGION_FORMAT as _jaf, JUDUL_ATAS_REGION_MODEL as _jam,
         JUDUL_ATAS_REGION_POSISI as _jap, furniture_font as _ff,

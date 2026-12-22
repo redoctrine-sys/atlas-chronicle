@@ -184,3 +184,8 @@ Perbaikan Sonnet saja, jangan Opus. Tes contact sheet sebelum render video.
 - [x] Koreksi 21:59: ukuran shield dikembalikan persis lama (frame region contoh 50×61 px/1080p, posisi lama, tanpa garis dalam baru); engine w/h caller tidak berubah.
 - [ ] Label ZENGID frame 1257 salah entitas (Mosul di bawah Lu'lu' 1234–1259): perbaiki data/label peta produksi, jangan hanya shield.
 - [ ] Tamga Hulagu: verifikasi bentuk dari gambar koin/seal sebelum dipakai; sampai itu Mongol putih polos.
+
+## Regrading warna map acuan war/micro 2026-12-22 23:19 WIB
+- [x] World/region/tactical digrade tan-sepia acuan war350+micro10 (war/micro tidak digrade ulang), isi inset parent ikut digrade, plakat furniture dilindungi, luar plat putih tetap; renderer mapstyle/regrading_war_micro.py, config 24 blok + episode yaml, gate regrading_war_micro ERROR ep2+, skill map-timeline/story-and-shots/video-qa/atlas-chronicle-engine, keputusan; acuan contact-sheet-lima-level-regrading-20261222.png.
+- [ ] Integrasi grade ke jalur render produksi (block_engine masih layout ep1) sebelum produksi ep2 dirender dari engine.
+- [ ] Label ZENGID frame 1257 salah entitas (Mosul di bawah Lu'lu' 1234–1259) tetap terbuka, tidak beres oleh regrading.
