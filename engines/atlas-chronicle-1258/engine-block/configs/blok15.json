@@ -190,7 +190,7 @@
   "world_parchment_terkunci": {
    "on": true,
    "model": "B-parchment-olive-tanpa-legend",
-   "coloring": "B parchment olive: daratan olive-sage perkamen (hue target 58, land_sat_keep 0.62), laut krem hangat (hue42), wash politik watercolor muted hue dipertahankan (wash_sat_keep 0.60, campur parchment 0.18), tekstur kertas dipertahankan + grain/vignette sepia tipis; A parchment penuh tan/sepia tidak dipilih; hijau modern lama digantikan khusus world",
+   "coloring": "B parchment olive: daratan olive-sage perkamen (hue target 58, land_sat_keep 0.62), laut dasar krem hangat (hue42) digantikan sea wash grading micro tan-abu tidak kebiruan (sea_region_terkunci), wash politik watercolor muted hue dipertahankan (wash_sat_keep 0.60, campur parchment 0.18), tekstur kertas dipertahankan + grain/vignette sepia tipis; A parchment penuh tan/sepia tidak dipilih; hijau modern lama digantikan khusus world",
    "legend": "tidak ada di world; slot kanan atas kosong (legend level lain tetap)",
    "renderer": "mapstyle/world_parchment.py recolor_world_b(); label/wash produksi ep2 digambar ulang dari data 1258, coloring B yang dipakai — acuan masih label/wash ep1 1204-an",
    "acuan_visual": "~/workspace/your_files/world-terkunci-final-20261222.png",
@@ -199,7 +199,7 @@
   "region_parchment_terkunci": {
    "on": true,
    "model": "A-parchment-penuh-wash-hard-H3",
-   "coloring": "A parchment penuh: terrain tan/sepia perkamen (hue target 36, shift 0.65, terrain_sat_keep 0.82), laut krem hangat (hue42 sat0.07), wash politik HARD H3 fill+border: saturasi wash asli dipertahankan penuh hue dipertahankan (wash_sat_keep 1.00, campur parchment 0.00), kertas/desert netral hangat tipis, tekstur terrain dipertahankan + grain halus; B parchment olive tidak dipilih untuk region; label tinta/titik kota merah/garis sungai jenuh dilindungi",
+   "coloring": "A parchment penuh: terrain tan/sepia perkamen (hue target 36, shift 0.65, terrain_sat_keep 0.82), laut dasar krem hangat (hue42 sat0.07) digantikan sea wash kebiruan lembut opacity 0,75 masking selection (sea_region_terkunci), wash politik HARD H3 fill+border: saturasi wash asli dipertahankan penuh hue dipertahankan (wash_sat_keep 1.00, campur parchment 0.00), kertas/desert netral hangat tipis, tekstur terrain dipertahankan + grain halus; B parchment olive tidak dipilih untuk region; label tinta/titik kota merah/garis sungai jenuh dilindungi",
    "legend": "tetap ada di region (B ringkas kontekstual lebar 272 persis inset tinggi 112 kanan atas di bawah inset world, ikon Territory tan parchment); penghapusan legend hanya world",
    "renderer": "mapstyle/region_parchment.py recolor_region_a(); geografi/label/titik kota dari map region asli, coloring A yang dipakai",
    "acuan_visual": "~/workspace/your_files/region2000-terkunci-final-20261222.png",

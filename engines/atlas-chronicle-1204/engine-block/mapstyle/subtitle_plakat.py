@@ -98,6 +98,14 @@ def draw_subtitle_plakat(frame, lines, font_path, scroll_top=None):
         y += line_h
 
     ov = ov.resize((w, h), Image.LANCZOS)
+    # Ekor bayangan blur tidak melukis di luar bbox+12px (bukti
+    # anti-bercak furniture 2026-12-23, sama frame_furniture).
+    _m = round(12 * scale)
+    _clip = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(_clip).rectangle(
+        [x0 / ss - _m, y0 / ss - _m, x1 / ss + _m, y1 / ss + _m], fill=255)
+    ov.putalpha(Image.composite(
+        ov.getchannel("A"), Image.new("L", (w, h), 0), _clip))
     base.alpha_composite(ov)
     bbox = (round(x0 / ss), round(y0 / ss), round(x1 / ss), round(y1 / ss))
     return base.convert(frame.mode if frame.mode in ("RGB", "RGBA") else "RGB"), bbox

@@ -162,6 +162,15 @@ def draw_subtitle_style_panel(img, rect, skala=1.0):
                         outline=LEGEND_BORDER["warna"] + (LEGEND_BORDER["garis_dalam_alpha"],),
                         width=max(1, round(skala * ss)))
     ov = ov.resize((W, H), Image.LANCZOS)
+    # Ekor bayangan blur tidak boleh melukis di luar rect+12px
+    # (bukti anti-bercak furniture 2026-12-23: diff dengan vs tanpa
+    # furniture = 0 di luar rect+12; ekor alpha sangat tipis).
+    _m = round(12 * skala)
+    _clip = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(_clip).rectangle(
+        [x0 - _m, y0 - _m, x1 + _m, y1 + _m], fill=255)
+    _a = ov.getchannel("A")
+    ov.putalpha(Image.composite(_a, Image.new("L", (W, H), 0), _clip))
     base = img.convert("RGBA")
     base.alpha_composite(ov)
     img.paste(base.convert(img.mode) if img.mode in ("RGB", "RGBA") else base.convert("RGB"), (0, 0))
@@ -385,6 +394,14 @@ def draw_divider_title_panel(img, rect, skala=1.0):
          x1 - 54 * skala, pusat_teks_y + hh / 2],
         radius=hh / 2, fill=(246, 236, 210, 95))
     halo = halo.filter(ImageFilter.GaussianBlur(9 * skala))
+    # Ekor halo blur tidak melukis di luar rect judul+12px (bukti
+    # anti-bercak furniture 2026-12-23: sisa 1 baris y183).
+    _m = round(12 * skala)
+    _clip = Image.new("L", img.size, 0)
+    ImageDraw.Draw(_clip).rectangle(
+        [x0 - _m, y0 - _m, x1 + _m, y1 + _m], fill=255)
+    halo.putalpha(Image.composite(
+        halo.getchannel("A"), Image.new("L", img.size, 0), _clip))
     base = img.convert("RGBA")
     base.alpha_composite(halo)
     aset = Image.open(os.path.join(

@@ -60,6 +60,79 @@ class DenyPostRender(unittest.TestCase):
         self.assertEqual(VG.deny_violations([], self.ENTRIES, 1203.5), [])
 
 
+class ZengidMosul1257(unittest.TestCase):
+    """Label ZENGID frame region 1257 salah entitas: Mosul 1234-1259 di
+    bawah Badr al-Din Lu'lu'. Snapshot Cliopatria 1250-1259 masih menamai
+    polygon-nya 'Zengid Dynasty'; koreksi lapisan repo = deny-list
+    not_after 1233 (engine + ep2) dan polity-override MOSUL 1251-1259."""
+
+    ENTRIES = DenyPostRender.ENTRIES
+    EP2_DENY = os.path.normpath(os.path.join(
+        ENG, '..', '..', 'atlas-chronicle-1258', 'engine-block', 'data',
+        'label-deny-list.json'))
+
+    def test_zengid_1257_ditolak(self):
+        # bentuk rendered_labels engine: name polity snapshot, text label
+        for yd in (1251.5, 1257.5, 1259.5):
+            v = VG.deny_violations(
+                [{'name': 'Zengid Dynasty', 'text': 'ZENGID DYNASTY'}],
+                self.ENTRIES, yd)
+            self.assertEqual(len(v), 1, (yd, v))
+
+    def test_zengid_sebelum_1234_tidak_terlarang(self):
+        for yd in (1214.5, 1233.5):
+            self.assertEqual(VG.deny_violations(
+                [{'name': 'Zengid Dynasty', 'text': 'ZENGID DYNASTY'}],
+                self.ENTRIES, yd), [], yd)
+        # batas persis: 1234 Mosul sudah di bawah Lu'lu'
+        self.assertEqual(len(VG.deny_violations(
+            [{'name': 'Zengid Dynasty', 'text': 'ZENGID DYNASTY'}],
+            self.ENTRIES, 1234.5)), 1)
+
+    def test_label_mosul_1257_lolos(self):
+        self.assertEqual(VG.deny_violations(
+            [{'name': 'Mosul', 'text': 'MOSUL'}], self.ENTRIES, 1257.5), [])
+
+    def test_deny_ep2_sama_batasnya(self):
+        entries = json.load(open(self.EP2_DENY, encoding='utf-8'))['entries']
+        zengid = [e for e in entries if e['match'] == 'Zengid Dynasty']
+        self.assertEqual(len(zengid), 1)
+        self.assertEqual(zengid[0]['not_after'], 1233)
+        self.assertEqual(zengid[0]['status'], 'terverifikasi')
+        self.assertEqual(len(VG.deny_violations(
+            [{'name': 'Zengid Dynasty', 'text': 'ZENGID'}],
+            entries, 1257.5)), 1)
+        self.assertEqual(VG.deny_violations(
+            [{'name': 'Zengid Dynasty', 'text': 'ZENGID'}],
+            entries, 1214.5), [])
+
+    def test_override_mosul_mengganti_wash_zengid_1251_1259(self):
+        over = json.load(open(os.path.join(ENG, 'data', 'polity-override.json'),
+                              encoding='utf-8'))
+        kosong = [o for o in over if o['name'] == 'Zengid Dynasty'
+                  and o['op'] == 'intersect'
+                  and o.get('geometry', {}).get('coordinates') == []]
+        self.assertEqual([(o['from'], o['to']) for o in kosong],
+                         [(1251, 1259)])
+        mosul = [o for o in over if o['name'] == 'Mosul']
+        self.assertEqual(len(mosul), 1)
+        self.assertEqual((mosul[0]['op'], mosul[0]['from'], mosul[0]['to']),
+                         ('replace', 1251, 1259))
+        geom = json.load(open(os.path.join(ENG, mosul[0]['file']),
+                              encoding='utf-8'))
+        ring = geom['coordinates'][0]
+        # geometri di dalam kotak label Zengid lama, memuat kota Mosul
+        # (43.13, 36.34 dari data/kota-kecil-region.json)
+        self.assertTrue(all(35.5 <= x <= 46.0 and 32.5 <= y <= 38.5
+                            for x, y in ring))
+        px, py, inside = 43.13, 36.34, False
+        for (x1, y1), (x2, y2) in zip(ring, ring[1:] + ring[:1]):
+            if (y1 > py) != (y2 > py) and \
+                    px < (x2 - x1) * (py - y1) / (y2 - y1) + x1:
+                inside = not inside
+        self.assertTrue(inside, 'polygon MOSUL tidak memuat kota Mosul')
+
+
 class LegendWords(unittest.TestCase):
     WORDS = ('debt', 'owed', 'marks', 'party shield')
 

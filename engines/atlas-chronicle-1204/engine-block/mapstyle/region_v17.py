@@ -339,7 +339,7 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
     lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     for pth, ln, f, tr in lab_paths: text_on_path(lay, pth, ln, f, (120, 95, 60, 220) if label_hierarki else (48, 36, 28, 255), track=tr)   # wilayah A renggang sepia ep2+
     if label_hierarki:   # shield di ATAS nama negara nomor 1 TERKUNCI (Skipper 2026-12-21 19:08 shield dipindah dari castle ke nama negara, 19:12 samping kiri/kanan diuji, 19:16 '1 aja' memilih di atas); shield castle dihapus di bawah
-        from label_hierarki import draw_shield_kecil as _dsk, SHIELD_NAIK_REGION as _shield_naik, skala_simbol as _skala_shield   # shield naik 8*S nomor 2 terkunci 19:27
+        from label_hierarki import draw_shield_kecil as _dsk, SHIELD_NAIK_REGION as _shield_naik, skala_simbol as _skala_shield, shield_negara as _shield_negara   # shield naik 8*S nomor 2 terkunci 19:27
         _d = ImageDraw.Draw(lay)
         for _gid in dict.fromkeys(lab_gid):
             if _gid not in lab_geom: continue
@@ -347,9 +347,19 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
             _tok = set(_gid.replace('|', ' ').upper().split())
             _cand = [w for w in wash if _tok and (_tok <= set(w['name'].upper().replace('-', ' ').split()) or set(w['name'].upper().replace('-', ' ').split()) <= _tok)]
             _col = min(_cand, key=lambda w: w['geom'].area)['color'] if _cand else (120, 95, 60)
+            # shield POLOS registry SHIELD_NEGARA (Skipper 2026-12-22
+            # 21:52): Abbasid hitam, Mongol putih; tak terdaftar =
+            # polos warna wash. Registry sebelumnya belum terpasang
+            # ke renderer ini (shield ikut warna wash) — dipasang
+            # 2026-12-23 render base kita Baghdad.
+            _field, _charge = _col, None
+            for _t in sorted(_tok):
+                _f2, _c2 = _shield_negara(_t, _col)
+                if _f2 != tuple(_col[:3]) or _c2:
+                    _field, _charge = _f2, _c2; break
             _shx = _skala_shield(level, 'shield_negara'); _w, _h = 26 * _sk * S * _shx, 32 * _sk * S * _shx   # 2x shield castle lama, terbaca di atas label (sheet shield-negara/samping)
             _atas = _y - (_baris - 1) / 2 * _sz * S * 1.15
-            _dsk(_d, _x, _atas - _bow - _sz * S * 1.05 - _h / 2 - 3 * S - _shield_naik * S, _w, _h, _col)   # shield dari titik tertinggi busur label: jarak konstan label pendek/panjang (Skipper 20:09-20:11); naik 8xS nomor 2 tetap
+            _dsk(_d, _x, _atas - _bow - _sz * S * 1.05 - _h / 2 - 3 * S - _shield_naik * S, _w, _h, _field, charge=_charge)   # shield dari titik tertinggi busur label: jarak konstan label pendek/panjang (Skipper 20:09-20:11); naik 8xS nomor 2 tetap
     _extra_boxes = []
     if label_hierarki:
         from label_hierarki import draw_label_laut, draw_label_sungai, skala_font as _sf, SEA_REGION_JELAS as _sea_jelas

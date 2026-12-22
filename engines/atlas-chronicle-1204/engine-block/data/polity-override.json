@@ -3317,5 +3317,24 @@
   "from": 1204.3,
   "to": 1300,
   "_nota": "Potong klaim Krimea/Perateia (bounds Cliopatria lat s.d. 44.78) dari wash Trebizond; pesisir selatan Laut Hitam s.d. Sinop dipertahankan (Sinop baru direbut Rum dari Trebizond 1214), jadi wash pesisir panjang 1204-1213 historis, bukan dikecilkan ke kota saja."
+ },
+ {
+  "name": "Zengid Dynasty",
+  "op": "intersect",
+  "geometry": {
+   "type": "Polygon",
+   "coordinates": []
+  },
+  "from": 1251,
+  "to": 1259,
+  "_nota": "Mosul 1234-1259 di bawah Badr al-Din Lu'lu', bukan Zengid (fakta terkunci repo). Snapshot Cliopatria 1250-1259 masih menamai polygon Mosul/Jazira 'Zengid Dynasty' (label ZENGID frame region 1257 salah entitas): wash Zengid dibuang 1251-1259 lewat intersect geometri kosong (pola Sind-Habbari/Lohara) dan diganti polity Mosul di entri berikut. Label ZENGID sesudah 1233 juga ditolak label-deny-list."
+ },
+ {
+  "name": "Mosul",
+  "op": "replace",
+  "file": "data/override-geom/mosul-1250.json",
+  "from": 1251,
+  "to": 1259,
+  "_nota": "Pengganti label ZENGID salah entitas 1251-1259: label polity MOSUL (pola label wilayah FRANCE/SICILY/JERUSALEM, bukan nama penguasa LU'LU'; registry shield label_hierarki 'mosul' polos warna wash, emblem tidak terverifikasi jangan dikarang). Geometri = polygon utama snapshot Cliopatria 'Zengid Dynasty' 1250-1259 di dalam kotak label 35.5-46/32.5-38.5 (polygon lepas 50.4E/25.9N dibuang), diekstrak apa adanya ke override-geom/mosul-1250.json; batas schematic snapshot, bukan survei batas kekuasaan Lu'lu'. Hanya 1251-1259: geometri snapshot ini tidak dipakai untuk 1234-1250."
  }
 ]

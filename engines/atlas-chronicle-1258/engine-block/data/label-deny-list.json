@@ -1,0 +1,18 @@
+{
+ "_catatan": "Daftar label anakronis episode 2 (1251-1264), dibuat baru untuk ep2 (bukan salinan deny-list ep1 1198-1215). Preflight ep2 membaca folder data ini; entri status 'terverifikasi' ditegakkan gate label_periode (teks shot) dan label_deny. Label polity produksi juga ditegakkan engine dari data/label-deny-list.json engine-block 1204 (jalur hardcoded block_engine) + polity-override di sana.",
+ "entries": [
+  {
+   "kind": "polity",
+   "label_box": [
+    35.5,
+    32.5,
+    46.0,
+    38.5
+   ],
+   "match": "Zengid Dynasty",
+   "not_after": 1233,
+   "note": "Mosul 1234-1259 di bawah Badr al-Din Lu'lu', bukan Zengid (fakta terkunci repo; label ZENGID frame region 1257 salah entitas). Snapshot Cliopatria 1250-1259 masih menamai polygon Mosul/Jazira 'Zengid Dynasty': label itu ditolak untuk 1251-1259, penggantinya label MOSUL dari polity-override engine (shield polos warna wash). Zengid sebelum 1234 (Mosul/Aleppo era Zengid) tidak terlarang oleh entri ini.",
+   "status": "terverifikasi"
+  }
+ ]
+}

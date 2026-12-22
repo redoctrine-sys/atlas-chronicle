@@ -73,6 +73,7 @@
   {
    "match": "Zengid Dynasty",
    "kind": "polity",
+   "not_after": 1233,
    "label_box": [
     35.5,
     32.5,
@@ -80,7 +81,7 @@
     38.5
    ],
    "status": "terverifikasi",
-   "note": "Label ZENGID muncul di Armenia/Azerbaijan (pemilik salah). Zengid = Mosul/Aleppo/Jazira; label dibatasi ke kotak lon 35.5-46, lat 32.5-38.5; wash tidak diubah. Mekanisme Code; Muse tolong konfirmasi batas kotak dan nama polity di Cliopatria."
+   "note": "Label ZENGID muncul di Armenia/Azerbaijan (pemilik salah); label dibatasi ke kotak lon 35.5-46, lat 32.5-38.5. Mosul 1234-1259 di bawah Badr al-Din Lu'lu', bukan Zengid (fakta terkunci repo; label ZENGID frame region 1257 salah entitas): label polity ini ditolak sesudah 1233, jadi 1251-1259 tidak dilabeli ZENGID. Pengganti 1251-1259 = label MOSUL dari polity-override (geometri polygon snapshot Cliopatria 1250-1259 yang salah nama Zengid Dynasty, shield polos warna wash). Cabang Zengid Sinjar yang bertahan sesudah 1234 tidak dilabeli dari polygon snapshot ini. Snapshot eksternal Cliopatria masih memuat nama Zengid Dynasty 1250-1259; koreksi hanya lapisan deny/override repo."
   },
   {
    "match": "Khwarezmid Dynasty",

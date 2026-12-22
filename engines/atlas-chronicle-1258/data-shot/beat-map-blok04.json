@@ -1,0 +1,681 @@
+{
+ "_status": "Beat map DIAGNOSIS pra-VO: durasi estimasi dari kata/rate, BUKAN pengukuran klip/VO, BUKAN gerbang, BUKAN aturan Skipper. Ambang [T] usulan alat belum terkalibrasi.",
+ "blok": "Blok 4 — Baghdad I: kepung, menyerah, jarah (1258)",
+ "metode": {
+  "rate_vo_kata_per_dtk": 2.2,
+  "rate_sumber": "produksi-vo §12: Helio EN speed 92, target 2,20 kata/dtk basis laju_naskah, pita +-5%",
+  "info_baru": "act/pin/shield pertama dinyatakan di blok ini + tahun/angka pertama di teks VO (lintas blok hanya bila pemanggil meneruskan terlihat_sebelumnya)",
+  "label_dinyatakan": "jumlah act+pin+shield terdeklarasi di data-shot (bukan label yang benar-benar tergambar renderer)",
+  "subtitle": "estimasi bungkus maks 2x42 karakter",
+  "ambang_T": {
+   "info_baru_per_menit_padat": 36.0,
+   "info_baru_min_shot_pendek": 3,
+   "shot_pendek_dtk": 4.0,
+   "label_dinyatakan_padat": 5,
+   "label_padat_durasi_maks_dtk": 6.0,
+   "subtitle_karakter_per_dtk_padat": 20.0,
+   "shot_sangat_pendek_dtk": 2.5
+  }
+ },
+ "ringkasan": {
+  "jumlah_shot": 17,
+  "total_kata_vo": 314,
+  "total_durasi_vo_estimasi_dtk": 142.73,
+  "total_jeda_napas_dtk": 3.0,
+  "total_durasi_blok_estimasi_dtk": 145.73,
+  "total_info_baru": 15,
+  "total_cue_direncanakan": 0,
+  "shot_terpadat": {
+   "kode": "B4-01",
+   "info_baru_per_menit": 20.8,
+   "info_baru": [
+    "Abbasid Caliphate",
+    "Baghdad",
+    "tahun 1257"
+   ]
+  },
+  "jumlah_peringatan_shot": 0,
+  "jumlah_peringatan_blok": 2
+ },
+ "peringatan_blok": [
+  "config audio: bgm kosong - belum ada bed/span BGM terencana (audio masih kertas)",
+  "config audio: sfx.block_rules kosong dan tidak ada cue terdeklarasi di data-shot - belum ada cue SFX terencana"
+ ],
+ "shots": [
+  {
+   "kode": "B4-01",
+   "mode": "region",
+   "offset_estimasi_dtk": 0.0,
+   "kata_vo": 19,
+   "durasi_vo_estimasi_dtk": 8.64,
+   "durasi_vo_rentang_dtk": [
+    8.23,
+    9.09
+   ],
+   "jeda_napas_dtk": null,
+   "durasi_shot_estimasi_dtk": 8.64,
+   "info_baru": [
+    "Abbasid Caliphate",
+    "Baghdad",
+    "tahun 1257"
+   ],
+   "info_baru_per_menit": 20.8,
+   "label_dinyatakan": {
+    "act": [
+     "Abbasid Caliphate"
+    ],
+    "pin": [
+     "Baghdad"
+    ],
+    "shield": [
+     "Abbasid Caliphate"
+    ],
+    "jumlah": 3,
+    "per_menit": 20.8
+   },
+   "panel_kata_kunci": "Baghdad",
+   "subtitle": {
+    "cue_estimasi": 2,
+    "baris_estimasi": 3,
+    "karakter": 112,
+    "karakter_per_dtk": 13.0,
+    "kata_terpanjang_karakter": 13
+   },
+   "cue_direncanakan": [],
+   "peringatan": []
+  },
+  {
+   "kode": "B4-02",
+   "mode": "region",
+   "offset_estimasi_dtk": 8.64,
+   "kata_vo": 22,
+   "durasi_vo_estimasi_dtk": 10.0,
+   "durasi_vo_rentang_dtk": [
+    9.52,
+    10.53
+   ],
+   "jeda_napas_dtk": null,
+   "durasi_shot_estimasi_dtk": 10.0,
+   "info_baru": [],
+   "info_baru_per_menit": 0.0,
+   "label_dinyatakan": {
+    "act": [
+     "Abbasid Caliphate"
+    ],
+    "pin": [
+     "Baghdad"
+    ],
+    "shield": [],
+    "jumlah": 2,
+    "per_menit": 12.0
+   },
+   "panel_kata_kunci": "religious",
+   "subtitle": {
+    "cue_estimasi": 2,
+    "baris_estimasi": 4,
+    "karakter": 130,
+    "karakter_per_dtk": 13.0,
+    "kata_terpanjang_karakter": 10
+   },
+   "cue_direncanakan": [],
+   "peringatan": []
+  },
+  {
+   "kode": "B4-03",
+   "mode": "tactical",
+   "offset_estimasi_dtk": 18.64,
+   "kata_vo": 18,
+   "durasi_vo_estimasi_dtk": 8.18,
+   "durasi_vo_rentang_dtk": [
+    7.79,
+    8.61
+   ],
+   "jeda_napas_dtk": null,
+   "durasi_shot_estimasi_dtk": 8.18,
+   "info_baru": [
+    "Mongol Empire",
+    "Hulagu's army"
+   ],
+   "info_baru_per_menit": 14.7,
+   "label_dinyatakan": {
+    "act": [
+     "Mongol Empire",
+     "Abbasid Caliphate"
+    ],
+    "pin": [
+     "Baghdad",
+     "Hulagu's army"
+    ],
+    "shield": [],
+    "jumlah": 4,
+    "per_menit": 29.3
+   },
+   "panel_kata_kunci": "submission",
+   "subtitle": {
+    "cue_estimasi": 2,
+    "baris_estimasi": 3,
+    "karakter": 107,
+    "karakter_per_dtk": 13.1,
+    "kata_terpanjang_karakter": 10
+   },
+   "cue_direncanakan": [],
+   "peringatan": []
+  },
+  {
+   "kode": "B4-04",
+   "mode": "tactical",
+   "offset_estimasi_dtk": 26.82,
+   "kata_vo": 10,
+   "durasi_vo_estimasi_dtk": 4.55,
+   "durasi_vo_rentang_dtk": [
+    4.33,
+    4.78
+   ],
+   "jeda_napas_dtk": null,
+   "durasi_shot_estimasi_dtk": 4.55,
+   "info_baru": [],
+   "info_baru_per_menit": 0.0,
+   "label_dinyatakan": {
+    "act": [
+     "Abbasid Caliphate"
+    ],
+    "pin": [
+     "Baghdad"
+    ],
+    "shield": [],
+    "jumlah": 2,
+    "per_menit": 26.4
+   },
+   "panel_kata_kunci": "refused",
+   "subtitle": {
+    "cue_estimasi": 1,
+    "baris_estimasi": 2,
+    "karakter": 71,
+    "karakter_per_dtk": 15.6,
+    "kata_terpanjang_karakter": 12
+   },
+   "cue_direncanakan": [],
+   "peringatan": []
+  },
+  {
+   "kode": "B4-05",
+   "mode": "war",
+   "offset_estimasi_dtk": 31.36,
+   "kata_vo": 14,
+   "durasi_vo_estimasi_dtk": 6.36,
+   "durasi_vo_rentang_dtk": [
+    6.06,
+    6.7
+   ],
+   "jeda_napas_dtk": null,
+   "durasi_shot_estimasi_dtk": 6.36,
+   "info_baru": [
+    "Tigris R.",
+    "tahun 1258"
+   ],
+   "info_baru_per_menit": 18.9,
+   "label_dinyatakan": {
+    "act": [
+     "Mongol Empire",
+     "Abbasid Caliphate"
+    ],
+    "pin": [
+     "Baghdad",
+     "Tigris R."
+    ],
+    "shield": [],
+    "jumlah": 4,
+    "per_menit": 37.7
+   },
+   "panel_kata_kunci": "surrounded",
+   "subtitle": {
+    "cue_estimasi": 2,
+    "baris_estimasi": 3,
+    "karakter": 82,
+    "karakter_per_dtk": 12.9,
+    "kata_terpanjang_karakter": 10
+   },
+   "cue_direncanakan": [],
+   "peringatan": []
+  },
+  {
+   "kode": "B4-06",
+   "mode": "war",
+   "offset_estimasi_dtk": 37.73,
+   "kata_vo": 21,
+   "durasi_vo_estimasi_dtk": 9.55,
+   "durasi_vo_rentang_dtk": [
+    9.09,
+    10.05
+   ],
+   "jeda_napas_dtk": null,
+   "durasi_shot_estimasi_dtk": 9.55,
+   "info_baru": [
+    "Armenian Kingdom of Cilicia",
+    "Georgian contingent",
+    "Armenian contingent"
+   ],
+   "info_baru_per_menit": 18.9,
+   "label_dinyatakan": {
+    "act": [
+     "Mongol Empire",
+     "Armenian Kingdom of Cilicia"
+    ],
+    "pin": [
+     "Baghdad",
+     "Georgian contingent",
+     "Armenian contingent"
+    ],
+    "shield": [],
+    "jumlah": 5,
+    "per_menit": 31.4
+   },
+   "panel_kata_kunci": "Georgian",
+   "subtitle": {
+    "cue_estimasi": 2,
+    "baris_estimasi": 4,
+    "karakter": 142,
+    "karakter_per_dtk": 14.9,
+    "kata_terpanjang_karakter": 11
+   },
+   "cue_direncanakan": [],
+   "peringatan": []
+  },
+  {
+   "kode": "B4-07",
+   "mode": "tactical",
+   "offset_estimasi_dtk": 47.27,
+   "kata_vo": 18,
+   "durasi_vo_estimasi_dtk": 8.18,
+   "durasi_vo_rentang_dtk": [
+    7.79,
+    8.61
+   ],
+   "jeda_napas_dtk": null,
+   "durasi_shot_estimasi_dtk": 8.18,
+   "info_baru": [
+    "Tbilisi",
+    "Ani"
+   ],
+   "info_baru_per_menit": 14.7,
+   "label_dinyatakan": {
+    "act": [
+     "Mongol Empire",
+     "Armenian Kingdom of Cilicia"
+    ],
+    "pin": [
+     "Tbilisi",
+     "Ani",
+     "Baghdad"
+    ],
+    "shield": [],
+    "jumlah": 5,
+    "per_menit": 36.7
+   },
+   "panel_kata_kunci": "submitted",
+   "subtitle": {
+    "cue_estimasi": 2,
+    "baris_estimasi": 3,
+    "karakter": 120,
+    "karakter_per_dtk": 14.7,
+    "kata_terpanjang_karakter": 10
+   },
+   "cue_direncanakan": [],
+   "peringatan": []
+  },
+  {
+   "kode": "B4-08",
+   "mode": "still",
+   "offset_estimasi_dtk": 55.45,
+   "kata_vo": 21,
+   "durasi_vo_estimasi_dtk": 9.55,
+   "durasi_vo_rentang_dtk": [
+    9.09,
+    10.05
+   ],
+   "jeda_napas_dtk": null,
+   "durasi_shot_estimasi_dtk": 9.55,
+   "info_baru": [],
+   "info_baru_per_menit": 0.0,
+   "label_dinyatakan": {
+    "act": [
+     "Abbasid Caliphate"
+    ],
+    "pin": [],
+    "shield": [],
+    "jumlah": 1,
+    "per_menit": 6.3
+   },
+   "panel_kata_kunci": "merchants",
+   "subtitle": {
+    "cue_estimasi": 2,
+    "baris_estimasi": 4,
+    "karakter": 133,
+    "karakter_per_dtk": 13.9,
+    "kata_terpanjang_karakter": 10
+   },
+   "cue_direncanakan": [],
+   "peringatan": []
+  },
+  {
+   "kode": "B4-09",
+   "mode": "micro",
+   "offset_estimasi_dtk": 65.0,
+   "kata_vo": 27,
+   "durasi_vo_estimasi_dtk": 12.27,
+   "durasi_vo_rentang_dtk": [
+    11.69,
+    12.92
+   ],
+   "jeda_napas_dtk": null,
+   "durasi_shot_estimasi_dtk": 12.27,
+   "info_baru": [
+    "canal dikes / field army camp"
+   ],
+   "info_baru_per_menit": 4.9,
+   "label_dinyatakan": {
+    "act": [
+     "Mongol Empire",
+     "Abbasid Caliphate"
+    ],
+    "pin": [
+     "Baghdad",
+     "canal dikes / field army camp"
+    ],
+    "shield": [],
+    "jumlah": 4,
+    "per_menit": 19.6
+   },
+   "panel_kata_kunci": "flooded",
+   "subtitle": {
+    "cue_estimasi": 2,
+    "baris_estimasi": 4,
+    "karakter": 152,
+    "karakter_per_dtk": 12.4,
+    "kata_terpanjang_karakter": 8
+   },
+   "cue_direncanakan": [],
+   "peringatan": []
+  },
+  {
+   "kode": "B4-10",
+   "mode": "micro->war",
+   "offset_estimasi_dtk": 77.27,
+   "kata_vo": 15,
+   "durasi_vo_estimasi_dtk": 6.82,
+   "durasi_vo_rentang_dtk": [
+    6.49,
+    7.18
+   ],
+   "jeda_napas_dtk": null,
+   "durasi_shot_estimasi_dtk": 6.82,
+   "info_baru": [],
+   "info_baru_per_menit": 0.0,
+   "label_dinyatakan": {
+    "act": [
+     "Mongol Empire",
+     "Abbasid Caliphate"
+    ],
+    "pin": [
+     "Baghdad"
+    ],
+    "shield": [],
+    "jumlah": 3,
+    "per_menit": 26.4
+   },
+   "panel_kata_kunci": "surrendered",
+   "subtitle": {
+    "cue_estimasi": 1,
+    "baris_estimasi": 2,
+    "karakter": 83,
+    "karakter_per_dtk": 12.2,
+    "kata_terpanjang_karakter": 12
+   },
+   "cue_direncanakan": [],
+   "peringatan": []
+  },
+  {
+   "kode": "B4-11",
+   "mode": "war",
+   "offset_estimasi_dtk": 84.09,
+   "kata_vo": 17,
+   "durasi_vo_estimasi_dtk": 7.73,
+   "durasi_vo_rentang_dtk": [
+    7.36,
+    8.13
+   ],
+   "jeda_napas_dtk": null,
+   "durasi_shot_estimasi_dtk": 7.73,
+   "info_baru": [],
+   "info_baru_per_menit": 0.0,
+   "label_dinyatakan": {
+    "act": [
+     "Mongol Empire"
+    ],
+    "pin": [
+     "Baghdad"
+    ],
+    "shield": [],
+    "jumlah": 2,
+    "per_menit": 15.5
+   },
+   "panel_kata_kunci": "looting",
+   "subtitle": {
+    "cue_estimasi": 2,
+    "baris_estimasi": 3,
+    "karakter": 92,
+    "karakter_per_dtk": 11.9,
+    "kata_terpanjang_karakter": 9
+   },
+   "cue_direncanakan": [],
+   "peringatan": []
+  },
+  {
+   "kode": "B4-12",
+   "mode": "region",
+   "offset_estimasi_dtk": 91.82,
+   "kata_vo": 19,
+   "durasi_vo_estimasi_dtk": 8.64,
+   "durasi_vo_rentang_dtk": [
+    8.23,
+    9.09
+   ],
+   "jeda_napas_dtk": null,
+   "durasi_shot_estimasi_dtk": 8.64,
+   "info_baru": [
+    "angka 200,000",
+    "angka 800,000"
+   ],
+   "info_baru_per_menit": 13.9,
+   "label_dinyatakan": {
+    "act": [
+     "Abbasid Caliphate"
+    ],
+    "pin": [
+     "Baghdad"
+    ],
+    "shield": [],
+    "jumlah": 2,
+    "per_menit": 13.9
+   },
+   "panel_kata_kunci": "200,000",
+   "subtitle": {
+    "cue_estimasi": 2,
+    "baris_estimasi": 4,
+    "karakter": 119,
+    "karakter_per_dtk": 13.8,
+    "kata_terpanjang_karakter": 17
+   },
+   "cue_direncanakan": [],
+   "peringatan": []
+  },
+  {
+   "kode": "B4-13",
+   "mode": "region",
+   "offset_estimasi_dtk": 100.45,
+   "kata_vo": 27,
+   "durasi_vo_estimasi_dtk": 12.27,
+   "durasi_vo_rentang_dtk": [
+    11.69,
+    12.92
+   ],
+   "jeda_napas_dtk": null,
+   "durasi_shot_estimasi_dtk": 12.27,
+   "info_baru": [],
+   "info_baru_per_menit": 0.0,
+   "label_dinyatakan": {
+    "act": [
+     "Abbasid Caliphate"
+    ],
+    "pin": [
+     "Baghdad"
+    ],
+    "shield": [],
+    "jumlah": 2,
+    "per_menit": 9.8
+   },
+   "panel_kata_kunci": "emptied",
+   "subtitle": {
+    "cue_estimasi": 2,
+    "baris_estimasi": 4,
+    "karakter": 150,
+    "karakter_per_dtk": 12.2,
+    "kata_terpanjang_karakter": 10
+   },
+   "cue_direncanakan": [],
+   "peringatan": []
+  },
+  {
+   "kode": "B4-14",
+   "mode": "still",
+   "offset_estimasi_dtk": 112.73,
+   "kata_vo": 16,
+   "durasi_vo_estimasi_dtk": 7.27,
+   "durasi_vo_rentang_dtk": [
+    6.93,
+    7.66
+   ],
+   "jeda_napas_dtk": null,
+   "durasi_shot_estimasi_dtk": 7.27,
+   "info_baru": [],
+   "info_baru_per_menit": 0.0,
+   "label_dinyatakan": {
+    "act": [
+     "Abbasid Caliphate"
+    ],
+    "pin": [],
+    "shield": [],
+    "jumlah": 1,
+    "per_menit": 8.2
+   },
+   "panel_kata_kunci": "executed",
+   "subtitle": {
+    "cue_estimasi": 2,
+    "baris_estimasi": 3,
+    "karakter": 93,
+    "karakter_per_dtk": 12.8,
+    "kata_terpanjang_karakter": 12
+   },
+   "cue_direncanakan": [],
+   "peringatan": []
+  },
+  {
+   "kode": "B4-15",
+   "mode": "region",
+   "offset_estimasi_dtk": 120.0,
+   "kata_vo": 16,
+   "durasi_vo_estimasi_dtk": 7.27,
+   "durasi_vo_rentang_dtk": [
+    6.93,
+    7.66
+   ],
+   "jeda_napas_dtk": null,
+   "durasi_shot_estimasi_dtk": 7.27,
+   "info_baru": [],
+   "info_baru_per_menit": 0.0,
+   "label_dinyatakan": {
+    "act": [],
+    "pin": [
+     "Baghdad"
+    ],
+    "shield": [],
+    "jumlah": 1,
+    "per_menit": 8.2
+   },
+   "panel_kata_kunci": "successor",
+   "subtitle": {
+    "cue_estimasi": 2,
+    "baris_estimasi": 3,
+    "karakter": 90,
+    "karakter_per_dtk": 12.4,
+    "kata_terpanjang_karakter": 9
+   },
+   "cue_direncanakan": [],
+   "peringatan": []
+  },
+  {
+   "kode": "B4-17",
+   "mode": "still",
+   "offset_estimasi_dtk": 127.27,
+   "kata_vo": 23,
+   "durasi_vo_estimasi_dtk": 10.45,
+   "durasi_vo_rentang_dtk": [
+    9.96,
+    11.0
+   ],
+   "jeda_napas_dtk": null,
+   "durasi_shot_estimasi_dtk": 10.45,
+   "info_baru": [],
+   "info_baru_per_menit": 0.0,
+   "label_dinyatakan": {
+    "act": [],
+    "pin": [],
+    "shield": [],
+    "jumlah": 0,
+    "per_menit": 0.0
+   },
+   "panel_kata_kunci": "survivors",
+   "subtitle": {
+    "cue_estimasi": 2,
+    "baris_estimasi": 4,
+    "karakter": 149,
+    "karakter_per_dtk": 14.3,
+    "kata_terpanjang_karakter": 10
+   },
+   "cue_direncanakan": [],
+   "peringatan": []
+  },
+  {
+   "kode": "JN4",
+   "mode": "selingan",
+   "offset_estimasi_dtk": 137.73,
+   "kata_vo": 11,
+   "durasi_vo_estimasi_dtk": 5.0,
+   "durasi_vo_rentang_dtk": [
+    4.76,
+    5.26
+   ],
+   "jeda_napas_dtk": 3,
+   "durasi_shot_estimasi_dtk": 8.0,
+   "info_baru": [],
+   "info_baru_per_menit": 0.0,
+   "label_dinyatakan": {
+    "act": [],
+    "pin": [],
+    "shield": [],
+    "jumlah": 0,
+    "per_menit": 0.0
+   },
+   "panel_kata_kunci": null,
+   "subtitle": {
+    "cue_estimasi": 1,
+    "baris_estimasi": 2,
+    "karakter": 70,
+    "karakter_per_dtk": 14.0,
+    "kata_terpanjang_karakter": 12
+   },
+   "cue_direncanakan": [],
+   "peringatan": []
+  }
+ ]
+}

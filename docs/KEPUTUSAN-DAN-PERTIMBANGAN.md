@@ -1542,3 +1542,24 @@ Skipper: "Micro denah castle", meneruskan kandidat 20:38 "20km. Tapi castle jang
 ### Empat perbaikan Opus (Skipper 2026-12-23 00:01, konsul Opus)
 
 Skipper: world laut tidak kebiruan tapi berwarna+grading seperti micro; cara fill sea region/tactical salah; warna berbeda dekat box subtitle/legend salah masking lagi; border judul atas ditinggikan karena seperti di-scale ke bawah. Konsul Opus (brief+jawaban `produksi-1258/loop-micro-war/brief-opus-empat-perbaikan-20261223.md` + `opus-empat-perbaikan-20261223.md`): (1) World sea grading micro — inti sungai micro terukur Kowalski (212,195,163), pigmen wash world (201,185,157) opacity 0,75, `sea_wash_cfg(level='world')`, level kebiruan hanya region+tactical, inset WORLD ikut parent world asli. (2) Sea region/tactical jalur Sonnet benar: masking selection ~land land-mask asli di `render_base` sebelum pantai/tekstur/label/furniture; fill paksa frame jadi/polygon kira-kira/heuristik warna dilarang. (3) Bercak dekat subtitle/legend = tambalan clone + `harmoniskan_patch` di frame final (selection warna mengenai plakat krem); produksi wajib render dari base/data, builder tidak boleh membuka PNG frame contoh, tidak ada patch/harmonisasi sesudah furniture; bukti diff dengan/tanpa furniture = 0 di luar rect furniture+12px. Frame contoh rantai lama yang bercaknya terbakar tidak diklaim bersih — dibersihkan hanya dengan render ulang dari data (integrasi render produksi masih terbuka). (4) Judul atas ditinggikan: ornamen 43->58px aspek aset 1200x137 dijaga (resize non-uniform lama penyebab gepeng), rect tinggi 92->108 y62-170, pusat teks dy79, garis dy102,4, font31/padding81/skala horizontal 0,90/y62 tetap, keep-out label y62-182. Config 24 blok + episode yaml, gate `sea_region` menolak world kebiruan lama, gate `judul_atas_region` menolak model/tinggi gepeng lama.
+
+
+## Perbaikan repo sesudah review skill editor — 2026-12-23
+
+Skipper: "Oke perbaiki repo punya kita" sesudah review atlas dengan skill
+editor (±7,5/10 dokumen+frame). Polish sebelum assembly adalah pilihan
+produksi Skipper (assembly langsung membuat proses lama; kunci visual di
+depan supaya produksi cepat), bukan kesalahan urutan.
+
+- Gate QC piksel `mapstyle/pixel_qc.py`: frame hasil render diperiksa
+  pikselnya (diff furniture, tabrakan label, sisa ring, patch keputihan,
+  sudut putih, shield polos berpattern), bukan hanya deklarasi config.
+- ZENGID/Mosul 1257 dikoreksi data: deny `not_after` 1233 + override
+  MOSUL 1251-1259; snapshot eksternal tetap bernama lama, koreksi lapisan
+  repo saja.
+- `skills/map-timeline/ATURAN-AKTIF.md` indeks aturan aktif anti-basi.
+- Beat map Blok 4 terukur (314 kata, estimasi 145,73 dtk, cue 0 = audio
+  masih kertas) sebagai diagnosis pra-VO, bukan gerbang/aturan; editing
+  taste tetap [usulan uji, BUKAN aturan].
+- Belum beres: integrasi render produksi base/data kita dan klip Blok 4
+  bersuara untuk vonis Skipper.

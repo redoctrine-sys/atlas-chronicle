@@ -12,6 +12,9 @@ Jalankan: python tools/test_gate_ep2.py
 import json, os, shutil, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+# Tes memakai path relatif engine-block (mapstyle/fonts/...); kunci cwd ke
+# engine-block supaya tes jalan dari direktori mana pun, bukan hanya dari sana.
+os.chdir(os.path.dirname(HERE))
 
 
 def shot(kode, **kw):

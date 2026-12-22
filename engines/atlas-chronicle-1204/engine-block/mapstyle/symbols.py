@@ -25,11 +25,14 @@ def draw_block(d, cx, cy, length, thick, ang, fill, edge, cols, rows, S, rank=No
 # Power/logo negara tidak diganti glyph ini. Tanpa style.pasukan jalur ep1 persis.
 BANNER_GOLD = (201, 162, 39); BANNER_PAPER = (246, 239, 222)
 
-def draw_banner(d, x, y, col, w, h, alpha=255):
+def draw_banner(d, x, y, col, w, h, alpha=255, charge='cross'):
     """Banner varian 3: tiang, palang atas, finial emas, kain vertikal warna
     faksi takik ekor burung, shield kecil kertas berlis emas di kain.
     (x, y) = alas tiang; w/h px kanvas gambar (acuan uji w=38 h=104 skala 2x).
-    Mengembalikan kotak (x0, y0, x1, y1) yang ditempati banner."""
+    Mengembalikan kotak (x0, y0, x1, y1) yang ditempati banner.
+    charge='cross' hanya kekuasaan Kristen terverifikasi (default lama
+    ep1/war); charge=None = shield kain POLOS (aturan shield negara
+    Skipper 2026-12-22 21:52, mis. banner Mongols tactical Baghdad)."""
     col = tuple(col[:3]); sx, sy = w / 38.0, h / 104.0
     a = lambda v: int(v * alpha / 255)
     d.ellipse([x - w * 0.45, y - 3 * sy, x + w * 1.15, y + 5 * sy], fill=(60, 45, 30, a(70)))
@@ -47,9 +50,10 @@ def draw_banner(d, x, y, col, w, h, alpha=255):
     shield = [(cx - sw / 2, cy - shh / 2), (cx + sw / 2, cy - shh / 2),
               (cx + sw / 2, cy + shh * 0.12), (cx, cy + shh / 2), (cx - sw / 2, cy + shh * 0.12)]
     d.polygon(shield, fill=BANNER_PAPER + (alpha,), outline=BANNER_GOLD + (alpha,))
-    d.line([cx, cy - shh / 2 + 4 * sy, cx, cy + shh / 2 - 6 * sy], fill=col + (alpha,), width=max(1, round(4 * sx)))
-    d.line([cx - sw / 2 + 4 * sx, cy - shh * 0.12, cx + sw / 2 - 4 * sx, cy - shh * 0.12],
-           fill=col + (alpha,), width=max(1, round(4 * sx)))
+    if charge == 'cross':
+        d.line([cx, cy - shh / 2 + 4 * sy, cx, cy + shh / 2 - 6 * sy], fill=col + (alpha,), width=max(1, round(4 * sx)))
+        d.line([cx - sw / 2 + 4 * sx, cy - shh * 0.12, cx + sw / 2 - 4 * sx, cy - shh * 0.12],
+               fill=col + (alpha,), width=max(1, round(4 * sx)))
     d.line([x, y, x, top], fill=(52, 40, 28, alpha), width=max(1, round(5 * sx)))   # tiang
     d.line([x - 7 * sx, top + 5 * sy, x + 3 * sx + w + 5 * sx, top + 5 * sy],
            fill=(52, 40, 28, alpha), width=max(1, round(4 * sx)))                  # palang atas

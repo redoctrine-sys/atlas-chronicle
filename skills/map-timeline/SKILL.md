@@ -3,6 +3,14 @@ name: map-timeline
 description: 'Produce a narrated world-map timeline documentary episode end to end — the condition of the whole world in one slice of the timeline (CK3/EU4-like: many rulers moving at once, some connected, some not; the title event is only a time marker, all windows equal) — from per-country event inventory and date verification through script, shot list, Helio VO, code-rendered map frames, assembly, and QC. Use when asked to make or continue a map-timeline episode in this format (Atlas Chronicle).'
 ---
 
+> **BACA DULU: [`ATURAN-AKTIF.md`](ATURAN-AKTIF.md)** — indeks ringkas
+> aturan aktif episode 2+ per topik + daftar eksplisit hal yang sudah
+> digantikan/dibatalkan. Badan berkas ini memuat lapisan riwayat yang
+> sebagian sudah digantikan seksi lebih baru; bila konflik,
+> `ATURAN-AKTIF.md` + config episode + gate menang atas lapisan
+> riwayat di sini, dan kunci/vonis Skipper menang atas semuanya.
+> Jangan menghidupkan aturan basi dari seksi lama tanpa cek indeks itu.
+
 # Atlas Chronicle — map-timeline (skill inti)
 
 > Rumah kanonik: repo atlas-chronicle `skills/map-timeline`. Keputusan & pertimbangan: `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md`; serah terima: `docs/CHECKLIST-SERAH-TERIMA.md`.

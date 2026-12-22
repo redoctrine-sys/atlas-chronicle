@@ -13,7 +13,7 @@ def panel_floor(level, pnl):
     shrinking stops at min_w (440) on ordinary shots. Only war shots may go to
     war_min_w (320) rather than cover troops/contact. A config asking for a
     smaller floor than the locked one does not lower it."""
-    if level in ('war', 'micro'):   # micro 30 km: panel tidak menutup mekanisme, lantai sama war
+    if level in ('war', 'micro'):   # micro 10 km terkunci: panel tidak menutup mekanisme, lantai sama war
         return max(320, min(int(pnl.get('war_min_w', 320)), int(pnl.get('min_w', 440))))
     return max(440, int(pnl.get('min_w', 440)))
 
