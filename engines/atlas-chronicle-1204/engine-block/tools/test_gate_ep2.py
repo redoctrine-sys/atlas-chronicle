@@ -56,7 +56,13 @@ def config_blok(n, style_extra=None):
                     fonts_dir='peta/fonts', world_map='peta/world.png',
                     cliopatria='peta/cliopatria.geojson',
                     still_dir='still', vo_dir='vo'),
-        style={**dict(short={}, cities=[], landscape=dict(on=True)), **(style_extra or {})},
+        style={**dict(short={}, cities=[], landscape=dict(on=True),
+                      subtitle_terkunci=dict(
+                          on=True,
+                          model='A-plakat-perkamen-di-atas-timeline-scroll',
+                          font='Alegreya', font_px_1080p=40,
+                          maks_baris=2, maks_karakter_per_baris=42)),
+               **(style_extra or {})},
         rail=dict(title='1251-1264', subtitle='', names=[]),
         legend=dict(max_rows=3),
         gates_qa=dict(landscape_gate='fail', fullscreen_gate='fail',
@@ -138,6 +144,50 @@ def main():
     rc, t, out = run_preflight([shot_pembuka()], [pembuka()])
     cek('POSITIF plan ep2 sah penuh exit 0', rc == 0 and not gates(t),
         'rc=%s %s %s' % (rc, gates(t), out[-400:]))
+
+    # 0a1. subtitle A TERKUNCI plakat perkamen (Skipper 2026-12-22
+    # 21:17 "a ini bagus"; B klasik krem outline/C tinta halo ditolak)
+    rc, t, out = run_preflight(
+        [shot_pembuka()], [pembuka()],
+        style_extra=dict(subtitle_terkunci=dict(
+            on=True, model='B-klasik-krem-outline', font='Alegreya Sans',
+            font_px_1080p=42, maks_baris=2, maks_karakter_per_baris=42)))
+    cek('config subtitle B = ERROR subtitle_plakat',
+        rc == 2 and 'subtitle_plakat' in gates(t),
+        'rc=%s %s' % (rc, gates(t)))
+    rc, t, out = run_preflight(
+        [shot_pembuka(subtitle_style='C-tinta-halo-perkamen')], [pembuka()])
+    cek('deklarasi subtitle_style C = ERROR subtitle_plakat',
+        rc == 2 and 'subtitle_plakat' in gates(t),
+        'rc=%s %s' % (rc, gates(t)))
+    rc, t, out = run_preflight(
+        [shot_pembuka(
+            subtitle_style='A-plakat-perkamen-di-atas-timeline-scroll')],
+        [pembuka()])
+    cek('POSITIF subtitle A plakat perkamen = tanpa ERROR subtitle_plakat',
+        rc == 0 and 'subtitle_plakat' not in gates(t, 'warn') and not gates(t),
+        'rc=%s %s' % (rc, gates(t, 'warn')))
+    # renderer plakat: geometri persis acuan 1080p + tolak cue melanggar
+    sys.path.insert(0, os.path.join(HERE, '..'))
+    from PIL import Image as _Image
+    from mapstyle.subtitle_plakat import draw_subtitle_plakat as _draw_sub
+    _font = os.path.join(HERE, '..', 'mapstyle', 'fonts', 'Alegreya-VF.ttf')
+    _frame, _bbox = _draw_sub(
+        _Image.new('RGB', (1920, 1080), (30, 25, 20)),
+        ['By 1257, Baghdad was old, rich, and',
+         'certain of its own importance.'], _font)
+    cek('renderer subtitle A: bawah y=934, tengah x=960, plakat terang',
+        _bbox[3] == 934 and abs((_bbox[0] + _bbox[2]) / 2 - 960) <= 1
+        and sum(_frame.getpixel((960, 925))) > 500,
+        'bbox=%s piksel=%s' % (_bbox, _frame.getpixel((960, 925))))
+    for _lines in (['satu', 'dua', 'tiga'], ['x' * 43]):
+        try:
+            _draw_sub(_Image.new('RGB', (1920, 1080)), _lines, _font)
+            _tolak = False
+        except ValueError:
+            _tolak = True
+        cek('renderer subtitle A menolak cue %s' % ('>2 baris' if len(_lines) > 2 else '>42 kar'),
+            _tolak, '')
 
     # 0a2. batas blok tanpa jeda napas = peringatan jeda_napas (bukan ERROR)
     r = pembuka(); del r['jeda_napas_dtk']

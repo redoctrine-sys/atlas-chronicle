@@ -142,6 +142,23 @@
    "on": true,
    "hening_dtk": 3,
    "vonis": "Skipper 2026-12-22 13:28 WIB memilih A klip uji 2 JN4: hening 3 dtk (B 5 dtk ditolak); takaran visual tanpa VO/BGM, dikonfirmasi lagi saat VO/BGM ada; urutan pass B belum divonis"
+  },
+  "subtitle_terkunci": {
+   "on": true,
+   "model": "A-plakat-perkamen-di-atas-timeline-scroll",
+   "scope": "episode-2-plus-semua-level-map-dan-still; episode-1-apa-adanya-tidak-dirender-ulang",
+   "posisi": "bawah-tengah; tepi bawah plakat 14px di atas timeline scroll (1920x1080: y_bawah=934, scroll_top=948)",
+   "font": "Alegreya",
+   "font_px_1080p": 40,
+   "maks_baris": 2,
+   "maks_karakter_per_baris": 42,
+   "teks": "tinta sepia gelap (58,40,24), rata tengah",
+   "plakat": "parchment semi-opaque gradasi (250,242,222)->(232,214,178) alpha238, garis ganda sepia (116,84,50), radius12px, garis dalam inset6px alpha140, padding44x16px, bayangan lembut",
+   "lebar": "mengikuti cue terpanjang + padding, persis frame A yang divonis; lebar tetap belum divonis",
+   "renderer": "mapstyle/subtitle_plakat.py draw_subtitle_plakat(); integrasi frame final menunggu vonis border+timeline scroll",
+   "deklarasi_data_shot": "subtitle_style=A-plakat-perkamen-di-atas-timeline-scroll bila dideklarasikan; gate subtitle_plakat ERROR ep2+",
+   "acuan_visual": "~/workspace/your_files/subtitle-a-plakat-perkamen-micro20-20261222.png",
+   "vonis": "Skipper 2026-12-22 21:17 WIB 'a ini bagus' atas contact sheet subtitle (A plakat perkamen, B klasik krem outline, C tinta halo); B/C tidak dipilih. Border sobekan plat buku + timeline scroll pada frame acuan belum dikunci oleh vonis ini"
   }
  },
  "rail": {

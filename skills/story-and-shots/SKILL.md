@@ -618,6 +618,18 @@ ulang still episode 1.
   panel ±2,4 dtk (aturan lama), ditangani lag kata kunci di atas —
   target panel tiba ≤300 ms sesudah kata kunci disebut (usulan
   Kowalski, di dalam batas gate ≤1 dtk).
+- **Subtitle A plakat perkamen TERKUNCI ep2+ (Skipper 2026-12-22
+  21:17 WIB "a ini bagus"):** burn-in bawah-tengah di atas timeline
+  scroll, plakat parchment semi-opaque garis ganda sepia, teks tinta
+  Alegreya 40 px/1080p rata tengah, maks 2 baris × 42 karakter;
+  tepi bawah plakat 14 px di atas scroll (1080p y=934, scroll
+  y=948). B klasik krem outline dan C tinta halo tidak dipilih.
+  Shot plan/data-shot tidak perlu mendeklarasikan gaya per shot;
+  bila `subtitle_style` ditulis wajib
+  `A-plakat-perkamen-di-atas-timeline-scroll` (gate
+  `subtitle_plakat`). Border sobekan plat buku + timeline scroll
+  frame acuan belum dikunci vonis ini; integrasi frame final
+  menunggu vonisnya. Rinci: map-timeline §Subtitle A.
 - **Gate selang panel ≥6,0 dtk hanya legacy ep1/pilot, tidak berlaku ep2+**:
   panel ep2 boleh rapat mengikuti kata kunci VO; `rencana_cek.py panel6`
   hanya menegakkannya untuk ep1.

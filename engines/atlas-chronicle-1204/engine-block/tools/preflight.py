@@ -36,6 +36,7 @@ Gate:
   base_micro      ERROR ep2+: base micro TERKUNCI map generatif terrain/landscape gaya Cannae sepia (Skipper 2026-12-22 20:25 'Oke kunci. Sekarang aturan untuk micro map adalah map generatif dengan style begitu'); acuan geografi base map kita/map lain/source lain di titik+saat kejadian, representatif tidak presisi, terrain penentu event dijaga, rumput hatch halus, pohon massa wash lembut bukan arsir; moving object code bulat kecil warna wash (bukan massa wash/solid); config landscape.base_micro wajib generatif-* bila war_micro menguncinya, deklarasi base_micro_style/moving_objects shot micro menyimpang = ERROR; khusus micro, level lain tidak kena gate ini
   base_war        ERROR ep2+: base war 350 TERKUNCI map generatif terrain/landscape gaya micro Cannae sepia (Skipper 2026-12-22 20:32 'Oke kunci untuk war map ini'); acuan base map kita/map lain/source lain di titik+saat kejadian, representatif, terrain penentu event dijaga, rumput hatch, pohon wash lembut bukan arsir; moving object code bulat kecil warna wash; kompas+inset parchment sepia BUKAN putih, inset war = tactical map asli; config landscape.base_war wajib generatif-* bila war_micro menguncinya, deklarasi base_war_style/moving_objects/furniture_war shot war menyimpang = ERROR; khusus war
   transisi_region_tactical ERROR ep2+: region->tactical dalam arc = zoom saja 0,8 dtk tanpa blend/pan (Skipper memilih C klip uji 1 Blok 4 2026-12-22); shot tactical sesudah region wajib deklarasi transisi_dari_sebelumnya=zoom-saja bila config menguncinya
+  subtitle_plakat ERROR ep2+: subtitle A TERKUNCI plakat perkamen di atas timeline scroll (Skipper 2026-12-22 21:17 'a ini bagus'); config style.subtitle_terkunci wajib model A + Alegreya 40px/1080p + maks 2 baris/42 kar, deklarasi subtitle_style menyimpang = ERROR; B klasik krem outline/C tinta halo tidak dipilih; border+timeline frame acuan belum dikunci vonis ini
   camp_region     ERROR ep2+: camp/event kecil di region dilarang, hanya tactical/war (cincin event kota penting tetap): banner/shield pasukan di region dilarang, hanya tactical/war (Skipper 21:55)
   rail_span       rail.title tidak mencakup tahun shot blok (engine memperbaiki otomatis; hanya info)
 
@@ -228,6 +229,22 @@ def run_block(assets, n, deny, over, plan):
     def add(kode, gate, sev, msg):
         out.append(dict(block=n, shot=kode, gate=gate, severity=sev, msg=msg))
 
+    # subtitle A TERKUNCI plakat perkamen (Skipper 2026-12-22 21:17
+    # "a ini bagus"): config tiap blok ep2+ wajib menguncinya, supaya
+    # menghapus config tidak meloloskan gaya B/C/band lama diam-diam.
+    if EPISODE[0] >= 2:
+        _sub = cfg.get('style', {}).get('subtitle_terkunci') or {}
+        _sub_ok = (
+            _sub.get('on') is True
+            and _sub.get('model') == 'A-plakat-perkamen-di-atas-timeline-scroll'
+            and _sub.get('font') == 'Alegreya'
+            and _sub.get('font_px_1080p') == 40
+            and _sub.get('maks_baris') == 2
+            and _sub.get('maks_karakter_per_baris') == 42)
+        if not _sub_ok:
+            add('blok%02d' % n, 'subtitle_plakat', 'error',
+                'style.subtitle_terkunci %r: wajib A-plakat-perkamen-di-atas-timeline-scroll, Alegreya 40px/1080p, maks 2 baris/42 kar (TERKUNCI Skipper 2026-12-22 21:17 a ini bagus; B klasik krem outline/C tinta halo tidak dipilih)' % (_sub,))
+
     for _si, s in enumerate(ds['shots']):
         k = s['kode']
         txt = textof.get(k, '')
@@ -267,6 +284,11 @@ def run_block(assets, n, deny, over, plan):
                 add(k, 'shield_non_war', 'info', 'shield pasukan di peta %s: %s' % (lvl, ', '.join(x[0] for x in sh)))
         # selingan fullscreen (Skipper 2026-12-18 18.14): transisi antarblok (start 0) atau statis >= 12 dtk; 3-4 dtk; maks 37 per episode
         r_ = next((r for r in rows if r['kode'] == k), None)
+        if EPISODE[0] >= 2:
+            _dek_sub = s.get('subtitle_style') or (r_ or {}).get('subtitle_style')
+            if _dek_sub and _dek_sub != 'A-plakat-perkamen-di-atas-timeline-scroll':
+                add(k, 'subtitle_plakat', 'error',
+                    'subtitle_style %r: wajib A-plakat-perkamen-di-atas-timeline-scroll (TERKUNCI Skipper 2026-12-22 21:17; B/C tidak dipilih)' % (_dek_sub,))
         dur_ = ((r_ or {}).get('vo') or {}).get('durasi_dtk') or 0
         fd_ = float(s.get('fullscreen_dur') or 0); f0_ = float(s.get('fullscreen_start') or 0)
         static_ = not (s.get('war') or s.get('route') or s.get('routes') or s.get('world'))
