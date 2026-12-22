@@ -1,166 +1,96 @@
-"""Warna SEA KEBIRUAN LEMBUT WASH (opacity dikurangi, bukan solid)
-di WORLD + REGION + TACTICAL (Skipper 2026-12-22 23:50 "Iya lembut
-tapi opacitynya kurangin dikit dan dibuat wash fill bukan solid
-fill" -- fill penuh solid 23:40 diganti wash cat air: opacity
-rata-rata 0,75, tekstur parchment di bawahnya tembus, pigmen
-tidak rata sempurna (variasi frekuensi rendah deterministik) dan
-mengumpul sedikit lebih pekat di dekat garis pantai, seperti wash
-di atas kertas. Pigmen wash (172,199,217): lebih biru dari target solid lama
-(188,206,209) supaya sesudah opacity 0,75 di atas parchment krem
-hasil median tetap kebiruan lembut ~(191,205,208) B>R jelas,
-bukan kehijauan; yang berubah opacity + karakter wash-nya.
-Sebelumnya: FILL PENUH solid
-(Skipper 2026-12-22 23:40 "sea colour fillnya lembutkan dikit dan
-cek kok tidak penuh juga?" -- target dilembutkan (172,196,201) ->
-(188,206,209) dan fill di dalam mask dibuat penuh: lubang
-krem/putih tekstur ikut terisi, hanya tinta gelap label sea +
-garis pantai/kontur dipertahankan, tekstur dikompresi supaya rata.
-Sebelumnya Skipper 2026-12-22 23:26
-"Di tactical juga. Kunci." + 23:29-23:30 "Sea kebiruan.").
+"""Konstanta sea wash ep2+ — masking selection land mask base map.
 
-Menggantikan perintah 23:24 (sea region = warna sungai war
-(212,197,164) abu-tan): sea kini kebiruan pucat sekeluarga
-parchment, target (172,196,201) pale blue-grey (B>R jelas,
-label sea biru seperti PERSIAN GULF tetap terbaca di atasnya).
-Berlaku region DAN tactical; inset parent di dalam frame ikut
-kebiruan bila sea-nya tampak (inset adalah peta parent asli:
-inset world di region, inset region di tactical). Frame contoh
-tactical Baghdad daratan semua di map utama (sea tidak tampak),
-sea-nya hanya di inset region — itu yang direcolor, dicatat
-jujur, bukan diklaim ada sea di map utama tactical contoh ini.
-World/war/micro frame tidak diubah perintah ini.
+Koreksi Skipper 2026-12-22 23:52-23:56: cara lama salah karena
+fill warna laut dipaksa di atas frame contoh jadi memakai polygon
+pantai kira-kira + heuristik warna piksel terang. Itu BUKAN jalur
+produksi dan fungsi recolor-nya dihapus.
 
-Recolor hanya dimensi warna sea: piksel terang sea di dalam mask
-direcolor ke warna target diskalakan rasio luminansi piksel
-terhadap median luminansi sea, jadi tekstur/kontur sea tetap.
-Label sea (biru), garis pantai + garis kontur gelap, wash pink
-pesisir, dan furniture/border/subtitle/legend TIDAK berubah.
+Jalur benar (konsul Sonnet 2026-12-22): sea wash adalah layer di
+`mapstyle/kit.py:render_base()` dengan masking selection persis
+`~land` dari land mask asli base map (DEM + carve selat yang sama
+yang memisahkan darat/laut), digambar sebelum garis pantai,
+paper_texture, label, dan furniture. Builder base world ep2+
+memakai `kit.sea_wash_layer()` dengan raster land mask asli
+(Natural Earth/DEM) sebelum label digambar.
 
-Mask datang dari PEMANGGIL: produksi memakai land mask asli
-dataset; frame contoh terkunci memakai polygon pantai kira-kira
-+ kriteria terang sea (script produksi-1258/loop-micro-war/
-buat_judul_skala90_sea_kebiruan.py) -- polygon contoh itu BUKAN
-mask produksi dan tidak boleh diklaim presisi pantai.
+Target visual tidak berubah: pigmen (172,199,217), opacity
+rata-rata 0,75, variasi frekuensi rendah, pooling dekat pantai,
+tekstur parchment tembus, hasil kebiruan lembut B>R. Level
+world+region+tactical; war/micro acuan dan ep1 tidak berubah.
 """
-import numpy as np
-from PIL import Image, ImageFilter
+SEA_WASH_EP2 = dict(
+    model='sea-wash-masking-selection-land-mask-base',
+    pigmen=(172, 199, 217), paper=(246, 224, 182),
+    opacity=0.75, variasi=0.10, variasi_px=90.0,
+    pooling=0.10, pooling_px=36.0, floor=0.55, ceil=0.92)
 
-MODEL = "sea-kebiruan-lembut-wash-opacity-region-tactical"
-MODEL_LAMA_SOLID = "sea-kebiruan-lembut-penuh-region-tactical"  # ditolak gate sejak 23:50
-OPACITY_WASH_SEA = 0.75  # rata-rata; variasi wash +-0,10 (Skipper 23:50 kurangin dikit)
-VARIASI_WASH_SEA = 0.10
-# target kebiruan pucat sekeluarga parchment (Skipper 23:29-23:30)
-WARNA_SEA_KEBIRUAN = (172, 199, 217)  # pigmen wash 23:50; hasil opacity 0,75 di atas krem ~(191,205,208)
-WARNA_SEA_SOLID_LAMA = (188, 206, 209)  # target solid 23:40, digantikan wash
-WARNA_SEA_KEBIRUAN_LAMA = (172, 196, 201)
+MODEL = SEA_WASH_EP2['model']
+MODEL_LAMA_FILL_PAKSA = 'sea-kebiruan-lembut-wash-opacity-region-tactical'
+OPACITY_WASH_SEA = SEA_WASH_EP2['opacity']
+WARNA_SEA_KEBIRUAN = SEA_WASH_EP2['pigmen']
 WARNA_SEA_REGION = WARNA_SEA_KEBIRUAN
 WARNA_SEA_TACTICAL = WARNA_SEA_KEBIRUAN
-LEVEL_SEA_KEBIRUAN = ["world", "region", "tactical"]  # world ikut 23:43
-INSET_IKUT_KEBIRUAN = True  # inset parent asli ikut bila sea tampak
-# riwayat: warna sungai war 23:24 (digantikan kebiruan) + krem lama
-WARNA_SUNGAI_WAR = (212, 197, 164)
-WARNA_SEA_REGION_SEBELUMNYA = WARNA_SUNGAI_WAR
-WARNA_SEA_REGION_LAMA = (240, 220, 178)
+LEVEL_SEA_KEBIRUAN = ['world', 'region', 'tactical']
+INSET_IKUT_KEBIRUAN = True  # inset = render parent asli, ikut base-nya
+
+__all__ = ['MODEL', 'MODEL_LAMA_FILL_PAKSA', 'OPACITY_WASH_SEA',
+           'WARNA_SEA_KEBIRUAN', 'WARNA_SEA_REGION',
+           'WARNA_SEA_TACTICAL', 'LEVEL_SEA_KEBIRUAN',
+           'INSET_IKUT_KEBIRUAN', 'SEA_WASH_EP2',
+           'sea_wash_cfg', 'sea_wash_layer']
 
 
-def _smoothstep(a, b, x):
-    t = np.clip((x - a) / float(b - a), 0.0, 1.0)
-    return t * t * (3.0 - 2.0 * t)
+def sea_wash_cfg(cfg):
+    """style.sea_region_terkunci -> dict sea wash atau None (ep1/lama)."""
+    if not cfg:
+        return None
+    if cfg is True:
+        return dict(SEA_WASH_EP2)
+    if isinstance(cfg, dict):
+        if cfg.get('on') is False:
+            return None
+        out = dict(SEA_WASH_EP2)
+        if cfg.get('warna_sea_region'):
+            out['pigmen'] = tuple(cfg['warna_sea_region'])
+        if cfg.get('opacity_wash') is not None:
+            out['opacity'] = float(cfg['opacity_wash'])
+        return out
+    return None
 
 
-def bobot_sea_terang(a, mode="region"):
-    """Bobot 0..1 piksel terang sea dari array float RGB 0..255.
+def sea_wash_layer(land, cfg=None, scale=1.0):
+    """Layer sea wash dari masking selection land mask asli.
 
-    Sea krem terang: luminansi tinggi, R-G kecil (~20; wash pink
-    pesisir R-G besar ditolak), G-B sedang, B jauh di bawah G
-    (label sea biru B>=G ditolak). Garis pantai/kontur gelap
-    luminansinya rendah sehingga bobotnya ~0 dan tidak berubah.
-    mode="inset": sea di inset parent lebih pucat/putih (G-B
-    kecil ~5-20, luminansi tinggi) sehingga ambang dilonggarkan;
-    mask pemanggil tetap membatasi area (tab inset dikeluarkan
-    pemanggil), label biru B>=G tetap ditolak.
+    Selection persis ~land. Alpha hanya hidup di selection itu;
+    darat tidak pernah disentuh. Pooling dari jarak ke pantai asli,
+    variasi pigmen frekuensi rendah deterministik.
+    Mengembalikan (sea_img float RGB, alpha, sea_mask).
     """
-    a = np.asarray(a, dtype=np.float32)
-    r, g, b = a[..., 0], a[..., 1], a[..., 2]
-    lum = 0.299 * r + 0.587 * g + 0.114 * b
-    if mode == "inset":
-        w = _smoothstep(190.0, 205.0, lum)
-        w *= 1.0 - _smoothstep(32.0, 42.0, r - g)
-        w *= _smoothstep(4.0, 12.0, g - b) * (1.0 - _smoothstep(60.0, 75.0, g - b))
-        w *= 1.0 - _smoothstep(-20.0, -8.0, b - g)
-        return w, lum
-    w = _smoothstep(198.0, 216.0, lum)
-    w *= 1.0 - _smoothstep(30.0, 40.0, r - g)
-    w *= _smoothstep(15.0, 25.0, g - b) * (1.0 - _smoothstep(55.0, 70.0, g - b))
-    w *= 1.0 - _smoothstep(-20.0, -8.0, b - g)
-    return w, lum
-
-
-def recolor_sea_region(img, mask, warna_target=WARNA_SEA_REGION,
-                       bobot_mode="region"):
-    """Recolor sea di dalam mask ke kebiruan pale blue-grey.
-
-    img: PIL RGB. mask: PIL mode L atau array (H, W) bool/float
-    0..1 -- area sea dari pemanggil (land mask asli di produksi).
-    Feather tepi mask ke DALAM saja (blur di-clip ke support mask),
-    jadi piksel di luar mask dijamin tidak berubah sama sekali.
-    bobot_mode="inset" untuk sea pucat di inset parent.
-    """
-    a = np.asarray(img.convert("RGB"), dtype=np.float32)
-    if isinstance(mask, Image.Image):
-        m = np.asarray(mask.convert("L"), dtype=np.float32) / 255.0
-    else:
-        m = np.asarray(mask, dtype=np.float32)
-        if m.max() > 1.0:
-            m = m / 255.0
-    support = (m > 0).astype(np.float32)
-    blur = np.asarray(
-        Image.fromarray((support * 255).astype(np.uint8)).filter(
-            ImageFilter.GaussianBlur(2.5)), dtype=np.float32) / 255.0
-    alpha = np.minimum(blur, support) * np.clip(m, 0.0, 1.0)
-
-    w, lum = bobot_sea_terang(a, mode=bobot_mode)
-    inti = (alpha > 0.5) & (w > 0.5)
-    if not inti.any():
-        return img.convert("RGB").copy()
-    median_lum = float(np.median(lum[inti]))
-    target = np.array(warna_target, dtype=np.float32)
-    # WASH FILL, BUKAN SOLID (Skipper 23:50 "opacitynya kurangin
-    # dikit dan dibuat wash fill bukan solid fill"): cakupan tetap
-    # penuh di dalam mask (23:40 "tidak penuh" tidak kambuh -- semua
-    # piksel terang sea kena wash), tapi opacity rata-rata 0,75
-    # sehingga tekstur parchment di bawahnya tembus. Karakter wash:
-    # (1) opacity bervariasi frekuensi rendah deterministik
-    #     (seed tetap, blur besar) +-0,10 -- pigmen tidak rata
-    #     seperti cat air di kertas, bukan bidang digital datar;
-    # (2) pigmen mengumpul sedikit lebih pekat dekat garis pantai
-    #     (tepi mask), menipis ke tengah laut;
-    # (3) rasio luminansi tekstur hanya dikompresi ringan
-    #     0,55+0,45x (sebelumnya 0,82+0,18x solid rata).
-    # Tinta gelap label sea + garis pantai/kontur tetap dipertahankan.
+    import numpy as np
+    from PIL import Image, ImageFilter
+    from scipy import ndimage as _ndi
+    cfg = dict(SEA_WASH_EP2, **(cfg or {}))
+    land = np.asarray(land, bool)
+    sea_mask = ~land
+    paper = np.array(cfg['paper'], np.float32)
+    pigmen = np.array(cfg['pigmen'], np.float32)
+    dist = _ndi.distance_transform_edt(sea_mask) / float(scale)
+    pooling = float(cfg['pooling']) * np.exp(-dist / float(cfg['pooling_px']))
     rng = np.random.default_rng(1258)
-    kasar = rng.random((max(2, a.shape[0] // 90), max(2, a.shape[1] // 90)),
-                       dtype=np.float32)
+    kasar = rng.random((max(2, land.shape[0] // 90),
+                        max(2, land.shape[1] // 90)), dtype=np.float32)
     variasi = np.asarray(
         Image.fromarray((kasar * 255).astype(np.uint8)).resize(
-            (a.shape[1], a.shape[0]), Image.BICUBIC).filter(
-            ImageFilter.GaussianBlur(24)), dtype=np.float32) / 255.0
-    variasi = (variasi - 0.5) * 2.0  # -1..1
-    # kedekatan tepi mask: blur support besar; dekat pantai nilai
-    # menengah, tengah laut ~1 -> pooling = 1 - kedalaman
-    dalam = np.asarray(
-        Image.fromarray((support * 255).astype(np.uint8)).filter(
-            ImageFilter.GaussianBlur(18)), dtype=np.float32) / 255.0
-    pooling = np.clip(1.0 - dalam, 0.0, 1.0) * support
-    opacity = np.clip(OPACITY_WASH_SEA + VARIASI_WASH_SEA * variasi
-                      + 0.10 * pooling, 0.55, 0.92)
-    rasio = 0.55 + 0.45 * (lum / median_lum)
-    baru = np.clip(target[None, None, :] * rasio[..., None], 0.0, 255.0)
-    isi = _smoothstep(128.0, 168.0, lum)
-    k = (alpha * isi * opacity)[..., None]
-    out = a * (1.0 - k) + baru * k
-    return Image.fromarray(np.clip(np.round(out), 0, 255).astype(np.uint8))
-
-
-# nama sesuai perintah terbaru; fungsi sama, target kebiruan
-recolor_sea_kebiruan = recolor_sea_region
+            (land.shape[1], land.shape[0]), Image.BICUBIC).filter(
+            ImageFilter.GaussianBlur(24 * float(scale))),
+        dtype=np.float32) / 255.0
+    variasi = (variasi - 0.5) * 2.0
+    if sea_mask.any():  # rata-rata opacity laut terbuka tetap cfg opacity
+        variasi = variasi - float(variasi[sea_mask].mean())
+    alpha = np.clip(float(cfg['opacity'])
+                    + float(cfg['variasi']) * variasi + pooling,
+                    float(cfg['floor']), float(cfg['ceil'])).astype(np.float32)
+    alpha = np.where(sea_mask, alpha, 0.0).astype(np.float32)
+    sea_img = (paper[None, None, :] * (1 - alpha[..., None])
+               + pigmen[None, None, :] * alpha[..., None])
+    return sea_img.astype(np.float32), alpha, sea_mask

@@ -100,7 +100,7 @@ def config_blok(n, style_extra=None):
                           acuan=['war', 'micro'],
                           level_digrade=['world', 'region', 'tactical']),
                       sea_region_terkunci=dict(
-                          on=True, model='sea-kebiruan-lembut-wash-opacity-region-tactical',
+                          on=True, model='sea-wash-masking-selection-land-mask-base',
                           warna_sea_region=[172, 199, 217], opacity_wash=0.75,
                           level=['world', 'region', 'tactical']),
                       castle_micro_terkunci=dict(
@@ -523,20 +523,36 @@ def main():
             on=True, model='denah-datar-tampak-atas-footprint-dinding-menara-persegi-gerbang-blok-atap-jalan', zoom_micro_km=20)))
     cek('config castle denah zoom 20 = ERROR castle_micro (zoom tetap 10)',
         rc == 2 and 'castle_micro' in gates(t), 'rc=%s %s' % (rc, gates(t)))
+    # Sea wash masking selection land mask base (Skipper 23:56 cara
+    # fill paksa salah; konsul Sonnet): selection persis ~land,
+    # alpha darat 0, laut terbuka rata-rata 0,75, pooling pantai,
+    # median kebiruan lembut; fungsi recolor frame jadi tidak ada.
+    import mapstyle.sea_region as _sr_mod
     from mapstyle.sea_region import (MODEL as _srm, OPACITY_WASH_SEA as _sro,
-        WARNA_SEA_REGION as _srw, recolor_sea_region as _rsr)
-    from PIL import Image as _Im2
-    _sea = _Im2.new('RGB', (8, 8), (246, 224, 182))
-    _mask = _Im2.new('L', (8, 8), 255)
-    _hasil = _rsr(_sea, _mask).getpixel((4, 4))
-    _luar = _rsr(_sea, _Im2.new('L', (8, 8), 0)).getpixel((4, 4))
-    cek('renderer sea wash opacity 0,75 bukan solid B>R hasil, luar mask utuh',
-        _srm == 'sea-kebiruan-lembut-wash-opacity-region-tactical'
+        WARNA_SEA_REGION as _srw, sea_wash_layer as _swl)
+    import numpy as _np
+    _land = _np.zeros((540, 960), bool); _land[:, 480:] = True
+    _img, _alpha, _sea_mask = _swl(_land)
+    _open = _sea_mask.copy(); _open[:, 400:] = False
+    _median = _np.median(_img[_sea_mask], axis=0)
+    cek('sea wash masking selection ~land: darat alpha 0, laut 0,75, pooling, B>R',
+        _srm == 'sea-wash-masking-selection-land-mask-base'
         and _srw == (172, 199, 217) and _sro == 0.75
-        and _hasil[2] > _hasil[0] and _hasil != _srw
-        and all(abs(_hasil[c] - (189, 205, 209)[c]) <= 6 for c in range(3))
-        and _luar == (246, 224, 182),
-        'model=%s warna=%s hasil=%s luar=%s' % (_srm, _srw, _hasil, _luar))
+        and float(_alpha[_land].max()) == 0.0
+        and abs(float(_alpha[_open].mean()) - 0.75) < 0.01
+        and float(_alpha[:, 470:480].mean()) > float(_alpha[:, :80].mean()) + 0.03
+        and _median[2] > _median[0]
+        and all(abs(float(_median[c]) - (189, 205, 209)[c]) <= 6 for c in range(3))
+        and not hasattr(_sr_mod, 'recolor_sea_region')
+        and not hasattr(_sr_mod, 'bobot_sea_terang'),
+        'model=%s median=%s alpha_open=%.3f' % (_srm, _median, _alpha[_open].mean()))
+    rc, t, out = run_preflight([shot_pembuka()], [pembuka()],
+        style_extra=dict(sea_region_terkunci=dict(
+            on=True, model='sea-kebiruan-lembut-wash-opacity-region-tactical',
+            warna_sea_region=[172, 199, 217], opacity_wash=0.75,
+            level=['world', 'region', 'tactical'])))
+    cek('config sea fill paksa lama = ERROR sea_region (masking selection 23:56)',
+        rc == 2 and 'sea_region' in gates(t), 'rc=%s %s' % (rc, gates(t)))
     from mapstyle.frame_furniture import (judul_atas_region as _jar,
         judul_atas_prolog_epilog as _jpe,
         JUDUL_ATAS_REGION_FORMAT as _jaf, JUDUL_ATAS_REGION_MODEL as _jam,

@@ -87,6 +87,16 @@ def feel_cfg(cfg):
         return f
     return None
 
+# Sea wash ep2+ (Skipper 2026-12-22 23:50-23:56): masking selection
+# dari land mask asli base map (~land), BUKAN fill paksa di atas frame
+# jadi dengan polygon pantai kira-kira/heuristik warna piksel. Wash
+# digambar sebagai layer dasar sebelum garis pantai, tekstur kertas,
+# label, dan furniture. Konsul Sonnet 23:56 mengonfirmasi urutan ini.
+try:
+    from mapstyle.sea_region import SEA_WASH_EP2, sea_wash_cfg, sea_wash_layer
+except ImportError:  # kit dimuat top-level (info.py: from kit import *)
+    from sea_region import SEA_WASH_EP2, sea_wash_cfg, sea_wash_layer
+
 def gradasi_cfg(cfg):
     """style.border_gradasi episode -> dict gradasi atau None (ep1/lama).
     True/{"on": true} = angka terkunci; dict boleh menimpa lebar_px/
@@ -100,7 +110,7 @@ def gradasi_cfg(cfg):
     return None
 
 def render_base(view, seeds, washes=None, gain=0.30, sigma=1.4, palette='sage', dL=0.0, cs=1.0, carve=None,
-                tint=1.0, flat=None, contour=None, contour_alpha=0.3, coast_alpha=0.75, wash_k=1.0, sea=None, gradasi=None, feel=None):
+                tint=1.0, flat=None, contour=None, contour_alpha=0.3, coast_alpha=0.75, wash_k=1.0, sea=None, gradasi=None, feel=None, sea_wash=None, diag=None):
     """ONE pipeline for region/tactical/war. Per-level: gain (relief) and palette (sage region / beige taktis+war).
     washes = information layer. Returns (img, land, relief_metric, fac)."""
     land = view.land_mask(seeds, carve)
@@ -159,11 +169,22 @@ def render_base(view, seeds, washes=None, gain=0.30, sigma=1.4, palette='sage', 
         ln = np.clip(1 - dist / 0.6, 0, 1) * (gmag < 60 * S) * land
         ln = cv2.GaussianBlur(ln.astype(np.float32), (0, 0), 0.7)
         col = col * (1 - contour_alpha * ln[..., None]) + np.array([104, 84, 60], np.float32) * contour_alpha * ln[..., None]
-    # sea = paper (no colour), coast halo + sepia coast line
-    landf = land.astype(np.float32)
-    halo = cv2.GaussianBlur(landf, (0, 0), 7 * S) * (1 - landf)
-    sea_img = np.ones_like(col) * (np.array(sea, np.float32) if sea is not None else SEA)
-    sea_img = sea_img * (1 - 0.55 * halo[..., None]) + np.array([246, 239, 222]) * 0.55 * halo[..., None]
+    # Sea: masking selection dari land mask asli (~land). Tanpa
+    # sea_wash jalur lama persis (sea = paper + halo krem, ep1/war).
+    # Dengan sea_wash ep2+: wash pigmen di atas kertas parchment hanya
+    # di selection laut, halo krem mati (melawan pooling pantai),
+    # lalu garis pantai + paper_texture di bawah menimpa sea+land
+    # bersama sehingga tekstur tembus tanpa trik luminansi.
+    if sea_wash:
+        sea_img, sea_alpha, sea_mask = sea_wash_layer(land, sea_wash, scale=S)
+        if diag is not None:
+            diag['sea_alpha'] = sea_alpha
+            diag['sea_mask'] = sea_mask
+    else:
+        landf = land.astype(np.float32)
+        halo = cv2.GaussianBlur(landf, (0, 0), 7 * S) * (1 - landf)
+        sea_img = np.ones_like(col) * (np.array(sea, np.float32) if sea is not None else SEA)
+        sea_img = sea_img * (1 - 0.55 * halo[..., None]) + np.array([246, 239, 222]) * 0.55 * halo[..., None]
     img = np.where(land[..., None], col, sea_img)
     cnts, _ = cv2.findContours(land.astype(np.uint8), cv2.RETR_LIST, cv2.CHAIN_APPROX_NONE)
     layer = np.zeros((H, W), np.uint8)
