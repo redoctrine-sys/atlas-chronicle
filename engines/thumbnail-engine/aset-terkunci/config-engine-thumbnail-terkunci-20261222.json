@@ -1,0 +1,77 @@
+{
+  "cek_wajib": [
+    "source 1 tepat 1280x720 RGBA dan alpha tengah 0",
+    "source 2 full-bleed, edge tertutup border, tidak ada masking kotak",
+    "320x180: tahun, nama kota thumbnail, label kota peristiwa dan bulat merah terbaca",
+    "shield power border benar negara yang dibahas",
+    "vonis mata Skipper sebelum upload; tidak upload tanpa perintah eksplisit"
+  ],
+  "engine": {
+    "canvas_px": [
+      1280,
+      720
+    ],
+    "cek_px": [
+      320,
+      180
+    ],
+    "compose": "alpha_composite(source2_full_bleed, source1_border_font)",
+    "jpeg_quality": 95,
+    "larangan": [
+      "masking kotak still/map di dalam border",
+      "brush/mask di atas gambar jadi",
+      "border digambar ulang kode",
+      "border atau still/map diskala gepeng",
+      "image lama dihapus fill tengahnya sebagai border"
+    ],
+    "perintah_contoh_terkunci": "python3 thumbnail_engine.py --contoh-terkunci --out final.jpg --cek320 cek.jpg --verifikasi",
+    "perintah_episode_baru": "python3 thumbnail_engine.py --bottom <still/map-baru> --out final.jpg --cek320 cek.jpg",
+    "script": "../thumbnail_engine.py"
+  },
+  "hasil_contoh_terkunci_ep1": {
+    "asal_cek_320": "~/workspace/your_files/thumbnail-eps1-1204-border-map-terkunci-cek320-20261222.jpg",
+    "asal_final": "~/workspace/your_files/thumbnail-eps1-1204-border-map-terkunci-final-20261222.jpg",
+    "result_cek_320": "result-thumbnail-border-map-terkunci-cek320-20261222.jpg",
+    "result_cek_320_bytes": 43791,
+    "result_cek_320_sha256": "552c6d9d05119e45dbf36fe40bd255a718c3e551f9442cbe8357e9438c173ec2",
+    "result_cek_320_ukuran_px": [
+      320,
+      180
+    ],
+    "result_final": "result-thumbnail-border-map-terkunci-final-20261222.jpg",
+    "result_final_bytes": 556147,
+    "result_final_sha256": "4cdeddff4151975ec240bf051d2728e7ca0fc871ca8fe981c197bb3978e11d23",
+    "result_final_ukuran_px": [
+      1280,
+      720
+    ],
+    "status": "RESULT engine thumbnail tersimpan di aset terkunci (Skipper 2026-12-22 08:28 WIB: \"Kalau udah ini juga disimpan sebagai result\")",
+    "verifikasi": "cmp result vs asal identik byte-per-byte; reproduksi engine --contoh-terkunci vs result final dan cek320 identik byte-per-byte (JPEG quality 95), terverifikasi ulang 2026-12-22"
+  },
+  "kata_skipper": "Oke. Simpan flow ini sebagai engine",
+  "nama": "Engine thumbnail Atlas Chronicle — flow border+map",
+  "source_1_layer_atas": {
+    "aset_sha256": "0349a7fc110bc6b4c9d724d0459e48716abea4673db32b64005379b54d5fb6cf",
+    "aset_terkunci": "border-thumbnail-terkunci-20261222.png",
+    "aturan": "reference dan aset wajib episode baru; apa adanya, ukuran selain 1280x720 ditolak engine; teks tahun/kota dan shield power diganti per episode mengikuti reference, shield = negara yang dibahas dan dicek kebenarannya, bukan generik",
+    "ciri": "floral offset -30, castle atas kecil, orang kiri bawah kecil, border atas ramping, shield power di bawah dipepetkan kiri tanpa shield kompas, font kiri bawah",
+    "format": "PNG RGBA 1280x720, tengah transparan alpha 0",
+    "isi": "border floral + karakter + shield power negara + font",
+    "preview": [
+      "border-thumbnail-terkunci-preview-cream-20261222.jpg",
+      "border-thumbnail-terkunci-preview-checker-20261222.jpg"
+    ],
+    "readme": "README-aturan-border-thumbnail.md"
+  },
+  "source_2_layer_bawah": {
+    "config_map": "config-map-thumbnail-terkunci-20261222.json",
+    "isi": "still/map full-bleed, edge ditutup border layer atas; rasio beda di-crop tengah, tidak gepeng",
+    "map_contoh_sha256": "0f1ebc0abea8b0aad01dd27faf8eaeff27294925ac9e2e3b84fb9029b4e0f899",
+    "map_contoh_terkunci": "map-thumbnail-syarat-zoom-out-bulat-kecil20-20261222.jpg",
+    "map_syarat": "salah satu syarat thumbnail terkunci; dinilai tanpa border dulu",
+    "readme_map": "README-aturan-map-thumbnail.md",
+    "ringkas_syarat_map": "base region map engine zoom out 1,4x view region 2000km, render 2560x1440 ke 1280x720; tanpa wash/border colour wilayah, tanpa shield di map; cream paper 247,239,221 laut 243,235,216; tekstur keras contrast 1,08 saturation 1,10 unsharp 2,2/85/1; font hanya kota peristiwa tegas, font lain samar tengah alpha 168; titik kota lain gold, kota peristiwa bulat merah kecil diameter 46px",
+    "script_render_map": "render_map_thumbnail_terkunci.py"
+  },
+  "status": "TERKUNCI sebagai engine (Skipper, 2026-12-22 08:22 WIB)"
+}

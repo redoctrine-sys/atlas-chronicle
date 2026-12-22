@@ -513,15 +513,72 @@ scaffold per 2026-12-21 di `references/riwayat.md`.
 
 - **Tahun peristiwa besar dan dominan** di thumbnail (ep1: 1204 besar;
   ep2: 1258 besar), terbaca di ukuran kecil.
-- Gambar kota/peristiwa terbakar sebagai fokus tunggal; satu fokus,
-  tanpa teks kecil berdesakan.
-- Selera Skipper 2026-12-21: font sans modern, proporsi teks tidak
+- [DIGANTIKAN flow border+map 2026-12-22 untuk gaya ini] Gambar kota/peristiwa terbakar sebagai fokus tunggal; satu fokus, tanpa teks kecil berdesakan.
+- [DIGANTIKAN flow border+map 2026-12-22 untuk gaya ini] Selera Skipper 2026-12-21: font sans modern, proporsi teks tidak
   terlalu besar, tidak cheesy/kuno; logo channel modern flat. Judul
   video boleh lebih lengkap dari thumbnail: ep1 judul tetap
   "First Fell", thumbnail tanpa "First".
 - Thumbnail dikunci per episode sebelum upload; vonis mata Skipper.
   Identitas thumbnail terkunci diverifikasi dari gambarnya, bukan
   dari nama file.
+- **Border thumbnail terkunci = reference dan aset wajib episode baru
+  (Skipper, 2026-12-22):** "Simpan contoh border ini. Nanti ketika
+  regenerate thumbnail eps baru. Jadikan ini reference dan aset
+  wajib." Aset: `~/workspace/produksi-1258/thumbnail-engine/aset-terkunci/border-thumbnail-terkunci-20261222.png`
+  (RGBA 1280×720, tengah transparan; preview cream + checker dan
+  README aturan di folder yang sama). Border floral offset −30,
+  castle atas kecil, orang kiri bawah kecil, border atas ramping,
+  shield power negara di bawah dipepetkan kiri tanpa shield kompas,
+  font kiri bawah. Border digenerate baru mengikuti scale/model ini
+  bila perlu — bukan image lama yang dihapus fill tengahnya, bukan
+  digambar ulang kode (versi kode dibatalkan: "Kok bordernya beda??"),
+  tidak diskala gepeng.
+- **Flow engine thumbnail 2 source terkunci (Skipper, 2026-12-22):**
+  (1) border + font = **layer atas**, apa adanya, teks tahun/kota
+  diganti per episode; (2) still/map = **layer bawah** full-bleed
+  1280×720, edge-nya dibatasi/ditutup border. Tidak ada masking
+  kotak dan tidak brush/mask di atas gambar jadi. Map thumbnail
+  dirender dari engine map khusus thumbnail (base map tanpa wash
+  border colour, titik kota lain gold, kota peristiwa bulat merah kecil, cream grading).
+  Shield power bawah = deretan shield negara-negara yang dibahas episode itu (ep1 enam: Bizantium, Latin, Venesia, Bulgaria, Rum, Georgia), dicek kebenarannya, bukan generik. Cek akhir 320×180 terbaca.
+  Engine: `~/workspace/produksi-1258/thumbnail-engine/thumbnail_engine.py`.
+- **Map thumbnail = salah satu syarat terkunci (Skipper, 2026-12-22):**
+  "Simpan ini sebagai salah satu syarat untuk thumbnail. Simpan
+  confignya juga dari base region map dari skala, colouring, font,
+  simbol etc." Contoh terkunci + config lengkap + script render:
+  `~/workspace/produksi-1258/thumbnail-engine/aset-terkunci/`
+  (`map-thumbnail-syarat-zoom-out-bulat-kecil20-20261222.jpg`,
+  `config-map-thumbnail-terkunci-20261222.json`,
+  `render_map_thumbnail_terkunci.py`, README aturan map).
+  Syaratnya: base region map engine zoom out ±1,4× view region
+  2000 km, render 2560×1440 → 1280×720; **tanpa wash/border colour
+  wilayah, tanpa shield di map**; cream paper 247,239,221 laut
+  243,235,216 palette sage tint 0,16 relief 0,46 contour 500;
+  tekstur dikeraskan contrast 1,08 saturation 1,10 unsharp
+  2,2/85/1; font hanya kota peristiwa tegas Alegreya Bold, font
+  lain samar tengah 122,104,80 alpha 168 (negara AlegreyaSC-Bold,
+  kota Alegreya Italic — lebih samar ditolak); titik kota lain
+  gold 201,141,32, kota peristiwa bulat merah kecil 178,34,28
+  diameter 46px di 1280×720, bukan logo castle. Map dinilai tanpa
+  border dulu, cek 320×180, vonis mata Skipper sebelum upload.
+  Episode baru ganti pusat/label/kota peristiwa; style tidak diubah
+  tanpa vonis Skipper.
+- **Flow border+map disimpan sebagai engine (Skipper, 2026-12-22
+  08:22 WIB):** "Oke. Simpan flow ini sebagai engine." Engine di
+  `~/workspace/produksi-1258/thumbnail-engine/`: `thumbnail_engine.py`
+  compose 2 source (source 1 border+font layer atas aset terkunci,
+  source 2 still/map layer bawah full-bleed, alpha_composite, JPEG
+  quality 95, tanpa masking kotak/brush/gepeng; source 1 bukan
+  1280×720 ditolak), `README-engine-thumbnail.md` flow lengkap,
+  `aset-terkunci/config-engine-thumbnail-terkunci-20261222.json`
+  config border+map. Reproduksi contoh ep1
+  (`--contoh-terkunci`) terverifikasi identik byte-per-byte dengan
+  final border+map terkunci dan cek320-nya. Episode baru wajib border regenerate divonis Skipper (teks/shield menempel di PNG): `--top <border-baru> --bottom <still/map-baru> --out final.jpg --cek320 cek.jpg`; border ep1+bottom lain ditolak engine kecuali `--izinkan-border-ep1` (review Sonnet 2026-12-22). Engine juga tersimpan di repo `engines/thumbnail-engine/` beserta aset/config/result terkunci.
+  Edit border gold jadi outline + fill cream **batal** (Skipper
+  2026-12-22: "Gajadi. Pakai ini aja udah cukup bagus") — kandidat
+  cream tidak dipakai, border terkunci floral emas yang berlaku.
+  Aturan lama thumbnail gambar terbakar/font sans modern di atas
+  digantikan flow border+map ini untuk thumbnail bergaya ini.
 
 ## Aturan still episode 2+ (keputusan Skipper 2026-12-21, konsultasi Opus)
 

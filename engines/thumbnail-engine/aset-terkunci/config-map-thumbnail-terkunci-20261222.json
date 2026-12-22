@@ -1,0 +1,232 @@
+{
+  "nama": "Map syarat thumbnail Atlas Chronicle",
+  "status": "TERKUNCI sebagai salah satu syarat thumbnail (Skipper, 2026-12-22 08:20 WIB)",
+  "kata_skipper": "Oke. Simpan ini sebagai salah satu syarat untuk thumbnail. Simpan confignya juga dari base region map dari skala, colouring, font, simbol etc",
+  "aset_contoh_terkunci": {
+    "map_final": "map-thumbnail-syarat-zoom-out-bulat-kecil20-20261222.jpg",
+    "map_final_sha256": "0f1ebc0abea8b0aad01dd27faf8eaeff27294925ac9e2e3b84fb9029b4e0f899",
+    "cek_320": "map-thumbnail-syarat-zoom-out-bulat-kecil20-cek320-20261222.jpg",
+    "cek_320_sha256": "bfacab87d762441b77e3ddd621775c3ae172f4217f1986242db57f4fe3958856",
+    "script_render": "render_map_thumbnail_terkunci.py",
+    "episode_contoh": "ep1 Constantinople 1204",
+    "catatan_asal": "Map final contoh hasil inpaint cincin bekas bulatan lama pada langkah bulat-kecil20; script render memakai r=46 @2560 agar reproduksi langsung tanpa inpaint."
+  },
+  "flow": "Source 2 layer bawah full-bleed 1280x720; border+font terkunci layer atas; tanpa masking kotak/brush. Map saja dulu dinilai sebelum border dipasang.",
+  "canvas": {
+    "render_px": [
+      2560,
+      1440
+    ],
+    "final_px": [
+      1280,
+      720
+    ],
+    "cek_px": [
+      320,
+      180
+    ],
+    "downscale": "LANCZOS",
+    "jpeg_quality": 92
+  },
+  "base_region_map": {
+    "engine": "engines/atlas-chronicle-1204/engine-block/mapstyle terrarium.py + kit.render_base (repo engine-lanjut-20261218)",
+    "level": "region",
+    "tile_zoom": "otomatis dari make_view (contoh z8 pada view awal 2000km)",
+    "skala_contoh_ep1": {
+      "view": "make_view((28.6, 40.71, 33.3), 0, level='region')",
+      "lebar_derajat_lon": 33.3,
+      "zoom_out_dari_view_awal": "1.4x dari view region 2000km/23.77deg",
+      "cakupan_contoh": "Italia sampai Levant/Siprus masuk frame",
+      "pusat_contoh": [
+        28.6,
+        40.71
+      ]
+    },
+    "skala_aturan": "Zoom out region lebar (sekitar 1.4x view region 2000km) agar konteks wilayah terbaca; pusat digeser ke kota peristiwa. Angka km persis mengikuti make_view, jangan diklaim tanpa ukur.",
+    "washes": [],
+    "wash_border_colour": "TIDAK ADA — base map tanpa wash/border colour wilayah",
+    "shield_di_map": "TIDAK ADA — shield negara dihilangkan dari map (shield power hanya di border bawah)",
+    "seeds": "views.SEEDS_REG + titik kota peristiwa (contoh (28.0,40.75))",
+    "sungai": {
+      "sumber": "Natural Earth ne_10m_rivers_lake_centerlines.geojson",
+      "warna_rgba": [
+        105,
+        120,
+        130,
+        110
+      ],
+      "lebar_px_render": 2,
+      "label_sungai": "tidak ditampilkan di contoh terkunci"
+    }
+  },
+  "colouring_cream": {
+    "paper_rgb": [
+      247,
+      239,
+      221
+    ],
+    "sea_rgb": [
+      243,
+      235,
+      216
+    ],
+    "palette": "sage",
+    "tint": 0.16,
+    "relief_gain": 0.46,
+    "contour": 500,
+    "contour_alpha": 0.3,
+    "coast_alpha": 0.35,
+    "feel": {
+      "paper": [
+        247,
+        239,
+        221
+      ],
+      "mottling": 0.14,
+      "texture": 1.3,
+      "sepia": [
+        140,
+        122,
+        98
+      ]
+    },
+    "grading": "cream menyatu border floral emas; laut cream, bukan biru/pink wash wilayah"
+  },
+  "tekstur_keras": {
+    "contrast": 1.08,
+    "color_saturation": 1.1,
+    "unsharp_mask": {
+      "radius": 2.2,
+      "percent": 85,
+      "threshold": 1
+    },
+    "aturan": "tekstur relief dikeraskan sesudah render_base, sebelum label/simbol"
+  },
+  "font": {
+    "keluarga": "Alegreya (mapstyle/fonts)",
+    "kota_peristiwa": {
+      "font": "Alegreya-VF Bold",
+      "ukuran_px_render": 84,
+      "warna_rgba": [
+        25,
+        20,
+        16,
+        255
+      ],
+      "opacity": 1.0,
+      "aturan": "hanya nama kota peristiwa tegas gelap"
+    },
+    "label_lain_samar_tengah": {
+      "warna_rgba": [
+        122,
+        104,
+        80,
+        168
+      ],
+      "opacity_alpha": 168,
+      "catatan": "titik tengah antara samar pertama dan terlalu samar; jangan lebih samar dari ini"
+    },
+    "negara": {
+      "font": "AlegreyaSC-Bold",
+      "tracking_px_render": 14,
+      "ukuran_px_render": 54,
+      "contoh": [
+        [
+          "BULGARIA",
+          25.3,
+          43.55,
+          54
+        ],
+        [
+          "RUM",
+          33.6,
+          38.55,
+          54
+        ],
+        [
+          "BYZANTINE EMPIRE",
+          30.6,
+          37.45,
+          46,
+          "tracking 10"
+        ]
+      ]
+    },
+    "laut": {
+      "font": "AlegreyaSC-Bold",
+      "ukuran_px_render": 40,
+      "tracking_px_render": 12,
+      "contoh": [
+        "BLACK SEA",
+        34.2,
+        43.35
+      ]
+    },
+    "kota_lain": {
+      "font": "Alegreya Italic",
+      "ukuran_px_render": 42,
+      "warna": "samar tengah",
+      "offset_label_px_render": [
+        20,
+        0
+      ]
+    }
+  },
+  "simbol": {
+    "titik_kota_lain": {
+      "bentuk": "bulat gold",
+      "radius_px_render": 11,
+      "diameter_px_final_1280": 11,
+      "fill_rgb": [
+        201,
+        141,
+        32
+      ],
+      "outline_rgb": [
+        96,
+        62,
+        26
+      ],
+      "outline_px_render": 3,
+      "titik_merah_kota_lain": "dilarang, diganti gold"
+    },
+    "bulat_kota_peristiwa": {
+      "bentuk": "bulat merah, bukan logo castle",
+      "fill_rgb": [
+        178,
+        34,
+        28
+      ],
+      "outline_rgb": [
+        110,
+        20,
+        16
+      ],
+      "outline_px_render": 6,
+      "ring_dalam_rgba": [
+        240,
+        220,
+        200,
+        160
+      ],
+      "ring_offset_px_render": 13,
+      "ring_px_render": 3,
+      "radius_px_render": 46,
+      "diameter_px_final_1280": 46,
+      "riwayat": "gold besar ditolak terlalu besar -> merah -> zoom out -> dikecilkan 20% final",
+      "label_offset_px_render": [
+        72,
+        -6
+      ]
+    },
+    "logo_castle_di_map": "tidak dipakai untuk kota peristiwa thumbnail; diganti bulat merah kecil",
+    "shield": "tanpa shield di map"
+  },
+  "cek_wajib": [
+    "320x180: nama kota peristiwa + bulat merah terbaca",
+    "font lain samar tapi terbaca ukuran penuh",
+    "tidak ada wash wilayah, tidak ada shield di map",
+    "map dinilai tanpa border dulu, lalu composite border terkunci",
+    "vonis mata Skipper sebelum upload"
+  ]
+}
