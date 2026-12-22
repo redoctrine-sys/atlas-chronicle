@@ -509,6 +509,33 @@ class AuditMicro20261222(unittest.TestCase):
         berubah = (np.abs(org1 - grid).sum(2) > 0) & jauh_dari_x
         self.assertGreater(int(berubah.sum()), 200)
 
+    def test_panah_micro_gradasi_alpha_a(self):
+        # TERKUNCI Skipper 2026-12-22 13:50 "Kunci": gradasi A alpha,
+        # ekor transparan -> kepala pekat; rout terbalik makin hilang.
+        import numpy as np
+        from PIL import Image
+        from mapstyle import war_anim as WA
+        def render(tipe):
+            war = dict(blocks=[dict(side='a', lon=44.50, lat=33.31, color=[170, 40, 30],
+                                    len_km=0.5, thick_km=0.3, angle_deg=0,
+                                    path=[[44.20, 33.31]], arrow=True,
+                                    arrow_tipe=tipe, arrow_style='gradasi-alpha-A')])
+            sp = WA.spec(war, pasukan=None)
+            self.assertEqual(sp['arrows'][0]['tipe'], tipe)
+            self.assertEqual(sp['arrows'][0]['gaya'], 'gradasi-alpha-A')
+            to_px = lambda lo, la: (60 + (lo - 44.20) * 3000, 315 - (la - 33.31) * 3000)
+            base = Image.new('RGB', (1120, 630), (238, 229, 208))
+            return np.asarray(WA.draw(base, sp, WA.T0 + 1.0, to_px)).astype(int)
+        # panah membentang x=60..960 di y=315; blok kecil di ekor x~60
+        img = render('serang')
+        ekor = 238 - img[315, 150, 0]    # u~0.10: masih transparan
+        kepala = 238 - img[315, 870, 0]  # u~0.90: pekat
+        self.assertGreater(int(kepala), int(ekor) + 30)
+        img_r = render('rout')
+        ekor_r = 238 - img_r[315, 150, 0]
+        kepala_r = 238 - img_r[315, 870, 0]
+        self.assertGreater(int(ekor_r), int(kepala_r) + 8)
+
     def test_data_shot_b4_micro_format_engine(self):
         import math
         p = os.path.normpath(os.path.join(

@@ -1033,8 +1033,14 @@ sana. **Episode 1 apa adanya**, tidak render ulang karena bagian ini.
   satu leader per pihak; view selalu kiri vs kanan, map
   dirotasi, utara menyesuaikan. Shot plan micro wajib
   mengikuti unit ini; gate `unit_micro`. Vonis final logo
-  outline Skipper 2026-12-22 13:49 "Oke kunci". Tipe panah
-  micro BELUM terkunci (usul 5 tipe di map-timeline). Target
+  outline Skipper 2026-12-22 13:49 "Oke kunci". **Panah
+  micro TERKUNCI gradasi A alpha 13:50** ("Kunci"): ekor
+  transparan → kepala pekat, lima tipe serang/flank/mundur
+  putus-putus/rout berongga terbalik/tembakan titik (detail
+  map-timeline); shot plan micro yang memakai panah wajib
+  mendeklarasikan `arrow_tipe` + `arrow_style:
+  "gradasi-alpha-A"` di data-shot, gate `panah_micro`.
+  Target
   still hibrida micro belum ada angkanya — jangan salin angka
   war diam-diam, tandai terbuka di shot plan.
 - War detail menentukan still: bila micro war menjelaskan taktik,

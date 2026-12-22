@@ -1263,13 +1263,31 @@ sebelum hal-hal itu diperiksa.
   `unit_micro` + tes, skill map-timeline/story-and-shots/
   atlas-chronicle-engine, checklist. Renderer blok titik
   micro di engine belum selesai (jangan klaim render
-  produksi); pohon/gunung micro tetap terbuka; tipe panah
-  micro BELUM terkunci — koreksi Skipper 13:49: "Oke kunci"
-  atas sheet logo outline adalah kunci logo outline, bukan
-  panah; usul 5 tipe inti (serang padat,
-  flank padat melengkung, mundur teratur putus-putus, rout
-  berongga memudar, tembakan lengkung titik) menunggu
-  vonis Skipper.
+  produksi); pohon/gunung micro tetap terbuka. Koreksi
+  Skipper 13:49: "Oke kunci" atas sheet logo outline adalah
+  kunci logo outline, bukan panah.
+- **Panah micro TERKUNCI gradasi A alpha 2026-12-22 13:50
+  WIB:** Skipper "Kunci" atas sheet panah gradasi
+  (rekomendasi A alpha; B warna dan C taper+alpha tidak
+  dipilih). Ekor transparan → kepala pekat. Lima tipe
+  memakai gradasi A: serang gradasi padat, flank gradasi
+  melengkung lebih tipis, mundur teratur putus-putus +
+  gradasi (blok utuh), rout berongga + gradasi terbalik
+  makin hilang (satu-satunya terbalik, blok pecah organik),
+  tembakan lengkung titik makin besar+pekat ke sasaran;
+  serangan balik/kepung/mundur palsu/pengejaran =
+  komposisi, bukan tipe baru. Animasi: gradasi ikut tumbuh
+  ekor dulu kepala pekat terakhir, blok bergerak sepanjang
+  panah, panah memudar saat kontak. Propagasi: config
+  `panah_micro_terkunci` template + 24 blok, gate preflight
+  `panah_micro` ERROR ep2+ (panah micro wajib deklarasi
+  `arrow_tipe` lima tipe + `arrow_style=gradasi-alpha-A`)
+  + tes, renderer `war_anim` gradasi alpha per segmen bila
+  gaya dideklarasikan (tanpa deklarasi jalur lama war/ep1
+  tidak berubah), skill map-timeline/story-and-shots/
+  atlas-chronicle-engine, checklist. Renderer blok titik
+  micro tetap belum selesai; pohon/gunung micro dan war 350
+  tetap terbuka/kandidat.
 - **Transisi region→tactical TERKUNCI zoom saja
   2026-12-22 13:07 WIB:** klip uji 1 satu variabel Blok 4
   (B4-02 region 2000 → B4-03 tactical 1000; A cut bersih,

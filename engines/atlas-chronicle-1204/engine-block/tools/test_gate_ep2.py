@@ -407,6 +407,30 @@ def main():
         rc == 0 and 'unit_micro' not in gates(t, 'warn') and not gates(t),
         'rc=%s %s' % (rc, gates(t, 'warn')))
 
+    # 0a5d3. panah micro TERKUNCI gradasi A alpha (Skipper 2026-12-22 13:50 "Kunci")
+    rc, t, out = run_preflight(
+        [shot_pembuka(), shot('B1-02', level='micro', cam=[30.0, 40.0, _deg60],
+                              inset_keymap='war pojok kanan atas',
+                              war=dict(blocks=[dict(side='a', arrow=True),
+                                               dict(side='b', arrow=True, arrow_tipe='serang',
+                                                    arrow_style='padat')]))],
+        [pembuka(), baris('B1-02', 'The wings close.', offset=10)],
+        style_extra=_style_micro)
+    cek('panah micro tanpa deklarasi / gaya padat = ERROR panah_micro',
+        rc != 0 and 'panah_micro' in gates(t), 'rc=%s %s' % (rc, gates(t, 'warn')))
+    rc, t, out = run_preflight(
+        [shot_pembuka(), shot('B1-02', level='micro', cam=[30.0, 40.0, _deg60],
+                              inset_keymap='war pojok kanan atas',
+                              war=dict(blocks=[dict(side='a', arrow=True, arrow_tipe='flank',
+                                                    arrow_style='gradasi-alpha-A'),
+                                               dict(side='b', arrow=True, arrow_tipe='rout',
+                                                    arrow_style='gradasi-alpha-A')]))],
+        [pembuka(), baris('B1-02', 'The wings close.', offset=10)],
+        style_extra=_style_micro)
+    cek('POSITIF panah micro gradasi-alpha-A 5 tipe = tanpa ERROR panah_micro',
+        rc == 0 and 'panah_micro' not in gates(t, 'warn') and not gates(t),
+        'rc=%s %s' % (rc, gates(t, 'warn')))
+
     # 0a5e. transisi region->tactical TERKUNCI zoom saja (Skipper memilih C klip uji 1 2026-12-22)
     _style_tr = dict(tactical_dari_region=dict(on=True, zoom_km=1000),
                      region_tactical_terkunci=dict(on=True, zoom_region_km=2000,

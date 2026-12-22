@@ -29,7 +29,8 @@ Gate:
   zoom_tactical   ERROR ep2+: tactical terkunci 1000 km lebar kamera lintang pusat (Skipper 20:36); di luar toleransi 5% wajib alasan_zoom tertulis
   zoom_region     ERROR ep2+: region terkunci 2000 km lebar kamera lintang pusat (Skipper 22:13 Kunci); di luar toleransi 5% wajib alasan_zoom tertulis
   banner_region   ERROR ep2+
-  unit_micro      ERROR ep2+: unit micro TERKUNCI Skipper 2026-12-22 13:45 (blok titik memanjang atas-bawah tegak 0, satu logo unit pojok kanan atas infanteri tanpa, leader shield emblem power di posisi logo unit, TANPA banner, kiri vs kanan map rotate utara menyesuaikan); blok micro ber-banner / leader >1 per pihak / leader+logo_unit bersamaan / gaya logo unit bukan outline / gaya shield leader bukan solid = ERROR (vonis final logo outline Skipper 13:49 'Oke kunci'; tipe panah micro BELUM terkunci)
+  panah_micro     ERROR ep2+: panah micro TERKUNCI gradasi A alpha Skipper 2026-12-22 13:50 "Kunci" (ekor transparan -> kepala pekat, rout terbalik); blok micro ber-arrow wajib deklarasi arrow_tipe (serang|flank|mundur|rout|tembakan) + arrow_style=gradasi-alpha-A
+  unit_micro      ERROR ep2+: unit micro TERKUNCI Skipper 2026-12-22 13:45 (blok titik memanjang atas-bawah tegak 0, satu logo unit pojok kanan atas infanteri tanpa, leader shield emblem power di posisi logo unit, TANPA banner, kiri vs kanan map rotate utara menyesuaikan); blok micro ber-banner / leader >1 per pihak / leader+logo_unit bersamaan / gaya logo unit bukan outline / gaya shield leader bukan solid = ERROR (vonis final logo outline Skipper 13:49 'Oke kunci'; panah micro gradasi A terkunci 13:50, gate panah_micro)
   zoom_micro      ERROR ep2+: micro terkunci 60 km (Skipper setuju rekomendasi A Case 5 2026-12-22); di luar toleransi 5% wajib alasan_zoom tertulis (laut Petrion pengecualian beralasan)
   transisi_region_tactical ERROR ep2+: region->tactical dalam arc = zoom saja 0,8 dtk tanpa blend/pan (Skipper memilih C klip uji 1 Blok 4 2026-12-22); shot tactical sesudah region wajib deklarasi transisi_dari_sebelumnya=zoom-saja bila config menguncinya
   camp_region     ERROR ep2+: camp/event kecil di region dilarang, hanya tactical/war (cincin event kota penting tetap): banner/shield pasukan di region dilarang, hanya tactical/war (Skipper 21:55)
@@ -404,6 +405,28 @@ def run_block(assets, n, deny, over, plan):
                 if _n > 1:
                     add(k, 'unit_micro', 'error',
                         'leader micro pihak %r ada %d: satu leader block per pihak/komandan bernama (unit terkunci 13:45)' % (_side, _n))
+        # panah micro TERKUNCI gradasi A alpha (Skipper 2026-12-22 13:50
+        # "Kunci" atas sheet panah gradasi, rekomendasi A): ekor transparan
+        # -> kepala pekat; 5 tipe serang/flank/mundur/rout/tembakan memakai
+        # gradasi itu (rout terbalik). Deklarasi wajib di blok ber-arrow.
+        if EPISODE[0] >= 2 and _shot_level(s, cfg) == 'micro':
+            for _b in ((s.get('war') or {}).get('blocks') or []):
+                if not _b.get('arrow'):
+                    continue
+                _ar = _b.get('arrow')
+                _tipe = _b.get('arrow_tipe') or _b.get('panah_tipe')
+                _gaya = _b.get('arrow_style') or _b.get('panah_gaya')
+                if isinstance(_ar, dict):
+                    _tipe = _tipe or _ar.get('tipe') or _ar.get('type')
+                    _gaya = _gaya or _ar.get('gaya') or _ar.get('style')
+                elif isinstance(_ar, str):
+                    _tipe = _tipe or _ar
+                if _tipe not in ('serang', 'flank', 'mundur', 'rout', 'tembakan'):
+                    add(k, 'panah_micro', 'error',
+                        'arrow_tipe panah micro %r: wajib salah satu serang|flank|mundur|rout|tembakan (5 tipe terkunci gradasi A Skipper 13:50)' % (_tipe,))
+                if _gaya != 'gradasi-alpha-A':
+                    add(k, 'panah_micro', 'error',
+                        'arrow_style panah micro %r: wajib gradasi-alpha-A, ekor transparan -> kepala pekat (TERKUNCI Skipper 13:50 Kunci; B warna/C taper tidak dipilih)' % (_gaya,))
         # camp/event kecil hanya tactical/war (Skipper 21:37-21:55):
         # pin region bukan kota penting/kota resmi = camp/event kecil.
         if EPISODE[0] >= 2 and _shot_level(s, cfg) == 'region' and s.get('pins'):

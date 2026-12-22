@@ -5,6 +5,11 @@ Data (shot['war']), all optional; a war shot without these stays fully static (b
   blocks[i].path    [[lon,lat],...]  where the block starts and how it gets to its final position (block lon/lat). Sourced routes only.
   blocks[i].breaks  true             this block scatters and fades after contact (the side that breaks / retreats)
   blocks[i].arrow   true             a war arrow grows along this block's path before it moves (max 2 per side)
+  blocks[i].arrow_tipe / arrow_style micro arrow type + style (TERKUNCI Skipper 2026-12-22 13:50
+                                     "Kunci" gradient A): arrow_style="gradasi-alpha-A" (tail
+                                     transparent -> head opaque; rout reversed), arrow_tipe in
+                                     serang|flank|mundur|rout|tembakan. Aliases panah_tipe /
+                                     panah_gaya accepted. Undeclared = legacy solid war arrow.
   contact           {lon,lat}        where the X appears (required when any block breaks)
 Beats (seconds after the animation start T0): arrow grows 0-1, blocks approach 1-3, contact X 3.0-3.4, arrows fade 3.2-3.7, break 3.8-5.4, hold to 6.
 Rules (docs 3.4): no path = no arrow; blocks move straight along their path, flat to the front, settling into the sourced orientation at the end."""
@@ -44,7 +49,16 @@ def spec(war, pasukan=None):   # pasukan='banner-shield' ep2+ terkunci (Skipper 
                           cols=max(3, int(round(b['len_km'] / 0.35))), rows=max(1, int(round(b['thick_km'] / 0.35))),
                           rot=math.radians(b.get('angle_deg', 0)), path=smooth, breaks=bool(b.get('breaks')), label=b.get('label')))
         if b.get('arrow') and len([a for a in arrows.values() if a['side'] == b['side']]) < 2:
-            arrows[len(arrows)] = dict(side=b['side'], path=smooth, fill=fill, edge=edge)
+            _ar = b.get('arrow')
+            _tipe = b.get('arrow_tipe') or b.get('panah_tipe')
+            _gaya = b.get('arrow_style') or b.get('panah_gaya')
+            if isinstance(_ar, dict):
+                _tipe = _tipe or _ar.get('tipe') or _ar.get('type')
+                _gaya = _gaya or _ar.get('gaya') or _ar.get('style')
+            elif isinstance(_ar, str):
+                _tipe = _tipe or _ar
+            arrows[len(arrows)] = dict(side=b['side'], path=smooth, fill=fill, edge=edge,
+                                       tipe=_tipe, gaya=_gaya)
     c = war.get('contact')
     return dict(units=units, arrows=list(arrows.values()), contact=(c['lon'], c['lat']) if c else None, pasukan=pasukan)
 
@@ -70,6 +84,47 @@ def _arrow_poly(P, frac, w0, w1, head):
     tip = Q[-1] + d[-1] * head; hw = w1 * 1.1
     return [tuple(p) for p in left] + [tuple(Q[-1] + nrm[-1] * hw), tuple(tip), tuple(Q[-1] - nrm[-1] * hw)] + [tuple(p) for p in right[::-1]]
 
+def _draw_arrow_gradasi(d, P, frac, fill, edge, fade_a, tipe, S):
+    """Panah micro gradasi A TERKUNCI Skipper 2026-12-22 13:50: alpha ekor
+    transparan -> kepala pekat per segmen (rout satu-satunya terbalik,
+    makin hilang; mundur putus-putus; tembakan titik membesar+pekat;
+    flank lebih tipis). P sudah px supersampled."""
+    n = max(2, int(len(P) * frac))
+    if n < 3: return
+    Q = P[:n]
+    cum = np.r_[0, np.cumsum(np.hypot(*np.diff(Q, axis=0).T))]; tot = cum[-1] + 1e-9
+    u = cum / tot
+    if tipe == 'tembakan':
+        # titik diinterpolasi sepanjang jalur (path data bisa jarang titiknya)
+        _tgt = np.r_[np.arange(0, tot, 18 * S), tot]
+        _qx = np.interp(_tgt, cum, Q[:, 0]); _qy = np.interp(_tgt, cum, Q[:, 1])
+        for _d_along, _x, _y in zip(_tgt, _qx, _qy):
+            _u = _d_along / tot
+            f = 0.08 + 0.92 * _u; r = (2 + 7 * _u) * S
+            al = int(255 * 0.85 * fade_a * f)
+            d.ellipse([_x-r, _y-r, _x+r, _y+r], fill=fill + (al,))
+        return
+    w0, w1 = (3 * S, 8 * S) if tipe == 'flank' else (5 * S, 14 * S)
+    w = w0 + (w1 - w0) * u
+    dv = np.gradient(Q, axis=0); dv /= np.hypot(dv[:, 0], dv[:, 1])[:, None] + 1e-9
+    nrm = np.stack([-dv[:, 1], dv[:, 0]], 1)
+    left = Q + nrm * (w / 2)[:, None]; right = Q - nrm * (w / 2)[:, None]
+    for i in range(len(Q) - 1):
+        um = 0.5 * (u[i] + u[i + 1])
+        if tipe == 'mundur' and int(um * 8) % 2 == 1: continue   # putus-putus, blok utuh
+        f = (1.0 - um) if tipe == 'rout' else um                  # rout gradasi terbalik
+        al = int(255 * 0.85 * fade_a * (0.08 + 0.92 * f))
+        quad = [tuple(left[i]), tuple(left[i+1]), tuple(right[i+1]), tuple(right[i])]
+        if tipe == 'rout':   # berongga: isi sangat tipis, tepi yang terbaca
+            d.polygon(quad, fill=fill + (int(al * 0.35),), outline=edge + (al,))
+        else:
+            d.polygon(quad, fill=fill + (al,))
+    tip = Q[-1] + dv[-1] * 26 * S; hw = w1 * 1.1
+    f_head = 0.25 if tipe == 'rout' else 1.0
+    al = int(255 * 0.85 * fade_a * f_head)
+    d.polygon([tuple(Q[-1] + nrm[-1] * hw), tuple(tip), tuple(Q[-1] - nrm[-1] * hw)],
+              fill=fill + (al,))
+
 def draw(frame, sp, lt, to_px):
     """frame: RGBA/RGB PIL image (map area at its origin); lt: seconds since shot start; to_px(lon, lat) -> frame px."""
     t = lt - T0
@@ -88,6 +143,9 @@ def draw(frame, sp, lt, to_px):
         frac = _ease(t / 1.0)
         if frac <= 0 or fade_a <= 0: continue
         P = np.array([to_px(lo, la) for lo, la in ar['path']]) * S
+        if str(ar.get('gaya') or '').startswith('gradasi-alpha'):
+            _draw_arrow_gradasi(d, P, frac, ar['fill'], ar['edge'], fade_a, ar.get('tipe'), S)
+            continue
         poly = _arrow_poly(P, frac, 5 * S, 14 * S, 26 * S)
         if poly:
             al = int(255 * 0.85 * fade_a); d.polygon(poly, fill=ar['fill'] + (al,), outline=ar['edge'] + (al,))

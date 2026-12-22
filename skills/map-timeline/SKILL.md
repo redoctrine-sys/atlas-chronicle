@@ -1395,11 +1395,32 @@ DIPUTUSKAN: tidak ada (unit terkunci di bawah); kunci lama
   klaim render micro produksi sudah memakai unit ini sebelum
   renderer-nya dibuat dan divonis mata. Vonis final logo
   outline Skipper 2026-12-22 13:49 "Oke kunci" atas sheet
-  logo unit outline + shield leader solid. Tipe panah micro
-  BELUM terkunci (usul 5 tipe: serang padat, flank padat
-  melengkung, mundur teratur putus-putus, rout berongga
-  memudar, tembakan lengkung titik; serangan balik/kepung/
-  mundur palsu/pengejaran = komposisi, bukan tipe baru).
+  logo unit outline + shield leader solid.
+- **Panah micro TERKUNCI gradasi A alpha 2026-12-22 13:50
+  WIB** — Skipper: "Kunci" atas sheet panah gradasi
+  (rekomendasi A; B warna dan C taper+alpha tidak dipilih).
+  **Ekor transparan → kepala pekat**, arah terbaca dari
+  ujung paling pekat. Lima tipe memakai gradasi A: **serang**
+  gradasi padat; **flank** gradasi melengkung lebih tipis;
+  **mundur teratur** putus-putus + gradasi, blok utuh;
+  **rout** berongga + **gradasi terbalik makin hilang**
+  (satu-satunya yang terbalik), blok pecah organik;
+  **tembakan** lengkung titik makin besar+pekat ke sasaran.
+  Serangan balik/kepung/mundur palsu/pengejaran = komposisi
+  lima tipe itu, bukan tipe baru. Animasi: gradasi ikut
+  tumbuh (ekor muncul dulu, kepala pekat terakhir), blok
+  bergerak sepanjang panah, panah memudar saat kontak.
+  Deklarasi data-shot `war.blocks[]`: `arrow_tipe`
+  (serang|flank|mundur|rout|tembakan) +
+  `arrow_style: "gradasi-alpha-A"`; gate preflight
+  `panah_micro` ERROR ep2+ bila panah micro tanpa deklarasi,
+  tipe di luar lima, atau gaya bukan gradasi-alpha-A.
+  Config `war_micro_terkunci.panah_micro_terkunci` template
+  + 24 blok. Renderer `war_anim` menggambar gradasi alpha
+  per segmen bila gaya dideklarasikan; tanpa deklarasi jalur
+  lama war/ep1 tidak berubah. Renderer blok titik micro
+  tetap belum selesai — kunci panah ini tidak berarti render
+  micro produksi utuh sudah terbukti.
 - **Banner hanya tactical dan war** (vonis 2026-12-21 21:55);
   micro tanpa banner (unit terkunci 13:45 di atas);
   pohon/gunung di micro tetap terbuka, jangan anggap sudah
