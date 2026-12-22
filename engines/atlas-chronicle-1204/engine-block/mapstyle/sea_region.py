@@ -13,10 +13,18 @@ paper_texture, label, dan furniture. Builder base world ep2+
 memakai `kit.sea_wash_layer()` dengan raster land mask asli
 (Natural Earth/DEM) sebelum label digambar.
 
-Target visual tidak berubah: pigmen (172,199,217), opacity
+Target visual region+tactical: pigmen (172,199,217), opacity
 rata-rata 0,75, variasi frekuensi rendah, pooling dekat pantai,
-tekstur parchment tembus, hasil kebiruan lembut B>R. Level
-world+region+tactical; war/micro acuan dan ep1 tidak berubah.
+tekstur parchment tembus, hasil kebiruan lembut B>R.
+
+WORLD BEDA (Skipper 2026-12-23 00:01, konsul Opus): laut world
+TIDAK kebiruan; berwarna + grading seperti micro map. Inti sungai
+micro terukur (212,195,163) tan-abu hangat (hampir sama sungai
+war 212,197,164), jadi pigmen world (201,185,157) supaya wash
+opacity 0,75 di atas paper (246,224,182) menghasilkan
+~(212,195,163). Inset WORLD di region = render parent world
+asli, ikut grading micro ini (bukan dipaksa biru). War/micro
+acuan dan ep1 tidak berubah.
 """
 SEA_WASH_EP2 = dict(
     model='sea-wash-masking-selection-land-mask-base',
@@ -30,20 +38,35 @@ OPACITY_WASH_SEA = SEA_WASH_EP2['opacity']
 WARNA_SEA_KEBIRUAN = SEA_WASH_EP2['pigmen']
 WARNA_SEA_REGION = WARNA_SEA_KEBIRUAN
 WARNA_SEA_TACTICAL = WARNA_SEA_KEBIRUAN
-LEVEL_SEA_KEBIRUAN = ['world', 'region', 'tactical']
-INSET_IKUT_KEBIRUAN = True  # inset = render parent asli, ikut base-nya
+LEVEL_SEA_KEBIRUAN = ['region', 'tactical']  # world BUKAN kebiruan (00:01)
+# World: grading micro terukur, bukan biru (Skipper 2026-12-23 00:01)
+SEA_WORLD_MICRO = dict(
+    model='sea-world-grading-micro-tidak-kebiruan',
+    pigmen=(201, 185, 157), paper=(246, 224, 182),
+    opacity=0.75, variasi=0.10, variasi_px=90.0,
+    pooling=0.10, pooling_px=36.0, floor=0.55, ceil=0.92,
+    target_hasil=(212, 195, 163))  # inti sungai micro terukur
+LEVEL_SEA_WORLD_MICRO = ['world']
+INSET_IKUT_KEBIRUAN = True  # inset region/tactical; inset world ikut world
 
 __all__ = ['MODEL', 'MODEL_LAMA_FILL_PAKSA', 'OPACITY_WASH_SEA',
            'WARNA_SEA_KEBIRUAN', 'WARNA_SEA_REGION',
            'WARNA_SEA_TACTICAL', 'LEVEL_SEA_KEBIRUAN',
-           'INSET_IKUT_KEBIRUAN', 'SEA_WASH_EP2',
+           'INSET_IKUT_KEBIRUAN', 'SEA_WASH_EP2', 'SEA_WORLD_MICRO',
+           'LEVEL_SEA_WORLD_MICRO',
            'sea_wash_cfg', 'sea_wash_layer']
 
 
-def sea_wash_cfg(cfg):
+def sea_wash_cfg(cfg, level=None):
+    # level='world' -> grading micro tidak kebiruan (00:01)
     """style.sea_region_terkunci -> dict sea wash atau None (ep1/lama)."""
     if not cfg:
         return None
+    if level == 'world':
+        out = dict(SEA_WORLD_MICRO)
+        if isinstance(cfg, dict) and cfg.get('opacity_wash') is not None:
+            out['opacity'] = float(cfg['opacity_wash'])
+        return out
     if cfg is True:
         return dict(SEA_WASH_EP2)
     if isinstance(cfg, dict):

@@ -88,10 +88,10 @@ def config_blok(n, style_extra=None):
                           on=True,
                           model='presisi-footprint-di-air-river-anchor-tengah-busur'),
                       judul_atas_region_terkunci=dict(
-                          on=True, model='act-arc-blok-tahun-divider-acanthus-atas-garis-bawah-center-skala90-bawah-border',
+                          on=True, model='act-arc-blok-tahun-divider-acanthus-atas-ditinggikan-garis-bawah-center-skala90-bawah-border',
                           format_nama='Act {babak}. {arc}: {blok} ({tahun})',
                           format_prolog_epilog='Prologue: {blok} ({tahun}) / Epilogue: {blok} ({tahun})',
-                          skala=0.9, y_1080p=62),
+                          skala=0.9, y_1080p=62, tinggi_1080p=108, ornamen_tinggi_1080p=58),
                       font_legend_inset_terkunci=dict(
                           on=True, model='alegreya-sama-subtitle-size-disesuaikan',
                           font_family='Alegreya'),
@@ -102,7 +102,7 @@ def config_blok(n, style_extra=None):
                       sea_region_terkunci=dict(
                           on=True, model='sea-wash-masking-selection-land-mask-base',
                           warna_sea_region=[172, 199, 217], opacity_wash=0.75,
-                          level=['world', 'region', 'tactical']),
+                          level=['region', 'tactical'], level_world=['world'], warna_sea_world=[201, 185, 157]),
                       castle_micro_terkunci=dict(
                           on=True, model='denah-datar-tampak-atas-footprint-dinding-menara-persegi-gerbang-blok-atap-jalan', zoom_micro_km=10),
                       lima_level_terkunci=dict(
@@ -553,6 +553,20 @@ def main():
             level=['world', 'region', 'tactical'])))
     cek('config sea fill paksa lama = ERROR sea_region (masking selection 23:56)',
         rc == 2 and 'sea_region' in gates(t), 'rc=%s %s' % (rc, gates(t)))
+    rc, t, out = run_preflight([shot_pembuka()], [pembuka()],
+        style_extra=dict(sea_region_terkunci=dict(
+            on=True, model='sea-wash-masking-selection-land-mask-base',
+            warna_sea_region=[172, 199, 217], opacity_wash=0.75,
+            level=['world', 'region', 'tactical'])))
+    cek('config sea world kebiruan lama = ERROR sea_region (world grading micro 00:01)',
+        rc == 2 and 'sea_region' in gates(t), 'rc=%s %s' % (rc, gates(t)))
+    from mapstyle.sea_region import sea_wash_cfg as _swc, SEA_WORLD_MICRO as _swm
+    _wimg, _walpha, _wmask = _swl(_land, _swc(True, level='world'))
+    _wmed = _np.median(_wimg[_wmask], axis=0)
+    cek('sea world grading micro tidak kebiruan: median ~(212,195,163) B<R',
+        _swm['pigmen'] == (201, 185, 157) and _wmed[2] < _wmed[0] - 30
+        and all(abs(float(_wmed[c]) - (212, 195, 163)[c]) <= 6 for c in range(3)),
+        'median=%s' % (_wmed,))
     from mapstyle.frame_furniture import (judul_atas_region as _jar,
         judul_atas_prolog_epilog as _jpe,
         JUDUL_ATAS_REGION_FORMAT as _jaf, JUDUL_ATAS_REGION_MODEL as _jam,
@@ -564,9 +578,9 @@ def main():
         INSET_TAB_FONT_PX as _it)
     cek('renderer format judul atas skala90 bawah border + prolog/epilog + font legend/inset Alegreya terkunci',
         _jaf == 'Act {babak}. {arc}: {blok} ({tahun})'
-        and _jam == 'act-arc-blok-tahun-divider-acanthus-atas-garis-bawah-center-skala90-bawah-border'
+        and _jam == 'act-arc-blok-tahun-divider-acanthus-atas-ditinggikan-garis-bawah-center-skala90-bawah-border'
         and _jap == 'center-atas-bawah-border'
-        and (_jsk, _jy, _jtg, _jfp, _jpx) == (0.9, 62, 92, 31, 81)
+        and (_jsk, _jy, _jtg, _jfp, _jpx) == (0.9, 62, 108, 31, 81)
         and _jar(2, 'Baghdad', 'The Fall of Baghdad', 1258)
         == 'Act 2. Baghdad: The Fall of Baghdad (1258)'
         and _jpe('Prologue', 'The World Before', 1251)

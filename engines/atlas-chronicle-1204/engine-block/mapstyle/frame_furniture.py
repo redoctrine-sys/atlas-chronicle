@@ -250,22 +250,22 @@ def draw_inset_panel(img, rect, map_img, skala=1.0):
 # rentang tahun, tanpa judul babak puitis. Kapitalisasi apa adanya.
 # Prolog/epilog tanpa Act/arc: "Prologue: {Nama blok} ({tahun})" /
 # "Epilogue: {Nama blok} ({tahun})" (dicatat 23:29-23:30).
-JUDUL_ATAS_REGION_MODEL = "act-arc-blok-tahun-divider-acanthus-atas-garis-bawah-center-skala90-bawah-border"
+JUDUL_ATAS_REGION_MODEL = "act-arc-blok-tahun-divider-acanthus-atas-ditinggikan-garis-bawah-center-skala90-bawah-border"
 JUDUL_ATAS_REGION_FORMAT = "Act {babak}. {arc}: {blok} ({tahun})"
 JUDUL_ATAS_PROLOG_FORMAT = "Prologue: {blok} ({tahun})"
 JUDUL_ATAS_EPILOG_FORMAT = "Epilogue: {blok} ({tahun})"
 JUDUL_ATAS_REGION_SKALA = 0.90        # 10% lebih kecil (Skipper 23:29)
 JUDUL_BORDER_ATAS_TEPI_DALAM_Y = 56   # tepi dalam border floral atas, terukur frame region2000
 JUDUL_ATAS_REGION_Y = 62              # di bawah tepi dalam border (bukan y8 lama yang bertumbukan)
-JUDUL_ATAS_REGION_TINGGI = 92         # 102 * 0,90
+JUDUL_ATAS_REGION_TINGGI = 108        # ornamen ditinggikan (Skipper 2026-12-23 00:01, konsul Opus)
 JUDUL_ATAS_REGION_FONT_PX = 31        # 34 * 0,90
 JUDUL_ATAS_REGION_FONT_MIN_PX = 22    # 24 * 0,90
 JUDUL_ATAS_REGION_PADDING_X = 81      # 90 * 0,90, divider lebih lebar dari teks
 JUDUL_ATAS_REGION_KANAN_MAKS = 1528  # 32px sebelum inset x1560
-JUDUL_ORNAMEN_TINGGI = 43             # 48 * 0,90
-JUDUL_PUSAT_TEKS_DY = 63              # 70 * 0,90 dari tepi atas rect
-JUDUL_TEKS_DY = 63.9                  # 71 * 0,90
-JUDUL_GARIS_DY = 86.4                 # 96 * 0,90
+JUDUL_ORNAMEN_TINGGI = 58             # 43 gepeng -> 58, aspek aset dijaga
+JUDUL_PUSAT_TEKS_DY = 79              # ikut ornamen ditinggikan
+JUDUL_TEKS_DY = 79.9
+JUDUL_GARIS_DY = 102.4
 JUDUL_ATAS_REGION_BORDER = "divider-acanthus-atas-garis-bawah-referensi"
 JUDUL_ATAS_REGION_POSISI = "center-atas-bawah-border"
 
@@ -374,7 +374,7 @@ def draw_divider_title_panel(img, rect, skala=1.0):
     from PIL import Image, ImageDraw, ImageFilter
     x0, y0, x1, y1 = rect
     lebar = x1 - x0
-    # pusat teks 63px/1080p dari tepi atas rect (70 * skala judul
+    # pusat teks 79px/1080p dari tepi atas rect (70 * skala judul
     # 0,90, Skipper 23:29), bukan tengah rect
     pusat_teks_y = y0 + JUDUL_PUSAT_TEKS_DY * skala
     halo = Image.new("RGBA", img.size, (0, 0, 0, 0))
@@ -390,12 +390,18 @@ def draw_divider_title_panel(img, rect, skala=1.0):
     aset = Image.open(os.path.join(
         os.path.dirname(os.path.abspath(__file__)), "assets",
         "divider-acanthus-sepia.png")).convert("RGBA")
-    # tinggi ornamen atas 43px/1080p (48 * skala judul 0,90)
+    # Ornamen atas DITINGGIKAN 43->58px/1080p, aspek aset DIJAGA
+    # (Skipper 2026-12-23 00:01 "seperti di scale ke bawah"; konsul
+    # Opus: resize non-uniform lama membuang rasio aset 1200x137).
+    # Lebar ornamen = tinggi * W/H aset, di tengah; garis bawah
+    # tetap selebar penuh rect. Horizontal/font/padding skala 0,90
+    # tidak berubah, y0=62 tetap di bawah border peta.
     tinggi_orn = round(JUDUL_ORNAMEN_TINGGI * skala)
-    orn = aset.resize((round(lebar), tinggi_orn), Image.LANCZOS)
-    base.alpha_composite(orn, (round(x0), round(y0)))
-    # bawah: hanya garis lurus divider di y0+86,4px/1080p
-    # (96 * skala judul 0,90), rentang x mengikuti garis pada aset
+    lebar_orn = round(tinggi_orn * aset.size[0] / aset.size[1])
+    orn = aset.resize((lebar_orn, tinggi_orn), Image.LANCZOS)
+    base.alpha_composite(orn, (round(x0 + (lebar - lebar_orn) / 2),
+                               round(y0)))
+    # bawah: hanya garis lurus divider di y0+102,4px/1080p, rentang x mengikuti garis pada aset
     bd = ImageDraw.Draw(base)
     garis_y = y0 + JUDUL_GARIS_DY * skala
     bd.line([(x0 + lebar * 11 / 1200, garis_y),
