@@ -122,3 +122,19 @@ Aturan proses yang mengikat di semua tahap:
 - Usage logging tiap generate di `log-usage.md` proyek.
 - Keputusan format/konsep/produksi besar dipropagasi ke skill saat
   itu juga, tidak menunggu terbit.
+
+## Tambahan 2026-12-22
+
+- [ ] Thumbnail episode baru: border regenerate dari acuan
+  `engines/thumbnail-engine/` divonis Skipper, map syarat
+  terkunci, cek 320×180, guard border ep1 tidak dilanggar.
+- [ ] War/micro: motion v3 tidak diubah diam-diam, blok formasi
+  kecil, rout hollow, inset keymap, detail [BELUM VERIFIED]
+  schematic, benteng tidak diregenerate, ship v4 dari
+  `engines/ship-v4-terkunci/`.
+- [ ] Editing taste: tiap cut ada what-breaks + dua sisi cut,
+  gate tahap draft/assembly/render/signoff tidak dilompat,
+  QC bisu/hanya-SFX/VO+BGM/320px sebelum signoff.
+- [ ] Three.js bila dipakai: case-by-case tercatat, label/base
+  Pillow, seek(t) deterministik + seed, satu lane 1080p,
+  vonis mata Skipper untuk layer 3D baru.

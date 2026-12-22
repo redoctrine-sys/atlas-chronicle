@@ -971,3 +971,24 @@ sana. **Episode 1 apa adanya**, tidak render ulang karena bagian ini.
 
 - **Kartu basi dikosongkan di shot montase/putar** (Skipper 2026-12-11): kartu fakta yang tetap tampil melintasi konteks baru terbaca sebagai fakta usang; kosongkan/sembunyikan selama shot montase/putar.
 - **SFX cue identik digabung**: dua cue berkas sama dengan onset <3 frame (0,1 dtk @30fps) digabung satu cue onset paling awal, gain tidak dijumlah; pilihan SFX final lewat pencipta-bgm-sfx (lisensi+ledger).
+
+## Editing taste + war/micro (2026-12-22)
+
+- Tiap beat/cut war/micro dijawab di shot plan: apa yang rusak
+  bila cut ini dibuang, dua sisi cut, jangkar bentuk utama di
+  titik layar yang sama antar-skala, arah flank menyambung.
+  Gate bertahap draft→assembly→render→signoff di repo terpisah
+  `beegnyc-editing-taste`; contoh timeline baru draft, jangan
+  klaim assembly/render sebelum file render + VO/BGM + QC ada.
+- War detail menentukan still: bila micro war menjelaskan taktik,
+  still pertempuran berkurang dan menunjukkan akibat/sisi manusia,
+  bukan mengulang gerak pasukan. Shot plan war wajib menandai
+  detail [BELUM VERIFIED]/schematic; narasi Baghdad boleh
+  di-twist mengikuti visual hanya sesudah style terkunci dan
+  perubahan kata spesifik tetap vonis Skipper.
+- Thumbnail: engine repo `engines/thumbnail-engine/` adalah rumah
+  kanonik (border+font layer atas, still/map layer bawah, guard
+  border ep1, cek 320×180). Path lokal produksi-1258 di aturan
+  thumbnail atas adalah asal aset, bukan acuan produksi baru.
+  Thumbnail episode 1 border+map sudah live 2026-12-22, jangan
+  ganti tanpa perintah Skipper.

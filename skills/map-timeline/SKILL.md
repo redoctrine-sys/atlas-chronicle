@@ -1271,3 +1271,99 @@ daratan + antialias + MultiPolygon + dens 0..1 (partisi/vasal/
 dens tetap milik `build_washes`, dijembatani `from_washes`);
 urutan LayerStack disamakan engine lama
 base/wilayah/glyph/label/pasukan/efek.
+
+## Aset ship war/micro v4 — TERKUNCI (Skipper 2026-12-22 07:57 WIB)
+
+Vonis Skipper atas sheet ship Sonnet v4: **"Kunci"**. Aset terkunci di
+`engines/ship-v4-terkunci/` di repo ini (sheet + kode
+`ship_v4_terkunci.py` + 18 PNG transparan per faksi
+war48/micro86/besar300 + README aturan; disalin dari
+`~/workspace/produksi-1258/loop-micro-war/aset-terkunci/ship-v4/`
+atas perintah Skipper 2026-12-22 update skill/engine repo).
+
+Aturan terkunci: basis geometri kapal Venesia existing
+`venice_symbol`, bukan gambar ulang; **bodi cokelat kayu `#7A4F2B`,
+bukan hitam** (garis papan `#4E311B`, tiang `#5D3D22`); **layar
+ditinggikan +35%** dari pangkal (`SAIL_TALL = 1.35`), layar krem;
+**dayung emas** inti `#CE9E3A` tepi cokelat tua `#603E1A`, 8 dayung,
+sama semua faksi, warna berbeda dari bodi/layar; **ujung dayung
+lonjong/oval** searah gagang; **dayung layer di atas bodi perahu**
+(bodi + pita lambung dulu, dayung sesudahnya menimpa bodi).
+**Variasi warna faksi** di garis layar + panji + pita lambung (kode
+warna produksi, bukan bendera asli): Venesia `#285496`, Bizantium
+`#693A8C`, Latin/Crusader `#BE5228`, Mongol `#B63224` (anakronis
+kapal laut 1258, hanya bila cerita butuh), Mamluk `#186860`, Genoa
+`#961E46`. Ukuran acuan war 48px, micro 86px.
+
+Batasan: **benteng/castle war/micro tetap salah kata Skipper, tidak
+disentuh** dalam penguncian ini dan jangan diregenerate tanpa
+perintah baru; logo lingkaran merah castle region/tactical tidak
+berubah.
+
+## War/micro, editing taste, Three.js — status 2026-12-22
+
+Sumber keputusan: loop war/micro malam 2026-12-21, review beda
+referensi Cannae + Sonnet, regenerasi Opus v3, vonis Skipper
+2026-12-22. **War map belum terkunci, micro war map usulan
+Skipper belum terkunci** — jangan klaim terkunci.
+
+- **Motion v3 Ain Jalut = acuan emas arah gerak.** Skipper
+  2026-12-22: "Kalau motionnya udah bagus." Arc-length path, pose
+  murni `seek(t)`, blok grid kecil formasi (bukan slab raksasa),
+  morph grid→titik organik hanya saat kontak, panah digambar dulu
+  baru blok bergerak kaku sepanjang panah, rout panah **hollow**
+  (bukan putus-putus), hold hasil akhir. Mengubah motion v3 =
+  eskalasi ke Skipper, bukan perbaikan diam-diam.
+- **Bahasa blok war/micro:** banyak blok kecil formasi
+  sayap–tengah–cadangan / cincin sektor kepung / bulan sabit,
+  bukan satu blok tunggal (Skipper: "Aku ingin ini tidak single
+  blok gini", acuan Cannae). War 350 km + blok −25% adalah
+  kandidat uji, belum vonis kunci. Micro hanya bila detail perang
+  ada dan menentukan hasil; skala micro 100 vs 60 km **belum
+  diputuskan Skipper** (laut Petrion ±8 km pengecualian mekanisme,
+  belum vonis). Detail fase belum verified wajib
+  schematic/[BELUM VERIFIED], tidak jadi fakta persis VO/label.
+- **Banner hanya tactical dan war** (vonis 2026-12-21 21:55);
+  banner di micro dan pohon/gunung di micro = interpretasi terbuka
+  yang ditandai review Sonnet, jangan anggap sudah diizinkan.
+  Pohon/gunung tidak ditampilkan region/tactical, muncul di war.
+  Inset keymap region pojok kanan atas wajib war/tactical; inset
+  micro = war. Furniture legenda pola dua kolom + scale bar dari
+  crop nyata; kompas dekorasi P2 kata Sonnet, bukan gerbang.
+- **Benteng/castle war/micro DILARANG regenerate** — percobaan
+  bangunan/benteng dinyatakan salah Skipper 2026-12-22
+  ("Benteng salah. Gausah di regenerate dulu"), 2D maupun 3D,
+  sampai perintah baru. Logo lingkaran merah castle
+  region/tactical tidak berubah. Aset existing dipakai apa adanya
+  (banner varian 3, castle lingkaran merah, shield, pohon model 4,
+  gunung tunggal, ship v4); aset gambar-ulang Opus mentah ditolak
+  Skipper, bukan acuan produksi.
+- **Editing taste (repo terpisah `beegnyc-editing-taste`):** metode
+  postingan beegnyc bukan tutorial Three.js — 22 tutorial editing
+  ditengok, tiap cut dijawab "what breaks if removed" + dua sisi
+  cut, disimpan sebagai skill + gate bertahap
+  draft→assembly→render→signoff. Aturan yang mengikat war map:
+  beat bukan cut tiap 2–3 dtk (angka usulan agent), jangkar bentuk
+  utama tetap di titik layar sama antar-skala (extent box), arah
+  flank/jangkar menyambung, kecepatan blok sama antar-cut lalu
+  melambat untuk reveal, transisi bertujuan atau cut bersih/fade
+  ≤0,15 dtk, warna muted pop satu-dua (merah event + pasukan
+  aktif), hold hasil ≥1 dtk, QC bisu/hanya-SFX/VO+BGM/320px.
+  Contoh Ain Jalut/Baghdad/laut baru lolos gate **draft**;
+  assembly/render/signoff FAIL sampai benar-benar dirakit.
+  Sumber tutorial 08/17–22 belum terverifikasi live, tidak boleh
+  jadi dasar aturan.
+- **Three.js (repo terpisah `threejs-skill-lab`):** kategori
+  case-by-case — kuat untuk instancing pasukan, terrain war/micro
+  selektif, kamera, shader air/api/debu; sebagian untuk war map
+  (base parchment + label tetap Pillow terkunci, Three.js layer
+  aksi saja), kapal (ship v4 glyph terkunci, versi 3D wajib vonis
+  mata), panah (semantik terkunci lebih presisi overlay 2D),
+  postprocessing selektif; **jangan pakai** untuk label utama,
+  region/tactical/world terkunci, thumbnail, benteng. Render
+  final wajib deterministik `seek(t)` + seed, satu lane 1080p;
+  verifikasi 2026-12-22: 13 contoh ter-render, seek hash identik,
+  tapi VM tanpa GPU fisik (SwiftShader software) — kecepatan GPU
+  PC Skipper belum terverifikasi, ukur sebelum produksi.
+  Migrasi per shot/layer dengan vonis mata Skipper, bukan migrasi
+  engine karena terlihat modern.

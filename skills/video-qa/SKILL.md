@@ -140,3 +140,16 @@ Fullscreen hanya selingan 3–4 dtk antarblok/shot statis ≥12 dtk (ep2+ war be
 - **Facing/movement direction.** Subjects move the way they face: nose/front line leads, tail-first = FAIL, judged across frames for the whole clip, not one frame. Troop-block front faces the opponent/target city; arrows/tokens/ships move toward the narrated destination, never away or reversing without an event. Listener/crowd groups face the subject they attend to.
 - **Gate fakta + bingkai (ww)–(ggg), salinan map-timeline L33 v0.3.22 — GAGAL bila:** (ww) sungai tidak mengikuti lembah: garis wajib dari vektor bersumber (NE/HydroRIVERS) atau ditelusur dari DEM, dan di frame ber-DEM ≥95% panjangnya ≤15 m di atas dasar lembah terdekat (±3 km) [T]; titik manual ditolak; (xx) posisi pasukan/leader tanpa sumber: tiap blok dan perisai punya catatan sumber + status (pasti/perkiraan/skematis); pihak yang terkepung digambar DI DALAM bentengnya, bukan berbaris dari luar; jumlah blok yang tak bersumber tidak boleh menyiratkan rasio kekuatan; (yy) batas wilayah dibuat dari ambang koordinat/piksel (`y > 565`) atau digeser supaya terbaca; (zz) keadaan peta mendahului atau tertinggal dari tanggal baris VO (polity, warna, panah, tanggal kartus); satu frame hanya satu tanggal, frame bukti tidak ditempeli tahun baru di atas tanggal lama; (aaa) formasi pertempuran disalin dari templat: letak, arah hadap, dan titik ✕ dua pertempuran berbeda identik tanpa dasar sumber, atau blok berada di laut padahal pasukan darat; (bbb) koordinat lokasi belum dicek silang ≥2 sumber; (ccc) frame pertempuran memakai relief dunia SR_50M, bukan DEM lokasi; (ddd) elemen informasi di luar zona aman L33(0) (y 24–607; y 623–720 milik subtitle), atau panel menutupi lokasi aktif/✕/medan kontak; (eee) simbol tanpa peristiwa (mis. kapal di selat tanpa armada yang dinarasikan); (fff) label wilayah masih nama mentah dataset, polity yang sudah tidak ada pada tahun frame, atau kota yang belum berdiri; (ggg) kanvas uji/keluarga gaya lama masuk ke rakitan, atau `mt.frame_km` berbeda dari `mt.peta_baru.kanvas.frame_km`.
 - **4 publish blockers.** S4–S10 standard: the episode does NOT publish with any one of (1) a wrong fact or VO contradicting the visual/text; (2) visible/audible damage (broken frames, defective audio, broken motion); (3) an important name spoken in narration not shown on screen; (4) a copyright breach or missing AI label (generated still without "AI generated", original painting without credit). Anything else is a recorded warning — not a blocker, and not a silent pass either.
+
+## Gate bertahap editing taste (2026-12-22)
+
+Klaim tahap tidak boleh melompat: **draft** (timeline keputusan
+lolos gate) ≠ **assembly** (beat cocok shot plan, VO/BGM terkunci,
+kontak visual di kata aksen VO ±2 frame, cue SFX ±2 frame,
+lisensi BGM) ≠ **render** (sha256, ffprobe 1920×1080/fps/durasi
+ep2+, contact sheet cut skala, label gugur kosong, −16 ±0,5 LUFS,
+true peak ≤−1 dBTP, VO ≥6 LU di atas BGM) ≠ **signoff** (QC bisu,
+hanya-SFX, VO+BGM, layar 320px, vonis Skipper tertulis).
+Contoh schematic yang FAIL assembly/render/signoff tidak boleh
+dilaporkan sebagai sudah dirakit/dirender. Motion v3 Ain Jalut
+gagal gate = eskalasi ke Skipper, bukan alasan mengubah v3.

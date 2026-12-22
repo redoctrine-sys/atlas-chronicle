@@ -1204,3 +1204,33 @@ sebelum hal-hal itu diperiksa.
 ## Twist narasi Baghdad sesudah kunci style (Skipper 2026-12-21 16:52 WIB)
 
 - Naskah Baghdad terkunci v1.0, tetapi sesudah style video yang lebih baik terkunci narasi boleh di-twist/di-tweak mengikuti visual, termasuk detail war dramatis. Batas: perubahan kata spesifik tetap vonis Skipper; fakta wajib koreksi tetap berlaku; quote Sa'di/Alan Qo'a/Ibn al-Athir jangan tampil sebelum terjemahan terverifikasi ke edisi, hanya Juwayni terverifikasi kata per kata.
+
+## 2026-12-22 — thumbnail live, ship v4, war/micro, editing taste, Three.js
+
+- **Thumbnail ep1 border+map TERKUNCI + LIVE:** Skipper
+  "Gajadi. Pakai ini aja udah cukup bagus" membatalkan edit border
+  gold-outline/cream. Engine 2 source + aset/config/result di
+  `engines/thumbnail-engine/` (commit 5f12923), thumbnail YouTube
+  diganti dan terverifikasi live 2026-12-22. Episode baru wajib
+  border regenerate divonis Skipper; guard engine menolak border
+  ep1 untuk bottom lain tanpa flag eksplisit.
+- **Ship v4 TERKUNCI** (Skipper "Kunci" 07:57): bodi cokelat kayu
+  #7A4F2B bukan hitam, layar +35%, dayung emas oval layer di atas
+  bodi, warna faksi di layar/panji/pita lambung. Aset di
+  `engines/ship-v4-terkunci/`. Benteng war/micro salah, jangan
+  regenerate tanpa perintah baru.
+- **War/micro belum terkunci:** motion v3 Ain Jalut acuan emas
+  ("Kalau motionnya udah bagus"), blok formasi kecil bukan slab,
+  rout hollow, micro hanya bila detail ada, skala micro 100 vs
+  60 km belum diputuskan, banner/pohon di micro interpretasi
+  terbuka, detail fase schematic/[BELUM VERIFIED].
+- **Editing taste:** repo terpisah `beegnyc-editing-taste`
+  (metode 22 tutorial, bukan Three.js), skill production grade +
+  gate draft→assembly→render→signoff, contoh baru draft.
+  Tidak dimerge ke atlas; aturan mengikatnya dipropagasi ke
+  map-timeline/story-and-shots/pencipta-bgm-sfx/video-qa.
+- **Three.js:** repo terpisah `threejs-skill-lab`, kategori
+  case-by-case di map-timeline; base parchment/label tetap
+  Pillow, Three.js layer aksi selektif, seek deterministik
+  terverifikasi software-render, GPU PC belum terverifikasi.
+  Tidak dimerge ke atlas.
