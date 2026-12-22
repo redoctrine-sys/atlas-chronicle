@@ -22,6 +22,9 @@ contact-sheet-*/
 **/cache/
 **/mapout*/
 assets/
+# kecuali aset divider judul terkunci (renderer frame_furniture)
+!engines/atlas-chronicle-1204/engine-block/mapstyle/assets/
+!engines/atlas-chronicle-1204/engine-block/mapstyle/assets/divider-acanthus-sepia.png
 *.tmp
 peta/cliopatria.geojson
 node_modules/

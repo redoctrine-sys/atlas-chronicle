@@ -216,11 +216,13 @@ def draw_inset_panel(img, rect, map_img, skala=1.0):
 
 
 # Judul atas region TERKUNCI (Skipper 2026-12-22 22:41), diubah
-# 22:49-22:53 tiga perubahan: (1) tahun ditambah, (2) border judul
-# gaya ornamental referensi Skipper (frame plat buku: garis ganda
-# sepia, scroll acanthus besar di empat sudut, ornamen kunci kecil
-# di tengah atas+bawah) dan diletakkan di CENTER, (3) font legend/
-# inset sama Alegreya seperti subtitle (konstanta di atas).
+# 22:49-22:53 tiga perubahan (tahun, border ornamental center, font
+# legend/inset Alegreya), lalu 23:02 border diganti divider acanthus
+# referensi Skipper: ornamen simetris sepia-emas di ATAS teks +
+# cerminnya di BAWAH teks, tanpa border samping/panel persegi.
+# Aset ornamen digenerate sekali (original, bukan salinan gambar
+# referensi) di assets/divider-acanthus-sepia.png; teks + posisi
+# dirakit code supaya berulang persis tiap blok.
 # Aturan nama persis: "Act {nomor babak}. {Arc}: {Nama blok} ({tahun})"
 # — contoh "Act 2. Baghdad: The Fall of Baghdad (1258)". Tahun =
 # tahun peristiwa blok itu dari data (tanggal ditulis jujur; contoh
@@ -228,15 +230,15 @@ def draw_inset_panel(img, rect, map_img, skala=1.0):
 # 1258). Nomor babak angka Arab, Arc = benang/keluarga cerita blok,
 # Nama blok = gerakan/peristiwa spesifik; tanpa nomor blok, tanpa
 # rentang tahun, tanpa judul babak puitis. Kapitalisasi apa adanya.
-JUDUL_ATAS_REGION_MODEL = "act-arc-blok-tahun-border-ornamental-center"
+JUDUL_ATAS_REGION_MODEL = "act-arc-blok-tahun-divider-acanthus-center"
 JUDUL_ATAS_REGION_FORMAT = "Act {babak}. {arc}: {blok} ({tahun})"
-JUDUL_ATAS_REGION_Y = 32
-JUDUL_ATAS_REGION_TINGGI = 80
+JUDUL_ATAS_REGION_Y = 8
+JUDUL_ATAS_REGION_TINGGI = 140
 JUDUL_ATAS_REGION_FONT_PX = 34
 JUDUL_ATAS_REGION_FONT_MIN_PX = 24
-JUDUL_ATAS_REGION_PADDING_X = 64  # ruang scroll sudut ornamental
+JUDUL_ATAS_REGION_PADDING_X = 90  # divider lebih lebar dari teks
 JUDUL_ATAS_REGION_KANAN_MAKS = 1528  # 32px sebelum inset x1560
-JUDUL_ATAS_REGION_BORDER = "ornamental-referensi-scroll-acanthus"
+JUDUL_ATAS_REGION_BORDER = "divider-acanthus-atas-bawah-referensi"
 JUDUL_ATAS_REGION_POSISI = "center-atas"
 
 def judul_atas_region(babak, arc, blok, tahun):
@@ -318,46 +320,48 @@ def _ornamen_tengah(d, cx, cy, skala, ink):
         d.ellipse([cx + dx * s - 2 * s, cy - 2 * s,
                    cx + dx * s + 2 * s, cy + 2 * s], fill=ink)
 
-def draw_ornamental_title_panel(img, rect, skala=1.0):
-    """Panel judul border ornamental gaya referensi Skipper 22:51:
-    isi plakat perkamen subtitle, lalu garis ganda sepia persegi,
-    scroll acanthus empat sudut, ornamen kunci tengah atas+bawah,
-    diamond kecil seperempat tepi. Digambar code (bukan generate)
-    supaya masuk engine dan berulang persis tiap blok."""
-    from PIL import Image, ImageDraw
-    draw_subtitle_style_panel(img, rect, skala)
-    ss = 3
-    ov = Image.new("RGBA", (img.size[0] * ss, img.size[1] * ss), (0, 0, 0, 0))
-    d = ImageDraw.Draw(ov)
-    x0, y0, x1, y1 = [v * ss for v in rect]
-    k = skala * ss
-    ink = (94, 64, 36, 255)
-    ink2 = (116, 84, 50, 220)
-    d.rectangle([x0 + 5 * k, y0 + 5 * k, x1 - 5 * k, y1 - 5 * k],
-                outline=ink, width=max(1, round(2.4 * k)))
-    d.rectangle([x0 + 10 * k, y0 + 10 * k, x1 - 10 * k, y1 - 10 * k],
-                outline=ink2, width=max(1, round(1.2 * k)))
-    for (x, y, sx, sy) in [(x0, y0, 1, 1), (x1, y0, -1, 1),
-                           (x0, y1, 1, -1), (x1, y1, -1, -1)]:
-        _scroll_sudut(d, x, y, sx, sy, k, ink)
-    _ornamen_tengah(d, (x0 + x1) / 2, y0 + 5 * k, k, ink)
-    _ornamen_tengah(d, (x0 + x1) / 2, y1 - 5 * k, k, ink)
-    for fx in (0.25, 0.75):
-        for yy in (y0 + 5 * k, y1 - 5 * k):
-            cx = x0 + (x1 - x0) * fx
-            d.polygon([(cx, yy - 4 * k), (cx + 4 * k, yy),
-                       (cx, yy + 4 * k), (cx - 4 * k, yy)], fill=ink2)
-    ov = ov.resize(img.size, Image.LANCZOS)
+def draw_divider_title_panel(img, rect, skala=1.0):
+    """Border judul divider acanthus referensi Skipper 23:02:
+    ornamen simetris sepia-emas di atas teks + cermin vertikalnya
+    di bawah teks, garis lurus divider mengapit teks, tanpa border
+    samping dan tanpa panel persegi. Halo krem lembut hanya di
+    belakang baris teks supaya terbaca di atas peta. Aset sekali
+    generate (assets/divider-acanthus-sepia.png), rakit code."""
+    import os
+    from PIL import Image, ImageDraw, ImageFilter
+    x0, y0, x1, y1 = rect
+    lebar, tinggi = x1 - x0, y1 - y0
+    # halo krem di belakang teks (tengah rect)
+    halo = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    hd = ImageDraw.Draw(halo)
+    hh = 46 * skala
+    hd.rounded_rectangle(
+        [x0 + 60 * skala, (y0 + y1) / 2 - hh / 2,
+         x1 - 60 * skala, (y0 + y1) / 2 + hh / 2],
+        radius=hh / 2, fill=(246, 236, 210, 95))
+    halo = halo.filter(ImageFilter.GaussianBlur(10 * skala))
     base = img.convert("RGBA")
-    base.alpha_composite(ov)
+    base.alpha_composite(halo)
+    aset = Image.open(os.path.join(
+        os.path.dirname(os.path.abspath(__file__)), "assets",
+        "divider-acanthus-sepia.png")).convert("RGBA")
+    tinggi_orn = round((tinggi - 44 * skala) / 2)
+    orn = aset.resize((round(lebar), tinggi_orn), Image.LANCZOS)
+    base.alpha_composite(orn, (round(x0), round(y0)))
+    base.alpha_composite(orn.transpose(Image.FLIP_TOP_BOTTOM),
+                         (round(x0), round(y1) - tinggi_orn))
     img.paste(base.convert(img.mode) if img.mode in ("RGB", "RGBA")
               else base.convert("RGB"), (0, 0))
     return rect
 
+# nama lama dipertahankan sebagai alias
+draw_ornamental_title_panel = draw_divider_title_panel
+
 def draw_judul_atas_region(img, babak, arc, blok, tahun, skala=1.0):
-    """Judul atas region CENTER atas (22:51): border ornamental gaya
-    referensi, y32 tinggi80/1080p, lebar teks + padding64 tiap sisi
-    (ruang scroll sudut), font AlegreyaSC-Bold 34px menyusut min24.
+    """Judul atas region CENTER atas: border divider acanthus
+    referensi Skipper 23:02 (atas+bawah teks), y8 tinggi140/1080p,
+    lebar teks + padding90 tiap sisi, font AlegreyaSC-Bold 34px
+    menyusut min24.
     Tepi kanan tidak masuk zona inset (maks x1528/1080p); zona judul
     adalah keep-out label peta di produksi."""
     import os
@@ -385,7 +389,7 @@ def draw_judul_atas_region(img, babak, arc, blok, tahun, skala=1.0):
     y0 = round(JUDUL_ATAS_REGION_Y * skala)
     y1 = round(y0 + JUDUL_ATAS_REGION_TINGGI * skala)
     rect = (x0, y0, x1, y1)
-    draw_ornamental_title_panel(img, rect, skala)
+    draw_divider_title_panel(img, rect, skala)
     d = ImageDraw.Draw(img)
     d.text(((x0 + x1) / 2, (y0 + y1) / 2 + 1 * skala), teks,
            font=font, fill=(58, 40, 24), anchor="mm")

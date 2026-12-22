@@ -245,17 +245,17 @@
   },
   "judul_atas_region_terkunci": {
    "on": true,
-   "model": "act-arc-blok-tahun-border-ornamental-center",
+   "model": "act-arc-blok-tahun-divider-acanthus-center",
    "format_nama": "Act {babak}. {arc}: {blok} ({tahun})",
    "aturan_nama": "babak = nomor babak angka Arab; arc = benang/keluarga cerita blok itu; blok = nama gerakan/peristiwa spesifik blok itu; tahun = tahun peristiwa blok itu dari data, tanggal ditulis jujur (contoh Baghdad 1258); tanpa nomor blok, tanpa rentang tahun, tanpa judul babak puitis di judul atas (judul babak tetap di selingan jeda napas); kapitalisasi nama tampil apa adanya dari data, jangan title-case otomatis; contoh Act 2. Baghdad: The Fall of Baghdad (1258)",
-   "posisi": "CENTER atas region map, pusat x960/1080p y32 tinggi80px, lebar mengikuti teks + padding64px tiap sisi, tepi kanan maks x1528 sebelum inset world; zona judul keep-out label peta",
+   "posisi": "CENTER atas region map, pusat x960/1080p y8 tinggi140px, lebar mengikuti teks + padding90px tiap sisi, tepi kanan maks x1528 sebelum inset world; zona judul keep-out label peta",
    "font": "AlegreyaSC-Bold 34px/1080p, menyusut hanya sampai 24px bila nama panjang; lebih panjang = nama dipendekkan di data",
-   "border": "ornamental gaya referensi Skipper 22:51: isi plakat perkamen subtitle + garis ganda sepia persegi + scroll acanthus empat sudut + ornamen kunci tengah atas-bawah + diamond seperempat tepi, digambar code di engine (bukan generate per blok)",
+   "border": "divider acanthus referensi Skipper 23:02: ornamen simetris sepia-emas di atas teks + cerminnya di bawah teks, garis lurus divider mengapit teks, tanpa border samping/panel persegi; aset ornamen sekali generate original (mapstyle/assets/divider-acanthus-sepia.png, bukan salinan gambar referensi), teks+posisi rakit code",
    "scope": "region map ep2+; level lain tidak diubah vonis ini; episode 1 apa adanya",
-   "renderer": "mapstyle/frame_furniture.py judul_atas_region()/draw_judul_atas_region()/draw_ornamental_title_panel()",
+   "renderer": "mapstyle/frame_furniture.py judul_atas_region()/draw_judul_atas_region()/draw_divider_title_panel()",
    "deklarasi_data_shot": "judul_atas {babak, arc, blok, tahun, teks} dengan teks persis format; gate judul_atas_region ERROR ep2+",
-   "acuan_visual": "~/workspace/your_files/region2000-judul-center-ornamental-tahun-font-alegreya-20261222.png",
-   "vonis": "Skipper 2026-12-22 22:41 judul atas dikunci; 22:49 tambah tahun; 22:51 border judul style referensi + letak center; 22:53 tiga perubahan dilakukan"
+   "acuan_visual": "~/workspace/your_files/border-judul-referensi-divider-20261222.png",
+   "vonis": "Skipper 2026-12-22 22:41 judul atas dikunci; 22:49 tambah tahun; 22:51 border ornamental center; 23:02 border diganti divider acanthus referensi atas-bawah (Pakai ini saja), opsi pita/scroll sudut sebelumnya tidak dipakai"
   },
   "font_legend_inset_terkunci": {
    "on": true,

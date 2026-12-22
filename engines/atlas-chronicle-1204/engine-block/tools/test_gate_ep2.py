@@ -88,7 +88,7 @@ def config_blok(n, style_extra=None):
                           on=True,
                           model='presisi-footprint-di-air-river-anchor-tengah-busur'),
                       judul_atas_region_terkunci=dict(
-                          on=True, model='act-arc-blok-tahun-border-ornamental-center',
+                          on=True, model='act-arc-blok-tahun-divider-acanthus-center',
                           format_nama='Act {babak}. {arc}: {blok} ({tahun})'),
                       font_legend_inset_terkunci=dict(
                           on=True, model='alegreya-sama-subtitle-size-disesuaikan',
@@ -435,7 +435,7 @@ def main():
         INSET_TAB_FONT_PX as _it)
     cek('renderer format judul atas region + font legend/inset Alegreya terkunci',
         _jaf == 'Act {babak}. {arc}: {blok} ({tahun})'
-        and _jam == 'act-arc-blok-tahun-border-ornamental-center'
+        and _jam == 'act-arc-blok-tahun-divider-acanthus-center'
         and _jap == 'center-atas'
         and _jar(2, 'Baghdad', 'The Fall of Baghdad', 1258)
         == 'Act 2. Baghdad: The Fall of Baghdad (1258)'
