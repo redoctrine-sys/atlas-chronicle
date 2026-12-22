@@ -41,7 +41,7 @@ Gate:
   region_parchment ERROR ep2+: region 2000 A parchment penuh TERKUNCI (Skipper 2026-12-22 21:38 'A'); terrain tan/sepia, laut krem hangat, wash HARD H3 fill+border saturasi asli penuh (1,00/0,00), legend region tetap; config style.region_parchment_terkunci wajib A-parchment-penuh-wash-hard-H3, deklarasi region_style menyimpang = ERROR; B olive tidak dipilih region, tactical tidak diubah
   world_parchment ERROR ep2+: world B parchment olive TANPA legend TERKUNCI (Skipper 2026-12-22 21:33 'B. Tapi tanpa legend', 21:34 'Oke'); daratan olive-sage, laut krem hangat, wash watercolor muted; config style.world_parchment_terkunci wajib B-parchment-olive-tanpa-legend, deklarasi world_style/legend world menyimpang = ERROR; region/tactical tidak diubah
   shield_river_floral ERROR ep2+: shield negara terverifikasi/polos + river curve + border legend plakat sama seperti box subtitle radius8 garis ganda sepia (inset polos persegi tajam 3px) tanpa floral + kota penting tanpa ring TERKUNCI (Skipper 2026-12-22 21:52, floral dibatalkan 22:07); charge hanya terverifikasi entitas+tanggal sumber tercatat, ragu=polos, salib bukan default, sabit bukan Muslim generik, legend tanpa entri Shield, river Chaikin bukan poligon tajam, ring kota penting dihapus; config style.shield_river_floral_terkunci wajib model itu + border_pattern plakat-subtitle-radius8-garis-ganda-sepia + inset_border_pattern polos-persegi-tajam-3px, deklarasi shield_style/river_style/legend_shield/event_ring/legend_border/inset_border menyimpang = ERROR
-  label_river_sea_presisi ERROR ep2+: letak font river/sea PRESISI (Skipper 2026-12-22 22:12); sungai dicari di banyak kandidat sepanjang busur + dua sisi, sudut dari rentang teks, segmen paling lurus, garis tidak memotong footprint glyph, jarak glyph ke centerline konstan, tabrakan poligon miring, seluruh label di area aman border; laut footprint teks+ombak wajib di air bila mask darat ada dan jauh dari pantai, anchor/sumbu data-shot digeser secukupnya; ukuran font tidak berubah; config style.label_river_sea_presisi_terkunci wajib model presisi-segmen-lurus-dua-sisi-footprint-air, deklarasi river_label_style/sea_label_style menyimpang = ERROR
+  label_sea_presisi ERROR ep2+: letak font SEA PRESISI (Skipper 2026-12-22 22:12; river DIBATALKAN 22:24 "Revert untuk river. Untuk sea simpan" -- label sungai kembali anchor tengah busur lama); laut footprint teks+ombak wajib di air bila mask darat ada dan jauh dari pantai, anchor/sumbu data-shot digeser secukupnya, seluruh footprint di area aman border; ukuran font tidak berubah; config style.label_sea_presisi_terkunci wajib model presisi-footprint-di-air-river-anchor-tengah-busur, deklarasi river_label_style selain anchor-tengah-busur / sea_label_style selain presisi-footprint-di-air = ERROR
   camp_region     ERROR ep2+: camp/event kecil di region dilarang, hanya tactical/war (cincin event kota penting tetap): banner/shield pasukan di region dilarang, hanya tactical/war (Skipper 21:55)
   rail_span       rail.title tidak mencakup tahun shot blok (engine memperbaiki otomatis; hanya info)
 
@@ -293,13 +293,13 @@ def run_block(assets, n, deny, over, plan):
             add('blok%02d' % n, 'shield_river_floral', 'error',
                 'style.shield_river_floral_terkunci %r: wajib shield-terverifikasi-polos-river-curve-legend-plakat-subtitle-tanpa-ring + border_pattern plakat-subtitle-radius8-garis-ganda-sepia + inset_border_pattern polos-persegi-tajam-3px (TERKUNCI Skipper 2026-12-22 21:52, floral dibatalkan 22:07, legend sama box subtitle 22:08/22:10)' % (_sr,))
 
-    # font river/sea presisi (Skipper 2026-12-22 22:12).
+    # font SEA presisi, river revert (Skipper 2026-12-22 22:24).
     if EPISODE[0] >= 2:
-        _lp = cfg.get('style', {}).get('label_river_sea_presisi_terkunci') or {}
+        _lp = cfg.get('style', {}).get('label_sea_presisi_terkunci') or {}
         if not (_lp.get('on') is True
-                and _lp.get('model') == 'presisi-segmen-lurus-dua-sisi-footprint-air'):
-            add('blok%02d' % n, 'label_river_sea_presisi', 'error',
-                'style.label_river_sea_presisi_terkunci %r: wajib presisi-segmen-lurus-dua-sisi-footprint-air (TERKUNCI Skipper 2026-12-22 22:12; sungai segmen lurus dua sisi jarak glyph konstan, laut footprint teks+ombak di air, area aman border, ukuran font tetap)' % (_lp,))
+                and _lp.get('model') == 'presisi-footprint-di-air-river-anchor-tengah-busur'):
+            add('blok%02d' % n, 'label_sea_presisi', 'error',
+                'style.label_sea_presisi_terkunci %r: wajib presisi-footprint-di-air-river-anchor-tengah-busur (TERKUNCI Skipper 2026-12-22 22:12 sea presisi, 22:24 river revert anchor tengah busur lama; laut footprint teks+ombak di air, area aman border, ukuran font tetap)' % (_lp,))
 
     for _si, s in enumerate(ds['shots']):
         k = s['kode']
@@ -362,12 +362,12 @@ def run_block(assets, n, deny, over, plan):
                 if _dek and not str(_dek).startswith(_wajib):
                     add(k, 'shield_river_floral', 'error',
                         '%s %r: wajib %s (TERKUNCI Skipper 2026-12-22 21:52, floral dibatalkan 22:07, legend sama box subtitle 22:08/22:10)' % (_fld, _dek, _wajib))
-            for _fld, _wajib in (('river_label_style', 'presisi-segmen-lurus-dua-sisi'),
+            for _fld, _wajib in (('river_label_style', 'anchor-tengah-busur'),
                                  ('sea_label_style', 'presisi-footprint-di-air')):
                 _dek = s.get(_fld) or (r_ or {}).get(_fld)
                 if _dek and not str(_dek).startswith(_wajib):
-                    add(k, 'label_river_sea_presisi', 'error',
-                        '%s %r: wajib %s (TERKUNCI Skipper 2026-12-22 22:12)' % (_fld, _dek, _wajib))
+                    add(k, 'label_sea_presisi', 'error',
+                        '%s %r: wajib %s (TERKUNCI Skipper 2026-12-22 22:12 sea, 22:24 river revert)' % (_fld, _dek, _wajib))
             _dek_rp = s.get('region_style') or (r_ or {}).get('region_style')
             if _dek_rp and _dek_rp != 'A-parchment-penuh-wash-hard-H3':
                 add(k, 'region_parchment', 'error',

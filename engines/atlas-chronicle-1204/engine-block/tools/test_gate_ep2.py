@@ -79,9 +79,9 @@ def config_blok(n, style_extra=None):
                           model='shield-terverifikasi-polos-river-curve-legend-plakat-subtitle-tanpa-ring',
                           border_pattern='plakat-subtitle-radius8-garis-ganda-sepia',
                           inset_border_pattern='polos-persegi-tajam-3px'),
-                      label_river_sea_presisi_terkunci=dict(
+                      label_sea_presisi_terkunci=dict(
                           on=True,
-                          model='presisi-segmen-lurus-dua-sisi-footprint-air')),
+                          model='presisi-footprint-di-air-river-anchor-tengah-busur')),
                **(style_extra or {})},
         rail=dict(title='1251-1264', subtitle='', names=[]),
         legend=dict(max_rows=3),
@@ -333,43 +333,38 @@ def main():
         [pembuka()])
     cek('POSITIF shield polos river curve legend plakat subtitle inset polos = tanpa ERROR',
         rc == 0 and not gates(t), 'rc=%s %s' % (rc, gates(t)))
-    # 0a1f. font river/sea presisi (Skipper 2026-12-22 22:12)
+    # 0a1f. font SEA presisi, river revert (Skipper 2026-12-22 22:24)
     rc, t, out = run_preflight(
         [shot_pembuka()], [pembuka()],
-        style_extra=dict(label_river_sea_presisi_terkunci=dict(
-            on=True, model='anchor-tengah-busur-saja')))
-    cek('config label river/sea anchor lama = ERROR label_river_sea_presisi',
-        rc == 2 and 'label_river_sea_presisi' in gates(t), 'rc=%s %s' % (rc, gates(t)))
-    rc, t, out = run_preflight(
-        [shot_pembuka(river_label_style='tengah-busur',
-                      sea_label_style='anchor-data-shot-apa-adanya')], [pembuka()])
-    cek('deklarasi label river/sea tidak presisi = ERROR label_river_sea_presisi',
-        rc == 2 and 'label_river_sea_presisi' in gates(t), 'rc=%s %s' % (rc, gates(t)))
+        style_extra=dict(label_sea_presisi_terkunci=dict(
+            on=True, model='presisi-segmen-lurus-dua-sisi-footprint-air')))
+    cek('config label sea model river presisi lama = ERROR label_sea_presisi',
+        rc == 2 and 'label_sea_presisi' in gates(t), 'rc=%s %s' % (rc, gates(t)))
     rc, t, out = run_preflight(
         [shot_pembuka(river_label_style='presisi-segmen-lurus-dua-sisi',
+                      sea_label_style='anchor-data-shot-apa-adanya')], [pembuka()])
+    cek('deklarasi river presisi/sea tidak presisi = ERROR label_sea_presisi',
+        rc == 2 and 'label_sea_presisi' in gates(t), 'rc=%s %s' % (rc, gates(t)))
+    rc, t, out = run_preflight(
+        [shot_pembuka(river_label_style='anchor-tengah-busur',
                       sea_label_style='presisi-footprint-di-air')], [pembuka()])
-    cek('POSITIF label river/sea presisi = tanpa ERROR',
+    cek('POSITIF river anchor lama + sea presisi = tanpa ERROR',
         rc == 0 and not gates(t), 'rc=%s %s' % (rc, gates(t)))
-    from mapstyle.label_hierarki import (tempat_label_sungai as _tls,
-        tempat_label_laut as _tll, LABEL_RIVER_SEA_PRESISI as _lrsp)
+    from mapstyle.label_hierarki import (tempat_label_laut as _tll,
+        LABEL_SEA_PRESISI as _lsp)
+    import mapstyle.label_hierarki as _lh
+    cek('renderer river presisi sudah direvert (tanpa tempat_label_sungai)',
+        not hasattr(_lh, 'tempat_label_sungai')
+        and not hasattr(_lh, 'LABEL_RIVER_SEA_PRESISI'), '')
     from PIL import ImageFont as _IF
-    import math as _m
     _f = _IF.truetype('mapstyle/fonts/Alegreya-Italic-VF.ttf', 18)
-    _pts = [(100 + i * 8, 300 + 120 * _m.exp(-((i - 50) / 10) ** 2))
-            for i in range(101)]
-    _tp = _tls((1000, 600), _pts, 'Euphrates R.', _f, 1,
-               hindari=[(430, 250, 570, 330)], aman=(52, 52, 948, 548))
-    cek('renderer sungai presisi: segmen lurus dua sisi bebas tabrak/aman',
-        _lrsp['sungai_dua_sisi'] and _tp['tabrak'] == 0
-        and _tp['keluar'] == 0 and _tp['masuk'] < 1,
-        'tempat=%s' % (_tp,))
     import numpy as _np
     _yy, _xx = _np.mgrid[0:700, 0:1200]
     _land = _yy < 180 + 0.35 * (_xx - 500)
     _sp = _tll((1200, 700), 760, 300, 'PERSIAN GULF', _f, 7, angle=-34,
                aman=(52, 52, 1148, 648), land=_land)
     cek('renderer laut presisi: footprint teks+ombak pindah ke air',
-        _lrsp['laut_wajib_di_air_bila_mask_ada'] and _sp['darat'] == 0
+        _lsp['laut_wajib_di_air_bila_mask_ada'] and _sp['darat'] == 0
         and _sp['keluar'] == 0, 'tempat=%s' % (_sp,))
 
     from mapstyle.label_hierarki import shield_negara as _sn

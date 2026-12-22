@@ -122,7 +122,7 @@ def render_tactical(v, clio, active, labels=(), cities=(), grey=(), auto_labels=
     _extra_boxes = []
     if label_hierarki:
         from label_hierarki import draw_label_laut, draw_label_sungai, format_nama_sungai
-        _aman_label = (_vis[0] + 52 * S, _vis[1] + 52 * S, _vis[2] - 52 * S, _vis[3] - 52 * S)   # font river/sea presisi (Skipper 2026-12-22 22:12)
+        _aman_label = (_vis[0] + 52 * S, _vis[1] + 52 * S, _vis[2] - 52 * S, _vis[3] - 52 * S)   # font SEA presisi (Skipper 2026-12-22 22:12, river dibatalkan 22:24)
         _hind_label = [p[1] for p in placed] + list(avoid) + [g[4] for g in city_geo if g[4]] + [(g[1]-30*S,g[2]-30*S,g[1]+30*S,g[2]+30*S) for g in city_geo]
         _story = {str(x).lower() for x in (sungai_cerita or ())}
         _done_river = set()
@@ -131,7 +131,7 @@ def render_tactical(v, clio, active, labels=(), cities=(), grey=(), auto_labels=
             if _story and rn.lower() not in _story: continue
             if not _story and not big: continue
             if len(_done_river) >= 2: break
-            _b = draw_label_sungai(lay, [tuple(q) for q in pp], format_nama_sungai(rn), font(14 * S, italic=True), track=S, hindari=_hind_label + _extra_boxes, aman=_aman_label)
+            _b = draw_label_sungai(lay, [tuple(q) for q in pp], format_nama_sungai(rn), font(14 * S, italic=True), track=S)   # river anchor tengah busur lama; presisi river dibatalkan Skipper 22:24
             if _b: _extra_boxes.append(_b); _done_river.add(rn.lower())
         for lb in label_laut or ():   # laut italic sejajar ombak dari data-shot
             _lx, _ly = P(lb['lon'], lb['lat'])

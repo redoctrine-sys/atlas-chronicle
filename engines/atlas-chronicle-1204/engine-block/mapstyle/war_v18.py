@@ -238,12 +238,10 @@ def render_war(v, clio, war, seeds=None, avoid=(), grey=(), inside=None, pasukan
     _river_boxes = []
     if label_hierarki and war.get('rivers'):   # sungai A: nama sungai cerita war.rivers italic biru mengikuti alur
         from label_hierarki import draw_label_sungai, format_nama_sungai
-        _vis_label = inside if inside else (0, 0, W, H)
-        _aman_label = (_vis_label[0] + 52 * S, _vis_label[1] + 52 * S, _vis_label[2] - 52 * S, _vis_label[3] - 52 * S)   # font river presisi (Skipper 2026-12-22 22:12)
         _done = set()
         for rn, vp in river:
             if not rn or rn in _done or rn not in war['rivers']: continue
-            _b = draw_label_sungai(nm, [tuple(q) for q in vp], format_nama_sungai(rn), font(14 * S, italic=True), track=S, hindari=list(avoid) + placed_b + block_boxes + _river_boxes, aman=_aman_label)
+            _b = draw_label_sungai(nm, [tuple(q) for q in vp], format_nama_sungai(rn), font(14 * S, italic=True), track=S)   # river anchor tengah busur lama; presisi river dibatalkan Skipper 22:24
             if _b: _river_boxes.append(_b); _done.add(rn)
         nd = ImageDraw.Draw(nm)
     for lb, x, y, sz, tr, bold in labels:
