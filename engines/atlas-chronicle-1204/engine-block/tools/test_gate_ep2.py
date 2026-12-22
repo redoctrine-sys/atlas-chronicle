@@ -76,8 +76,8 @@ def config_blok(n, style_extra=None):
                           legend='tetap ada di region'),
                       shield_river_floral_terkunci=dict(
                           on=True,
-                          model='shield-terverifikasi-polos-river-curve-border-floral-tanpa-ring',
-                          border_pattern='rantai-simpul-daun-plat-buku-tanpa-sobek')),
+                          model='shield-terverifikasi-polos-river-curve-border-polos-tanpa-ring',
+                          border_pattern='polos-persegi-tajam-3px')),
                **(style_extra or {})},
         rail=dict(title='1251-1264', subtitle='', names=[]),
         legend=dict(max_rows=3),
@@ -306,7 +306,7 @@ def main():
         _rleg == 'tetap' and _rout[1] > _rout[0] and _rout[2] > _rout[0],
         'piksel=%s' % (_rout,))
 
-    # 0a1e. shield/river/floral/tanpa ring TERKUNCI (Skipper 21:52)
+    # 0a1e. shield/river/border polos/tanpa ring (21:52, floral dibatalkan 22:07)
     rc, t, out = run_preflight(
         [shot_pembuka()], [pembuka()],
         style_extra=dict(shield_river_floral_terkunci=dict(
@@ -315,35 +315,36 @@ def main():
         rc == 2 and 'shield_river_floral' in gates(t), 'rc=%s %s' % (rc, gates(t)))
     rc, t, out = run_preflight(
         [shot_pembuka(legend_shield='ada', event_ring='ada',
-                      legend_border='sobekan', inset_border='titik-sederhana')], [pembuka()])
-    cek('deklarasi legend shield/ring/border sobek-sederhana = ERROR shield_river_floral',
+                      legend_border='floral-rantai-simpul', inset_border='floral-rantai-simpul')], [pembuka()])
+    cek('deklarasi legend shield/ring/border floral = ERROR shield_river_floral',
         rc == 2 and 'shield_river_floral' in gates(t), 'rc=%s %s' % (rc, gates(t)))
     rc, t, out = run_preflight(
         [shot_pembuka(shield_style='terverifikasi-polos', river_style='curve-chaikin',
-                      legend_border='rantai-simpul-daun-plat-buku-tanpa-sobek',
-                      inset_border='rantai-simpul-daun-plat-buku-tanpa-sobek')],
+                      legend_border='polos-persegi-tajam-3px',
+                      inset_border='polos-persegi-tajam-3px')],
         [pembuka()])
-    cek('POSITIF shield polos river curve floral tanpa sobek = tanpa ERROR',
+    cek('POSITIF shield polos river curve border polos tanpa floral = tanpa ERROR',
         rc == 0 and not gates(t), 'rc=%s %s' % (rc, gates(t)))
     from mapstyle.label_hierarki import shield_negara as _sn
     from mapstyle.frame_furniture import (LEGEND_TANPA_SHIELD as _lts,
         EVENT_KOTA_RING as _ekr, LEGEND_BORDER as _lb, INSET_BORDER as _ib,
-        SUBTITLE_Y_BAWAH as _syb, draw_floral_border as _dfb, PARCHMENT as _parch)
+        SUBTITLE_Y_BAWAH as _syb, draw_plain_border as _dfb, PARCHMENT as _parch)
     _panel = _Image.new('RGB', (340, 220), (232, 222, 198))
     _d = __import__('PIL.ImageDraw', fromlist=['ImageDraw']).Draw(_panel)
     _d.rectangle([34, 34, 305, 177], fill=_parch)
     _dfb(_panel, (34, 34, 305, 177))
     _band_px = sum(1 for _x in range(60, 290)
-                   if sum(_panel.getpixel((_x, 43))) < 560)
-    cek('renderer shield/floral: Abbasid hitam polos, Mongol putih polos, legend tanpa shield/ring, pattern rantai simpul-daun tanpa sobek, subtitle y=1029',
+                   if _panel.getpixel((_x, 43)) != _parch)
+    cek('renderer shield/border polos: Abbasid hitam polos, Mongol putih polos, legend tanpa shield/ring, border semula polos tanpa floral, subtitle y=1029',
         _sn('abbasid', (0, 150, 150)) == ((24, 22, 20), None)
         and _sn('mongol', (90, 160, 90)) == ((246, 239, 222), None)
         and _lts is True and _ekr is None and _syb == 1029
-        and _lb.get('pattern') == 'rantai-simpul-daun-plat-buku-tanpa-sobek'
+        and _lb.get('pattern') == 'polos-persegi-tajam-3px'
         and _ib.get('pattern') == _lb.get('pattern')
         and _panel.getpixel((34, 34)) != (232, 222, 198)
         and _panel.getpixel((305, 177)) != (232, 222, 198)
-        and _panel.getpixel((170, 105)) == _parch and _band_px > 80,
+        and _panel.getpixel((170, 105)) == _parch and _band_px == 0
+        and _panel.getpixel((170, 34)) == (62, 44, 28),
         'sudut=%s/%s tengah=%s band_px=%s' % (
             _panel.getpixel((34, 34)), _panel.getpixel((305, 177)),
             _panel.getpixel((170, 105)), _band_px))

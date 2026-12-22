@@ -40,7 +40,7 @@ Gate:
   frame_furniture ERROR ep2+: border/inset/legend/timeline TERKUNCI (Skipper 2026-12-22 21:26 'Oke lock' inset 272); border A sobekan plat buku fill luar putih outline gradasi lembut 8/5px semua level, inset 272x154 jarak 32px tepi dalam border parent asli, legend B ringkas di bawah inset 20px lebar/border/parchment persis inset (world TANPA legend), timeline bar tidak ada; config style.frame_furniture_terkunci wajib model itu, deklarasi frame_style/timeline_bar menyimpang = ERROR
   region_parchment ERROR ep2+: region 2000 A parchment penuh TERKUNCI (Skipper 2026-12-22 21:38 'A'); terrain tan/sepia, laut krem hangat, wash HARD H3 fill+border saturasi asli penuh (1,00/0,00), legend region tetap; config style.region_parchment_terkunci wajib A-parchment-penuh-wash-hard-H3, deklarasi region_style menyimpang = ERROR; B olive tidak dipilih region, tactical tidak diubah
   world_parchment ERROR ep2+: world B parchment olive TANPA legend TERKUNCI (Skipper 2026-12-22 21:33 'B. Tapi tanpa legend', 21:34 'Oke'); daratan olive-sage, laut krem hangat, wash watercolor muted; config style.world_parchment_terkunci wajib B-parchment-olive-tanpa-legend, deklarasi world_style/legend world menyimpang = ERROR; region/tactical tidak diubah
-  shield_river_floral ERROR ep2+: shield negara terverifikasi/polos + river curve + border legend/inset floral pattern rantai simpul-daun plat buku persegi utuh tanpa sobek + kota penting tanpa ring TERKUNCI (Skipper 2026-12-22 21:52, pattern ditegaskan 22:02); charge hanya terverifikasi entitas+tanggal sumber tercatat, ragu=polos, salib bukan default, sabit bukan Muslim generik, legend tanpa entri Shield, river Chaikin bukan poligon tajam, ring kota penting dihapus; config style.shield_river_floral_terkunci wajib model itu + border_pattern rantai-simpul-daun-plat-buku-tanpa-sobek, deklarasi shield_style/river_style/legend_shield/event_ring/legend_border/inset_border menyimpang = ERROR
+  shield_river_floral ERROR ep2+: shield negara terverifikasi/polos + river curve + border legend/inset polos semula persegi tajam 3px tanpa floral + kota penting tanpa ring TERKUNCI (Skipper 2026-12-22 21:52, floral dibatalkan 22:07); charge hanya terverifikasi entitas+tanggal sumber tercatat, ragu=polos, salib bukan default, sabit bukan Muslim generik, legend tanpa entri Shield, river Chaikin bukan poligon tajam, ring kota penting dihapus; config style.shield_river_floral_terkunci wajib model itu + border_pattern polos-persegi-tajam-3px, deklarasi shield_style/river_style/legend_shield/event_ring/legend_border/inset_border menyimpang = ERROR
   camp_region     ERROR ep2+: camp/event kecil di region dilarang, hanya tactical/war (cincin event kota penting tetap): banner/shield pasukan di region dilarang, hanya tactical/war (Skipper 21:55)
   rail_span       rail.title tidak mencakup tahun shot blok (engine memperbaiki otomatis; hanya info)
 
@@ -282,14 +282,14 @@ def run_block(assets, n, deny, over, plan):
             add('blok%02d' % n, 'region_parchment', 'error',
                 'style.region_parchment_terkunci %r: wajib A-parchment-penuh-wash-hard-H3, legend region tetap (TERKUNCI Skipper 2026-12-22 21:38; B olive tidak dipilih region, tactical tidak diubah)' % (_rp,))
 
-    # shield/river/floral/tanpa ring TERKUNCI (Skipper 2026-12-22 21:52).
+    # shield/river/border polos/tanpa ring TERKUNCI (21:52, floral dibatalkan 22:07).
     if EPISODE[0] >= 2:
         _sr = cfg.get('style', {}).get('shield_river_floral_terkunci') or {}
         if not (_sr.get('on') is True
-                and _sr.get('model') == 'shield-terverifikasi-polos-river-curve-border-floral-tanpa-ring'
-                and _sr.get('border_pattern') == 'rantai-simpul-daun-plat-buku-tanpa-sobek'):
+                and _sr.get('model') == 'shield-terverifikasi-polos-river-curve-border-polos-tanpa-ring'
+                and _sr.get('border_pattern') == 'polos-persegi-tajam-3px'):
             add('blok%02d' % n, 'shield_river_floral', 'error',
-                'style.shield_river_floral_terkunci %r: wajib shield-terverifikasi-polos-river-curve-border-floral-tanpa-ring + border_pattern rantai-simpul-daun-plat-buku-tanpa-sobek (TERKUNCI Skipper 2026-12-22 21:52, pattern 22:02)' % (_sr,))
+                'style.shield_river_floral_terkunci %r: wajib shield-terverifikasi-polos-river-curve-border-polos-tanpa-ring + border_pattern polos-persegi-tajam-3px (TERKUNCI Skipper 2026-12-22 21:52, floral dibatalkan 22:07)' % (_sr,))
 
     for _si, s in enumerate(ds['shots']):
         k = s['kode']
@@ -346,12 +346,12 @@ def run_block(assets, n, deny, over, plan):
                                  ('river_style', 'curve-chaikin'),
                                  ('legend_shield', 'tidak ada'),
                                  ('event_ring', 'tidak ada'),
-                                 ('legend_border', 'rantai-simpul-daun-plat-buku-tanpa-sobek'),
-                                 ('inset_border', 'rantai-simpul-daun-plat-buku-tanpa-sobek')):
+                                 ('legend_border', 'polos-persegi-tajam-3px'),
+                                 ('inset_border', 'polos-persegi-tajam-3px')):
                 _dek = s.get(_fld) or (r_ or {}).get(_fld)
                 if _dek and not str(_dek).startswith(_wajib):
                     add(k, 'shield_river_floral', 'error',
-                        '%s %r: wajib %s (TERKUNCI Skipper 2026-12-22 21:52, pattern floral 22:02)' % (_fld, _dek, _wajib))
+                        '%s %r: wajib %s (TERKUNCI Skipper 2026-12-22 21:52, floral dibatalkan 22:07)' % (_fld, _dek, _wajib))
             _dek_rp = s.get('region_style') or (r_ or {}).get('region_style')
             if _dek_rp and _dek_rp != 'A-parchment-penuh-wash-hard-H3':
                 add(k, 'region_parchment', 'error',

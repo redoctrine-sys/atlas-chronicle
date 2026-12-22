@@ -1385,9 +1385,9 @@ sebelum hal-hal itu diperiksa.
 
 - **2026-12-22 21:43 WIB — Box subtitle A total lebar +30% TERKUNCI; world B tetap terkunci.** Skipper 21:42 atas world B subtitle font24: "Box subtitle besarkan kanan kiri masing masing 30%". Dua tafsir ditampilkan: A total lebar +30% box 396→515 px (tiap sisi +59 px), B tiap sisi +30% box 396→634 px (total +60%); 21:43 Skipper memilih "A". Subtitle A ep2+ semua level+still: font Alegreya tetap 24 px/1080p, tinggi box acuan tetap 71 px, dasar y=1032 tanpa timeline; lebar dasar mengikuti cue terpanjang + padding dasar lalu total lebar box ×1,30 simetris kanan-kiri (`lebar_box_faktor: 1.3`), bukan lebar tetap 515 px untuk semua cue. World B parchment olive tanpa legend tidak berubah dan tetap terkunci (21:33/21:34, ter-push 15b70fa). Propagasi config subtitle_terkunci 24 blok + episode yaml, renderer subtitle_plakat.py, gate subtitle_plakat ERROR ep2+ (faktor lama 1,0 = ERROR) + tes, skill map-timeline/story-and-shots/atlas-chronicle-engine/video-qa, checklist. Acuan world-b-subtitle-box-lebar-a-total30-20261222.png; integrasi render final belum selesai; ep1 apa adanya.
 
-## Shield negara, river curve, border floral, kota tanpa ring — TERKUNCI 2026-12-22 21:52 WIB
+## Shield negara, river curve, border legend/inset polos semula, kota tanpa ring — TERKUNCI 2026-12-22 21:52 WIB, floral DIBATALKAN 22:07 WIB
 
-Skipper: "Buat aturan shield negara juga. Riset dengan sungguh sungguh. Jangan sampai salah" + Abbasid shield "+" padahal Muslim + keterangan shield tidak perlu di legend + river bukan poligon tajam tapi curve + border legend dan inset floral + ring kota penting dihapus.
+Skipper: "Buat aturan shield negara juga. Riset dengan sungguh sungguh. Jangan sampai salah" + Abbasid shield "+" padahal Muslim + keterangan shield tidak perlu di legend + river bukan poligon tajam tapi curve + border legend dan inset floral (DIBATALKAN 22:07, kembali polos semula) + ring kota penting dihapus.
 
 - Bentuk shield = token UI peta, bukan klaim coat of arms historis. Charge/emblem hanya bila terverifikasi untuk entitas+tanggal itu, sumber tercatat di registry `SHIELD_NEGARA` (label_hierarki); ragu/tidak ada bukti = shield polos warna dinasti terdokumentasi atau warna wash pihak.
 - Salib bukan default (bug lama draw_shield_kecil selalu salib); salib hanya kekuasaan Kristen yang salibnya teratestasi spesifik. Bulan sabit bukan penanda Muslim generik abad 12–13. Elang Saladin/Zengid tidak terkonfirmasi sumber sejarah, jangan digambar. Teks syahadat bukan glyph shield kecil.
@@ -1395,7 +1395,7 @@ Skipper: "Buat aturan shield negara juga. Riset dengan sungguh sungguh. Jangan s
 - Ukuran shield TIDAK berubah oleh aturan emblem ini (koreksi Skipper 2026-12-22 21:59 sesudah frame contoh sempat membesarkannya): w/h caller lama dipertahankan (frame region 2000 contoh 50×61 px/1080p), tanpa garis dalam baru; yang berubah hanya field/charge terverifikasi.
 - Legend tanpa entri Shield; ikon event city cakram kastel tanpa ring; ikon river kurva mulus.
 - River semua level curve mulus (Chaikin pada centerline sumber di landscape), bukan poligon/garis patah tajam; jalur tidak dipindah dari data sumber.
-- Border legend dan inset: pattern rantai medali simpul teranyam berseling daun + sulur acanthus sudut mirip border map plat buku, persegi utuh TANPA efek sobek/gradasi sobekan (Skipper 2026-12-22 22:02; sobekan hanya border frame map), legend dan inset sama, menggantikan persegi tajam dan motif titik sederhana.
+- Border legend dan inset: semula polos persegi tajam 3px (62,44,28) parchment (237,208,159), TANPA floral border (Skipper 2026-12-22 22:07 "Tidak jadi. Legend seperti semula. Tanpa floral border" membatalkan floral 21:52/22:02), legend dan inset sama.
 - Kota penting logo kastel cakram merah saja; ring dihapus seluruhnya.
 - Gate `shield_river_floral` ERROR ep2+; config `style.shield_river_floral_terkunci` 24 blok + episode yaml.
 
@@ -1406,3 +1406,11 @@ Skipper: "Floral pattern legend itu mirip border map kita. Tapi tanpa efek sobek
 - Pattern border legend dan inset = rantai medali simpul teranyam berseling daun + sulur acanthus sudut + garis ganda sepia/emas, sekeluarga border map plat buku; persegi legend/inset tetap utuh, TANPA siluet/efek/gradasi sobekan. Sobekan hanya border frame map. Motif titik sederhana sebelumnya digantikan.
 - Box subtitle A dinaikkan tepat 3 px/1080p: dasar plakat y=1032 -> **y=1029**; font 24, box A 515x71, posisi bawah-tengah, dan tanpa timeline tidak berubah.
 - Propagasi renderer frame_furniture/subtitle_plakat, config 24 blok + episode yaml, gate subtitle_plakat (dasar_y_1080p=1029) + shield_river_floral (border_pattern) ERROR ep2+, skill map-timeline/story-and-shots/atlas-chronicle-engine/video-qa, checklist.
+
+## Legend semula tanpa floral border — 2026-12-22 22:07 WIB
+
+Skipper: "Tidak jadi. Legend seperti semula. Tanpa floral border" (menjawab frame floral legend + subtitle naik 3 px).
+
+- Floral border legend/inset (21:52, pattern ditegaskan 22:02) DIBATALKAN. Border legend dan inset kembali semula: polos persegi tajam 3 px (62,44,28), parchment solid (237,208,159), lebar legend persis inset 272; tanpa pattern/floral/sobek.
+- Yang TIDAK dibatalkan: subtitle naik 3 px dasar y=1029, shield negara terverifikasi/polos, legend tanpa entri Shield, river curve, ring kota penting dihapus.
+- Propagasi renderer frame_furniture (draw_plain_border), config 24 blok + episode yaml (model border-polos, border_pattern polos-persegi-tajam-3px), gate shield_river_floral ERROR ep2+ menolak deklarasi floral, skill map-timeline/story-and-shots/atlas-chronicle-engine/video-qa, checklist.
