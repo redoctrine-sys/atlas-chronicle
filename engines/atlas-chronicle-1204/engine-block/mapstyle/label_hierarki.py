@@ -299,12 +299,8 @@ def draw_shield_kecil(d, cx, cy, w, h, col, alpha=255, charge=None):
     field = tuple(col[:3])
     d.polygon(pts, fill=field + (alpha,), outline=GOLD + (alpha,),
               width=max(1, int(w * 0.08)))
-    inset = [(cx - w / 2 + w * 0.12, cy - h / 2 + h * 0.10),
-             (cx + w / 2 - w * 0.12, cy - h / 2 + h * 0.10),
-             (cx + w / 2 - w * 0.12, cy + h * 0.08), (cx, cy + h / 2 - h * 0.12),
-             (cx - w / 2 + w * 0.12, cy + h * 0.08)]
-    d.line(inset + [inset[0]], fill=GOLD + (alpha,),
-           width=max(1, int(w * 0.045)))
+    # Ukuran w/h dari caller TIDAK berubah (koreksi Skipper 2026-12-22
+    # 21:59); tanpa garis dalam baru.
     if charge == "cross":   # hanya kekuasaan Kristen terverifikasi
         d.line([cx, cy - h / 2 + h * 0.16, cx, cy + h / 2 - h * 0.22],
                fill=PAPER + (alpha,), width=max(1, int(w * 0.16)))

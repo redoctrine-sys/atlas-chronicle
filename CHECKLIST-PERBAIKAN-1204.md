@@ -181,5 +181,6 @@ Perbaikan Sonnet saja, jangan Opus. Tes contact sheet sebelum render video.
 
 ## Shield/river/floral/tanpa ring 2026-12-22 21:52 WIB
 - [x] Shield negara terverifikasi/polos (Abbasid hitam, Mongol putih, Mosul polos wash), legend tanpa Shield, river curve Chaikin, border legend+inset floral, ring kota penting dihapus; engine label_hierarki/landscape/frame_furniture, config 24 blok + episode yaml, gate shield_river_floral, skill map-timeline/story-and-shots/atlas-chronicle-engine/video-qa, keputusan.
+- [x] Koreksi 21:59: ukuran shield dikembalikan persis lama (frame region contoh 50×61 px/1080p, posisi lama, tanpa garis dalam baru); engine w/h caller tidak berubah.
 - [ ] Label ZENGID frame 1257 salah entitas (Mosul di bawah Lu'lu' 1234–1259): perbaiki data/label peta produksi, jangan hanya shield.
 - [ ] Tamga Hulagu: verifikasi bentuk dari gambar koin/seal sebelum dipakai; sampai itu Mongol putih polos.
