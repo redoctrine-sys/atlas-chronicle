@@ -354,25 +354,114 @@ def sungai_tergambar(bbox, data_dir, level='region',
                                    sungai_cerita=sungai_cerita)]
 
 
-def draw_label_laut(layer, cx, cy, text, fnt, track, angle=5, alpha=200, color=None):
-    """Laut nomor 3 (koreksi Skipper 18:12): italic renggang miring
-    pucat sejajar dua garis ombak di bawahnya (font italic dari
-    pemanggil, kemiringan teks = kemiringan ombak)."""
-    lay = _tracked_layer(text.upper(), fnt, track, (color or SEA) + (alpha,))
-    box = _put(layer, lay, cx, cy, angle=angle)
-    d = ImageDraw.Draw(layer)
-    span = max(lay.width * 0.9, 60)
-    slope = math.tan(math.radians(-angle))
-    for row in range(2):
-        yy = cy + lay.height * 0.62 + row * max(8, lay.height * 0.42)
-        pts = []
-        for i in range(61):
-            x = cx - span / 2 + span * i / 60
-            pts.append((x, yy + (x - cx) * slope
-                        + 3 * math.sin(i / 4.5 + row * 1.3)))
-        d.line(pts, fill=(color or SEA) + (min(alpha, 150),), width=2, joint="curve")
-    return (box[0], box[1], box[2], cy + lay.height * 0.62
-            + max(8, lay.height * 0.42) + 6)
+# Penempatan font river/sea PRESISI (Skipper 2026-12-22 22:12
+# "Sekarang letak font river dan font sea tolong dibuat lebih
+# presisi"). Ukuran font tidak berubah; yang diperbaiki hanya
+# letaknya. Sungai: banyak kandidat sepanjang busur + dua sisi,
+# sudut dari rentang teks, segmen lurus, garis tidak memotong
+# footprint huruf, jarak glyph ke centerline konstan, tabrakan
+# dihitung pada poligon miring, dan seluruh label di area aman.
+# Laut: teks + dua garis ombak satu footprint; bila mask darat
+# tersedia footprint dicari di air dengan jarak pantai terbesar
+# yang masih dekat anchor/sumbu data-shot.
+LABEL_RIVER_SEA_PRESISI = {
+    'sungai_kandidat_maks': 161,
+    'sungai_dua_sisi': True,
+    'sungai_jarak_glyph_ke_garis_px_1080': 6,
+    'laut_footprint_teks_dan_ombak': True,
+    'laut_wajib_di_air_bila_mask_ada': True,
+    'tabrakan_poligon_miring': True,
+    'area_aman_wajib': True,
+}
+
+
+def _glyph_box(lay):
+    """Kotak glyph nyata di layer teks (halo 1 px dibuang)."""
+    bb = lay.getchannel('A').getbbox()
+    if not bb:
+        return (0, 0, lay.width, lay.height)
+    return (bb[0] + 1, bb[1] + 1, max(bb[0] + 2, bb[2] - 1),
+            max(bb[1] + 2, bb[3] - 1))
+
+
+def _sudut_baca(ang):
+    while ang > 90:
+        ang -= 180
+    while ang < -90:
+        ang += 180
+    return ang
+
+
+def _poligon_label(cx, cy, w, h, ang_layar):
+    """Sudut footprint; ang_layar derajat searah jarum jam di layar."""
+    rad = math.radians(ang_layar)
+    ux, uy = math.cos(rad), math.sin(rad)
+    vx, vy = -math.sin(rad), math.cos(rad)
+    return [(cx + sx * w / 2 * ux + sy * h / 2 * vx,
+             cy + sx * w / 2 * uy + sy * h / 2 * vy)
+            for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+
+
+def _luas_poligon(poly):
+    return abs(sum(poly[i][0] * poly[(i + 1) % len(poly)][1]
+                   - poly[(i + 1) % len(poly)][0] * poly[i][1]
+                   for i in range(len(poly)))) / 2
+
+
+def _potong_poligon(poly, box):
+    """Sutherland-Hodgman: luas poligon miring di dalam kotak."""
+    def potong(poly, dalam, titik):
+        if not poly:
+            return []
+        out, prev = [], poly[-1]
+        prev_dalam = dalam(prev)
+        for cur in poly:
+            cur_dalam = dalam(cur)
+            if cur_dalam != prev_dalam:
+                out.append(titik(prev, cur))
+            if cur_dalam:
+                out.append(cur)
+            prev, prev_dalam = cur, cur_dalam
+        return out
+
+    def silang_x(x):
+        return lambda a, b: (x, a[1] + (b[1] - a[1]) *
+                             ((x - a[0]) / (b[0] - a[0]) if b[0] != a[0] else 0))
+
+    def silang_y(y):
+        return lambda a, b: (a[0] + (b[0] - a[0]) *
+                             ((y - a[1]) / (b[1] - a[1]) if b[1] != a[1] else 0), y)
+
+    poly = potong(poly, lambda p: p[0] >= box[0], silang_x(box[0]))
+    poly = potong(poly, lambda p: p[0] <= box[2], silang_x(box[2]))
+    poly = potong(poly, lambda p: p[1] >= box[1], silang_y(box[1]))
+    poly = potong(poly, lambda p: p[1] <= box[3], silang_y(box[3]))
+    return _luas_poligon(poly) if len(poly) >= 3 else 0.0
+
+
+def _skor_footprint(poly, hindari, aman):
+    luas = max(1.0, _luas_poligon(poly))
+    tabrak = 0.0
+    for hb in hindari or ():
+        if hb is None:
+            continue
+        if (max(q[0] for q in poly) <= hb[0] or hb[2] <= min(q[0] for q in poly)
+                or max(q[1] for q in poly) <= hb[1] or hb[3] <= min(q[1] for q in poly)):
+            continue
+        tabrak += _potong_poligon(poly, hb)
+    if aman and all(aman[0] <= q[0] <= aman[2] and aman[1] <= q[1] <= aman[3]
+                    for q in poly):
+        keluar = 0.0
+    else:
+        di_aman = _potong_poligon(poly, aman) if aman else luas
+        keluar = max(0.0, 1.0 - di_aman / luas)
+    return tabrak / luas, keluar
+
+
+def _aman_default(layer, aman):
+    if aman:
+        return tuple(float(x) for x in aman)
+    return (6.0, 6.0, layer.width - 6.0, layer.height - 6.0)
 
 
 def _titik_busur(pts, jarak):
@@ -389,14 +478,20 @@ def _titik_busur(pts, jarak):
     return pts[-1]
 
 
-def draw_label_sungai(layer, pts, text, fnt, track=1, hindari=()):
-    """Sungai A: italic biru mengikuti alur. Anchor tengah
-    PANJANG BUSUR (bukan indeks vertex, perbaikan river route
-    19:51), sudut dari jendela busur +-70 px di sekitarnya
-    supaya mengikuti arah sungai umum, bukan kelokan lokal.
-    Bila tengah busur menabrak kotak hindari (kota/label,
-    mis. Seine di Paris), anchor digeser sepanjang busur ke
-    fraksi terdekat yang bebas tabrakan."""
+def _sampel_busur(pts, total, langkah=4.0):
+    n = max(2, int(total / langkah) + 1)
+    return [(total * i / (n - 1), _titik_busur(pts, total * i / (n - 1)))
+            for i in range(n)]
+
+
+def tempat_label_sungai(layer_size, pts, text, fnt, track=1,
+                        hindari=(), aman=None):
+    """Cari letak label sungai paling presisi tanpa menggambar.
+
+    Kandidat dinilai dari: di dalam area aman, tabrakan poligon
+    miring, garis sungai tidak masuk footprint glyph, kelurusan
+    segmen sepanjang teks, jarak glyph-garis konstan, lalu
+    kedekatan ke tengah busur. Dua sisi garis selalu dicoba."""
     if not pts or len(pts) < 2:
         return None
     total = sum(math.hypot(pts[i + 1][0] - pts[i][0],
@@ -405,38 +500,250 @@ def draw_label_sungai(layer, pts, text, fnt, track=1, hindari=()):
     if total <= 0:
         return None
     lay = _tracked_layer(text, fnt, track, RIVER + (245,))
-    jendela = min(70.0, total / 4)
+    gb = _glyph_box(lay)
+    gw, gh = gb[2] - gb[0], gb[3] - gb[1]
+    # Pusat glyph relatif pusat layer; _put memusatkan layer,
+    # jadi pusat layer digeser berlawanan supaya glyph yang tepat.
+    gox = (gb[0] + gb[2]) / 2 - lay.width / 2
+    goy = (gb[1] + gb[3]) / 2 - lay.height / 2
+    aman = aman or (6.0, 6.0, layer_size[0] - 6.0, layer_size[1] - 6.0)
+    sampel = _sampel_busur(pts, total)
+    jarak_glyph = max(5.0, min(9.0, gh * 0.42))
+    jarak_pusat = gh / 2 + jarak_glyph
 
-    def _kandidat(fraksi):
-        mid = _titik_busur(pts, total * fraksi)
-        a = _titik_busur(pts, max(0.0, total * fraksi - jendela))
-        b = _titik_busur(pts, min(total, total * fraksi + jendela))
-        ang = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))
-        if ang > 90:
-            ang -= 180
-        elif ang < -90:
-            ang += 180
+    if total <= gw * 1.15:
+        fraksi = [0.5]
+    else:
+        lo = max(0.05, min(0.45, gw * 0.38 / total))
+        hi = min(0.95, max(0.55, 1 - gw * 0.38 / total))
+        n = max(15, min(LABEL_RIVER_SEA_PRESISI['sungai_kandidat_maks'],
+                        int(total / max(6.0, gw / 10)) + 1))
+        fraksi = [lo + (hi - lo) * i / (n - 1) for i in range(n)]
+
+    terbaik = None
+    for fr in fraksi:
+        s0 = total * fr
+        lokal = [p for s, p in sampel if abs(s - s0) <= gw / 2]
+        if len(lokal) < 2:
+            lokal = [_titik_busur(pts, max(0, s0 - gw / 2)),
+                     _titik_busur(pts, min(total, s0 + gw / 2))]
+        mx = sum(p[0] for p in lokal) / len(lokal)
+        my = sum(p[1] for p in lokal) / len(lokal)
+        sxx = sum((p[0] - mx) ** 2 for p in lokal)
+        syy = sum((p[1] - my) ** 2 for p in lokal)
+        sxy = sum((p[0] - mx) * (p[1] - my) for p in lokal)
+        ang = math.degrees(0.5 * math.atan2(2 * sxy, sxx - syy))
+        # PCA memberi sumbu; arahkan mengikuti aliran busur.
+        a = _titik_busur(pts, max(0.0, s0 - gw / 2))
+        b = _titik_busur(pts, min(total, s0 + gw / 2))
+        aliran = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))
+        if abs(_sudut_baca(ang - aliran)) > 45:
+            ang += 90
+        ang = _sudut_baca(ang)
         rad = math.radians(ang)
-        # offset tegak lurus alur supaya huruf tidak menimpa garis
-        ox = -math.sin(rad) * lay.height * 0.55
-        oy = math.cos(rad) * lay.height * 0.55
-        cx, cy = mid[0] + ox, mid[1] + oy
-        kotak = (cx - lay.width / 2, cy - lay.height / 2,
-                 cx + lay.width / 2, cy + lay.height / 2)
-        tabrak = 0.0
-        for hb in hindari or ():
-            if hb is None:
-                continue
-            ix = max(0.0, min(kotak[2], hb[2]) - max(kotak[0], hb[0]))
-            iy = max(0.0, min(kotak[3], hb[3]) - max(kotak[1], hb[1]))
-            tabrak += ix * iy
-        return tabrak, cx, cy, ang
+        ux, uy = math.cos(rad), math.sin(rad)
+        nx, ny = -math.sin(rad), math.cos(rad)
+        dev = [abs((p[0] - mx) * nx + (p[1] - my) * ny) for p in lokal]
+        rms = math.sqrt(sum(d * d for d in dev) / len(dev))
+        mid = _titik_busur(pts, s0)
+        for sisi in (1, -1):
+            sx, sy = nx * sisi, ny * sisi
+            cx, cy = mid[0] + sx * jarak_pusat, mid[1] + sy * jarak_pusat
+            # Kompensasi pusat glyph sesudah rotasi layer.
+            lcx = cx - (gox * ux - goy * uy)
+            lcy = cy - (gox * uy + goy * ux)
+            poly = _poligon_label(cx, cy, gw + 4, gh + 4, ang)
+            tabrak, keluar = _skor_footprint(poly, hindari, aman)
+            # Garis masuk footprint bila sampel lokal melewati
+            # tepi glyph terdekat ke garis.
+            masuk = 0.0
+            for p in lokal:
+                d = (p[0] - cx) * sx + (p[1] - cy) * sy
+                masuk = max(masuk, d + gh / 2)
+            masuk = max(0.0, masuk)
+            sisi_bagus = -5.0 if sy < -0.2 else (5.0 if sy > 0.2 else
+                                                 (-2.0 if sx > 0 else 2.0))
+            skor = (keluar * 20000 + tabrak * 9000 + masuk * masuk * 35
+                    + rms * rms * 2.5 + abs(fr - 0.5) * 22
+                    + max(0.0, abs(ang) - 72) * 0.08 + sisi_bagus)
+            kandidat = dict(skor=skor, cx=lcx, cy=lcy, glyph_cx=cx,
+                            glyph_cy=cy, angle=-ang, sudut_layar=ang,
+                            fraksi=fr, sisi=sisi, rms=rms, masuk=masuk,
+                            tabrak=tabrak, keluar=keluar,
+                            jarak_glyph=jarak_glyph,
+                            bbox=(min(p[0] for p in poly),
+                                  min(p[1] for p in poly),
+                                  max(p[0] for p in poly),
+                                  max(p[1] for p in poly)))
+            if terbaik is None or skor < terbaik['skor']:
+                terbaik = kandidat
+    return terbaik
 
-    _t, cx, cy, ang = min(
-        (_kandidat(f) for f in (0.5, 0.42, 0.58, 0.35, 0.65,
-                                0.28, 0.72)),
-        key=lambda k: k[0])
-    return _put(layer, lay, cx, cy, angle=-ang)
+
+def draw_label_sungai(layer, pts, text, fnt, track=1, hindari=(),
+                      aman=None):
+    """Sungai A presisi: italic biru mengikuti segmen alur paling
+    lurus, di sisi paling bersih, jarak glyph ke garis konstan,
+    tidak memotong border/furniture/label lain."""
+    aman = _aman_default(layer, aman)
+    tempat = tempat_label_sungai(layer.size, pts, text, fnt, track,
+                                 hindari, aman)
+    if not tempat:
+        return None
+    lay = _tracked_layer(text, fnt, track, RIVER + (245,))
+    _put(layer, lay, tempat['cx'], tempat['cy'], angle=tempat['angle'])
+    return tempat['bbox']
+
+
+def _di_darat(land, x, y):
+    if land is None:
+        return False
+    if hasattr(land, 'shape'):
+        h, w = land.shape[:2]
+        if x < 0 or y < 0 or x >= w or y >= h:
+            return True
+        return bool(land[int(y), int(x)])
+    if hasattr(land, 'size') and hasattr(land, 'getpixel'):
+        if x < 0 or y < 0 or x >= land.width or y >= land.height:
+            return True
+        v = land.getpixel((int(x), int(y)))
+        return bool(v[0] if isinstance(v, tuple) else v)
+    return False
+
+
+def _fraksi_darat(land, cx, cy, w, h, ang_layar):
+    if land is None:
+        return 0.0
+    rad = math.radians(ang_layar)
+    ux, uy = math.cos(rad), math.sin(rad)
+    vx, vy = -math.sin(rad), math.cos(rad)
+    nu = max(9, min(25, int(w / 10) + 1))
+    nv = max(5, min(11, int(h / 8) + 1))
+    if hasattr(land, 'shape'):
+        try:
+            import numpy as _np
+            us = _np.linspace(-w / 2, w / 2, nu)
+            vs = _np.linspace(-h / 2, h / 2, nv)
+            uu, vv = _np.meshgrid(us, vs)
+            xs = (cx + uu * ux + vv * vx).astype(int)
+            ys = (cy + uu * uy + vv * vy).astype(int)
+            dalam = (xs >= 0) & (ys >= 0) & (xs < land.shape[1]) & (ys < land.shape[0])
+            kena = _np.ones(xs.shape, bool)
+            kena[dalam] = land[ys[dalam], xs[dalam]].astype(bool)
+            return float(kena.mean())
+        except Exception:
+            pass
+    darat = total = 0
+    for i in range(nu):
+        u = -w / 2 + w * i / (nu - 1)
+        for j in range(nv):
+            v = -h / 2 + h * j / (nv - 1)
+            total += 1
+            darat += _di_darat(land, cx + u * ux + v * vx,
+                               cy + u * uy + v * vy)
+    return darat / total
+
+
+def tempat_label_laut(layer_size, cx, cy, text, fnt, track, angle=5,
+                      hindari=(), aman=None, land=None):
+    """Cari letak label laut presisi tanpa menggambar.
+
+    Anchor/sumbu data-shot adalah titik awal, bukan vonis: bila
+    footprint teks+ombak menyentuh darat, pusat dan sudut digeser
+    secukupnya sampai footprint di air dan jauh dari pantai,
+    tetap di area aman dan bebas tabrakan."""
+    lay = _tracked_layer(text.upper(), fnt, track, SEA + (255,))
+    gb = _glyph_box(lay)
+    gw, gh = gb[2] - gb[0], gb[3] - gb[1]
+    gox = (gb[0] + gb[2]) / 2 - lay.width / 2
+    goy = (gb[1] + gb[3]) / 2 - lay.height / 2
+    span = max(gw * 0.92, 60)
+    wave_gap = max(7.0, gh * 0.42)
+    wave_row = max(8.0, gh * 0.48)
+    foot_w = max(gw, span) + 6
+    foot_h = gh + wave_gap + wave_row + 8
+    aman = aman or (6.0, 6.0, layer_size[0] - 6.0, layer_size[1] - 6.0)
+
+    def nilai(x, y, ang_pil):
+        ang = -ang_pil
+        rad = math.radians(ang)
+        ux, uy = math.cos(rad), math.sin(rad)
+        vx, vy = -math.sin(rad), math.cos(rad)
+        # Footprint bergeser ke arah ombak dari pusat glyph.
+        geser = (wave_gap + wave_row) / 2
+        fcx, fcy = x + vx * geser, y + vy * geser
+        poly = _poligon_label(fcx, fcy, foot_w, foot_h, ang)
+        tabrak, keluar = _skor_footprint(poly, hindari, aman)
+        darat = _fraksi_darat(land, fcx, fcy, foot_w, foot_h, ang)
+        darat_luas = _fraksi_darat(land, fcx, fcy, foot_w + 36,
+                                   foot_h + 36, ang)
+        jarak = math.hypot(x - cx, y - cy)
+        skor = (darat * 30000 + keluar * 20000 + tabrak * 9000
+                + darat_luas * 650 + jarak * 0.10
+                + abs(ang_pil - angle) ** 2 * 0.12)
+        return dict(skor=skor, cx=x - (gox * ux - goy * uy),
+                    cy=y - (gox * uy + goy * ux), glyph_cx=x,
+                    glyph_cy=y, angle=ang_pil, sudut_layar=ang,
+                    darat=darat, darat_luas=darat_luas,
+                    tabrak=tabrak, keluar=keluar, jarak=jarak,
+                    span=span, wave_gap=wave_gap, wave_row=wave_row,
+                    glyph_w=gw, glyph_h=gh,
+                    bbox=(min(p[0] for p in poly),
+                          min(p[1] for p in poly),
+                          max(p[0] for p in poly),
+                          max(p[1] for p in poly)))
+
+    awal = nilai(cx, cy, angle)
+    if land is None and awal['tabrak'] == 0 and awal['keluar'] == 0:
+        return awal
+    radius = 340 if awal['darat'] > 0 else 96
+    terbaik = awal
+    for langkah, rad_cari, sudut_delta in ((20, radius, range(-10, 11, 5)),
+                                           (4, 24, range(-4, 5, 2))):
+        pusat = (terbaik['glyph_cx'], terbaik['glyph_cy'],
+                 terbaik['angle']) if langkah == 4 else (cx, cy, angle)
+        r = rad_cari
+        for dy in range(-r, r + 1, langkah):
+            for dx in range(-r, r + 1, langkah):
+                if dx * dx + dy * dy > r * r:
+                    continue
+                for da in sudut_delta:
+                    k = nilai(pusat[0] + dx, pusat[1] + dy,
+                              pusat[2] + da if langkah == 4 else angle + da)
+                    if k['skor'] < terbaik['skor']:
+                        terbaik = k
+    return terbaik
+
+
+def draw_label_laut(layer, cx, cy, text, fnt, track, angle=5,
+                    alpha=200, color=None, hindari=(), aman=None,
+                    land=None):
+    """Laut nomor 3 presisi: italic renggang sejajar dua garis
+    ombak; footprint teks+ombak dicari di air (bila mask ada),
+    di area aman, dan bebas tabrakan."""
+    aman = _aman_default(layer, aman)
+    tempat = tempat_label_laut(layer.size, cx, cy, text, fnt, track,
+                               angle, hindari, aman, land)
+    lay = _tracked_layer(text.upper(), fnt, track,
+                         (color or SEA) + (alpha,))
+    _put(layer, lay, tempat['cx'], tempat['cy'], angle=tempat['angle'])
+    d = ImageDraw.Draw(layer)
+    rad = math.radians(tempat['sudut_layar'])
+    ux, uy = math.cos(rad), math.sin(rad)
+    vx, vy = -math.sin(rad), math.cos(rad)
+    for row in range(2):
+        off = (tempat['glyph_h'] / 2 + tempat['wave_gap']
+               + row * tempat['wave_row'])
+        wcx = tempat['glyph_cx'] + vx * off
+        wcy = tempat['glyph_cy'] + vy * off
+        pts = []
+        for i in range(61):
+            u = -tempat['span'] / 2 + tempat['span'] * i / 60
+            v = 3 * math.sin(i / 4.5 + row * 1.3)
+            pts.append((wcx + u * ux + v * vx, wcy + u * uy + v * vy))
+        d.line(pts, fill=(color or SEA) + (min(alpha, 150),),
+               width=2, joint='curve')
+    return tempat['bbox']
 
 
 def label_peristiwa_box(cx, cy, text, fnt, track=0):

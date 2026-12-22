@@ -353,14 +353,16 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
     _extra_boxes = []
     if label_hierarki:
         from label_hierarki import draw_label_laut, draw_label_sungai, skala_font as _sf, SEA_REGION_JELAS as _sea_jelas
-        for lb in label_laut or ():   # laut italic sejajar ombak dari data-shot: {text, lon, lat, angle}
+        _aman_label = (_vis[0] + 52 * S, _vis[1] + 52 * S, _vis[2] - 52 * S, _vis[3] - 52 * S)   # font river/sea presisi (Skipper 2026-12-22 22:12): footprint utuh di dalam border sobek
+        _hind_label = list(lab_boxes) + list(avoid) + [b_tx for _n,_x,_y,_ch,_bs,b_tx in city_geo if b_tx] + [(x-34*S,y-34*S,x+34*S,y+34*S) for _n,x,y,_ch,_bs,_bt in city_geo]
+        for lb in label_laut or ():   # laut italic sejajar ombak dari data-shot: {text, lon, lat, angle}; anchor digeser presisi sampai footprint teks+ombak di air
             _lx, _ly = P(lb['lon'], lb['lat'])
-            _extra_boxes.append(draw_label_laut(lay, _lx, _ly, lb['text'], font(16 * _sk * _sf(level, 'laut') * S, italic=True), 7 * _sk * _sf(level, 'laut') * S, angle=lb.get('angle', 5), alpha=255, color=_sea_jelas))   # nama laut diperjelas opsi B terkunci 19:31: 1,25x alpha penuh warna tegas, region saja
+            _extra_boxes.append(draw_label_laut(lay, _lx, _ly, lb['text'], font(16 * _sk * _sf(level, 'laut') * S, italic=True), 7 * _sk * _sf(level, 'laut') * S, angle=lb.get('angle', 5), alpha=255, color=_sea_jelas, hindari=_hind_label + _extra_boxes, aman=_aman_label, land=land))   # nama laut diperjelas opsi B terkunci 19:31: 1,25x alpha penuh warna tegas, region saja
         from label_hierarki import sungai_tergambar
         for lb in sungai_tergambar(v.bbox, DATA, level_sungai, sungai_cerita=label_sungai or ()):   # nama sungai "Nama R." TERKUNCI 19:26: river route diperbaiki 19:51 semua wilayah region ep2+: seleksi sungai utuh ambang 120 km busur river_route sama dengan garis landscape sungai_route utuh-km-ep2, sungai cerita data-shot label_sungai eksplisit, nama ganda seragam, anchor tengah busur
             _pts = [P(lo_, la_) for lo_, la_ in lb['pts']]
-            _hind = [b_tx for _n,_x,_y,_ch,_bs,b_tx in city_geo if b_tx] + [(x-34*S,y-34*S,x+34*S,y+34*S) for _n,x,y,_ch,_bs,_bt in city_geo] + list(_extra_boxes)
-            _b = draw_label_sungai(lay, _pts, lb['text'], font(14 * _sk * _sf(level, 'sungai') * S, italic=True), track=S * _sk, hindari=_hind)   # anchor tengah busur digeser bila menabrak kota/label (Seine/Paris)   # font sungai dinaikkan opsi B terkunci 19:31: 1,25x region saja
+            _hind = _hind_label + list(_extra_boxes)
+            _b = draw_label_sungai(lay, _pts, lb['text'], font(14 * _sk * _sf(level, 'sungai') * S, italic=True), track=S * _sk, hindari=_hind, aman=_aman_label)   # presisi: segmen lurus + dua sisi + jarak glyph konstan + poligon miring (Skipper 2026-12-22 22:12)   # font sungai dinaikkan opsi B terkunci 19:31: 1,25x region saja
             if _b: _extra_boxes.append(_b)
         d = ImageDraw.Draw(lay)
     for n, x, y, ch, b_sh, b_tx in city_geo:

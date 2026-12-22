@@ -216,6 +216,16 @@
    "vonis": "Skipper 2026-12-22 21:52 shield riset sungguh-sungguh jangan salah, Abbasid shield + padahal Muslim, legend shield tidak perlu, river curve bukan poligon tajam, border legend+inset floral (dibatalkan 22:07), ring kota penting dihapus; 22:02 Skipper 'Floral pattern legend itu mirip border map kita. Tapi tanpa efek sobek' — pattern itu DIBATALKAN 22:07 Skipper 'Tidak jadi. Legend seperti semula. Tanpa floral border' — border legend/inset kembali polos; 22:08 Skipper 'Buat bordernya mirip subtitle border' 22:10 'sama seperti box subtitle?' — border legend plakat subtitle radius8 garis ganda sepia, inset tetap polos",
    "border_pattern": "plakat-subtitle-radius8-garis-ganda-sepia",
    "inset_border_pattern": "polos-persegi-tajam-3px"
+  },
+  "label_river_sea_presisi_terkunci": {
+   "on": true,
+   "model": "presisi-segmen-lurus-dua-sisi-footprint-air",
+   "river": "kandidat banyak sepanjang busur + dua sisi garis; sudut dari rentang teks/PCA lokal; segmen paling lurus; garis sungai tidak memotong footprint glyph; jarak glyph ke centerline konstan sekitar 5px di 1080p; tabrakan dihitung poligon miring terhadap kota/negara/legend/inset/subtitle/label lain; seluruh label di area aman dalam border; format Nama R. wajib",
+   "sea": "footprint teks + dua garis ombak satu kesatuan; wajib di air bila mask darat tersedia, jarak pantai dimaksimalkan; anchor/sumbu data-shot digeser secukupnya bila menyentuh darat; di area aman dan bebas tabrakan",
+   "font": "ukuran font river/sea tidak berubah, hanya letak yang dipresisikan",
+   "renderer": "mapstyle/label_hierarki.py tempat_label_sungai/tempat_label_laut; region/tactical memasok land mask + hindari + aman, war memasok hindari + aman",
+   "acuan_visual": "~/workspace/your_files/region2000-label-river-sea-presisi-20261222.png",
+   "vonis": "Skipper 2026-12-22 22:12 'Sekarang letak font river dan font sea tolong dibuat lebih presisi'"
   }
  },
  "rail": {

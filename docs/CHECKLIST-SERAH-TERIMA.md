@@ -193,3 +193,4 @@ sengaja melanggar harus FAIL, kasus sah harus lolos).
       2026-12-21: v3.0.0 di repo (`skills/script-forge/VERSION`) dan
       entri custom-skills menunjuk symlink ke repo; dicek
       `tools/cek_skill_kanonik.py`.
+- [x] Font river/sea presisi (Skipper 2026-12-22 22:12): sungai kandidat sepanjang busur dua sisi, segmen lurus, garis tidak memotong glyph, jarak glyph konstan, tabrakan poligon miring, area aman border, format "Nama R."; laut footprint teks+ombak wajib di air bila mask ada; ukuran font tetap. Config 24 blok + yaml, gate `label_river_sea_presisi` ERROR ep2+, renderer `tempat_label_sungai`/`tempat_label_laut`, acuan region2000-label-river-sea-presisi-20261222.png.
