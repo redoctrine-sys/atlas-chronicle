@@ -329,11 +329,11 @@
   },
   "sea_region_terkunci": {
    "on": true,
-   "model": "sea-kebiruan-pale-blue-grey-region-tactical",
+   "model": "sea-kebiruan-lembut-penuh-region-tactical",
    "warna_sea_region": [
-    172,
-    196,
-    201
+    188,
+    206,
+    209
    ],
    "acuan": "target kebiruan pucat sekeluarga parchment (172,196,201) pale blue-grey, B>R; menggantikan warna sungai war (212,197,164) 23:24",
    "coloring": "sea kebiruan di region DAN tactical (Mediterania, Persian Gulf, strip Dead Sea bila tampak) = (172,196,201) pale blue-grey, menggantikan abu-tan sungai war (212,197,164) 23:24 dan krem terang lama ~(240,220,178); recolor diskalakan rasio luminansi supaya tekstur/kontur sea tetap, label sea biru (PERSIAN GULF) tetap terbaca; label sea, garis pantai/kontur gelap, wash pink pesisir, furniture/border/subtitle/legend tidak berubah; inset parent ikut kebiruan bila sea tampak (inset world di region, inset region di tactical); frame contoh tactical Baghdad map utama daratan semua sea tidak tampak, sea-nya di inset region; mask dari pemanggil: produksi land mask asli, frame contoh polygon pantai+terang",
@@ -341,6 +341,7 @@
    "acuan_visual": "~/workspace/your_files/contact-sheet-judul-skala90-sea-kebiruan-20261222.png",
    "vonis": "Skipper 2026-12-22 23:26 WIB 'Di tactical juga. Kunci.' + 23:29-23:30 WIB 'Sea kebiruan.' menggantikan 23:24 sea region = warna sungai war; hanya dimensi warna sea region+tactical berubah, kunci lain tetap",
    "level": [
+    "world",
     "region",
     "tactical"
    ],

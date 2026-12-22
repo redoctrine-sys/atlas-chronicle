@@ -100,9 +100,9 @@ def config_blok(n, style_extra=None):
                           acuan=['war', 'micro'],
                           level_digrade=['world', 'region', 'tactical']),
                       sea_region_terkunci=dict(
-                          on=True, model='sea-kebiruan-pale-blue-grey-region-tactical',
-                          warna_sea_region=[172, 196, 201],
-                          level=['region', 'tactical']),
+                          on=True, model='sea-kebiruan-lembut-penuh-region-tactical',
+                          warna_sea_region=[188, 206, 209],
+                          level=['world', 'region', 'tactical']),
                       castle_micro_terkunci=dict(
                           on=True, model='denah-datar-tampak-atas-footprint-dinding-menara-persegi-gerbang-blok-atap-jalan', zoom_micro_km=10),
                       lima_level_terkunci=dict(
@@ -524,9 +524,9 @@ def main():
     _mask = _Im2.new('L', (8, 8), 255)
     _hasil = _rsr(_sea, _mask).getpixel((4, 4))
     _luar = _rsr(_sea, _Im2.new('L', (8, 8), 0)).getpixel((4, 4))
-    cek('renderer sea kebiruan region+tactical B>R, luar mask utuh',
-        _srm == 'sea-kebiruan-pale-blue-grey-region-tactical'
-        and _srw == (172, 196, 201) and _srw[2] > _srw[0]
+    cek('renderer sea kebiruan lembut penuh world+region+tactical B>R, luar mask utuh',
+        _srm == 'sea-kebiruan-lembut-penuh-region-tactical'
+        and _srw == (188, 206, 209) and _srw[2] > _srw[0]
         and all(abs(_hasil[c] - _srw[c]) <= 2 for c in range(3))
         and _luar == (246, 224, 182),
         'model=%s warna=%s hasil=%s luar=%s' % (_srm, _srw, _hasil, _luar))

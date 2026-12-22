@@ -204,3 +204,5 @@ Perbaikan Sonnet saja, jangan Opus. Tes contact sheet sebelum render video.
 - [x] Castle/building micro = denah datar tampak atas (dinding keliling, menara persegi, gerbang, blok atap/footprint, jalan, jembatan datar), bukan kastel piktorial; bentuk terkunci semua zoom micro, zoom micro tetap 10 km terkunci (frame contoh 20 km bukan vonis zoom).
 - [x] Frame micro-baghdad-denah-castle-20261222.png + contact-sheet-micro-denah-castle-20261222.png; config 24 blok + episode yaml + data-shot B4-09/B4-10 + gate castle_micro ERROR ep2+ + tes + 4 skill + keputusan.
 - [ ] Integrasi renderer denah castle ke render produksi; posisi pasukan schematic BELUM VERIFIED.
+
+- [x] Sea lembut penuh + world parchment (Skipper 23:40-23:43): bercak keputihan dekat subtitle/legend = patch clone frame contoh, dibersihkan (produksi redraw, patch persegi dilarang terbaca); sea (172,196,201)->(188,206,209) fill penuh dalam mask, level world+region+tactical, lubang krem region 113260->3693/128799, median world/region/inset (188,206,209); acuan world-parchment-sea-lembut-penuh + region2000-sea-lembut-penuh + contact-sheet-sea-lembut-penuh 20261222.

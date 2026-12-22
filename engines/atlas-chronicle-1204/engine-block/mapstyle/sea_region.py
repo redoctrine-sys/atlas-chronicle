@@ -1,4 +1,10 @@
-"""Warna SEA KEBIRUAN di REGION + TACTICAL (Skipper 2026-12-22 23:26
+"""Warna SEA KEBIRUAN LEMBUT + FILL PENUH di REGION + TACTICAL
+(Skipper 2026-12-22 23:40 "sea colour fillnya lembutkan dikit dan
+cek kok tidak penuh juga?" -- target dilembutkan (172,196,201) ->
+(188,206,209) dan fill di dalam mask dibuat penuh: lubang
+krem/putih tekstur ikut terisi, hanya tinta gelap label sea +
+garis pantai/kontur dipertahankan, tekstur dikompresi supaya rata.
+Sebelumnya Skipper 2026-12-22 23:26
 "Di tactical juga. Kunci." + 23:29-23:30 "Sea kebiruan.").
 
 Menggantikan perintah 23:24 (sea region = warna sungai war
@@ -28,12 +34,13 @@ mask produksi dan tidak boleh diklaim presisi pantai.
 import numpy as np
 from PIL import Image, ImageFilter
 
-MODEL = "sea-kebiruan-pale-blue-grey-region-tactical"
+MODEL = "sea-kebiruan-lembut-penuh-region-tactical"
 # target kebiruan pucat sekeluarga parchment (Skipper 23:29-23:30)
-WARNA_SEA_KEBIRUAN = (172, 196, 201)
+WARNA_SEA_KEBIRUAN = (188, 206, 209)  # dilembutkan dikit 23:40 dari (172,196,201)
+WARNA_SEA_KEBIRUAN_LAMA = (172, 196, 201)
 WARNA_SEA_REGION = WARNA_SEA_KEBIRUAN
 WARNA_SEA_TACTICAL = WARNA_SEA_KEBIRUAN
-LEVEL_SEA_KEBIRUAN = ["region", "tactical"]
+LEVEL_SEA_KEBIRUAN = ["world", "region", "tactical"]  # world ikut 23:43
 INSET_IKUT_KEBIRUAN = True  # inset parent asli ikut bila sea tampak
 # riwayat: warna sungai war 23:24 (digantikan kebiruan) + krem lama
 WARNA_SUNGAI_WAR = (212, 197, 164)
@@ -103,9 +110,16 @@ def recolor_sea_region(img, mask, warna_target=WARNA_SEA_REGION,
         return img.convert("RGB").copy()
     median_lum = float(np.median(lum[inti]))
     target = np.array(warna_target, dtype=np.float32)
-    baru = np.clip(target[None, None, :] * (lum[..., None] / median_lum),
-                   0.0, 255.0)
-    k = (alpha * w)[..., None]
+    # FILL PENUH (Skipper 23:40 "cek kok tidak penuh"): di dalam mask
+    # sea semua piksel terang diisi, bukan hanya yang lolos kriteria
+    # krem -- lubang krem/putih tekstur ikut terisi. Yang dipertahankan
+    # hanya tinta gelap: label sea biru + garis pantai/kontur
+    # (luminansi rendah). Tekstur dilembutkan: rasio luminansi
+    # dikompresi 0,82+0,18x supaya fill rata, tidak belang.
+    rasio = 0.82 + 0.18 * (lum / median_lum)
+    baru = np.clip(target[None, None, :] * rasio[..., None], 0.0, 255.0)
+    isi = _smoothstep(128.0, 168.0, lum)
+    k = (alpha * isi)[..., None]
     out = a * (1.0 - k) + baru * k
     return Image.fromarray(np.clip(np.round(out), 0, 255).astype(np.uint8))
 
