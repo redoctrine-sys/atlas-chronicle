@@ -189,3 +189,7 @@ Perbaikan Sonnet saja, jangan Opus. Tes contact sheet sebelum render video.
 - [x] World/region/tactical digrade tan-sepia acuan war350+micro10 (war/micro tidak digrade ulang), isi inset parent ikut digrade, plakat furniture dilindungi, luar plat putih tetap; renderer mapstyle/regrading_war_micro.py, config 24 blok + episode yaml, gate regrading_war_micro ERROR ep2+, skill map-timeline/story-and-shots/video-qa/atlas-chronicle-engine, keputusan; acuan contact-sheet-lima-level-regrading-20261222.png.
 - [ ] Integrasi grade ke jalur render produksi (block_engine masih layout ep1) sebelum produksi ep2 dirender dari engine.
 - [ ] Label ZENGID frame 1257 salah entitas (Mosul di bawah Lu'lu' 1234–1259) tetap terbuka, tidak beres oleh regrading.
+
+## Sea region = warna sungai war 2026-12-22 23:24 WIB
+- [x] Sea region (Mediterania/Persian Gulf/Dead Sea) direcolor ke warna sungai war (212,197,164) skala luminansi; label/garis pantai/wash pink/furniture/inset world utuh; median sea inti (246,224,182)->(213,198,165), diff luar polygon sea 0 (frame contoh polygon+terang, produksi land mask asli).
+- [x] Propagasi: mapstyle/sea_region.py + config 24 blok + episode yaml + gate sea_region ERROR ep2+ + tes + 4 skill + keputusan.

@@ -1504,3 +1504,12 @@ Skipper membalas contact sheet lima level terkunci: "Regrading warna mapnya. Acu
 - **Hanya warna map berubah:** zoom world/region2000/tactical1000/war350/micro10, inset parent, legend 272, subtitle Alegreya 24 y1029, judul divider, shield polos terverifikasi, river curve, kota tanpa ring, sea presisi, border sobekan plat buku tetap.
 - Propagasi: renderer `mapstyle/regrading_war_micro.py`, config `style.regrading_war_micro_terkunci` model `regrading-acuan-war-micro-tan-sepia` 24 blok + episode yaml, gate `regrading_war_micro` ERROR ep2+ (menolak tanpa regrading/model lama), skill map-timeline/story-and-shots/video-qa/atlas-chronicle-engine, checklist. Acuan: contact-sheet-lima-level-regrading-20261222.png + contact-sheet-sebelum-sesudah-regrading-20261222.png.
 - Belum selesai, jangan diklaim: integrasi render produksi block_engine masih layout ep1 (fungsi grade + gate tersedia, jalur render produksi belum memakai grade ini); label ZENGID Mosul masih salah entitas 1257 (Lu'lu').
+
+## Sea region = warna sungai war — TERKUNCI 2026-12-22 23:24 WIB
+
+Skipper membalas contact sheet lima level regrading: "Bagian sea di region samakan warnanya dengan sungai di war map".
+
+- **Warna:** sea region (Mediterania/Persian Gulf/Dead Sea) = (212,197,164), median ribbon sungai Tigris war350 terkunci regrading; krem terang lama ~(240,220,178) diganti. Recolor skala luminansi, tekstur/kontur sea tetap.
+- **Tidak berubah:** label sea, garis pantai/kontur, wash pink pesisir, furniture/border/subtitle/legend, inset world (perintah hanya sea region); kunci lain tetap.
+- **Mask jujur:** produksi land mask asli; frame contoh polygon pantai kira-kira + terang sea, bukan mask produksi.
+- Propagasi: renderer `mapstyle/sea_region.py`, config `style.sea_region_terkunci` model `sea-region-warna-sungai-war` 24 blok + episode yaml, gate `sea_region` ERROR ep2+, skill map-timeline/story-and-shots/video-qa/atlas-chronicle-engine, checklist. Bukti frame: median sea inti (246,224,182)->(213,198,165), diff luar polygon sea 0; acuan contact-sheet-sea-region-sungai-war-20261222.png.

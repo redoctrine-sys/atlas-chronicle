@@ -97,6 +97,9 @@ def config_blok(n, style_extra=None):
                           on=True, model='regrading-acuan-war-micro-tan-sepia',
                           acuan=['war', 'micro'],
                           level_digrade=['world', 'region', 'tactical']),
+                      sea_region_terkunci=dict(
+                          on=True, model='sea-region-warna-sungai-war',
+                          warna_sea_region=[212, 197, 164]),
                       lima_level_terkunci=dict(
                           on=True, model='lima-level-terkunci-region-final-tactical-apply-region',
                           zoom_km=dict(region=2000, tactical=1000, war=350, micro=10),
@@ -468,6 +471,34 @@ def main():
         and _gmi(_px, 'micro').getpixel((0, 0)) == (228, 217, 189)
         and _gmi(_px, 'region').getpixel((0, 0))[2] < 189 - 20,
         'model=%s acuan=%s level=%s' % (_rgm, _rga, _rgl))
+    rc, t, out = run_preflight([shot_pembuka()], [pembuka()],
+        style_extra=dict(sea_region_terkunci=dict(
+            on=True, model='sea-region-krem-terang-lama',
+            warna_sea_region=[240, 220, 178])))
+    cek('config sea krem lama = ERROR sea_region',
+        rc == 2 and 'sea_region' in gates(t), 'rc=%s %s' % (rc, gates(t)))
+    rc, t, out = run_preflight([shot_pembuka()], [pembuka()],
+        style_extra=dict(sea_region_terkunci=dict(
+            on=True, model='sea-region-warna-sungai-war',
+            warna_sea_region=[240, 220, 178])))
+    cek('config warna sea menyimpang = ERROR sea_region',
+        rc == 2 and 'sea_region' in gates(t), 'rc=%s %s' % (rc, gates(t)))
+    rc, t, out = run_preflight(
+        [shot_pembuka(sea_region_style='krem-terang-lama')], [pembuka()])
+    cek('deklarasi sea_region_style lama = ERROR sea_region',
+        rc == 2 and 'sea_region' in gates(t), 'rc=%s %s' % (rc, gates(t)))
+    from mapstyle.sea_region import (MODEL as _srm,
+        WARNA_SEA_REGION as _srw, recolor_sea_region as _rsr)
+    from PIL import Image as _Im2
+    _sea = _Im2.new('RGB', (8, 8), (246, 224, 182))
+    _mask = _Im2.new('L', (8, 8), 255)
+    _hasil = _rsr(_sea, _mask).getpixel((4, 4))
+    _luar = _rsr(_sea, _Im2.new('L', (8, 8), 0)).getpixel((4, 4))
+    cek('renderer sea region = warna sungai war, luar mask utuh',
+        _srm == 'sea-region-warna-sungai-war' and _srw == (212, 197, 164)
+        and all(abs(_hasil[c] - _srw[c]) <= 2 for c in range(3))
+        and _luar == (246, 224, 182),
+        'model=%s warna=%s hasil=%s luar=%s' % (_srm, _srw, _hasil, _luar))
     from mapstyle.frame_furniture import (judul_atas_region as _jar,
         JUDUL_ATAS_REGION_FORMAT as _jaf, JUDUL_ATAS_REGION_MODEL as _jam,
         JUDUL_ATAS_REGION_POSISI as _jap, furniture_font as _ff,
