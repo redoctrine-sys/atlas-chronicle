@@ -359,16 +359,24 @@ Butir-butir ini **menggantikan aturan clipper di atas** bila produksi memakai sk
   BGM/SFX kembali ke level cerita biasa supaya titik baliknya
   terasa beda.
 
-## Grammar SFX editing taste (2026-12-22, ep2+)
+## Grammar SFX editing taste [usulan uji] (2026-12-22, ep2+)
 
-Dari ekstraksi 22 tutorial (`beegnyc-editing-taste`, status
-verifikasi bertingkat; 08/17–22 belum live, bukan dasar aturan):
-whoosh = gerak/pan, riser = tegangan naik wajib ada pelepasan,
-impact hanya peristiwa nyata, click = penanda kecil; SFX se-key
-BGM, bus per keluarga, panning mengikuti geografi layar, ambience
-tidak putus antar-skala, BGM turun saat bunyi nyata memimpin,
-hening sebelum kontak/quote, VO tetap primer. QC wajib: bisu,
-hanya-SFX, VO+BGM, cek key. **Konflik terbuka menunggu vonis
-Skipper:** impact tepat di kata aksen VO (editing taste) vs
-larangan SFX ±0,15 dtk dari kata pukulan di skill ini — sementara
-visual tetap di kata, SFX digeser lewat `sfx_detik`.
+**Status: [usulan uji], BUKAN aturan** (vonis Skipper
+2026-12-22: "Jangan jadi aturan dulu"). Dari ekstraksi 22
+tutorial (`beegnyc-editing-taste`, status verifikasi bertingkat;
+08/17–22 belum live, bukan dasar aturan): whoosh = gerak/pan,
+riser = tegangan naik wajib ada pelepasan, impact hanya
+peristiwa nyata, click = penanda kecil; SFX se-key BGM, bus per
+keluarga, panning mengikuti geografi layar, ambience tidak putus
+antar-skala, BGM turun saat bunyi nyata memimpin, hening sebelum
+kontak/quote, VO tetap primer. QC uji: bisu, hanya-SFX, VO+BGM,
+cek key. **Konflik impact ±0,15 dtk — status jujur:** larangan
+aslinya berbunyi "SFX transien dalam ±0,15 dtk dari onset kata
+pukulan, **kecuali SFX itu sendiri penanda kata tersebut**"
+(aturan visual per blok 1204 §15.1); pengecualian itu sempat
+hilang saat dipadatkan ke video-qa dan dikembalikan 2026-12-22.
+Jadi impact tepat di kata aksen VO (editing taste) hanya sah
+bila SFX itu memang penanda kata tersebut; di luar kasus itu
+larangan ±0,15 dtk tetap berlaku dan SFX digeser lewat
+`sfx_detik`. Menjadikan impact-di-kata aturan umum taste tetap
+menunggu vonis telinga Skipper — belum diputuskan.

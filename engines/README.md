@@ -57,5 +57,7 @@ Repo ini publik: mp4 episode yang belum rilis tidak boleh di-push.
   kode, 18 PNG faksi war48/micro86/besar300, sheet, README aturan.
 - Repo terpisah (tidak dimerge ke atlas): `beegnyc-editing-taste`
   (skill+gate editing) dan `threejs-skill-lab` (Three.js
-  case-by-case). Aturan mengikatnya ada di skill map-timeline,
+  case-by-case). Editing taste berstatus **[usulan uji], bukan
+  aturan** (vonis Skipper 2026-12-22: "Jangan jadi aturan
+  dulu"); catatan statusnya ada di skill map-timeline,
   story-and-shots, pencipta-bgm-sfx, video-qa.

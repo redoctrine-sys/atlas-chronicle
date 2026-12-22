@@ -793,6 +793,11 @@ ulang still episode 1.
   dan zoom ekonomis. **Rail timeline di atas still fullscreen:
   BELUM diputuskan Skipper — terbuka**, jangan dikunci sepihak;
   uji contact sheet menampilkan kedua varian untuk vonisnya.
+  **Ukuran keymap saat still-dominan juga terbuka:** seberapa
+  kecil peta keymap orientasi di mode still-dominan (region
+  55–70%) belum diputuskan/dikunci — angka % di atas target
+  diagnosis uji, ukuran keymapnya menunggu vonis mata Skipper
+  di contact sheet Baghdad.
   Episode 1 apa adanya, tidak render ulang untuk aturan ini.
 - **Prinsip inti: peta kosong tanpa action tidak boleh lama
   (Skipper 2026-12-21 14:45 WIB):** kata Skipper persis: "Intinya.
@@ -972,14 +977,17 @@ sana. **Episode 1 apa adanya**, tidak render ulang karena bagian ini.
 - **Kartu basi dikosongkan di shot montase/putar** (Skipper 2026-12-11): kartu fakta yang tetap tampil melintasi konteks baru terbaca sebagai fakta usang; kosongkan/sembunyikan selama shot montase/putar.
 - **SFX cue identik digabung**: dua cue berkas sama dengan onset <3 frame (0,1 dtk @30fps) digabung satu cue onset paling awal, gain tidak dijumlah; pilihan SFX final lewat pencipta-bgm-sfx (lisensi+ledger).
 
-## Editing taste + war/micro (2026-12-22)
+## Editing taste [usulan uji] + war/micro (2026-12-22)
 
-- Tiap beat/cut war/micro dijawab di shot plan: apa yang rusak
-  bila cut ini dibuang, dua sisi cut, jangkar bentuk utama di
-  titik layar yang sama antar-skala, arah flank menyambung.
-  Gate bertahap draft→assembly→render→signoff di repo terpisah
-  `beegnyc-editing-taste`; contoh timeline baru draft, jangan
-  klaim assembly/render sebelum file render + VO/BGM + QC ada.
+- **Status editing taste: [usulan uji], BUKAN aturan** (vonis
+  Skipper 2026-12-22: "Jangan jadi aturan dulu"). Sebagai bahan
+  uji, tiap beat/cut war/micro dijawab di shot plan: apa yang
+  rusak bila cut ini dibuang, dua sisi cut, jangkar bentuk utama
+  di titik layar yang sama antar-skala, arah flank menyambung.
+  Tahapan draft→assembly→render→signoff di repo terpisah
+  `beegnyc-editing-taste` adalah kerangka uji, bukan gerbang;
+  contoh timeline baru draft, jangan klaim assembly/render
+  sebelum file render + VO/BGM + QC ada.
 - War detail menentukan still: bila micro war menjelaskan taktik,
   still pertempuran berkurang dan menunjukkan akibat/sisi manusia,
   bukan mengulang gerak pasukan. Shot plan war wajib menandai

@@ -1338,11 +1338,13 @@ Skipper belum terkunci** — jangan klaim terkunci.
   (banner varian 3, castle lingkaran merah, shield, pohon model 4,
   gunung tunggal, ship v4); aset gambar-ulang Opus mentah ditolak
   Skipper, bukan acuan produksi.
-- **Editing taste (repo terpisah `beegnyc-editing-taste`):** metode
-  postingan beegnyc bukan tutorial Three.js — 22 tutorial editing
-  ditengok, tiap cut dijawab "what breaks if removed" + dua sisi
-  cut, disimpan sebagai skill + gate bertahap
-  draft→assembly→render→signoff. Aturan yang mengikat war map:
+- **Editing taste [usulan uji, BUKAN aturan] (repo terpisah
+  `beegnyc-editing-taste`):** metode postingan beegnyc bukan
+  tutorial Three.js — 22 tutorial editing ditengok, tiap cut
+  dijawab "what breaks if removed" + dua sisi cut, disimpan
+  sebagai skill + gate bertahap draft→assembly→render→signoff.
+  **Vonis Skipper 2026-12-22: "Jangan jadi aturan dulu"** —
+  butir taste berikut [usulan uji] untuk war map, bukan gerbang:
   beat bukan cut tiap 2–3 dtk (angka usulan agent), jangkar bentuk
   utama tetap di titik layar sama antar-skala (extent box), arah
   flank/jangkar menyambung, kecepatan blok sama antar-cut lalu
@@ -1350,9 +1352,12 @@ Skipper belum terkunci** — jangan klaim terkunci.
   ≤0,15 dtk, warna muted pop satu-dua (merah event + pasukan
   aktif), hold hasil ≥1 dtk, QC bisu/hanya-SFX/VO+BGM/320px.
   Contoh Ain Jalut/Baghdad/laut baru lolos gate **draft**;
-  assembly/render/signoff FAIL sampai benar-benar dirakit.
+  assembly/render/signoff belum terbukti sampai benar-benar
+  dirakit — jangan dilaporkan sebagai sudah dirakit.
   Sumber tutorial 08/17–22 belum terverifikasi live, tidak boleh
-  jadi dasar aturan.
+  jadi dasar aturan. Aturan terkunci terpisah (peta kosong
+  >3/>6 dtk, banner hanya tactical/war, region 2000/tactical
+  1000) tetap berlaku penuh, tidak dilonggarkan status ini.
 - **Three.js (repo terpisah `threejs-skill-lab`):** kategori
   case-by-case — kuat untuk instancing pasukan, terrain war/micro
   selektif, kamera, shader air/api/debu; sebagian untuk war map

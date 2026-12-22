@@ -20,7 +20,8 @@ checklist ini tidak memberi izin upload/publik dengan sendirinya.
 
 ## 1. Sebelum upload — bahan terkunci
 
-- [ ] File final lolos QA: durasi vs shot plan, 1280×720 30 fps,
+- [ ] File final lolos QA: durasi vs shot plan, ep2+ 1920×1080
+      30 fps (ep1 1280×720 historis, apa adanya),
       loudness terukur −16 LUFS ±0,5, true peak ≤ −1,0 dBTP, frame
       hitam di sambungan tidak ada, sha256 + byte tercatat.
 - [ ] Vonis mata/telinga Skipper atas file final sudah keluar
@@ -101,9 +102,12 @@ Acuan aturan: story-and-shots §Aturan thumbnail. Ringkasnya:
 - [ ] Catat tanggal/jam publik, URL, dan hash file yang di-upload.
 - [ ] Pantau retensi + views; catat terhadap ambang pilot
       **20.833 views/video** (Metode v2) dan proyeksi jam tayang.
-      Hasilnya menentukan kunci naskah episode berikutnya — jangan
-      mengunci naskah episode berikut sebelum data retensi terbaca,
-      kecuali Skipper memerintahkan lain.
+      Retensi adalah **data pemantauan saja, bukan gerbang**:
+      gerbang lama "jangan kunci naskah episode berikut sebelum
+      data retensi terbaca" sudah digantikan — Baghdad dibuat
+      tanpa menunggu retensi atas perintah Skipper 2026-12-21
+      ("Gausah. Kita buat aja baghdad"). Kunci naskah episode
+      berikutnya tetap vonis Skipper, tidak ditahan retensi.
 - [ ] Komentar/klaim fakta yang masuk dicatat; koreksi fakta berarti
       diputuskan Skipper (pin komentar koreksi / revisi), bukan
       diabaikan diam-diam.

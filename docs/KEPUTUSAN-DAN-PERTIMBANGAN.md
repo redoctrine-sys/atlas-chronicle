@@ -1010,8 +1010,11 @@ Untuk melanjutkan episode berikutnya:
 
 - Urutan terkunci: video 2 = 1258 Baghdad, lalu 1212, 1241, 1368;
   cadangan 1291/1066; 1236/1300 dibuang; 1215 perlu keputusan
-  Skipper, usulan pengganti 1219. Naskah 1258 dikunci sesudah retensi
-  pilot terbaca — jangan kunci sebelum data pilot ada.
+  Skipper, usulan pengganti 1219. **[DIGANTIKAN 2026-12-21:
+  gerbang "naskah 1258 dikunci sesudah retensi pilot terbaca"
+  batal — Skipper memerintahkan Baghdad dibuat sekarang tanpa
+  menunggu retensi; retensi ep1 = data pemantauan saja, bukan
+  gerbang episode berikutnya. Lihat §10.]**
 - Tata bahasa naskah Skipper hidup di skill script-forge + Bagian 2
   dokumen ini (kondisi dunia, arc tulang+kilasan, signifikansi,
   anti-ambiguitas, casus belli + validasi, "peace" hanya sesudah
@@ -1224,10 +1227,17 @@ sebelum hal-hal itu diperiksa.
   rout hollow, micro hanya bila detail ada, skala micro 100 vs
   60 km belum diputuskan, banner/pohon di micro interpretasi
   terbuka, detail fase schematic/[BELUM VERIFIED].
-- **Editing taste:** repo terpisah `beegnyc-editing-taste`
-  (metode 22 tutorial, bukan Three.js), skill production grade +
-  gate draft→assembly→render→signoff, contoh baru draft.
-  Tidak dimerge ke atlas; aturan mengikatnya dipropagasi ke
+- **Editing taste [usulan uji, BUKAN aturan]:** repo terpisah
+  `beegnyc-editing-taste` (metode 22 tutorial, bukan Three.js),
+  skill production grade + gate draft→assembly→render→signoff,
+  contoh baru draft. Tidak dimerge ke atlas. **Vonis Skipper
+  2026-12-22: "Jangan jadi aturan dulu"** — integrasi editing
+  taste ke atlas hanya rencana uji; angka taste (hold ≥1 dtk,
+  fade ≤0,15 dtk, kontak/cue ±2 frame, gate bertahap) berstatus
+  [usulan uji], bukan gerbang, sampai klip uji divonis
+  mata/telinga Skipper. Yang tetap terkunci terpisah tidak ikut
+  longgar: peta kosong >3/>6 dtk, banner hanya tactical/war,
+  region 2000/tactical 1000. Catatan status ini dipropagasi ke
   map-timeline/story-and-shots/pencipta-bgm-sfx/video-qa.
 - **Three.js:** repo terpisah `threejs-skill-lab`, kategori
   case-by-case di map-timeline; base parchment/label tetap

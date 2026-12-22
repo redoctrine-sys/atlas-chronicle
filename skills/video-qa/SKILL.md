@@ -71,7 +71,7 @@ shots survive into the final cut.
 
 ## QC map-timeline (World When)
 
-Gate gagal render: bantalan <1.250 px, marker panel di luar x 914–1104 atau tertutup still, tes negatif tidak tertangkap, laju kamera puncak >700 px/dtk atau zoom >0,8 ln/dtk, crossfade tak sejajar (>2 px)/label ganda, pop counter >12 (kecuali cut terencana kartu judul), elemen masuk-keluar <0,25 dtk, font di luar Alegreya SC/Sans daftar §21.5 (kecuali tertulis: tanggal panel 13/kredit 11, kartu judul 108/38/24/20/16, rel v6.5 Special Elite 14 + Sans Medium 12), border kertas bukan konstanta tunggal (2 px (92,74,52) sudut 6), garis titik di luar keluarga §21.4, bendera/simbol/✕ opacity >0,15/frame atau lompat >2 px (✕ masuk 0,35 dtk ease-out-back), VO <6 LU di atas BGM saat VO bicara, panah di world/prolog, bendera prolog, blok pasukan region/taktis, rel menyusut, label pin ≠14,625 px atau menutup pin, label AI tinggi tampak <14 px, arsir bukan sengketa, vasal warna sendiri, label beda wash, region bukan basis-v4 terkunci, still absen pada MANUSIA pemicu, fullscreen di luar selingan 3–4 dtk antarblok/shot statis ≥12 dtk (+war beraksi maks 3 dtk ep2+ sesudah kontak), legenda >3 baris atau simbol tak tergambar, keterangan pasukan tak bersumber, SFX dalam ±0,15 dtk kata pukulan, mix di luar −16±0,5 LUFS/TP>−1,0. PERINGATAN [T] (bukan GAGAL, v1.1.5): fullscreen >1/blok, SFX >6/menit, celah VO–SFX <12 LU / jendela 3 dtk VO <15 LU di atas suara lain, tahan taktis <30 dtk, ✕ <2 dtk, legenda di luar 4–6 dtk, keterangan pasukan <4 dtk, jeda antar-panel >45 dtk (peringatan; >90 dtk wajib `alasan_jeda_still`, kosong = GAGAL ep2+). Uji keyakinan ambang: vo-manifest asli, ukur referensi YouTube, render dua varian ambang, uji ponsel label terbaca 2 dtk, ukur audio FFmpeg, retensi sesudah terbit.
+Gate gagal render: bantalan <1.250 px, marker panel di luar x 914–1104 atau tertutup still, tes negatif tidak tertangkap, laju kamera puncak >700 px/dtk atau zoom >0,8 ln/dtk, crossfade tak sejajar (>2 px)/label ganda, pop counter >12 (kecuali cut terencana kartu judul), elemen masuk-keluar <0,25 dtk, font di luar Alegreya SC/Sans daftar §21.5 (kecuali tertulis: tanggal panel 13/kredit 11, kartu judul 108/38/24/20/16, rel v6.5 Special Elite 14 + Sans Medium 12), border kertas bukan konstanta tunggal (2 px (92,74,52) sudut 6), garis titik di luar keluarga §21.4, bendera/simbol/✕ opacity >0,15/frame atau lompat >2 px (✕ masuk 0,35 dtk ease-out-back), VO <6 LU di atas BGM saat VO bicara, panah di world/prolog, bendera prolog, blok pasukan region/taktis, rel menyusut, label pin ≠14,625 px atau menutup pin, label AI tinggi tampak <14 px, arsir bukan sengketa, vasal warna sendiri, label beda wash, region bukan basis-v4 terkunci, still absen pada MANUSIA pemicu, fullscreen di luar selingan 3–4 dtk antarblok/shot statis ≥12 dtk (+war beraksi maks 3 dtk ep2+ sesudah kontak), legenda >3 baris atau simbol tak tergambar, keterangan pasukan tak bersumber, SFX transien dalam ±0,15 dtk dari onset kata pukulan — kecuali SFX itu sendiri penanda kata tersebut (pengecualian asli aturan visual per blok 1204 §15.1, sempat hilang saat dipadatkan ke skill ini, dikembalikan 2026-12-22; impact editing-taste tepat di kata aksen hanya sah lewat pengecualian ini dan statusnya [usulan uji] menunggu vonis Skipper, bukan aturan umum), mix di luar −16±0,5 LUFS/TP>−1,0. PERINGATAN [T] (bukan GAGAL, v1.1.5): fullscreen >1/blok, SFX >6/menit, celah VO–SFX <12 LU / jendela 3 dtk VO <15 LU di atas suara lain, tahan taktis <30 dtk, ✕ <2 dtk, legenda di luar 4–6 dtk, keterangan pasukan <4 dtk, jeda antar-panel >45 dtk (peringatan; >90 dtk wajib `alasan_jeda_still`, kosong = GAGAL ep2+). Uji keyakinan ambang: vo-manifest asli, ukur referensi YouTube, render dua varian ambang, uji ponsel label terbaca 2 dtk, ukur audio FFmpeg, retensi sesudah terbit.
 
 Per-shot checklist on top of the workflow above, for map-timeline episodes
 (map-timeline §3.11 G4; layout v6.5, peta v4). Each item is a FAIL, not a
@@ -90,7 +90,7 @@ note, when it misses.
   (`video-analyzer` is a custom-skills Muse skill, not this repo;
   reference teardown only if used).
 - **Panel–timeline–narration sync.** Panel/card text = the fact card from the shot plan (map-timeline §4; `kutipan` mode for sourced quotes with on-screen attribution; invented quotes = FAIL); the rail's active slot and the narration show the same event at the same time.
-- **Frame and rail.** Check against map-timeline L18/L33(0) + the episode's `format/v<version>.json`; numbers are not copied here. Rail on the RIGHT and **full during arcs** (v1.1.4; a year-only rail mid-arc is a FAIL) — one prominent date per frame. No future events, subtitle band burned in, active-place label follows the narration. Fullscreen is a FAIL **except** a 3–4 s interlude inside a shot at a block transition or in a static shot ≥12 s without troop/location movement, ep2+ some story-action war shots after contact ends max 3 s, and act curtains; timeline-left is a FAIL.
+- **Frame and rail.** Check against map-timeline L18/L33(0) + the episode's `format/v<version>.json`; numbers are not copied here. Rail on the RIGHT and **full during arcs** (v1.1.4; a year-only rail mid-arc is a FAIL) — one prominent date per frame. No future events, subtitle band burned in, active-place label follows the narration. Fullscreen is a FAIL **except** a 3–4 s interlude inside a shot at a block transition or in a static shot ≥12 s without troop/location movement, ep2+ some story-action war shots after contact ends max 3 s (act curtains/tirai babak batal — babak tanpa kartu tersendiri, ep2+ penanda = quote + judul babak menempel di selingan jeda napas; pengecualian act curtain lama tidak berlaku); timeline-left is a FAIL.
 - **Panel images.** Style/per-event/face/glyph verdicts belong to
   review_kontinuitas (before final render); here only verify the
   "AI generated" label is visible in final frames at ≥14 px apparent
@@ -141,15 +141,26 @@ Fullscreen hanya selingan 3–4 dtk antarblok/shot statis ≥12 dtk (ep2+ war be
 - **Gate fakta + bingkai (ww)–(ggg), salinan map-timeline L33 v0.3.22 — GAGAL bila:** (ww) sungai tidak mengikuti lembah: garis wajib dari vektor bersumber (NE/HydroRIVERS) atau ditelusur dari DEM, dan di frame ber-DEM ≥95% panjangnya ≤15 m di atas dasar lembah terdekat (±3 km) [T]; titik manual ditolak; (xx) posisi pasukan/leader tanpa sumber: tiap blok dan perisai punya catatan sumber + status (pasti/perkiraan/skematis); pihak yang terkepung digambar DI DALAM bentengnya, bukan berbaris dari luar; jumlah blok yang tak bersumber tidak boleh menyiratkan rasio kekuatan; (yy) batas wilayah dibuat dari ambang koordinat/piksel (`y > 565`) atau digeser supaya terbaca; (zz) keadaan peta mendahului atau tertinggal dari tanggal baris VO (polity, warna, panah, tanggal kartus); satu frame hanya satu tanggal, frame bukti tidak ditempeli tahun baru di atas tanggal lama; (aaa) formasi pertempuran disalin dari templat: letak, arah hadap, dan titik ✕ dua pertempuran berbeda identik tanpa dasar sumber, atau blok berada di laut padahal pasukan darat; (bbb) koordinat lokasi belum dicek silang ≥2 sumber; (ccc) frame pertempuran memakai relief dunia SR_50M, bukan DEM lokasi; (ddd) elemen informasi di luar zona aman L33(0) (y 24–607; y 623–720 milik subtitle), atau panel menutupi lokasi aktif/✕/medan kontak; (eee) simbol tanpa peristiwa (mis. kapal di selat tanpa armada yang dinarasikan); (fff) label wilayah masih nama mentah dataset, polity yang sudah tidak ada pada tahun frame, atau kota yang belum berdiri; (ggg) kanvas uji/keluarga gaya lama masuk ke rakitan, atau `mt.frame_km` berbeda dari `mt.peta_baru.kanvas.frame_km`.
 - **4 publish blockers.** S4–S10 standard: the episode does NOT publish with any one of (1) a wrong fact or VO contradicting the visual/text; (2) visible/audible damage (broken frames, defective audio, broken motion); (3) an important name spoken in narration not shown on screen; (4) a copyright breach or missing AI label (generated still without "AI generated", original painting without credit). Anything else is a recorded warning — not a blocker, and not a silent pass either.
 
-## Gate bertahap editing taste (2026-12-22)
+## Gate bertahap editing taste [usulan uji] (2026-12-22)
+
+**Status: [usulan uji], BUKAN aturan/gate.** Vonis Skipper
+2026-12-22: "Jangan jadi aturan dulu" — editing taste diuji
+dulu, yang lolos mata/telinga Skipper baru diusulkan jadi
+aturan. Angka taste di bawah (kontak/cue ±2 frame, tahapan
+draft→assembly→render→signoff sebagai gerbang) adalah target
+uji, bukan syarat FAIL. Angka yang memang dikunci Skipper
+terpisah tetap gerbang seperti biasa: ffprobe 1920×1080 ep2+,
+−16 ±0,5 LUFS, true peak ≤−1 dBTP, VO ≥6 LU di atas BGM,
+lisensi BGM, vonis Skipper tertulis sebelum publik.
 
 Klaim tahap tidak boleh melompat: **draft** (timeline keputusan
-lolos gate) ≠ **assembly** (beat cocok shot plan, VO/BGM terkunci,
-kontak visual di kata aksen VO ±2 frame, cue SFX ±2 frame,
-lisensi BGM) ≠ **render** (sha256, ffprobe 1920×1080/fps/durasi
-ep2+, contact sheet cut skala, label gugur kosong, −16 ±0,5 LUFS,
-true peak ≤−1 dBTP, VO ≥6 LU di atas BGM) ≠ **signoff** (QC bisu,
-hanya-SFX, VO+BGM, layar 320px, vonis Skipper tertulis).
-Contoh schematic yang FAIL assembly/render/signoff tidak boleh
+lolos cek) ≠ **assembly** (beat cocok shot plan, VO/BGM terkunci,
+kontak visual di kata aksen VO ±2 frame [usulan uji], cue SFX
+±2 frame [usulan uji], lisensi BGM) ≠ **render** (sha256,
+ffprobe 1920×1080/fps/durasi ep2+, contact sheet cut skala,
+label gugur kosong, −16 ±0,5 LUFS, true peak ≤−1 dBTP, VO ≥6 LU
+di atas BGM) ≠ **signoff** (QC bisu, hanya-SFX, VO+BGM, layar
+320px, vonis Skipper tertulis).
+Contoh schematic yang belum assembly/render/signoff tidak boleh
 dilaporkan sebagai sudah dirakit/dirender. Motion v3 Ain Jalut
-gagal gate = eskalasi ke Skipper, bukan alasan mengubah v3.
+bermasalah = eskalasi ke Skipper, bukan alasan mengubah v3.

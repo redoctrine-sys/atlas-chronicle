@@ -98,7 +98,8 @@ Cara mencari yang mengikat untuk semua item §2:
 6. **Contact sheet 960×540** — fase tes/QC resolusi kecil; perbaikan
    diuji di sheet dulu sebelum render video. Vonis mata Skipper
    mengalahkan audit dan gate PASS.
-7. **Render final 1280×720 30 fps** — serial, cache dipertahankan,
+7. **Render final ep2+ 1920×1080 30 fps** (ep1 1280×720
+   historis, apa adanya) — serial, cache dipertahankan,
    blok selesai tidak dirender ulang; resolusi penuh hanya untuk
    render layak produk/final atau cek detail terakhir.
 8. **Rakit + QA + credits gate** — durasi per blok vs shot plan,
@@ -108,7 +109,9 @@ Cara mencari yang mengikat untuk semua item §2:
 9. **Upload** — mengikuti `docs/CHECKLIST-UPLOAD.md` (general):
    paket upload episode ini disiapkan dari checklist itu, Unlisted
    dulu, cek tonton, publik hanya atas perintah Skipper; sesudah
-   publik catat retensi/views terhadap ambang pilot.
+   publik catat retensi/views terhadap ambang pilot sebagai data
+   pemantauan saja — bukan gerbang episode berikutnya (Baghdad
+   jalan tanpa menunggu retensi, perintah Skipper 2026-12-21).
 
 Aturan proses yang mengikat di semua tahap:
 
@@ -132,9 +135,13 @@ Aturan proses yang mengikat di semua tahap:
   kecil, rout hollow, inset keymap, detail [BELUM VERIFIED]
   schematic, benteng tidak diregenerate, ship v4 dari
   `engines/ship-v4-terkunci/`.
-- [ ] Editing taste: tiap cut ada what-breaks + dua sisi cut,
-  gate tahap draft/assembly/render/signoff tidak dilompat,
-  QC bisu/hanya-SFX/VO+BGM/320px sebelum signoff.
+- [ ] Editing taste [usulan uji, bukan aturan — vonis Skipper
+  2026-12-22 "Jangan jadi aturan dulu"]: tiap cut dijawab
+  what-breaks + dua sisi cut sebagai bahan uji, klaim tahap
+  draft/assembly/render/signoff tidak dilompat, QC
+  bisu/hanya-SFX/VO+BGM/320px sebagai cek uji sebelum signoff.
+  Angka taste (hold ≥1 dtk, fade ≤0,15 dtk, ±2 frame) bukan
+  gerbang; aturan terkunci terpisah tetap berlaku.
 - [ ] Three.js bila dipakai: case-by-case tercatat, label/base
   Pillow, seek(t) deterministik + seed, satu lane 1080p,
   vonis mata Skipper untuk layer 3D baru.
