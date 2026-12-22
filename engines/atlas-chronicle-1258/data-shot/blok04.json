@@ -18,7 +18,7 @@
  "aturan_terkunci": {
   "region_km": 2000,
   "tactical_km": 1000,
-  "micro_km": 30,
+  "micro_km": 10,
   "micro_formasi": "grid->organik saat kontak",
   "transisi_war_micro": "cut bersih",
   "sungai_micro": "cannae-lebar-pale-blue-grey-tepi-arsir-khusus-micro",
@@ -525,7 +525,7 @@
    "panel_kata_kunci_dtk": null,
    "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
    "catatan": null,
-   "zoom_micro": 30,
+   "zoom_micro": 10,
    "inset_keymap": {
     "posisi": "pojok kanan atas",
     "isi": "war, penanda area micro"
@@ -586,7 +586,7 @@
    "panel_kata_kunci_dtk": null,
    "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
    "catatan": null,
-   "zoom_micro": 30,
+   "zoom_micro": 10,
    "inset_keymap": {
     "posisi": "pojok kanan atas",
     "isi": "war saat micro; region saat war"
