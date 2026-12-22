@@ -355,6 +355,36 @@ def main():
         style_extra=_style_micro)
     cek('micro tanpa inset_keymap = ERROR inset_keymap',
         rc != 0 and 'inset_keymap' in gates(t), 'rc=%s %s' % (rc, gates(t, 'warn')))
+    # 0a5d2. unit micro TERKUNCI (Skipper 2026-12-22 13:45 "Oke nice. Lock unit")
+    rc, t, out = run_preflight(
+        [shot_pembuka(), shot('B1-02', level='micro', cam=[30.0, 40.0, _deg60],
+                              inset_keymap='war pojok kanan atas',
+                              war=dict(blocks=[dict(side='a', banner=True)]))],
+        [pembuka(), baris('B1-02', 'The wings close.', offset=10)],
+        style_extra=_style_micro)
+    cek('blok micro ber-banner = ERROR unit_micro',
+        rc != 0 and 'unit_micro' in gates(t), 'rc=%s %s' % (rc, gates(t, 'warn')))
+    rc, t, out = run_preflight(
+        [shot_pembuka(), shot('B1-02', level='micro', cam=[30.0, 40.0, _deg60],
+                              inset_keymap='war pojok kanan atas',
+                              war=dict(blocks=[dict(side='a', leader=True),
+                                               dict(side='a', leader=True, logo_unit='kuda'),
+                                               dict(side='b', leader=True)]))],
+        [pembuka(), baris('B1-02', 'The wings close.', offset=10)],
+        style_extra=_style_micro)
+    cek('leader micro >1 per pihak / leader+logo_unit = ERROR unit_micro',
+        rc != 0 and 'unit_micro' in gates(t), 'rc=%s %s' % (rc, gates(t, 'warn')))
+    rc, t, out = run_preflight(
+        [shot_pembuka(), shot('B1-02', level='micro', cam=[30.0, 40.0, _deg60],
+                              inset_keymap='war pojok kanan atas',
+                              war=dict(blocks=[dict(side='a', leader=True),
+                                               dict(side='a', logo_unit='kuda'),
+                                               dict(side='b', leader=True)]))],
+        [pembuka(), baris('B1-02', 'The wings close.', offset=10)],
+        style_extra=_style_micro)
+    cek('POSITIF unit micro terkunci = tanpa ERROR unit_micro',
+        rc == 0 and 'unit_micro' not in gates(t, 'warn') and not gates(t),
+        'rc=%s %s' % (rc, gates(t, 'warn')))
 
     # 0a5e. transisi region->tactical TERKUNCI zoom saja (Skipper memilih C klip uji 1 2026-12-22)
     _style_tr = dict(tactical_dari_region=dict(on=True, zoom_km=1000),

@@ -29,6 +29,7 @@ Gate:
   zoom_tactical   ERROR ep2+: tactical terkunci 1000 km lebar kamera lintang pusat (Skipper 20:36); di luar toleransi 5% wajib alasan_zoom tertulis
   zoom_region     ERROR ep2+: region terkunci 2000 km lebar kamera lintang pusat (Skipper 22:13 Kunci); di luar toleransi 5% wajib alasan_zoom tertulis
   banner_region   ERROR ep2+
+  unit_micro      ERROR ep2+: unit micro TERKUNCI Skipper 2026-12-22 13:45 (blok titik memanjang atas-bawah tegak 0, satu logo unit pojok kanan atas infanteri tanpa, leader shield emblem power di posisi logo unit, TANPA banner, kiri vs kanan map rotate utara menyesuaikan); blok micro ber-banner / leader >1 per pihak / leader+logo_unit bersamaan = ERROR
   zoom_micro      ERROR ep2+: micro terkunci 60 km (Skipper setuju rekomendasi A Case 5 2026-12-22); di luar toleransi 5% wajib alasan_zoom tertulis (laut Petrion pengecualian beralasan)
   transisi_region_tactical ERROR ep2+: region->tactical dalam arc = zoom saja 0,8 dtk tanpa blend/pan (Skipper memilih C klip uji 1 Blok 4 2026-12-22); shot tactical sesudah region wajib deklarasi transisi_dari_sebelumnya=zoom-saja bila config menguncinya
   camp_region     ERROR ep2+: camp/event kecil di region dilarang, hanya tactical/war (cincin event kota penting tetap): banner/shield pasukan di region dilarang, hanya tactical/war (Skipper 21:55)
@@ -369,11 +370,32 @@ def run_block(assets, n, deny, over, plan):
         # banner pasukan hanya tactical/war (Skipper 21:55):
         # shield pasukan di region diperingatkan; engine tidak
         # menggambarnya bila region_tactical_terkunci menyala.
-        if EPISODE[0] >= 2 and _shot_level(s, cfg) in ('region', 'micro') and s.get('shields'):   # micro banner terbuka/ditahan: shield pasukan micro di-strip engine seperti region (audit 2026-12-22)
+        if EPISODE[0] >= 2 and _shot_level(s, cfg) in ('region', 'micro') and s.get('shields'):   # micro tanpa banner TERKUNCI 2026-12-22 13:45: shield pasukan micro di-strip engine seperti region; shield leader micro hanya di blok leader, bukan field shields
             _kinds_r = [classify_shield(x[0], txt) for x in s['shields']]
             if 'pasukan' in _kinds_r:
                 add(k, 'banner_region', 'error',
-                    'banner/shield pasukan di %s: hanya tactical/war (Skipper 21:55; micro ditahan); pindahkan ke tactical/war atau hapus dari data-shot' % _shot_level(s, cfg))
+                    'banner/shield pasukan di %s: hanya tactical/war (Skipper 21:55; micro tanpa banner terkunci 13:45, leader = shield emblem power di blok leader); pindahkan ke tactical/war atau hapus dari data-shot' % _shot_level(s, cfg))
+        # unit micro TERKUNCI (Skipper 2026-12-22 13:45 "Oke nice. Lock unit"):
+        # blok titik memanjang atas-bawah tegak 0, kerapatan sama, satu logo
+        # unit pojok kanan atas (infanteri tanpa), leader shield emblem power
+        # di posisi logo unit menggantikan logo unit, tanpa banner, view
+        # kiri vs kanan map rotate utara menyesuaikan.
+        if EPISODE[0] >= 2 and _shot_level(s, cfg) == 'micro':
+            _blocks_m = ((s.get('war') or {}).get('blocks') or [])
+            _leader_per_side = {}
+            for _b in _blocks_m:
+                if _b.get('banner'):
+                    add(k, 'unit_micro', 'error',
+                        'blok micro ber-banner: micro TANPA banner (unit terkunci Skipper 13:45); leader memakai shield emblem power di posisi logo unit pojok kanan atas')
+                if _b.get('leader') and (_b.get('logo_unit') or _b.get('unit_logo')):
+                    add(k, 'unit_micro', 'error',
+                        'blok leader micro sekaligus logo_unit: shield emblem power MENGGANTIKAN logo unit di blok leader (satu logo per blok, unit terkunci 13:45)')
+                if _b.get('leader'):
+                    _leader_per_side[_b.get('side')] = _leader_per_side.get(_b.get('side'), 0) + 1
+            for _side, _n in _leader_per_side.items():
+                if _n > 1:
+                    add(k, 'unit_micro', 'error',
+                        'leader micro pihak %r ada %d: satu leader block per pihak/komandan bernama (unit terkunci 13:45)' % (_side, _n))
         # camp/event kecil hanya tactical/war (Skipper 21:37-21:55):
         # pin region bukan kota penting/kota resmi = camp/event kecil.
         if EPISODE[0] >= 2 and _shot_level(s, cfg) == 'region' and s.get('pins'):

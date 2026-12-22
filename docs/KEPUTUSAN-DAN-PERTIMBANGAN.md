@@ -1245,6 +1245,29 @@ sebelum hal-hal itu diperiksa.
   atlas-chronicle-engine + config template/24 blok
   `level_resmi: micro`. Banner/pohon/gunung micro tetap
   terbuka, engine menahannya; war 350 tetap kandidat.
+- **Unit micro TERKUNCI 2026-12-22 13:45 WIB:** Skipper
+  "Oke nice. Lock unit" atas sheet leader shield posisi logo
+  unit (rangkaian vonis 13:30–13:44: blok bulat kecil
+  tertata kotak seperti Cannae, logo jenis unit kerapatan
+  sama, logo di pojok atas bukan tengah, blok tegak lurus
+  kamera tidak miring, leader banner tactical diperkecil
+  lalu diganti shield, view kanan–kiri selalu map dirotasi
+  utara menyesuaikan, blok memanjang atas-bawah, satu logo
+  per blok). Kunci final: blok titik kecil memanjang
+  atas-bawah tegak 0°, kerapatan sama, satu logo jenis unit OUTLINE
+  pojok kanan atas (infanteri tanpa logo), leader TANPA
+  banner — shield emblem power SOLID bukan outline di posisi logo unit (revisi 13:47)
+  menggantikan logo unit, satu leader per pihak; kiri vs
+  kanan, map rotate, utara menyesuaikan. Propagasi: config
+  `unit_micro_terkunci` template + 24 blok, gate preflight
+  `unit_micro` + tes, skill map-timeline/story-and-shots/
+  atlas-chronicle-engine, checklist. Renderer blok titik
+  micro di engine belum selesai (jangan klaim render
+  produksi); pohon/gunung micro tetap terbuka; tipe panah
+  micro belum terkunci — usul 5 tipe inti (serang padat,
+  flank padat melengkung, mundur teratur putus-putus, rout
+  berongga memudar, tembakan lengkung titik) menunggu
+  vonis Skipper.
 - **Transisi region→tactical TERKUNCI zoom saja
   2026-12-22 13:07 WIB:** klip uji 1 satu variabel Blok 4
   (B4-02 region 2000 → B4-03 tactical 1000; A cut bersih,

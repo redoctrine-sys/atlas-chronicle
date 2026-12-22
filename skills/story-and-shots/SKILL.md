@@ -78,7 +78,7 @@ Bila produksi memakai skill `map-timeline`, angka tampilan, layout, gerak, kamer
 **Atlas Chronicles — shot plan per baris, zoom, simbol regional (catatan Skipper pilot 1204, 2026-12-14).** Plan melayani konsep script-forge §5.3: kondisi dunia pada potongan linimasa, family utuh siapa–kenapa–efek dengan ironi terang, tersusun blok per babak tahun (pilot: 21 blok, 4 babak) — peristiwa judul penanda waktu, bukan pusat yang semua shot mengorbit padanya. Struktur babak/blok dari peta beat naskah dicatat apa adanya di plan (`rentang_bab` per babak, blok per family); plan tidak menyusun ulang family menjadi potongan pendek.
 
 - **Shot plan per baris.** Tiap baris narasi terkunci punya entri shot-nya sendiri di plan; penggabungan beberapa baris dalam satu shot hanya bila dinyatakan eksplisit di `baris[]` shot itu. Tidak ada baris yatim tanpa shot dan tidak ada shot narasi tanpa baris sumber. Onset/durasi per baris tetap dibaca dari `vo-manifest.json` (urutan masuk di atas).
-- **5 level zoom per event ep2+** (4 level ep1/riwayat). Tiap event ditetapkan level zoom-nya — (1) dunia/konteks luas, (2) region 2000, (3) **tactical 1000**, (4) **war 350 kandidat belum terkunci**, (5) **micro 60 terkunci** (Skipper 2026-12-22 13:29 zoom cukup; hanya bila detail perang menentukan hasil, inset micro = war, banner/pohon micro terbuka) — dan level itu dicatat per shot event tersebut beserta kanvas + alasan (kontrak `mt` di atas). Level dipilih menurut skala yang harus terbaca pada event itu; berpindah level mengikuti aturan zoom hemat (hanya saat pindah arc/area jauh), bukan naik-turun level tiap baris.
+- **5 level zoom per event ep2+** (4 level ep1/riwayat). Tiap event ditetapkan level zoom-nya — (1) dunia/konteks luas, (2) region 2000, (3) **tactical 1000**, (4) **war 350 kandidat belum terkunci**, (5) **micro 60 terkunci** (Skipper 2026-12-22 13:29 zoom cukup; hanya bila detail perang menentukan hasil, inset micro = war, unit micro terkunci 13:45 tanpa banner, pohon/gunung micro terbuka) — dan level itu dicatat per shot event tersebut beserta kanvas + alasan (kontrak `mt` di atas). Level dipilih menurut skala yang harus terbaca pada event itu; berpindah level mengikuti aturan zoom hemat (hanya saat pindah arc/area jauh), bukan naik-turun level tiap baris.
 - **Simbol regional/taktis: tanpa blok pasukan (v1.1.3).** Gerak ditunjukkan panah jalur asli + cincin kota aktif/X kontak; blok pasukan hanya di battle.
 - **Pertempuran tanpa wash, panah boleh (keputusan Skipper 2026-12-15).** Panah perang tumbuh sebelum blok bergerak, maks 2/pihak, berhenti garis kontak, memudar saat X muncul. Blok volume datar (1 blok = 1 kompi relatif) bergerak langsung, perisai leader datar + nama menempel, border wilayah putus-putus, terrain ditonjolkan. X merah tanpa border/halo putih hanya muncul saat kontak, blok kontak menempel dekat X.
 - **Panah regional: kepala menyambung.** Panah gerak/rute di skala regional wajib **kepalanya menyambung** ke badan panah dan berhenti di tujuannya — kepala panah tidak terpisah, melayang, atau berhenti sebelum tujuan.
@@ -939,7 +939,7 @@ ulang still episode 1.
   tampil di region + sungai region terang, shield tanpa
   kompensasi busur, Baghdad dua titik, label dobel
   Baghdad hitam + Baghdad 1258 merah) basi, jangan
-  tampilkan sebagai terkunci. **Tactical lama = region map zoom lebih dekat + gunung muncul — DIGANTIKAN:** tactical 1000 terkunci, pohon+gunung tidak ditampilkan region/tactical (data tetap, muncul war; micro terbuka ditahan), banner hanya tactical/war (micro terbuka), inset kanan atas. War/world belum
+  tampilkan sebagai terkunci. **Tactical lama = region map zoom lebih dekat + gunung muncul — DIGANTIKAN:** tactical 1000 terkunci, pohon+gunung tidak ditampilkan region/tactical (data tetap, muncul war; micro terbuka ditahan), banner hanya tactical/war (micro tanpa banner, unit terkunci 13:45), inset kanan atas. War/world belum
   dikunci visual ini. Episode 1 apa adanya.
 - **Variasi tempat/peristiwa:** still dinilai dari variasi, bukan hanya
   jumlah. Jangan mengulang kota yang sama beruntun (pelajaran Blok 18:
@@ -1023,8 +1023,17 @@ sana. **Episode 1 apa adanya**, tidak render ulang karena bagian ini.
   contoh timeline baru draft, jangan klaim assembly/render
   sebelum file render + VO/BGM + QC ada.
 - **Micro level resmi kelima ep2+** (60 km cukup, Skipper
-  2026-12-22 13:29 WIB; engine mengenal `level: micro`,
-  banner/pohon micro terbuka ditahan sampai vonis). Target
+  2026-12-22 13:29 WIB; engine mengenal `level: micro`;
+  pohon/gunung micro terbuka ditahan sampai vonis).
+  **Unit micro TERKUNCI 13:45** ("Oke nice. Lock unit"):
+  blok titik kecil memanjang atas-bawah tegak lurus kamera
+  0°, kerapatan sama, satu logo jenis unit OUTLINE pojok kanan atas
+  (infanteri tanpa logo; revisi 13:47), leader tanpa banner — shield
+  emblem power SOLID bukan outline di posisi logo unit menggantikan logo unit,
+  satu leader per pihak; view selalu kiri vs kanan, map
+  dirotasi, utara menyesuaikan. Shot plan micro wajib
+  mengikuti unit ini; gate `unit_micro`. Tipe panah micro
+  belum terkunci (usul 5 tipe di map-timeline). Target
   still hibrida micro belum ada angkanya — jangan salin angka
   war diam-diam, tandai terbuka di shot plan.
 - War detail menentukan still: bila micro war menjelaskan taktik,

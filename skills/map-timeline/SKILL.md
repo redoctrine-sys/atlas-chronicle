@@ -1345,9 +1345,10 @@ renderer war bila spec `war` ada, tanpa spec war label maks 1
 data-shot, tidak ditebak dari lebar kamera). Micro hanya bila
 detail perang ada dan menentukan hasil. Yang tetap belum
 terkunci: war 350 km, skala laut Petrion ±8 km (pengecualian
-beralasan_zoom), **banner dan pohon/gunung di micro tetap
-terbuka** — engine menahannya sampai vonis Skipper, kunci lama
-"banner hanya tactical/war" tidak diperluas diam-diam.
+beralasan_zoom), **pohon/gunung di micro tetap terbuka** —
+engine menahannya sampai vonis Skipper. Banner di micro
+DIPUTUSKAN: tidak ada (unit terkunci di bawah); kunci lama
+"banner hanya tactical/war" tidak diperluas ke micro.
 
 - **Motion v3 Ain Jalut = acuan emas arah gerak.** Skipper
   2026-12-22: "Kalau motionnya udah bagus." Arc-length path, pose
@@ -1365,9 +1366,42 @@ terbuka** — engine menahannya sampai vonis Skipper, kunci lama
   (Skipper 2026-12-22 setuju rekomendasi A; laut Petrion ±8 km
   pengecualian mekanisme beralasan_zoom, belum vonis). Detail fase belum verified wajib
   schematic/[BELUM VERIFIED], tidak jadi fakta persis VO/label.
+- **Unit micro TERKUNCI 2026-12-22 13:45 WIB** — Skipper:
+  "Oke nice. Lock unit" atas sheet leader shield posisi logo
+  unit. Blok pasukan = **bulat/titik kecil tertata kotak
+  memanjang atas-bawah** (acuan Cannae), **tegak lurus kamera
+  0°** tidak miring mengikuti formasi/arah gerak (posisi
+  formasi boleh melengkung, arah ditunjukkan panah),
+  **kerapatan titik sama** semua jenis unit. **Satu blok =
+  maksimal satu logo di pojok kanan atas**: logo jenis unit
+  **OUTLINE** garis saja tanpa isi solid (revisi Skipper
+  13:47; kavaleri kepala kuda, pemanah busur, dst),
+  **infanteri tanpa logo**. **Leader block tanpa banner**:
+  shield emblem power/negara **SOLID bukan outline** di
+  posisi yang sama dengan logo unit,
+  **menggantikan** logo unit di blok leader itu; satu leader
+  per pihak/komandan bernama; emblem agama mengikuti emblem
+  power, bukan logo Islam/Kristen terpisah di tiap blok.
+  **View selalu kiri vs kanan**: map yang dirotasi sampai
+  sumbu hadap horizontal, **utara/kompas menyesuaikan**
+  rotasi (tidak dipaksa ke atas); blok, logo, shield, label
+  tetap tegak 0°. Grid rapi sebelum kontak → titik organik
+  saat kontak, badge hilang saat kontak (kunci Case 5).
+  Config `war_micro_terkunci.unit_micro_terkunci` template +
+  24 blok; gate preflight `unit_micro` ERROR ep2+ (blok
+  micro ber-banner, leader >1 per pihak, leader+logo_unit
+  bersamaan). Renderer blok titik micro di engine belum
+  selesai — kunci ini bahasa visual + config/gate, jangan
+  klaim render micro produksi sudah memakai unit ini sebelum
+  renderer-nya dibuat dan divonis mata. Tipe panah micro
+  belum terkunci (usul 5 tipe: serang padat, flank padat
+  melengkung, mundur teratur putus-putus, rout berongga
+  memudar, tembakan lengkung titik; serangan balik/kepung/
+  mundur palsu/pengejaran = komposisi, bukan tipe baru).
 - **Banner hanya tactical dan war** (vonis 2026-12-21 21:55);
-  banner di micro dan pohon/gunung di micro = interpretasi terbuka
-  yang ditandai review Sonnet, jangan anggap sudah diizinkan.
+  micro tanpa banner (unit terkunci 13:45 di atas);
+  pohon/gunung di micro tetap terbuka, jangan anggap sudah
+  diizinkan.
   Pohon/gunung tidak ditampilkan region/tactical, muncul di war.
   Inset keymap region pojok kanan atas wajib war/tactical/micro; inset
   micro = war. Furniture legenda pola dua kolom + scale bar dari

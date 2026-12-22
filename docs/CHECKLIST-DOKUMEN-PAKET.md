@@ -139,8 +139,14 @@ Aturan proses yang mengikat di semua tahap:
   organik saat kontak, transisi war→micro cut bersih;
   gate `zoom_micro` lolos / alasan_zoom tertulis. Shot micro
   memakai level resmi `micro` 60 km (Skipper 13:29 zoom
-  cukup), inset micro = war; banner/pohon/gunung micro tidak
-  tampil sebelum vonis Skipper.
+  cukup), inset micro = war; pohon/gunung micro tidak
+  tampil sebelum vonis Skipper. Unit micro TERKUNCI
+  2026-12-22 13:45: blok titik kecil memanjang atas-bawah
+  tegak 0°, kerapatan sama, satu logo unit OUTLINE pojok kanan atas
+  (infanteri tanpa), leader shield emblem power SOLID bukan outline di posisi
+  logo unit tanpa banner, kiri vs kanan map rotate utara
+  menyesuaikan; gate `unit_micro` lolos. Tipe panah micro
+  belum terkunci.
 - [ ] Transisi region 2000 → tactical 1000 dalam arc:
   zoom saja 0,8 dtk tanpa blend/pan, jangkar kota titik layar
   sama (TERKUNCI Skipper 2026-12-22 memilih C klip uji 1);

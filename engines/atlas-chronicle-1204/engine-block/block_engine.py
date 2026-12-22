@@ -69,7 +69,7 @@ def _fix_shot(s):
     if isinstance(_rt, dict) and _rt.get('banner_hanya') == ['tactical', 'war'] and s.get('shields'):
         _wkm = s['cam'][2] * 111.32 * math.cos(math.radians(s['cam'][1]))
         _lvl0 = s.get('level') or ('region' if _wkm >= 1500 else ('war' if _wkm < 150 else 'tactical'))
-        if _lvl0 in ('region', 'micro'):   # banner pasukan hanya tactical/war (Skipper 21:55); micro banner terbuka/ditahan (2026-12-22) jadi shield pasukan micro di-strip seperti region; shield negara tetap
+        if _lvl0 in ('region', 'micro'):   # banner pasukan hanya tactical/war (Skipper 21:55); micro TANPA banner unit TERKUNCI Skipper 2026-12-22 13:45, shield pasukan micro di-strip seperti region (shield leader hanya di blok leader); shield negara tetap
             try: _negara = set(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'shield-kinds.json'), encoding='utf-8'))['negara'])
             except Exception: _negara = set()
             s['shields'] = [x for x in s['shields'] if x[0] in _negara]
@@ -109,7 +109,7 @@ def shot_level(s):
     c = s['cam']; wkm = c[2] * 111.32 * math.cos(math.radians(c[1]))
     return 'region' if wkm >= LVL_RULE['region_min_km'] else ('war' if wkm < LVL_RULE['war_max_km'] else 'tactical')
 def _pasukan_cfg(s):
-    # banner pasukan micro terbuka/ditahan (Skipper 2026-12-22): micro tanpa banner
+    # unit micro TERKUNCI Skipper 2026-12-22 13:45: micro tanpa banner, leader shield emblem power di posisi logo unit
     # di renderer war, animasi pasukan, dan kotak statis; tactical/war apa adanya.
     return None if shot_level(s) == 'micro' else CFG.get('style', {}).get('pasukan')
 def _cut_bersih(prev, cur):
@@ -856,7 +856,7 @@ for si,s in enumerate(SHOTS):
                 key=(own['lord'] if own else '').lower()
                 _ch=next((c for k,c in CHARGES.items() if k in key),None) or CFG.get('style',{}).get('shield',{}).get('fallback_charge'); SHIELD_BLANK.setdefault(globals().get('CUR',{}).get('si'),[]).extend([nama] if _ch is None else []); out.append((nama,lon,lat,_ch)); col[nama]=own['color'] if own else (150,130,100)
             return out,col
-        if shot_level(s)=='war' or (shot_level(s)=='micro' and s.get('war')):   # v18-hybrid war reference (mapstyle/war_v18.py) driven by shot['war']; micro resmi ep2+ 60 km (Skipper 2026-12-22 13:29 zoom cukup) memakai renderer war bila spec war ada, banner+pohon/gunung micro ditahan (terbuka)
+        if shot_level(s)=='war' or (shot_level(s)=='micro' and s.get('war')):   # v18-hybrid war reference (mapstyle/war_v18.py) driven by shot['war']; micro resmi ep2+ 60 km (Skipper 2026-12-22 13:29 zoom cukup) memakai renderer war bila spec war ada, tanpa banner unit terkunci 13:45, pohon/gunung micro ditahan (terbuka)
             import mapstyle.war_v18 as WV
             _war=dict(s.get('war') or {}); _pn_={str(p_[0]).strip().lower() for p_ in s.get('pins',[])}; _lb0=list(_war.get('labels',[]))
             _terr_lbl=set(); import re as _re2; _tok=lambda x: frozenset(_re2.findall(r'[a-z]+',str(x).lower()))-{'to','the','of'}
@@ -1298,7 +1298,7 @@ def _seg_pts(pts, step=8):
 def war_spec(si):
     """army-animation spec of a shot (None when the shot has no animated platoons)"""
     s_=SHOTS[si]
-    if shot_level(s_) not in ('war','micro') or not s_.get('war'): return None   # animasi pasukan micro ber-spec war (2026-12-22), banner micro ditahan
+    if shot_level(s_) not in ('war','micro') or not s_.get('war'): return None   # animasi pasukan micro ber-spec war (2026-12-22), micro tanpa banner unit terkunci 13:45
     import mapstyle.war_anim as _WA
     if not _WA.has_anim(s_): return None
     if si not in WAR_ANIM: WAR_ANIM[si]=_WA.spec(s_['war'],pasukan=_pasukan_cfg(s_))
