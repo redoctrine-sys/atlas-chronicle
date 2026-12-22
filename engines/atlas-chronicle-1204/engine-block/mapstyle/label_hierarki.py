@@ -258,18 +258,59 @@ def draw_titik_kota_merah(d, cx, cy, r, alpha=255):
     return (cx - r, cy - r, cx + r, cy + r)
 
 
-def draw_shield_kecil(d, cx, cy, w, h, col, alpha=255):
-    """Shield kecil faksi di atas nama negara (terkunci 19:16)."""
+# Shield negara TERKUNCI (Skipper 2026-12-22 21:52 "Buat aturan shield
+# negara juga. Riset dengan sungguh sungguh. Jangan sampai salah"):
+# bentuk shield = token UI peta kita, BUKAN klaim coat of arms historis.
+# Charge/emblem di dalam HANYA bila terverifikasi untuk entitas+tanggal
+# itu dan sumbernya tercatat di registry di bawah; ragu/tidak ada bukti
+# = shield POLOS warna dinasti terdokumentasi atau warna wash pihak.
+# Salib BUKAN default (bug lama: semua shield bersalib, termasuk
+# Abbasid Muslim); salib hanya untuk kekuasaan Kristen yang salibnya
+# teratestasi spesifik. Bulan sabit BUKAN penanda Muslim generik
+# abad 12-13 (identifikasi sabit=Islam meluas belakangan/era Ottoman).
+# Elang Saladin/Zengid tidak terkonfirmasi sumber sejarah = jangan
+# digambar. Teks syahadat tidak dipakai glyph shield kecil.
+# Entitas+tanggal dicek dulu sebelum emblem: Mosul 1257 di bawah
+# Badr al-Din Lu'lu' (1234-1259), bukan Zengid.
+SHIELD_NEGARA = {
+    # nama: dict(field=warna polos, charge=None|terverifikasi, sumber=...)
+    "abbasid": dict(field=(24, 22, 20), charge=None,
+                    sumber="hitam warna dinasti/banner Abbasiyah; polos, tanpa salib/sabit/teks"),
+    "mongol": dict(field=(246, 239, 222), charge=None,
+                   sumber="putih polos; tamga Hulagu teratestasi koin tetapi bentuk belum diverifikasi dari gambar koin, jangan dikarang"),
+    "mosul": dict(field=None, charge=None,
+                  sumber="polos warna wash; emblem Zengid/Lu'lu' tidak terverifikasi, elang kuning supposed tidak terkonfirmasi"),
+    "zengid": dict(field=None, charge=None,
+                   sumber="polos warna wash; emblem tidak terverifikasi"),
+}
+
+def shield_negara(nama, col_wash):
+    """(field, charge) shield negara dari registry; tak terdaftar = polos wash."""
+    e = SHIELD_NEGARA.get(str(nama or "").strip().lower()) or {}
+    return (e.get("field") or tuple(col_wash[:3]), e.get("charge"))
+
+def draw_shield_kecil(d, cx, cy, w, h, col, alpha=255, charge=None):
+    """Shield kecil faksi di atas nama negara (terkunci 19:16; emblem
+    terverifikasi/polos 2026-12-22 21:52). Default POLOS warna col;
+    charge hanya bila terverifikasi (registry SHIELD_NEGARA)."""
     pts = [(cx - w / 2, cy - h / 2), (cx + w / 2, cy - h / 2),
            (cx + w / 2, cy + h * 0.1), (cx, cy + h / 2),
            (cx - w / 2, cy + h * 0.1)]
-    d.polygon(pts, fill=PAPER + (alpha,), outline=GOLD + (alpha,),
+    field = tuple(col[:3])
+    d.polygon(pts, fill=field + (alpha,), outline=GOLD + (alpha,),
               width=max(1, int(w * 0.08)))
-    col = tuple(col[:3])
-    d.line([cx, cy - h / 2 + h * 0.12, cx, cy + h / 2 - h * 0.18],
-           fill=col + (alpha,), width=max(1, int(w * 0.16)))
-    d.line([cx - w / 2 + w * 0.16, cy - h * 0.1, cx + w / 2 - w * 0.16,
-            cy - h * 0.1], fill=col + (alpha,), width=max(1, int(w * 0.16)))
+    inset = [(cx - w / 2 + w * 0.12, cy - h / 2 + h * 0.10),
+             (cx + w / 2 - w * 0.12, cy - h / 2 + h * 0.10),
+             (cx + w / 2 - w * 0.12, cy + h * 0.08), (cx, cy + h / 2 - h * 0.12),
+             (cx - w / 2 + w * 0.12, cy + h * 0.08)]
+    d.line(inset + [inset[0]], fill=GOLD + (alpha,),
+           width=max(1, int(w * 0.045)))
+    if charge == "cross":   # hanya kekuasaan Kristen terverifikasi
+        d.line([cx, cy - h / 2 + h * 0.16, cx, cy + h / 2 - h * 0.22],
+               fill=PAPER + (alpha,), width=max(1, int(w * 0.16)))
+        d.line([cx - w / 2 + w * 0.20, cy - h * 0.08,
+                cx + w / 2 - w * 0.20, cy - h * 0.08],
+               fill=PAPER + (alpha,), width=max(1, int(w * 0.16)))
     return (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
 
 

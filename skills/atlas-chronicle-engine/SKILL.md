@@ -173,3 +173,16 @@ diam-diam. Scaffold ep2: `engines/atlas-chronicle-1258/` (24 config gate
 fail, data kosong, Baghdad naskah terkunci v1.0 2026-12-21 15:47, jalan tanpa menunggu retensi; data/shot plan belum diisi). Perakit ep2: `assemble_full_episode.py --episode 2`
 (default tetap ep1); pohon aset ep2: `build_asset_tree.py
 --episode-dir engines/atlas-chronicle-1258`.
+
+## Shield negara, river curve, border floral, kota tanpa ring — TERKUNCI 2026-12-22 21:52 WIB
+
+Skipper: "Buat aturan shield negara juga. Riset dengan sungguh sungguh. Jangan sampai salah" + Abbasid shield "+" padahal Muslim + keterangan shield tidak perlu di legend + river bukan poligon tajam tapi curve + border legend dan inset floral + ring kota penting dihapus.
+
+- Bentuk shield = token UI peta, bukan klaim coat of arms historis. Charge/emblem hanya bila terverifikasi untuk entitas+tanggal itu, sumber tercatat di registry `SHIELD_NEGARA` (label_hierarki); ragu/tidak ada bukti = shield polos warna dinasti terdokumentasi atau warna wash pihak.
+- Salib bukan default (bug lama draw_shield_kecil selalu salib); salib hanya kekuasaan Kristen yang salibnya teratestasi spesifik. Bulan sabit bukan penanda Muslim generik abad 12–13. Elang Saladin/Zengid tidak terkonfirmasi sumber sejarah, jangan digambar. Teks syahadat bukan glyph shield kecil.
+- Contoh terkunci: Abbasid hitam polos (warna dinasti/banner), Mongol putih polos (tamga Hulagu teratestasi koin tetapi bentuk belum diverifikasi dari gambar koin — jangan dikarang), Mosul polos warna wash (1257 di bawah Badr al-Din Lu'lu' 1234–1259 bukan Zengid; emblem tidak terverifikasi). Entitas+tanggal dicek sebelum emblem.
+- Legend tanpa entri Shield; ikon event city cakram kastel tanpa ring; ikon river kurva mulus.
+- River semua level curve mulus (Chaikin pada centerline sumber di landscape), bukan poligon/garis patah tajam; jalur tidak dipindah dari data sumber.
+- Border legend dan inset floral plat buku sama (garis ganda sepia/emas + motif simpul + ornamen sudut), menggantikan persegi tajam.
+- Kota penting logo kastel cakram merah saja; ring dihapus seluruhnya.
+- Gate `shield_river_floral` ERROR ep2+; config `style.shield_river_floral_terkunci` 24 blok + episode yaml.

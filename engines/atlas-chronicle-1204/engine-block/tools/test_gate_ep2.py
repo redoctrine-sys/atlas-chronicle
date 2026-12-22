@@ -72,7 +72,10 @@ def config_blok(n, style_extra=None):
                           legend='tidak ada di world'),
                       region_parchment_terkunci=dict(
                           on=True, model='A-parchment-penuh-wash-hard-H3',
-                          legend='tetap ada di region')),
+                          legend='tetap ada di region'),
+                      shield_river_floral_terkunci=dict(
+                          on=True,
+                          model='shield-terverifikasi-polos-river-curve-border-floral-tanpa-ring')),
                **(style_extra or {})},
         rail=dict(title='1251-1264', subtitle='', names=[]),
         legend=dict(max_rows=3),
@@ -290,6 +293,29 @@ def main():
     cek('renderer region A H3: wash teal hard saturasi asli, legend tetap',
         _rleg == 'tetap' and _rout[1] > _rout[0] and _rout[2] > _rout[0],
         'piksel=%s' % (_rout,))
+
+    # 0a1e. shield/river/floral/tanpa ring TERKUNCI (Skipper 21:52)
+    rc, t, out = run_preflight(
+        [shot_pembuka()], [pembuka()],
+        style_extra=dict(shield_river_floral_terkunci=dict(
+            on=True, model='shield-salib-default')))
+    cek('config shield salib default = ERROR shield_river_floral',
+        rc == 2 and 'shield_river_floral' in gates(t), 'rc=%s %s' % (rc, gates(t)))
+    rc, t, out = run_preflight(
+        [shot_pembuka(legend_shield='ada', event_ring='ada')], [pembuka()])
+    cek('deklarasi legend shield/ring = ERROR shield_river_floral',
+        rc == 2 and 'shield_river_floral' in gates(t), 'rc=%s %s' % (rc, gates(t)))
+    rc, t, out = run_preflight(
+        [shot_pembuka(shield_style='terverifikasi-polos', river_style='curve-chaikin')],
+        [pembuka()])
+    cek('POSITIF shield polos river curve = tanpa ERROR',
+        rc == 0 and not gates(t), 'rc=%s %s' % (rc, gates(t)))
+    from mapstyle.label_hierarki import shield_negara as _sn
+    from mapstyle.frame_furniture import LEGEND_TANPA_SHIELD as _lts, EVENT_KOTA_RING as _ekr
+    cek('renderer shield: Abbasid hitam polos, Mongol putih polos, legend tanpa shield, tanpa ring',
+        _sn('abbasid', (0, 150, 150)) == ((24, 22, 20), None)
+        and _sn('mongol', (90, 160, 90)) == ((246, 239, 222), None)
+        and _lts is True and _ekr is None, '')
 
     # 0a2. batas blok tanpa jeda napas = peringatan jeda_napas (bukan ERROR)
     r = pembuka(); del r['jeda_napas_dtk']

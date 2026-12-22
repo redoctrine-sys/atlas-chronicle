@@ -149,6 +149,22 @@ def _sprite_pool(variants):
     return _SPRITE_POOLS[variants]
 
 
+def _kurva_sungai(pts, it=3):
+    """Sungai kurva mulus TERKUNCI (Skipper 2026-12-22 21:52 "untuk
+    river dibuat bukan poligon tajam tapi curve"): Chaikin pada
+    centerline sumber sebelum digambar, jalur tidak dipindah dari
+    data sumber. Semua level, termasuk ikon river di legend."""
+    p = [tuple(map(float, q)) for q in pts]
+    for _ in range(it):
+        if len(p) < 3:
+            break
+        q = [p[0]]
+        for a, b in zip(p, p[1:]):
+            q.append((0.75 * a[0] + 0.25 * b[0], 0.75 * a[1] + 0.25 * b[1]))
+            q.append((0.25 * a[0] + 0.75 * b[0], 0.25 * a[1] + 0.75 * b[1]))
+        q.append(p[-1]); p = q
+    return p
+
 def _sungai_cannae_micro(dr, pts, k):
     """Sungai gaya Cannae TERKUNCI khusus level micro (Skipper
     2026-12-22 16:05 memilih B sheet peta asli zoom sungai Cannae,
@@ -157,6 +173,7 @@ def _sungai_cannae_micro(dr, pts, k):
     (58/52/44/30/12 px) diskalakan k=Wd/1280. KHUSUS micro:
     region/tactical/war/world memakai garis sungai lama."""
     if len(pts) < 2: return
+    pts = _kurva_sungai(pts)   # curve mulus terkunci 2026-12-22 21:52
     for _w, _c in ((39, (92, 78, 58, 255)), (35, (196, 178, 140, 255)),
                    (29, (158, 176, 172, 255)), (20, (178, 194, 190, 255)),
                    (8, (200, 212, 206, 180))):
@@ -321,8 +338,8 @@ def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0
                     if level == 'micro' and str(opt.get('sungai_micro') or '').startswith('cannae'):
                         _sungai_cannae_micro(dr, pts, k); log['sungai_micro'] = 'cannae-khusus-micro'
                     else:
-                        dr.line(pts, fill=RIVER_D + (int(255 * 0.55),), width=max(2, int(lv['riv'] * k) + 1), joint='curve')
-                        dr.line(pts, fill=RIVER + (int(255 * 0.85),), width=max(1, int(lv['riv'] * k)), joint='curve')
+                        dr.line(_kurva_sungai(pts), fill=RIVER_D + (int(255 * 0.55),), width=max(2, int(lv['riv'] * k) + 1), joint='curve')
+                        dr.line(_kurva_sungai(pts), fill=RIVER + (int(255 * 0.85),), width=max(1, int(lv['riv'] * k)), joint='curve')
         else:
             from shapely.geometry import box
             bb = box(*v.bbox); mn = {'region': 3.0, 'tactical': 0.9, 'war': 0.3, 'micro': 0.05}.get(level, 1.0)
@@ -335,8 +352,8 @@ def draw(L, v, level, seed, avoid, pins, land, style, data_dir, scale_ref=1280.0
                     if level == 'micro' and str(opt.get('sungai_micro') or '').startswith('cannae'):
                         _sungai_cannae_micro(dr, pts, k); log['sungai_micro'] = 'cannae-khusus-micro'
                     else:
-                        dr.line(pts, fill=RIVER_D + (int(255 * 0.55),), width=max(2, int(lv['riv'] * k) + 1), joint='curve')
-                        dr.line(pts, fill=RIVER + (int(255 * 0.85),), width=max(1, int(lv['riv'] * k)), joint='curve')
+                        dr.line(_kurva_sungai(pts), fill=RIVER_D + (int(255 * 0.55),), width=max(2, int(lv['riv'] * k) + 1), joint='curve')
+                        dr.line(_kurva_sungai(pts), fill=RIVER + (int(255 * 0.85),), width=max(1, int(lv['riv'] * k)), joint='curve')
     except Exception as ex:   # missing river file must not stop a render
         log['river_error'] = str(ex)[:80]
     a = np.asarray(lay)[..., 3] > 0

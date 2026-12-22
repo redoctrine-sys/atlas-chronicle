@@ -170,13 +170,14 @@
     "lebar_px_1080p": 272,
     "tinggi_px_1080p": 154,
     "skala": "80% dari 340x192, satu faktor skala lebar+tinggi menjaga rasio",
-    "isi": "parent map asli (war=tactical asli, micro=war), parchment sepia bukan putih"
+    "isi": "parent map asli (war=tactical asli, micro=war), parchment sepia bukan putih",
+    "border": "floral plat buku sama dengan legend (Skipper 2026-12-22 21:52)"
    },
    "legend": {
     "model": "B ringkas kontekstual IN THIS BATTLE, hanya simbol yang benar-benar dipakai di shot itu",
     "posisi": "tepat di bawah inset, jarak 20px dari dasar inset",
     "lebar": "persis lebar inset 272px/1080p, kedua tepi sejajar inset",
-    "border": "persis inset: persegi sudut tajam, tinta (62,44,28), tebal 3px",
+    "border": "floral plat buku persis inset (garis ganda sepia/emas + motif simpul + ornamen sudut), menggantikan persegi tajam (Skipper 2026-12-22 21:52)",
     "parchment_base": "persis inset solid (237,208,159)",
     "tinggi_acuan_px_1080p": 173,
     "pengecualian_world": "world TANPA legend (Skipper 21:33 B tapi tanpa legend); region/tactical/war/micro legend B tetap"
@@ -202,6 +203,16 @@
    "renderer": "mapstyle/region_parchment.py recolor_region_a(); geografi/label/titik kota dari map region asli, coloring A yang dipakai",
    "acuan_visual": "~/workspace/your_files/region2000-a-wash-hard-h3-20261222.png",
    "vonis": "Skipper 2026-12-22 21:36 'Jika coloring dibuat parchment style juga gimana?' lalu 21:38 'A' atas contact sheet region parchment A penuh vs B olive — region 2000 A parchment penuh TERKUNCI ep2+, lalu 21:39 'Wash area dibuat lebih hard. Baik fill atau bordernya' dan 21:40 'H3' atas dosis A lembut/H1/H2/H3 — wash HARD H3 fill+border saturasi asli 1.00/0.00 TERKUNCI; tactical coloring tidak diubah vonis ini (pertanyaan tactical belum dijawab), shield salib Abbasid/Mongol/Mosul data emblem lama tetap perlu diganti sebelum produksi"
+  },
+  "shield_river_floral_terkunci": {
+   "on": true,
+   "model": "shield-terverifikasi-polos-river-curve-border-floral-tanpa-ring",
+   "shield_negara": "bentuk shield token UI peta, bukan klaim coat of arms; charge/emblem hanya bila terverifikasi untuk entitas+tanggal itu dan sumber tercatat di registry SHIELD_NEGARA label_hierarki; ragu/tidak ada bukti = polos warna dinasti terdokumentasi atau warna wash; salib bukan default dan hanya kekuasaan Kristen terverifikasi; bulan sabit bukan penanda Muslim generik abad 12-13; elang Saladin/Zengid tidak terkonfirmasi jangan digambar; teks syahadat bukan glyph shield; Abbasid hitam polos, Mongol putih polos (tamga Hulagu bentuk belum diverifikasi dari koin), Mosul polos wash (1257 Lu'lu' bukan Zengid, emblem tidak terverifikasi)",
+   "legend": "tanpa entri Shield (shield terbaca dari nama negara); ikon event city cakram kastel tanpa ring; ikon river kurva mulus",
+   "river": "curve mulus Chaikin pada centerline sumber semua level, bukan poligon/garis patah tajam; jalur tidak dipindah dari data sumber",
+   "border_legend_inset": "floral plat buku (garis ganda sepia/emas + motif simpul + ornamen sudut) menggantikan persegi tajam, legend dan inset sama",
+   "kota_penting": "logo kastel cakram merah saja, ring dihapus seluruhnya",
+   "vonis": "Skipper 2026-12-22 21:52 shield riset sungguh-sungguh jangan salah, Abbasid shield + padahal Muslim, legend shield tidak perlu, river curve bukan poligon tajam, border legend+inset floral, ring kota penting dihapus"
   }
  },
  "rail": {
