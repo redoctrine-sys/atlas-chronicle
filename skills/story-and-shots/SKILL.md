@@ -78,7 +78,7 @@ Bila produksi memakai skill `map-timeline`, angka tampilan, layout, gerak, kamer
 **Atlas Chronicles — shot plan per baris, zoom, simbol regional (catatan Skipper pilot 1204, 2026-12-14).** Plan melayani konsep script-forge §5.3: kondisi dunia pada potongan linimasa, family utuh siapa–kenapa–efek dengan ironi terang, tersusun blok per babak tahun (pilot: 21 blok, 4 babak) — peristiwa judul penanda waktu, bukan pusat yang semua shot mengorbit padanya. Struktur babak/blok dari peta beat naskah dicatat apa adanya di plan (`rentang_bab` per babak, blok per family); plan tidak menyusun ulang family menjadi potongan pendek.
 
 - **Shot plan per baris.** Tiap baris narasi terkunci punya entri shot-nya sendiri di plan; penggabungan beberapa baris dalam satu shot hanya bila dinyatakan eksplisit di `baris[]` shot itu. Tidak ada baris yatim tanpa shot dan tidak ada shot narasi tanpa baris sumber. Onset/durasi per baris tetap dibaca dari `vo-manifest.json` (urutan masuk di atas).
-- **5 level zoom per event ep2+** (4 level ep1/riwayat). Tiap event ditetapkan level zoom-nya — (1) dunia/konteks luas, (2) region 2000, (3) **tactical 1000**, (4) **war 350 kandidat belum terkunci**, (5) **micro 30 terkunci** (Skipper 2026-12-22 16:05 memilih B zoom 30 + sungai Cannae khusus micro, menggantikan 60; hanya bila detail perang menentukan hasil, inset micro = war, unit micro terkunci 13:45 tanpa banner, pohon/gunung micro terbuka) — dan level itu dicatat per shot event tersebut beserta kanvas + alasan (kontrak `mt` di atas). Level dipilih menurut skala yang harus terbaca pada event itu; berpindah level mengikuti aturan zoom hemat (hanya saat pindah arc/area jauh), bukan naik-turun level tiap baris.
+- **5 level zoom per event ep2+** (4 level ep1/riwayat). Tiap event ditetapkan level zoom-nya — (1) dunia/konteks luas, (2) region 2000, (3) **tactical 1000**, (4) **war 350 kandidat belum terkunci**, (5) **micro 30 terkunci** (Skipper 2026-12-22 16:05 memilih B zoom 30 + sungai Cannae khusus micro, menggantikan 60; hanya bila detail perang menentukan hasil, inset micro = war, unit micro terkunci 13:45 tanpa banner, base micro generatif terkunci 20:25 moving code bulat kecil warna wash) — dan level itu dicatat per shot event tersebut beserta kanvas + alasan (kontrak `mt` di atas). Level dipilih menurut skala yang harus terbaca pada event itu; berpindah level mengikuti aturan zoom hemat (hanya saat pindah arc/area jauh), bukan naik-turun level tiap baris.
 - **Simbol regional/taktis: tanpa blok pasukan (v1.1.3).** Gerak ditunjukkan panah jalur asli + cincin kota aktif/X kontak; blok pasukan hanya di battle.
 - **Pertempuran tanpa wash, panah boleh (keputusan Skipper 2026-12-15).** Panah perang tumbuh sebelum blok bergerak, maks 2/pihak, berhenti garis kontak, memudar saat X muncul. Blok volume datar (1 blok = 1 kompi relatif) bergerak langsung, perisai leader datar + nama menempel, border wilayah putus-putus, terrain ditonjolkan. X merah tanpa border/halo putih hanya muncul saat kontak, blok kontak menempel dekat X.
 - **Panah regional: kepala menyambung.** Panah gerak/rute di skala regional wajib **kepalanya menyambung** ke badan panah dan berhenti di tujuannya — kepala panah tidak terpisah, melayang, atau berhenti sebelum tujuan.
@@ -880,7 +880,7 @@ ulang still episode 1.
   22:14): shot region ep2+ lebar kamera 2000 km, tactical
   1000 km lintang pusat; di luar toleransi 5% wajib
   `alasan_zoom` tertulis. Banner pasukan hanya tactical/
-  war (micro terbuka belum diizinkan), camp/event kecil hanya tactical/war, kota region
+  war (micro tanpa banner, unit terkunci 13:45), camp/event kecil hanya tactical/war, kota region
   tersebar semua wilayah frame, kota tactical penuh semua
   screen, inset tactical pojok kanan atas dideklarasikan
   di `inset_keymap`. Label negara/vassal anchor di
@@ -939,7 +939,7 @@ ulang still episode 1.
   tampil di region + sungai region terang, shield tanpa
   kompensasi busur, Baghdad dua titik, label dobel
   Baghdad hitam + Baghdad 1258 merah) basi, jangan
-  tampilkan sebagai terkunci. **Tactical lama = region map zoom lebih dekat + gunung muncul — DIGANTIKAN:** tactical 1000 terkunci, pohon+gunung tidak ditampilkan region/tactical (data tetap, muncul war; micro terbuka ditahan), banner hanya tactical/war (micro tanpa banner, unit terkunci 13:45), inset kanan atas. War/world belum
+  tampilkan sebagai terkunci. **Tactical lama = region map zoom lebih dekat + gunung muncul — DIGANTIKAN:** tactical 1000 terkunci, pohon+gunung tidak ditampilkan region/tactical (data tetap, muncul war; micro base generatif terkunci 20:25), banner hanya tactical/war (micro tanpa banner, unit terkunci 13:45), inset kanan atas. War/world belum
   dikunci visual ini. Episode 1 apa adanya.
 - **Variasi tempat/peristiwa:** still dinilai dari variasi, bukan hanya
   jumlah. Jangan mengulang kota yang sama beruntun (pelajaran Blok 18:
@@ -1029,8 +1029,20 @@ sana. **Episode 1 apa adanya**, tidak render ulang karena bagian ini.
   saja**, region/tactical/war/world tidak berubah; deklarasi
   config `sungai_micro_terkunci`/`landscape.sungai_micro`
   cannae-*, gate `zoom_micro` + `sungai_micro`; engine
-  mengenal `level: micro`;
-  pohon/gunung micro terbuka ditahan sampai vonis).
+  mengenal `level: micro`). **Base micro TERKUNCI map
+  generatif 20:25 WIB** — Skipper: "Oke kunci. Sekarang
+  aturan untuk micro map adalah map generatif dengan style
+  begitu": generatif hanya terrain/landscape base kosong gaya
+  Cannae sepia beracuan base map kita/map lain/source lain di
+  titik+saat kejadian, representatif tidak presisi, terrain
+  penentu event dijaga, rumput hatch halus, pohon massa wash
+  lembut bukan arsir; moving object code bulat kecil warna
+  wash (bukan massa wash/solid), logo outline, leader shield
+  solid, panah gradasi A, label/inset/kompas code. Khusus
+  micro. Shot plan micro wajib mendeklarasikan
+  `base_micro_style: generatif-*` +
+  `moving_objects: code-bulat-kecil-warna-wash`, gate
+  `base_micro`.
   **Unit micro TERKUNCI 13:45** ("Oke nice. Lock unit"):
   blok titik kecil memanjang atas-bawah tegak lurus kamera
   0°, kerapatan sama, satu logo jenis unit OUTLINE pojok kanan atas

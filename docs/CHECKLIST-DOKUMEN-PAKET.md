@@ -143,8 +143,17 @@ Aturan proses yang mengikat di semua tahap:
   (region/tactical/war/world tidak berubah); gate
   `zoom_micro` + `sungai_micro` lolos / alasan_zoom tertulis.
   Shot micro memakai level resmi `micro` 30 km, inset
-  micro = war; pohon/gunung micro tidak
-  tampil sebelum vonis Skipper. Unit micro TERKUNCI
+  micro = war. Base micro TERKUNCI map generatif Skipper
+  2026-12-22 20:25 "Oke kunci. Sekarang aturan untuk micro
+  map adalah map generatif dengan style begitu": generatif
+  hanya terrain/landscape base kosong gaya Cannae sepia
+  beracuan base map kita/map lain/source lain di titik+saat
+  kejadian, representatif tidak presisi, terrain penentu
+  event dijaga, rumput hatch halus, pohon massa wash lembut
+  bukan arsir; moving object code bulat kecil warna wash;
+  deklarasi `base_micro_style: generatif-*` +
+  `moving_objects: code-bulat-kecil-warna-wash`, gate
+  `base_micro` lolos; khusus micro. Unit micro TERKUNCI
   2026-12-22 13:45: blok titik kecil memanjang atas-bawah
   tegak 0°, kerapatan sama, satu logo unit OUTLINE pojok kanan atas
   (infanteri tanpa), leader shield emblem power SOLID bukan outline di posisi

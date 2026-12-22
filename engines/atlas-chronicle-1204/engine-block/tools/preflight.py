@@ -33,6 +33,7 @@ Gate:
   unit_micro      ERROR ep2+: unit micro TERKUNCI Skipper 2026-12-22 13:45 (blok titik memanjang atas-bawah tegak 0, satu logo unit pojok kanan atas infanteri tanpa, leader shield emblem power di posisi logo unit, TANPA banner, kiri vs kanan map rotate utara menyesuaikan); blok micro ber-banner / leader >1 per pihak / leader+logo_unit bersamaan / gaya logo unit bukan outline / gaya shield leader bukan solid = ERROR (vonis final logo outline Skipper 13:49 'Oke kunci'; panah micro gradasi A terkunci 13:50, gate panah_micro)
   zoom_micro      ERROR ep2+: micro terkunci 30 km (Skipper 2026-12-22 16:05 memilih B zoom 30 sungai Cannae khusus micro, menggantikan 60 km); di luar toleransi 5% wajib alasan_zoom tertulis (laut Petrion pengecualian beralasan)
   sungai_micro    ERROR ep2+: sungai micro TERKUNCI gaya Cannae lebar pale blue-grey berlapis tepi arsir KHUSUS micro (Skipper 2026-12-22 16:05 B); config landscape.sungai_micro wajib cannae-* bila war_micro menguncinya, deklarasi sungai_style/sungai_micro shot micro bukan cannae = ERROR; level lain tidak kena gate ini
+  base_micro      ERROR ep2+: base micro TERKUNCI map generatif terrain/landscape gaya Cannae sepia (Skipper 2026-12-22 20:25 'Oke kunci. Sekarang aturan untuk micro map adalah map generatif dengan style begitu'); acuan geografi base map kita/map lain/source lain di titik+saat kejadian, representatif tidak presisi, terrain penentu event dijaga, rumput hatch halus, pohon massa wash lembut bukan arsir; moving object code bulat kecil warna wash (bukan massa wash/solid); config landscape.base_micro wajib generatif-* bila war_micro menguncinya, deklarasi base_micro_style/moving_objects shot micro menyimpang = ERROR; khusus micro, level lain tidak kena gate ini
   transisi_region_tactical ERROR ep2+: region->tactical dalam arc = zoom saja 0,8 dtk tanpa blend/pan (Skipper memilih C klip uji 1 Blok 4 2026-12-22); shot tactical sesudah region wajib deklarasi transisi_dari_sebelumnya=zoom-saja bila config menguncinya
   camp_region     ERROR ep2+: camp/event kecil di region dilarang, hanya tactical/war (cincin event kota penting tetap): banner/shield pasukan di region dilarang, hanya tactical/war (Skipper 21:55)
   rail_span       rail.title tidak mencakup tahun shot blok (engine memperbaiki otomatis; hanya info)
@@ -440,6 +441,27 @@ def run_block(assets, n, deny, over, plan):
             if _dek_sungai and not str(_dek_sungai).startswith('cannae'):
                 add(k, 'sungai_micro', 'error',
                     'deklarasi sungai micro %r: wajib gaya Cannae khusus micro (TERKUNCI Skipper 2026-12-22 16:05 B)' % (_dek_sungai,))
+        # base micro TERKUNCI map generatif (Skipper 2026-12-22 20:25
+        # 'Oke kunci. Sekarang aturan untuk micro map adalah map
+        # generatif dengan style begitu'): generatif hanya terrain/
+        # landscape base kosong gaya Cannae sepia beracuan base map
+        # kita/map lain/source lain di titik+saat kejadian,
+        # representatif tidak presisi, terrain penentu event dijaga,
+        # rumput hatch halus, pohon massa wash lembut bukan arsir;
+        # moving object code, blok bulat kecil warna wash (20:22).
+        if EPISODE[0] >= 2 and _shot_level(s, cfg) == 'micro' and _wm.get('base_micro_terkunci'):
+            _ls_base = (cfg.get('style', {}).get('landscape') or {}).get('base_micro')
+            if not str(_ls_base or '').startswith('generatif-'):
+                add(k, 'base_micro', 'error',
+                    'landscape.base_micro %r: wajib generatif-* base terrain/landscape gaya Cannae sepia khusus micro (TERKUNCI Skipper 2026-12-22 20:25)' % (_ls_base,))
+            _dek_base = s.get('base_micro_style') or s.get('base_style') or (r_ or {}).get('base_micro_style')
+            if _dek_base and not str(_dek_base).startswith('generatif-'):
+                add(k, 'base_micro', 'error',
+                    'deklarasi base micro %r: wajib generatif-* terrain/landscape gaya Cannae sepia, moving object code (TERKUNCI Skipper 2026-12-22 20:25)' % (_dek_base,))
+            _dek_moving = s.get('moving_objects') or (r_ or {}).get('moving_objects')
+            if _dek_moving and _dek_moving != 'code-bulat-kecil-warna-wash':
+                add(k, 'base_micro', 'error',
+                    'moving_objects micro %r: wajib code-bulat-kecil-warna-wash di atas base generatif, bukan massa wash/solid/generatif (Skipper 20:22, TERKUNCI 20:25)' % (_dek_moving,))
         # camp/event kecil hanya tactical/war (Skipper 21:37-21:55):
         # pin region bukan kota penting/kota resmi = camp/event kecil.
         if EPISODE[0] >= 2 and _shot_level(s, cfg) == 'region' and s.get('pins'):

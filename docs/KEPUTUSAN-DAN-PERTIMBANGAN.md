@@ -1284,6 +1284,38 @@ sebelum hal-hal itu diperiksa.
   story-and-shots/atlas-chronicle-engine, checklist.
   Pohon/gunung micro tetap terbuka; war 350 tetap kandidat;
   renderer blok titik micro tetap belum selesai.
+- **Base micro TERKUNCI map generatif 2026-12-22 20:25 WIB:**
+  Skipper atas frame Baghdad bulat kecil warna wash: "Oke
+  kunci. Sekarang aturan untuk micro map adalah map generatif
+  dengan style begitu." Rangkaian arahnya: 16:36 terrain/
+  landscape generatif seperti referensi, moving object code;
+  16:38 flow cek base map kita/map lain/source lain di titik
+  kejadian pada saat kejadian sebagai acuan generatif; 16:39
+  gunung/kontur umumnya sama, hutan/sungai bisa bergeser,
+  tidak harus presisi asal representatif apalagi bila event
+  dipengaruhi terrain itu; 16:44 rumput jadi hatch, pohon
+  seperti referensi; 20:11 area pepohonan terlalu arsir
+  ditolak; 20:22 blok bukan massa wash — bulat-bulat kecil
+  tetap, warnanya wash. Kunci final khusus micro: generatif
+  hanya terrain/landscape base kosong gaya Cannae sepia
+  (parchment, gunung/kontur, sungai Cannae, rumput hatch
+  halus jarang berkelompok, pohon massa wash tan-olive
+  lembut interior hampir kosong outline scalloped tipis
+  bukan arsir/stipple padat, marsh/ladang/jalan/jembatan/
+  jejak kota), massa di tepi arena tengah bersih, satu tinta
+  sepia; moving object semua code (bulat kecil warna wash
+  cat air tembus nada bervariasi tepi lembut pooling, logo
+  unit outline, leader shield solid, panah gradasi A,
+  label/inset/kompas). Propagasi: config
+  `base_micro_terkunci`/`landscape.base_micro: generatif-*`
+  template + 24 blok, data-shot Blok 4 B4-09/B4-10 deklarasi
+  `base_micro_style` + `moving_objects`, gate preflight
+  `base_micro` ERROR ep2+ + tes, skill map-timeline/
+  story-and-shots/atlas-chronicle-engine, checklist.
+  Pohon/gunung/kontur micro status terbuka lama digantikan
+  base generatif ini; war 350 tetap kandidat; renderer blok
+  titik micro + integrasi base generatif ke render produksi
+  belum selesai.
 - **Panah micro TERKUNCI gradasi A alpha 2026-12-22 13:50
   WIB:** Skipper "Kunci" atas sheet panah gradasi
   (rekomendasi A alpha; B warna dan C taper+alpha tidak

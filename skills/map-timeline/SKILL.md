@@ -880,7 +880,7 @@ dengan acuan ini:
   nomor 3 dikoreksi Skipper sendiri), jumlah kota region
   dikurangi lalu **tersebar di semua wilayah dalam frame**
   (bukan hanya area event), **banner pasukan hanya tactical
-  dan war** (micro: terbuka, belum diizinkan; region tanpa banner dan tanpa nama pasukan;
+  dan war** (micro: tanpa banner, unit terkunci 13:45; region tanpa banner dan tanpa nama pasukan;
   shield di atas nama negara tetap), camp/event kecil hanya
   tactical/war (cincin peristiwa kota penting tetap region),
   font kota 2000+1000 naik 20%, lalu di 2000 font+logo kota
@@ -959,12 +959,12 @@ Yang terkunci:
 - **Tanpa rumput stepa sama sekali** episode 2+: glyph rumput
   stepa dibuang di sumbernya di engine, bukan inpaint frame.
 - Landscape per mode ep2+ final: **war pohon+gunung selalu ada**,
-  region/tactical tanpa pohon dan tanpa gunung tampil (data lokasi tetap untuk war); micro pohon/gunung terbuka ditahan engine sampai vonis; kalimat lama region/tactical gunung saja DIGANTIKAN, **gunung versi
+  region/tactical tanpa pohon dan tanpa gunung tampil (data lokasi tetap untuk war); micro pohon/gunung/kontur tampil sebagai base generatif terkunci 20:25 (lihat §War/micro), bukan glyph code; kalimat lama region/tactical gunung saja DIGANTIKAN, **gunung versi
   sebelumnya dipertahankan**. World dan episode 1 tidak
   berubah.
 - Engine: `style.landscape.pohon: "miniatur-olive-pudar"`
   (template ep2 1258 + 24 config blok menyala), digambar
-  `landscape.py` pohon hanya di level war (micro ditahan); tanpa konfigurasi itu
+  `landscape.py` pohon code hanya di level war (micro memakai base generatif terkunci 20:25); tanpa konfigurasi itu
   jalur ep1 persis. Acuan visual:
   `~/workspace/your_files/contact-sheet-pohon-war-20261221.png`
   (panel 4) dan `contact-sheet-pohon4-warna-20261221.png`
@@ -1345,6 +1345,49 @@ ep2+ di luar toleransi 5% tanpa `alasan_zoom` tertulis, gate
 Cannae, inset micro = war wajib. Engine: `landscape.py`
 `_sungai_cannae_micro` (micro tanpa spec war) + `war_v18.py`
 ribbon lebar khusus `level == 'micro'` (micro ber-spec war).
+- **Base micro TERKUNCI map generatif 2026-12-22 20:25 WIB** —
+  Skipper: "Oke kunci. Sekarang aturan untuk micro map adalah
+  map generatif dengan style begitu" atas frame Baghdad bulat
+  kecil warna wash
+  (`~/workspace/your_files/micro-baghdad-bulat-kecil-warna-wash-20261222.png`).
+  **Aturan micro map = map generatif dengan style itu, khusus
+  micro** (region/tactical/war/world tidak berubah).
+  Generatif hanya **terrain/landscape base kosong** gaya
+  Cannae sepia: parchment, gunung/kontur, sungai Cannae lebar,
+  rumput, pohon/hutan, marsh, ladang, jalan/jembatan, jejak
+  kota/bangunan sebagai landscape. Flow wajib (Skipper
+  16:36–16:39): cek **base map kita, map lain, atau source
+  lain di titik kejadian pada saat kejadian** sebagai acuan
+  generatif; referensi Cannae hanya acuan gaya. **Representatif,
+  tidak harus presisi**: gunung/kontur umumnya sama,
+  hutan/sungai bisa bergeser; **terrain yang mempengaruhi
+  event wajib dijaga terbaca** (jalur/tikungan sungai
+  penghalang, sisi kota, penyeberangan/jembatan, marsh/kurma
+  penentu manuver). Skala vegetasi dijaga (16:42–16:44):
+  **rumput = hatch** halus jarang berkelompok di dataran
+  terbuka, tanpa tuft satuan; **pohon = massa seperti
+  referensi**, wash tan-olive lembut interior hampir kosong
+  variasi nada cat air + outline scalloped tipis, **bukan
+  arsir/stipple padat** (ditolak Skipper 20:11 "terlalu
+  arsir") dan bukan pohon satuan pengabur skala. Komposisi:
+  massa terrain di tepi/sudut + sepanjang sungai, arena
+  tengah bersih, satu tinta sepia, pasukan satu-satunya yang
+  jenuh. **Moving object semua code** di atas base generatif:
+  blok **bulat-bulat kecil warna wash** (20:22 "Bukan. Bulat
+  bulat kecil. Tapi warnanya wash" — tiap bulat cat air
+  tembus, nada bervariasi, tepi lembut pooling; bukan massa
+  wash, bukan solid digital), logo unit outline, leader
+  shield solid, panah gradasi A, label/inset/kompas.
+  Pasukan/panah/teks/inset/kompas tidak ikut digeneratif.
+  Config `war_micro_terkunci.base_micro_terkunci` +
+  `landscape.base_micro: generatif-*` template + 24 blok;
+  deklarasi data-shot `base_micro_style: generatif-*` +
+  `moving_objects: code-bulat-kecil-warna-wash`; gate
+  preflight `base_micro` ERROR ep2+. Pohon/gunung/kontur
+  micro kini tampil sebagai bagian base generatif ini
+  (status terbuka lama digantikan); renderer blok titik
+  micro + integrasi base generatif ke render produksi belum
+  selesai — jangan klaim render produksi sudah memakainya.
 **Micro = level peta resmi kelima ep2+** (world, region 2000,
 tactical 1000, war 350 kandidat belum terkunci, micro 30);
 level `micro` dikenal engine
@@ -1354,8 +1397,8 @@ renderer war bila spec `war` ada, tanpa spec war label maks 1
 data-shot, tidak ditebak dari lebar kamera). Micro hanya bila
 detail perang ada dan menentukan hasil. Yang tetap belum
 terkunci: war 350 km, skala laut Petrion ±8 km (pengecualian
-beralasan_zoom), **pohon/gunung di micro tetap terbuka** —
-engine menahannya sampai vonis Skipper. Banner di micro
+beralasan_zoom); **pohon/gunung/kontur micro terkunci
+sebagai base generatif 20:25** (bullet di atas). Banner di micro
 DIPUTUSKAN: tidak ada (unit terkunci di bawah); kunci lama
 "banner hanya tactical/war" tidak diperluas ke micro.
 
@@ -1434,9 +1477,8 @@ DIPUTUSKAN: tidak ada (unit terkunci di bawah); kunci lama
   micro produksi utuh sudah terbukti.
 - **Banner hanya tactical dan war** (vonis 2026-12-21 21:55);
   micro tanpa banner (unit terkunci 13:45 di atas);
-  pohon/gunung di micro tetap terbuka, jangan anggap sudah
-  diizinkan.
-  Pohon/gunung tidak ditampilkan region/tactical, muncul di war.
+  pohon/gunung/kontur micro = base generatif terkunci 20:25.
+  Pohon/gunung code tidak ditampilkan region/tactical, muncul di war.
   Inset keymap region pojok kanan atas wajib war/tactical/micro; inset
   micro = war. Furniture legenda pola dua kolom + scale bar dari
   crop nyata; kompas dekorasi P2 kata Sonnet, bukan gerbang.

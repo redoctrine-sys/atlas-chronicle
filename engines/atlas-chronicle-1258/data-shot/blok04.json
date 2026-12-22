@@ -23,7 +23,10 @@
   ],
   "editing_taste": "[usulan uji] bukan aturan/gate",
   "quote_sadi": "JANGAN TAMPILKAN",
-  "transisi_region_tactical": "zoom saja 0,8 dtk tanpa blend/pan (TERKUNCI Skipper 2026-12-22 13:07 memilih C klip uji 1)"
+  "transisi_region_tactical": "zoom saja 0,8 dtk tanpa blend/pan (TERKUNCI Skipper 2026-12-22 13:07 memilih C klip uji 1)",
+  "base_micro": "generatif-terrain-landscape-gaya-cannae-sepia-rumput-hatch-pohon-wash-lembut",
+  "moving_objects_micro": "code-bulat-kecil-warna-wash",
+  "vonis_base_micro": "Skipper 2026-12-22 20:25 WIB 'Oke kunci. Sekarang aturan untuk micro map adalah map generatif dengan style begitu' atas frame Baghdad bulat kecil warna wash; arah Skipper 16:36 terrain/landscape generatif seperti referensi, moving object code; 16:38 flow cek base map kita/map lain/source lain di titik kejadian pada saat kejadian sebagai acuan generatif; 16:39 gunung/kontur umumnya sama, hutan/sungai bisa bergeser, tidak harus presisi asal representatif apalagi bila event dipengaruhi terrain itu; 16:44 rumput jadi hatch, pohon seperti referensi; 20:11 area pepohonan terlalu arsir ditolak; 20:22 blok bukan massa wash: bulat-bulat kecil tetap, warnanya wash"
  },
  "shots": [
   {
@@ -455,7 +458,11 @@
    "vo_teks_terkunci": "Before the siege, Mongol troops broke the canal dikes and flooded the caliph's field army in its camp. The siege itself then lasted less than two weeks.",
    "mode": "micro",
    "level": "micro",
-   "cam_engine": [44.36, 33.31, 0.3225],
+   "cam_engine": [
+    44.36,
+    33.31,
+    0.3225
+   ],
    "catatan_format_engine": "data-shot Blok 4 format rencana scaffold (mode/cam.pusat_lonlat/pins objek), bukan format engine; level+cam_engine [lon,lat,deg] di sampingnya adalah cermin format yang engine baca (deg = 30 km pada lintang 33.31). Konversi penuh shot scaffold->engine belum dilakukan; posisi tetap schematic BELUM VERIFIED, kata VO terkunci tidak diubah.",
    "cam": {
     "pusat_lonlat": [
@@ -509,14 +516,21 @@
     "schematic": true
    },
    "aksi_cerita": null,
-   "catatan_aksi_cerita": "Banjir kamp bukan enum aksi_cerita war; kontak_selesai_dtk diisi saat klip uji"
+   "catatan_aksi_cerita": "Banjir kamp bukan enum aksi_cerita war; kontak_selesai_dtk diisi saat klip uji",
+   "base_micro_style": "generatif-terrain-landscape-gaya-cannae-sepia-rumput-hatch-pohon-wash-lembut",
+   "moving_objects": "code-bulat-kecil-warna-wash",
+   "acuan_base_micro": "base map kita/map lain/source lain di titik Baghdad pada 1258; representatif tidak presisi, terrain penentu event dijaga (Tigris penghalang, Baghdad tepi timur, penyeberangan, marsh/kurma); posisi pasukan schematic [BELUM VERIFIED]"
   },
   {
    "kode": "B4-10",
    "vo_teks_terkunci": "On 10 February 1258, Baghdad surrendered. The caliph came out and gave up his city.",
    "mode": "micro->war",
    "level": "micro",
-   "cam_engine": [44.36, 33.31, 0.3225],
+   "cam_engine": [
+    44.36,
+    33.31,
+    0.3225
+   ],
    "transisi_keluar": "cut bersih micro->war (shot berikutnya level war)",
    "catatan_format_engine": "data-shot Blok 4 format rencana scaffold (mode/cam.pusat_lonlat/pins objek), bukan format engine; level+cam_engine [lon,lat,deg] di sampingnya adalah cermin format yang engine baca (deg = 30 km pada lintang 33.31). Konversi penuh shot scaffold->engine belum dilakukan; posisi tetap schematic BELUM VERIFIED, kata VO terkunci tidak diubah.",
    "cam": {
@@ -565,7 +579,10 @@
     "hold_hasil": true,
     "label_event_kota": "satu label merah + tahun kecil, tidak double"
    },
-   "aksi_cerita": "perjanjian-menyerah"
+   "aksi_cerita": "perjanjian-menyerah",
+   "base_micro_style": "generatif-terrain-landscape-gaya-cannae-sepia-rumput-hatch-pohon-wash-lembut",
+   "moving_objects": "code-bulat-kecil-warna-wash",
+   "acuan_base_micro": "base map kita/map lain/source lain di titik Baghdad pada 1258; representatif tidak presisi, terrain penentu event dijaga (Tigris penghalang, Baghdad tepi timur, penyeberangan, marsh/kurma); posisi pasukan schematic [BELUM VERIFIED]"
   },
   {
    "kode": "B4-11",
@@ -821,6 +838,6 @@
   "panel_start_dtk/panel_kata_kunci_dtk/kontak_selesai_dtk: VO belum diproduksi",
   "snapshot_year config blok04 masih null (template); mask koreksi recolor Baghdad Feb 1258 belum dibuat",
   "teks_selingan pembuka blok: menunggu shot_plan/VO (jeda_napas_dtk JN4 terkunci 3 dtk 2026-12-22)",
-  "Banner/pohon di micro: interpretasi terbuka, belum diizinkan (skill map-timeline)"
+  "Banner micro: tidak ada (unit terkunci 13:45); pohon/gunung micro: bagian base generatif terkunci 20:25, bukan glyph code; renderer blok titik micro + integrasi base generatif ke render produksi belum selesai"
  ]
 }

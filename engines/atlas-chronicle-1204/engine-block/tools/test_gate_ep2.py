@@ -332,7 +332,7 @@ def main():
     cek('camp di region = ERROR camp_region', rc != 0 and 'camp_region' in gates(t),
         'rc=%s %s' % (rc, gates(t)))
     # 0a5d. micro 30 TERKUNCI (Skipper 2026-12-22 16:05 memilih B zoom 30 sungai Cannae khusus micro, menggantikan 60)
-    _style_micro = dict(war_micro_terkunci=dict(on=True, zoom_micro_km=30, sungai_micro_terkunci='cannae-lebar-pale-blue-grey-tepi-arsir-khusus-micro'), landscape=dict(sungai_micro='cannae-lebar-pale-blue-grey-tepi-arsir-khusus-micro'))
+    _style_micro = dict(war_micro_terkunci=dict(on=True, zoom_micro_km=30, sungai_micro_terkunci='cannae-lebar-pale-blue-grey-tepi-arsir-khusus-micro', base_micro_terkunci=dict(model='generatif-terrain-landscape-gaya-cannae-sepia-rumput-hatch-pohon-wash-lembut')), landscape=dict(sungai_micro='cannae-lebar-pale-blue-grey-tepi-arsir-khusus-micro', base_micro='generatif-terrain-landscape-gaya-cannae-sepia-rumput-hatch-pohon-wash-lembut'))
     _deg60 = 30 / (111.32 * 0.7660444431)   # nama lama, nilai micro 30 km terkunci B 16:05
     rc, t, out = run_preflight(
         [shot_pembuka(), shot('B1-02', level='micro', cam=[30.0, 40.0, 2.0],
@@ -356,7 +356,7 @@ def main():
         style_extra=_style_micro)
     cek('micro 60 km lama tanpa alasan_zoom = ERROR zoom_micro (digantikan 30 km B 16:05)',
         rc != 0 and 'zoom_micro' in gates(t), 'rc=%s %s' % (rc, gates(t, 'warn')))
-    _style_sungai_salah = dict(_style_micro, landscape=dict(sungai_micro='garis-biru-tipis'))
+    _style_sungai_salah = dict(_style_micro, landscape=dict(sungai_micro='garis-biru-tipis', base_micro='generatif-terrain-landscape-gaya-cannae-sepia-rumput-hatch-pohon-wash-lembut'))
     rc, t, out = run_preflight(
         [shot_pembuka(), shot('B1-02', level='micro', cam=[30.0, 40.0, _deg60],
                               inset_keymap='war pojok kanan atas')],
@@ -370,6 +370,27 @@ def main():
         style_extra=_style_micro)
     cek('micro tanpa inset_keymap = ERROR inset_keymap',
         rc != 0 and 'inset_keymap' in gates(t), 'rc=%s %s' % (rc, gates(t, 'warn')))
+    # 0a5d1b. base micro TERKUNCI generatif (Skipper 2026-12-22 20:25)
+    _style_base_salah = dict(_style_micro, landscape=dict(sungai_micro='cannae-lebar-pale-blue-grey-tepi-arsir-khusus-micro', base_micro='prosedural-code'))
+    rc, t, out = run_preflight(
+        [shot_pembuka(), shot('B1-02', level='micro', cam=[30.0, 40.0, _deg60],
+                              inset_keymap='war pojok kanan atas',
+                              base_micro_style='prosedural-code',
+                              moving_objects='massa-wash')],
+        [pembuka(), baris('B1-02', 'The wings close.', offset=10)],
+        style_extra=_style_base_salah)
+    cek('base micro bukan generatif / moving massa wash = ERROR base_micro',
+        rc != 0 and 'base_micro' in gates(t), 'rc=%s %s' % (rc, gates(t, 'warn')))
+    rc, t, out = run_preflight(
+        [shot_pembuka(), shot('B1-02', level='micro', cam=[30.0, 40.0, _deg60],
+                              inset_keymap='war pojok kanan atas',
+                              base_micro_style='generatif-terrain-landscape-gaya-cannae-sepia-rumput-hatch-pohon-wash-lembut',
+                              moving_objects='code-bulat-kecil-warna-wash')],
+        [pembuka(), baris('B1-02', 'The wings close.', offset=10)],
+        style_extra=_style_micro)
+    cek('POSITIF base micro generatif + moving code bulat wash = tanpa ERROR base_micro',
+        rc == 0 and 'base_micro' not in gates(t, 'warn') and not gates(t),
+        'rc=%s %s' % (rc, gates(t, 'warn')))
     # 0a5d2. unit micro TERKUNCI (Skipper 2026-12-22 13:45 "Oke nice. Lock unit")
     rc, t, out = run_preflight(
         [shot_pembuka(), shot('B1-02', level='micro', cam=[30.0, 40.0, _deg60],
