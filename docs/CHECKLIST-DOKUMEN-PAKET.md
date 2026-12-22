@@ -145,8 +145,9 @@ Aturan proses yang mengikat di semua tahap:
   tegak 0°, kerapatan sama, satu logo unit OUTLINE pojok kanan atas
   (infanteri tanpa), leader shield emblem power SOLID bukan outline di posisi
   logo unit tanpa banner, kiri vs kanan map rotate utara
-  menyesuaikan; gate `unit_micro` lolos. Tipe panah micro
-  belum terkunci.
+  menyesuaikan; gate `unit_micro` lolos. Vonis final logo
+  outline Skipper 2026-12-22 13:49 "Oke kunci". Tipe panah
+  micro BELUM terkunci.
 - [ ] Transisi region 2000 → tactical 1000 dalam arc:
   zoom saja 0,8 dtk tanpa blend/pan, jangkar kota titik layar
   sama (TERKUNCI Skipper 2026-12-22 memilih C klip uji 1);

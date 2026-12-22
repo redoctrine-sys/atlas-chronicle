@@ -1264,7 +1264,9 @@ sebelum hal-hal itu diperiksa.
   atlas-chronicle-engine, checklist. Renderer blok titik
   micro di engine belum selesai (jangan klaim render
   produksi); pohon/gunung micro tetap terbuka; tipe panah
-  micro belum terkunci — usul 5 tipe inti (serang padat,
+  micro BELUM terkunci — koreksi Skipper 13:49: "Oke kunci"
+  atas sheet logo outline adalah kunci logo outline, bukan
+  panah; usul 5 tipe inti (serang padat,
   flank padat melengkung, mundur teratur putus-putus, rout
   berongga memudar, tembakan lengkung titik) menunggu
   vonis Skipper.

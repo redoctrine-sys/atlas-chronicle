@@ -385,6 +385,27 @@ def main():
     cek('POSITIF unit micro terkunci = tanpa ERROR unit_micro',
         rc == 0 and 'unit_micro' not in gates(t, 'warn') and not gates(t),
         'rc=%s %s' % (rc, gates(t, 'warn')))
+    rc, t, out = run_preflight(
+        [shot_pembuka(), shot('B1-02', level='micro', cam=[30.0, 40.0, _deg60],
+                              inset_keymap='war pojok kanan atas',
+                              war=dict(blocks=[dict(side='a', leader=True, leader_shield_style='outline'),
+                                               dict(side='a', logo_unit='kuda', logo_unit_style='solid'),
+                                               dict(side='b', leader=True, leader_shield_style='solid')]))],
+        [pembuka(), baris('B1-02', 'The wings close.', offset=10)],
+        style_extra=_style_micro)
+    cek('logo unit solid / shield leader outline = ERROR unit_micro',
+        rc != 0 and 'unit_micro' in gates(t), 'rc=%s %s' % (rc, gates(t, 'warn')))
+    rc, t, out = run_preflight(
+        [shot_pembuka(), shot('B1-02', level='micro', cam=[30.0, 40.0, _deg60],
+                              inset_keymap='war pojok kanan atas',
+                              war=dict(blocks=[dict(side='a', leader=True, leader_shield_style='solid'),
+                                               dict(side='a', logo_unit='kuda', logo_unit_style='outline'),
+                                               dict(side='b', leader=True, leader_shield_style='solid')]))],
+        [pembuka(), baris('B1-02', 'The wings close.', offset=10)],
+        style_extra=_style_micro)
+    cek('POSITIF logo unit outline + shield leader solid = tanpa ERROR unit_micro',
+        rc == 0 and 'unit_micro' not in gates(t, 'warn') and not gates(t),
+        'rc=%s %s' % (rc, gates(t, 'warn')))
 
     # 0a5e. transisi region->tactical TERKUNCI zoom saja (Skipper memilih C klip uji 1 2026-12-22)
     _style_tr = dict(tactical_dari_region=dict(on=True, zoom_km=1000),

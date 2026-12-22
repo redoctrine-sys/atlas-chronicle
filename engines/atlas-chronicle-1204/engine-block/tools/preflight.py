@@ -29,7 +29,7 @@ Gate:
   zoom_tactical   ERROR ep2+: tactical terkunci 1000 km lebar kamera lintang pusat (Skipper 20:36); di luar toleransi 5% wajib alasan_zoom tertulis
   zoom_region     ERROR ep2+: region terkunci 2000 km lebar kamera lintang pusat (Skipper 22:13 Kunci); di luar toleransi 5% wajib alasan_zoom tertulis
   banner_region   ERROR ep2+
-  unit_micro      ERROR ep2+: unit micro TERKUNCI Skipper 2026-12-22 13:45 (blok titik memanjang atas-bawah tegak 0, satu logo unit pojok kanan atas infanteri tanpa, leader shield emblem power di posisi logo unit, TANPA banner, kiri vs kanan map rotate utara menyesuaikan); blok micro ber-banner / leader >1 per pihak / leader+logo_unit bersamaan = ERROR
+  unit_micro      ERROR ep2+: unit micro TERKUNCI Skipper 2026-12-22 13:45 (blok titik memanjang atas-bawah tegak 0, satu logo unit pojok kanan atas infanteri tanpa, leader shield emblem power di posisi logo unit, TANPA banner, kiri vs kanan map rotate utara menyesuaikan); blok micro ber-banner / leader >1 per pihak / leader+logo_unit bersamaan / gaya logo unit bukan outline / gaya shield leader bukan solid = ERROR (vonis final logo outline Skipper 13:49 'Oke kunci'; tipe panah micro BELUM terkunci)
   zoom_micro      ERROR ep2+: micro terkunci 60 km (Skipper setuju rekomendasi A Case 5 2026-12-22); di luar toleransi 5% wajib alasan_zoom tertulis (laut Petrion pengecualian beralasan)
   transisi_region_tactical ERROR ep2+: region->tactical dalam arc = zoom saja 0,8 dtk tanpa blend/pan (Skipper memilih C klip uji 1 Blok 4 2026-12-22); shot tactical sesudah region wajib deklarasi transisi_dari_sebelumnya=zoom-saja bila config menguncinya
   camp_region     ERROR ep2+: camp/event kecil di region dilarang, hanya tactical/war (cincin event kota penting tetap): banner/shield pasukan di region dilarang, hanya tactical/war (Skipper 21:55)
@@ -390,6 +390,14 @@ def run_block(assets, n, deny, over, plan):
                 if _b.get('leader') and (_b.get('logo_unit') or _b.get('unit_logo')):
                     add(k, 'unit_micro', 'error',
                         'blok leader micro sekaligus logo_unit: shield emblem power MENGGANTIKAN logo unit di blok leader (satu logo per blok, unit terkunci 13:45)')
+                _gaya_logo = _b.get('logo_unit_style') or _b.get('gaya_logo_unit')
+                if _gaya_logo and str(_gaya_logo).lower() != 'outline':
+                    add(k, 'unit_micro', 'error',
+                        'gaya logo unit micro %r: logo jenis unit wajib OUTLINE garis saja (vonis final Skipper 13:49 Oke kunci); hanya shield leader yang solid' % (_gaya_logo,))
+                _gaya_shield = _b.get('leader_shield_style') or _b.get('gaya_shield_leader')
+                if _b.get('leader') and _gaya_shield and str(_gaya_shield).lower() not in ('solid', 'bukan-outline'):
+                    add(k, 'unit_micro', 'error',
+                        'gaya shield leader micro %r: shield emblem power wajib SOLID bukan outline (vonis final Skipper 13:49 Oke kunci)' % (_gaya_shield,))
                 if _b.get('leader'):
                     _leader_per_side[_b.get('side')] = _leader_per_side.get(_b.get('side'), 0) + 1
             for _side, _n in _leader_per_side.items():

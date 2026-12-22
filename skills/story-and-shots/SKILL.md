@@ -1032,8 +1032,9 @@ sana. **Episode 1 apa adanya**, tidak render ulang karena bagian ini.
   emblem power SOLID bukan outline di posisi logo unit menggantikan logo unit,
   satu leader per pihak; view selalu kiri vs kanan, map
   dirotasi, utara menyesuaikan. Shot plan micro wajib
-  mengikuti unit ini; gate `unit_micro`. Tipe panah micro
-  belum terkunci (usul 5 tipe di map-timeline). Target
+  mengikuti unit ini; gate `unit_micro`. Vonis final logo
+  outline Skipper 2026-12-22 13:49 "Oke kunci". Tipe panah
+  micro BELUM terkunci (usul 5 tipe di map-timeline). Target
   still hibrida micro belum ada angkanya — jangan salin angka
   war diam-diam, tandai terbuka di shot plan.
 - War detail menentukan still: bila micro war menjelaskan taktik,

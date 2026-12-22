@@ -1393,8 +1393,10 @@ DIPUTUSKAN: tidak ada (unit terkunci di bawah); kunci lama
   bersamaan). Renderer blok titik micro di engine belum
   selesai — kunci ini bahasa visual + config/gate, jangan
   klaim render micro produksi sudah memakai unit ini sebelum
-  renderer-nya dibuat dan divonis mata. Tipe panah micro
-  belum terkunci (usul 5 tipe: serang padat, flank padat
+  renderer-nya dibuat dan divonis mata. Vonis final logo
+  outline Skipper 2026-12-22 13:49 "Oke kunci" atas sheet
+  logo unit outline + shield leader solid. Tipe panah micro
+  BELUM terkunci (usul 5 tipe: serang padat, flank padat
   melengkung, mundur teratur putus-putus, rout berongga
   memudar, tembakan lengkung titik; serangan balik/kepung/
   mundur palsu/pengejaran = komposisi, bukan tipe baru).
