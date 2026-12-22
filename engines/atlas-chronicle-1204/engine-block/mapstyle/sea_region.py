@@ -1,4 +1,15 @@
-"""Warna SEA KEBIRUAN LEMBUT + FILL PENUH di REGION + TACTICAL
+"""Warna SEA KEBIRUAN LEMBUT WASH (opacity dikurangi, bukan solid)
+di WORLD + REGION + TACTICAL (Skipper 2026-12-22 23:50 "Iya lembut
+tapi opacitynya kurangin dikit dan dibuat wash fill bukan solid
+fill" -- fill penuh solid 23:40 diganti wash cat air: opacity
+rata-rata 0,75, tekstur parchment di bawahnya tembus, pigmen
+tidak rata sempurna (variasi frekuensi rendah deterministik) dan
+mengumpul sedikit lebih pekat di dekat garis pantai, seperti wash
+di atas kertas. Pigmen wash (172,199,217): lebih biru dari target solid lama
+(188,206,209) supaya sesudah opacity 0,75 di atas parchment krem
+hasil median tetap kebiruan lembut ~(191,205,208) B>R jelas,
+bukan kehijauan; yang berubah opacity + karakter wash-nya.
+Sebelumnya: FILL PENUH solid
 (Skipper 2026-12-22 23:40 "sea colour fillnya lembutkan dikit dan
 cek kok tidak penuh juga?" -- target dilembutkan (172,196,201) ->
 (188,206,209) dan fill di dalam mask dibuat penuh: lubang
@@ -34,9 +45,13 @@ mask produksi dan tidak boleh diklaim presisi pantai.
 import numpy as np
 from PIL import Image, ImageFilter
 
-MODEL = "sea-kebiruan-lembut-penuh-region-tactical"
+MODEL = "sea-kebiruan-lembut-wash-opacity-region-tactical"
+MODEL_LAMA_SOLID = "sea-kebiruan-lembut-penuh-region-tactical"  # ditolak gate sejak 23:50
+OPACITY_WASH_SEA = 0.75  # rata-rata; variasi wash +-0,10 (Skipper 23:50 kurangin dikit)
+VARIASI_WASH_SEA = 0.10
 # target kebiruan pucat sekeluarga parchment (Skipper 23:29-23:30)
-WARNA_SEA_KEBIRUAN = (188, 206, 209)  # dilembutkan dikit 23:40 dari (172,196,201)
+WARNA_SEA_KEBIRUAN = (172, 199, 217)  # pigmen wash 23:50; hasil opacity 0,75 di atas krem ~(191,205,208)
+WARNA_SEA_SOLID_LAMA = (188, 206, 209)  # target solid 23:40, digantikan wash
 WARNA_SEA_KEBIRUAN_LAMA = (172, 196, 201)
 WARNA_SEA_REGION = WARNA_SEA_KEBIRUAN
 WARNA_SEA_TACTICAL = WARNA_SEA_KEBIRUAN
@@ -110,16 +125,39 @@ def recolor_sea_region(img, mask, warna_target=WARNA_SEA_REGION,
         return img.convert("RGB").copy()
     median_lum = float(np.median(lum[inti]))
     target = np.array(warna_target, dtype=np.float32)
-    # FILL PENUH (Skipper 23:40 "cek kok tidak penuh"): di dalam mask
-    # sea semua piksel terang diisi, bukan hanya yang lolos kriteria
-    # krem -- lubang krem/putih tekstur ikut terisi. Yang dipertahankan
-    # hanya tinta gelap: label sea biru + garis pantai/kontur
-    # (luminansi rendah). Tekstur dilembutkan: rasio luminansi
-    # dikompresi 0,82+0,18x supaya fill rata, tidak belang.
-    rasio = 0.82 + 0.18 * (lum / median_lum)
+    # WASH FILL, BUKAN SOLID (Skipper 23:50 "opacitynya kurangin
+    # dikit dan dibuat wash fill bukan solid fill"): cakupan tetap
+    # penuh di dalam mask (23:40 "tidak penuh" tidak kambuh -- semua
+    # piksel terang sea kena wash), tapi opacity rata-rata 0,75
+    # sehingga tekstur parchment di bawahnya tembus. Karakter wash:
+    # (1) opacity bervariasi frekuensi rendah deterministik
+    #     (seed tetap, blur besar) +-0,10 -- pigmen tidak rata
+    #     seperti cat air di kertas, bukan bidang digital datar;
+    # (2) pigmen mengumpul sedikit lebih pekat dekat garis pantai
+    #     (tepi mask), menipis ke tengah laut;
+    # (3) rasio luminansi tekstur hanya dikompresi ringan
+    #     0,55+0,45x (sebelumnya 0,82+0,18x solid rata).
+    # Tinta gelap label sea + garis pantai/kontur tetap dipertahankan.
+    rng = np.random.default_rng(1258)
+    kasar = rng.random((max(2, a.shape[0] // 90), max(2, a.shape[1] // 90)),
+                       dtype=np.float32)
+    variasi = np.asarray(
+        Image.fromarray((kasar * 255).astype(np.uint8)).resize(
+            (a.shape[1], a.shape[0]), Image.BICUBIC).filter(
+            ImageFilter.GaussianBlur(24)), dtype=np.float32) / 255.0
+    variasi = (variasi - 0.5) * 2.0  # -1..1
+    # kedekatan tepi mask: blur support besar; dekat pantai nilai
+    # menengah, tengah laut ~1 -> pooling = 1 - kedalaman
+    dalam = np.asarray(
+        Image.fromarray((support * 255).astype(np.uint8)).filter(
+            ImageFilter.GaussianBlur(18)), dtype=np.float32) / 255.0
+    pooling = np.clip(1.0 - dalam, 0.0, 1.0) * support
+    opacity = np.clip(OPACITY_WASH_SEA + VARIASI_WASH_SEA * variasi
+                      + 0.10 * pooling, 0.55, 0.92)
+    rasio = 0.55 + 0.45 * (lum / median_lum)
     baru = np.clip(target[None, None, :] * rasio[..., None], 0.0, 255.0)
     isi = _smoothstep(128.0, 168.0, lum)
-    k = (alpha * isi)[..., None]
+    k = (alpha * isi * opacity)[..., None]
     out = a * (1.0 - k) + baru * k
     return Image.fromarray(np.clip(np.round(out), 0, 255).astype(np.uint8))
 
