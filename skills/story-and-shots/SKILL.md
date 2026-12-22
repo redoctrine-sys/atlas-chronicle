@@ -719,9 +719,12 @@ ulang still episode 1.
   menumpuk di atas Prancis ±0,8 dtk). Antarblok hard cut bersih;
   panel fade 0,10 dtk, tag 0,07 dtk, selingan fullscreen fade
   0,3 dtk masuk/keluar — ketiganya bukan sumber tumpukan.
-  **Usulan Kowalski episode 2+, MENUNGGU vonis Skipper, belum
-  dikunci:** hilangkan tumpukan — antarshot dalam arc yang sama
-  **cut bersih** (0 dtk) atau fade ≤0,15 dtk (≤5 frame) tanpa dua
+  **Sebagian TERKUNCI 2026-12-22:** transisi war→micro **cut
+  bersih** (Skipper setuju rekomendasi A Case 5; fade 0,15 dtk
+  varian D ditolak untuk sambungan itu). Sisanya **usulan
+  Kowalski episode 2+, menunggu vonis Skipper:** hilangkan
+  tumpukan — antarshot dalam arc yang sama **cut bersih**
+  (0 dtk) atau fade ≤0,15 dtk (≤5 frame) tanpa dua
   peta terbaca bersamaan; kamera pan/zoom hanya untuk pindah
   arc/area jauh, satu gerak saja (pan ATAU zoom, bukan berurutan
   2,4 dtk), durasi usulan 0,8–1,2 dtk, dan selama gerak kamera

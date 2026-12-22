@@ -134,7 +134,10 @@ Aturan proses yang mengikat di semua tahap:
 - [ ] War/micro: motion v3 tidak diubah diam-diam, blok formasi
   kecil, rout hollow, inset keymap, detail [BELUM VERIFIED]
   schematic, benteng tidak diregenerate, ship v4 dari
-  `engines/ship-v4-terkunci/`.
+  `engines/ship-v4-terkunci/`. Micro TERKUNCI (Skipper
+  2026-12-22 setuju rekomendasi A Case 5): 60 km, grid →
+  organik saat kontak, transisi war→micro cut bersih;
+  gate `zoom_micro` lolos / alasan_zoom tertulis.
 - [ ] Editing taste [usulan uji, bukan aturan — vonis Skipper
   2026-12-22 "Jangan jadi aturan dulu"]: tiap cut dijawab
   what-breaks + dua sisi cut sebagai bahan uji; kejujuran

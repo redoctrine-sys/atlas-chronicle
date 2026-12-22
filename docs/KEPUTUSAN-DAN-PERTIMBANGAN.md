@@ -1222,11 +1222,16 @@ sebelum hal-hal itu diperiksa.
   bodi, warna faksi di layar/panji/pita lambung. Aset di
   `engines/ship-v4-terkunci/`. Benteng war/micro salah, jangan
   regenerate tanpa perintah baru.
-- **War/micro belum terkunci:** motion v3 Ain Jalut acuan emas
-  ("Kalau motionnya udah bagus"), blok formasi kecil bukan slab,
-  rout hollow, micro hanya bila detail ada, skala micro 100 vs
-  60 km belum diputuskan, banner/pohon di micro interpretasi
-  terbuka, detail fase schematic/[BELUM VERIFIED].
+- **War belum terkunci; micro tiga dimensi TERKUNCI
+  2026-12-22 12:41 WIB:** Skipper setuju rekomendasi A Case 5
+  atas klip tes Ain Jalut A–D — micro **60 km**, formasi
+  **grid → organik saat kontak**, transisi war→micro **cut
+  bersih**. Motion v3 Ain Jalut acuan emas ("Kalau motionnya
+  udah bagus"), blok formasi kecil bukan slab, rout hollow,
+  micro hanya bila detail ada. Konfigurasi
+  `war_micro_terkunci` template + 24 config, gate `zoom_micro`
+  + inset micro=war. Tetap terbuka: war 350, laut Petrion,
+  banner/pohon micro, detail fase schematic/[BELUM VERIFIED].
 - **Editing taste [usulan uji, BUKAN aturan]:** repo terpisah
   `beegnyc-editing-taste` (metode 22 tutorial, bukan Three.js),
   skill production grade + gate draft→assembly→render→signoff,

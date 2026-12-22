@@ -1304,8 +1304,17 @@ berubah.
 
 Sumber keputusan: loop war/micro malam 2026-12-21, review beda
 referensi Cannae + Sonnet, regenerasi Opus v3, vonis Skipper
-2026-12-22. **War map belum terkunci, micro war map usulan
-Skipper belum terkunci** — jangan klaim terkunci.
+2026-12-22. **War map belum terkunci. Micro war map: tiga
+dimensi TERKUNCI 2026-12-22 12:41 WIB** — Skipper setuju
+rekomendasi A Case 5 atas klip tes Ain Jalut A–D: **micro
+60 km** (bukan 100), **formasi grid → titik organik hanya saat
+kontak** (bukan organik terus), **transisi war→micro cut
+bersih** (bukan fade 0,15 dtk). Konfigurasi
+`style.war_micro_terkunci` template + 24 config blok; gate
+preflight `zoom_micro` ERROR ep2+ di luar toleransi 5% tanpa
+`alasan_zoom` tertulis, inset micro = war wajib. Yang tetap
+belum terkunci: war 350 km, skala laut Petrion ±8 km
+(pengecualian beralasan_zoom), banner/pohon di micro.
 
 - **Motion v3 Ain Jalut = acuan emas arah gerak.** Skipper
   2026-12-22: "Kalau motionnya udah bagus." Arc-length path, pose
@@ -1319,9 +1328,9 @@ Skipper belum terkunci** — jangan klaim terkunci.
   bukan satu blok tunggal (Skipper: "Aku ingin ini tidak single
   blok gini", acuan Cannae). War 350 km + blok −25% adalah
   kandidat uji, belum vonis kunci. Micro hanya bila detail perang
-  ada dan menentukan hasil; skala micro 100 vs 60 km **belum
-  diputuskan Skipper** (laut Petrion ±8 km pengecualian mekanisme,
-  belum vonis). Detail fase belum verified wajib
+  ada dan menentukan hasil; skala micro **60 km TERKUNCI**
+  (Skipper 2026-12-22 setuju rekomendasi A; laut Petrion ±8 km
+  pengecualian mekanisme beralasan_zoom, belum vonis). Detail fase belum verified wajib
   schematic/[BELUM VERIFIED], tidak jadi fakta persis VO/label.
 - **Banner hanya tactical dan war** (vonis 2026-12-21 21:55);
   banner di micro dan pohon/gunung di micro = interpretasi terbuka

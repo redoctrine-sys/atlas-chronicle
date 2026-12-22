@@ -29,6 +29,7 @@ Gate:
   zoom_tactical   ERROR ep2+: tactical terkunci 1000 km lebar kamera lintang pusat (Skipper 20:36); di luar toleransi 5% wajib alasan_zoom tertulis
   zoom_region     ERROR ep2+: region terkunci 2000 km lebar kamera lintang pusat (Skipper 22:13 Kunci); di luar toleransi 5% wajib alasan_zoom tertulis
   banner_region   ERROR ep2+
+  zoom_micro      ERROR ep2+: micro terkunci 60 km (Skipper setuju rekomendasi A Case 5 2026-12-22); di luar toleransi 5% wajib alasan_zoom tertulis (laut Petrion pengecualian beralasan)
   camp_region     ERROR ep2+: camp/event kecil di region dilarang, hanya tactical/war (cincin event kota penting tetap): banner/shield pasukan di region dilarang, hanya tactical/war (Skipper 21:55)
   rail_span       rail.title tidak mencakup tahun shot blok (engine memperbaiki otomatis; hanya info)
 
@@ -323,7 +324,7 @@ def run_block(assets, n, deny, over, plan):
         # penanda kotak/titik area zoom agar penonton tahu lokasi;
         # deklarasi field inset_keymap di shot plan (cermin data-shot
         # diterima). World/region tidak wajib. ERROR ep2+ (audit Sonnet 22:36).
-        if EPISODE[0] >= 2 and (_shot_level(s, cfg) in ('war', 'tactical')
+        if EPISODE[0] >= 2 and (_shot_level(s, cfg) in ('war', 'tactical', 'micro')
                                 or s.get('war')):
             _inset = s.get('inset_keymap')
             if _inset is None:
@@ -341,8 +342,10 @@ def run_block(assets, n, deny, over, plan):
         # toleransi 5%, pengecualian alasan_zoom tertulis.
         _tdr = cfg.get('style', {}).get('tactical_dari_region')
         _rt = cfg.get('style', {}).get('region_tactical_terkunci') or {}
+        _wm = cfg.get('style', {}).get('war_micro_terkunci') or {}
         for _lvl_z, _zoom_km, _gate_z in (
                 ('tactical', _tdr.get('zoom_km') if isinstance(_tdr, dict) else None, 'zoom_tactical'),
+                ('micro', _wm.get('zoom_micro_km') if isinstance(_wm, dict) else None, 'zoom_micro'),
                 ('region', _rt.get('zoom_region_km') if isinstance(_rt, dict) else None, 'zoom_region')):
             if EPISODE[0] >= 2 and _zoom_km and _shot_level(s, cfg) == _lvl_z:
                 _lebar_km = s['cam'][2] * 111.32 * _math.cos(_math.radians(s['cam'][1]))

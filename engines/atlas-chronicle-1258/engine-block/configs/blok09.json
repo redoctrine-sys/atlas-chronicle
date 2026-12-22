@@ -66,6 +66,14 @@
    "label_negara_vassal": "anchor di poligon sendiri; hierarki negara aktif>vassal aktif>negara tetangga>vassal tetangga; maks 3 region/2 tactical",
    "kota_region": "tersebar semua wilayah frame",
    "kota_tactical": "penuh semua screen"
+  },
+  "war_micro_terkunci": {
+   "on": true,
+   "zoom_micro_km": 60,
+   "formasi": "grid-ke-organik-saat-kontak",
+   "transisi_war_micro": "cut-bersih",
+   "inset_micro": "war pojok kanan atas",
+   "vonis": "Skipper setuju rekomendasi A Case 5 2026-12-22 12:41 WIB (micro 60, grid ke organik, cut bersih); war 350 tetap kandidat, laut Petrion dan banner/pohon micro tetap terbuka"
   }
  },
  "rail": {
