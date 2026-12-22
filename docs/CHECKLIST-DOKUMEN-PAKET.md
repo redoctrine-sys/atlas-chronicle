@@ -153,7 +153,12 @@ Aturan proses yang mengikat di semua tahap:
   bukan arsir; moving object code bulat kecil warna wash;
   deklarasi `base_micro_style: generatif-*` +
   `moving_objects: code-bulat-kecil-warna-wash`, gate
-  `base_micro` lolos; khusus micro. Unit micro TERKUNCI
+  `base_micro` lolos; khusus micro. War 350 TERKUNCI
+  generatif gaya micro Skipper 2026-12-22 20:32 "Oke kunci
+  untuk war map ini": deklarasi `base_war_style: generatif-*`
+  + `moving_objects: code-bulat-kecil-warna-wash`, kompas+
+  inset parchment sepia bukan putih, inset war = tactical
+  map asli; gate `base_war` lolos. Unit micro TERKUNCI
   2026-12-22 13:45: blok titik kecil memanjang atas-bawah
   tegak 0°, kerapatan sama, satu logo unit OUTLINE pojok kanan atas
   (infanteri tanpa), leader shield emblem power SOLID bukan outline di posisi

@@ -391,6 +391,29 @@ def main():
     cek('POSITIF base micro generatif + moving code bulat wash = tanpa ERROR base_micro',
         rc == 0 and 'base_micro' not in gates(t, 'warn') and not gates(t),
         'rc=%s %s' % (rc, gates(t, 'warn')))
+    # 0a5d1c. base war TERKUNCI generatif style micro (Skipper 2026-12-22 20:32)
+    _style_war = dict(war_micro_terkunci=dict(on=True, zoom_war_km=350, base_war_terkunci=dict(model='generatif-terrain-landscape-gaya-micro-cannae-sepia-rumput-hatch-pohon-wash-lembut')), landscape=dict(on=True, base_war='generatif-terrain-landscape-gaya-micro-cannae-sepia-rumput-hatch-pohon-wash-lembut'))
+    _style_war_salah = dict(_style_war, landscape=dict(on=True, base_war='prosedural-code'))
+    rc, t, out = run_preflight(
+        [shot_pembuka(), shot('B1-02', level='war', cam=[44.36, 33.31, 4.1],
+                              inset_keymap='tactical pojok kanan atas (map asli)',
+                              base_war_style='prosedural-code',
+                              moving_objects='massa-wash',
+                              furniture_war='kompas-inset-putih; inset=skematik')],
+        [pembuka(), baris('B1-02', 'The armies close.', offset=10)],
+        style_extra=_style_war_salah)
+    cek('base war bukan generatif / moving massa wash / furniture putih = ERROR base_war',
+        rc != 0 and 'base_war' in gates(t), 'rc=%s %s' % (rc, gates(t, 'warn')))
+    rc, t, out = run_preflight(
+        [shot_pembuka(), shot('B1-02', level='war', cam=[44.36, 33.31, 4.1],
+                              inset_keymap='tactical pojok kanan atas (map asli)',
+                              base_war_style='generatif-terrain-landscape-gaya-micro-cannae-sepia-rumput-hatch-pohon-wash-lembut',
+                              moving_objects='code-bulat-kecil-warna-wash',
+                              furniture_war='kompas-inset-parchment-sepia-bukan-putih; inset=tactical-asli')],
+        [pembuka(), baris('B1-02', 'The armies close.', offset=10)],
+        style_extra=_style_war)
+    cek('POSITIF base war generatif + moving code bulat wash + furniture parchment = tanpa ERROR base_war',
+        'base_war' not in gates(t, 'warn'), 'rc=%s %s' % (rc, gates(t, 'warn')))
     # 0a5d2. unit micro TERKUNCI (Skipper 2026-12-22 13:45 "Oke nice. Lock unit")
     rc, t, out = run_preflight(
         [shot_pembuka(), shot('B1-02', level='micro', cam=[30.0, 40.0, _deg60],

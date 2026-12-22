@@ -34,6 +34,7 @@ Gate:
   zoom_micro      ERROR ep2+: micro terkunci 30 km (Skipper 2026-12-22 16:05 memilih B zoom 30 sungai Cannae khusus micro, menggantikan 60 km); di luar toleransi 5% wajib alasan_zoom tertulis (laut Petrion pengecualian beralasan)
   sungai_micro    ERROR ep2+: sungai micro TERKUNCI gaya Cannae lebar pale blue-grey berlapis tepi arsir KHUSUS micro (Skipper 2026-12-22 16:05 B); config landscape.sungai_micro wajib cannae-* bila war_micro menguncinya, deklarasi sungai_style/sungai_micro shot micro bukan cannae = ERROR; level lain tidak kena gate ini
   base_micro      ERROR ep2+: base micro TERKUNCI map generatif terrain/landscape gaya Cannae sepia (Skipper 2026-12-22 20:25 'Oke kunci. Sekarang aturan untuk micro map adalah map generatif dengan style begitu'); acuan geografi base map kita/map lain/source lain di titik+saat kejadian, representatif tidak presisi, terrain penentu event dijaga, rumput hatch halus, pohon massa wash lembut bukan arsir; moving object code bulat kecil warna wash (bukan massa wash/solid); config landscape.base_micro wajib generatif-* bila war_micro menguncinya, deklarasi base_micro_style/moving_objects shot micro menyimpang = ERROR; khusus micro, level lain tidak kena gate ini
+  base_war        ERROR ep2+: base war 350 TERKUNCI map generatif terrain/landscape gaya micro Cannae sepia (Skipper 2026-12-22 20:32 'Oke kunci untuk war map ini'); acuan base map kita/map lain/source lain di titik+saat kejadian, representatif, terrain penentu event dijaga, rumput hatch, pohon wash lembut bukan arsir; moving object code bulat kecil warna wash; kompas+inset parchment sepia BUKAN putih, inset war = tactical map asli; config landscape.base_war wajib generatif-* bila war_micro menguncinya, deklarasi base_war_style/moving_objects/furniture_war shot war menyimpang = ERROR; khusus war
   transisi_region_tactical ERROR ep2+: region->tactical dalam arc = zoom saja 0,8 dtk tanpa blend/pan (Skipper memilih C klip uji 1 Blok 4 2026-12-22); shot tactical sesudah region wajib deklarasi transisi_dari_sebelumnya=zoom-saja bila config menguncinya
   camp_region     ERROR ep2+: camp/event kecil di region dilarang, hanya tactical/war (cincin event kota penting tetap): banner/shield pasukan di region dilarang, hanya tactical/war (Skipper 21:55)
   rail_span       rail.title tidak mencakup tahun shot blok (engine memperbaiki otomatis; hanya info)
@@ -462,6 +463,28 @@ def run_block(assets, n, deny, over, plan):
             if _dek_moving and _dek_moving != 'code-bulat-kecil-warna-wash':
                 add(k, 'base_micro', 'error',
                     'moving_objects micro %r: wajib code-bulat-kecil-warna-wash di atas base generatif, bukan massa wash/solid/generatif (Skipper 20:22, TERKUNCI 20:25)' % (_dek_moving,))
+        # base war TERKUNCI generatif style micro (Skipper 2026-12-22
+        # 20:32 'Oke kunci untuk war map ini'): generatif hanya
+        # terrain/landscape base kosong, moving object code bulat
+        # kecil warna wash, kompas+inset parchment bukan putih,
+        # inset war = tactical map asli (20:30-20:32).
+        if EPISODE[0] >= 2 and _shot_level(s, cfg) == 'war' and _wm.get('base_war_terkunci'):
+            _ls_war = (cfg.get('style', {}).get('landscape') or {}).get('base_war')
+            if not str(_ls_war or '').startswith('generatif-'):
+                add(k, 'base_war', 'error',
+                    'landscape.base_war %r: wajib generatif-* base terrain/landscape gaya micro Cannae sepia khusus war 350 (TERKUNCI Skipper 2026-12-22 20:32)' % (_ls_war,))
+            _dek_war = s.get('base_war_style') or (r_ or {}).get('base_war_style')
+            if _dek_war and not str(_dek_war).startswith('generatif-'):
+                add(k, 'base_war', 'error',
+                    'deklarasi base war %r: wajib generatif-* terrain/landscape gaya micro, moving object code (TERKUNCI Skipper 2026-12-22 20:32)' % (_dek_war,))
+            _dek_moving_war = s.get('moving_objects') or (r_ or {}).get('moving_objects')
+            if _dek_moving_war and _dek_moving_war != 'code-bulat-kecil-warna-wash':
+                add(k, 'base_war', 'error',
+                    'moving_objects war %r: wajib code-bulat-kecil-warna-wash di atas base generatif (TERKUNCI Skipper 2026-12-22 20:32)' % (_dek_moving_war,))
+            _dek_furn = s.get('furniture_war') or (r_ or {}).get('furniture_war')
+            if _dek_furn and ('putih' in str(_dek_furn) and 'bukan-putih' not in str(_dek_furn) or 'skematik' in str(_dek_furn)):
+                add(k, 'base_war', 'error',
+                    'furniture_war %r: kompas+inset wajib parchment sepia bukan putih, inset war = tactical map asli bukan skematik (Skipper 20:30-20:32)' % (_dek_furn,))
         # camp/event kecil hanya tactical/war (Skipper 21:37-21:55):
         # pin region bukan kota penting/kota resmi = camp/event kecil.
         if EPISODE[0] >= 2 and _shot_level(s, cfg) == 'region' and s.get('pins'):

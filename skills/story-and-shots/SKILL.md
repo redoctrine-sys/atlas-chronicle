@@ -1043,6 +1043,12 @@ sana. **Episode 1 apa adanya**, tidak render ulang karena bagian ini.
   `base_micro_style: generatif-*` +
   `moving_objects: code-bulat-kecil-warna-wash`, gate
   `base_micro`.
+  War 350 TERKUNCI generatif gaya micro Skipper 2026-12-22
+  20:32 "Oke kunci untuk war map ini": shot war deklarasi
+  `base_war_style: generatif-*` + `moving_objects:
+  code-bulat-kecil-warna-wash` + furniture kompas/inset
+  parchment sepia bukan putih, inset war = tactical map
+  asli; gate `base_war`.
   **Unit micro TERKUNCI 13:45** ("Oke nice. Lock unit"):
   blok titik kecil memanjang atas-bawah tegak lurus kamera
   0°, kerapatan sama, satu logo jenis unit OUTLINE pojok kanan atas

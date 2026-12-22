@@ -1388,15 +1388,44 @@ ribbon lebar khusus `level == 'micro'` (micro ber-spec war).
   (status terbuka lama digantikan); renderer blok titik
   micro + integrasi base generatif ke render produksi belum
   selesai — jangan klaim render produksi sudah memakainya.
+- **Base war TERKUNCI map generatif gaya micro 2026-12-22
+  20:32 WIB** — Skipper 20:28 "Coba deh" (war generatif juga),
+  20:30 "Aku suka untuk war map ini. Cuma warna kompasnya
+  jangan putih base colournya. Begitupun inset mapnya", 20:32
+  inset pakai yang benar = tactical map di situ, lalu "Oke
+  kunci untuk war map ini" atas frame war Baghdad 350 km.
+  **War 350 km terkunci** (bukan kandidat lagi; skala laut
+  war/Petrion tetap belum divonis). Aturan sama dengan micro
+  terkunci 20:25: generatif hanya terrain/landscape base
+  kosong gaya Cannae sepia (parchment, sungai pale blue-grey
+  berlapis, rumput hatch halus, pohon massa wash tan-olive
+  lembut bukan arsir, gunung/kontur tepi) beracuan base map
+  kita/map lain/source lain di titik+saat kejadian,
+  representatif tidak presisi, terrain penentu event dijaga;
+  teater + sumbu pendekatan terbaca, arena tengah bersih.
+  Moving object semua code: blok bulat-bulat kecil warna wash
+  beberapa kelompok per sumbu (bukan single blok/massa
+  wash/solid), logo unit outline, leader shield solid, panah
+  gradasi A, label. **Kompas + inset base colour parchment
+  sepia bertekstur, bukan putih/cream polos; inset war =
+  tactical map asli** (bukan kotak zoom skematik). Config
+  `war_micro_terkunci.base_war_terkunci` + `landscape.base_war:
+  generatif-*` 24 blok; deklarasi data-shot `base_war_style:
+  generatif-*` + `moving_objects: code-bulat-kecil-warna-wash`
+  + `furniture_war` parchment/tactical-asli; gate preflight
+  `base_war` ERROR ep2+. Banner war tidak diputuskan ulang
+  vonis ini (kunci lama banner hanya tactical/war tetap).
+  Integrasi base generatif war ke render produksi belum
+  selesai — jangan klaim render produksi sudah memakainya.
 **Micro = level peta resmi kelima ep2+** (world, region 2000,
-tactical 1000, war 350 kandidat belum terkunci, micro 30);
+tactical 1000, war 350 TERKUNCI generatif 20:32, micro 30);
 level `micro` dikenal engine
 (sungai ambang 8 km, landscape/terrarium micro, dispatch
 renderer war bila spec `war` ada, tanpa spec war label maks 1
 + sungai micro; level dinyatakan eksplisit `level: micro` di
 data-shot, tidak ditebak dari lebar kamera). Micro hanya bila
 detail perang ada dan menentukan hasil. Yang tetap belum
-terkunci: war 350 km, skala laut Petrion ±8 km (pengecualian
+terkunci: skala laut war/Petrion ±8 km (pengecualian
 beralasan_zoom); **pohon/gunung/kontur micro terkunci
 sebagai base generatif 20:25** (bullet di atas). Banner di micro
 DIPUTUSKAN: tidak ada (unit terkunci di bawah); kunci lama
@@ -1412,8 +1441,8 @@ DIPUTUSKAN: tidak ada (unit terkunci di bawah); kunci lama
 - **Bahasa blok war/micro:** banyak blok kecil formasi
   sayap–tengah–cadangan / cincin sektor kepung / bulan sabit,
   bukan satu blok tunggal (Skipper: "Aku ingin ini tidak single
-  blok gini", acuan Cannae). War 350 km + blok −25% adalah
-  kandidat uji, belum vonis kunci. Micro hanya bila detail perang
+  blok gini", acuan Cannae). War 350 km TERKUNCI generatif gaya micro
+  Skipper 2026-12-22 20:32 (bullet base war di bawah). Micro hanya bila detail perang
   ada dan menentukan hasil; skala micro **30 km TERKUNCI**
   (Skipper 2026-12-22 16:05 memilih B, menggantikan 60 km;
   sungai Cannae lebar pale blue-grey tepi arsir khusus micro;

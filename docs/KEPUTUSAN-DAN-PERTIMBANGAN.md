@@ -1370,3 +1370,5 @@ sebelum hal-hal itu diperiksa.
   Pillow, Three.js layer aksi selektif, seek deterministik
   terverifikasi software-render, GPU PC belum terverifikasi.
   Tidak dimerge ke atlas.
+
+- **2026-12-22 20:32 WIB — War map TERKUNCI generatif gaya micro.** Skipper 20:28 "Coba deh", 20:30 suka war map ini, kompas/inset jangan putih base colour-nya, 20:32 inset pakai tactical map yang benar, "Oke kunci untuk war map ini" atas frame war Baghdad 350 km generatif style micro kompas/inset parchment. War 350 bukan kandidat lagi (skala laut war tetap terbuka). Generatif hanya terrain/landscape base kosong beracuan base map kita/map lain/source lain di titik+saat kejadian, representatif, terrain penentu event dijaga, rumput hatch, pohon wash lembut bukan arsir; moving object code bulat kecil warna wash; kompas+inset parchment sepia bukan putih, inset war = tactical asli. Propagasi config `base_war_terkunci`/`landscape.base_war: generatif-*` 24 blok, data-shot Blok 4 B4-05/B4-06/B4-11 deklarasi, gate `base_war` + tes, skill map-timeline/story-and-shots/atlas-chronicle-engine, checklist, episode yaml. Integrasi render produksi belum selesai.

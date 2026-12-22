@@ -34,7 +34,8 @@
    "sungai_region_redup": 0.62,
    "pohon_level": "war-saja",
    "sungai_micro": "cannae-lebar-pale-blue-grey-tepi-arsir-khusus-micro",
-   "base_micro": "generatif-terrain-landscape-gaya-cannae-sepia-rumput-hatch-pohon-wash-lembut"
+   "base_micro": "generatif-terrain-landscape-gaya-cannae-sepia-rumput-hatch-pohon-wash-lembut",
+   "base_war": "generatif-terrain-landscape-gaya-micro-cannae-sepia-rumput-hatch-pohon-wash-lembut"
   },
   "border_gradasi": {
    "on": true,
@@ -78,7 +79,7 @@
    "formasi": "grid-ke-organik-saat-kontak",
    "transisi_war_micro": "cut-bersih",
    "inset_micro": "war pojok kanan atas",
-   "vonis": "Skipper setuju rekomendasi A Case 5 2026-12-22 12:41 WIB (micro 60, grid ke organik, cut bersih); war 350 tetap kandidat, laut Petrion dan banner/pohon micro tetap terbuka; Skipper 2026-12-22 13:29 WIB micro zoom 60 cukup, level micro resmi masuk engine+skill; unit micro TERKUNCI Skipper 2026-12-22 13:45 (blok titik memanjang atas-bawah tegak 0, satu logo unit pojok kanan atas infanteri tanpa, leader shield emblem power posisi logo unit, tanpa banner, kiri-kanan map rotate utara menyesuaikan); pohon/gunung micro tetap terbuka; panah micro TERKUNCI gradasi A alpha Skipper 2026-12-22 13:50 'Kunci' (ekor transparan -> kepala pekat, 5 tipe, rout terbalik; gate panah_micro); Skipper 2026-12-22 16:05 WIB memilih B atas sheet peta asli zoom sungai Cannae: micro zoom 30 km (menggantikan 60 km) + sungai gaya Cannae lebar pale blue-grey berlapis tepi arsir, KHUSUS micro map saja (region/tactical/war/world tidak berubah); Skipper 2026-12-22 20:25 WIB 'Oke kunci. Sekarang aturan untuk micro map adalah map generatif dengan style begitu' atas frame Baghdad bulat kecil warna wash; arah Skipper 16:36 terrain/landscape generatif seperti referensi, moving object code; 16:38 flow cek base map kita/map lain/source lain di titik kejadian pada saat kejadian sebagai acuan generatif; 16:39 gunung/kontur umumnya sama, hutan/sungai bisa bergeser, tidak harus presisi asal representatif apalagi bila event dipengaruhi terrain itu; 16:44 rumput jadi hatch, pohon seperti referensi; 20:11 area pepohonan terlalu arsir ditolak; 20:22 blok bukan massa wash: bulat-bulat kecil tetap, warnanya wash",
+   "vonis": "Skipper setuju rekomendasi A Case 5 2026-12-22 12:41 WIB (micro 60, grid ke organik, cut bersih); war 350 saat itu kandidat (TERKUNCI generatif 20:32), laut Petrion dan banner/pohon micro tetap terbuka; Skipper 2026-12-22 13:29 WIB micro zoom 60 cukup, level micro resmi masuk engine+skill; unit micro TERKUNCI Skipper 2026-12-22 13:45 (blok titik memanjang atas-bawah tegak 0, satu logo unit pojok kanan atas infanteri tanpa, leader shield emblem power posisi logo unit, tanpa banner, kiri-kanan map rotate utara menyesuaikan); pohon/gunung micro tetap terbuka; panah micro TERKUNCI gradasi A alpha Skipper 2026-12-22 13:50 'Kunci' (ekor transparan -> kepala pekat, 5 tipe, rout terbalik; gate panah_micro); Skipper 2026-12-22 16:05 WIB memilih B atas sheet peta asli zoom sungai Cannae: micro zoom 30 km (menggantikan 60 km) + sungai gaya Cannae lebar pale blue-grey berlapis tepi arsir, KHUSUS micro map saja (region/tactical/war/world tidak berubah); Skipper 2026-12-22 20:25 WIB 'Oke kunci. Sekarang aturan untuk micro map adalah map generatif dengan style begitu' atas frame Baghdad bulat kecil warna wash; arah Skipper 16:36 terrain/landscape generatif seperti referensi, moving object code; 16:38 flow cek base map kita/map lain/source lain di titik kejadian pada saat kejadian sebagai acuan generatif; 16:39 gunung/kontur umumnya sama, hutan/sungai bisa bergeser, tidak harus presisi asal representatif apalagi bila event dipengaruhi terrain itu; 16:44 rumput jadi hatch, pohon seperti referensi; 20:11 area pepohonan terlalu arsir ditolak; 20:22 blok bukan massa wash: bulat-bulat kecil tetap, warnanya wash; Skipper 2026-12-22 20:28 WIB 'Coba deh' war generatif juga; 20:30 'Aku suka untuk war map ini. Cuma warna kompasnya jangan putih base colournya. Begitupun inset mapnya'; 20:32 inset map pakai yang benar = tactical map di situ; 20:32 'Oke kunci untuk war map ini' atas frame war Baghdad 350 km generatif style micro kompas/inset parchment",
    "level_resmi": "micro",
    "engine": "level micro dikenal engine (sungai ambang 8km, landscape/terrarium micro, dispatch war bila spec war); banner micro tidak ada (unit terkunci 13:45); base micro TERKUNCI generatif terrain/landscape gaya Cannae sepia (20:25), pohon/gunung/kontur micro tampil sebagai bagian base generatif representatif itu, bukan glyph code lepas; renderer blok titik micro + integrasi base generatif ke render produksi belum selesai",
    "unit_micro_terkunci": {
@@ -120,7 +121,22 @@
     "deklarasi_data_shot": "base_micro_style=generatif-* + moving_objects=code-bulat-kecil-warna-wash; gate base_micro ERROR ep2+",
     "acuan_visual": "~/workspace/your_files/micro-baghdad-bulat-kecil-warna-wash-20261222.png",
     "vonis": "Skipper 2026-12-22 20:25 WIB 'Oke kunci. Sekarang aturan untuk micro map adalah map generatif dengan style begitu' atas frame Baghdad bulat kecil warna wash; arah Skipper 16:36 terrain/landscape generatif seperti referensi, moving object code; 16:38 flow cek base map kita/map lain/source lain di titik kejadian pada saat kejadian sebagai acuan generatif; 16:39 gunung/kontur umumnya sama, hutan/sungai bisa bergeser, tidak harus presisi asal representatif apalagi bila event dipengaruhi terrain itu; 16:44 rumput jadi hatch, pohon seperti referensi; 20:11 area pepohonan terlalu arsir ditolak; 20:22 blok bukan massa wash: bulat-bulat kecil tetap, warnanya wash"
-   }
+   },
+   "base_war_terkunci": {
+    "model": "generatif-terrain-landscape-gaya-micro-cannae-sepia-rumput-hatch-pohon-wash-lembut",
+    "zoom_war_km": 350,
+    "scope": "khusus-war-map; region/tactical/world tidak berubah; micro tetap kunci generatif 20:25",
+    "generatif_hanya": "terrain/landscape base kosong gaya micro terkunci: parchment sepia, sungai pale blue-grey berlapis, rumput hatch halus, pohon massa wash tan-olive lembut bukan arsir, gunung/kontur hanya tepi, marsh/kurma/ladang/jalan/jembatan/jejak kota sebagai landscape",
+    "acuan_geografi": "cek base map kita, map lain, atau source lain di titik kejadian pada saat kejadian (panel war map asli); referensi Cannae/micro hanya acuan gaya",
+    "presisi": "representatif, tidak harus presisi; terrain yang mempengaruhi event wajib dijaga terbaca (sungai penghalang/sumbu pendekatan, sisi kota, penyeberangan, kaki gunung, marsh/kurma penentu manuver)",
+    "komposisi": "teater perang + sumbu pendekatan terbaca; massa terrain tepi/sudut + sepanjang sungai, arena tengah bersih; satu tinta sepia, pasukan satu-satunya yang jenuh",
+    "moving_object": "semua code di atas base generatif: blok bulat-bulat kecil warna wash beberapa kelompok per sumbu (bukan single blok, bukan massa wash/solid), logo unit outline pojok kanan atas infanteri tanpa logo, leader shield solid tanpa banner pada frame acuan, panah gradasi A, label kota/sungai; pasukan/panah/teks tidak ikut digeneratif; banner war tidak diputuskan ulang oleh vonis ini (kunci lama banner hanya tactical/war tetap)",
+    "furniture": "kompas + inset base colour parchment sepia bertekstur, BUKAN putih/cream polos (Skipper 20:30); inset war = tactical map asli yang benar di pojok (Skipper 20:32), bukan kotak zoom skematik; scale bar code",
+    "deklarasi_data_shot": "base_war_style=generatif-* + moving_objects=code-bulat-kecil-warna-wash + inset_keymap tactical; gate base_war ERROR ep2+",
+    "acuan_visual": "~/workspace/your_files/war-baghdad-generatif-style-micro-20261222.png",
+    "vonis": "Skipper 2026-12-22 20:28 WIB 'Coba deh' war generatif juga; 20:30 'Aku suka untuk war map ini. Cuma warna kompasnya jangan putih base colournya. Begitupun inset mapnya'; 20:32 inset map pakai yang benar = tactical map di situ; 20:32 'Oke kunci untuk war map ini' atas frame war Baghdad 350 km generatif style micro kompas/inset parchment"
+   },
+   "zoom_war_km": 350
   },
   "jeda_napas_terkunci": {
    "on": true,

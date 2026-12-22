@@ -1,5 +1,5 @@
 {
- "_status": "MASUK REPO 2026-12-22 sesudah vonis Skipper 'Shot plan oke' 13:04 WIB — data-shot Blok 4 dari shot plan yang divonis; BUKAN siap render: scaffold/dataset belum lengkap (warna Abbasid/Armenia belum ada, Georgia tanpa polygon, posisi schematic BELUM VERIFIED, timing panel null karena VO belum diproduksi, still belum ada, war 350 kandidat belum terkunci). Kata VO terkunci v1.0 tidak diubah.",
+ "_status": "MASUK REPO 2026-12-22 sesudah vonis Skipper 'Shot plan oke' 13:04 WIB — data-shot Blok 4 dari shot plan yang divonis; BUKAN siap render: scaffold/dataset belum lengkap (warna Abbasid/Armenia belum ada, Georgia tanpa polygon, posisi schematic BELUM VERIFIED, timing panel null karena VO belum diproduksi, still belum ada, war 350 TERKUNCI generatif style micro 20:32). Kata VO terkunci v1.0 tidak diubah.",
  "blok": "Blok 4 — Baghdad I: kepung, menyerah, jarah (1258)",
  "sumber": {
   "shot_plan": "~/workspace/your_files/shot-plan-blok4-baghdad-20261222.md",
@@ -16,7 +16,7 @@
   "sungai_micro": "cannae-lebar-pale-blue-grey-tepi-arsir-khusus-micro",
   "vonis_micro": "Skipper 2026-12-22 16:05 WIB memilih B atas sheet peta asli zoom sungai Cannae: micro zoom 30 km (menggantikan 60 km) + sungai gaya Cannae lebar pale blue-grey berlapis tepi arsir, KHUSUS micro map saja (region/tactical/war/world tidak berubah)",
   "war_km": 350,
-  "war_status": "KANDIDAT BELUM TERKUNCI",
+  "war_status": "TERKUNCI generatif style micro (Skipper 2026-12-22 20:32)",
   "banner_hanya": [
    "tactical",
    "war"
@@ -26,7 +26,11 @@
   "transisi_region_tactical": "zoom saja 0,8 dtk tanpa blend/pan (TERKUNCI Skipper 2026-12-22 13:07 memilih C klip uji 1)",
   "base_micro": "generatif-terrain-landscape-gaya-cannae-sepia-rumput-hatch-pohon-wash-lembut",
   "moving_objects_micro": "code-bulat-kecil-warna-wash",
-  "vonis_base_micro": "Skipper 2026-12-22 20:25 WIB 'Oke kunci. Sekarang aturan untuk micro map adalah map generatif dengan style begitu' atas frame Baghdad bulat kecil warna wash; arah Skipper 16:36 terrain/landscape generatif seperti referensi, moving object code; 16:38 flow cek base map kita/map lain/source lain di titik kejadian pada saat kejadian sebagai acuan generatif; 16:39 gunung/kontur umumnya sama, hutan/sungai bisa bergeser, tidak harus presisi asal representatif apalagi bila event dipengaruhi terrain itu; 16:44 rumput jadi hatch, pohon seperti referensi; 20:11 area pepohonan terlalu arsir ditolak; 20:22 blok bukan massa wash: bulat-bulat kecil tetap, warnanya wash"
+  "vonis_base_micro": "Skipper 2026-12-22 20:25 WIB 'Oke kunci. Sekarang aturan untuk micro map adalah map generatif dengan style begitu' atas frame Baghdad bulat kecil warna wash; arah Skipper 16:36 terrain/landscape generatif seperti referensi, moving object code; 16:38 flow cek base map kita/map lain/source lain di titik kejadian pada saat kejadian sebagai acuan generatif; 16:39 gunung/kontur umumnya sama, hutan/sungai bisa bergeser, tidak harus presisi asal representatif apalagi bila event dipengaruhi terrain itu; 16:44 rumput jadi hatch, pohon seperti referensi; 20:11 area pepohonan terlalu arsir ditolak; 20:22 blok bukan massa wash: bulat-bulat kecil tetap, warnanya wash",
+  "base_war": "generatif-terrain-landscape-gaya-micro-cannae-sepia-rumput-hatch-pohon-wash-lembut",
+  "moving_objects_war": "code-bulat-kecil-warna-wash",
+  "furniture_war": "kompas+inset parchment sepia bukan putih; inset war = tactical map asli",
+  "vonis_base_war": "Skipper 2026-12-22 20:28 WIB 'Coba deh' war generatif juga; 20:30 'Aku suka untuk war map ini. Cuma warna kompasnya jangan putih base colournya. Begitupun inset mapnya'; 20:32 inset map pakai yang benar = tactical map di situ; 20:32 'Oke kunci untuk war map ini' atas frame war Baghdad 350 km generatif style micro kompas/inset parchment"
  },
  "shots": [
   {
@@ -224,7 +228,7 @@
      33.31
     ],
     "zoom_km": 350,
-    "status_zoom": "KANDIDAT BELUM TERKUNCI"
+    "status_zoom": "TERKUNCI war 350 generatif style micro (Skipper 2026-12-22 20:32)"
    },
    "act": [
     "Mongol Empire",
@@ -261,7 +265,7 @@
    "catatan": null,
    "inset_keymap": {
     "posisi": "pojok kanan atas",
-    "isi": "region, penanda area war"
+    "isi": "tactical map asli (bukan kotak zoom skematik)"
    },
    "war": {
     "encirclement": {
@@ -273,7 +277,11 @@
     "formasi": "blok grid kecil cincin sektor, bukan single blok",
     "banner": true,
     "landscape": "pohon+gunung war"
-   }
+   },
+   "level": "war",
+   "base_war_style": "generatif-terrain-landscape-gaya-micro-cannae-sepia-rumput-hatch-pohon-wash-lembut",
+   "moving_objects": "code-bulat-kecil-warna-wash",
+   "furniture_war": "kompas-inset-parchment-sepia-bukan-putih; inset=tactical-asli"
   },
   {
    "kode": "B4-06",
@@ -285,7 +293,7 @@
      33.31
     ],
     "zoom_km": 350,
-    "status_zoom": "KANDIDAT BELUM TERKUNCI"
+    "status_zoom": "TERKUNCI war 350 generatif style micro (Skipper 2026-12-22 20:32)"
    },
    "act": [
     "Mongol Empire",
@@ -334,7 +342,7 @@
    "catatan": null,
    "inset_keymap": {
     "posisi": "pojok kanan atas",
-    "isi": "region, penanda area war"
+    "isi": "tactical map asli (bukan kotak zoom skematik)"
    },
    "war": {
     "encirclement": {
@@ -344,7 +352,11 @@
     },
     "catatan_polity": "Georgia [BELUM ADA DI DATASET] sebagai polygon (di dalam Mongol Empire snapshot); jangan karang polygon/wash Georgia"
    },
-   "alasan_peta_diam": "Blok lain diam disengaja agar label kontingen terbaca; action tetap label/pop"
+   "alasan_peta_diam": "Blok lain diam disengaja agar label kontingen terbaca; action tetap label/pop",
+   "level": "war",
+   "base_war_style": "generatif-terrain-landscape-gaya-micro-cannae-sepia-rumput-hatch-pohon-wash-lembut",
+   "moving_objects": "code-bulat-kecil-warna-wash",
+   "furniture_war": "kompas-inset-parchment-sepia-bukan-putih; inset=tactical-asli"
   },
   {
    "kode": "B4-07",
@@ -594,7 +606,7 @@
      33.31
     ],
     "zoom_km": 350,
-    "status_zoom": "KANDIDAT BELUM TERKUNCI"
+    "status_zoom": "TERKUNCI war 350 generatif style micro (Skipper 2026-12-22 20:32)"
    },
    "act": [
     "Mongol Empire"
@@ -622,10 +634,14 @@
    "catatan": null,
    "inset_keymap": {
     "posisi": "pojok kanan atas",
-    "isi": "region, penanda area war"
+    "isi": "tactical map asli (bukan kotak zoom skematik)"
    },
    "alasan_peta_diam": "War diam disengaja >6 dtk bila perlu: akibat ditanggung still, peta tidak berpura-pura bergerak",
-   "aksi_cerita": "kota-jatuh"
+   "aksi_cerita": "kota-jatuh",
+   "level": "war",
+   "base_war_style": "generatif-terrain-landscape-gaya-micro-cannae-sepia-rumput-hatch-pohon-wash-lembut",
+   "moving_objects": "code-bulat-kecil-warna-wash",
+   "furniture_war": "kompas-inset-parchment-sepia-bukan-putih; inset=tactical-asli"
   },
   {
    "kode": "B4-12",
