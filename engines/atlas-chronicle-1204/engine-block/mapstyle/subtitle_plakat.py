@@ -8,7 +8,10 @@ B klasik krem outline dan C tinta halo tidak dipilih. Timeline
 scroll dihapus 21:19, dasar plakat y=1032. Skipper 21:34 minta
 font+box dikecilkan sekitar 30%, 21:35 "Font buat 24", lalu
 "24 px": font TERKUNCI 24 px/1080p, box proporsional (acuan cue
-2 baris 396x71 px), padding 26x9, line gap 5, radius 8, garis
+2 baris 396x71 px), lalu 21:42 box dilebarkan kanan-kiri dan
+21:43 Skipper memilih A total lebar +30% (bukan tiap sisi +30%):
+box acuan 515x71 px, font tetap 24, tinggi tetap. Padding dasar
+26x9, line gap 5, radius 8, garis
 dalam inset 4 radius 6. Integrasi frame final belum selesai.
 """
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -22,13 +25,15 @@ FONT_PX_1080P = 24
 MAKS_BARIS = 2
 MAKS_KARAKTER = 42
 DASAR_Y_1080P = 1032  # tanpa timeline (dihapus 21:19)
+LEBAR_BOX_FAKTOR = 1.30  # A total +30%, vonis Skipper 21:43
 
 
 def draw_subtitle_plakat(frame, lines, font_path, scroll_top=None):
     """Gambar subtitle A pada salinan frame; kembalikan (frame, bbox).
 
-    ``lines`` wajib 1-2 baris, masing-masing <=42 karakter. Lebar plakat
-    mengikuti baris terpanjang + padding; lebar tetap belum divonis.
+    ``lines`` wajib 1-2 baris, masing-masing <=42 karakter. Lebar dasar
+    mengikuti baris terpanjang + padding, lalu total lebar box dikali
+    1,30 simetris kanan-kiri (A terkunci); tinggi/font tidak berubah.
     ``scroll_top`` dipertahankan untuk kompatibilitas pemanggil lama:
     bila diisi, dasar plakat = scroll_top - 14px skala; bila kosong
     dasar y=1032/1080p terkunci.
@@ -55,8 +60,9 @@ def draw_subtitle_plakat(frame, lines, font_path, scroll_top=None):
     y1 = (DASAR_Y_1080P * scale if scroll_top is None
           else scroll_top - 14 * scale) * ss
     y0 = y1 - box_h
-    x0 = (w * ss - text_w) / 2 - pad_x
-    x1 = (w * ss + text_w) / 2 + pad_x
+    box_w = (text_w + pad_x * 2) * LEBAR_BOX_FAKTOR
+    x0 = (w * ss - box_w) / 2
+    x1 = (w * ss + box_w) / 2
     radius = 8 * scale * ss
 
     shadow = Image.new("RGBA", ov.size, (0, 0, 0, 0))

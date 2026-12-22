@@ -623,7 +623,7 @@ ulang still episode 1.
   "Font buat 24"):** burn-in bawah-tengah dasar y=1032 tanpa
   timeline, plakat parchment semi-opaque garis ganda sepia, teks
   tinta Alegreya 24 px/1080p rata tengah, maks 2 baris × 42
-  karakter, box proporsional acuan 396×71 px. B klasik krem
+  karakter, box A total lebar +30% acuan 515×71 px. B klasik krem
   outline dan C tinta halo tidak dipilih; 40 px lama digantikan.
   Shot plan/data-shot tidak perlu mendeklarasikan gaya per shot;
   bila `subtitle_style` ditulis wajib
@@ -1092,4 +1092,4 @@ sana. **Episode 1 apa adanya**, tidak render ulang karena bagian ini.
   Thumbnail episode 1 border+map sudah live 2026-12-22, jangan
   ganti tanpa perintah Skipper.
 
-- Frame furniture TERKUNCI ep2+ (Skipper 2026-12-22 21:26 "Oke lock" inset 272): border A sobekan plat buku ikut tersobek fill luar putih outline gradasi lembut 8/5px semua level, inset pojok kanan atas 272x154 jarak 32px tepi dalam border parent asli, legend B ringkas kontekstual di bawah inset 20px lebar/border/parchment persis inset, timeline bar TIDAK ADA (dihapus 21:19), subtitle A font24 dasar y=1032, world B parchment olive TANPA legend TERKUNCI 21:33/21:34 (legend level lain tetap, region A parchment penuh wash HARD H3 TERKUNCI 21:38/21:40 fill+border saturasi asli 1,00/0,00 legend region tetap, tactical coloring tidak diubah); config style.frame_furniture_terkunci + style.world_parchment_terkunci + style.region_parchment_terkunci, renderer mapstyle/frame_furniture.py + mapstyle/world_parchment.py + mapstyle/region_parchment.py, gate frame_furniture + world_parchment + region_parchment ERROR ep2+; integrasi border/world render produksi belum selesai, label/wash world ep2 digambar ulang data 1258.
+- Frame furniture TERKUNCI ep2+ (Skipper 2026-12-22 21:26 "Oke lock" inset 272): border A sobekan plat buku ikut tersobek fill luar putih outline gradasi lembut 8/5px semua level, inset pojok kanan atas 272x154 jarak 32px tepi dalam border parent asli, legend B ringkas kontekstual di bawah inset 20px lebar/border/parchment persis inset, timeline bar TIDAK ADA (dihapus 21:19), subtitle A font24 box A 515x71 dasar y=1032, world B parchment olive TANPA legend TERKUNCI 21:33/21:34 (legend level lain tetap, region A parchment penuh wash HARD H3 TERKUNCI 21:38/21:40 fill+border saturasi asli 1,00/0,00 legend region tetap, tactical coloring tidak diubah); config style.frame_furniture_terkunci + style.world_parchment_terkunci + style.region_parchment_terkunci, renderer mapstyle/frame_furniture.py + mapstyle/world_parchment.py + mapstyle/region_parchment.py, gate frame_furniture + world_parchment + region_parchment ERROR ep2+; integrasi border/world render produksi belum selesai, label/wash world ep2 digambar ulang data 1258.

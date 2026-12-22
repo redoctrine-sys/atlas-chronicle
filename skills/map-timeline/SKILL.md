@@ -1568,10 +1568,11 @@ proporsional terkunci menggantikan 40 px** semua level map + still.
   `(250,242,222) -> (232,214,178)` alpha 238, garis ganda sepia
   `(116,84,50)`, radius 8 px, garis dalam inset 4 px alpha 140
   radius 6 px, padding 26×9 px, line gap 5 px, bayangan lembut;
-  box acuan cue 2 baris **396×71 px/1080p**. Teks tinta sepia gelap
+  box acuan cue 2 baris **515×71 px/1080p** (A total lebar +30% dari 396 px, vonis 21:43; B tiap sisi +30%/634 px tidak dipilih). Teks tinta sepia gelap
   `(58,40,24)`, **Alegreya 24 px pada 1920×1080**, rata tengah,
-  maks **2 baris × 42 karakter**. Lebar plakat mengikuti cue
-  terpanjang + padding; lebar tetap belum divonis.
+  maks **2 baris × 42 karakter**. Lebar dasar mengikuti cue
+  terpanjang + padding, lalu total lebar box ×1,30 simetris
+  kanan-kiri; bukan lebar tetap 515 px untuk semua cue.
 - **Posisi:** bawah-tengah; semula 14 px di atas timeline scroll
   (`y_bawah=934`), **digantikan 21:19/21:26**: timeline bar
   dihapus, dasar plakat **y=1032/1080p** (seksi Frame furniture).
@@ -1589,8 +1590,8 @@ proporsional terkunci menggantikan 40 px** semua level map + still.
   `subtitle_style` bukan `A-plakat-perkamen-di-atas-timeline-scroll`.
   Integrasi plakat + border ke frame final belum selesai; jangan
   klaim frame final sudah memakainya sebelum dirender dan dicek mata.
-- **Acuan visual:** `~/workspace/your_files/world-b-subtitle-font24-20261222.png`
-  dan contact sheet `contact-sheet-subtitle-font24-20261222.png`.
+- **Acuan visual:** `~/workspace/your_files/world-b-subtitle-box-lebar-a-total30-20261222.png`
+  dan contact sheet `contact-sheet-subtitle-box-lebar-20261222.png`.
 
 ## Frame furniture — TERKUNCI episode 2+ (vonis Skipper 2026-12-22 21:26 WIB "Oke lock")
 

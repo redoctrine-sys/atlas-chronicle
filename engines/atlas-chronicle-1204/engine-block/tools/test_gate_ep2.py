@@ -60,7 +60,7 @@ def config_blok(n, style_extra=None):
                       subtitle_terkunci=dict(
                           on=True,
                           model='A-plakat-perkamen-di-atas-timeline-scroll',
-                          font='Alegreya', font_px_1080p=24,
+                          font='Alegreya', font_px_1080p=24, lebar_box_faktor=1.3,
                           maks_baris=2, maks_karakter_per_baris=42),
                       frame_furniture_terkunci=dict(
                           on=True,
@@ -187,6 +187,15 @@ def main():
     cek('config subtitle font lama 40px = ERROR subtitle_plakat',
         rc == 2 and 'subtitle_plakat' in gates(t),
         'rc=%s %s' % (rc, gates(t)))
+    rc, t, out = run_preflight(
+        [shot_pembuka()], [pembuka()],
+        style_extra=dict(subtitle_terkunci=dict(
+            on=True, model='A-plakat-perkamen-di-atas-timeline-scroll',
+            font='Alegreya', font_px_1080p=24, lebar_box_faktor=1.0,
+            maks_baris=2, maks_karakter_per_baris=42)))
+    cek('config subtitle box lama 396px = ERROR subtitle_plakat',
+        rc == 2 and 'subtitle_plakat' in gates(t),
+        'rc=%s %s' % (rc, gates(t)))
     # renderer plakat: geometri persis acuan 1080p + tolak cue melanggar
     sys.path.insert(0, os.path.join(HERE, '..'))
     from PIL import Image as _Image
@@ -196,9 +205,9 @@ def main():
         _Image.new('RGB', (1920, 1080), (30, 25, 20)),
         ['By 1257, Baghdad was old, rich, and',
          'certain of its own importance.'], _font)
-    cek('renderer subtitle A font24: bawah y=1032, tengah x=960, box ~396x71, plakat terang',
+    cek('renderer subtitle A font24: bawah y=1032, tengah x=960, box A ~515x71, plakat terang',
         _bbox[3] == 1032 and abs((_bbox[0] + _bbox[2]) / 2 - 960) <= 1
-        and 380 <= _bbox[2] - _bbox[0] <= 412
+        and 500 <= _bbox[2] - _bbox[0] <= 530
         and 64 <= _bbox[3] - _bbox[1] <= 78
         and sum(_frame.getpixel((960, 1024))) > 500,
         'bbox=%s piksel=%s' % (_bbox, _frame.getpixel((960, 1024))))
