@@ -1,0 +1,814 @@
+{
+ "_status": "MASUK REPO 2026-12-22 sesudah vonis Skipper 'Shot plan oke' 13:04 WIB — data-shot Blok 4 dari shot plan yang divonis; BUKAN siap render: scaffold/dataset belum lengkap (warna Abbasid/Armenia belum ada, Georgia tanpa polygon, posisi schematic BELUM VERIFIED, timing panel null karena VO belum diproduksi, still belum ada, war 350 kandidat belum terkunci). Kata VO terkunci v1.0 tidak diubah.",
+ "blok": "Blok 4 — Baghdad I: kepung, menyerah, jarah (1258)",
+ "sumber": {
+  "shot_plan": "~/workspace/your_files/shot-plan-blok4-baghdad-20261222.md",
+  "naskah": "naskah terkunci v1.0 2026-12-21 (kata VO apa adanya)",
+  "dataset": "snapshot Cliopatria 1250-1259 (audit dataset 2026-12-21); scaffold/dataset ep2 belum lengkap (lihat _status dan belum_bisa_diisi_dari_dataset)",
+  "koordinat_baghdad": "kota-kecil-region.json mesopotamia [44.36,33.31]"
+ },
+ "aturan_terkunci": {
+  "region_km": 2000,
+  "tactical_km": 1000,
+  "micro_km": 60,
+  "micro_formasi": "grid->organik saat kontak",
+  "transisi_war_micro": "cut bersih",
+  "war_km": 350,
+  "war_status": "KANDIDAT BELUM TERKUNCI",
+  "banner_hanya": [
+   "tactical",
+   "war"
+  ],
+  "editing_taste": "[usulan uji] bukan aturan/gate",
+  "quote_sadi": "JANGAN TAMPILKAN"
+ },
+ "shots": [
+  {
+   "kode": "B4-01",
+   "vo_teks_terkunci": "By 1257, Baghdad was old, rich, and certain of its own importance. Its ruler, al-Musta'sim, was caliph of Islam.",
+   "mode": "region",
+   "cam": {
+    "pusat_lonlat": [
+     44.36,
+     33.31
+    ],
+    "zoom_km": 2000,
+    "status_zoom": "TERKUNCI"
+   },
+   "act": [
+    "Abbasid Caliphate"
+   ],
+   "pins": [
+    {
+     "nama": "Baghdad",
+     "koordinat": [
+      44.36,
+      33.31
+     ],
+     "warna_rgb": null,
+     "jenis": "kota-penting-event",
+     "schematic": "Warna pin/wash Abbasid [BELUM ADA DI DATASET] ep2; koordinat kota-kecil-region.json",
+     "catatan": null
+    }
+   ],
+   "visual_utama": "peta+panel still",
+   "aksi": "Baghdad pop; shield Abbasiyah di atas nama negara; label lain apa adanya terkunci; region tanpa banner",
+   "panel": "still-panel",
+   "panel_kata_kunci": "Baghdad",
+   "panel_start_dtk": null,
+   "panel_kata_kunci_dtk": null,
+   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan": "Shot pembuka blok: still.jenis selingan + teks_selingan/jeda_napas_dtk di shot_plan (gate ep2+), belum diisi di draf data-shot ini.",
+   "shields": [
+    {
+     "nama": "Abbasid Caliphate",
+     "posisi": "di atas nama negara",
+     "warna_rgb": null,
+     "catatan": "[BELUM ADA DI DATASET] warna/shield ep2"
+    }
+   ]
+  },
+  {
+   "kode": "B4-02",
+   "vo_teks_terkunci": "The caliph's armies were small. His authority was religious: Muslims far beyond Iraq looked to Baghdad as the seat of their faith.",
+   "mode": "region",
+   "cam": {
+    "pusat_lonlat": [
+     44.36,
+     33.31
+    ],
+    "zoom_km": 2000,
+    "status_zoom": "TERKUNCI"
+   },
+   "act": [
+    "Abbasid Caliphate"
+   ],
+   "pins": [
+    {
+     "nama": "Baghdad",
+     "koordinat": [
+      44.36,
+      33.31
+     ],
+     "warna_rgb": null,
+     "jenis": "kota-penting-event",
+     "schematic": "Warna pin/wash Abbasid [BELUM ADA DI DATASET] ep2; koordinat kota-kecil-region.json",
+     "catatan": null
+    }
+   ],
+   "visual_utama": "still/keymap",
+   "aksi": "Still panel ulama/pasar membesar, peta region jadi keymap; tanpa gerak kamera; tanpa banner region",
+   "panel": "still-panel",
+   "panel_kata_kunci": "religious",
+   "panel_start_dtk": null,
+   "panel_kata_kunci_dtk": null,
+   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan": "alasan_peta_diam: peta keymap diam disengaja, still yang bergerak/membesar (taruhan agama)."
+  },
+  {
+   "kode": "B4-03",
+   "vo_teks_terkunci": "Hulagu demanded what he had demanded in the mountains: submission to the khan, and troops for his campaign.",
+   "mode": "tactical",
+   "cam": {
+    "pusat_lonlat": [
+     44.36,
+     33.31
+    ],
+    "zoom_km": 1000,
+    "status_zoom": "TERKUNCI"
+   },
+   "act": [
+    "Mongol Empire",
+    "Abbasid Caliphate"
+   ],
+   "pins": [
+    {
+     "nama": "Baghdad",
+     "koordinat": [
+      44.36,
+      33.31
+     ],
+     "warna_rgb": null,
+     "jenis": "kota-penting-event",
+     "schematic": "Warna pin/wash Abbasid [BELUM ADA DI DATASET] ep2; koordinat kota-kecil-region.json",
+     "catatan": null
+    },
+    {
+     "nama": "Hulagu's army",
+     "koordinat": null,
+     "warna_rgb": [
+      140,
+      32,
+      44
+     ],
+     "jenis": "pasukan",
+     "schematic": true,
+     "catatan": "Posisi pasukan [BELUM ADA DI DATASET]; warna Mongol dari palet ep1, perlu palet ep2"
+    }
+   ],
+   "visual_utama": "peta",
+   "aksi": "Cut bersih region->tactical, Baghdad jangkar titik layar sama [usulan uji editing taste]; panah tuntutan dari arah Hulagu digambar dulu; banner hanya tactical/war",
+   "panel": null,
+   "panel_kata_kunci": "submission",
+   "panel_start_dtk": null,
+   "panel_kata_kunci_dtk": null,
+   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan": null,
+   "inset_keymap": {
+    "posisi": "pojok kanan atas",
+    "isi": "region, penanda area tactical"
+   },
+   "route": {
+    "jenis": "tuntutan",
+    "schematic": true,
+    "titik": null,
+    "catatan": "Arah/titik asal Hulagu [BELUM VERIFIED]/[BELUM ADA DI DATASET]"
+   }
+  },
+  {
+   "kode": "B4-04",
+   "vo_teks_terkunci": "Al-Musta'sim refused. The accounts argue about why; the refusal stands.",
+   "mode": "tactical",
+   "cam": {
+    "pusat_lonlat": [
+     44.36,
+     33.31
+    ],
+    "zoom_km": 1000,
+    "status_zoom": "TERKUNCI"
+   },
+   "act": [
+    "Abbasid Caliphate"
+   ],
+   "pins": [
+    {
+     "nama": "Baghdad",
+     "koordinat": [
+      44.36,
+      33.31
+     ],
+     "warna_rgb": null,
+     "jenis": "kota-penting-event",
+     "schematic": "Warna pin/wash Abbasid [BELUM ADA DI DATASET] ep2; koordinat kota-kecil-region.json",
+     "catatan": null
+    }
+   ],
+   "visual_utama": "still panel",
+   "aksi": "Panel still khalifah dari belakang di atas tactical; hening singkat sesudah refused [usulan uji, bukan aturan]",
+   "panel": "still-panel",
+   "panel_kata_kunci": "refused",
+   "panel_start_dtk": null,
+   "panel_kata_kunci_dtk": null,
+   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan": null,
+   "inset_keymap": {
+    "posisi": "pojok kanan atas",
+    "isi": "region, penanda area tactical"
+   }
+  },
+  {
+   "kode": "B4-05",
+   "vo_teks_terkunci": "So in January 1258, Hulagu's army surrounded Baghdad, on both banks of the Tigris.",
+   "mode": "war",
+   "cam": {
+    "pusat_lonlat": [
+     44.36,
+     33.31
+    ],
+    "zoom_km": 350,
+    "status_zoom": "KANDIDAT BELUM TERKUNCI"
+   },
+   "act": [
+    "Mongol Empire",
+    "Abbasid Caliphate"
+   ],
+   "pins": [
+    {
+     "nama": "Baghdad",
+     "koordinat": [
+      44.36,
+      33.31
+     ],
+     "warna_rgb": null,
+     "jenis": "kota-penting-event",
+     "schematic": "Warna pin/wash Abbasid [BELUM ADA DI DATASET] ep2; koordinat kota-kecil-region.json",
+     "catatan": null
+    },
+    {
+     "nama": "Tigris R.",
+     "koordinat": null,
+     "warna_rgb": null,
+     "jenis": "sungai",
+     "schematic": true,
+     "catatan": "Geometri sungai dari data sungai engine, bukan titik pin; label 'Tigris R.' >=120km"
+    }
+   ],
+   "visual_utama": "peta",
+   "aksi": "Blok grid kecil formasi cincin sektor menutup bertahap dua tepi Tigris; banner war; pohon/gunung war; landscape selalu ada",
+   "panel": null,
+   "panel_kata_kunci": "surrounded",
+   "panel_start_dtk": null,
+   "panel_kata_kunci_dtk": null,
+   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan": null,
+   "inset_keymap": {
+    "posisi": "pojok kanan atas",
+    "isi": "region, penanda area war"
+   },
+   "war": {
+    "encirclement": {
+     "ring": "tertutup",
+     "alasan_celah": null,
+     "sektor_min": 3,
+     "catatan": "Blok >=3 sektor dua tepi Tigris; posisi blok schematic/[BELUM VERIFIED], celah sungai bila ada wajib alasan_celah tertulis"
+    },
+    "formasi": "blok grid kecil cincin sektor, bukan single blok",
+    "banner": true,
+    "landscape": "pohon+gunung war"
+   }
+  },
+  {
+   "kode": "B4-06",
+   "vo_teks_terkunci": "This was not a Mongol army alone. Georgian and Armenian contingents marched with Hulagu — Christian vassals helping besiege the caliph's city.",
+   "mode": "war",
+   "cam": {
+    "pusat_lonlat": [
+     44.36,
+     33.31
+    ],
+    "zoom_km": 350,
+    "status_zoom": "KANDIDAT BELUM TERKUNCI"
+   },
+   "act": [
+    "Mongol Empire",
+    "Armenian Kingdom of Cilicia"
+   ],
+   "pins": [
+    {
+     "nama": "Baghdad",
+     "koordinat": [
+      44.36,
+      33.31
+     ],
+     "warna_rgb": null,
+     "jenis": "kota-penting-event",
+     "schematic": "Warna pin/wash Abbasid [BELUM ADA DI DATASET] ep2; koordinat kota-kecil-region.json",
+     "catatan": null
+    },
+    {
+     "nama": "Georgian contingent",
+     "koordinat": null,
+     "warna_rgb": [
+      164,
+      40,
+      64
+     ],
+     "jenis": "pasukan",
+     "schematic": true,
+     "catatan": "Georgia tanpa polygon di snapshot 1250-1259 (label vasal); warna dari palet ep1 Kingdom of Georgia, posisi schematic"
+    },
+    {
+     "nama": "Armenian contingent",
+     "koordinat": null,
+     "warna_rgb": null,
+     "jenis": "pasukan",
+     "schematic": true,
+     "catatan": "Warna faksi Armenia [BELUM ADA DI DATASET]; polity dataset Armenian Kingdom of Cilicia, posisi schematic"
+    }
+   ],
+   "visual_utama": "peta",
+   "aksi": "Dua kontingen Georgia/Armenia dibedakan warna faksi+label; blok lain diam, action label/pop berpindah",
+   "panel": null,
+   "panel_kata_kunci": "Georgian",
+   "panel_start_dtk": null,
+   "panel_kata_kunci_dtk": null,
+   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan": null,
+   "inset_keymap": {
+    "posisi": "pojok kanan atas",
+    "isi": "region, penanda area war"
+   },
+   "war": {
+    "encirclement": {
+     "ring": "tertutup",
+     "alasan_celah": null,
+     "catatan": "Ring B4-05 dipertahankan; kontingen di dalam ring schematic"
+    },
+    "catatan_polity": "Georgia [BELUM ADA DI DATASET] sebagai polygon (di dalam Mongol Empire snapshot); jangan karang polygon/wash Georgia"
+   },
+   "alasan_peta_diam": "Blok lain diam disengaja agar label kontingen terbaca; action tetap label/pop"
+  },
+  {
+   "kode": "B4-07",
+   "vo_teks_terkunci": "Their kings had submitted years earlier, and submission had a price: soldiers, whenever the khan's family demanded them.",
+   "mode": "tactical",
+   "cam": {
+    "pusat_lonlat": [
+     44.36,
+     33.31
+    ],
+    "zoom_km": 1000,
+    "status_zoom": "TERKUNCI"
+   },
+   "act": [
+    "Mongol Empire",
+    "Armenian Kingdom of Cilicia"
+   ],
+   "pins": [
+    {
+     "nama": "Tbilisi",
+     "koordinat": [
+      44.79,
+      41.72
+     ],
+     "warna_rgb": [
+      164,
+      40,
+      64
+     ],
+     "jenis": "kota",
+     "schematic": false,
+     "catatan": "Koordinat ep1 data-shot blok04; label vasal, bukan wash Georgia"
+    },
+    {
+     "nama": "Ani",
+     "koordinat": [
+      43.57,
+      40.51
+     ],
+     "warna_rgb": null,
+     "jenis": "kota",
+     "schematic": true,
+     "catatan": "Titik Armenia schematic dari ep1 blok04; asal kontingen Armenia 1258 [BELUM VERIFIED]"
+    },
+    {
+     "nama": "Baghdad",
+     "koordinat": [
+      44.36,
+      33.31
+     ],
+     "warna_rgb": null,
+     "jenis": "kota-penting-event",
+     "schematic": "Warna pin/wash Abbasid [BELUM ADA DI DATASET] ep2; koordinat kota-kecil-region.json",
+     "catatan": null
+    }
+   ],
+   "visual_utama": "peta",
+   "aksi": "Cut bersih war->tactical; garis asal Georgia/Armenia -> Baghdad; tahun chip mundur dinyatakan (submitted years earlier)",
+   "panel": null,
+   "panel_kata_kunci": "submitted",
+   "panel_start_dtk": null,
+   "panel_kata_kunci_dtk": null,
+   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan": null,
+   "inset_keymap": {
+    "posisi": "pojok kanan atas",
+    "isi": "region, penanda area tactical"
+   },
+   "routes": [
+    {
+     "jenis": "asal-kontingen",
+     "schematic": true,
+     "dari": "Tbilisi",
+     "ke": "Baghdad"
+    },
+    {
+     "jenis": "asal-kontingen",
+     "schematic": true,
+     "dari": "Ani",
+     "ke": "Baghdad"
+    }
+   ]
+  },
+  {
+   "kode": "B4-08",
+   "vo_teks_terkunci": "Inside the walls were merchants, scholars, craftsmen, boatmen, and families who had never chosen this quarrel and could not leave it.",
+   "mode": "still",
+   "cam": {
+    "pusat_lonlat": [
+     44.36,
+     33.31
+    ],
+    "zoom_km": null,
+    "status_zoom": "-"
+   },
+   "act": [
+    "Abbasid Caliphate"
+   ],
+   "pins": [],
+   "visual_utama": "still 80-95%",
+   "aksi": "Still fullscreen/panel besar pedagang-ulama-keluarga non-grafis; peta keymap kecil; [NAPAS] sesudahnya",
+   "panel": "still-fullscreen-80-95",
+   "panel_kata_kunci": "merchants",
+   "panel_start_dtk": null,
+   "panel_kata_kunci_dtk": null,
+   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan": null
+  },
+  {
+   "kode": "B4-09",
+   "vo_teks_terkunci": "Before the siege, Mongol troops broke the canal dikes and flooded the caliph's field army in its camp. The siege itself then lasted less than two weeks.",
+   "mode": "micro",
+   "cam": {
+    "pusat_lonlat": [
+     44.36,
+     33.31
+    ],
+    "zoom_km": 60,
+    "status_zoom": "TERKUNCI (rekomendasi A, Skipper 2026-12-22 12:41)"
+   },
+   "act": [
+    "Mongol Empire",
+    "Abbasid Caliphate"
+   ],
+   "pins": [
+    {
+     "nama": "Baghdad",
+     "koordinat": [
+      44.36,
+      33.31
+     ],
+     "warna_rgb": null,
+     "jenis": "kota-penting-event",
+     "schematic": "Warna pin/wash Abbasid [BELUM ADA DI DATASET] ep2; koordinat kota-kecil-region.json",
+     "catatan": null
+    },
+    {
+     "nama": "canal dikes / field army camp",
+     "koordinat": null,
+     "warna_rgb": null,
+     "jenis": "event",
+     "schematic": true,
+     "catatan": "Lokasi tanggul/kamp [BELUM ADA DI DATASET]/[BELUM VERIFIED]; jangan klaim persis"
+    }
+   ],
+   "visual_utama": "peta",
+   "aksi": "Cut bersih war->micro 60; blok grid bergerak kaku sepanjang panah; morph grid->organik hanya saat kontak banjir/kamp; air satu pop; schematic/[BELUM VERIFIED]",
+   "panel": null,
+   "panel_kata_kunci": "flooded",
+   "panel_start_dtk": null,
+   "panel_kata_kunci_dtk": null,
+   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan": null,
+   "zoom_micro": 60,
+   "inset_keymap": {
+    "posisi": "pojok kanan atas",
+    "isi": "war, penanda area micro"
+   },
+   "war": {
+    "formasi": "grid -> organik saat kontak",
+    "transisi": "cut bersih",
+    "schematic": true
+   },
+   "aksi_cerita": null,
+   "catatan_aksi_cerita": "Banjir kamp bukan enum aksi_cerita war; kontak_selesai_dtk diisi saat klip uji"
+  },
+  {
+   "kode": "B4-10",
+   "vo_teks_terkunci": "On 10 February 1258, Baghdad surrendered. The caliph came out and gave up his city.",
+   "mode": "micro->war",
+   "cam": {
+    "pusat_lonlat": [
+     44.36,
+     33.31
+    ],
+    "zoom_km": 60,
+    "status_zoom": "micro 60 TERKUNCI; war 350 KANDIDAT BELUM TERKUNCI"
+   },
+   "act": [
+    "Mongol Empire",
+    "Abbasid Caliphate"
+   ],
+   "pins": [
+    {
+     "nama": "Baghdad",
+     "koordinat": [
+      44.36,
+      33.31
+     ],
+     "warna_rgb": null,
+     "jenis": "kota-penting-event",
+     "schematic": "Warna pin/wash Abbasid [BELUM ADA DI DATASET] ep2; koordinat kota-kecil-region.json",
+     "catatan": null
+    }
+   ],
+   "visual_utama": "peta",
+   "aksi": "Hold hasil micro: cincin diam, banner khalifah turun, event kota satu label merah+tahun (Baghdad 1258); cut bersih kembali war",
+   "panel": null,
+   "panel_kata_kunci": "surrendered",
+   "panel_start_dtk": null,
+   "panel_kata_kunci_dtk": null,
+   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan": null,
+   "zoom_micro": 60,
+   "inset_keymap": {
+    "posisi": "pojok kanan atas",
+    "isi": "war saat micro; region saat war"
+   },
+   "war": {
+    "encirclement": {
+     "ring": "tertutup",
+     "alasan_celah": null
+    },
+    "hold_hasil": true,
+    "label_event_kota": "satu label merah + tahun kecil, tidak double"
+   },
+   "aksi_cerita": "perjanjian-menyerah"
+  },
+  {
+   "kode": "B4-11",
+   "vo_teks_terkunci": "Surrender did not save Baghdad either. The city was handed over to looting for about a week.",
+   "mode": "war",
+   "cam": {
+    "pusat_lonlat": [
+     44.36,
+     33.31
+    ],
+    "zoom_km": 350,
+    "status_zoom": "KANDIDAT BELUM TERKUNCI"
+   },
+   "act": [
+    "Mongol Empire"
+   ],
+   "pins": [
+    {
+     "nama": "Baghdad",
+     "koordinat": [
+      44.36,
+      33.31
+     ],
+     "warna_rgb": null,
+     "jenis": "kota-penting-event",
+     "schematic": "Warna pin/wash Abbasid [BELUM ADA DI DATASET] ep2; koordinat kota-kecil-region.json",
+     "catatan": null
+    }
+   ],
+   "visual_utama": "still panel di atas war",
+   "aksi": "Still akibat non-grafis panel; war diam; tanpa darah",
+   "panel": "still-panel",
+   "panel_kata_kunci": "looting",
+   "panel_start_dtk": null,
+   "panel_kata_kunci_dtk": null,
+   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan": null,
+   "inset_keymap": {
+    "posisi": "pojok kanan atas",
+    "isi": "region, penanda area war"
+   },
+   "alasan_peta_diam": "War diam disengaja >6 dtk bila perlu: akibat ditanggung still, peta tidak berpura-pura bergerak",
+   "aksi_cerita": "kota-jatuh"
+  },
+  {
+   "kode": "B4-12",
+   "vo_teks_terkunci": "How many died? Hulagu himself later claimed 200,000. A near-contemporary chronicle says it was said to be over 800,000.",
+   "mode": "region",
+   "cam": {
+    "pusat_lonlat": [
+     44.36,
+     33.31
+    ],
+    "zoom_km": 2000,
+    "status_zoom": "TERKUNCI"
+   },
+   "act": [
+    "Abbasid Caliphate"
+   ],
+   "pins": [
+    {
+     "nama": "Baghdad",
+     "koordinat": [
+      44.36,
+      33.31
+     ],
+     "warna_rgb": null,
+     "jenis": "kota-penting-event",
+     "schematic": "Warna pin/wash Abbasid [BELUM ADA DI DATASET] ep2; koordinat kota-kecil-region.json",
+     "catatan": null
+    }
+   ],
+   "visual_utama": "still/keymap angka",
+   "aksi": "Dua angka tampil bergantian muted tanpa pop; atribusi di layar sesuai VO; hedge terlihat",
+   "panel": "grafik-angka",
+   "panel_kata_kunci": "200,000",
+   "panel_start_dtk": null,
+   "panel_kata_kunci_dtk": null,
+   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan": null,
+   "angka_korban": {
+    "tampil": "muted, bergantian, tanpa pop",
+    "klaim": [
+     {
+      "angka": "200,000",
+      "atribusi_layar": "Hulagu himself later claimed"
+     },
+     {
+      "angka": "over 800,000",
+      "atribusi_layar": "a near-contemporary chronicle says it was said to be"
+     }
+    ],
+    "hedge": "Kedua angka klaim ber-atribusi, bukan fakta pasti; B4-13 menyatakan tak tercek"
+   }
+  },
+  {
+   "kode": "B4-13",
+   "vo_teks_terkunci": "Both numbers come from interested or distant pens, and neither can be checked. What is certain is that the killing was vast, and the city was emptied.",
+   "mode": "region",
+   "cam": {
+    "pusat_lonlat": [
+     44.36,
+     33.31
+    ],
+    "zoom_km": 2000,
+    "status_zoom": "TERKUNCI"
+   },
+   "act": [
+    "Abbasid Caliphate"
+   ],
+   "pins": [
+    {
+     "nama": "Baghdad",
+     "koordinat": [
+      44.36,
+      33.31
+     ],
+     "warna_rgb": null,
+     "jenis": "kota-penting-event",
+     "schematic": "Warna pin/wash Abbasid [BELUM ADA DI DATASET] ep2; koordinat kota-kecil-region.json",
+     "catatan": null
+    }
+   ],
+   "visual_utama": "peta",
+   "aksi": "Wash Baghdad memudar, label tetap; kamera diam beralasan",
+   "panel": null,
+   "panel_kata_kunci": "emptied",
+   "panel_start_dtk": null,
+   "panel_kata_kunci_dtk": null,
+   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan": "Recolor/wash sesudah Feb 1258 = mask koreksi manual; snapshot 1250-1259 masih memuat Abbasid, jangan ganti snapshot",
+   "alasan_peta_diam": "Kamera diam disengaja: wash memudar adalah action-nya (kota kosong)"
+  },
+  {
+   "kode": "B4-14",
+   "vo_teks_terkunci": "On 20 February, the caliph al-Musta'sim was executed. How he died, the accounts do not agree.",
+   "mode": "still",
+   "cam": {
+    "pusat_lonlat": [
+     44.36,
+     33.31
+    ],
+    "zoom_km": null,
+    "status_zoom": "-"
+   },
+   "act": [
+    "Abbasid Caliphate"
+   ],
+   "pins": [],
+   "visual_utama": "still panel",
+   "aksi": "Still panel jauh/siluet; tanpa detail cara mati (akun tak sepakat); tokoh bernama dari belakang/jauh/siluet",
+   "panel": "still-panel",
+   "panel_kata_kunci": "executed",
+   "panel_start_dtk": null,
+   "panel_kata_kunci_dtk": null,
+   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan": null,
+   "aksi_cerita": "pemimpin-tewas-tertangkap",
+   "larangan": "Tanpa detail cara mati, tanpa darah/grafis"
+  },
+  {
+   "kode": "B4-15",
+   "vo_teks_terkunci": "Later stories filled in the details. A caliph was dead, and no successor stood in Baghdad.",
+   "mode": "region",
+   "cam": {
+    "pusat_lonlat": [
+     44.36,
+     33.31
+    ],
+    "zoom_km": 2000,
+    "status_zoom": "TERKUNCI"
+   },
+   "act": [],
+   "pins": [
+    {
+     "nama": "Baghdad",
+     "koordinat": [
+      44.36,
+      33.31
+     ],
+     "warna_rgb": null,
+     "jenis": "kota-penting-event",
+     "schematic": "Warna pin/wash Abbasid [BELUM ADA DI DATASET] ep2; koordinat kota-kecil-region.json",
+     "catatan": null
+    }
+   ],
+   "visual_utama": "peta",
+   "aksi": "Shield Abbasiyah hilang dari Baghdad; kota lain tetap",
+   "panel": null,
+   "panel_kata_kunci": "successor",
+   "panel_start_dtk": null,
+   "panel_kata_kunci_dtk": null,
+   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan": "Abbasid Caliphate berakhir Feb 1258; label anakronis Ilkhanate/Yuan/Golden Horde dilarang untuk 1258",
+   "shields": []
+  },
+  {
+   "kode": "B4-17",
+   "vo_teks_terkunci": "And in the emptied streets, the survivors began counting what was left: houses, children, tools, books — and neighbours who would never answer again.",
+   "mode": "still",
+   "cam": {
+    "pusat_lonlat": [
+     44.36,
+     33.31
+    ],
+    "zoom_km": null,
+    "status_zoom": "-"
+   },
+   "act": [],
+   "pins": [],
+   "visual_utama": "still 80-95%",
+   "aksi": "Still fullscreen jalan kosong non-grafis; BGM mundur",
+   "panel": "still-fullscreen-80-95",
+   "panel_kata_kunci": "survivors",
+   "panel_start_dtk": null,
+   "panel_kata_kunci_dtk": null,
+   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan": null
+  },
+  {
+   "kode": "JN4",
+   "vo_teks_terkunci": "[JEDA NAPAS] In 1258, Baghdad surrendered, was looted, and its caliph was executed.",
+   "mode": "selingan",
+   "cam": {
+    "pusat_lonlat": [
+     44.36,
+     33.31
+    ],
+    "zoom_km": null,
+    "status_zoom": "-"
+   },
+   "act": [],
+   "pins": [],
+   "visual_utama": "still/judul babak",
+   "aksi": "Ringkasan VO diucapkan -> hening judul babak; tanpa quote",
+   "panel": "selingan",
+   "panel_kata_kunci": null,
+   "panel_start_dtk": null,
+   "panel_kata_kunci_dtk": null,
+   "catatan_timing": null,
+   "catatan": null,
+   "quote": null,
+   "judul_babak": "BABAK II — 1258–1259 · THE BILL ARRIVES (judul babak berjalan; vonis tampilan Skipper)",
+   "alasan_tanpa_quote": "Quote batas JN4 belum terverifikasi; Sa'di JANGAN TAMPILKAN sampai terjemahan/edisi terverifikasi dibuka (naskah terkunci v1.0). Hanya quote Juwayni yang terverifikasi, dan itu di JN3, bukan batas ini.",
+   "jeda_napas_dtk": null,
+   "catatan_jeda": "Durasi hening usulan +/-3-5 dtk menunggu vonis Skipper (skill atlas-chronicle-engine)"
+  }
+ ],
+ "belum_bisa_diisi_dari_dataset": [
+  "Warna wash/pin/shield Abbasid Caliphate + Armenian Kingdom of Cilicia ep2 [BELUM ADA DI DATASET] (palet ep2 belum dibuat; palet ep1 hanya Mongol/Georgia)",
+  "Polygon/wash Georgia: tidak ada di snapshot 1250-1259 (Tbilisi di dalam Mongol Empire) — hanya label vasal/pin",
+  "Posisi pasukan Hulagu, posisi blok ring, lokasi tanggul/kamp B4-09, asal persis kontingen: schematic/[BELUM VERIFIED], titik belum ada",
+  "panel_start_dtk/panel_kata_kunci_dtk/kontak_selesai_dtk: VO belum diproduksi",
+  "snapshot_year config blok04 masih null (template); mask koreksi recolor Baghdad Feb 1258 belum dibuat",
+  "teks_selingan pembuka blok + jeda_napas_dtk final: menunggu shot_plan/VO + vonis Skipper",
+  "Banner/pohon di micro: interpretasi terbuka, belum diizinkan (skill map-timeline)"
+ ]
+}

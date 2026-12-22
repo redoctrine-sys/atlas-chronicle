@@ -1,7 +1,20 @@
-# data-shot episode 2 — kosong (scaffold)
+# data-shot episode 2
 
-Sengaja kosong 2026-12-21. Nanti `blok01.json` … `blok24.json` di sini
-(satu per blok, sejajar shot plan). Field panel_* (`panel_kata_kunci`,
-`panel_start_dtk`, `panel_kata_kunci_dtk`) sumber tunggalnya data-shot —
-lihat skill `atlas-chronicle-engine` §"Field gate episode 2+".
-Data Baghdad belum terkunci; jangan isi sebelum naskah/shot plan dikunci.
+Status 2026-12-22: `blok04.json` masuk repo sesudah vonis Skipper
+"Shot plan oke" 13:04 WIB (17 shot: B4-01…B4-15, B4-17, JN4;
+B4-16 memang tidak ada di naskah terkunci). Blok lain
+(`blok01.json`…`blok03.json`, `blok05.json`…`blok24.json`) belum
+ada — satu file per blok, sejajar shot plan, diisi hanya sesudah
+shot plan blok itu divonis.
+
+Field panel_* (`panel_kata_kunci`, `panel_start_dtk`,
+`panel_kata_kunci_dtk`) sumber tunggalnya data-shot — lihat skill
+`atlas-chronicle-engine` §"Field gate episode 2+".
+
+`blok04.json` belum siap render: scaffold/dataset belum lengkap
+(warna Abbasid/Armenia belum ada, Georgia tanpa polygon, posisi
+schematic BELUM VERIFIED, timing panel null karena VO belum
+diproduksi, still belum ada). Zoom region 2000 / tactical 1000 /
+micro 60 terkunci; war 350 kandidat belum terkunci. JN4 tanpa
+quote (`alasan_tanpa_quote` tercatat; Sa'di belum terverifikasi,
+jangan tampilkan). Kata VO terkunci v1.0 tidak diubah.
