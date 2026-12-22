@@ -105,7 +105,8 @@ def config_blok(n, style_extra=None):
                       sea_region_terkunci=dict(
                           on=True, model='sea-wash-masking-selection-land-mask-base',
                           warna_sea_region=[172, 199, 217], opacity_wash=0.75,
-                          level=['region', 'tactical'], level_world=['world'], warna_sea_world=[201, 185, 157]),
+                          level=['region', 'tactical'], level_world=['world'], warna_sea_world=[201, 185, 157],
+                          world_border_oval='tidak-ada-laut-menyatu-satu-sampai-tepi-frame'),
                       castle_micro_terkunci=dict(
                           on=True, model='denah-datar-tampak-atas-footprint-dinding-menara-persegi-gerbang-blok-atap-jalan', zoom_micro_km=10),
                       lima_level_terkunci=dict(
@@ -515,6 +516,18 @@ def main():
         [shot_pembuka(sea_region_style='sea-region-warna-sungai-war',
                       sea_tactical_style='krem-terang-lama')], [pembuka()])
     cek('deklarasi sea_region_style/sea_tactical_style lama = ERROR sea_region',
+        rc == 2 and 'sea_region' in gates(t), 'rc=%s %s' % (rc, gates(t)))
+    rc, t, out = run_preflight(
+        [shot_pembuka(world_border_oval='oval-globe-robinson')], [pembuka()])
+    cek('deklarasi border oval world = ERROR sea_region (Skipper 06:02)',
+        rc == 2 and 'sea_region' in gates(t), 'rc=%s %s' % (rc, gates(t)))
+    rc, t, out = run_preflight([shot_pembuka()], [pembuka()],
+        style_extra=dict(sea_region_terkunci=dict(
+            on=True, model='sea-wash-masking-selection-land-mask-base',
+            warna_sea_region=[172, 199, 217], opacity_wash=0.75,
+            level=['region', 'tactical'], level_world=['world'],
+            warna_sea_world=[201, 185, 157])))
+    cek('config sea tanpa world_border_oval = ERROR sea_region',
         rc == 2 and 'sea_region' in gates(t), 'rc=%s %s' % (rc, gates(t)))
     rc, t, out = run_preflight([shot_pembuka()], [pembuka()],
         style_extra=dict(castle_micro_terkunci=dict(

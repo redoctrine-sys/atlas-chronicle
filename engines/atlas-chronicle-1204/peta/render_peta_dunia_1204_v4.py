@@ -711,7 +711,13 @@ def m2_overlay_2x(ev):
 
 
 # ---------------- render ----------------
-def render(base1, mode, labels=True, borders=False, m1=False, m2=False, borderless=False):
+def render(base1, mode, labels=True, borders=False, m1=False, m2=False, borderless=False,
+           tanpa_border_oval=False):
+    # tanpa_border_oval (Skipper 2026-12-23 06:02, ep2+): border oval
+    # globe Robinson dihilangkan — meridian tepi lon +-180 tidak
+    # digambar, dan sea wash pemanggil wajib selection ~land seluruh
+    # frame (bukan OCEAN_ONLY yang terpotong GLOBE_MASK) supaya warna
+    # laut menyatu satu sampai tepi frame, tanpa dua nada.
     ev = (mode == "event")
     img = Image.fromarray(np.clip(base1, 0, 255).astype(np.uint8), "RGB") \
                .resize((CW, CH), Image.BICUBIC).convert("RGBA")
@@ -723,6 +729,8 @@ def render(base1, mode, labels=True, borders=False, m1=False, m2=False, borderle
     for layer, al in ((gs, 90), (gl, 40)):
         dd = ImageDraw.Draw(layer)
         for lon in range(-180, 181, 30):
+            if tanpa_border_oval and abs(lon) == 180:
+                continue  # meridian tepi = garis border oval globe
             ll = np.linspace(-90, 90, 181)
             dd.line(TT(proj(np.full_like(ll, lon), ll)), fill=GRAT_COL + (al,), width=UW)
         for lat in (-60, -30, 0, 30, 60):
@@ -733,7 +741,10 @@ def render(base1, mode, labels=True, borders=False, m1=False, m2=False, borderle
             dashed(dd, proj(lo, np.full_like(lo, lat)), GRAT_COL + (al,),
                    width=UW, dash=10 * U, gap=6 * U)
     if not borderless:
-        gs.putalpha(ImageChops.multiply(gs.getchannel("A"), OCEAN_ONLY))
+        # tanpa border oval: graticule laut tidak terpotong GLOBE_MASK
+        _sea_mask = (ImageChops.invert(LAND_MASK) if tanpa_border_oval
+                     else OCEAN_ONLY)
+        gs.putalpha(ImageChops.multiply(gs.getchannel("A"), _sea_mask))
         gl.putalpha(ImageChops.multiply(gl.getchannel("A"), LAND_MASK))
         img = Image.alpha_composite(img, Image.alpha_composite(gs, gl))
     if not borderless:

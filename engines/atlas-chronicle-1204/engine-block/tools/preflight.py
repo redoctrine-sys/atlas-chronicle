@@ -384,9 +384,11 @@ def run_block(assets, n, deny, over, plan):
                 and _sr.get('opacity_wash') == 0.75
                 and _sr.get('level') == ['region', 'tactical']
                 and list(_sr.get('warna_sea_world') or []) == [201, 185, 157]
-                and _sr.get('level_world') == ['world']):
+                and _sr.get('level_world') == ['world']
+                and _sr.get('world_border_oval')
+                    == 'tidak-ada-laut-menyatu-satu-sampai-tepi-frame'):
             add('blok%02d' % n, 'sea_region', 'error',
-                'style.sea_region_terkunci %r: wajib sea-wash-masking-selection-land-mask-base warna_sea_region [172, 199, 217] opacity_wash 0.75 level [region, tactical] + world grading micro warna_sea_world [201,185,157] level_world [world] tidak kebiruan (TERKUNCI Skipper 2026-12-23 00:01 world laut grading micro + 23:50 wash bukan solid; model fill paksa/solid penuh lama, sungai-war 23:24, krem lama ditolak)' % (_sr,))
+                'style.sea_region_terkunci %r: wajib sea-wash-masking-selection-land-mask-base warna_sea_region [172, 199, 217] opacity_wash 0.75 level [region, tactical] + world grading micro warna_sea_world [201,185,157] level_world [world] tidak kebiruan + world_border_oval tidak-ada-laut-menyatu-satu-sampai-tepi-frame (TERKUNCI Skipper 2026-12-23 00:01 world laut grading micro + 06:02 border oval world dihilangkan warna laut menyatu satu sampai tepi frame selection ~land seluruh frame bukan OCEAN_ONLY globe + 23:50 wash bukan solid; model fill paksa/solid penuh lama, sungai-war 23:24, krem lama, border oval world ditolak)' % (_sr,))
         # castle micro denah datar, zoom tetap 10 (Skipper 23:33)
         _cm = cfg.get('style', {}).get('castle_micro_terkunci') or {}
         if not (_cm.get('on') is True
@@ -529,6 +531,12 @@ def run_block(assets, n, deny, over, plan):
                 if _dek_sr and _dek_sr != 'sea-wash-masking-selection-land-mask-base':
                     add(k, 'sea_region', 'error',
                         '%s %r: wajib sea-wash-masking-selection-land-mask-base (TERKUNCI Skipper 2026-12-22 23:56 masking selection land mask base; model fill paksa lama ditolak)' % (_fld_sr, _dek_sr))
+            for _fld_ov in ('world_border_oval', 'border_oval',
+                            'globe_border'):
+                _dek_ov = s.get(_fld_ov) or (r_ or {}).get(_fld_ov)
+                if _dek_ov and _dek_ov != 'tidak-ada-laut-menyatu-satu-sampai-tepi-frame':
+                    add(k, 'sea_region', 'error',
+                        '%s %r: world TANPA border oval, warna laut menyatu satu sampai tepi frame (TERKUNCI Skipper 2026-12-23 06:02; border oval globe Robinson ditolak)' % (_fld_ov, _dek_ov))
             if (s.get('level') == 'world' or s.get('world')) and (s.get('legend') or (r_ or {}).get('legend')):
                 add(k, 'world_parchment', 'error',
                     'legend di world: world TANPA legend TERKUNCI Skipper 2026-12-22 21:33 (legend level lain tetap)')

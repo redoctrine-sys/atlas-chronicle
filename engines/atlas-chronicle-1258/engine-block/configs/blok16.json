@@ -359,7 +359,9 @@
     157
    ],
    "acuan_world": "laut world TIDAK kebiruan, berwarna+grading micro: inti sungai micro terukur (212,195,163), pigmen wash (201,185,157) opacity 0,75 di atas paper; inset WORLD ikut parent world (Skipper 2026-12-23 00:01, konsul Opus)",
-   "inset_parent_asli": true
+   "inset_parent_asli": true,
+   "world_border_oval": "tidak-ada-laut-menyatu-satu-sampai-tepi-frame",
+   "acuan_world_border_oval": "Skipper 2026-12-23 06:02 border oval world dihilangkan, warna laut menyatu satu sampai tepi frame; selection sea wash world ~land seluruh frame bukan OCEAN_ONLY terpotong globe, renderer render(tanpa_border_oval=True) meridian tepi lon +-180 tidak digambar"
   },
   "castle_micro_terkunci": {
    "on": true,

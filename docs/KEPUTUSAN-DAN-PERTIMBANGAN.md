@@ -1575,3 +1575,24 @@ config episode 2 (`polity_override_file: data/polity-override.json`).
 Acuan: `~/workspace/proactivity/region2000-mosul-fix-20261223.png` +
 `~/workspace/proactivity/crop-mosul-sebelum-sesudah-20261223.png`.
 Commit atas perintah Skipper; push menunggu perintah eksplisitnya.
+
+## Vonis world tanpa border oval — 2026-12-23 06:13 WIB
+
+Skipper memvonis "Oke" atas frame
+`~/workspace/your_files/world-tanpa-border-oval-20261223.png`
+sesudah perintahnya 06:02 WIB: "Peta dunia ada border oval.
+Hilangkan border ovalnya dan jadikan bkrder dian sisa warnanya
+menajdi satu". Border oval (tepi globe Robinson) dihilangkan dan
+warna laut menyatu satu sampai tepi frame: selection sea wash
+world `~land` seluruh frame dari land mask asli renderer
+(`mapstyle/sea_region.py`), meridian tepi lon ±180 tidak
+digambar (`render(..., tanpa_border_oval=True)`), bukan masking/
+fill paksa di atas PNG jadi. Kunci lama utuh: B parchment olive,
+laut tan-abu grading micro tidak kebiruan, tanpa legend/inset.
+Config 24 blok + episode yaml
+`sea_region_terkunci.world_border_oval =
+"tidak-ada-laut-menyatu-satu-sampai-tepi-frame"`; gate
+`sea_region` menolak deklarasi border oval ep2+. Inset WORLD di
+region tidak membawa border oval (equirect), tidak diubah.
+Label/wash world masih data ep1 1204; produksi ep2 redraw 1258.
+Commit atas vonis ini; push menunggu perintah eksplisit Skipper.

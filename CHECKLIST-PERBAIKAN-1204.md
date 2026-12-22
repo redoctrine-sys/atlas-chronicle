@@ -222,3 +222,9 @@ Perbaikan Sonnet saja, jangan Opus. Tes contact sheet sebelum render video.
 - [x] Label MOSUL (pengganti ZENGID salah entitas 1257, shield polos) divonis oke; warna wash lama dipertahankan sesuai vonis, bukan kunci warna baru terpisah.
 - [x] Override Mosul disambungkan ke 24 config episode 2 (`polity_override_file: data/polity-override.json`); acuan region2000-mosul-fix-20261223.png + crop-mosul-sebelum-sesudah-20261223.png.
 - [ ] Push commit vonis ini menunggu perintah eksplisit Skipper.
+
+## Vonis world tanpa border oval 2026-12-23 06:13 WIB (Skipper: "Oke")
+- [x] Border oval globe world dihilangkan, warna laut menyatu satu sampai tepi frame (selection sea wash `~land` seluruh frame dari land mask asli, meridian tepi tidak digambar; bukan masking PNG jadi); acuan world-tanpa-border-oval-20261223.png.
+- [x] Propagasi: sea_region.py + renderer world + config 24 blok + episode yaml + gate sea_region menolak border oval ep2+ + skill map-timeline/ATURAN-AKTIF.
+- [ ] Push commit vonis ini menunggu perintah eksplisit Skipper.
+- [ ] Label/wash world masih data ep1 1204; produksi ep2 redraw dari data 1258.

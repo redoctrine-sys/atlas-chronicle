@@ -48,12 +48,23 @@ SEA_WORLD_MICRO = dict(
     target_hasil=(212, 195, 163))  # inti sungai micro terukur
 LEVEL_SEA_WORLD_MICRO = ['world']
 INSET_IKUT_KEBIRUAN = True  # inset region/tactical; inset world ikut world
+# World TANPA border oval (Skipper 2026-12-23 06:02): garis tepi oval
+# globe Robinson dihilangkan dan warna laut menyatu satu sampai tepi
+# frame. Selection sea wash world = ~land SELURUH frame, BUKAN
+# OCEAN_ONLY renderer yang terpotong GLOBE_MASK (itu yang membuat
+# dua nada: laut di dalam oval vs kertas terang di luarnya).
+# Renderer dipanggil render(..., tanpa_border_oval=True) supaya
+# meridian tepi lon +-180 tidak digambar. Inset WORLD equirect
+# memang tidak beroval; aturan sama bila inset digambar Robinson.
+WORLD_BORDER_OVAL = 'tidak-ada-laut-menyatu-satu-sampai-tepi-frame'
+WORLD_SEA_SELECTION = '~land-seluruh-frame-bukan-ocean-only-globe'
 
 __all__ = ['MODEL', 'MODEL_LAMA_FILL_PAKSA', 'OPACITY_WASH_SEA',
            'WARNA_SEA_KEBIRUAN', 'WARNA_SEA_REGION',
            'WARNA_SEA_TACTICAL', 'LEVEL_SEA_KEBIRUAN',
            'INSET_IKUT_KEBIRUAN', 'SEA_WASH_EP2', 'SEA_WORLD_MICRO',
-           'LEVEL_SEA_WORLD_MICRO',
+           'LEVEL_SEA_WORLD_MICRO', 'WORLD_BORDER_OVAL',
+           'WORLD_SEA_SELECTION',
            'sea_wash_cfg', 'sea_wash_layer']
 
 
@@ -64,6 +75,8 @@ def sea_wash_cfg(cfg, level=None):
         return None
     if level == 'world':
         out = dict(SEA_WORLD_MICRO)
+        out['world_border_oval'] = WORLD_BORDER_OVAL
+        out['selection'] = WORLD_SEA_SELECTION
         if isinstance(cfg, dict) and cfg.get('opacity_wash') is not None:
             out['opacity'] = float(cfg['opacity_wash'])
         return out
