@@ -5,7 +5,7 @@ Vonis Skipper 2026-12-22 21:17 WIB: "a ini bagus" atas contact sheet
 subtitle A/B/C. A = band parchment semi-opaque, garis ganda sepia,
 teks tinta Alegreya 40 px semula, rata tengah di bawah-tengah.
 B klasik krem outline dan C tinta halo tidak dipilih. Timeline
-scroll dihapus 21:19, dasar plakat y=1032. Skipper 21:34 minta
+scroll dihapus 21:19, dasar plakat y=1029 (dinaikkan 3 px 22:02). Skipper 21:34 minta
 font+box dikecilkan sekitar 30%, 21:35 "Font buat 24", lalu
 "24 px": font TERKUNCI 24 px/1080p, box proporsional (acuan cue
 2 baris 396x71 px), lalu 21:42 box dilebarkan kanan-kiri dan
@@ -24,7 +24,7 @@ CREAM_BOTTOM = (232, 214, 178)
 FONT_PX_1080P = 24
 MAKS_BARIS = 2
 MAKS_KARAKTER = 42
-DASAR_Y_1080P = 1032  # tanpa timeline (dihapus 21:19)
+DASAR_Y_1080P = 1029  # tanpa timeline; dinaikkan 3 px dari 1032 (Skipper 22:02)
 LEBAR_BOX_FAKTOR = 1.30  # A total +30%, vonis Skipper 21:43
 
 
@@ -36,7 +36,7 @@ def draw_subtitle_plakat(frame, lines, font_path, scroll_top=None):
     1,30 simetris kanan-kiri (A terkunci); tinggi/font tidak berubah.
     ``scroll_top`` dipertahankan untuk kompatibilitas pemanggil lama:
     bila diisi, dasar plakat = scroll_top - 14px skala; bila kosong
-    dasar y=1032/1080p terkunci.
+    dasar y=1029/1080p terkunci.
     """
     lines = [str(x) for x in lines]
     if not 1 <= len(lines) <= MAKS_BARIS:

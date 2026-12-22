@@ -147,7 +147,7 @@
    "on": true,
    "model": "A-plakat-perkamen-di-atas-timeline-scroll",
    "scope": "episode-2-plus-semua-level-map-dan-still; episode-1-apa-adanya-tidak-dirender-ulang",
-   "posisi": "bawah-tengah, dasar plakat y=1032/1080p, tanpa timeline bar (dihapus Skipper 21:19)",
+   "posisi": "bawah-tengah, dasar plakat y=1029/1080p, tanpa timeline bar (dihapus Skipper 21:19; dinaikkan 3px dari y=1032 atas perintah Skipper 22:02)",
    "font": "Alegreya",
    "font_px_1080p": 24,
    "lebar_box_faktor": 1.3,
@@ -156,10 +156,11 @@
    "teks": "tinta sepia gelap (58,40,24), rata tengah",
    "plakat": "parchment semi-opaque gradasi (250,242,222)->(232,214,178) alpha238, garis ganda sepia (116,84,50), radius8px, garis dalam inset4px alpha140 radius6px, padding dasar26x9px, line_gap5px, bayangan lembut; box acuan cue 2 baris 515x71px/1080p (font+box dikecilkan dari 40px/662x120 atas perintah 21:34 sekitar 30%, font 24 21:35, lalu box A total lebar +30% dari 396px dipilih 21:43; B tiap sisi +30%/634px tidak dipilih)",
    "lebar": "A total lebar +30%: (cue terpanjang + padding dasar) x1.30 simetris kanan-kiri, font24 dan tinggi71 tetap; bukan lebar tetap 515 untuk semua cue",
-   "renderer": "mapstyle/subtitle_plakat.py draw_subtitle_plakat() font24 lebar_box_faktor1.30 dasar y=1032; integrasi frame final belum selesai",
+   "renderer": "mapstyle/subtitle_plakat.py draw_subtitle_plakat() font24 lebar_box_faktor1.30 dasar y=1029; integrasi frame final belum selesai",
    "deklarasi_data_shot": "subtitle_style=A-plakat-perkamen-di-atas-timeline-scroll bila dideklarasikan; gate subtitle_plakat ERROR ep2+",
    "acuan_visual": "~/workspace/your_files/world-b-subtitle-box-lebar-a-total30-20261222.png",
-   "vonis": "Skipper 2026-12-22 21:17 WIB 'a ini bagus' atas contact sheet subtitle (A plakat perkamen, B klasik krem outline, C tinta halo); B/C tidak dipilih. Border sobekan plat buku + timeline scroll pada frame acuan belum dikunci oleh vonis ini; Skipper 2026-12-22 21:34 'font subtitle dan ukuran box subtitlenya kecilkan sekitar 30%', 21:35 'Font buat 24', lalu '24 px' — font 24px + box proporsional TERKUNCI ep2+ semua level map+still menggantikan 40px; 21:42 'Box subtitle besarkan kanan kiri masing masing 30%', dosis A total+30% 515px vs B tiap sisi+30% 634px ditampilkan, 21:43 Skipper 'A'"
+   "vonis": "Skipper 2026-12-22 21:17 WIB 'a ini bagus' atas contact sheet subtitle (A plakat perkamen, B klasik krem outline, C tinta halo); B/C tidak dipilih. Border sobekan plat buku + timeline scroll pada frame acuan belum dikunci oleh vonis ini; Skipper 2026-12-22 21:34 'font subtitle dan ukuran box subtitlenya kecilkan sekitar 30%', 21:35 'Font buat 24', lalu '24 px' — font 24px + box proporsional TERKUNCI ep2+ semua level map+still menggantikan 40px; 21:42 'Box subtitle besarkan kanan kiri masing masing 30%', dosis A total+30% 515px vs B tiap sisi+30% 634px ditampilkan, 21:43 Skipper 'A'; 22:02 Skipper 'Posisi box subtitle naikan sedikit kira kira 3 px' — dasar plakat y=1032 -> y=1029/1080p, font/box tidak berubah",
+   "dasar_y_1080p": 1029
   },
   "frame_furniture_terkunci": {
    "on": true,
@@ -171,19 +172,19 @@
     "tinggi_px_1080p": 154,
     "skala": "80% dari 340x192, satu faktor skala lebar+tinggi menjaga rasio",
     "isi": "parent map asli (war=tactical asli, micro=war), parchment sepia bukan putih",
-    "border": "floral plat buku sama dengan legend (Skipper 2026-12-22 21:52)"
+    "border": "pattern rantai medali simpul teranyam berseling daun + sulur acanthus sudut mirip border map plat buku, persegi utuh TANPA efek sobek/gradasi sobekan (Skipper 2026-12-22 22:02; sobekan hanya border frame map)"
    },
    "legend": {
     "model": "B ringkas kontekstual IN THIS BATTLE, hanya simbol yang benar-benar dipakai di shot itu",
     "posisi": "tepat di bawah inset, jarak 20px dari dasar inset",
     "lebar": "persis lebar inset 272px/1080p, kedua tepi sejajar inset",
-    "border": "floral plat buku persis inset (garis ganda sepia/emas + motif simpul + ornamen sudut), menggantikan persegi tajam (Skipper 2026-12-22 21:52)",
+    "border": "pattern rantai medali simpul teranyam berseling daun + sulur acanthus sudut mirip border map plat buku, persegi utuh TANPA efek sobek/gradasi sobekan (Skipper 2026-12-22 22:02; sobekan hanya border frame map)",
     "parchment_base": "persis inset solid (237,208,159)",
     "tinggi_acuan_px_1080p": 173,
     "pengecualian_world": "world TANPA legend (Skipper 21:33 B tapi tanpa legend); region/tactical/war/micro legend B tetap"
    },
    "timeline_bar": "tidak ada — dihapus atas perintah Skipper 2026-12-22 21:19 'Pertama. Timeline bar hapus dulu'; scroll paper tidak dipakai",
-   "subtitle_posisi": "A plakat perkamen font24 bawah-tengah, dasar plakat y=1032/1080p, tanpa timeline",
+   "subtitle_posisi": "A plakat perkamen font24 bawah-tengah, dasar plakat y=1029/1080p, tanpa timeline",
    "vonis": "Skipper 2026-12-22 21:26 'Oke lock' atas inset 272 (rekomendasi Kowalski dari dosis 300/272/240) sesudah rangkaian: border sobekan plat buku A, timeline dihapus 21:19, inset dijauhkan dari tepi border 21:20, legend di bawah inset 21:21, lebar/border/parchment legend disamakan inset 21:22, inset diperkecil satu faktor skala + legend mengikuti 21:25"
   },
   "world_parchment_terkunci": {
@@ -210,9 +211,10 @@
    "shield_negara": "bentuk shield token UI peta, bukan klaim coat of arms; charge/emblem hanya bila terverifikasi untuk entitas+tanggal itu dan sumber tercatat di registry SHIELD_NEGARA label_hierarki; ragu/tidak ada bukti = polos warna dinasti terdokumentasi atau warna wash; salib bukan default dan hanya kekuasaan Kristen terverifikasi; bulan sabit bukan penanda Muslim generik abad 12-13; elang Saladin/Zengid tidak terkonfirmasi jangan digambar; teks syahadat bukan glyph shield; Abbasid hitam polos, Mongol putih polos (tamga Hulagu bentuk belum diverifikasi dari koin), Mosul polos wash (1257 Lu'lu' bukan Zengid, emblem tidak terverifikasi)",
    "legend": "tanpa entri Shield (shield terbaca dari nama negara); ikon event city cakram kastel tanpa ring; ikon river kurva mulus",
    "river": "curve mulus Chaikin pada centerline sumber semua level, bukan poligon/garis patah tajam; jalur tidak dipindah dari data sumber",
-   "border_legend_inset": "floral plat buku (garis ganda sepia/emas + motif simpul + ornamen sudut) menggantikan persegi tajam, legend dan inset sama",
+   "border_legend_inset": "pattern rantai medali simpul teranyam berseling daun + sulur acanthus sudut mirip border map plat buku, persegi utuh TANPA efek sobek/gradasi sobekan (Skipper 2026-12-22 22:02; sobekan hanya border frame map), legend dan inset sama",
    "kota_penting": "logo kastel cakram merah saja, ring dihapus seluruhnya",
-   "vonis": "Skipper 2026-12-22 21:52 shield riset sungguh-sungguh jangan salah, Abbasid shield + padahal Muslim, legend shield tidak perlu, river curve bukan poligon tajam, border legend+inset floral, ring kota penting dihapus"
+   "vonis": "Skipper 2026-12-22 21:52 shield riset sungguh-sungguh jangan salah, Abbasid shield + padahal Muslim, legend shield tidak perlu, river curve bukan poligon tajam, border legend+inset floral, ring kota penting dihapus; 22:02 Skipper 'Floral pattern legend itu mirip border map kita. Tapi tanpa efek sobek' — pattern legend/inset rantai simpul-daun plat buku persegi utuh tanpa sobek",
+   "border_pattern": "rantai-simpul-daun-plat-buku-tanpa-sobek"
   }
  },
  "rail": {

@@ -1395,6 +1395,14 @@ Skipper: "Buat aturan shield negara juga. Riset dengan sungguh sungguh. Jangan s
 - Ukuran shield TIDAK berubah oleh aturan emblem ini (koreksi Skipper 2026-12-22 21:59 sesudah frame contoh sempat membesarkannya): w/h caller lama dipertahankan (frame region 2000 contoh 50×61 px/1080p), tanpa garis dalam baru; yang berubah hanya field/charge terverifikasi.
 - Legend tanpa entri Shield; ikon event city cakram kastel tanpa ring; ikon river kurva mulus.
 - River semua level curve mulus (Chaikin pada centerline sumber di landscape), bukan poligon/garis patah tajam; jalur tidak dipindah dari data sumber.
-- Border legend dan inset floral plat buku sama (garis ganda sepia/emas + motif simpul + ornamen sudut), menggantikan persegi tajam.
+- Border legend dan inset: pattern rantai medali simpul teranyam berseling daun + sulur acanthus sudut mirip border map plat buku, persegi utuh TANPA efek sobek/gradasi sobekan (Skipper 2026-12-22 22:02; sobekan hanya border frame map), legend dan inset sama, menggantikan persegi tajam dan motif titik sederhana.
 - Kota penting logo kastel cakram merah saja; ring dihapus seluruhnya.
 - Gate `shield_river_floral` ERROR ep2+; config `style.shield_river_floral_terkunci` 24 blok + episode yaml.
+
+## Floral legend mirip border map tanpa sobek + subtitle naik 3 px — 2026-12-22 22:02 WIB
+
+Skipper: "Floral pattern legend itu mirip border map kita. Tapi tanpa efek sobek" + "Posisi box subtitle naikan sedikit kira kira 3 px".
+
+- Pattern border legend dan inset = rantai medali simpul teranyam berseling daun + sulur acanthus sudut + garis ganda sepia/emas, sekeluarga border map plat buku; persegi legend/inset tetap utuh, TANPA siluet/efek/gradasi sobekan. Sobekan hanya border frame map. Motif titik sederhana sebelumnya digantikan.
+- Box subtitle A dinaikkan tepat 3 px/1080p: dasar plakat y=1032 -> **y=1029**; font 24, box A 515x71, posisi bawah-tengah, dan tanpa timeline tidak berubah.
+- Propagasi renderer frame_furniture/subtitle_plakat, config 24 blok + episode yaml, gate subtitle_plakat (dasar_y_1080p=1029) + shield_river_floral (border_pattern) ERROR ep2+, skill map-timeline/story-and-shots/atlas-chronicle-engine/video-qa, checklist.

@@ -1575,7 +1575,7 @@ proporsional terkunci menggantikan 40 px** semua level map + still.
   kanan-kiri; bukan lebar tetap 515 px untuk semua cue.
 - **Posisi:** bawah-tengah; semula 14 px di atas timeline scroll
   (`y_bawah=934`), **digantikan 21:19/21:26**: timeline bar
-  dihapus, dasar plakat **y=1032/1080p** (seksi Frame furniture).
+  dihapus, dasar plakat **y=1029/1080p** (seksi Frame furniture).
 - **Tidak dipilih:** B klasik krem Alegreya Sans Bold outline cokelat
   tanpa plakat dan C tinta Alegreya halo perkamen tanpa plakat.
   Band cokelat-hitam ep1 tetap hanya episode 1 apa adanya, tidak
@@ -1627,7 +1627,7 @@ lock" atas inset 272** (21:26, rekomendasi Kowalski dari dosis
   solid (237,208,159).
 - **Timeline bar: tidak ada.** Scroll paper tidak dipakai;
   jangan gambar timeline bar di frame ep2+. Subtitle A plakat
-  perkamen tetap, dasar plakat **y=1032/1080p** bawah-tengah
+  perkamen tetap, dasar plakat **y=1029/1080p** bawah-tengah
   tanpa timeline di bawahnya (menggantikan posisi 14 px di atas
   scroll pada kunci subtitle 21:17).
 - **Scope:** ep2+ semua level map; ep1 apa adanya. Kunci ini
@@ -1700,7 +1700,7 @@ vs B parchment olive ditampilkan, 21:33 **"B. Tapi tanpa legend"**,
   `A-parchment-penuh-wash-hard-H3`. Acuan
   `~/workspace/your_files/region2000-a-wash-hard-h3-20261222.png`.
 
-## Shield negara, river curve, border floral, kota tanpa ring — TERKUNCI 2026-12-22 21:52 WIB
+## Shield negara, river curve, border floral, kota tanpa ring — TERKUNCI 2026-12-22 21:52 WIB, pattern floral ditegaskan 22:02 WIB
 
 Skipper: "Buat aturan shield negara juga. Riset dengan sungguh sungguh. Jangan sampai salah" + Abbasid shield "+" padahal Muslim + keterangan shield tidak perlu di legend + river bukan poligon tajam tapi curve + border legend dan inset floral + ring kota penting dihapus.
 
@@ -1710,6 +1710,6 @@ Skipper: "Buat aturan shield negara juga. Riset dengan sungguh sungguh. Jangan s
 - Ukuran shield TIDAK berubah oleh aturan emblem ini (koreksi Skipper 2026-12-22 21:59 sesudah frame contoh sempat membesarkannya): w/h caller lama dipertahankan (frame region 2000 contoh 50×61 px/1080p), tanpa garis dalam baru; yang berubah hanya field/charge terverifikasi.
 - Legend tanpa entri Shield; ikon event city cakram kastel tanpa ring; ikon river kurva mulus.
 - River semua level curve mulus (Chaikin pada centerline sumber di landscape), bukan poligon/garis patah tajam; jalur tidak dipindah dari data sumber.
-- Border legend dan inset floral plat buku sama (garis ganda sepia/emas + motif simpul + ornamen sudut), menggantikan persegi tajam.
+- Border legend dan inset: pattern rantai medali simpul teranyam berseling daun + sulur acanthus sudut mirip border map plat buku, persegi utuh TANPA efek sobek/gradasi sobekan (Skipper 2026-12-22 22:02; sobekan hanya border frame map), legend dan inset sama, menggantikan persegi tajam dan motif titik sederhana.
 - Kota penting logo kastel cakram merah saja; ring dihapus seluruhnya.
 - Gate `shield_river_floral` ERROR ep2+; config `style.shield_river_floral_terkunci` 24 blok + episode yaml.

@@ -36,11 +36,11 @@ Gate:
   base_micro      ERROR ep2+: base micro TERKUNCI map generatif terrain/landscape gaya Cannae sepia (Skipper 2026-12-22 20:25 'Oke kunci. Sekarang aturan untuk micro map adalah map generatif dengan style begitu'); acuan geografi base map kita/map lain/source lain di titik+saat kejadian, representatif tidak presisi, terrain penentu event dijaga, rumput hatch halus, pohon massa wash lembut bukan arsir; moving object code bulat kecil warna wash (bukan massa wash/solid); config landscape.base_micro wajib generatif-* bila war_micro menguncinya, deklarasi base_micro_style/moving_objects shot micro menyimpang = ERROR; khusus micro, level lain tidak kena gate ini
   base_war        ERROR ep2+: base war 350 TERKUNCI map generatif terrain/landscape gaya micro Cannae sepia (Skipper 2026-12-22 20:32 'Oke kunci untuk war map ini'); acuan base map kita/map lain/source lain di titik+saat kejadian, representatif, terrain penentu event dijaga, rumput hatch, pohon wash lembut bukan arsir; moving object code bulat kecil warna wash; kompas+inset parchment sepia BUKAN putih, inset war = tactical map asli; config landscape.base_war wajib generatif-* bila war_micro menguncinya, deklarasi base_war_style/moving_objects/furniture_war shot war menyimpang = ERROR; khusus war
   transisi_region_tactical ERROR ep2+: region->tactical dalam arc = zoom saja 0,8 dtk tanpa blend/pan (Skipper memilih C klip uji 1 Blok 4 2026-12-22); shot tactical sesudah region wajib deklarasi transisi_dari_sebelumnya=zoom-saja bila config menguncinya
-  subtitle_plakat ERROR ep2+: subtitle A TERKUNCI plakat perkamen (Skipper 2026-12-22 21:17 'a ini bagus', font 24px 21:35, box A total lebar +30% 515x71 21:43), dasar y=1032 tanpa timeline (dihapus 21:19); config style.subtitle_terkunci wajib model A + Alegreya 24px/1080p + lebar_box_faktor 1.30 + maks 2 baris/42 kar, deklarasi subtitle_style menyimpang = ERROR; B klasik krem outline/C tinta halo tidak dipilih
+  subtitle_plakat ERROR ep2+: subtitle A TERKUNCI plakat perkamen (Skipper 2026-12-22 21:17 'a ini bagus', font 24px 21:35, box A total lebar +30% 515x71 21:43), dasar y=1029 tanpa timeline (dihapus 21:19, dinaikkan 3 px 22:02); config style.subtitle_terkunci wajib model A + Alegreya 24px/1080p + lebar_box_faktor 1.30 + dasar_y_1080p 1029 + maks 2 baris/42 kar, deklarasi subtitle_style menyimpang = ERROR; B klasik krem outline/C tinta halo tidak dipilih
   frame_furniture ERROR ep2+: border/inset/legend/timeline TERKUNCI (Skipper 2026-12-22 21:26 'Oke lock' inset 272); border A sobekan plat buku fill luar putih outline gradasi lembut 8/5px semua level, inset 272x154 jarak 32px tepi dalam border parent asli, legend B ringkas di bawah inset 20px lebar/border/parchment persis inset (world TANPA legend), timeline bar tidak ada; config style.frame_furniture_terkunci wajib model itu, deklarasi frame_style/timeline_bar menyimpang = ERROR
   region_parchment ERROR ep2+: region 2000 A parchment penuh TERKUNCI (Skipper 2026-12-22 21:38 'A'); terrain tan/sepia, laut krem hangat, wash HARD H3 fill+border saturasi asli penuh (1,00/0,00), legend region tetap; config style.region_parchment_terkunci wajib A-parchment-penuh-wash-hard-H3, deklarasi region_style menyimpang = ERROR; B olive tidak dipilih region, tactical tidak diubah
   world_parchment ERROR ep2+: world B parchment olive TANPA legend TERKUNCI (Skipper 2026-12-22 21:33 'B. Tapi tanpa legend', 21:34 'Oke'); daratan olive-sage, laut krem hangat, wash watercolor muted; config style.world_parchment_terkunci wajib B-parchment-olive-tanpa-legend, deklarasi world_style/legend world menyimpang = ERROR; region/tactical tidak diubah
-  shield_river_floral ERROR ep2+: shield negara terverifikasi/polos + river curve + border legend/inset floral + kota penting tanpa ring TERKUNCI (Skipper 2026-12-22 21:52); charge hanya terverifikasi entitas+tanggal sumber tercatat, ragu=polos, salib bukan default, sabit bukan Muslim generik, legend tanpa entri Shield, river Chaikin bukan poligon tajam, ring kota penting dihapus; config style.shield_river_floral_terkunci wajib model itu, deklarasi shield_style/river_style/legend_shield/event_ring menyimpang = ERROR
+  shield_river_floral ERROR ep2+: shield negara terverifikasi/polos + river curve + border legend/inset floral pattern rantai simpul-daun plat buku persegi utuh tanpa sobek + kota penting tanpa ring TERKUNCI (Skipper 2026-12-22 21:52, pattern ditegaskan 22:02); charge hanya terverifikasi entitas+tanggal sumber tercatat, ragu=polos, salib bukan default, sabit bukan Muslim generik, legend tanpa entri Shield, river Chaikin bukan poligon tajam, ring kota penting dihapus; config style.shield_river_floral_terkunci wajib model itu + border_pattern rantai-simpul-daun-plat-buku-tanpa-sobek, deklarasi shield_style/river_style/legend_shield/event_ring/legend_border/inset_border menyimpang = ERROR
   camp_region     ERROR ep2+: camp/event kecil di region dilarang, hanya tactical/war (cincin event kota penting tetap): banner/shield pasukan di region dilarang, hanya tactical/war (Skipper 21:55)
   rail_span       rail.title tidak mencakup tahun shot blok (engine memperbaiki otomatis; hanya info)
 
@@ -244,11 +244,12 @@ def run_block(assets, n, deny, over, plan):
             and _sub.get('font') == 'Alegreya'
             and _sub.get('font_px_1080p') == 24
             and _sub.get('lebar_box_faktor') == 1.3
+            and _sub.get('dasar_y_1080p') == 1029
             and _sub.get('maks_baris') == 2
             and _sub.get('maks_karakter_per_baris') == 42)
         if not _sub_ok:
             add('blok%02d' % n, 'subtitle_plakat', 'error',
-                'style.subtitle_terkunci %r: wajib A-plakat-perkamen-di-atas-timeline-scroll, Alegreya 24px/1080p, lebar_box_faktor 1.30 (A total +30%%, box acuan 515x71), maks 2 baris/42 kar (TERKUNCI Skipper 2026-12-22 21:17 a ini bagus, font 24 21:35 menggantikan 40px, box A 21:43; B tiap sisi +30%% tidak dipilih; B klasik krem outline/C tinta halo tidak dipilih)' % (_sub,))
+                'style.subtitle_terkunci %r: wajib A-plakat-perkamen-di-atas-timeline-scroll, Alegreya 24px/1080p, lebar_box_faktor 1.30 (A total +30%%, box acuan 515x71), dasar_y_1080p 1029 (naik 3px 22:02), maks 2 baris/42 kar (TERKUNCI Skipper 2026-12-22 21:17 a ini bagus, font 24 21:35 menggantikan 40px, box A 21:43; B tiap sisi +30%% tidak dipilih; B klasik krem outline/C tinta halo tidak dipilih)' % (_sub,))
 
     # frame furniture TERKUNCI (Skipper 2026-12-22 21:26 "Oke lock"):
     # border A sobekan plat buku, inset 272, legend sama inset, tanpa timeline.
@@ -285,9 +286,10 @@ def run_block(assets, n, deny, over, plan):
     if EPISODE[0] >= 2:
         _sr = cfg.get('style', {}).get('shield_river_floral_terkunci') or {}
         if not (_sr.get('on') is True
-                and _sr.get('model') == 'shield-terverifikasi-polos-river-curve-border-floral-tanpa-ring'):
+                and _sr.get('model') == 'shield-terverifikasi-polos-river-curve-border-floral-tanpa-ring'
+                and _sr.get('border_pattern') == 'rantai-simpul-daun-plat-buku-tanpa-sobek'):
             add('blok%02d' % n, 'shield_river_floral', 'error',
-                'style.shield_river_floral_terkunci %r: wajib shield-terverifikasi-polos-river-curve-border-floral-tanpa-ring (TERKUNCI Skipper 2026-12-22 21:52)' % (_sr,))
+                'style.shield_river_floral_terkunci %r: wajib shield-terverifikasi-polos-river-curve-border-floral-tanpa-ring + border_pattern rantai-simpul-daun-plat-buku-tanpa-sobek (TERKUNCI Skipper 2026-12-22 21:52, pattern 22:02)' % (_sr,))
 
     for _si, s in enumerate(ds['shots']):
         k = s['kode']
@@ -343,11 +345,13 @@ def run_block(assets, n, deny, over, plan):
             for _fld, _wajib in (('shield_style', 'terverifikasi-polos'),
                                  ('river_style', 'curve-chaikin'),
                                  ('legend_shield', 'tidak ada'),
-                                 ('event_ring', 'tidak ada')):
+                                 ('event_ring', 'tidak ada'),
+                                 ('legend_border', 'rantai-simpul-daun-plat-buku-tanpa-sobek'),
+                                 ('inset_border', 'rantai-simpul-daun-plat-buku-tanpa-sobek')):
                 _dek = s.get(_fld) or (r_ or {}).get(_fld)
                 if _dek and not str(_dek).startswith(_wajib):
                     add(k, 'shield_river_floral', 'error',
-                        '%s %r: wajib %s (TERKUNCI Skipper 2026-12-22 21:52)' % (_fld, _dek, _wajib))
+                        '%s %r: wajib %s (TERKUNCI Skipper 2026-12-22 21:52, pattern floral 22:02)' % (_fld, _dek, _wajib))
             _dek_rp = s.get('region_style') or (r_ or {}).get('region_style')
             if _dek_rp and _dek_rp != 'A-parchment-penuh-wash-hard-H3':
                 add(k, 'region_parchment', 'error',

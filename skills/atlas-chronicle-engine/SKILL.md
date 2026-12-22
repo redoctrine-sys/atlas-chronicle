@@ -174,7 +174,7 @@ fail, data kosong, Baghdad naskah terkunci v1.0 2026-12-21 15:47, jalan tanpa me
 (default tetap ep1); pohon aset ep2: `build_asset_tree.py
 --episode-dir engines/atlas-chronicle-1258`.
 
-## Shield negara, river curve, border floral, kota tanpa ring — TERKUNCI 2026-12-22 21:52 WIB
+## Shield negara, river curve, border floral, kota tanpa ring — TERKUNCI 2026-12-22 21:52 WIB, pattern floral ditegaskan 22:02 WIB
 
 Skipper: "Buat aturan shield negara juga. Riset dengan sungguh sungguh. Jangan sampai salah" + Abbasid shield "+" padahal Muslim + keterangan shield tidak perlu di legend + river bukan poligon tajam tapi curve + border legend dan inset floral + ring kota penting dihapus.
 
@@ -184,6 +184,6 @@ Skipper: "Buat aturan shield negara juga. Riset dengan sungguh sungguh. Jangan s
 - Ukuran shield TIDAK berubah oleh aturan emblem ini (koreksi Skipper 2026-12-22 21:59 sesudah frame contoh sempat membesarkannya): w/h caller lama dipertahankan (frame region 2000 contoh 50×61 px/1080p), tanpa garis dalam baru; yang berubah hanya field/charge terverifikasi.
 - Legend tanpa entri Shield; ikon event city cakram kastel tanpa ring; ikon river kurva mulus.
 - River semua level curve mulus (Chaikin pada centerline sumber di landscape), bukan poligon/garis patah tajam; jalur tidak dipindah dari data sumber.
-- Border legend dan inset floral plat buku sama (garis ganda sepia/emas + motif simpul + ornamen sudut), menggantikan persegi tajam.
+- Border legend dan inset: pattern rantai medali simpul teranyam berseling daun + sulur acanthus sudut mirip border map plat buku, persegi utuh TANPA efek sobek/gradasi sobekan (Skipper 2026-12-22 22:02; sobekan hanya border frame map), legend dan inset sama, menggantikan persegi tajam dan motif titik sederhana.
 - Kota penting logo kastel cakram merah saja; ring dihapus seluruhnya.
 - Gate `shield_river_floral` ERROR ep2+; config `style.shield_river_floral_terkunci` 24 blok + episode yaml.

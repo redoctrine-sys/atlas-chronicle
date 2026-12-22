@@ -61,6 +61,7 @@ def config_blok(n, style_extra=None):
                           on=True,
                           model='A-plakat-perkamen-di-atas-timeline-scroll',
                           font='Alegreya', font_px_1080p=24, lebar_box_faktor=1.3,
+                          dasar_y_1080p=1029,
                           maks_baris=2, maks_karakter_per_baris=42),
                       frame_furniture_terkunci=dict(
                           on=True,
@@ -75,7 +76,8 @@ def config_blok(n, style_extra=None):
                           legend='tetap ada di region'),
                       shield_river_floral_terkunci=dict(
                           on=True,
-                          model='shield-terverifikasi-polos-river-curve-border-floral-tanpa-ring')),
+                          model='shield-terverifikasi-polos-river-curve-border-floral-tanpa-ring',
+                          border_pattern='rantai-simpul-daun-plat-buku-tanpa-sobek')),
                **(style_extra or {})},
         rail=dict(title='1251-1264', subtitle='', names=[]),
         legend=dict(max_rows=3),
@@ -199,6 +201,16 @@ def main():
     cek('config subtitle box lama 396px = ERROR subtitle_plakat',
         rc == 2 and 'subtitle_plakat' in gates(t),
         'rc=%s %s' % (rc, gates(t)))
+    rc, t, out = run_preflight(
+        [shot_pembuka()], [pembuka()],
+        style_extra=dict(subtitle_terkunci=dict(
+            on=True, model='A-plakat-perkamen-di-atas-timeline-scroll',
+            font='Alegreya', font_px_1080p=24, lebar_box_faktor=1.3,
+            dasar_y_1080p=1032,
+            maks_baris=2, maks_karakter_per_baris=42)))
+    cek('config subtitle dasar lama y=1032 = ERROR subtitle_plakat',
+        rc == 2 and 'subtitle_plakat' in gates(t),
+        'rc=%s %s' % (rc, gates(t)))
     # renderer plakat: geometri persis acuan 1080p + tolak cue melanggar
     sys.path.insert(0, os.path.join(HERE, '..'))
     from PIL import Image as _Image
@@ -208,12 +220,12 @@ def main():
         _Image.new('RGB', (1920, 1080), (30, 25, 20)),
         ['By 1257, Baghdad was old, rich, and',
          'certain of its own importance.'], _font)
-    cek('renderer subtitle A font24: bawah y=1032, tengah x=960, box A ~515x71, plakat terang',
-        _bbox[3] == 1032 and abs((_bbox[0] + _bbox[2]) / 2 - 960) <= 1
+    cek('renderer subtitle A font24: bawah y=1029 (naik 3px), tengah x=960, box A ~515x71, plakat terang',
+        _bbox[3] == 1029 and abs((_bbox[0] + _bbox[2]) / 2 - 960) <= 1
         and 500 <= _bbox[2] - _bbox[0] <= 530
         and 64 <= _bbox[3] - _bbox[1] <= 78
-        and sum(_frame.getpixel((960, 1024))) > 500,
-        'bbox=%s piksel=%s' % (_bbox, _frame.getpixel((960, 1024))))
+        and sum(_frame.getpixel((960, 1021))) > 500,
+        'bbox=%s piksel=%s' % (_bbox, _frame.getpixel((960, 1021))))
     for _lines in (['satu', 'dua', 'tiga'], ['x' * 43]):
         try:
             _draw_sub(_Image.new('RGB', (1920, 1080)), _lines, _font)
@@ -302,20 +314,39 @@ def main():
     cek('config shield salib default = ERROR shield_river_floral',
         rc == 2 and 'shield_river_floral' in gates(t), 'rc=%s %s' % (rc, gates(t)))
     rc, t, out = run_preflight(
-        [shot_pembuka(legend_shield='ada', event_ring='ada')], [pembuka()])
-    cek('deklarasi legend shield/ring = ERROR shield_river_floral',
+        [shot_pembuka(legend_shield='ada', event_ring='ada',
+                      legend_border='sobekan', inset_border='titik-sederhana')], [pembuka()])
+    cek('deklarasi legend shield/ring/border sobek-sederhana = ERROR shield_river_floral',
         rc == 2 and 'shield_river_floral' in gates(t), 'rc=%s %s' % (rc, gates(t)))
     rc, t, out = run_preflight(
-        [shot_pembuka(shield_style='terverifikasi-polos', river_style='curve-chaikin')],
+        [shot_pembuka(shield_style='terverifikasi-polos', river_style='curve-chaikin',
+                      legend_border='rantai-simpul-daun-plat-buku-tanpa-sobek',
+                      inset_border='rantai-simpul-daun-plat-buku-tanpa-sobek')],
         [pembuka()])
-    cek('POSITIF shield polos river curve = tanpa ERROR',
+    cek('POSITIF shield polos river curve floral tanpa sobek = tanpa ERROR',
         rc == 0 and not gates(t), 'rc=%s %s' % (rc, gates(t)))
     from mapstyle.label_hierarki import shield_negara as _sn
-    from mapstyle.frame_furniture import LEGEND_TANPA_SHIELD as _lts, EVENT_KOTA_RING as _ekr
-    cek('renderer shield: Abbasid hitam polos, Mongol putih polos, legend tanpa shield, tanpa ring',
+    from mapstyle.frame_furniture import (LEGEND_TANPA_SHIELD as _lts,
+        EVENT_KOTA_RING as _ekr, LEGEND_BORDER as _lb, INSET_BORDER as _ib,
+        SUBTITLE_Y_BAWAH as _syb, draw_floral_border as _dfb, PARCHMENT as _parch)
+    _panel = _Image.new('RGB', (340, 220), (232, 222, 198))
+    _d = __import__('PIL.ImageDraw', fromlist=['ImageDraw']).Draw(_panel)
+    _d.rectangle([34, 34, 305, 177], fill=_parch)
+    _dfb(_panel, (34, 34, 305, 177))
+    _band_px = sum(1 for _x in range(60, 290)
+                   if sum(_panel.getpixel((_x, 43))) < 560)
+    cek('renderer shield/floral: Abbasid hitam polos, Mongol putih polos, legend tanpa shield/ring, pattern rantai simpul-daun tanpa sobek, subtitle y=1029',
         _sn('abbasid', (0, 150, 150)) == ((24, 22, 20), None)
         and _sn('mongol', (90, 160, 90)) == ((246, 239, 222), None)
-        and _lts is True and _ekr is None, '')
+        and _lts is True and _ekr is None and _syb == 1029
+        and _lb.get('pattern') == 'rantai-simpul-daun-plat-buku-tanpa-sobek'
+        and _ib.get('pattern') == _lb.get('pattern')
+        and _panel.getpixel((34, 34)) != (232, 222, 198)
+        and _panel.getpixel((305, 177)) != (232, 222, 198)
+        and _panel.getpixel((170, 105)) == _parch and _band_px > 80,
+        'sudut=%s/%s tengah=%s band_px=%s' % (
+            _panel.getpixel((34, 34)), _panel.getpixel((305, 177)),
+            _panel.getpixel((170, 105)), _band_px))
 
     # 0a2. batas blok tanpa jeda napas = peringatan jeda_napas (bukan ERROR)
     r = pembuka(); del r['jeda_napas_dtk']
