@@ -218,8 +218,10 @@ def draw_inset_panel(img, rect, map_img, skala=1.0):
 # Judul atas region TERKUNCI (Skipper 2026-12-22 22:41), diubah
 # 22:49-22:53 tiga perubahan (tahun, border ornamental center, font
 # legend/inset Alegreya), lalu 23:02 border diganti divider acanthus
-# referensi Skipper: ornamen simetris sepia-emas di ATAS teks +
-# cerminnya di BAWAH teks, tanpa border samping/panel persegi.
+# referensi Skipper, lalu 23:06 "Bagian bawah sisakan garis aja.
+# Bagian atas seperti itu": ornamen simetris sepia-emas di ATAS teks
+# persis seperti semula, BAWAH hanya garis lurus divider (ornamen/
+# cermin bawah dihapus), tanpa border samping/panel persegi.
 # Aset ornamen digenerate sekali (original, bukan salinan gambar
 # referensi) di assets/divider-acanthus-sepia.png; teks + posisi
 # dirakit code supaya berulang persis tiap blok.
@@ -230,15 +232,15 @@ def draw_inset_panel(img, rect, map_img, skala=1.0):
 # 1258). Nomor babak angka Arab, Arc = benang/keluarga cerita blok,
 # Nama blok = gerakan/peristiwa spesifik; tanpa nomor blok, tanpa
 # rentang tahun, tanpa judul babak puitis. Kapitalisasi apa adanya.
-JUDUL_ATAS_REGION_MODEL = "act-arc-blok-tahun-divider-acanthus-center"
+JUDUL_ATAS_REGION_MODEL = "act-arc-blok-tahun-divider-acanthus-atas-garis-bawah-center"
 JUDUL_ATAS_REGION_FORMAT = "Act {babak}. {arc}: {blok} ({tahun})"
 JUDUL_ATAS_REGION_Y = 8
-JUDUL_ATAS_REGION_TINGGI = 140
+JUDUL_ATAS_REGION_TINGGI = 102
 JUDUL_ATAS_REGION_FONT_PX = 34
 JUDUL_ATAS_REGION_FONT_MIN_PX = 24
 JUDUL_ATAS_REGION_PADDING_X = 90  # divider lebih lebar dari teks
 JUDUL_ATAS_REGION_KANAN_MAKS = 1528  # 32px sebelum inset x1560
-JUDUL_ATAS_REGION_BORDER = "divider-acanthus-atas-bawah-referensi"
+JUDUL_ATAS_REGION_BORDER = "divider-acanthus-atas-garis-bawah-referensi"
 JUDUL_ATAS_REGION_POSISI = "center-atas"
 
 def judul_atas_region(babak, arc, blok, tahun):
@@ -321,23 +323,26 @@ def _ornamen_tengah(d, cx, cy, skala, ink):
                    cx + dx * s + 2 * s, cy + 2 * s], fill=ink)
 
 def draw_divider_title_panel(img, rect, skala=1.0):
-    """Border judul divider acanthus referensi Skipper 23:02:
-    ornamen simetris sepia-emas di atas teks + cermin vertikalnya
-    di bawah teks, garis lurus divider mengapit teks, tanpa border
-    samping dan tanpa panel persegi. Halo krem lembut hanya di
-    belakang baris teks supaya terbaca di atas peta. Aset sekali
-    generate (assets/divider-acanthus-sepia.png), rakit code."""
+    """Border judul divider acanthus referensi Skipper 23:02,
+    diubah 23:06: ornamen simetris sepia-emas di atas teks persis
+    seperti semula, bagian bawah hanya garis lurus divider
+    (ornamen/cermin bawah dihapus), tanpa border samping dan tanpa
+    panel persegi. Halo krem lembut hanya di belakang baris teks
+    supaya terbaca di atas peta. Aset sekali generate
+    (assets/divider-acanthus-sepia.png), rakit code."""
     import os
     from PIL import Image, ImageDraw, ImageFilter
     x0, y0, x1, y1 = rect
-    lebar, tinggi = x1 - x0, y1 - y0
-    # halo krem di belakang teks (tengah rect)
+    lebar = x1 - x0
+    # pusat teks tetap 70px/1080p dari tepi atas rect (posisi lama),
+    # bukan tengah rect baru yang lebih pendek
+    pusat_teks_y = y0 + 70 * skala
     halo = Image.new("RGBA", img.size, (0, 0, 0, 0))
     hd = ImageDraw.Draw(halo)
     hh = 46 * skala
     hd.rounded_rectangle(
-        [x0 + 60 * skala, (y0 + y1) / 2 - hh / 2,
-         x1 - 60 * skala, (y0 + y1) / 2 + hh / 2],
+        [x0 + 60 * skala, pusat_teks_y - hh / 2,
+         x1 - 60 * skala, pusat_teks_y + hh / 2],
         radius=hh / 2, fill=(246, 236, 210, 95))
     halo = halo.filter(ImageFilter.GaussianBlur(10 * skala))
     base = img.convert("RGBA")
@@ -345,11 +350,17 @@ def draw_divider_title_panel(img, rect, skala=1.0):
     aset = Image.open(os.path.join(
         os.path.dirname(os.path.abspath(__file__)), "assets",
         "divider-acanthus-sepia.png")).convert("RGBA")
-    tinggi_orn = round((tinggi - 44 * skala) / 2)
+    # tinggi ornamen atas tetap 48px/1080p seperti versi atas-bawah
+    tinggi_orn = round(48 * skala)
     orn = aset.resize((round(lebar), tinggi_orn), Image.LANCZOS)
     base.alpha_composite(orn, (round(x0), round(y0)))
-    base.alpha_composite(orn.transpose(Image.FLIP_TOP_BOTTOM),
-                         (round(x0), round(y1) - tinggi_orn))
+    # bawah: hanya garis lurus divider di posisi garis lama
+    # (y0+96px/1080p), rentang x mengikuti garis pada aset
+    bd = ImageDraw.Draw(base)
+    garis_y = y0 + 96 * skala
+    bd.line([(x0 + lebar * 11 / 1200, garis_y),
+             (x0 + lebar * 1188 / 1200, garis_y)],
+            fill=(96, 71, 43, 255), width=max(1, round(2 * skala)))
     img.paste(base.convert(img.mode) if img.mode in ("RGB", "RGBA")
               else base.convert("RGB"), (0, 0))
     return rect
@@ -359,7 +370,8 @@ draw_ornamental_title_panel = draw_divider_title_panel
 
 def draw_judul_atas_region(img, babak, arc, blok, tahun, skala=1.0):
     """Judul atas region CENTER atas: border divider acanthus
-    referensi Skipper 23:02 (atas+bawah teks), y8 tinggi140/1080p,
+    referensi Skipper 23:02 diubah 23:06 (ornamen atas seperti
+    semula, bawah hanya garis), y8 tinggi102/1080p,
     lebar teks + padding90 tiap sisi, font AlegreyaSC-Bold 34px
     menyusut min24.
     Tepi kanan tidak masuk zona inset (maks x1528/1080p); zona judul
@@ -391,6 +403,6 @@ def draw_judul_atas_region(img, babak, arc, blok, tahun, skala=1.0):
     rect = (x0, y0, x1, y1)
     draw_divider_title_panel(img, rect, skala)
     d = ImageDraw.Draw(img)
-    d.text(((x0 + x1) / 2, (y0 + y1) / 2 + 1 * skala), teks,
+    d.text(((x0 + x1) / 2, y0 + 71 * skala), teks,
            font=font, fill=(58, 40, 24), anchor="mm")
     return rect
