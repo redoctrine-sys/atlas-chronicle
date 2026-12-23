@@ -237,3 +237,8 @@ Perbaikan Sonnet saja, jangan Opus. Tes contact sheet sebelum render video.
 - [ ] Push commit vonis ini menunggu perintah eksplisit Skipper.
 - [x] Touchup land-sea world opsi D dosis naik 1,25 terkunci vonis Skipper 2026-12-23 07:17 (renderer render(touchup_land_sea=1.25): land olive gain 0,925/0,950/0,925 selection LAND_MASK + pantai sepia 84,64,42 alpha 219 UW+1; sea D utuh 243,215,168, land interior 217,201,146); inset WORLD region ikut world final; acuan world-touchup-d-naik-final-20261223.png.
 - [ ] Push commit touchup D dosis naik menunggu perintah eksplisit Skipper.
+
+## Vonis push paket kunci 2026-12-23 07:22 WIB (Skipper: "Oke push ini kunci")
+- [x] Push branch muse-engine-lanjut-20261218 atas perintah eksplisit Skipper: eb5c186 MOSUL + 9150ea0 border oval + aa60f88 sea world D + 0513796 dosis +1/range coklat RGB + f3092d5 touchup D dosis naik (di bawahnya 4d32ae4).
+- [x] Hunk lama EDGE_AA di block_engine.py tidak ikut push, tetap lokal belum ter-commit.
+- [x] Tidak merge, tidak hapus branch; branch remote tetap tepat 3.
