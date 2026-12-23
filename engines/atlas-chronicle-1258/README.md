@@ -1,6 +1,6 @@
 # Atlas Chronicle episode 2 — scaffold 1258 (Baghdad)
 
-Status 2026-12-21: **naskah Baghdad TERKUNCI v1.0 15:47 WIB** (423 baris VO), produksi jalan tanpa menunggu retensi atas perintah Skipper "Gausah. Kita buat aja baghdad". Region 2000 + tactical 1000 terkunci 22:13; lima level terkunci 2026-12-22 23:09 (world/region2000/tactical1000 apply region/war350/micro10). Scaffold data/shot plan belum diisi — jangan isi fakta karangan; isi dari naskah terkunci + shot plan yang divonis. Template di sini
+Status 2026-12-21: **naskah Baghdad TERKUNCI v1.0 15:47 WIB** (423 baris VO), produksi jalan tanpa menunggu retensi atas perintah Skipper "Gausah. Kita buat aja baghdad". Region 2000 + tactical 1000 terkunci 22:13; lima level terkunci 2026-12-22 23:09 (world/region2000/tactical1000 apply region/war350/micro20 + blok pasukan skala 0,70, Skipper 2026-12-23 10:33/10:34). Scaffold data/shot plan belum diisi — jangan isi fakta karangan; isi dari naskah terkunci + shot plan yang divonis. Template di sini
 sengaja kosong/TODO supaya tidak ada fakta karangan yang terlihat resmi.
 
 ## Isi

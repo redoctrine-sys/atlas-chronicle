@@ -7,12 +7,22 @@ hilang = ERROR dengan --final (warn tanpa --final).
 log-usage: file markdown proyek; --final ERROR bila file hilang/kosong/tidak
 ada baris entri bertanggal. Log yang hanya mencatat keberhasilan bukan log:
 tanpa --final cukup peringatan bila tidak ada catatan gagal/ulang.
+qc-pixel: log JSON gate piksel (qc-pixel-blok04.json dari
+mapstyle.pixel_qc.qc_frame); temuan tingkat error per frame = ERROR,
+tingkat warn = warn; log hilang/rusak/tanpa frame = ERROR dengan
+--final (warn tanpa --final). Frame yang cakupannya piksel-saja
+(tanpa label_rects/sungai) = warn: overlap label dan sungai putus
+belum diperiksa, PASS-nya tidak penuh.
 
 Pakai:
-  python tools/cek_qc_log.py --qc-ledger ledger.json --log-usage log-usage.md [--final]
+  python tools/cek_qc_log.py --qc-ledger ledger.json --log-usage log-usage.md
+         [--qc-pixel qc-pixel-blok04.json] [--final]
 Exit 2 bila ada ERROR.
 """
 import argparse, json, os, re, sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from mapstyle.pixel_qc import baca_log_qc
 
 QC_FIELDS = ('qc_glif', 'qc_wajah_bernama', 'qc_anakronisme')
 
@@ -55,14 +65,44 @@ def cek_log(path, final):
     return errs, warns
 
 
+def cek_qc_pixel(path, final):
+    errs, warns = [], []
+    if not path:
+        return errs, warns
+    frames, masalah = baca_log_qc(path)
+    for m in masalah:
+        (errs if final else warns).append(m)
+    if not frames and not masalah:
+        (errs if final else warns).append('log QC piksel tanpa frame: %s' % path)
+    for fr in frames:
+        nama = fr.get('frame') or '?'
+        for t in fr.get('temuan') or []:
+            msg = '%s: %s %s' % (nama, t.get('kode'), t.get('pesan'))
+            (warns if t.get('tingkat') == 'warn' else errs).append(msg)
+        cak = fr.get('cakupan') or {}
+        if not cak.get('label_rects') and not cak.get('sungai'):
+            warns.append('%s: cakupan piksel saja (tanpa label_rects/sungai '
+                         'renderer); overlap label + sungai putus belum '
+                         'diperiksa' % nama)
+        if cak.get('ketat') is not True:
+            (errs if final else warns).append(
+                '%s: log gate piksel ditulis mode longgar/tanpa penanda '
+                'ketat; elemen wajib yang tidak dinyatakan belum '
+                'terbukti (lulus palsu ditolak --final)' % nama)
+    return errs, warns
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--qc-ledger', default='')
     ap.add_argument('--log-usage', default='')
+    ap.add_argument('--qc-pixel', default='',
+                    help='log JSON gate piksel (qc-pixel-blok04.json)')
     ap.add_argument('--final', action='store_true')
     a = ap.parse_args()
     errs, warns = [], []
-    for fn, p in ((cek_qc, a.qc_ledger), (cek_log, a.log_usage)):
+    for fn, p in ((cek_qc, a.qc_ledger), (cek_log, a.log_usage),
+                  (cek_qc_pixel, a.qc_pixel)):
         e, w = fn(p, a.final)
         errs += e; warns += w
     for w in warns:

@@ -205,9 +205,10 @@ def render_region(v, clio, active, seeds, labels, cities, city_col, route=None, 
                     dropped.append((g_[0], 'city tambahan: mengalah ke label negara')); continue
                 g_ = (g_[0], g_[1], g_[2], g_[3], g_[4], _moved)
             if any(ovb(g_[4], z) or ovb(g_[5], z) for z in avoid):
-                if g_[0].lower() in {n_.lower() for n_ in LEADER_CITIES}: pend_leader.append(g_)
-                else: dropped.append((g_[0], 'city: event zone'))
-                continue
+                if label_hierarki and g_[0].lower() in _event_kota:
+                    pass  # kota penting event: zona avoid itu zona event-nya sendiri (pin/shield di titik sama); kastil+nama wajib tampil seperti sampel terkunci, bukan gugur 'city: event zone'
+                elif g_[0].lower() in {n_.lower() for n_ in LEADER_CITIES}: pend_leader.append(g_); continue
+                else: dropped.append((g_[0], 'city: event zone')); continue
             if any(ovb(g_[4], z) or ovb(g_[5], z) for z in kb_):
                 if g_[0].lower() in lite and not any(ovb(g_[5], z) for z in kb_):   # story city that lost: dot + name only, no shield
                     g_ = (g_[0], g_[1], g_[2], None, None, g_[5]); kept.append(g_); kb_.append(g_[5]); continue

@@ -84,7 +84,7 @@ def _arrow_poly(P, frac, w0, w1, head):
     tip = Q[-1] + d[-1] * head; hw = w1 * 1.1
     return [tuple(p) for p in left] + [tuple(Q[-1] + nrm[-1] * hw), tuple(tip), tuple(Q[-1] - nrm[-1] * hw)] + [tuple(p) for p in right[::-1]]
 
-def _draw_arrow_gradasi(d, P, frac, fill, edge, fade_a, tipe, S):
+def _draw_arrow_gradasi(d, P, frac, fill, edge, fade_a, tipe, S, lebar=1.0):
     """Panah micro gradasi A TERKUNCI Skipper 2026-12-22 13:50: alpha ekor
     transparan -> kepala pekat per segmen (rout satu-satunya terbalik,
     makin hilang; mundur putus-putus; tembakan titik membesar+pekat;
@@ -104,7 +104,8 @@ def _draw_arrow_gradasi(d, P, frac, fill, edge, fade_a, tipe, S):
             al = int(255 * 0.85 * fade_a * f)
             d.ellipse([_x-r, _y-r, _x+r, _y+r], fill=fill + (al,))
         return
-    w0, w1 = (3 * S, 8 * S) if tipe == 'flank' else (5 * S, 14 * S)
+    w0, w1 = ((3 * S, 8 * S) if tipe == 'flank' else (5 * S, 14 * S))
+    w0, w1 = w0 * lebar, w1 * lebar
     w = w0 + (w1 - w0) * u
     dv = np.gradient(Q, axis=0); dv /= np.hypot(dv[:, 0], dv[:, 1])[:, None] + 1e-9
     nrm = np.stack([-dv[:, 1], dv[:, 0]], 1)

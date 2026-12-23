@@ -31,25 +31,26 @@ Gate:
   banner_region   ERROR ep2+
   panah_micro     ERROR ep2+: panah micro TERKUNCI gradasi A alpha Skipper 2026-12-22 13:50 "Kunci" (ekor transparan -> kepala pekat, rout terbalik); blok micro ber-arrow wajib deklarasi arrow_tipe (serang|flank|mundur|rout|tembakan) + arrow_style=gradasi-alpha-A
   unit_micro      ERROR ep2+: unit micro TERKUNCI Skipper 2026-12-22 13:45 (blok titik memanjang atas-bawah tegak 0, satu logo unit pojok kanan atas infanteri tanpa, leader shield emblem power di posisi logo unit, TANPA banner, kiri vs kanan map rotate utara menyesuaikan); blok micro ber-banner / leader >1 per pihak / leader+logo_unit bersamaan / gaya logo unit bukan outline / gaya shield leader bukan solid = ERROR (vonis final logo outline Skipper 13:49 'Oke kunci'; panah micro gradasi A terkunci 13:50, gate panah_micro)
-  zoom_micro      ERROR ep2+: micro terkunci 10 km (Skipper 2026-12-22 20:32 zoom in lagi -> 10, menggantikan 30 km B 16:05); di luar toleransi 5% wajib alasan_zoom tertulis (laut Petrion pengecualian beralasan)
+  zoom_micro      ERROR ep2+: micro terkunci 20 km (Skipper 2026-12-23 10:33 "Micro ganti 20 km" + 10:34 blok pasukan kecilkan 30%, menggantikan 10 km 2026-12-22 20:32; deklarasi micro 10 lama = ERROR); config war_micro_terkunci zoom_micro_km wajib 20 + blok_pasukan_micro_skala wajib 0.7 (blok 54x132 -> 37,8x92,4 px/1920, logo unit skala 0,85 agar terbaca); di luar toleransi 5% wajib alasan_zoom tertulis
   sungai_micro    ERROR ep2+: sungai micro TERKUNCI gaya Cannae lebar pale blue-grey berlapis tepi arsir KHUSUS micro (Skipper 2026-12-22 16:05 B); config landscape.sungai_micro wajib cannae-* bila war_micro menguncinya, deklarasi sungai_style/sungai_micro shot micro bukan cannae = ERROR; level lain tidak kena gate ini
   base_micro      ERROR ep2+: base micro TERKUNCI map generatif terrain/landscape gaya Cannae sepia (Skipper 2026-12-22 20:25 'Oke kunci. Sekarang aturan untuk micro map adalah map generatif dengan style begitu'); acuan geografi base map kita/map lain/source lain di titik+saat kejadian, representatif tidak presisi, terrain penentu event dijaga, rumput hatch halus, pohon massa wash lembut bukan arsir; moving object code bulat kecil warna wash (bukan massa wash/solid); config landscape.base_micro wajib generatif-* bila war_micro menguncinya, deklarasi base_micro_style/moving_objects shot micro menyimpang = ERROR; khusus micro, level lain tidak kena gate ini
   base_war        ERROR ep2+: base war 350 TERKUNCI map generatif terrain/landscape gaya micro Cannae sepia (Skipper 2026-12-22 20:32 'Oke kunci untuk war map ini'); acuan base map kita/map lain/source lain di titik+saat kejadian, representatif, terrain penentu event dijaga, rumput hatch, pohon wash lembut bukan arsir; moving object code bulat kecil warna wash; kompas+inset parchment sepia BUKAN putih, inset war = tactical map asli; config landscape.base_war wajib generatif-* bila war_micro menguncinya, deklarasi base_war_style/moving_objects/furniture_war shot war menyimpang = ERROR; khusus war
   transisi_region_tactical ERROR ep2+: region->tactical dalam arc = zoom saja 0,8 dtk tanpa blend/pan (Skipper memilih C klip uji 1 Blok 4 2026-12-22); shot tactical sesudah region wajib deklarasi transisi_dari_sebelumnya=zoom-saja bila config menguncinya
   subtitle_plakat ERROR ep2+: subtitle A TERKUNCI plakat perkamen (Skipper 2026-12-22 21:17 'a ini bagus', font 24px 21:35, box A total lebar +30% 515x71 21:43), dasar y=1029 tanpa timeline (dihapus 21:19, dinaikkan 3 px 22:02); config style.subtitle_terkunci wajib model A + Alegreya 24px/1080p + lebar_box_faktor 1.30 + dasar_y_1080p 1029 + maks 2 baris/42 kar, deklarasi subtitle_style menyimpang = ERROR; B klasik krem outline/C tinta halo tidak dipilih
   frame_furniture ERROR ep2+: border/inset/legend/timeline TERKUNCI (Skipper 2026-12-22 21:26 'Oke lock' inset 272); border A sobekan plat buku fill luar putih outline gradasi lembut 8/5px semua level, inset 272x154 jarak 32px tepi dalam border parent asli, legend B ringkas di bawah inset 20px lebar/border/parchment persis inset (world TANPA legend), timeline bar tidak ada; config style.frame_furniture_terkunci wajib model itu, deklarasi frame_style/timeline_bar menyimpang = ERROR
-  region_parchment ERROR ep2+: region 2000 A parchment penuh TERKUNCI (Skipper 2026-12-22 21:38 'A'); terrain tan/sepia, laut krem hangat, wash HARD H3 fill+border saturasi asli penuh (1,00/0,00), legend region tetap; config style.region_parchment_terkunci wajib A-parchment-penuh-wash-hard-H3, deklarasi region_style menyimpang = ERROR; B olive tidak dipilih region, tactical tidak diubah
+  region_parchment ERROR ep2+: region 2000 A parchment penuh TERKUNCI (Skipper 2026-12-22 21:38 'A'); terrain tan/sepia, laut krem hangat, wash dosis +1 gradasi tepi 16 px fill tengah 0,15 saturasi dilembutkan (0,45/0,28), BUKAN HARD H3 (koreksi Skipper 2026-12-23 11:09), legend region tetap; config style.region_parchment_terkunci wajib A-parchment-penuh-wash-dosis1, deklarasi region_style menyimpang = ERROR; B olive tidak dipilih region, tactical tidak diubah
   world_parchment ERROR ep2+: world B parchment olive TANPA legend TERKUNCI (Skipper 2026-12-22 21:33 'B. Tapi tanpa legend', 21:34 'Oke'); daratan olive-sage, laut krem hangat, wash watercolor muted; config style.world_parchment_terkunci wajib B-parchment-olive-tanpa-legend, deklarasi world_style/legend world menyimpang = ERROR; region/tactical tidak diubah
   shield_river_floral ERROR ep2+: shield negara terverifikasi/polos + river curve + border legend+inset plakat sama seperti box subtitle radius8 garis ganda sepia (inset region=world 22:24) tanpa floral + kota penting tanpa ring TERKUNCI (Skipper 2026-12-22 21:52, floral dibatalkan 22:07); charge hanya terverifikasi entitas+tanggal sumber tercatat, ragu=polos, salib bukan default, sabit bukan Muslim generik, legend tanpa entri Shield, river Chaikin bukan poligon tajam, ring kota penting dihapus; config style.shield_river_plakat_terkunci wajib (alias lama shield_river_floral_terkunci diterima transisi) model itu + border_pattern plakat-subtitle-radius8-garis-ganda-sepia + inset_border_pattern plakat-subtitle-radius8-garis-ganda-sepia, deklarasi shield_style/river_style/legend_shield/event_ring/legend_border/inset_border menyimpang = ERROR
   label_sea_presisi ERROR ep2+: letak font SEA PRESISI (Skipper 2026-12-22 22:12; river DIBATALKAN 22:24 "Revert untuk river. Untuk sea simpan" -- label sungai kembali anchor tengah busur lama); laut footprint teks+ombak wajib di air bila mask darat ada dan jauh dari pantai, anchor/sumbu data-shot digeser secukupnya, seluruh footprint di area aman border; ukuran font tidak berubah; config style.label_sea_presisi_terkunci wajib model presisi-footprint-di-air-river-anchor-tengah-busur, deklarasi river_label_style selain anchor-tengah-busur / sea_label_style selain presisi-footprint-di-air = ERROR
   judul_atas_region ERROR ep2+: judul atas region TERKUNCI (Skipper 2026-12-22 22:41, diubah 22:49 tambah tahun + 23:02 border divider acanthus referensi atas seperti semula bawah hanya garis di CENTER atas, diubah 23:29-23:30 scale lebih kecil 10% dan diletakkan mengikuti border agar tidak bertumbukan dengan border peta); format Act {babak}. {arc}: {blok} ({tahun}), prolog/epilog Prologue: {blok} ({tahun}) / Epilogue: {blok} ({tahun}), tahun dari data tanggal jujur, skala 0,90 menyeluruh font31 tinggi92 padding81/1080p y62 di bawah tepi dalam border floral atas (~y56) center x960 tepi kanan maks x1528, border divider acanthus simetris sepia-emas di atas seperti semula + bawah hanya garis lurus tanpa border samping/panel persegi, aset sekali generate rakit code, zona judul keep-out label; config style.judul_atas_region_terkunci wajib model act-arc-blok-tahun-divider-acanthus-atas-ditinggikan-garis-bawah-center-skala90-bawah-border skala 0.9 y_1080p 62, deklarasi judul_atas tanpa tahun/teks menyimpang/model skala lama y8 = ERROR
-  lima_level ERROR ep2+: lima level TERKUNCI (Skipper 2026-12-22 23:09 kunci region, tactical apply semua paket region, update world/region/tactical/war/micro); config style.lima_level_terkunci wajib model lima-level-terkunci-region-final-tactical-apply-region zoom region2000 tactical1000 war350 micro10 inset parent region=world tactical=region war=tactical micro=war; micro20 denah bukan terkunci
-  regrading_war_micro ERROR ep2+: resep Opus 2026-12-23 grade_base per level target war+micro (Skipper 06:15 "Grading kok beda beda.. Minta opus fix"; acuan war/micro terkunci 2026-12-22 23:19); world/region/tactical digrade SEKALI di layer base sebelum sea wash/wash H3/label/furniture, war/micro acuan TIDAK digrade ulang, inset parent dari output final tergrade, sidecar .grade.json wajib; config style.regrading_war_micro_terkunci wajib model grading-base-dosis1-land-region-tactical-land-micro-20261223 acuan [war, micro] level_digrade [world, region, tactical], model lama grade_frame = ERROR; range coklat RGB terkunci (Skipper 07:10) target median sea_world 242,215,167 land_region 241,220,163 land_tactical 241,221,162 land_war 242,215,167 land_micro 245,218,170, median diizinkan +-(8,8,10), deklarasi coklat_rgb di luar range = ERROR
+  lima_level ERROR ep2+: lima level TERKUNCI (Skipper 2026-12-22 23:09 kunci region, tactical apply semua paket region, update world/region/tactical/war/micro); config style.lima_level_terkunci wajib model lima-level-terkunci-region-final-tactical-apply-region zoom region2000 tactical1000 war350 micro20 inset parent region=world tactical=region war=tactical micro=war; micro 20 TERKUNCI Skipper 2026-12-23 10:33 "Micro ganti 20 km" + 10:34 blok pasukan kecilkan 30% menggantikan micro10
+  regrading_war_micro ERROR ep2+: resep Opus 2026-12-23 grade_base per level target war+micro (Skipper 06:15 "Grading kok beda beda.. Minta opus fix"; acuan war/micro terkunci 2026-12-22 23:19); world/region/tactical digrade SEKALI di layer base sebelum sea wash/wash dosis +1/label/furniture, war/micro acuan TIDAK digrade ulang, inset parent dari output final tergrade, sidecar .grade.json wajib; config style.regrading_war_micro_terkunci wajib model grading-base-dosis1-land-region-tactical-land-micro-20261223 acuan [war, micro] level_digrade [world, region, tactical], model lama grade_frame = ERROR; range coklat RGB terkunci (Skipper 07:10) target median sea_world 242,215,167 land_region 241,220,163 land_tactical 241,221,162 land_war 242,215,167 land_micro 245,218,170, median diizinkan +-(8,8,10), deklarasi coklat_rgb di luar range = ERROR
   sea_region ERROR ep2+: sea WASH MASKING SELECTION land mask asli base map opacity 0,75 world+region+tactical TERKUNCI (Skipper 23:50 wash bukan solid + 23:52-23:56 cara fill paksa frame jadi salah, konsul Sonnet: selection ~land di render_base sebelum garis pantai/paper_texture/label; polygon pantai kira-kira/heuristik warna/recolor frame jadi DILARANG) (Skipper 2026-12-22 23:26 "Di tactical juga. Kunci." + 23:29-23:30 "Sea kebiruan.", menggantikan 23:24 sea region = warna sungai war (212,197,164)); sea region+tactical (Mediterania/Persian Gulf/Dead Sea bila tampak) = pigmen wash (172,199,217) opacity rata-rata 0,75 hasil median ~(189,205,209) B>R (23:40 lembut+penuh; 23:43 world ikut; 23:50 wash bukan solid), label sea biru tetap terbaca, tekstur parchment tembus lewat paper_texture sesudah wash; inset REGION di tactical ikut kebiruan bila sea tampak; inset WORLD di region tidak kebiruan (sea world D land micro); label sea/garis pantai/wash pink/furniture tidak berubah; config style.sea_region_terkunci wajib model sea-wash-masking-selection-land-mask-base warna_sea_region [172,199,217] opacity_wash 0.75 level [world, region, tactical], deklarasi sea_region_style/sea_style/sea_tactical_style menyimpang/model sungai-war lama = ERROR; hanya dimensi warna sea, kunci lain tetap
-  castle_micro ERROR ep2+: castle/building micro = DENAH datar tampak atas TERKUNCI bentuk (Skipper 2026-12-22 23:33 'Micro denah castle', meneruskan 20:38 building seperti denah); footprint dinding keliling+menara persegi+gerbang+blok atap/footprint bangunan+jalan+jembatan datar, BUKAN kastel piktorial 3D/menara berdiri; berlaku di zoom micro berapa pun, kunci zoom micro tetap 10 km (frame contoh denah 20 km bukan vonis zoom); config style.castle_micro_terkunci wajib model denah-datar-tampak-atas-footprint-dinding-menara-persegi-gerbang-blok-atap-jalan zoom_micro_km 10, deklarasi castle_style/building_style micro menyimpang/piktorial = ERROR
+  castle_micro ERROR ep2+: castle/building micro = DENAH datar tampak atas TERKUNCI bentuk (Skipper 2026-12-22 23:33 'Micro denah castle', meneruskan 20:38 building seperti denah); footprint dinding keliling+menara persegi+gerbang+blok atap/footprint bangunan+jalan+jembatan datar, BUKAN kastel piktorial 3D/menara berdiri; berlaku di zoom micro berapa pun, kunci zoom micro 20 km (Skipper 2026-12-23 10:33 "Micro ganti 20 km" + 10:34 blok pasukan kecilkan 30%); config style.castle_micro_terkunci wajib model denah-datar-tampak-atas-footprint-dinding-menara-persegi-gerbang-blok-atap-jalan zoom_micro_km 20, deklarasi castle_style/building_style micro menyimpang/piktorial = ERROR
   font_legend_inset ERROR ep2+: font legend + inset SAMA Alegreya seperti subtitle, size disesuaikan (Skipper 2026-12-22 22:53); subtitle Regular 24, legend judul Bold 19 label Medium 18, tab inset Bold 15; config style.font_legend_inset_terkunci wajib model alegreya-sama-subtitle-size-disesuaikan, deklarasi legend_font/inset_font bukan Alegreya = ERROR
   camp_region     ERROR ep2+: camp/event kecil di region dilarang, hanya tactical/war (cincin event kota penting tetap): banner/shield pasukan di region dilarang, hanya tactical/war (Skipper 21:55)
   rail_span       rail.title tidak mencakup tahun shot blok (engine memperbaiki otomatis; hanya info)
+  qc_pixel        log gate piksel qc-pixel-blok04.json (mapstyle.pixel_qc.qc_frame): --final wajib log ada (default <assets>/qc-pixel-blok04.json, atau --qc-pixel <path>), temuan tingkat error = ERROR, warn = warn, log mode longgar/tanpa penanda ketat (elemen wajib tidak dinyatakan) = ERROR --final; tanpa --final log hanya dibaca bila --qc-pixel diberikan eksplisit (preflight biasa berjalan sebelum render)
 
 Gate keras ep2+ (2026-12-21, sesudah rakit final ep1; ep1 legacy = warn/info
 kecuali gate yang sudah keras di ep1): selingan (war aksi_cerita <=3 dtk
@@ -84,6 +85,7 @@ Pakai:
   python tools/preflight.py --assets <ep_assets> [--blocks 1,2,..] [--strict]
          [--episode N] [--episode-dir <folder episode>] [--configs-dir D] [--data-dir D]
          [--overrides <json>] [--deny <json>] [--json out.json] [--md out.md]
+         [--final] [--qc-pixel qc-pixel-blok04.json]
 """
 import argparse, json, os, re, sys
 import math as _math
@@ -121,6 +123,40 @@ WAR_VERB_RE = re.compile(
     r"menyerang|serang(?:an)?|mengepung|kepung|menaklukkan|perang|bertempur|merebut)\b", re.I)
 sys.path.insert(0, ENG)
 from mapstyle.visual_gate import legend_violations as _legend_violations
+from mapstyle.pixel_qc import baca_log_qc as _baca_log_qc_pixel
+
+
+def _temuan_qc_pixel(path, final):
+    """Temuan gate piksel dari log qc-pixel-blok04.json sebagai dict
+    allf preflight. Log hilang/rusak/tanpa frame: ERROR bila final,
+    warn bila tidak. Temuan tingkat error = ERROR, warn = warn."""
+    out = []
+
+    def add(sev, msg):
+        out.append(dict(block=0, shot='*', gate='qc_pixel',
+                        severity=sev, msg=msg))
+    frames, masalah = _baca_log_qc_pixel(path)
+    for m in masalah:
+        add('error' if final else 'warn', m)
+    if not frames and not masalah:
+        add('error' if final else 'warn',
+            'log QC piksel tanpa frame: %s' % path)
+    for fr in frames:
+        nama = fr.get('frame') or '?'
+        for t in fr.get('temuan') or []:
+            add('warn' if t.get('tingkat') == 'warn' else 'error',
+                '%s: %s %s' % (nama, t.get('kode'), t.get('pesan')))
+        cak = fr.get('cakupan') or {}
+        if not cak.get('label_rects') and not cak.get('sungai'):
+            add('warn', '%s: cakupan piksel saja (tanpa label_rects/'
+                        'sungai renderer); overlap label + sungai putus '
+                        'belum diperiksa' % nama)
+        if cak.get('ketat') is not True:
+            add('error' if final else 'warn',
+                '%s: log gate piksel ditulis mode longgar/tanpa '
+                'penanda ketat; elemen wajib yang tidak dinyatakan '
+                'belum terbukti (lulus palsu ditolak --final)' % nama)
+    return out
 
 
 def _shot_level(s, cfg):
@@ -284,10 +320,15 @@ def run_block(assets, n, deny, over, plan):
     if EPISODE[0] >= 2:
         _rp = cfg.get('style', {}).get('region_parchment_terkunci') or {}
         if not (_rp.get('on') is True
-                and _rp.get('model') == 'A-parchment-penuh-wash-hard-H3'
+                and _rp.get('model') == 'A-parchment-penuh-wash-dosis1'
                 and str(_rp.get('legend', '')).startswith('tetap')):
             add('blok%02d' % n, 'region_parchment', 'error',
-                'style.region_parchment_terkunci %r: wajib A-parchment-penuh-wash-hard-H3, legend region tetap (TERKUNCI Skipper 2026-12-22 21:38; B olive tidak dipilih region, tactical tidak diubah)' % (_rp,))
+                'style.region_parchment_terkunci %r: wajib A-parchment-penuh-wash-dosis1, legend region tetap (TERKUNCI Skipper 2026-12-22 21:38; B olive tidak dipilih region, tactical tidak diubah)' % (_rp,))
+        _bg = cfg.get('style', {}).get('border_gradasi') or {}
+        if not (_bg.get('on') is True and float(_bg.get('lebar_px', 0)) == 16
+                and float(_bg.get('fill_tengah', -1)) == 0.15):
+            add('blok%02d' % n, 'region_parchment', 'error',
+                'style.border_gradasi %r: wajib on lebar_px 16 fill_tengah 0.15 (wash dosis +1, koreksi Skipper 2026-12-23 11:09; tanpa gradasi wash jatuh HARD pekat)' % (_bg,))
 
     # shield/river/legend plakat subtitle/tanpa ring TERKUNCI (21:52, floral dibatalkan 22:07, legend=box subtitle 22:08/22:10).
     if EPISODE[0] >= 2:
@@ -364,10 +405,10 @@ def run_block(assets, n, deny, over, plan):
         _ll = cfg.get('style', {}).get('lima_level_terkunci') or {}
         if not (_ll.get('on') is True
                 and _ll.get('model') == 'lima-level-terkunci-region-final-tactical-apply-region'
-                and (_ll.get('zoom_km') or {}) == {'region': 2000, 'tactical': 1000, 'war': 350, 'micro': 10}
+                and (_ll.get('zoom_km') or {}) == {'region': 2000, 'tactical': 1000, 'war': 350, 'micro': 20}
                 and (_ll.get('inset_parent') or {}) == {'region': 'world', 'tactical': 'region', 'war': 'tactical', 'micro': 'war'}):
             add('blok%02d' % n, 'lima_level', 'error',
-                'style.lima_level_terkunci %r: wajib lima-level-terkunci-region-final-tactical-apply-region zoom region2000/tactical1000/war350/micro10 inset region=world tactical=region war=tactical micro=war (TERKUNCI Skipper 2026-12-22 23:09 kunci region, tactical apply semua, world/region/tactical/war/micro; micro20 denah bukan terkunci)' % (_ll,))
+                'style.lima_level_terkunci %r: wajib lima-level-terkunci-region-final-tactical-apply-region zoom region2000/tactical1000/war350/micro20 inset region=world tactical=region war=tactical micro=war (TERKUNCI Skipper 2026-12-22 23:09 lima level; micro 20 Skipper 2026-12-23 10:33 "Micro ganti 20 km" + 10:34 blok pasukan kecilkan 30%% menggantikan micro10, deklarasi micro10 lama ditolak)' % (_ll,))
         # regrading warna map acuan war+micro (Skipper 23:19)
         _rg = cfg.get('style', {}).get('regrading_war_micro_terkunci') or {}
         if not (_rg.get('on') is True
@@ -405,13 +446,22 @@ def run_block(assets, n, deny, over, plan):
                     == 1.25):
             add('blok%02d' % n, 'sea_region', 'error',
                 'style.sea_region_terkunci %r: wajib sea-wash-masking-selection-land-mask-base warna_sea_region [172, 199, 217] opacity_wash 0.75 level [region, tactical] + world tonality land micro D warna_sea_world [248,219,170] target hasil [242,215,167] acuan land micro [245,217,169] level_world [world] tidak kebiruan + world_border_oval tidak-ada-laut-menyatu-satu-sampai-tepi-frame (TERKUNCI Skipper 2026-12-23 07:04 "D" sea world persis tonality land micro bukan sungai micro + 06:02 border oval world dihilangkan warna laut menyatu satu sampai tepi frame selection ~land seluruh frame bukan OCEAN_ONLY globe + 23:50 wash bukan solid; model fill paksa/solid penuh lama, sungai-war 23:24, krem lama, border oval world ditolak; touchup land-sea world wajib opsi D dosis naik 1.25 land olive diperdalam + pantai sepia tegas sea D utuh, Skipper 2026-12-23 07:17)' % (_sr,))
-        # castle micro denah datar, zoom tetap 10 (Skipper 23:33)
+        # castle micro denah datar (Skipper 23:33), zoom micro 20 (2026-12-23 10:33)
         _cm = cfg.get('style', {}).get('castle_micro_terkunci') or {}
         if not (_cm.get('on') is True
                 and _cm.get('model') == 'denah-datar-tampak-atas-footprint-dinding-menara-persegi-gerbang-blok-atap-jalan'
-                and _cm.get('zoom_micro_km') == 10):
+                and _cm.get('zoom_micro_km') == 20):
             add('blok%02d' % n, 'castle_micro', 'error',
-                'style.castle_micro_terkunci %r: wajib denah-datar-tampak-atas-footprint-dinding-menara-persegi-gerbang-blok-atap-jalan zoom_micro_km 10 (TERKUNCI bentuk Skipper 2026-12-22 23:33 Micro denah castle; kastel piktorial micro ditolak, zoom micro tetap 10)' % (_cm,))
+                'style.castle_micro_terkunci %r: wajib denah-datar-tampak-atas-footprint-dinding-menara-persegi-gerbang-blok-atap-jalan zoom_micro_km 20 (TERKUNCI bentuk Skipper 2026-12-22 23:33 Micro denah castle; zoom micro 20 Skipper 2026-12-23 10:33 "Micro ganti 20 km" + 10:34 blok pasukan kecilkan 30%%, zoom 10 lama ditolak)' % (_cm,))
+        # micro 20 km + blok pasukan skala 0,70 (Skipper 2026-12-23
+        # 10:33/10:34): deklarasi lama zoom 10 / skala bukan 0,70 ERROR
+        _wm_cfg = cfg.get('style', {}).get('war_micro_terkunci') or {}
+        if not (_wm_cfg.get('zoom_micro_km') == 20
+                and _wm_cfg.get('blok_pasukan_micro_skala') == 0.7):
+            add('blok%02d' % n, 'zoom_micro', 'error',
+                'style.war_micro_terkunci zoom_micro_km=%r blok_pasukan_micro_skala=%r: wajib 20 + 0.7 (TERKUNCI Skipper 2026-12-23 10:33 "Micro ganti 20 km" + 10:34 blok pasukan kecilkan 30%%; micro 10 km lama ditolak, blok pasukan micro 30%% lebih kecil 54x132 -> 37,8x92,4 px/1920 logo skala 0,85)'
+                % (_wm_cfg.get('zoom_micro_km'),
+                   _wm_cfg.get('blok_pasukan_micro_skala')))
         # font legend+inset sama Alegreya seperti subtitle (22:53)
         _fl = cfg.get('style', {}).get('font_legend_inset_terkunci') or {}
         if not (_fl.get('on') is True
@@ -530,9 +580,9 @@ def run_block(assets, n, deny, over, plan):
                     add(k, 'font_legend_inset', 'error',
                         '%s %r: wajib Alegreya sama seperti subtitle (TERKUNCI Skipper 2026-12-22 22:53, size disesuaikan)' % (_fk, _fv))
             _dek_rp = s.get('region_style') or (r_ or {}).get('region_style')
-            if _dek_rp and _dek_rp != 'A-parchment-penuh-wash-hard-H3':
+            if _dek_rp and _dek_rp != 'A-parchment-penuh-wash-dosis1':
                 add(k, 'region_parchment', 'error',
-                    'region_style %r: wajib A-parchment-penuh-wash-hard-H3 (TERKUNCI Skipper 2026-12-22 21:38)' % (_dek_rp,))
+                    'region_style %r: wajib A-parchment-penuh-wash-dosis1 (TERKUNCI Skipper 2026-12-22 21:38)' % (_dek_rp,))
             _dek_wp = s.get('world_style') or (r_ or {}).get('world_style')
             if _dek_wp and _dek_wp != 'B-parchment-olive-tanpa-legend':
                 add(k, 'world_parchment', 'error',
@@ -778,6 +828,42 @@ def run_block(assets, n, deny, over, plan):
             if _dek_castle and _dek_castle != 'denah-datar-tampak-atas-footprint-dinding-menara-persegi-gerbang-blok-atap-jalan':
                 add(k, 'castle_micro', 'error',
                     'castle_style micro %r: wajib denah-datar-tampak-atas-footprint-dinding-menara-persegi-gerbang-blok-atap-jalan denah datar tampak atas, bukan kastel piktorial 3D/menara berdiri (TERKUNCI Skipper 2026-12-22 23:33)' % (_dek_castle,))
+        # label kota micro dekat kota (Skipper 2026-12-23 11:00
+        # 'keterangan nama kota baghdadnya terlalu jauh'): label
+        # event/kota micro wajib anchor_frac tepi kota dan pusat
+        # label <=0,075 frame dari anchor (rect-ke-anchor <=72px
+        # dicek pixel_qc LABEL_KOTA_TERLALU_JAUH).
+        if EPISODE[0] >= 2 and _shot_level(s, cfg) == 'micro':
+            for _l in ((s.get('war') or {}).get('map_labels') or []):
+                if _l.get('kind', 'kota') not in ('event', 'kota'):
+                    continue
+                _af = _l.get('anchor_frac')
+                if not _af:
+                    add(k, 'label_kota_micro', 'error',
+                        'label kota micro %r tanpa anchor_frac tepi kota: wajib anchor agar jarak label-kota terukur (Skipper 2026-12-23 11:00)' % (_l.get('text'),))
+                    continue
+                _dx = float(_l.get('x_frac', 0)) - float(_af[0])
+                _dy = float(_l.get('y_frac', 0)) - float(_af[1])
+                if (_dx * _dx + _dy * _dy) ** 0.5 > 0.075:
+                    add(k, 'label_kota_micro', 'error',
+                        'label kota micro %r di (%.3f,%.3f) terlalu jauh dari anchor kota (%.3f,%.3f): pusat label maks 0,075 frame, rect-ke-anchor maks 72px/1920 (Skipper 2026-12-23 11:00)' % (_l.get('text'), _l.get('x_frac'), _l.get('y_frac'), _af[0], _af[1]))
+        # blok garnisun micro bukan di tengah kota (Skipper
+        # 2026-12-23 11:19 'hitam hitam seperti blok pasukan di
+        # tengah kota'): sektor 'dalam kota' wajib rapat dinding
+        # (>=0,09 frame dari site_px_frac), warna biru terbaca
+        # (72,102,140) bukan nyaris hitam; pengepung di luar dinding.
+        if EPISODE[0] >= 2 and _shot_level(s, cfg) == 'micro':
+            _war_m = s.get('war') or {}
+            _site_f = _war_m.get('site_px_frac') or (0.5, 0.5)
+            for _sek in ((_war_m.get('encirclement') or {}).get('sektor') or []):
+                if 'dalam' not in str(_sek.get('arah', '')).lower():
+                    continue
+                for _pf in (_sek.get('pos_frac') or []):
+                    _d = ((float(_pf[0]) - float(_site_f[0])) ** 2 +
+                          (float(_pf[1]) - float(_site_f[1])) ** 2) ** 0.5
+                    if _d < 0.09:
+                        add(k, 'blok_tengah_kota_micro', 'error',
+                            'blok garnisun micro %r di (%.3f,%.3f) terlalu tengah kota (jarak %.3f frame dari site, min 0,09 rapat dinding): pasukan bertahan di dinding, pengepung di luar dinding, bukan blok hitam di tengah kota (Skipper 2026-12-23 11:19)' % (_sek.get('pihak'), _pf[0], _pf[1], _d))
         # base war TERKUNCI generatif style micro (Skipper 2026-12-22
         # 20:32 'Oke kunci untuk war map ini'): generatif hanya
         # terrain/landscape base kosong, moving object code bulat
@@ -1010,6 +1096,12 @@ def main():
     ap.add_argument('--deny', default='', help='default: <data-dir>/label-deny-list.json bila ada')
     ap.add_argument('--json', default='')
     ap.add_argument('--md', default='')
+    ap.add_argument('--final', action='store_true',
+                    help='gate final sesudah render: wajib log QC piksel '
+                         '(default <assets>/qc-pixel-blok04.json)')
+    ap.add_argument('--qc-pixel', default='',
+                    help='path log QC piksel; tanpa --final hanya dibaca '
+                         'bila flag ini diberikan')
     a = ap.parse_args()
     plan = jload(os.path.join(a.assets, 'shot_plan.json'))
     EPISODE[0] = a.episode or (1 if re.search(r'1204|Constantinople|1198', str(plan.get('proyek', ''))) else 2)
@@ -1197,6 +1289,12 @@ def main():
         elif gap > 45:
             allf.append(dict(block=0, shot=k1, gate='jeda_still', severity='warn',
                              msg='jeda still %.0f dtk sesudah %s (>45 dtk)' % (gap, k0)))
+    # gate piksel: --final membaca log qc-pixel-blok04.json (wajib ada);
+    # tanpa --final hanya bila --qc-pixel eksplisit (pre-render belum ada log)
+    if a.final or a.qc_pixel:
+        allf += _temuan_qc_pixel(
+            a.qc_pixel or os.path.join(a.assets, 'qc-pixel-blok04.json'),
+            a.final)
     by = {}
     for f in allf:
         by.setdefault(f['gate'], {}).setdefault(f['severity'], 0)

@@ -1188,7 +1188,7 @@ sebelum hal-hal itu diperiksa.
 - **Region 2000 + tactical 1000 TERKUNCI + analisa label
   negara/vassal — 2026-12-21 20:57-22:14 WIB** atas vonis
   Skipper (font region nomor 2; kota region dikurangi dan
-  tersebar semua wilayah frame; banner hanya tactical/war;
+  tersebar semua wilayah frame; banner hanya region/tactical [tactical/war digantikan 2026-12-23 09:26];
   camp/event kecil hanya tactical/war; font kota naik,
   kota besar region turun 20%, kota kecil naik, font kota
   kecil +25%, sungai tactical +30%; kota tactical penuh
@@ -1366,7 +1366,7 @@ sebelum hal-hal itu diperiksa.
   fade ≤0,15 dtk, kontak/cue ±2 frame, gate bertahap) berstatus
   [usulan uji], bukan gerbang, sampai klip uji divonis
   mata/telinga Skipper. Yang tetap terkunci terpisah tidak ikut
-  longgar: peta kosong >3/>6 dtk, banner hanya tactical/war,
+  longgar: peta kosong >3/>6 dtk, banner hanya region/tactical [tactical/war digantikan 2026-12-23 09:26],
   region 2000/tactical 1000. Catatan status ini dipropagasi ke
   map-timeline/story-and-shots/pencipta-bgm-sfx/video-qa.
 - **Three.js:** repo terpisah `threejs-skill-lab`, kategori
@@ -1377,15 +1377,15 @@ sebelum hal-hal itu diperiksa.
 
 - **2026-12-22 20:32 WIB — War map TERKUNCI generatif gaya micro.** Skipper 20:28 "Coba deh", 20:30 suka war map ini, kompas/inset jangan putih base colour-nya, 20:32 inset pakai tactical map yang benar, "Oke kunci untuk war map ini" atas frame war Baghdad 350 km generatif style micro kompas/inset parchment. War 350 bukan kandidat lagi (skala laut war tetap terbuka). Generatif hanya terrain/landscape base kosong beracuan base map kita/map lain/source lain di titik+saat kejadian, representatif, terrain penentu event dijaga, rumput hatch, pohon wash lembut bukan arsir; moving object code bulat kecil warna wash; kompas+inset parchment sepia bukan putih, inset war = tactical asli. Propagasi config `base_war_terkunci`/`landscape.base_war: generatif-*` 24 blok, data-shot Blok 4 B4-05/B4-06/B4-11 deklarasi, gate `base_war` + tes, skill map-timeline/story-and-shots/atlas-chronicle-engine, checklist, episode yaml. Integrasi render produksi belum selesai.
 
-- **2026-12-22 20:32 WIB — Micro zoom TERKUNCI 10 km.** Skipper: "Micro war perlu zoom in lagi deh" lalu memilih "10" (dari opsi 10/5 km). Micro 10 km menggantikan 30 km (B 16:05, sebelumnya 60 km); style base generatif terkunci 20:25, sungai Cannae khusus micro, unit/panah terkunci tidak berubah; region/tactical/war/world tidak berubah. Frame contoh Baghdad 10 km: tembok/atap kota terbaca besar (relevan castle war), kompas/inset parchment, inset micro = war, scale bar 2 km. Propagasi config `zoom_micro_km: 10` 24 blok + episode yaml, data-shot Blok 4 B4-09/B4-10 cam 10 km, gate `zoom_micro` (10 km; micro 30 lama = ERROR) + tes, skill map-timeline/story-and-shots/atlas-chronicle-engine, checklist. Posisi pasukan schematic [BELUM VERIFIED]; renderer blok titik micro + integrasi base generatif render produksi belum selesai.
+- **[DIGANTIKAN 2026-12-23 10:33 micro 20 km + blok skala 0,70 — riwayat, tidak berlaku] 2026-12-22 20:32 WIB — Micro zoom TERKUNCI 10 km.** Skipper: "Micro war perlu zoom in lagi deh" lalu memilih "10" (dari opsi 10/5 km). Micro 10 km menggantikan 30 km (B 16:05, sebelumnya 60 km); style base generatif terkunci 20:25, sungai Cannae khusus micro, unit/panah terkunci tidak berubah; region/tactical/war/world tidak berubah. Frame contoh Baghdad 10 km: tembok/atap kota terbaca besar (relevan castle war), kompas/inset parchment, inset micro = war, scale bar 2 km. Propagasi config `zoom_micro_km: 10` 24 blok + episode yaml, data-shot Blok 4 B4-09/B4-10 cam 10 km, gate `zoom_micro` (10 km; micro 30 lama = ERROR) + tes, skill map-timeline/story-and-shots/atlas-chronicle-engine, checklist. Posisi pasukan schematic [BELUM VERIFIED]; renderer blok titik micro + integrasi base generatif render produksi belum selesai.
 
 - **2026-12-22 21:17 WIB — Subtitle A TERKUNCI plakat perkamen.** Skipper atas contact sheet subtitle A/B/C: "a ini bagus". A = plakat parchment semi-opaque gradasi krem alpha 238, garis ganda sepia, teks tinta Alegreya 40 px/1080p rata tengah, maks 2 baris × 42 karakter, bawah-tengah dengan tepi bawah 14 px di atas timeline scroll (1080p y_bawah=934, scroll_top=948); lebar mengikuti cue terpanjang + padding persis frame A, lebar tetap belum divonis. B klasik krem outline dan C tinta halo tidak dipilih; band cokelat ep1 hanya episode 1 apa adanya. Scope ep2+ semua level map + still, pengecualian kartu kutipan L27 tetap. Propagasi config `style.subtitle_terkunci` 24 blok + episode yaml, renderer `mapstyle/subtitle_plakat.py`, gate `subtitle_plakat` ERROR ep2+ + tes, skill map-timeline/story-and-shots/atlas-chronicle-engine/video-qa, checklist. Border sobekan plat buku + timeline scroll pada frame acuan belum dikunci oleh vonis ini; integrasi plakat ke frame final menunggu vonis border/timeline.
 
-- **2026-12-22 21:26 WIB — Frame furniture TERKUNCI: border sobekan plat buku A, inset 272, legend sama inset, tanpa timeline.** Skipper "Oke lock" atas inset 272 (rekomendasi Kowalski dosis 300/272/240). Rangkaian: border A plat ikut tersobek fill luar putih murni (YouTube tanpa alpha) outline edge gradasi lembut 8px dalam/5px luar peak alpha 0.52 tinta (116,84,50) tanpa line/wash tepi, semua level map ep2+; timeline bar dihapus 21:19 "Pertama. Timeline bar hapus dulu" (scroll paper tidak dipakai, subtitle A dasar y=1032 menggantikan 14px di atas scroll); inset pojok kanan atas 272x154px/1080p (80% 340x192 satu faktor skala) jarak 32px tepi dalam border, parent asli, parchment bukan putih; legend B ringkas kontekstual hanya simbol dipakai shot, di bawah inset 20px, lebar persis inset, border persis inset (62,44,28) 3px tajam, parchment persis inset (237,208,159). Propagasi config style.frame_furniture_terkunci 24 blok + episode yaml, renderer mapstyle/frame_furniture.py, gate frame_furniture ERROR ep2+ + tes, skill map-timeline/story-and-shots/atlas-chronicle-engine/video-qa, checklist. Zoom micro tetap 10km (frame acuan micro20 denah bukan vonis zoom/building); integrasi border render produksi belum selesai; ep1 apa adanya.
+- **2026-12-22 21:26 WIB — Frame furniture TERKUNCI: border sobekan plat buku A, inset 272, legend sama inset, tanpa timeline.** Skipper "Oke lock" atas inset 272 (rekomendasi Kowalski dosis 300/272/240). Rangkaian: border A plat ikut tersobek fill luar putih murni (YouTube tanpa alpha) outline edge gradasi lembut 8px dalam/5px luar peak alpha 0.52 tinta (116,84,50) tanpa line/wash tepi, semua level map ep2+; timeline bar dihapus 21:19 "Pertama. Timeline bar hapus dulu" (scroll paper tidak dipakai, subtitle A dasar y=1032 menggantikan 14px di atas scroll); inset pojok kanan atas 272x154px/1080p (80% 340x192 satu faktor skala) jarak 32px tepi dalam border, parent asli, parchment bukan putih; legend B ringkas kontekstual hanya simbol dipakai shot, di bawah inset 20px, lebar persis inset, border persis inset (62,44,28) 3px tajam, parchment persis inset (237,208,159). Propagasi config style.frame_furniture_terkunci 24 blok + episode yaml, renderer mapstyle/frame_furniture.py, gate frame_furniture ERROR ep2+ + tes, skill map-timeline/story-and-shots/atlas-chronicle-engine/video-qa, checklist. Zoom micro saat itu 10 km [DIGANTIKAN 2026-12-23 10:33: micro 20 km terkunci]; integrasi border render produksi belum selesai; ep1 apa adanya.
 
 - **2026-12-22 21:35 WIB — Subtitle A font 24 + world B parchment olive tanpa legend TERKUNCI.** Rangkaian: world parchment ditanya 21:30, A penuh vs B olive ditampilkan, Skipper 21:33 "B. Tapi tanpa legend", 21:34 "Oke", lalu "font subtitle dan ukuran box subtitlenya kecilkan sekitar 30%", 21:35 "Font buat 24" + "24 px". Subtitle A ep2+ semua level+still: Alegreya **24 px/1080p** menggantikan 40 px, box proporsional padding 26x9 line gap 5 radius 8 garis dalam inset 4, acuan cue 2 baris 396x71 px, dasar y=1032 tanpa timeline. World ep2+: **B parchment olive** (daratan olive-sage hue 58 land_sat_keep 0,62, laut krem hangat hue 42, wash watercolor muted wash_sat_keep 0,60 campur parchment 0,18) **tanpa legend**; A parchment penuh tidak dipilih, legend level lain tetap, region/tactical coloring tidak diubah. Propagasi config subtitle_terkunci + world_parchment_terkunci 24 blok + episode yaml, renderer subtitle_plakat.py + world_parchment.py + frame_furniture.py, gate subtitle_plakat (24px) + world_parchment ERROR ep2+ + tes, skill map-timeline/story-and-shots/atlas-chronicle-engine/video-qa, checklist. Label/wash world acuan masih ep1 1204-an, produksi ep2 digambar ulang data 1258; integrasi render final belum selesai; ep1 apa adanya.
 
-- **2026-12-22 21:38 WIB — Region 2000 A parchment penuh TERKUNCI.** Skipper 21:36 "Jika coloring dibuat parchment style juga gimana?" atas region; A penuh vs B olive ditampilkan, 21:38 Skipper memilih "A". Region ep2+: terrain tan/sepia (hue 36 shift 0,65 terrain_sat_keep 0,82), laut krem hangat hue 42, wash HARD H3 fill+border saturasi asli dipertahankan penuh (wash_sat_keep 1,00 campur parchment 0,00) hue dipertahankan, tekstur + grain halus; B olive tidak dipilih region, legend region tetap B ringkas 272, tactical coloring tidak diubah (belum dijawab), shield salib Abbasid/Mongol/Mosul data emblem lama tetap wajib diganti sebelum produksi. Propagasi config region_parchment_terkunci 24 blok + episode yaml, renderer region_parchment.py, gate region_parchment ERROR ep2+ + tes, skill map-timeline/story-and-shots/atlas-chronicle-engine/video-qa, checklist. Skipper 21:39 "Wash area dibuat lebih hard. Baik fill atau bordernya", dosis A lembut 0,45/0,28 vs H1 0,70/0,15 vs H2 0,85/0,08 vs H3 1,00/0,00 ditampilkan, 21:40 Skipper memilih "H3" — wash HARD H3 fill+border saturasi asli dipertahankan penuh, model gate A-parchment-penuh-wash-hard-H3 (wash lembut lama = ERROR). Acuan region2000-a-wash-hard-h3-20261222.png; integrasi render final belum selesai; ep1 apa adanya.
+- **[WASH DIGANTIKAN 2026-12-23 11:09 dosis +1, bukan HARD H3 — riwayat] 2026-12-22 21:38 WIB — Region 2000 A parchment penuh TERKUNCI.** Skipper 21:36 "Jika coloring dibuat parchment style juga gimana?" atas region; A penuh vs B olive ditampilkan, 21:38 Skipper memilih "A". Region ep2+: terrain tan/sepia (hue 36 shift 0,65 terrain_sat_keep 0,82), laut krem hangat hue 42, wash HARD H3 fill+border saturasi asli dipertahankan penuh (wash_sat_keep 1,00 campur parchment 0,00) hue dipertahankan, tekstur + grain halus; B olive tidak dipilih region, legend region tetap B ringkas 272, tactical coloring tidak diubah (belum dijawab), shield salib Abbasid/Mongol/Mosul data emblem lama tetap wajib diganti sebelum produksi. Propagasi config region_parchment_terkunci 24 blok + episode yaml, renderer region_parchment.py, gate region_parchment ERROR ep2+ + tes, skill map-timeline/story-and-shots/atlas-chronicle-engine/video-qa, checklist. Skipper 21:39 "Wash area dibuat lebih hard. Baik fill atau bordernya", dosis A lembut 0,45/0,28 vs H1 0,70/0,15 vs H2 0,85/0,08 vs H3 1,00/0,00 ditampilkan, 21:40 Skipper memilih "H3" — wash HARD H3 fill+border saturasi asli dipertahankan penuh, model gate A-parchment-penuh-wash-hard-H3 (wash lembut lama = ERROR). Acuan region2000-a-wash-hard-h3-20261222.png; integrasi render final belum selesai; ep1 apa adanya.
 
 - **2026-12-22 21:43 WIB — Box subtitle A total lebar +30% TERKUNCI; world B tetap terkunci.** Skipper 21:42 atas world B subtitle font24: "Box subtitle besarkan kanan kiri masing masing 30%". Dua tafsir ditampilkan: A total lebar +30% box 396→515 px (tiap sisi +59 px), B tiap sisi +30% box 396→634 px (total +60%); 21:43 Skipper memilih "A". Subtitle A ep2+ semua level+still: font Alegreya tetap 24 px/1080p, tinggi box acuan tetap 71 px, dasar y=1032 tanpa timeline; lebar dasar mengikuti cue terpanjang + padding dasar lalu total lebar box ×1,30 simetris kanan-kiri (`lebar_box_faktor: 1.3`), bukan lebar tetap 515 px untuk semua cue. World B parchment olive tanpa legend tidak berubah dan tetap terkunci (21:33/21:34, ter-push 15b70fa). Propagasi config subtitle_terkunci 24 blok + episode yaml, renderer subtitle_plakat.py, gate subtitle_plakat ERROR ep2+ (faktor lama 1,0 = ERROR) + tes, skill map-timeline/story-and-shots/atlas-chronicle-engine/video-qa, checklist. Acuan world-b-subtitle-box-lebar-a-total30-20261222.png; integrasi render final belum selesai; ep1 apa adanya.
 
@@ -1493,9 +1493,9 @@ Skipper: "Tambahkan tahun fall of baghdad (1293)" (22:49) + border judul style r
 Skipper: "Setelah ini kunci region map. Tactical map apply ini semua juga. Setelah itu update semua repo berkaitan dengan world map terkunci, region map terkunci, tactical map terkunci, war map, dan micro map".
 
 - **Satu paket furniture semua level:** border sobekan plat buku A fill luar putih, judul atas divider acanthus (ornamen atas, bawah garis saja) center `Act {babak}. {arc}: {blok} ({tahun})`, subtitle A plakat Alegreya 24 dasar y1029, inset parent asli 272x154 kanan atas border plakat subtitle, legend B ringkas 272 di bawah inset font Alegreya tanpa entri Shield, tanpa timeline bar.
-- **World:** B parchment olive, tanpa legend/inset. **Region 2000:** A parchment penuh wash HARD H3, inset WORLD, legend 272x112, shield polos terverifikasi, river anchor tengah, sea presisi, tanpa ring. **Tactical 1000:** apply semua paket region (parchment/wash, border, judul, inset REGION, legend, font, subtitle, shield polos, tanpa ring); banner/camp/event kecil tetap hanya tactical+war. **War 350:** base generatif gaya micro + moving code, inset TACTICAL. **Micro 10:** base generatif Cannae + moving code, inset WAR kanan atas; micro 20 denah BUKAN terkunci.
+- **World:** B parchment olive, tanpa legend/inset. **Region 2000:** A parchment penuh wash dosis +1 gradasi [HARD H3 digantikan 2026-12-23 11:09], inset WORLD, legend 272x112, shield polos terverifikasi, river anchor tengah, sea presisi, tanpa ring. **Tactical 1000:** apply semua paket region (parchment/wash, border, judul, inset REGION, legend, font, subtitle, shield polos, tanpa ring); banner hanya region+tactical [digantikan 2026-12-23 09:26]; camp/event kecil hanya tactical+war. **War 350:** base generatif gaya micro + moving code, inset TACTICAL. **Micro 20 km:** base generatif Cannae + moving code blok skala 0,70, inset WAR kanan atas [menggantikan micro 10, 2026-12-23 10:33/10:34].
 - Acuan: contact-sheet-lima-level-terkunci-20261222.png + frame final per level (world/region/tactical/war/micro10-terkunci-final-20261222.png, tactical1000-apply-region-terkunci-20261222.png).
-- Propagasi: config `style.lima_level_terkunci` model `lima-level-terkunci-region-final-tactical-apply-region` 24 blok + episode yaml, gate `lima_level` ERROR ep2+ (menolak micro20 sebagai terkunci), renderer `frame_furniture.LIMA_LEVEL_TERKUNCI` + alias judul_atas, skill map-timeline/story-and-shots/video-qa/atlas-chronicle-engine, checklist.
+- Propagasi: config `style.lima_level_terkunci` model `lima-level-terkunci-region-final-tactical-apply-region` 24 blok + episode yaml, gate `lima_level` ERROR ep2+ (menolak micro 10 lama), renderer `frame_furniture.LIMA_LEVEL_TERKUNCI` + alias judul_atas, skill map-timeline/story-and-shots/video-qa/atlas-chronicle-engine, checklist.
 - Belum selesai, jangan diklaim: integrasi renderer produksi base generatif war/micro, dot-block micro, border sobekan, inset parent geografi asli; posisi pasukan/jalan schematic BELUM VERIFIED; kompas/scale bar belum seragam final; timing legend belum divonis.
 
 ## Regrading warna map acuan war/micro — TERKUNCI 2026-12-22 23:19 WIB
@@ -1505,7 +1505,7 @@ Skipper membalas contact sheet lima level terkunci: "Regrading warna mapnya. Acu
 - **Acuan:** war 350 + micro 10, tidak digrade ulang. **Digarde:** world/region/tactical ke tan-sepia hangat war/micro — B turun kuat, G turun sedang, saturasi + kontras naik lembut. Parameter terkunci: gain R 0,985 G 0,94 B 0,855 (biru-dominan 0,93, skala biru 0,18), sat boost 0,18 berkurang pada piksel jenuh, kontras 1,06 pivot 0,65, luar plat putih dilindungi.
 - **Pembeda dipertahankan:** teal Abbasid tetap hijau-dominan, pink Zengid tetap merah-dominan, olive world tetap terbedakan dari laut krem; sungai/teal biru-dominan dilindungi sebagian; tinta label + titik merah kota tetap terbaca; plakat subtitle/legend/border+tab inset dilindungi; isi inset parent ikut digrade (world di region, region di tactical, tactical di war; war di micro sudah acuan).
 - **Median terukur** (eksklusi putih + teks gelap, metode sama sebelum/sesudah): world (237,222,187)->(239,211,157), region (228,217,189)->(230,206,160), tactical (230,220,194)->(232,210,165), acuan war (235,206,157), micro (236,210,163). Frame 1920x1080, sudut luar putih.
-- **Hanya warna map berubah:** zoom world/region2000/tactical1000/war350/micro10, inset parent, legend 272, subtitle Alegreya 24 y1029, judul divider, shield polos terverifikasi, river curve, kota tanpa ring, sea presisi, border sobekan plat buku tetap.
+- **Hanya warna map berubah:** zoom world/region2000/tactical1000/war350/micro10 (micro kini 20 km, Skipper 2026-12-23 10:33 — lihat seksi vonis micro 20 di akhir), inset parent, legend 272, subtitle Alegreya 24 y1029, judul divider, shield polos terverifikasi, river curve, kota tanpa ring, sea presisi, border sobekan plat buku tetap.
 - Propagasi: renderer `mapstyle/regrading_war_micro.py`, config `style.regrading_war_micro_terkunci` model `regrading-acuan-war-micro-tan-sepia` 24 blok + episode yaml, gate `regrading_war_micro` ERROR ep2+ (menolak tanpa regrading/model lama), skill map-timeline/story-and-shots/video-qa/atlas-chronicle-engine, checklist. Acuan: contact-sheet-lima-level-regrading-20261222.png + contact-sheet-sebelum-sesudah-regrading-20261222.png.
 - Belum selesai, jangan diklaim: integrasi render produksi block_engine masih layout ep1 (fungsi grade + gate tersedia, jalur render produksi belum memakai grade ini); label ZENGID Mosul masih salah entitas 1257 (Lu'lu').
 
@@ -1531,7 +1531,7 @@ Skipper: "Di tactical juga. Kunci." (23:26) lalu judul scale lebih kecil 10% dan
 Skipper: "Micro denah castle", meneruskan kandidat 20:38 "20km. Tapi castle jangan berbentuk seperti itu. Building ada seperti denah".
 
 - **Yang dikunci: bentuk.** Castle/building micro = denah datar tampak atas (footprint dinding keliling, menara persegi, gerbang, blok atap/footprint bangunan, jalan, jembatan datar), bukan kastel piktorial 3D/menara berdiri frame micro10 lama. Berlaku di zoom micro berapa pun.
-- **Zoom tidak berubah:** kunci zoom micro tetap 10 km (e49cefa). Frame contoh Baghdad memakai base denah kandidat 20 km agar denah kota terbaca utuh; zoom frame 20 km jujur dilabeli di contact sheet, bukan vonis zoom baru dan tidak mengubah config/gate zoom.
+- **Zoom micro:** [DIGANTIKAN 2026-12-23 10:33: micro 20 km terkunci + blok skala 0,70] saat itu kunci 10 km (e49cefa), frame contoh denah 20 km dilabeli di contact sheet, bukan vonis zoom baru dan tidak mengubah config/gate zoom.
 - **Frame:** micro-baghdad-denah-castle-20261222.png 1920x1080 sudut luar putih, furniture terbaru (judul divider center skala 90% di bawah border, inset WAR 272x154 kanan atas, legend Alegreya tanpa Shield, subtitle A Alegreya 24 y1029, border sobekan plat buku), blok wash titik kecil + panah gradasi A. Contact sheet sebelum/sesudah: contact-sheet-micro-denah-castle-20261222.png.
 - Propagasi: config `style.castle_micro_terkunci` model `denah-datar-tampak-atas-footprint-dinding-menara-persegi-gerbang-blok-atap-jalan` 24 blok + episode yaml, data-shot Blok4 B4-09/B4-10 `castle_style`, gate `castle_micro` ERROR ep2+ (piktorial/deklarasi menyimpang/zoom bukan 10 ditolak) + tes, skill map-timeline/story-and-shots/video-qa/atlas-chronicle-engine, checklist.
 - Posisi pasukan schematic BELUM VERIFIED; integrasi renderer denah castle ke render produksi belum selesai (frame contoh code di atas base denah generatif).
@@ -1625,7 +1625,7 @@ Parameter terkunci di layer base: gain region (1,190,0,980,0,820),
 tactical (1,190,0,975,0,800), saturasi 1,18, kontras 1,05,
 soft-knee 0,97. Coklat1/2/3 (dE 9,0-15,5, terlalu gelap-kuning)
 dan kandidat land micro TIDAK dipilih. Sea region/tactical tetap
-kebiruan lembut, wash H3 utuh, sea world D utuh. Model:
+kebiruan lembut, wash dosis +1 [HARD H3 digantikan 11:09], sea world D utuh. Model:
 grading-base-dosis1-land-region-tactical-land-micro-20261223.
 Acuan: contact-sheet-lima-level-final-dosis1-20261223.png.
 Commit atas vonis ini; push paket kunci atas perintah Skipper 2026-12-23 07:22 (HEAD 2fbdc84).
@@ -1707,3 +1707,85 @@ kanoniknya (rujukan disatukan). Duplikat yang path-nya memang
 dirujuk masing-masing ditahan: font Alegreya dua nama/path aktif,
 set review-image v16/v17/v18 dan salinan mapstyle-nya, label JSON
 per tahap. Hunk lama EDGE_AA tidak ikut.
+
+## Vonis banner region/tactical + wash HARD H3 — 2026-12-23 09:26-09:28 WIB [wash DIGANTIKAN 11:09 dosis +1; banner tetap berlaku]
+
+Skipper memvonis: **banner hanya di region dan tactical**
+(bukan war/micro/world; mengubah aturan lama tactical/war) dan
+**wash HARD H3 dikunci, gradasi dibersihkan dari config** [DIGANTIKAN 2026-12-23 11:09: wash dosis +1, gradasi dikembalikan].
+Propagasi Lane A: `region_tactical_terkunci.banner_hanya`
+= [region, tactical] dan `style.border_gradasi` dihapus di
+24 config ep2; engine men-strip shield/banner pasukan di level
+di luar banner_hanya dan menggambar `banner_pasukan` data-shot
+di region/tactical; skill map-timeline + ATURAN-AKTIF
+diperbarui (bagian border gradasi lama = riwayat). Gradasi
+lain yang terkunci (panah gradasi A war/micro, gradasi edge
+sobekan border, plakat) tidak diubah vonis ini. Banner tampil
+bila shot mendeklarasikan pasukan beraksi, bukan wajib tiap
+shot region/tactical (B4-01 region 1257 tanpa banner seperti
+frame terkunci; B4-03 tactical banner Mongols sampel).
+
+## Vonis micro 20 km + blok pasukan kecil 30% — 2026-12-23 10:33-10:34 WIB
+
+Skipper memvonis: **"Micro ganti 20 km"** (10:33) lalu **"Micro
+ganti 20. Tapi ukuran blok pasukannya kecilkan 30%"** (10:34).
+Kunci baru menggantikan kunci micro 10 km 2026-12-22 20:32
+(seksi 20:32 di atas = riwayat digantikan, tidak ditulis ulang):
+micro **20 km**, blok titik pasukan micro skala **0,70**
+(54x132 -> 37,8x92,4 px/1920, grid 5x13 + kerapatan titik sama,
+radius titik ikut lebar blok; logo unit + leader shield skala
+**0,85** bukan 0,70 supaya outline cav/arch tetap terbaca di
+1080p — penyesuaian proporsi dilaporkan ke Skipper). War 350,
+region 2000, tactical 1000, world, banner hanya region+tactical,
+wash dosis +1 [HARD H3 digantikan 11:09], inset micro = WAR, sungai Cannae khusus
+micro, denah castle datar tidak berubah. Scale bar micro
+0-2-4 km. Propagasi: config 24 blok ep2 + episode yaml
+(`zoom_micro_km: 20`, `blok_pasukan_micro_skala: 0.7`,
+`lima_level_terkunci.zoom_km.micro: 20`,
+`castle_micro_terkunci.zoom_micro_km: 20`), data-shot Blok4
+B4-09/B4-10 cam 20 km, engine (`micro_dot.SKALA_BLOK_MICRO/
+SKALA_LOGO_MICRO`, ukuran blok micro dari config,
+`ep2_frame` default micro 20 km segmen 2 km), gate preflight
+`zoom_micro`/`lima_level`/`castle_micro` menolak deklarasi
+micro 10 lama + skala blok bukan 0,70, skill map-timeline +
+ATURAN-AKTIF + atlas-chronicle-engine/story-and-shots/video-qa,
+checklist. Komposisi Blok4 micro 20 km: scene (base denah +
+denah castle) digeser barat 220 px, Baiju dirapatkan ke tepi
+barat Tigris, Hulagu sektor timur, Kitbuqa selatan/tenggara,
+Abbasid dalam kota — plain barat tidak lagi separuh frame
+kosong; posisi pasukan tetap schematic [BELUM VERIFIED].
+Acuan: `blok4-micro-20km-final-20261223.png` (+ contact sheet
+sebelum/sesudah). Frame perbandingan 20 km sebelumnya
+(`blok4-micro-20km-perbandingan-bukan-kunci-20261223.png`) dan
+micro 10 km terkunci = riwayat digantikan vonis ini.
+
+## Panel data sheet variasi 3 — kunci penuh (2026-12-23 11:01)
+
+Vonis Skipper atas panel T3 B1 krem scale kepala utuh: "Nice. Kunci ini". Terkunci: T3 tokoh (portrait generatif outline court-card krem, scale proporsional kepala utuh, atas portrait rata tulisan nama merah, shield sejajar), P3 peristiwa+akibat, A3 angka hedge-first, chip tanggal C3c. Tersambung renderer produksi `ep2_frame.compose_ep2` dari `shot.panel_data` (B4-01 Al-Musta'sim), gate `cek_peletakan_t3`, indeks ATURAN-AKTIF/SKILL. Detail: `docs/PANEL-DATA-SHEET-TERKUNCI.md`, `skills/map-timeline/PANEL-DATA-SHEET.md`. Belum commit/push saat dicatat, menunggu vonis paket.
+
+## Koreksi wash dosis +1 + card tokoh terkunci — 2026-12-23 11:09-11:10 WIB
+
+Skipper: "Dibilang ga pakai hard h3. Pakai dosis +1" lalu "Gunakan ini untuk tokohnya. Itu kamu card tokohnya pakai yang lama". Wash region/tactical BUKAN HARD H3 pekat: wash dosis +1 gradasi tepi 16 px fill tengah 0,15 (`style.border_gradasi` dikembalikan ke 24 config, model `A-parchment-penuh-wash-dosis1`, wash_sat_keep 0,45/campur parchment 0,28) di atas land dosis +1 (region 241,220,163, tactical 241,221,162). Menggantikan vonis HARD H3 2026-12-22 21:40 dan pembersihan gradasi 2026-12-23 09:28. Gate preflight menolak model HARD lama dan config tanpa border_gradasi. Card tokoh renderer disamakan persis acuan terkunci "Nice. Kunci ini" (`panel-t3-b1-krem-scale-kepala-utuh-blok4-20261223.png`): judul font 40 bbox atas 237 rata kotak portrait, subjudul 30, garis 322, baris 28 langkah 50, portrait headroom 9 px kepala utuh, shield 566,240. Card lama renderer (font 44/32/30, shield menabrak judul) dibuang.
+
+## Pembersihan keputusan lama + aturan proses anti-revert — 2026-12-23 11:22-11:23 WIB
+
+Skipper: "Lalu. Bersihkan keputusan-keputusan lama juga" dan
+"Sehingga hal ini tidak terjadi lagi". Audit permukaan aktif
+(docs/skill/config ep2/shot plan): sisa asersi lama dibersihkan —
+episode yaml `banner_hanya` [tactical,war] -> [region,tactical],
+`lima_level_terkunci.zoom_km.micro` 10 -> 20, komentar wash H3/micro
+10/banner tactical-war; 24 config blok string tactical wash H3 ->
+dosis +1 dan banner tactical+war -> region+tactical; shot plan +
+data-shot Blok 4 "banner war" -> tanpa banner; skill
+map-timeline/story-and-shots/atlas-chronicle-engine/video-qa +
+checklist paragraf salinan lima level lama dibersihkan dan baris
+banner/micro lama; seksi lama di dokumen ini ditandai
+[DIGANTIKAN ...] (micro 10 km 20:32, wash HARD H3 21:38/21:40 dan
+09:26-09:28, banner tactical/war, ringkasan lima level 22:xx),
+riwayat tidak dihapus. Aturan proses anti-revert terkunci di
+`skills/map-timeline/ATURAN-AKTIF.md`: satu sumber aturan aktif,
+keputusan digantikan wajib ditandai saat keputusan baru dikunci,
+gate `tools/cek_aturan_aktif.py` menolak dua aturan bertentangan
+aktif (lolos sesudah pembersihan), hasil produksi wajib di-diff
+terhadap acuan terkunci sebelum ditunjukkan ke Skipper. Belum
+commit/push, menunggu vonis paket; hunk EDGE_AA tidak disentuh.

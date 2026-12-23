@@ -483,15 +483,17 @@ def draw_judul_atas_prolog_epilog(img, jenis, blok, tahun, skala=1.0):
         img, judul_atas_prolog_epilog(jenis, blok, tahun), skala)
 
 
-# Lima level terkunci (Skipper 2026-12-22 23:09): region dikunci,
+# Lima level terkunci (2026-12-22 23:09; micro 20 km + blok pasukan
+# skala 0,70 Skipper 2026-12-23 10:33/10:34 menggantikan micro 10):
 # tactical apply semua paket region; world/war/micro paket furniture sama.
 LIMA_LEVEL_TERKUNCI = {
     "model": "lima-level-terkunci-region-final-tactical-apply-region",
-    "zoom_km": {"region": 2000, "tactical": 1000, "war": 350, "micro": 10},
+    "zoom_km": {"region": 2000, "tactical": 1000, "war": 350, "micro": 20},
     "inset_parent": {"region": "world", "tactical": "region",
                      "war": "tactical", "micro": "war"},
     "world_legend_inset": False,
-    "micro_20_denah_terkunci": False,
+    "micro_20_denah_terkunci": True,
+    "blok_pasukan_micro_skala": 0.7,
 }
 
 # Judul atas berlaku semua level; nama lama dipertahankan untuk gate/config.

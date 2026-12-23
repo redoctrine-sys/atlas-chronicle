@@ -1,4 +1,4 @@
-"""Regrading warna map ep2+ acuan WAR 350 + MICRO 10 (Skipper 2026-12-22 23:19).
+"""Regrading warna map ep2+ acuan WAR 350 + MICRO (acuan warna 2026-12-22 23:19 saat micro 10 km; zoom micro kini 20 km Skipper 2026-12-23 10:33, acuan warna tidak berubah).
 
 Skipper membalas contact sheet lima level terkunci: "Regrading warna
 mapnya. Acuannya adalah war map dan micro map". War/micro adalah

@@ -1,0 +1,27 @@
+{
+ "panel_data_sheet_terkunci": {
+  "acuan_visual": "panel-t3-b1-krem-scale-kepala-utuh-blok4-20261223.png",
+  "judul_nama_tokoh": "merah peristiwa 154,44,36",
+  "model": {
+   "angka": "A3 hedge-first",
+   "chip_tanggal": "C3c pita merah plakat",
+   "peristiwa": "P3",
+   "tokoh": "T3"
+  },
+  "peletakan_t3": {
+   "kotak_portrait_atas": "rata persis atas tulisan nama tokoh (cap height judul)",
+   "kotak_portrait_bawah": "sejajar baris data terakhir",
+   "shield": "50x61 diturunkan sejajar blok judul+subjudul",
+   "kotak_portrait_1080p": [
+    80,
+    237,
+    265,
+    530
+   ],
+   "figur": "di-scale proporsional, kepala/sorban utuh headroom di bawah tepi atas kotak; potong hanya bagian bawah figur, kepala tidak boleh terpotong"
+  },
+  "portrait_tokoh": "generatif outline court-card krem senada plakat, token panel wajah simbolik",
+  "vonis_skipper": "2026-12-23 variasi 3 keempat model; C3c chip; B1 portrait krem; 10:55 portrait+shield diturunkan pas sejajar keterangan; 10:57 atas portrait rata tulisan AL-MUSTA'SIM; 10:59 bukan dipotong kepalanya, di-scale atau potong bagian bawahnya; 11:01 'Nice. Kunci ini' kunci penuh: renderer ep2_frame.compose_ep2 shot panel_data + indeks ATURAN-AKTIF/SKILL/KEPUTUSAN",
+  "renderer": "mapstyle/panel_datasheet.draw_panel_data_sheet via ep2_frame.compose_ep2 (shot panel_data), rect+gate dinyatakan rects panel_data/panel_data_gate"
+ }
+}

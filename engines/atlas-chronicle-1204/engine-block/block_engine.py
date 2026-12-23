@@ -5,6 +5,32 @@ One config per block (configs/blokNN.json) + per-shot data (data-shot/blokNN.jso
     python block_engine.py configs/blok01.json --assets <asset_root> --out <dir> [--frames N,..] [--times s,..] [--stride N] [--sheet-frames]
                            [--legacy-compat] [--no-video]
 --legacy-compat = every fix off (reproduces render_blok01_v5 frames)."""
+# ===== SPESIFIKASI URUTAN ep2 (lane A, dari skrip sampel terkunci) =====
+# Sumber kebenaran urutan: produksi-1258/loop-micro-war/
+# buat_region_tactical_base_kita_fix.py (render_map/frame_final),
+# buat_world_touchup_d_naik.py, buat_grading_tactical_war_micro_20261223.py.
+# Region/tactical: render_region(grade_base_level=level) -> di kit.render_base:
+#   grade_base (paper+terrain saja) -> sea wash masking selection ~land dari
+#   land mask asli (pigmen region (172,199,217) opacity 0,75) -> wash wilayah
+#   wash dosis +1 gradasi/recolor_region_a -> label wilayah/kota/sungai/laut -> finish ->
+#   landscape -> names -> banner pasukan (region/tactical saja,
+#   vonis Skipper 2026-12-23 09:26-09:28; war/micro/world tanpa banner).
+#   Wash dosis +1 (koreksi Skipper 2026-12-23 11:09, bukan HARD H3):
+#   gradasi border 16px fill tengah 0,15 di atas land dosis +1.
+# World: wash+relief renderer -> recolor_world_b (parchment olive) ->
+#   grade_base('world') -> sea wash layer ~land SELURUH frame (tanpa border
+#   oval, laut satu nada sampai tepi) -> render(): graticule/pantai/kompas/
+#   label/paper grade touchup 1,25 -> furniture (tanpa inset/legend).
+# War/micro: base generatif aset (acuan, TIDAK digrade ulang) -> moving
+#   objects code: panah gradasi A di bawah blok titik wash -> label.
+# Furniture semua level (mapstyle/ep2_frame.compose_ep2, urutan frame_final):
+#   fit_cover 1920x1080 -> border sobekan plat buku varian A -> inset parent
+#   asli 272x154 (region=WORLD, tactical=REGION, war=TACTICAL, micro=WAR)
+#   -> legend B 272 bawah inset (world tanpa) -> subtitle plakat Alegreya 24
+#   dasar y1029 -> judul atas divider Act/arc/blok/tahun center skala 0,90.
+# Inset parent berantai dari render level asal TANPA furniture (cache blok
+# sama / PNG world), urutan build world->region->tactical->war->micro.
+# grade_base_level hanya world/region/tactical bila regrading terkunci on.
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 import json, math, re, os, subprocess, sys, hashlib, textwrap, argparse
 import numpy as np
@@ -27,6 +53,21 @@ for kv in args.set:
     for part in k_.split('.')[:-1]: d_ = d_[part]
     d_[k_.split('.')[-1]] = json.loads(v_)
 if args.legacy_compat: CFG['fixes'] = {k: False for k in CFG.get('fixes', {})}
+# route_style belum ada di config episode baru (ep2 Blok 4 crash KeyError di
+# frame rute/legend): default = _default ep1, config episode menimpa bila ada.
+CFG.setdefault('route_style', {'_default': {'color': [150, 60, 50], 'width': 6, 'timing': [0.4, 2.6]}})
+# Config bukan 1204 WAJIB --assets (pohon aset episodenya sendiri, lane C):
+# tanpa itu BASE jatuh ke folder ep1 dan bahan ep1 (collage/world/cliopatria)
+# diam-diam terpakai untuk episode lain. 1204 dikenali dari path config /
+# field episode / style khas ep1 (spec+venice).
+IS_1204 = ('atlas-chronicle-1204' in os.path.abspath(args.config)
+           or CFG.get('episode') == 1204
+           or bool(CFG.get('rail') and CFG.get('style', {}).get('venice_xy')
+                   and not (CFG.get('style', {}).get('frame_furniture_terkunci') or {}).get('on')))
+EP2 = bool((CFG.get('style', {}).get('frame_furniture_terkunci') or {}).get('on')) and not IS_1204
+if not IS_1204 and not args.assets:
+    sys.exit('ERROR: config bukan 1204 (%s) wajib --assets <root aset episode> '
+             '(pohon aset ep2 lane C); menolak memakai aset ep1 diam-diam' % args.config)
 FIX = CFG.get('fixes', {})
 BASE = args.assets or os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 OUT = args.out; os.makedirs(OUT, exist_ok=True); ASET = OUT
@@ -45,6 +86,10 @@ def _tup(x):
 def _fix_shot(s):
     """JSON lists -> tuples where the renderer needs hashable/concatenable colours."""
     s = dict(s)
+    if isinstance(s.get('cam'), dict) or (s.get('pins') and isinstance(s['pins'][0], dict)):
+        raise ValueError('data-shot %s masih format rencana (cam/pins objek); '
+                         'konversi ke format engine dulu (lane C), tidak ditebak di sini'
+                         % s.get('kode', '?'))
     s['cam'] = tuple(s['cam'])
     s['pins'] = [(n, lo, la, tuple(c), sd) for n, lo, la, c, sd in s.get('pins', [])]
     if CFG.get('style', {}).get('label_hierarki') == 'terkunci-ep2':
@@ -66,13 +111,18 @@ def _fix_shot(s):
         s['pins'] = _pins; s['pin_kota'] = _pin_kota; s['pin_kota_info'] = _pin_kota_info
     if 'shields' in s: s['shields'] = [(n, lo, la, (tuple(c[0]), tuple(c[1])), e) for n, lo, la, c, e in s['shields']]
     _rt = CFG.get('style', {}).get('region_tactical_terkunci') or {}
-    if isinstance(_rt, dict) and _rt.get('banner_hanya') == ['tactical', 'war'] and s.get('shields'):
+    if isinstance(_rt, dict) and _rt.get('banner_hanya') and s.get('shields'):
         _wkm = s['cam'][2] * 111.32 * math.cos(math.radians(s['cam'][1]))
         _lvl0 = s.get('level') or ('region' if _wkm >= 1500 else ('war' if _wkm < 150 else 'tactical'))
-        if _lvl0 in ('region', 'micro'):   # banner pasukan hanya tactical/war (Skipper 21:55); micro TANPA banner unit TERKUNCI Skipper 2026-12-22 13:45, shield pasukan micro di-strip seperti region (shield leader hanya di blok leader); shield negara tetap
+        if _lvl0 not in _rt['banner_hanya']:   # banner pasukan hanya region/tactical (vonis Skipper 2026-12-23 09:26-09:28, menggantikan tactical/war); shield pasukan di level lain di-strip, shield negara tetap
             try: _negara = set(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'shield-kinds.json'), encoding='utf-8'))['negara'])
             except Exception: _negara = set()
             s['shields'] = [x for x in s['shields'] if x[0] in _negara]
+    if s.get('banner_pasukan'):
+        _rt2 = CFG.get('style', {}).get('region_tactical_terkunci') or {}
+        _bh = _rt2.get('banner_hanya') if isinstance(_rt2, dict) else None
+        _lvlb = s.get('level') or 'region'
+        if _bh and _lvlb not in _bh: s['banner_pasukan'] = []   # banner hanya region/tactical (Skipper 2026-12-23); deklarasi di war/micro/world tidak digambar
     if s.get('shields'):   # rule 25.16: a shield belongs to the pin of the same name -> sits on the pin's coordinates, shifted up SHIELD_DY px, no caption
         import unicodedata as _ud
         _nz=lambda t:''.join(c for c in _ud.normalize('NFD',t) if _ud.category(c)!='Mn').casefold()
@@ -93,7 +143,9 @@ def _fix_shot(s):
     if 'gather' in s: s['gather'] = [tuple(p) for p in s['gather']]
     return s
 _dp = f"{BASE}/{IN['data_shot']}"
-SHOTS = [_fix_shot(s) for s in json.load(open(_dp, encoding='utf8'))['shots']]
+_ds = json.load(open(_dp, encoding='utf8'))
+if _ds.get('judul_atas') and not CFG.get('judul_atas'): CFG['judul_atas'] = _ds['judul_atas']   # judul atas ep2 di kepala data-shot
+SHOTS = [_fix_shot(s) for s in _ds['shots']]
 assert len(SHOTS) == len(rows) == CFG['block']['expected_shots'], (len(SHOTS), len(rows))
 for _s, _r in zip(SHOTS, rows): assert _s['kode'] == _r['kode'], (_s['kode'], _r['kode'])
 DUR = rows[-1]['offset_lokal_dtk'] + rows[-1]['vo']['durasi_dtk'] + CFG['block'].get('tail_s', 1.2)
@@ -109,8 +161,11 @@ def shot_level(s):
     c = s['cam']; wkm = c[2] * 111.32 * math.cos(math.radians(c[1]))
     return 'region' if wkm >= LVL_RULE['region_min_km'] else ('war' if wkm < LVL_RULE['war_max_km'] else 'tactical')
 def _pasukan_cfg(s):
-    # unit micro TERKUNCI Skipper 2026-12-22 13:45: micro tanpa banner, leader shield emblem power di posisi logo unit
-    # di renderer war, animasi pasukan, dan kotak statis; tactical/war apa adanya.
+    # Banner hanya region/tactical (vonis Skipper 2026-12-23 09:26-09:28,
+    # menggantikan tactical/war): war/micro/world tanpa banner pasukan.
+    _rt = CFG.get('style', {}).get('region_tactical_terkunci') or {}
+    _bh = _rt.get('banner_hanya') if isinstance(_rt, dict) else None
+    if _bh and shot_level(s) not in _bh: return None
     return None if shot_level(s) == 'micro' else CFG.get('style', {}).get('pasukan')
 def _cut_bersih(prev, cur):
     # transisi war<->micro ep2+ cut bersih (Skipper 2026-12-22 rekomendasi A):
@@ -130,10 +185,55 @@ def _inset_parent(s):
         return ('REGION', float((_st.get('region_tactical_terkunci') or {}).get('zoom_region_km', 2000)))
     return None
 
+def _ep2_parent(si, level):
+    """Inset parent berantai ep2: region<-PNG world (inputs.world_map),
+    tactical<-region, war<-tactical, micro<-war dari render shot parent
+    terdekat sebelumnya di blok yang sama (variants/cache, tanpa
+    furniture). Belum ada shot parent = (None, None), inset dilewati
+    dan dilaporkan, tidak dikarang. Kembalikan (img, box_frac)."""
+    from mapstyle.frame_furniture import INSET_PARENT as _IP
+    _pl = _IP.get(level)
+    if not _pl: return None, None
+    _cam = SHOTS[si]['cam']
+    _km = _cam[2] * 111.32 * math.cos(math.radians(_cam[1]))
+    if _pl == 'world':
+        _cx, _cy = (_cam[0] + 180) / 360, (90 - _cam[1]) / 180
+        _fw = min(0.45, _km / 40075.0 * 2)  # kotak wilayah schematic di inset world
+        # inset WORLD = base world 1258 final TANPA furniture bila ada di
+        # pohon aset (sampel terkunci: world-base-sebelum-furniture),
+        # bukan frame world berjudul/berplakat yang mengecil.
+        _wb = IN.get('world_map_base')
+        _wimg = world
+        if _wb and os.path.exists(f"{BASE}/{_wb}"):
+            _wimg = Image.open(f"{BASE}/{_wb}").convert('RGB')
+        return _wimg, (_cx - _fw / 2, _cy - _fw / 2, _cx + _fw / 2, _cy + _fw / 2)
+    for _j in range(si - 1, -1, -1):
+        if shot_level(SHOTS[_j]) != _pl or SHOTS[_j].get('world'): continue
+        _v = variants[_j]
+        _img = Image.open(_v).convert('RGB') if isinstance(_v, str) else _v.convert('RGB')
+        if float(np.asarray(_img.resize((32, 18))).mean()) < 5:
+            # placeholder hitam ONLY_SHOTS: parent belum dirender.
+            # Inset hitam artefak tidak boleh tampil; lewati + laporkan.
+            print('ep2 inset: parent', _pl, SHOTS[_j]['kode'],
+                  'placeholder hitam (ONLY_SHOTS), inset dilewati', flush=True)
+            return None, None
+        # placeholder ONLY_SHOTS = hitam polos, bukan parent asli:
+        # jangan jadi inset artefak hitam (Blok 4 2026-12-23)
+        if sum(_img.resize((8, 8)).convert('L').getdata()) < 8 * 64 * 8:
+            continue
+        _pc = SHOTS[_j]['cam']
+        _pkm = _pc[2] * 111.32 * math.cos(math.radians(_pc[1]))
+        _fw = min(0.9, max(0.16, _km / max(_pkm, 1e-9))); _fh = _fw  # min 0,16: micro di inset war tidak jadi titik
+        _cx = 0.5 + (_cam[0] - _pc[0]) / max(_pc[2], 1e-9)
+        _cy = 0.5 - (_cam[1] - _pc[1]) / max(_pc[2] * math.cos(math.radians(40)) * 1080 / 1920, 1e-9)
+        return _img, (_cx - _fw / 2, _cy - _fh / 2, _cx + _fw / 2, _cy + _fh / 2)
+    print('ep2 inset: parent', _pl, 'belum ada shot sebelumnya di blok; inset dilewati', flush=True)
+    return None, None
+
 PAPER = (238, 229, 208); LAND = (168, 184, 128); INK = (52, 40, 28); CREAM = (252, 242, 222)
 ST = CFG['style']
-SPEC = {k: tuple(v) for k, v in ST['spec'].items()}
-VE = tuple(ST['venice']); ZARA = tuple(ST['zara']); VENICE = tuple(ST['venice_xy'])
+SPEC = {k: tuple(v) for k, v in ST.get('spec', {}).items()}   # ep2 tanpa spec/venice/zara ep1: netral, bukan crash (lane C mengisi warna ep2)
+VE = tuple(ST.get('venice', (150, 110, 50))); ZARA = tuple(ST.get('zara', (0, 0))); VENICE = tuple(ST.get('venice_xy', (0, 0)))
 world = Image.open(f"{BASE}/{IN['world_map']}").convert('RGB')
 
 # ---------- font & label sobek ----------
@@ -147,8 +247,15 @@ def map_font(sz,bold=True):  # peta: Alegreya SC (smcp)
     try: f.set_variation_by_axes([700 if bold else 400])
     except Exception: pass
     return f
-sys.path.insert(0,f'{BASE}/segmen-01/final-v36/builder-beku')
-from collage import paper_piece
+_paper_piece = [None]
+def paper_piece(*a, **k):
+    # collage = bahan ep1 (segmen-01): import lazy, hanya saat label sobek
+    # ep1 benar-benar digambar; jalur ep2 (label hierarki) tidak menyentuhnya.
+    if _paper_piece[0] is None:
+        sys.path.insert(0, f'{BASE}/segmen-01/final-v36/builder-beku')
+        from collage import paper_piece as _pp
+        _paper_piece[0] = _pp
+    return _paper_piece[0](*a, **k)
 LABEL_PX=14.625
 def buat_label(nama,col):
     f=map_font(LABEL_PX,True); tmp=ImageDraw.Draw(Image.new('RGBA',(10,10)))
@@ -183,6 +290,246 @@ def _sea_wash_cfg(level):
     if level not in ('world','region','tactical'): return None
     from mapstyle.kit import sea_wash_cfg as _sw_cfg
     return _sw_cfg(_cfg)
+def _grade_base_level(level):
+    # Regrading terkunci (dosis1): grade_base di layer base sebelum sea
+    # wash dosis +1/label/furniture, hanya world/region/tactical; war/micro
+    # acuan tidak digrade ulang. Mati/tanpa config = None = jalur lama persis.
+    _rg = CFG.get('style', {}).get('regrading_war_micro_terkunci') or {}
+    if not _rg.get('on'): return None
+    return level if level in (_rg.get('level_digrade') or ['world', 'region', 'tactical']) else None
+
+def _generatif_style(s):
+    """Base war/micro generatif terkunci: style.base_war_style/
+    base_micro_style diawali 'generatif-' atau shot war.base_asset.
+    Tanpa itu jalur war_v18 DEM lama persis (ep1 tidak berubah)."""
+    _lvl = shot_level(s)
+    if _lvl not in ('war', 'micro'): return None
+    _wm = CFG.get('style', {}).get('war_micro_terkunci') or {}
+    _st = ((s.get('war') or {}).get('base_style')
+           or _wm.get('base_war_style' if _lvl == 'war' else 'base_micro_style') or '')
+    _asset = (s.get('war') or {}).get('base_asset') or _wm.get(
+        'base_war_asset' if _lvl == 'war' else 'base_micro_asset')
+    if str(_st).startswith('generatif-') or _asset:
+        return _asset  # bisa None: error jelas di renderer, bukan fallback diam-diam
+    return None
+
+def _render_generatif(s, si, _v, _avoid):
+    """War/micro base generatif dari aset + moving objects code.
+
+    Base = gambar generate terkunci (terrain/landscape representatif
+    Cannae sepia) dari pohon aset; kode menggambar di atasnya:
+    panah gradasi A (di bawah blok), blok titik wash micro_dot
+    (tegak lurus kamera, logo unit pojok, leader shield solid,
+    TANPA banner war/micro (Skipper 2026-12-23 09:26 banner
+    hanya region+tactical), label peta war.map_labels. Posisi pasukan dari data shot
+    [BELUM VERIFIED schematic lane C/F]; arah Hulagu timur /
+    Baiju barat / Kitbuqa selatan dijaga micro_dot.cek_arah_pasukan.
+    Bentuk RR sama war_v18 supaya hilir (finish/names/boxes) utuh."""
+    import numpy as _np
+    from mapstyle import micro_dot as _MD
+    from mapstyle.ep2_frame import fit_cover as _fit
+    _lvl = shot_level(s); _war = dict(s.get('war') or {})
+    _asset = _generatif_style(s)
+    if not _asset:
+        raise FileNotFoundError(
+            'base %s generatif terkunci tapi aset belum dinyatakan: isi '
+            'shot war.base_asset atau style.war_micro_terkunci.base_%s_asset '
+            '(pohon aset ep2 lane C); tidak jatuh ke DEM diam-diam' % (_lvl, _lvl))
+    _path = _asset if os.path.isabs(_asset) else os.path.join(BASE, _asset)
+    if not os.path.exists(_path):
+        raise FileNotFoundError('base %s generatif tidak ditemukan: %s '
+                                '(menunggu lane C)' % (_lvl, _path))
+    _site = _war.get('site') or {}
+    _site_ll = ((_site['lon'], _site['lat']) if 'lon' in _site
+                else (s['cam'][0], s['cam'][1]))
+    _blocks = [b for b in _war.get('blocks', []) if 'lon' in b and 'lat' in b]
+    _MD.cek_arah_pasukan(_blocks, _site_ll)
+    _img = _fit(Image.open(_path).convert('RGB'),
+                int(TW * KS), int(TH * KS)).convert('RGBA')
+    _sk = _img.width / 1920.0
+    # panah dulu (di bawah blok): war.arrows eksplisit, atau block path+arrow
+    _arrows = list(_war.get('arrows', []))
+    for _b in _blocks:
+        if _b.get('arrow') and _b.get('path'):
+            _arrows.append(dict(path=list(_b['path']) + [[_b['lon'], _b['lat']]],
+                                color=_b.get('color', (168, 52, 42)),
+                                tipe=_b.get('arrow_tipe') or _b.get('panah_tipe') or 'serang',
+                                nama=_b.get('nama') or _b.get('label')))
+    for _a in _arrows:
+        _MD.cek_arah_pasukan(
+            [dict(nama=_a.get('nama'), lon=_a['path'][0][0], lat=_a['path'][0][1])]
+            if _a.get('nama') and _a.get('path') else [], _site_ll)
+        _pts = [_v.proj(float(lo), float(la)) for lo, la in _a.get('path', [])]
+        if len(_pts) >= 2:
+            _MD.draw_arrow_gradasi_a(_img, _pts, tuple(_a.get('color', (168, 52, 42))),
+                                     tipe=_a.get('tipe') or _a.get('type') or 'serang')
+    # denah castle micro: code datar tampak atas di atas base
+    # generatif (bukan piktorial); crop/skala dari data-shot
+    if _lvl == 'micro' and _war.get('denah_crop'):
+        _dc = _war['denah_crop']
+        _MD.denah_castle(_img, crop=tuple(_dc.get('crop', (0, 0))),
+                         skala=float(_dc.get('skala', 1.0)))
+    _boxes = []
+    # ukuran blok frame terkunci: war 36x88; micro 54x132 dikecilkan
+    # 30% (Skipper 2026-12-23 10:34, bersama micro 20 km 10:33):
+    # skala dari config war_micro_terkunci.blok_pasukan_micro_skala
+    # (wajib 0,70, gate unit_micro), default konstanta micro_dot.
+    _skala_blok = float((CFG.get('style', {}).get('war_micro_terkunci')
+                         or {}).get('blok_pasukan_micro_skala')
+                        or _MD.SKALA_BLOK_MICRO) if _lvl == 'micro' else 1.0
+    _bw0, _bh0 = ((36, 88) if _lvl == 'war'
+                  else (54 * _skala_blok, 132 * _skala_blok))
+    if not _blocks and (_war.get('encirclement') or {}).get('sektor'):
+        # Blok titik sektor arah terverifikasi: Hulagu timur (utama,
+        # depan Menara Ajami), Baiju barat, Kitbuqa selatan/tenggara,
+        # Abbasid dalam kota timur. Titik persis penyeberangan/kemah/
+        # katapel [BELUM VERIFIED] schematic: posisi px dari
+        # sektor.pos_frac data-shot (relatif frame base generatif
+        # yang tidak tergeoreferensi), bukan klaim koordinat.
+        # TANPA banner war/micro (Skipper 2026-12-23 09:26 banner
+        # hanya region+tactical); leader shield solid per pihak.
+        _site_px = _war.get('site_px_frac') or (0.5, 0.5)
+        _sx, _sy = _site_px[0] * _img.width, _site_px[1] * _img.height
+        _seed = 0
+        _leader_pihak = set()
+        for _sek in _war['encirclement']['sektor']:
+            _arah = str(_sek.get('arah', '')).lower()
+            _kunci = ('dalam' if 'dalam' in _arah else
+                      'timur' if _arah.startswith('timur') else
+                      'barat' if _arah.startswith('barat') else
+                      'selatan' if 'selatan' in _arah else None)
+            if not _kunci or not _sek.get('pos_frac'): continue
+            _pihak = str(_sek.get('pihak', ''))
+            _col = (72, 102, 140) if 'abbasid' in _pihak.lower() else (168, 52, 42)  # biru garnisun terbaca, BUKAN nyaris hitam (38,48,72) yang terbaca blok hitam di tengah kota (Skipper 2026-12-23 11:19)
+            _pos = [(float(a) * _img.width, float(b) * _img.height)
+                    for a, b in _sek['pos_frac']]
+            if _kunci != 'dalam':  # panah gradasi A sektor -> site, di bawah blok
+                _mx = sum(q[0] for q in _pos) / len(_pos)
+                _my = sum(q[1] for q in _pos) / len(_pos)
+                _ujung = 0.45 if _lvl == 'war' else 0.72
+                _MD.draw_arrow_gradasi_a(
+                    _img, [(_mx, _my),
+                           (_sx + (_mx - _sx) * _ujung,
+                            _sy + (_my - _sy) * _ujung)],
+                    _col, tipe='serang',
+                    lebar=(1.6 if _lvl == 'war' else 2.1))
+            for _i2, (_cx, _cy) in enumerate(_pos):
+                _seed += 1
+                _grup = 'abbasid' if _kunci == 'dalam' else 'mongol'
+                _leader = _grup not in _leader_pihak
+                _leader_pihak.add(_grup)
+                _unit = (None if _leader else
+                         ('cav' if _i2 % 3 == 1 else
+                          'arch' if _i2 % 3 == 2 else None))
+                _boxes.append(_MD.wash_dot_block(
+                    _img, _cx, _cy, _col, unit=_unit, leader=_leader,
+                    bw=_bw0 * _sk, bh=_bh0 * _sk, seed=_seed,
+                    skala_logo=(_MD.SKALA_LOGO_MICRO
+                                if _lvl == 'micro' else 1.0)))
+    for _i, _b in enumerate(_blocks):
+        _cx, _cy = [float(x) for x in _v.proj(float(_b['lon']), float(_b['lat']))]
+        _bw = float(_b.get('bw_px') or _bw0) * _sk
+        _bh = float(_b.get('bh_px') or _bh0) * _sk
+        _boxes.append(_MD.wash_dot_block(
+            _img, _cx, _cy, tuple(_b.get('color', (168, 52, 42))),
+            unit=_b.get('unit') or _b.get('tipe_unit'),
+            leader=bool(_b.get('leader')),
+            bw=_bw, bh=_bh, seed=_i + 1,  # bw_px eksplisit = ukuran final; default _bw0 sudah skala 0,70 micro
+            skala_logo=(_MD.SKALA_LOGO_MICRO if _lvl == 'micro' else 1.0)))
+    # label peta war/micro dari data-shot war.map_labels (grammar
+    # region terkunci): event = nama Alegreya Bold + tahun kecil
+    # sejajar, kota = titik merah + Alegreya Italic, sungai =
+    # Alegreya Italic miring 'Nama R.', wilayah = AlegreyaSC tracking
+    _names = Image.new('RGBA', _img.size, (0, 0, 0, 0))
+    _nd = ImageDraw.Draw(_names)
+    _label_rects = []   # deklarasi QC: rect label war/micro + anchor kota micro (Skipper 2026-12-23 11:00 label kota tidak boleh jauh)
+    def _italic_font(sz):
+        _fp = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                           'mapstyle', 'fonts', 'Alegreya-Italic-VF.ttf')
+        _f = ImageFont.truetype(_fp, max(1, int(round(sz))))
+        try: _f.set_variation_by_axes([500])
+        except Exception: pass
+        return _f
+    for _l in _war.get('map_labels', []):
+        _x = float(_l['x_frac']) * _img.width
+        _y = float(_l['y_frac']) * _img.height
+        _kind = _l.get('kind', 'kota')
+        _halo = dict(stroke_width=max(2, round(3 * _sk)),
+                     stroke_fill=(246, 239, 222, 220))
+        if _kind == 'event':
+            _sz = float(_l.get('size', 42)) * _sk
+            _fn = map_font(_sz, True); _fy = map_font(_sz * 0.62, True)
+            _nama = str(_l['text']); _tahun = str(_l.get('year', ''))
+            _wn = _nd.textlength(_nama, font=_fn)
+            _wy = _nd.textlength(_tahun, font=_fy) if _tahun else 0
+            _gap = _sz * 0.22 if _tahun else 0
+            _x0 = _x - (_wn + _gap + _wy) / 2
+            _base = _y + _sz * 0.36
+            _nd.text((_x0, _base), _nama, font=_fn,
+                     fill=(62, 44, 28, 255), anchor='ls', **_halo)
+            if _tahun:
+                _nd.text((_x0 + _wn + _gap, _base), _tahun, font=_fy,
+                         fill=(62, 44, 28, 255), anchor='ls', **_halo)
+            _lr = dict(nama=_nama, rect=[_x0 / _sk, (_base - _sz) / _sk,
+                                         (_x0 + _wn + _gap + _wy) / _sk,
+                                         _base / _sk])
+            _af = _l.get('anchor_frac')
+            if _lvl == 'micro' and _af:
+                _lr['anchor_kota'] = [float(_af[0]) * 1920.0,
+                                      float(_af[1]) * 1080.0]
+                _lr['maks_jarak_anchor_px'] = float(
+                    _l.get('maks_jarak_anchor_px') or 72)
+            _label_rects.append(_lr)
+        elif _kind == 'sungai':
+            _lab = Image.new('RGBA', (int(420 * _sk), int(70 * _sk)),
+                             (0, 0, 0, 0))
+            _ld = ImageDraw.Draw(_lab)
+            _ld.text((_lab.width / 2, _lab.height / 2), str(_l['text']),
+                     font=_italic_font(float(_l.get('size', 34)) * _sk),
+                     fill=(52, 74, 86, 255), anchor='mm', **_halo)
+            _rot = _lab.rotate(float(_l.get('angle', 0)), expand=True)
+            _names.alpha_composite(
+                _rot, (int(_x - _rot.width / 2), int(_y - _rot.height / 2)))
+            _nd = ImageDraw.Draw(_names)
+            _label_rects.append(dict(
+                nama=str(_l['text']),
+                rect=[(_x - _rot.width / 2) / _sk,
+                      (_y - _rot.height / 2) / _sk,
+                      (_x + _rot.width / 2) / _sk,
+                      (_y + _rot.height / 2) / _sk]))
+        elif _kind == 'wilayah':
+            _f = map_font(float(_l.get('size', 25)) * _sk, True)
+            _teks = str(_l['text']); _track = 3 * _sk
+            _ws = [_nd.textlength(c, font=_f) for c in _teks]
+            _cx0 = _x - (sum(_ws) + _track * (len(_teks) - 1)) / 2
+            for _c, _cw in zip(_teks, _ws):
+                _nd.text((_cx0, _y), _c, font=_f,
+                         fill=(96, 72, 44, 255), anchor='lm', **_halo)
+                _cx0 += _cw + _track
+        else:  # kota cerita
+            _r = 7 * _sk
+            _nd.ellipse([_x - _r, _y - _r, _x + _r, _y + _r],
+                        fill=(150, 44, 36, 255),
+                        outline=(246, 239, 222, 255), width=2)
+            _anc = _l.get('anchor', 'lm')
+            _dx = (14 if _anc == 'lm' else -14) * _sk
+            _nd.text((_x + _dx, _y), str(_l['text']),
+                     font=_italic_font(float(_l.get('size', 28)) * _sk),
+                     fill=(62, 44, 28, 255), anchor=_anc, **_halo)
+    for _l in _war.get('labels', []):
+        if 'lon' not in _l or 'lat' not in _l: continue
+        _x, _y = _l.get('_px') or [float(v) for v in _v.proj(float(_l['lon']), float(_l['lat']))]
+        _f = map_font(30 * _sk, True)
+        _nd.text((_x, _y), str(_l.get('text', '')), font=_f,
+                 fill=(62, 44, 28, 255), anchor='mm',
+                 stroke_width=3, stroke_fill=(246, 239, 222, 220))
+    print('generatif', _lvl, rows[si]['kode'], 'base', _asset,
+          'blok', len(_blocks), 'panah', len(_arrows), flush=True)
+    return dict(img=_img, land=_np.ones((_img.height, _img.width), bool),
+                wash=[], finish=lambda L: L.convert('RGBA'), names=_names,
+                boxes=[], overlaps=[], dropped=[], block_boxes=_boxes,
+                label_rects=_label_rects)
+
 def _label_skala(s):
     # Skala label/ikon per level terkunci (Skipper 2026-12-21 18:18
     # "Region map dulu. War map nanti. Region map opsi A"): region
@@ -296,7 +643,7 @@ def draw_teks_selingan(frame, teks, alpha=1.0):
     frame.paste(_Im.alpha_composite(frame.convert('RGBA'), lay).convert('RGB'), (0, 0))
     return frame
 QC_SCALE=float(os.environ.get('QC_SCALE','1'))  # mode QC resmi: 0.75 = frame 960x540 contact sheet
-W,H,FPS=int(1280*QC_SCALE),int(720*QC_SCALE),30; MW,MH=int(1120*QC_SCALE),int(623*QC_SCALE)
+W,H,FPS=(int(1920*QC_SCALE),int(1080*QC_SCALE),30) if EP2 else (int(1280*QC_SCALE),int(720*QC_SCALE),30); MW,MH=(W,H) if EP2 else (int(1120*QC_SCALE),int(623*QC_SCALE))   # ep2: map fullscreen lima level, tanpa rail/band v6.5
 def smoother(u): u=min(max(u,0),1); return u*u*u*(u*(u*6-15)+10)
 def cam_at(i,t):
     """dua fase: pan dulu (0-40% transisi), lalu zoom berjangkar (40-100%)."""
@@ -419,7 +766,7 @@ def draw_route(d,pts,cam,shift,prog,color,dashed=False,width=7):
             d.polygon([tip,lft,back,rgt],fill=col)
     return seg[-1]
 
-RAIL=CFG['rail']
+RAIL=CFG.get('rail') or {'title': '', 'subtitle': '', 'names': []}   # ep2 tanpa rail v6.5 (frame fullscreen lima level)
 _auto_rel=[ (sh.get('caption') or (sh['pins'][0][0].title() if sh.get('pins') else rows[i]['tahun_layar'])) for i,sh in enumerate(SHOTS)]
 REL_NAMES=(list(RAIL['names'])+_auto_rel[len(RAIL['names']):]) if RAIL.get('names') else _auto_rel   # configured rail names cover the first N shots; the rest fall back to caption/pin/year (no IndexError)
 import re as _re_r
@@ -567,15 +914,43 @@ sys.path.insert(0,f'{BASE}/peta/regional')
 import render_peta_regional_uji90 as R
 from scipy import ndimage as _ndi
 R.W,R.H=int(1680*QC_SCALE),int(945*QC_SCALE)
-SHORT=dict(ST['short'])   # None = no label (polity not labelled on the map)
+SHORT=dict(ST.get('short') or {})   # None = no label (polity not labelled on the map)
 def short_name(n):
     if n in SHORT: return SHORT[n]
     for pre in ("Giudicato of ","Kingdom of ","County of ","Duchy of ","Empire of ","Sultanate of ","Republic of ","Principality of "):
         if n.startswith(pre): n=n[len(pre):]
     return n.upper()
 # Cliopatria snapshot per shot year (config block.snapshot_year pins one year for every shot, e.g. 1200 for Block 1)
-_CLIO_RAW = [(_ft['properties'], _ft['geometry']) for _ft in json.load(open(f"{BASE}/{IN['cliopatria']}"))['features']
-             if _ft['properties'].get('Type') == 'POLITY' and not _ft['properties']['Name'].startswith('(')]
+def _load_cliopatria(path):
+    # Lane E OOM 2026-12-23: file ep2 170MB -> json.load utuh menahan +-1GB
+    # (11.504 fitur) padahal blok hanya memakai tahun shot-nya (+-near tol).
+    # Parse fitur satu-satu (raw_decode), simpan hanya POLITY yang rentang
+    # tahunnya menyentuh jendela blok; properti dipangkas ke yang dipakai
+    # clio_for/clio_dicts_for. Hasil seleksi per tahun identik: kedua fungsi
+    # itu sendiri menyaring FromYear<=tahun<=ToYear (near: +-tol).
+    _tol = CFG.get('style', {}).get('near_year_tol', 5)
+    _yrs = [int(_m) for _r in rows for _m in re.findall(r'\d{4}', _r.get('tahun_layar') or '')]
+    if CFG['block'].get('snapshot_year'): _yrs.append(int(CFG['block']['snapshot_year']))
+    _yrs += [int(float(_s['year_dec'])) for _s in SHOTS if _s.get('year_dec')]
+    _y0, _y1 = (min(_yrs) - _tol - 1, max(_yrs) + _tol + 1) if _yrs else (None, None)
+    _txt = open(path, encoding='utf8').read()
+    _dec = json.JSONDecoder(); _out = []
+    try:
+        _i = _txt.index('[', _txt.index('"features"')) + 1
+        while True:
+            while _i < len(_txt) and _txt[_i] in ' \t\r\n,': _i += 1
+            if _i >= len(_txt) or _txt[_i] == ']': break
+            _ft, _i = _dec.raw_decode(_txt, _i)
+            _p = _ft['properties']
+            if _p.get('Type') != 'POLITY' or _p['Name'].startswith('('): continue
+            if _y0 is not None and not (_p['FromYear'] <= _y1 and _p['ToYear'] >= _y0): continue
+            _out.append(({k: _p.get(k) for k in ('Name', 'Type', 'FromYear', 'ToYear', 'MemberOf')}, _ft['geometry']))
+    except Exception:
+        _out = [(_ft['properties'], _ft['geometry']) for _ft in json.loads(_txt)['features']
+                if _ft['properties'].get('Type') == 'POLITY' and not _ft['properties']['Name'].startswith('(')]
+    print('cliopatria dimuat', len(_out), 'fitur jendela', (_y0, _y1), flush=True)
+    return _out
+_CLIO_RAW = _load_cliopatria(f"{BASE}/{IN['cliopatria']}")
 _CLIO_CACHE = {}; _CLIO_GEO = {}
 def clio_for(year):
     if year in _CLIO_CACHE: return _CLIO_CACHE[year]
@@ -589,7 +964,10 @@ def clio_for(year):
             _polys = [[np.asarray(r, float) for r in poly] for poly in _polys]; _pts = np.vstack([poly[0] for poly in _polys])
             _CLIO_GEO[key] = (_polys, (_pts[:, 0].min(), _pts[:, 1].min(), _pts[:, 0].max(), _pts[:, 1].max()))
         out.append((_p['Name'],) + _CLIO_GEO[key])
-    _CLIO_CACHE[year] = out; print('cliopatria', year, 'polity', len(out), flush=True); return out
+    _CLIO_CACHE[year] = out
+    while len(_CLIO_CACHE) > 2: _CLIO_CACHE.pop(next(iter(_CLIO_CACHE)))   # Lane E: cache per tahun terbatas, shot berurutan tahun
+    if len(_CLIO_GEO) > 512: _CLIO_GEO.clear()
+    print('cliopatria', year, 'polity', len(out), flush=True); return out
 def _yd_in(yd,lo,hi):
     """decimal-year window test (P0 2026-12-18, Skipper: desimal tahun): integer bounds stay inclusive whole years (to=1205 includes all of 1205), float bounds are exact (1204.35 = 9 May 1204)"""
     return (yd>=lo) and (yd<=hi if isinstance(hi,float) else int(yd)<=hi)
@@ -619,7 +997,9 @@ def clio_dicts_for(year,yd=None):
         elif _o['op']=='subtract': _hit[0]['geom']=_hit[0]['geom'].difference(_og)
         elif _o['op']=='intersect': _hit[0]['geom']=_hit[0]['geom'].intersection(_og)
     if os.environ.get('CLIO_DEBUG'): print('CLIO_DEBUG',year,round(yd,2),[(d_['name'],round(d_['geom'].area,1),[round(x) for x in d_['geom'].bounds]) for d_ in out if d_['geom'].bounds[0]<130 and d_['geom'].bounds[2]>85 and d_['geom'].bounds[1]<56 and d_['geom'].bounds[3]>38],flush=True)
-    _CLIO_DICTS[(year,round(yd,3))]=out; return out
+    _CLIO_DICTS[(year,round(yd,3))]=out
+    while len(_CLIO_DICTS) > 2: _CLIO_DICTS.pop(next(iter(_CLIO_DICTS)))   # Lane E: shapely geom per tahun tidak menumpuk antar shot
+    return out
 _CLIO_DICTS={}
 _NEAR_ONLY={}
 _DENY_LBL={}; _DENY_BOX={}; _DENY_ENTRIES=[]; RENDERED_LABELS={}   # si -> labels actually drawn on the finished map (post-render deny gate); None = old cache, unproven
@@ -657,14 +1037,14 @@ def shot_year(si):
         m_ = _re.search(r'\d{4}', rows[j]['tahun_layar'])
         if m_: return int(m_.group(0))
     return 1200
-PALETTE=[tuple(c) for c in ST['hash_palette']]
+PALETTE=[tuple(c) for c in ST.get('hash_palette') or [(150, 130, 100)]]
 def polity_col(name):
     if name in SPEC: return SPEC[name]
     if name=='Holy Roman Empire': return (176,138,72)
     h=int(hashlib.md5(name.encode()).hexdigest()[:6],16); return PALETTE[h%len(PALETTE)]
-VASAL=set(ST['vasal'])
-VASAL_TUAN={k:tuple(v) for k,v in ST['vasal_tuan'].items()}  # same colour as the lord, low opacity, not hatched
-CITIES=[tuple(c) for c in ST['cities']]
+VASAL=set(ST.get('vasal') or [])
+VASAL_TUAN={k:tuple(v) for k,v in (ST.get('vasal_tuan') or {}).items()}  # same colour as the lord, low opacity, not hatched
+CITIES=[tuple(c) for c in ST.get('cities') or []]
 def fast_land(fr,bbox):
     im=Image.new('L',(R.W,R.H),0); d=ImageDraw.Draw(im)
     for ring in R.LAND_RINGS:
@@ -746,6 +1126,8 @@ def _cache_extra():   # engine.py (land mask / sea fix), terrain layer module + 
         b_+=b'EVENTKOTA3'+json.dumps(CFG['style']['label_event_kota'],sort_keys=True,default=str).encode()
     if CFG.get('style',{}).get('region_tactical_terkunci'):   # region 2000 + tactical 1000 TERKUNCI 22:13: konfigurasi masuk hash
         b_+=b'REGTACT2000'+json.dumps(CFG['style']['region_tactical_terkunci'],sort_keys=True,default=str).encode()
+    if EP2:   # ep2_frame/micro_dot + config furniture/regrading masuk hash: edit furniture tidak memakai cache lama
+        b_+=b'EP2FRAME1'+b''.join(open(os.path.join(_d,'mapstyle',_m),'rb').read() for _m in ('ep2_frame.py','micro_dot.py','frame_furniture.py','subtitle_plakat.py'))+json.dumps({k:CFG.get('style',{}).get(k) for k in ('frame_furniture_terkunci','regrading_war_micro_terkunci','war_micro_terkunci','subtitle_terkunci','judul_atas_region_terkunci')},sort_keys=True,default=str).encode()
     return b_
 def _cache_key(si):   # palette/short/deny-box in key: config colour/label edits must invalidate cached maps (G4/G7)
     src = open(os.path.join(BASE, IN['regional_module'] if IN.get('regional_module') else 'peta/regional/render_peta_regional_uji90.py'), 'rb').read() if True else b''
@@ -753,10 +1135,54 @@ def _cache_key(si):   # palette/short/deny-box in key: config colour/label edits
 def _release_view(fr):
     v=getattr(fr,'v',None)
     if v is not None: v.mos=None; v.elev=None  # proj/p1 need only z/x0/y0/cx/cy/k; mosaic+elev are the RAM hogs
+# Lane E OOM 2026-12-23 (build 17 shot Blok 4 mati di B4-14, sel 6GB):
+# variant peta tiap shot ditahan sebagai Image di RAM + siklus referensi
+# RR<->terrain_fn (img float 3840x2160 + names + land) tidak bebas sampai
+# gc kebetulan jalan, jadi RSS naik tiap shot region. Perbaikan umum:
+# variant selalu tumpah ke disk (PNG lossless, piksel identik; --cache
+# sudah begitu, tanpa --cache pakai temp dir per proses), buffer besar
+# per shot dilepas + gc + malloc_trim di akhir shot.
+_SPILL_DIR = [None]
+def _spill_variant(si):
+    if args.cache: return   # jalur --cache sudah menulis variant ke disk
+    import tempfile, atexit, shutil
+    if _SPILL_DIR[0] is None:
+        _SPILL_DIR[0] = tempfile.mkdtemp(prefix='atlas-variant-')
+        atexit.register(shutil.rmtree, _SPILL_DIR[0], ignore_errors=True)
+    for _lst, _suf in ((variants, ''), (variants_nl, '.nl')):
+        _e = _lst[-1]
+        if _e is not None and not isinstance(_e, str):
+            _p = os.path.join(_SPILL_DIR[0], 'blok%02d_%02d%s.png' % (BLK, si, _suf))
+            _e.save(_p); _e.close(); _lst[-1] = _p
+def _release_shot():
+    for _n in ('RR', '_img', '_land', '_wash', '_w0', '_auto', '_auto_w', '_auto_src',
+               '_finished', '_glyph', '_base', '_full', 'NOLAB', '_fullr', '_cov',
+               'masks', 'arr', 'img', 'land', 'CLIO_S', '_land_fn', '_terrain_fn'):
+        globals().pop(_n, None)
+    import gc; gc.collect()
+    try:
+        import ctypes; ctypes.CDLL('libc.so.6').malloc_trim(0)
+    except Exception: pass
 _ONLY=set(filter(None,os.environ.get('ONLY_SHOTS','').split(',')))   # debug: build variants only for these shot codes (others = blank placeholders)
+if _ONLY and EP2:
+    # Inset parent berantai: shot terpilih butuh render parent level
+    # sebelumnya (tactical<-region dst). Tanpa ini parent = placeholder
+    # hitam dan inset artefak hitam (vonis Opus Blok 4). Parent ikut
+    # dibangun; frame yang disimpan tetap hanya --frames terpilih.
+    from mapstyle.frame_furniture import INSET_PARENT as _IP_ONLY
+    for _si_o, _s_o in enumerate(SHOTS):
+        if rows[_si_o]['kode'] not in _ONLY: continue
+        _pl_o = _IP_ONLY.get(shot_level(_s_o))
+        if not _pl_o or _pl_o == 'world': continue
+        for _j_o in range(_si_o - 1, -1, -1):
+            if shot_level(SHOTS[_j_o]) == _pl_o and not SHOTS[_j_o].get('world'):
+                if rows[_j_o]['kode'] not in _ONLY:
+                    print('ONLY_SHOTS: parent inset', rows[_j_o]['kode'],
+                          'ikut dibangun untuk', rows[_si_o]['kode'], flush=True)
+                _ONLY.add(rows[_j_o]['kode']); break
 for si,s in enumerate(SHOTS):
     if _ONLY and rows[si]['kode'] not in _ONLY:
-        FRAMES.append(None); variants.append(Image.new('RGB',(MW,MH))); variants_nl.append(None); gate_region.append({}); continue
+        FRAMES.append(None); variants.append(Image.new('RGB',(MW,MH))); variants_nl.append(None); gate_region.append({}); _spill_variant(si); continue
     if args.cache and not s.get('world'):
         _cp = os.path.join(args.cache, 'blok%02d_%02d_%s' % (BLK, si, _cache_key(si)))
         if os.path.exists(_cp + '.png'):
@@ -781,14 +1207,14 @@ for si,s in enumerate(SHOTS):
     else:
         fr=R.Frame(clon,clat,width_km*(1+2*_p)); fr.wide=(R.W,R.H,_p) if _p else None; FRAMES.append(fr)
     if s.get('world'):
-        variants.append(world.resize((MW,MH),Image.LANCZOS)); variants_nl.append(None); continue
+        variants.append(world.resize((MW,MH),Image.LANCZOS)); variants_nl.append(None); _spill_variant(si); _release_shot(); continue
     EDGE_AA[0]=None
     if V17:   # locked v17 mockup drawer (mapstyle/region_v17.render_region = build_region16.py as a function); rendered 2x supersampled, then reduced to engine working size
         import info as _info, mapstyle.region_v17 as RV
         RV.BG_DENS=CFG.get('style',{}).get('background_realms',{}).get('region_wash_dens',RV.BG_DENS)   # Ridho 2026-12-16: region map, realms without event = no wash, borders+labels stay
         _rr=CFG.get('style',{}).get('realm_rules',{}); _info.LORD_MERGE_PREFIX.clear(); _info.LORD_MERGE_PREFIX.update(_rr.get('lord_merge_prefix',{})); _info.NOT_VASSAL_PREFIX[:]=[x.lower() for x in _rr.get('not_vassal_prefix',[])]; _info.PAL.clear(); _info.PAL.update(CFG.get('style',{}).get('realm_palette',{}))   # realm names live in the episode config, not in the code
         RV.VIS[:]=[MW/float(W),MH/float(H)]
-        RV.CITY_RANK[:]=CFG.get('style',{}).get('city_priority',{}).get('rank',[]); RV.CITY_LITE[:]=CFG.get('style',{}).get('city_priority',{}).get('story_lite',[]); RV.CITY_PENTING[:]=CFG.get('style',{}).get('city_priority',{}).get('penting',RV.CITY_RANK); RV.CITY_CERITA[:]=RV.CITY_LITE; RV.CITY_TAMBAHAN[:]=[];   # hierarki ep2+: penting=kastil merah, cerita=titik merah; kota tambahan nomor 2 diisi _cityfn region saja _lvr=CFG.get('style',{}).get('label_visibility_rule',{}); RV.LEADER_CITIES[:]=(_lvr.get('story_labels',[]) if _lvr.get('enabled') and 'leader_line_to_free_spot' in _lvr.get('order',[]) else [])
+        _cp2=CFG.get('style',{}).get('city_priority',{}); RV.CITY_PENTING[:]=_cp2.get('penting',[]); RV.CITY_CERITA[:]=_cp2.get('cerita',_cp2.get('story_lite',[])); RV.CITY_LITE[:]=_cp2.get('story_lite',RV.CITY_CERITA); RV.CITY_RANK[:]=_cp2.get('rank',list(dict.fromkeys(RV.CITY_PENTING+RV.CITY_CERITA)));   # city_priority.cerita ep2 wajib tersambung: tanpa ini kota cerita (Mosul/Damascus/Basra/Isfahan) gugur 'bukan kota penting/cerita' dan label kota hilang dari frame produksi RV.CITY_TAMBAHAN[:]=[];   # hierarki ep2+: penting=kastil merah, cerita=titik merah; kota tambahan nomor 2 diisi _cityfn region saja _lvr=CFG.get('style',{}).get('label_visibility_rule',{}); RV.LEADER_CITIES[:]=(_lvr.get('story_labels',[]) if _lvr.get('enabled') and 'leader_line_to_free_spot' in _lvr.get('order',[]) else [])
         from shapely.geometry import Point as _Pt, box as _bx
         _v=fr.v; _pins={p[0] for p in s.get('pins',[])}
         _alias=lambda ns: set(ns)|({'Kingdom of England','Angevin Empire'} if {'Kingdom of England','Angevin Empire'} & set(ns) else set())   # Cliopatria geometry flips Angevin Empire (-1209) -> Kingdom of England (1210-): act either name lights the wash that exists (B10-12..17 green/tan, B21-02 green, G4)
@@ -845,30 +1271,44 @@ for si,s in enumerate(SHOTS):
                 if _cov>0.5: _drop.add(_i); print('composite label dropped',rows[si]['kode'],_auto[_i][0],'covered %.2f by members'%_cov,flush=True)
         if _drop:
             _auto=[a for _i,a in enumerate(_auto) if _i not in _drop]; _auto_src=[a for _i,a in enumerate(_auto_src) if _i not in _drop]; _auto_w=[a for _i,a in enumerate(_auto_w) if _i not in _drop]
+        _label_eksplisit=[(str(_l[0]),float(_l[1]),float(_l[2]),float(_l[3]) if len(_l)>3 else 20,float(_l[4]) if len(_l)>4 else 9) for _l in s.get('label_wilayah',[])]   # anchor label wilayah eksplisit data-shot (sampel terkunci: MOSUL/ABBASID/MONGOL EMPIRE di poligon sendiri); auto label nama sama dibuang supaya tidak dobel
+        if _label_eksplisit:
+            _eks={_l[0].replace('|',' ').upper() for _l in _label_eksplisit}
+            _keep_auto=[_i for _i,_a in enumerate(_auto) if _a[0].replace(chr(10),' ').upper() not in _eks]
+            _auto=[_auto[_i] for _i in _keep_auto]; _auto_src=[_auto_src[_i] for _i in _keep_auto]; _auto_w=[_auto_w[_i] for _i in _keep_auto]
+        for _b in s.get('banner_pasukan',[]):   # zona banner region/tactical: label/kota menjauh
+            _bx,_by=fr.p1(float(_b['lon']),float(_b['lat']))
+            _avoid.append(((_bx-70*_fx)*_kz,(_by-70*_fx)*_kz,(_bx+70*_fx)*_kz,(_by+40*_fx)*_kz))
         def _cityfn(wash):
             out=[]; col={}
             _kota=list(CITIES)
             _kt=CFG.get('style',{}).get('kota_tambah') or {}
             if _label_hierarki_on() and (shot_level(s)=='region' or (shot_level(s)=='tactical' and CFG.get('style',{}).get('tactical_dari_region'))) and _kt.get('level'):
                 from mapstyle.kota_region import kota_tambahan as _kota_tambahan
-                _ada={str(_c[0]).lower() for _c in _kota}
-                _extra=[_c for _c in _kota_tambahan(_kt.get('level'),_v.bbox,level_peta=shot_level(s)) if _c[0].lower() not in _ada]
-                RV.CITY_TAMBAHAN[:]=[c[0] for c in _extra if len(c)>3 and c[3]=='tambahan']
-                RV.CITY_PENTING[:]=list(dict.fromkeys(RV.CITY_PENTING+[c[0] for c in _extra if len(c)>3 and c[3]=='penting']))
-                RV.CITY_CERITA[:]=list(dict.fromkeys(RV.CITY_CERITA+[c[0] for c in _extra if len(c)>3 and c[3] in ('cerita','tambahan')]))
-                if not RV.CITY_RANK: RV.CITY_RANK[:]=list(dict.fromkeys(RV.CITY_PENTING+RV.CITY_LITE+[c[0] for c in _extra]))
-                else: RV.CITY_RANK[:]=list(dict.fromkeys(RV.CITY_RANK+[c[0] for c in _extra]))
-                _kota+=[c[:3] for c in _extra]   # data resmi: region kota tersebar semua wilayah frame, tactical kota penuh semua screen (Skipper 21:05/21:59)
+                _extra_all=_kota_tambahan(_kt.get('level'),_v.bbox,level_peta=shot_level(s))
+                if _extra_all:
+                    # Data resmi kota per level = otoritas (skrip sampel
+                    # terkunci): region hanya kota region mesopotamia,
+                    # tactical kota tactical. Config cities huruf besar
+                    # semua level membuat kota tactical (KIRKUK/TIKRIT/
+                    # SAMARRA) bocor ke region dan kota cerita gugur.
+                    _kota=[list(c[:3]) for c in _extra_all]
+                    RV.CITY_PENTING[:]=[c[0] for c in _extra_all if c[3]=='penting']
+                    RV.CITY_CERITA[:]=[c[0] for c in _extra_all if c[3] in ('cerita','tambahan')]
+                    RV.CITY_TAMBAHAN[:]=[c[0] for c in _extra_all if c[3]=='tambahan']
+                    RV.CITY_RANK[:]=[c[0] for c in _extra_all]
             _event_kota_nama={str(_v_.get('kota','')).lower() for _v_ in (s.get('pin_kota_info') or {}).values()}
             for nama,lon,lat in _kota:
-                if nama.upper() in {str(_p_).upper() for _p_ in _pins}: continue
+                if nama.upper() in {str(_p_).upper() for _p_ in _pins} and nama.lower() not in _event_kota_nama: continue   # kota penting event (Baghdad) tetap digambar kastil+nama walau pin peristiwa di titik sama (sampel terkunci)
                 _cx,_cy=_v.proj(lon,lat)   # city under a tag/shield zone: not drawn (rule 25.13 priority)
                 if nama.lower() not in _event_kota_nama and any(not (_cx+90*_fx*_kz<_a[0] or _a[2]<_cx-8*_kz or _cy+14*_kz<_a[1] or _a[3]<_cy-14*_kz) for _a in _avoid): continue   # kota penting event nomor 3 tetap digambar: namanya label event tunggal
                 pt=_Pt(lon,lat); own=[w for w in wash if w['geom'].contains(pt)]; own=min(own,key=lambda w:w['geom'].area) if own else None
                 key=(own['lord'] if own else '').lower()
                 _ch=next((c for k,c in CHARGES.items() if k in key),None) or CFG.get('style',{}).get('shield',{}).get('fallback_charge'); SHIELD_BLANK.setdefault(globals().get('CUR',{}).get('si'),[]).extend([nama] if _ch is None else []); out.append((nama,lon,lat,_ch)); col[nama]=own['color'] if own else (150,130,100)
             return out,col
-        if shot_level(s)=='war' or (shot_level(s)=='micro' and s.get('war')):   # v18-hybrid war reference (mapstyle/war_v18.py) driven by shot['war']; micro resmi ep2+ 60 km (Skipper 2026-12-22 13:29 zoom cukup) memakai renderer war bila spec war ada, tanpa banner unit terkunci 13:45, pohon/gunung micro ditahan (terbuka)
+        if _generatif_style(s) is not None or (shot_level(s) in ('war','micro') and str((CFG.get('style',{}).get('war_micro_terkunci') or {}).get('base_war_style' if shot_level(s)=='war' else 'base_micro_style') or '').startswith('generatif-')):   # base generatif terkunci ep2+ (aset + blok titik micro_dot + panah gradasi A); tanpa style itu war_v18 lama
+            RR=_render_generatif(s,si,_v,_avoid)
+        elif shot_level(s)=='war' or (shot_level(s)=='micro' and s.get('war')):   # v18-hybrid war reference (mapstyle/war_v18.py) driven by shot['war']; micro resmi ep2+ 60 km (Skipper 2026-12-22 13:29 zoom cukup) memakai renderer war bila spec war ada, tanpa banner unit terkunci 13:45, pohon/gunung micro ditahan (terbuka)
             import mapstyle.war_v18 as WV
             _war=dict(s.get('war') or {}); _pn_={str(p_[0]).strip().lower() for p_ in s.get('pins',[])}; _lb0=list(_war.get('labels',[]))
             _terr_lbl=set(); import re as _re2; _tok=lambda x: frozenset(_re2.findall(r'[a-z]+',str(x).lower()))-{'to','the','of'}
@@ -892,7 +1332,7 @@ for si,s in enumerate(SHOTS):
                 RR['terrain_fn']=_terrain_fn
         elif shot_level(s)=='tactical' and _label_hierarki_on() and CFG.get('style',{}).get('tactical_dari_region'):   # tactical ep2+ = region map zoom lebih dekat (Skipper 20:02), paket visual region sama, label wilayah dikurangi maks 2, gunung muncul di landscape tactical
             from mapstyle.kit import gradasi_cfg as _gradasi_cfg
-            RR=RV.render_region(_v,clio_dicts_for(shot_year(si),shot_year_dec(si)),_act,TERR_SEEDS+[(28.0,40.75)],[],[],{},strait=None,grey=_grey,auto_labels=_auto,city_fn=_cityfn,avoid=_avoid,inside=_inside,gradasi=_gradasi_cfg(CFG.get('style',{}).get('border_gradasi')),label_hierarki=True,label_laut=s.get('label_laut',()),label_sungai=s.get('label_sungai',()),base_feel=_base_feel_cfg(),sea_wash=_sea_wash_cfg('tactical'),maks_label_wilayah=2,level_sungai='tactical',event_kota=_event_kota_map(s),level='tactical')
+            RR=RV.render_region(_v,clio_dicts_for(shot_year(si),shot_year_dec(si)),_act,TERR_SEEDS+[(28.0,40.75)],_label_eksplisit,[],{},strait=None,grey=_grey,auto_labels=_auto,city_fn=_cityfn,avoid=_avoid,inside=_inside,gradasi=_gradasi_cfg(CFG.get('style',{}).get('border_gradasi')),label_hierarki=True,label_laut=s.get('label_laut',()),label_sungai=s.get('label_sungai',()),base_feel=_base_feel_cfg(),sea_wash=_sea_wash_cfg('tactical'),maks_label_wilayah=2,level_sungai='tactical',event_kota=_event_kota_map(s),level='tactical',grade_base_level=_grade_base_level('tactical'))
         elif shot_level(s)=='tactical':   # locked v17 tactical mockup (build_tactical16.py as a function): beige DEM base, trees, rivers, straight halo labels, dot/star cities
             import mapstyle.tactical_v17 as TV
             _event_kota_nama={str(_v_.get('kota','')).lower() for _v_ in (s.get('pin_kota_info') or {}).values()}
@@ -902,9 +1342,25 @@ for si,s in enumerate(SHOTS):
         else:
             from mapstyle.kit import gradasi_cfg as _gradasi_cfg
             _lvl_else=shot_level(s) if shot_level(s) in ('region','micro') else 'region'
-            RR=RV.render_region(_v,clio_dicts_for(shot_year(si),shot_year_dec(si)),_act,TERR_SEEDS+[(28.0,40.75)],[],[],{},strait=(RV.STRAIT_1204 if shot_level(s)=='region' else None),grey=_grey,auto_labels=_auto,city_fn=_cityfn,avoid=_avoid,inside=_inside,gradasi=_gradasi_cfg(CFG.get('style',{}).get('border_gradasi')),label_hierarki=_label_hierarki_on(),label_laut=s.get('label_laut',()),label_sungai=s.get('label_sungai',()),base_feel=_base_feel_cfg(),sea_wash=_sea_wash_cfg(_lvl_else),maks_label_wilayah=(1 if _lvl_else=='micro' else 3),level_sungai=_lvl_else,event_kota=_event_kota_map(s),level=_lvl_else)   # micro tanpa spec war: level micro resmi (sungai ambang micro, label maks 1), bukan jatuh region; gradasi+hierarki ep2+ dari konfigurasi
+            RR=RV.render_region(_v,clio_dicts_for(shot_year(si),shot_year_dec(si)),_act,TERR_SEEDS+[(28.0,40.75)],_label_eksplisit,[],{},strait=(RV.STRAIT_1204 if shot_level(s)=='region' else None),grey=_grey,auto_labels=_auto,city_fn=_cityfn,avoid=_avoid,inside=_inside,gradasi=_gradasi_cfg(CFG.get('style',{}).get('border_gradasi')),label_hierarki=_label_hierarki_on(),label_laut=s.get('label_laut',()),label_sungai=s.get('label_sungai',()),base_feel=_base_feel_cfg(),sea_wash=_sea_wash_cfg(_lvl_else),maks_label_wilayah=(1 if _lvl_else=='micro' else 3),level_sungai=_lvl_else,event_kota=_event_kota_map(s),level=_lvl_else,grade_base_level=_grade_base_level(_lvl_else))   # micro tanpa spec war: level micro resmi (sungai ambang micro, label maks 1), bukan jatuh region; gradasi+hierarki ep2+ dari konfigurasi
+        if s.get('banner_pasukan') and shot_level(s) in ('region','tactical'):
+            # Banner pasukan region/tactical (vonis Skipper 2026-12-23):
+            # glyph symbols.draw_banner polos + nama di bawah, urutan
+            # sampel terkunci (sesudah landscape+names; di sini di layer
+            # names supaya ikut composite sesudah landscape).
+            from mapstyle.symbols import draw_banner as _draw_banner
+            _names=RR['names']; _S=_names.width/1120.0; _SK=0.75
+            _bw,_bh=30*_SK*_S*0.52,30*_SK*_S*0.52*104/38
+            _bd=ImageDraw.Draw(_names,'RGBA')
+            for _b in s['banner_pasukan']:
+                _bx,_by=[float(_a) for _a in _v.proj(float(_b['lon']),float(_b['lat']))]
+                _col=tuple(_b.get('warna',(168,52,38)))
+                draw_banner_ok=_draw_banner(_bd,_bx,_by,_col,_bw,_bh,charge=None)
+                _lay=Image.new('RGBA',(int(400*_S/2),int(60*_S/2)),(0,0,0,0))
+                ImageDraw.Draw(_lay).text((_lay.width/2,_lay.height/2),str(_b.get('nama','')),font=ImageFont.truetype(f'{FD}/AlegreyaSans-Bold.ttf',int(15*_SK*_S*1.30)),fill=_col+(255,),anchor='mm',stroke_width=max(1,int(_S)),stroke_fill=(246,239,222,220))
+                _names.alpha_composite(_lay,(int(_bx-_lay.width/2),int(_by+4*_S)))
         _lsc=CFG.get('style',{}).get('landscape')
-        if _lsc and not (isinstance(_lsc,dict) and _lsc.get('off')) and not s.get('no_landscape'):   # Skipper 2026-12-18: landscape on every map level, separate layer, default OFF (style.landscape)
+        if _lsc and _generatif_style(s) is None and not (isinstance(_lsc,dict) and _lsc.get('off')) and not s.get('no_landscape'):   # base generatif war/micro sudah landscape terkunci; glyph code tidak ditumpuk di atasnya   # Skipper 2026-12-18: landscape on every map level, separate layer, default OFF (style.landscape)
             _prev_fn=RR.get('terrain_fn')
             def _land_fn(L_,_v=_v,_RR=RR,_s=s,_si=si,_prev=_prev_fn,_lvl=shot_level(s),_av=list(_avoid)+[tuple(b_) for b_ in RR.get('block_boxes',[])]):
                 if _prev: L_=_prev(L_)
@@ -934,13 +1390,13 @@ for si,s in enumerate(SHOTS):
         if s.get('zara'):
             _zg=_Pt(*ZARA).buffer(0.30)
             _hm,_=_dg(_zg); _img=_info.apply_alpha(_img,_hm*1.3,(158,44,52) if s['zara']=='hungary' else (190,84,44))
-        _perf=CFG.get('style',{}).get('perf_layers')
+        _perf=CFG.get('style',{}).get('perf_layers') and _generatif_style(s) is None   # perf_layers mengharap _img numpy renderer DEM; base generatif PIL lewat jalur lama (finish+names)
         if _perf:   # perf tahap 1-3 opt-in, default mati (Skipper 2026-12-21 "Oke lakukan"): BaseCache base selesai + LayerStack base/glyph/label; operasi+urutan sama jalur lama, piksel identik
             from mapstyle.perf import BaseCache as _BC, composite_layers as _comp_layers, wash_fingerprint as _wash_fp
             _d=os.path.dirname(os.path.abspath(__file__))
             if _PERF_BASE_CACHE[0] is None:
                 _cd=(_perf.get('cache_dir') if isinstance(_perf,dict) else None) or os.path.join(args.cache or BASE,'perf-base')
-                _PERF_BASE_CACHE[0]=_BC(_cd)
+                _PERF_BASE_CACHE[0]=_BC(_cd, max_mem=2)   # Lane E: 8 entri RGBA 3840x2160 = +-265MB ditahan; disk cache tetap
             _land_id=_hl.md5(np.asarray(_land).tobytes()).hexdigest()[:20]
             _img_id=_hl.md5(np.clip(_img,0,255).astype(np.uint8).tobytes()).hexdigest()[:20]
             _style_fp=_BC.fingerprint(parts=[_img_id,_land_id,_wash_fp(_wash),shot_level(s),sorted(_act),sorted(_grey),RV.BG_DENS,CFG.get('style',{}).get('background_realms',{}),
@@ -980,18 +1436,18 @@ for si,s in enumerate(SHOTS):
         _kk=fr.k; BAKED_NOW=[[round(x*_kk,1) for x in b] for b in RR['boxes']]
         variants.append(_fullr); variants_nl.append(NOLAB); R.W,R.H=_W0,_H0
         gate_region.append({'terrarium':{'zoom':_v.tile_zoom,'density_ratio':round(_v.density_ratio,2),'edge_aa':EDGE_AA[0]},'shot':rows[si]['kode'],'lebar_km':round(width_km),'polity':len(_wash),
-                            'cakupan_darat_pct':round(cov,1),'sisa_netral_pct':round(100-cov,1),'label_wilayah':len(_auto),'arsir':[],'baked':BAKED_NOW,'wide':list(fr.wide) if fr.wide else None,'overlaps':RR['overlaps']})
+                            'cakupan_darat_pct':round(cov,1),'sisa_netral_pct':round(100-cov,1),'label_wilayah':len(_auto),'arsir':[],'baked':BAKED_NOW,'label_rects_qc':RR.get('label_rects') or [],'wide':list(fr.wide) if fr.wide else None,'overlaps':RR['overlaps']})
         if args.cache:
             gate_region[-1]['dropped']=[list(x) for x in RR.get('dropped',[])]; gate_region[-1]['shield_blank']=SHIELD_BLANK.get(si,[]); gate_region[-1]['wash_bad']=REGION_WASH_BAD.get(si,[])
             os.makedirs(args.cache, exist_ok=True); variants[-1].save(_cp + '.png'); NOLAB.save(_cp + '.nl.png'); gate_region[-1]['washcol']=SHOT_WASHCOL.get(si); json.dump(gate_region[-1], open(_cp + '.json', 'w')); variants[-1]=_cp + '.png'; variants_nl[-1]=_cp + '.nl.png'  # release map from RAM; map_crop reloads from cache
         _drp={str(d_[0]).upper().replace('|',' ') for d_ in RR.get('dropped',[])}
-        RENDERED_LABELS[si]=[{'name':_nm,'text':_a[0]} for _a,_nm in zip(_auto,_auto_src) if _a[0].upper().replace(chr(10),' ') not in _drp]+[{'name':_cn,'text':_cn} for _cn,_clo,_cla in CITIES if _cn.upper() not in _drp and _v.bbox[0]<=_clo<=_v.bbox[2] and _v.bbox[1]<=_cla<=_v.bbox[3]]
+        RENDERED_LABELS[si]=[{'name':_l[0].replace('|',' '),'text':_l[0].replace('|',' ')} for _l in _label_eksplisit if _l[0].upper().replace('|',' ') not in _drp]+[{'name':_nm,'text':_a[0]} for _a,_nm in zip(_auto,_auto_src) if _a[0].upper().replace(chr(10),' ') not in _drp]+[{'name':_cn,'text':_cn} for _cn,_clo,_cla in CITIES if _cn.upper() not in _drp and _v.bbox[0]<=_clo<=_v.bbox[2] and _v.bbox[1]<=_cla<=_v.bbox[3]]
         gate_region[-1]['rendered_labels']=RENDERED_LABELS[si]
         if args.cache: json.dump(gate_region[-1], open(_cp + '.json', 'w'))   # rendered labels into the cache meta too (post-render deny gate on cache hits)
         print('auto labels',[a[0] for a in _auto],flush=True)
         print('labels dropped',rows[si]['kode'],RR.get('dropped'),flush=True)
         print('region v17',rows[si]['kode'],'lebar_km',round(width_km),'polity',len(_wash),'labels',len(_auto),'overlap',len(RR['overlaps']),'cakupan',round(cov,1),flush=True)
-        _release_view(fr); continue
+        _spill_variant(si); _release_view(fr); _release_shot(); continue
     if TERR:   # locked v3 region styling, but land mask + relief from the Terrarium DEM (SR_50M not used)
         land=fr.v.land_mask(TERR_SEEDS); Srel,RUG=terr_relief(fr.v,land); _vb=fr.v.bbox; bbox=(_vb[0]-1,_vb[1]-1,_vb[2]+1,_vb[3]+1)
     else:
@@ -1141,7 +1597,7 @@ for si,s in enumerate(SHOTS):
     if args.cache:
         os.makedirs(args.cache, exist_ok=True); variants[-1].save(_cp + '.png'); NOLAB.save(_cp + '.nl.png'); gate_region[-1]['washcol']=SHOT_WASHCOL.get(si); json.dump(gate_region[-1], open(_cp + '.json', 'w')); variants[-1]=_cp + '.png'; variants_nl[-1]=_cp + '.nl.png'  # release map from RAM; map_crop reloads from cache
     print('region terkunci',rows[si]['kode'],'lebar_km',round(width_km),'polity',len(masks),'cakupan',round(cov,1),flush=True)
-    _release_view(fr)
+    _spill_variant(si); _release_view(fr); _release_shot()
 json.dump(gate_region,open(f'{ASET}/gate-region-terkunci-blok%02d.json'%BLK,'w'),indent=1)
 CUR={'si':0,'lt':99}
 PAN_LT = {}   # si -> (dx_final, dy_final) set by choose_slot; PAN_ON toggles the pan while deciding
@@ -1160,6 +1616,8 @@ def _var(si, nl=False):
     if k not in _VAR_LRU:
         if len(_VAR_LRU)>=2: _VAR_LRU.pop(next(iter(_VAR_LRU))).close()
         _VAR_LRU[k]=Image.open(e).convert('RGB')
+    else:
+        _VAR_LRU[k]=_VAR_LRU.pop(k)   # Lane E: sentuh = terbaru, eviksi yang paling lama tak dipakai
     return _VAR_LRU[k]
 def map_crop(si, nl_only=False):
     v = (_var(si, nl=True) or _var(si)) if nl_only else _var(si); fr = FRAMES[si]   # nl_only: map without baked names (transition duplicate-label fix)
@@ -1197,6 +1655,7 @@ def screen_xy(lon,lat,cam,shift,settled=False):
 
 N=int(round(DUR*FPS)); _sf=[float(x) for x in os.environ.get('SHEET_FRACS','0.62').split(',')]; sheet_idx={int((r['offset_lokal_dtk']+r['vo']['durasi_dtk']*_f)*FPS):r['kode'] for r in rows for _f in _sf}   # SHEET_FRACS=0.1,0.5,0.9 samples several moments per shot (selingan checks)
 sheet=[]
+QC_PIXEL_SAMPEL={}   # kode -> dict(frame,level,furniture,label_rects) frame sampel ep2 untuk gate piksel lane B
 sel=set()
 if args.frames: sel|={int(x) for x in args.frames.split(',') if x}
 if args.times: sel|={int(round(float(x)*FPS)) for x in args.times.split(',') if x}
@@ -1577,6 +2036,7 @@ def still_in(si):
         t_ = max(t_, _WA.T0 + 3.4)   # contact X is fully drawn at T0+3.4
     return t_
 for i in _times:
+    _qc_furn=None; _qc_lvl=None   # rect furniture frame ini saja (gate piksel)
     t=i/FPS; si=shot_at(t); s=SHOTS[si]; lt=t-rows[si]['offset_lokal_dtk']; CUR['si']=si; CUR['lt']=lt
     if FIX.get('panel_slots') and si in stills and s.get('pins'): choose_slot(si)
     cam=cam_at(si,t)
@@ -1765,6 +2225,7 @@ for i in _times:
             if si in SLOT_REPORT and si in stills and not s.get('fullscreen'):
                 _S=SLOT_REPORT[si]; _obst.append((_S['x']-12,_S['y']-12,_S['x']+_S['w']+12,_S['y']+_S['h']+12))   # still panel drawn after tags: tag must not hide under it (B21-09 NICAEA)
         for nama,lon,lat,col,side in s.get('pins',[]):
+            if _generatif_style(s) is not None: continue  # war/micro generatif: label kota di map layer (Baghdad 1258), tanpa cincin pin cyan
             x,y=screen_xy(lon,lat,cam,shift)
             if not (-60<x<MW+60 and -40<y<MH+40): continue
             x=min(max(x,18),MW-18); y=min(max(y,18),MH-18)   # clamp ring+dot inside the frame (tag clamp below follows this centre)
@@ -1908,76 +2369,107 @@ for i in _times:
     if s.get('card') and not (si in stills and (_fs_on or not _fsd)):   # fact card never stacks on a still panel/fullscreen (caption already carries the text); a shot whose still file is missing still gets its card
         _cf=frame.copy(); draw_card(_cf,s['card'],smoother(min(max((lt-0.5)/2.2,0),1)),s.get('caption',''),card_xy(si))
         frame.paste(Image.blend(frame,_cf,ease_in(lt,0,FADE_PANEL)),(0,0))   # card fade 0.10 s, same ghost reason (N1 B20-10/B6-09/B5-02); d=ImageDraw.Draw(frame,'RGBA')
-    # legenda maks 3, hanya shot kemunculan simbol
-    _leg_rows=legend_rows(si) if ((s.get('legend') or (FIX.get('auto_legend') and 1.0<=lt<=6.4)) and not _fs_on and not s.get('fullscreen')) else []   # no legend while a fullscreen still covers the map: it would explain symbols nobody can see (B13-01 selingan, swatch sampled from the still)
+    # legenda maks 3, hanya shot kemunculan simbol (ep2: legend B di compose_ep2)
+    _leg_rows=[] if EP2 else legend_rows(si) if ((s.get('legend') or (FIX.get('auto_legend') and 1.0<=lt<=6.4)) and not _fs_on and not s.get('fullscreen')) else []   # no legend while a fullscreen still covers the map: it would explain symbols nobody can see (B13-01 selingan, swatch sampled from the still)
     if _leg_rows and not FIX.get('legend_in_rail'):
         lx,ly=(700 if (si in stills and not _fsd) else 18),MH-24-26*len(_leg_rows)
         d=torn_rect(frame,lx-6,ly-6,306,MH-14-(ly-6))
         for k,(_kd,txt) in enumerate(_leg_rows):
             leg_symbol(d,frame,lx+6,ly+k*26+8,_kd,tuple(s['pins'][0][3]) if s.get('pins') else (150,110,50))
             d.text((lx+30,ly+k*26),txt,font=font(15),fill=INK+(255,))
-    if FIX.get('compass') and not s.get('card'): draw_compass(d)
-    _ip=_inset_parent(s)
-    if _ip and not s.get('card') and not _fs_on:   # inset keymap kanan atas (di bawah kompas bila ada); micro inset=war, tactical/war inset=region
+    if EP2 and not s.get('card') and not _fs_on:
+        # Frame lima level ep2: border sobekan plat + inset parent berantai
+        # + legend B (world tanpa) + judul atas; subtitle plakat di bawah.
+        # Menggantikan kompas/inset_keymap/tahun/rail ep1 hanya di config ep2.
+        from mapstyle.ep2_frame import compose_ep2 as _compose_ep2
+        _lvl2='world' if s.get('world') else shot_level(s)
+        _par,_box=_ep2_parent(si,_lvl2)
+        frame,_rects2=_compose_ep2(frame,_lvl2,s,CFG,parent_img=_par,assets_root=BASE,box_frac=_box)
+        _qc_furn=dict(_rects2); _qc_lvl=_lvl2   # None dipertahankan: elemen tidak digambar harus dinyatakan gate, bukan hilang diam-diam (anti lulus palsu Opus 2026-12-23)
+        d=ImageDraw.Draw(frame,'RGBA')
+    if not EP2 and FIX.get('compass') and not s.get('card'): draw_compass(d)
+    _ip=None if EP2 else _inset_parent(s)
+    if _ip and not s.get('card') and not _fs_on:   # inset keymap kanan atas ep1 (di bawah kompas bila ada)
         from mapstyle.inset_keymap import draw_inset as _draw_inset
         _draw_inset(d,MW,MH,s['cam'][2]*111.32*math.cos(math.radians(s['cam'][1])),_ip[1],_ip[0],y0=(98 if FIX.get('compass') else 14),font=font(11,True))
-    # tahun layar kiri atas
-    yr=rows[si]['tahun_layar']; f=font(20,True); tw=d.textlength(yr,font=f)
-    d=torn_rect(frame,16,14,int(tw+28),38,fill=(74,63,50))
-    d.text((30,21),yr,font=f,fill=CREAM+(255,))
-    # rel kanan 160 (v6.5)
-    d.rectangle([MW,0,W,MH],fill=(84,74,62,255))
-    d.rectangle([MW,0,W,54],fill=(178,74,32,255))
-    d.text((MW+12,7),RAIL['title'],font=font(14,True),fill=CREAM+(255,))
-    _sf=13
-    while _sf>8 and d.textlength(RAIL['subtitle'],font=font(_sf,True))>W-MW-20: _sf-=1   # long Babak subtitle must fit the 160 px rail
-    d.text((MW+12,28+(13-_sf)//2),RAIL['subtitle'],font=font(_sf,True),fill=CREAM+(255,))
-    _leg=_leg_rows
-    _hist=(CFG.get('legend',{}).get('rail_history_max',6) if (FIX.get('legend_in_rail') and _leg) else 8)
-    for j in range(max(0,si-_hist),si+1):
-        yy=78+(j-max(0,si-_hist))*52
-        if j==si: d.rectangle([MW+4,yy-4,W-4,yy+42],fill=(246,239,222,255))
-        col=INK if j==si else CREAM
-        d.ellipse([MW+12,yy+4,MW+22,yy+14],outline=col+(255,),width=2)
-        d.text((MW+28,yy),rows[j]['tahun_layar'],font=font(12,True),fill=col+(255,))
-        for _k,_ln in enumerate(wrap_rail(d,REL_NAMES[j],font(11),W-4-(MW+28)-2)): d.text((MW+28,yy+16+_k*13),_ln,font=font(11),fill=col+(235,))
-    if FIX.get('legend_in_rail') and _leg:   # legend under the rail timeline entries, above the active slot, never over the still
-        LG=CFG.get('legend',{}); ly0=78+(_hist+1)*52+LG.get('gap_px',4); n_=len(_leg)
-        d.rectangle([MW+4,ly0,W-4,ly0+10+n_*LG.get('row_px',17)],fill=(246,239,222,255))
-        _sy=LG.get('symbols',{}); _ecol=tuple(s['pins'][0][3]) if s.get('pins') else (150,110,50)
-        for k,(_kd,txt) in enumerate(_leg):
-            if _sy.get('enabled'):
-                _wc=None
-                if _kd in('wash','event_wash'):
-                    for _n_,_c_,_pp_ in SHOT_WASHCOL.get(si,[]):
-                        if _n_ in set(s.get('grey',())) or _n_ in VASAL: continue
-                        _sx_,_sy_=screen_xy(_pp_[0],_pp_[1],cam,shift)
-                        if _wc is None: _wc=tuple(_c_)   # stored wash colour as fallback: never the pin colour (B8-05 purple swatch)
-                        if 6<_sx_<MW-6 and 6<_sy_<MH-6:
-                            _px_=np.asarray(frame.convert('RGB').crop((int(_sx_)-3,int(_sy_)-3,int(_sx_)+4,int(_sy_)+4))).reshape(-1,3); _med=np.median(_px_,0)
-                            if min(_med)<232: _wc=tuple(int(min(255,max(0,(v_-246*0.45 if i_==0 else v_-239*0.45 if i_==1 else v_-222*0.45)/0.55))) for i_,v_ in enumerate(_med))   # leg_symbol re-mixes with paper at 0.55: undo it so the swatch equals the seen colour; a paper/sea sample (B15-03 white swatch) keeps the stored wash colour
-                            break
-                leg_symbol(d,frame,MW+10,ly0+6+k*LG.get('row_px',17)+7,_kd,_wc or _ecol);   # wash swatch = colour of the first active realm drawn (B11-01: the swatch was the first pin's red while the wash was green)
-                _tx=MW+10+_sy.get('sym_w_px',22)   # label already canonical from legend_rows (never 'Party shield' / data-sheet text)
-            else: _tx=MW+10
-            _lf=LG.get('font_px',11)
-            while _lf>8 and d.textlength(txt,font=font(_lf))>W-6-_tx: _lf-=1   # legend label never cut by the rail edge
-            d.text((_tx,ly0+6+k*LG.get('row_px',17)),txt,font=font(_lf),fill=INK+(255,))
-    d.rectangle([MW+4,543,W-4,589],fill=(246,239,222,255))
-    d.text((MW+14,546),rows[si]['tahun_layar'],font=font(14,True),fill=INK+(255,))
-    for _k,_ln in enumerate(wrap_rail(d,REL_NAMES[si],font(11,med=True),W-4-(MW+14)-4)): d.text((MW+14,564+_k*12),_ln,font=font(11,med=True),fill=INK+(255,))
-    # subtitle band 97px
-    d.rectangle([0,MH,W,H],fill=(38,30,22,255))
+    if not EP2:
+        # tahun layar kiri atas
+        yr=rows[si]['tahun_layar']; f=font(20,True); tw=d.textlength(yr,font=f)
+        d=torn_rect(frame,16,14,int(tw+28),38,fill=(74,63,50))
+        d.text((30,21),yr,font=f,fill=CREAM+(255,))
+    if MW<W:   # rel kanan hanya bila ada rel (ep2 MW=W fullscreen tanpa rel; rectangle degenerat crash Pillow 12)
+        # rel kanan 160 (v6.5); ep2 MW=W jadi rel nol lebar di luar frame
+        d.rectangle([MW,0,W,MH],fill=(84,74,62,255))
+        d.rectangle([MW,0,W,54],fill=(178,74,32,255))
+        d.text((MW+12,7),RAIL['title'],font=font(14,True),fill=CREAM+(255,))
+        _sf=13
+        while _sf>8 and d.textlength(RAIL['subtitle'],font=font(_sf,True))>W-MW-20: _sf-=1   # long Babak subtitle must fit the 160 px rail
+        d.text((MW+12,28+(13-_sf)//2),RAIL['subtitle'],font=font(_sf,True),fill=CREAM+(255,))
+        _leg=_leg_rows
+        _hist=(CFG.get('legend',{}).get('rail_history_max',6) if (FIX.get('legend_in_rail') and _leg) else 8)
+        for j in range(max(0,si-_hist),si+1):
+            yy=78+(j-max(0,si-_hist))*52
+            if j==si: d.rectangle([MW+4,yy-4,W-4,yy+42],fill=(246,239,222,255))
+            col=INK if j==si else CREAM
+            d.ellipse([MW+12,yy+4,MW+22,yy+14],outline=col+(255,),width=2)
+            d.text((MW+28,yy),rows[j]['tahun_layar'],font=font(12,True),fill=col+(255,))
+            for _k,_ln in enumerate(wrap_rail(d,REL_NAMES[j],font(11),W-4-(MW+28)-2)): d.text((MW+28,yy+16+_k*13),_ln,font=font(11),fill=col+(235,))
+        if FIX.get('legend_in_rail') and _leg:   # legend under the rail timeline entries, above the active slot, never over the still
+            LG=CFG.get('legend',{}); ly0=78+(_hist+1)*52+LG.get('gap_px',4); n_=len(_leg)
+            d.rectangle([MW+4,ly0,W-4,ly0+10+n_*LG.get('row_px',17)],fill=(246,239,222,255))
+            _sy=LG.get('symbols',{}); _ecol=tuple(s['pins'][0][3]) if s.get('pins') else (150,110,50)
+            for k,(_kd,txt) in enumerate(_leg):
+                if _sy.get('enabled'):
+                    _wc=None
+                    if _kd in('wash','event_wash'):
+                        for _n_,_c_,_pp_ in SHOT_WASHCOL.get(si,[]):
+                            if _n_ in set(s.get('grey',())) or _n_ in VASAL: continue
+                            _sx_,_sy_=screen_xy(_pp_[0],_pp_[1],cam,shift)
+                            if _wc is None: _wc=tuple(_c_)   # stored wash colour as fallback: never the pin colour (B8-05 purple swatch)
+                            if 6<_sx_<MW-6 and 6<_sy_<MH-6:
+                                _px_=np.asarray(frame.convert('RGB').crop((int(_sx_)-3,int(_sy_)-3,int(_sx_)+4,int(_sy_)+4))).reshape(-1,3); _med=np.median(_px_,0)
+                                if min(_med)<232: _wc=tuple(int(min(255,max(0,(v_-246*0.45 if i_==0 else v_-239*0.45 if i_==1 else v_-222*0.45)/0.55))) for i_,v_ in enumerate(_med))   # leg_symbol re-mixes with paper at 0.55: undo it so the swatch equals the seen colour; a paper/sea sample (B15-03 white swatch) keeps the stored wash colour
+                                break
+                    leg_symbol(d,frame,MW+10,ly0+6+k*LG.get('row_px',17)+7,_kd,_wc or _ecol);   # wash swatch = colour of the first active realm drawn (B11-01: the swatch was the first pin's red while the wash was green)
+                    _tx=MW+10+_sy.get('sym_w_px',22)   # label already canonical from legend_rows (never 'Party shield' / data-sheet text)
+                else: _tx=MW+10
+                _lf=LG.get('font_px',11)
+                while _lf>8 and d.textlength(txt,font=font(_lf))>W-6-_tx: _lf-=1   # legend label never cut by the rail edge
+                d.text((_tx,ly0+6+k*LG.get('row_px',17)),txt,font=font(_lf),fill=INK+(255,))
+        d.rectangle([MW+4,543,W-4,589],fill=(246,239,222,255))
+        d.text((MW+14,546),rows[si]['tahun_layar'],font=font(14,True),fill=INK+(255,))
+        for _k,_ln in enumerate(wrap_rail(d,REL_NAMES[si],font(11,med=True),W-4-(MW+14)-4)): d.text((MW+14,564+_k*12),_ln,font=font(11,med=True),fill=INK+(255,))
     vo_dur=rows[si]['vo']['durasi_dtk']
-    if lt<=vo_dur:
-        for a,b,lines in cues_for(rows[si]['teks'],vo_dur):
-            if a<=lt<b:
-                f3=font(23); y=MH+16 if len(lines)>1 else MH+34
-                for ln in lines:
-                    tw=d.textlength(ln,font=f3); d.text(((MW-tw)/2,y),ln,font=f3,fill=(255,250,235,255)); y+=30
+    if EP2:
+        # subtitle A plakat perkamen Alegreya 24 dasar y1029 (terkunci ep2+)
+        if lt<=vo_dur:
+            for a,b,lines in cues_for(rows[si]['teks'],vo_dur):
+                if a<=lt<b and lines:
+                    from mapstyle.subtitle_plakat import draw_subtitle_plakat as _dsp
+                    frame,_qc_sub=_dsp(frame,lines,f'{FD}/Alegreya.ttf'); d=ImageDraw.Draw(frame,'RGBA')
+                    if _qc_furn is not None: _qc_furn['subtitle']=_qc_sub
+    else:
+        # subtitle band 97px ep1
+        d.rectangle([0,MH,W,H],fill=(38,30,22,255))
+        if lt<=vo_dur:
+            for a,b,lines in cues_for(rows[si]['teks'],vo_dur):
+                if a<=lt<b:
+                    f3=font(23); y=MH+16 if len(lines)>1 else MH+34
+                    for ln in lines:
+                        tw=d.textlength(ln,font=f3); d.text(((MW-tw)/2,y),ln,font=f3,fill=(255,250,235,255)); y+=30
+    if EP2 and (i in sel or i in sheet_idx) and _qc_furn is not None:
+        _rend_qc=RENDERED_LABELS.get(si)
+        _nama_qc=None if _rend_qc is None else [(_r.get('text') or _r.get('name')) for _r in _rend_qc]+[str(_l.get('text','')) for _l in ((s.get('war') or {}).get('labels') or [])]+([s['route_label']['text']] if s.get('route_label') else [])
+        _furn_qc=dict(_qc_furn); _banner_qc=_furn_qc.pop('banner_rects',None)
+        _g_qc=next((g_ for g_ in gate_region if g_.get('shot')==rows[si]['kode']),{})
+        QC_PIXEL_SAMPEL[rows[si]['kode']]=dict(frame=frame.copy(),level=_qc_lvl,
+            furniture=_furn_qc,label_rects=(_g_qc.get('label_rects_qc') or [tuple(b) for b in baked_boxes(si)]),
+            label_nama=_nama_qc,label_wajib=s.get('label_wajib_gate'),
+            elemen=({k:_furn_qc.get(k) for k in ('kompas','scale_bar')} if _qc_lvl in ('war','micro') else {}),   # kompas+scale bar war/micro digambar compose_ep2 (lane B 2026-12-23), rect dinyatakan apa adanya
+            banner_rects=_banner_qc,sungai=None)   # banner war/micro/world [] dinyatakan compose_ep2; polyline sungai base generatif belum dinyatakan: gate FAIL SUNGAI_TIDAK_TERPERIKSA, bukan PASS palsu
     if sel: frame.save(os.path.join(OUT,'f%05d.png'%i))
     elif proc: proc.stdin.write(frame.tobytes())
-    if i in sheet_idx: sheet.append((sheet_idx[i],frame.copy()))
+    if i in sheet_idx: sheet.append((sheet_idx[i],frame.resize((512,288))))   # Lane E: contact sheet memakai 512x288; frame penuh per shot tidak ditahan
 if proc: proc.stdin.close(); proc.wait()
 def audio_events():
     """moments the episode assembler hangs SFX on (tools/assemble_episode.py): still panel appearing, camera move into a new view; times local to the block (s)"""
@@ -2122,9 +2614,34 @@ def run_gates():
             table.setdefault(g['shot'],{})['terrarium']=te
             if te['density_ratio']<GT['density_ratio_min']: fails.append(f"{g['shot']}: DEM density x{te['density_ratio']} < {GT['density_ratio_min']}")
             if te['edge_aa'] is not None and te['edge_aa']<GT['edge_aa_min']: fails.append(f"{g['shot']}: edge anti-alias {te['edge_aa']} < {GT['edge_aa_min']} (stair-steps)")
+    for _kode,_qc in sorted(QC_PIXEL_SAMPEL.items()):   # gate piksel lane B atas frame sampel ep2
+        from mapstyle.pixel_qc import qc_frame as _qc_frame
+        _temuan=_qc_frame(_qc['frame'],furniture=_qc['furniture'],
+            label_rects=_qc['label_rects'],sungai=_qc.get('sungai'),level=_qc['level'],
+            elemen=_qc.get('elemen'),label_nama=_qc.get('label_nama'),
+            label_wajib=_qc.get('label_wajib'),banner_rects=_qc.get('banner_rects'),
+            frame_id=_kode,log_path=os.path.join(OUT,'qc-pixel-blok04.json'))
+        table.setdefault(_kode,{})['qc_pixel']=[dict(t,bbox=list(t['bbox']) if t['bbox'] else None) for t in _temuan]
+        for _t in _temuan:
+            if _t['tingkat']=='error': fails.append(f"{_kode}: qc-pixel {_t['kode']}: {_t['pesan']}")
+            else: print('QC-PIXEL WARNING',_kode,_t['kode'],_t['pesan'],flush=True)
     return fails,table
 if args.gate or FIX.get('qa_gates'):
     _f,_t=run_gates(); json.dump({'audio_events':audio_events(),'panel_slots':{rows[k]['kode']:v for k,v in sorted(SLOT_REPORT.items())},'gates':{'thresholds':GT,'per_shot':_t,'failures':_f}},open(os.path.join(OUT,'engine_report.json'),'w'),indent=1)
     print('GATES', 'PASS' if not _f else 'FAIL (%d)'%len(_f)); [print('  FAIL',x) for x in _f]
     if _f and args.gate: sys.exit(2)
+elif QC_PIXEL_SAMPEL:
+    from mapstyle.pixel_qc import qc_frame as _qc_frame2
+    for _kode,_qc in sorted(QC_PIXEL_SAMPEL.items()):
+        _temuan=_qc_frame2(_qc['frame'],furniture=_qc['furniture'],
+            label_rects=_qc['label_rects'],sungai=_qc.get('sungai'),level=_qc['level'],
+            elemen=_qc.get('elemen'),label_nama=_qc.get('label_nama'),
+            label_wajib=_qc.get('label_wajib'),banner_rects=_qc.get('banner_rects'),
+            frame_id=_kode,log_path=os.path.join(OUT,'qc-pixel-blok04.json'))
+        _err=[t for t in _temuan if t['tingkat']=='error']
+        print('QC-PIXEL',_kode,_qc['level'],'FAIL' if _err else 'PASS',
+              '(%d error, %d warn, label_rects %d, sungai %s)'
+              %(len(_err),len(_temuan)-len(_err),len(_qc['label_rects']),
+                'belum dinyatakan renderer' if _qc.get('sungai') is None else len(_qc['sungai'])),flush=True)
+        for _t in _temuan: print('  [%s] %s %s'%(_t['tingkat'],_t['kode'],_t['pesan']),flush=True)
 print('done', 'frames' if sel else silent)

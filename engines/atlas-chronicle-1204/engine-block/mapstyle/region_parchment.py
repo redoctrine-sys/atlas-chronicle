@@ -3,28 +3,31 @@
 21:36 Skipper: "Jika coloring dibuat parchment style juga gimana?";
 A parchment penuh tan/sepia vs B parchment olive ditampilkan,
 21:38 Skipper memilih "A". A = terrain tan/sepia perkamen, laut
-krem hangat, wash politik HARD H3 fill+border (Skipper 21:39
-"Wash area dibuat lebih hard. Baik fill atau bordernya", 21:40
-memilih "H3" atas dosis A lembut 0.45/0.28, H1 0.70/0.15,
-H2 0.85/0.08, H3 1.00/0.00): saturasi wash asli dipertahankan
-penuh, hue dipertahankan supaya wilayah terbedakan, kertas/desert netral
+krem hangat, wash politik DOSIS +1 (koreksi Skipper 2026-12-23
+11:09 WIB "Dibilang ga pakai hard h3. Pakai dosis +1" — wash
+HARD H3 1.00/0.00 TIDAK dipakai, menggantikan vonis H3
+2026-12-22 21:40 dan pembersihan gradasi 2026-12-23 09:28):
+gradasi tepi 16 px fill tengah 0,15 (style.border_gradasi) di
+atas land dosis +1, saturasi wash dilembutkan 0.45/campur
+parchment 0.28, hue dipertahankan supaya wilayah terbedakan,
+kertas/desert netral
 hangat tipis, tekstur terrain dipertahankan + grain halus. Label
 tinta, titik kota merah, garis sungai jenuh dilindungi recolor.
 Legend region TETAP ada (B ringkas 272, ikon Territory tan);
 penghapusan legend hanya world. Tactical coloring tidak diubah
 vonis ini. Shield salib Abbasid/Mongol/Mosul adalah data emblem
 lama, tetap perlu diganti emblem power benar sebelum produksi.
-Acuan: ~/workspace/your_files/region2000-a-wash-hard-h3-20261222.png
+Acuan: ~/workspace/your_files/region2000-final-dosis1-20261223.png
 """
 import numpy as np
 from PIL import Image
 
-MODEL = "A-parchment-penuh-wash-hard-H3"
+MODEL = "A-parchment-penuh-wash-dosis1"
 TERRAIN_HUE_DEG = 36
 TERRAIN_SHIFT = 0.65
 TERRAIN_SAT_KEEP = 0.82
-WASH_SAT_KEEP = 1.00  # H3 hard, Skipper 2026-12-22 21:40
-WASH_PARCH_MIX = 0.00  # H3 hard
+WASH_SAT_KEEP = 0.45  # dosis +1, koreksi Skipper 2026-12-23 11:09 (bukan HARD H3)
+WASH_PARCH_MIX = 0.28  # dosis +1
 LEGEND = "tetap"  # legend region tetap, hanya world tanpa legend
 
 

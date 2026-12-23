@@ -18,16 +18,16 @@
  "aturan_terkunci": {
   "region_km": 2000,
   "tactical_km": 1000,
-  "micro_km": 10,
+  "micro_km": 20,
   "micro_formasi": "grid->organik saat kontak",
   "transisi_war_micro": "cut bersih",
   "sungai_micro": "cannae-lebar-pale-blue-grey-tepi-arsir-khusus-micro",
-  "vonis_micro": "Skipper 2026-12-22 20:32 WIB: Micro war perlu zoom in lagi deh -> 10; micro zoom 10 km menggantikan 30 km (B 16:05, sebelumnya 60 km); sungai gaya Cannae khusus micro tetap, region/tactical/war/world tidak berubah",
+  "vonis_micro": "Skipper 2026-12-23 10:33 WIB 'Micro ganti 20 km' + 10:34 blok pasukan kecilkan 30% (skala 0,70); menggantikan micro 10 km 2026-12-22 20:32",
   "war_km": 350,
   "war_status": "TERKUNCI generatif style micro (Skipper 2026-12-22 20:32)",
   "banner_hanya": [
-   "tactical",
-   "war"
+   "region",
+   "tactical"
   ],
   "editing_taste": "[usulan uji] bukan aturan/gate",
   "quote_sadi": "JANGAN TAMPILKAN",
@@ -38,7 +38,8 @@
   "base_war": "generatif-terrain-landscape-gaya-micro-cannae-sepia-rumput-hatch-pohon-wash-lembut",
   "moving_objects_war": "code-bulat-kecil-warna-wash",
   "furniture_war": "kompas+inset parchment sepia bukan putih; inset war = tactical map asli",
-  "vonis_base_war": "Skipper 2026-12-22 20:28 WIB 'Coba deh' war generatif juga; 20:30 'Aku suka untuk war map ini. Cuma warna kompasnya jangan putih base colournya. Begitupun inset mapnya'; 20:32 inset map pakai yang benar = tactical map di situ; 20:32 'Oke kunci untuk war map ini' atas frame war Baghdad 350 km generatif style micro kompas/inset parchment"
+  "vonis_base_war": "Skipper 2026-12-22 20:28 WIB 'Coba deh' war generatif juga; 20:30 'Aku suka untuk war map ini. Cuma warna kompasnya jangan putih base colournya. Begitupun inset mapnya'; 20:32 inset map pakai yang benar = tactical map di situ; 20:32 'Oke kunci untuk war map ini' atas frame war Baghdad 350 km generatif style micro kompas/inset parchment",
+  "blok_pasukan_micro_skala": 0.7
  },
  "shots": [
   {
@@ -84,7 +85,37 @@
      "warna_rgb": null,
      "catatan": "[BELUM ADA DI DATASET] warna/shield ep2"
     }
-   ]
+   ],
+   "panel_data": {
+    "model": "T3",
+    "nama": "AL-MUSTA'SIM",
+    "subjudul": "Caliph of Baghdad",
+    "baris": [
+     [
+      "Reigned",
+      "1242 – 1258"
+     ],
+     [
+      "Dynasty",
+      "Abbasid"
+     ],
+     [
+      "Surrendered",
+      "10 Feb 1258"
+     ],
+     [
+      "Executed",
+      "20 Feb 1258"
+     ]
+    ],
+    "portrait": "panel/portrait-t3-b1-krem.png",
+    "shield_warna": [
+     38,
+     30,
+     22
+    ],
+    "_terkunci": "variasi 3, vonis Skipper 2026-12-23 11:01 'Nice. Kunci ini'"
+   }
   },
   {
    "kode": "B4-02",
@@ -165,7 +196,7 @@
     }
    ],
    "visual_utama": "peta",
-   "aksi": "Zoom saja 0,8 dtk region->tactical tanpa blend/pan, Baghdad jangkar titik layar sama (TERKUNCI Skipper 2026-12-22 memilih C klip uji 1); panah tuntutan dari arah Hulagu digambar dulu; banner hanya tactical/war",
+   "aksi": "Zoom saja 0,8 dtk region->tactical tanpa blend/pan, Baghdad jangkar titik layar sama (TERKUNCI Skipper 2026-12-22 memilih C klip uji 1); panah tuntutan dari arah Hulagu digambar dulu; banner hanya region/tactical (menggantikan tactical/war)",
    "panel": null,
    "panel_kata_kunci": "submission",
    "panel_start_dtk": null,
@@ -264,7 +295,7 @@
     }
    ],
    "visual_utama": "peta",
-   "aksi": "Blok grid kecil formasi cincin sektor menutup bertahap dua tepi Tigris; banner war; pohon/gunung war; landscape selalu ada",
+   "aksi": "Blok grid kecil formasi cincin sektor menutup bertahap dua tepi Tigris; tanpa banner (banner hanya region+tactical, vonis 2026-12-23 09:26); pohon/gunung war; landscape selalu ada",
    "panel": null,
    "panel_kata_kunci": "surrounded",
    "panel_start_dtk": null,
@@ -481,16 +512,16 @@
    "cam_engine": [
     44.36,
     33.31,
-    0.1075
+    0.215
    ],
-   "catatan_format_engine": "data-shot Blok 4 format rencana scaffold (mode/cam.pusat_lonlat/pins objek), bukan format engine; level+cam_engine [lon,lat,deg] di sampingnya adalah cermin format yang engine baca (deg = 10 km pada lintang 33.31). Konversi penuh shot scaffold->engine belum dilakukan; posisi tetap schematic BELUM VERIFIED, kata VO terkunci tidak diubah.",
+   "catatan_format_engine": "data-shot Blok 4 format rencana scaffold (mode/cam.pusat_lonlat/pins objek), bukan format engine; level+cam_engine [lon,lat,deg] di sampingnya adalah cermin format yang engine baca (deg = 20 km pada lintang 33.31). Konversi penuh shot scaffold->engine belum dilakukan; posisi tetap schematic BELUM VERIFIED, kata VO terkunci tidak diubah.",
    "cam": {
     "pusat_lonlat": [
      44.36,
      33.31
     ],
-    "zoom_km": 10,
-    "status_zoom": "TERKUNCI zoom 10 km khusus micro (Skipper 2026-12-22 20:32, menggantikan micro 30 B 16:05)"
+    "zoom_km": 20,
+    "status_zoom": "TERKUNCI zoom 20 km khusus micro (Skipper 2026-12-23 10:33 'Micro ganti 20 km', menggantikan 10 km 2026-12-22 20:32); blok pasukan skala 0,70 (10:34)"
    },
    "act": [
     "Mongol Empire",
@@ -518,14 +549,14 @@
     }
    ],
    "visual_utama": "peta",
-   "aksi": "Cut bersih war->micro 10 sungai Cannae khusus micro; blok grid bergerak kaku sepanjang panah; morph grid->organik hanya saat kontak banjir/kamp; air satu pop; schematic/[BELUM VERIFIED]",
+   "aksi": "Cut bersih war->micro 20 sungai Cannae khusus micro; blok grid bergerak kaku sepanjang panah; morph grid->organik hanya saat kontak banjir/kamp; air satu pop; schematic/[BELUM VERIFIED]",
    "panel": null,
    "panel_kata_kunci": "flooded",
    "panel_start_dtk": null,
    "panel_kata_kunci_dtk": null,
    "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
    "catatan": null,
-   "zoom_micro": 10,
+   "zoom_micro": 20,
    "inset_keymap": {
     "posisi": "pojok kanan atas",
     "isi": "war, penanda area micro"
@@ -550,17 +581,17 @@
    "cam_engine": [
     44.36,
     33.31,
-    0.1075
+    0.215
    ],
    "transisi_keluar": "cut bersih micro->war (shot berikutnya level war)",
-   "catatan_format_engine": "data-shot Blok 4 format rencana scaffold (mode/cam.pusat_lonlat/pins objek), bukan format engine; level+cam_engine [lon,lat,deg] di sampingnya adalah cermin format yang engine baca (deg = 10 km pada lintang 33.31). Konversi penuh shot scaffold->engine belum dilakukan; posisi tetap schematic BELUM VERIFIED, kata VO terkunci tidak diubah.",
+   "catatan_format_engine": "data-shot Blok 4 format rencana scaffold (mode/cam.pusat_lonlat/pins objek), bukan format engine; level+cam_engine [lon,lat,deg] di sampingnya adalah cermin format yang engine baca (deg = 20 km pada lintang 33.31). Konversi penuh shot scaffold->engine belum dilakukan; posisi tetap schematic BELUM VERIFIED, kata VO terkunci tidak diubah.",
    "cam": {
     "pusat_lonlat": [
      44.36,
      33.31
     ],
-    "zoom_km": 10,
-    "status_zoom": "micro 10 TERKUNCI zoom in lagi (Skipper 2026-12-22 20:32, menggantikan 30 B 16:05); war 350 TERKUNCI generatif 20:32"
+    "zoom_km": 20,
+    "status_zoom": "micro 20 TERKUNCI (Skipper 2026-12-23 10:33, menggantikan 10 km 2026-12-22 20:32); blok pasukan skala 0,70 (10:34); war 350 TERKUNCI generatif 20:32"
    },
    "act": [
     "Mongol Empire",
@@ -587,7 +618,7 @@
    "panel_kata_kunci_dtk": null,
    "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
    "catatan": null,
-   "zoom_micro": 10,
+   "zoom_micro": 20,
    "inset_keymap": {
     "posisi": "pojok kanan atas",
     "isi": "war saat micro; tactical saat war"
@@ -872,7 +903,7 @@
    "region": 2000,
    "tactical": 1000,
    "war": 350,
-   "micro": 10
+   "micro": 20
   },
   "inset_parent": {
    "region": "world",

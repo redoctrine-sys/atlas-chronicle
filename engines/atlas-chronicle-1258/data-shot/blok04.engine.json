@@ -1,0 +1,1758 @@
+{
+ "_status": "Format engine hasil konversi Tahap 0 Lane C 2026-12-23 dari data-shot/blok04.json (format rencana, tidak ditimpa). Pin/blok tanpa koordinat tetap kosong [BELUM VERIFIED]; arah sektor pasukan terverifikasi sumber Lane F. Banner war + wash dosis +1 (bukan HARD H3): keputusan Skipper TERBUKA, dikerjakan keadaan sekarang. Warna Armenia [BELUM ADA] terbuka.",
+ "blok": "Blok 4 — Baghdad I: kepung, menyerah, jarah (1258)",
+ "judul_atas": {
+  "babak": 2,
+  "arc": "Baghdad",
+  "blok": "The Fall of Baghdad",
+  "tahun": 1258,
+  "teks": "Act 2. Baghdad: The Fall of Baghdad (1258)",
+  "aturan": "TERKUNCI Skipper 2026-12-22 22:41 format Act {babak}. {arc}: {blok}, diubah 22:49-22:53 tambah tahun + divider acanthus ornamen atas + garis bawah di center atas; tahun Baghdad 1258 (perintah menyebut 1293, tidak dipakai karena tanggal ditulis jujur)"
+ },
+ "sumber": {
+  "shot_plan": "~/workspace/your_files/shot-plan-blok4-baghdad-20261222.md",
+  "naskah": "naskah terkunci v1.0 2026-12-21 (kata VO apa adanya)",
+  "dataset": "snapshot Cliopatria 1250-1259 (audit dataset 2026-12-21); scaffold/dataset ep2 belum lengkap (lihat _status dan belum_bisa_diisi_dari_dataset)",
+  "koordinat_baghdad": "kota-kecil-region.json mesopotamia [44.36,33.31]"
+ },
+ "aturan_terkunci": {
+  "region_km": 2000,
+  "tactical_km": 1000,
+  "micro_km": 20,
+  "micro_formasi": "grid->organik saat kontak",
+  "transisi_war_micro": "cut bersih",
+  "sungai_micro": "cannae-lebar-pale-blue-grey-tepi-arsir-khusus-micro",
+  "vonis_micro": "Skipper 2026-12-23 10:33 WIB 'Micro ganti 20 km' + 10:34 'ukuran blok pasukannya kecilkan 30%' (skala 0,70, logo unit 0,85 agar terbaca); menggantikan micro 10 km 2026-12-22 20:32; sungai Cannae khusus micro, inset micro=war, banner hanya region+tactical, wash dosis +1 (bukan HARD H3) tetap",
+  "war_km": 350,
+  "war_status": "TERKUNCI generatif style micro (Skipper 2026-12-22 20:32)",
+  "banner_hanya": [
+   "region",
+   "tactical"
+  ],
+  "editing_taste": "[usulan uji] bukan aturan/gate",
+  "quote_sadi": "JANGAN TAMPILKAN",
+  "transisi_region_tactical": "zoom saja 0,8 dtk tanpa blend/pan (TERKUNCI Skipper 2026-12-22 13:07 memilih C klip uji 1)",
+  "base_micro": "generatif-terrain-landscape-gaya-cannae-sepia-rumput-hatch-pohon-wash-lembut",
+  "moving_objects_micro": "code-bulat-kecil-warna-wash",
+  "vonis_base_micro": "Skipper 2026-12-22 20:25 WIB 'Oke kunci. Sekarang aturan untuk micro map adalah map generatif dengan style begitu' atas frame Baghdad bulat kecil warna wash; arah Skipper 16:36 terrain/landscape generatif seperti referensi, moving object code; 16:38 flow cek base map kita/map lain/source lain di titik kejadian pada saat kejadian sebagai acuan generatif; 16:39 gunung/kontur umumnya sama, hutan/sungai bisa bergeser, tidak harus presisi asal representatif apalagi bila event dipengaruhi terrain itu; 16:44 rumput jadi hatch, pohon seperti referensi; 20:11 area pepohonan terlalu arsir ditolak; 20:22 blok bukan massa wash: bulat-bulat kecil tetap, warnanya wash",
+  "base_war": "generatif-terrain-landscape-gaya-micro-cannae-sepia-rumput-hatch-pohon-wash-lembut",
+  "moving_objects_war": "code-bulat-kecil-warna-wash",
+  "furniture_war": "kompas+inset parchment sepia bukan putih; inset war = tactical map asli",
+  "vonis_base_war": "Skipper 2026-12-22 20:28 WIB 'Coba deh' war generatif juga; 20:30 'Aku suka untuk war map ini. Cuma warna kompasnya jangan putih base colournya. Begitupun inset mapnya'; 20:32 inset map pakai yang benar = tactical map di situ; 20:32 'Oke kunci untuk war map ini' atas frame war Baghdad 350 km generatif style micro kompas/inset parchment",
+  "blok_pasukan_micro_skala": 0.7
+ },
+ "palet_frame_terkunci": {
+  "abbasid": [
+   146,
+   204,
+   190
+  ],
+  "mongol": [
+   173,
+   204,
+   146
+  ],
+  "mosul": [
+   204,
+   146,
+   151
+  ],
+  "zengid": [
+   204,
+   146,
+   151
+  ]
+ },
+ "shots": [
+  {
+   "kode": "B4-01",
+   "mode_rencana": "region",
+   "level": "region",
+   "cam": [
+    44.4,
+    33.3,
+    21.498116
+   ],
+   "act": [
+    "Abbasid Caliphate",
+    "Mongol Empire"
+   ],
+   "visual_utama": "peta+panel still",
+   "aksi": "Baghdad pop; shield Abbasiyah di atas nama negara; label lain apa adanya terkunci; region tanpa banner",
+   "panel_kata_kunci": "Baghdad",
+   "panel_start_dtk": null,
+   "panel_kata_kunci_dtk": null,
+   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan": "Shot pembuka blok: still.jenis selingan + teks_selingan/jeda_napas_dtk di shot_plan (gate ep2+), belum diisi di draf data-shot ini.",
+   "year_dec": 1257,
+   "panel": "still",
+   "panel_rencana": "still-panel",
+   "catatan_warna_pin": {
+    "Baghdad": "warna wash Abbasid frame terkunci (info.pal)"
+   },
+   "pins": [
+    [
+     "Baghdad",
+     44.36,
+     33.31,
+     [
+      24,
+      22,
+      20
+     ],
+     "r"
+    ]
+   ],
+   "label_wilayah": [
+    [
+     "MOSUL",
+     41.94,
+     35.0,
+     20,
+     9
+    ],
+    [
+     "ABBASID",
+     46.5,
+     31.5,
+     20,
+     9
+    ],
+    [
+     "MONGOL|EMPIRE",
+     52.37,
+     33.35,
+     20,
+     9
+    ]
+   ],
+   "label_laut": [
+    {
+     "text": "Persian Gulf",
+     "lon": 49.6,
+     "lat": 30.2,
+     "angle": -35
+    }
+   ],
+   "catatan_label_banner": "Lane A 2026-12-23: cam+anchor label wilayah = skrip sampel frame terkunci dosis1; banner tidak ada di shot ini (1257, belum pasukan beraksi) - aturan banner hanya region+tactical adalah level yang boleh, bukan wajib tiap shot. Shield data-shot Abbasid di titik Baghdad dihapus: shield negara sudah digambar hierarki label di atas nama ABBASID, shield kedua ber-caption menutupi kastil Baghdad.",
+   "panel_data": {
+    "model": "T3",
+    "nama": "AL-MUSTA'SIM",
+    "subjudul": "Caliph of Baghdad",
+    "baris": [
+     [
+      "Reigned",
+      "1242 – 1258"
+     ],
+     [
+      "Dynasty",
+      "Abbasid"
+     ],
+     [
+      "Surrendered",
+      "10 Feb 1258"
+     ],
+     [
+      "Executed",
+      "20 Feb 1258"
+     ]
+    ],
+    "portrait": "panel/portrait-t3-b1-krem.png",
+    "shield_warna": [
+     38,
+     30,
+     22
+    ],
+    "_terkunci": "variasi 3, vonis Skipper 2026-12-23 11:01 'Nice. Kunci ini'"
+   }
+  },
+  {
+   "kode": "B4-02",
+   "mode_rencana": "region",
+   "level": "region",
+   "cam": [
+    44.36,
+    33.31,
+    21.498116
+   ],
+   "act": [
+    "Abbasid Caliphate"
+   ],
+   "visual_utama": "still/keymap",
+   "aksi": "Still panel ulama/pasar membesar, peta region jadi keymap; tanpa gerak kamera; tanpa banner region",
+   "panel_kata_kunci": "religious",
+   "panel_start_dtk": null,
+   "panel_kata_kunci_dtk": null,
+   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan": "alasan_peta_diam: peta keymap diam disengaja, still yang bergerak/membesar (taruhan agama).",
+   "year_dec": 1257,
+   "panel": "still",
+   "panel_rencana": "still-panel",
+   "catatan_warna_pin": {
+    "Baghdad": "warna wash Abbasid frame terkunci (info.pal)"
+   },
+   "pins": [
+    [
+     "Baghdad",
+     44.36,
+     33.31,
+     [
+      146,
+      204,
+      190
+     ],
+     "r"
+    ]
+   ]
+  },
+  {
+   "kode": "B4-03",
+   "mode_rencana": "tactical",
+   "level": "tactical",
+   "cam": [
+    44.6,
+    33.75,
+    10.749058
+   ],
+   "act": [
+    "Mongol Empire",
+    "Abbasid Caliphate"
+   ],
+   "visual_utama": "peta",
+   "aksi": "Zoom saja 0,8 dtk region->tactical tanpa blend/pan, Baghdad jangkar titik layar sama (TERKUNCI Skipper 2026-12-22 memilih C klip uji 1); panah tuntutan dari arah Hulagu digambar dulu; banner hanya region/tactical (menggantikan tactical/war)",
+   "panel_kata_kunci": "submission",
+   "panel_start_dtk": null,
+   "panel_kata_kunci_dtk": null,
+   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan": null,
+   "catatan_warna_pin": {
+    "Baghdad": "warna wash Abbasid frame terkunci (info.pal)"
+   },
+   "pins": [
+    [
+     "Baghdad",
+     44.36,
+     33.31,
+     [
+      24,
+      22,
+      20
+     ],
+     "r"
+    ]
+   ],
+   "pin_tanpa_koordinat": [
+    {
+     "nama": "Hulagu's army",
+     "jenis": "pasukan",
+     "warna_rgb": [
+      140,
+      32,
+      44
+     ],
+     "schematic": true,
+     "catatan": "[BELUM VERIFIED] Posisi pasukan [BELUM ADA DI DATASET]; warna Mongol dari palet ep1, perlu palet ep2"
+    }
+   ],
+   "inset_keymap": {
+    "posisi": "pojok kanan atas",
+    "isi": "region, penanda area tactical"
+   },
+   "transisi_dari_sebelumnya": "zoom-saja",
+   "transisi_durasi_dtk": 0.8,
+   "route_rencana": {
+    "jenis": "tuntutan",
+    "schematic": true,
+    "titik": null,
+    "arah_dari": "timur",
+    "catatan": "Hulagu utama dari timur Tigris depan Menara Ajami (verifikasi sumber Lane F); titik asal persis [BELUM VERIFIED], panah tidak dikarang titiknya"
+   },
+   "label_wilayah": [
+    [
+     "MOSUL",
+     41.94,
+     35.0,
+     24,
+     10
+    ],
+    [
+     "ABBASID",
+     45.9,
+     32.55,
+     24,
+     10
+    ]
+   ],
+   "banner_pasukan": [
+    {
+     "nama": "Mongols",
+     "lon": 45.5,
+     "lat": 34.45,
+     "warna": [
+      168,
+      52,
+      38
+     ],
+     "status": "schematic posisi banner sampel terkunci [BELUM VERIFIED titik persis pasukan]"
+    }
+   ],
+   "catatan_label_banner": "Lane A 2026-12-23: cam+anchor+banner Mongols = skrip sampel frame terkunci dosis1; banner hanya region+tactical (vonis Skipper 2026-12-23)."
+  },
+  {
+   "kode": "B4-04",
+   "mode_rencana": "tactical",
+   "level": "tactical",
+   "cam": [
+    44.36,
+    33.31,
+    10.749058
+   ],
+   "act": [
+    "Abbasid Caliphate"
+   ],
+   "visual_utama": "still panel",
+   "aksi": "Panel still khalifah dari belakang di atas tactical; hening singkat sesudah refused [usulan uji, bukan aturan]",
+   "panel_kata_kunci": "refused",
+   "panel_start_dtk": null,
+   "panel_kata_kunci_dtk": null,
+   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan": null,
+   "panel": "still",
+   "panel_rencana": "still-panel",
+   "catatan_warna_pin": {
+    "Baghdad": "warna wash Abbasid frame terkunci (info.pal)"
+   },
+   "pins": [
+    [
+     "Baghdad",
+     44.36,
+     33.31,
+     [
+      146,
+      204,
+      190
+     ],
+     "r"
+    ]
+   ],
+   "inset_keymap": {
+    "posisi": "pojok kanan atas",
+    "isi": "region, penanda area tactical"
+   }
+  },
+  {
+   "kode": "B4-05",
+   "mode_rencana": "war",
+   "level": "war",
+   "cam": [
+    44.36,
+    33.31,
+    3.76217
+   ],
+   "act": [
+    "Mongol Empire",
+    "Abbasid Caliphate"
+   ],
+   "visual_utama": "peta",
+   "aksi": "Blok grid kecil formasi cincin sektor menutup bertahap dua tepi Tigris; pohon/gunung war; landscape selalu ada",
+   "panel_kata_kunci": "surrounded",
+   "panel_start_dtk": null,
+   "panel_kata_kunci_dtk": null,
+   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan": null,
+   "catatan_warna_pin": {
+    "Baghdad": "warna wash Abbasid frame terkunci (info.pal)"
+   },
+   "pins": [
+    [
+     "Baghdad",
+     44.36,
+     33.31,
+     [
+      146,
+      204,
+      190
+     ],
+     "r"
+    ]
+   ],
+   "pin_tanpa_koordinat": [
+    {
+     "nama": "Tigris R.",
+     "jenis": "sungai",
+     "warna_rgb": null,
+     "schematic": true,
+     "catatan": "[BELUM VERIFIED] Geometri sungai dari data sungai engine, bukan titik pin; label 'Tigris R.' >=120km"
+    }
+   ],
+   "inset_keymap": {
+    "posisi": "pojok kanan atas",
+    "isi": "tactical map asli (bukan kotak zoom skematik)"
+   },
+   "war": {
+    "site": {
+     "name": "Baghdad",
+     "lon": 44.36,
+     "lat": 33.31
+    },
+    "schematic": true,
+    "blocks": [],
+    "blocks_catatan": "Arah sektor hasil verifikasi sumber (Lane F 2026-12-23); titik persis penyeberangan/kemah/katapel [BELUM VERIFIED] schematic, tidak dikarang koordinatnya. Blok titik digambar code dari sektor arah di atas base generatif (tidak tergeoreferensi), kiri-vs-kanan tegak lurus kamera.",
+    "base_style": "generatif-terrain-landscape-gaya-micro-cannae-sepia-rumput-hatch-pohon-wash-lembut",
+    "moving_objects": "code-bulat-kecil-warna-wash",
+    "banner": false,
+    "banner_catatan": "Banner HANYA region+tactical, TIDAK di war/micro/world (vonis Skipper 2026-12-23 09:26 WIB); leader shield solid tanpa banner",
+    "encirclement": {
+     "ring": "tertutup",
+     "alasan_celah": null,
+     "sektor": [
+      {
+       "pihak": "Hulagu (pasukan utama Mongol)",
+       "arah": "timur",
+       "sisi_tigris": "timur",
+       "catatan": "depan Menara Ajami; serangan utama ke tembok timur",
+       "pos_frac": [
+        [
+         0.693,
+         0.264
+        ],
+        [
+         0.648,
+         0.347
+        ],
+        [
+         0.729,
+         0.481
+        ],
+        [
+         0.682,
+         0.648
+        ]
+       ],
+       "pos_catatan": "[BELUM VERIFIED] schematic: arah sektor terverifikasi, titik persis penyeberangan/kemah/katapel belum verified, tidak dikarang"
+      },
+      {
+       "pihak": "Baiju",
+       "arah": "barat",
+       "sisi_tigris": "barat",
+       "catatan": "menutup tepi barat Tigris",
+       "pos_frac": [
+        [
+         0.271,
+         0.398
+        ],
+        [
+         0.318,
+         0.5
+        ],
+        [
+         0.286,
+         0.611
+        ]
+       ],
+       "pos_catatan": "[BELUM VERIFIED] schematic: arah sektor terverifikasi, titik persis penyeberangan/kemah/katapel belum verified, tidak dikarang"
+      },
+      {
+       "pihak": "Kitbuqa",
+       "arah": "selatan/tenggara",
+       "sisi_tigris": "timur",
+       "catatan": "sektor selatan/tenggara",
+       "pos_frac": [
+        [
+         0.604,
+         0.713
+        ],
+        [
+         0.661,
+         0.806
+        ],
+        [
+         0.714,
+         0.861
+        ]
+       ],
+       "pos_catatan": "[BELUM VERIFIED] schematic: arah sektor terverifikasi, titik persis penyeberangan/kemah/katapel belum verified, tidak dikarang"
+      },
+      {
+       "pihak": "Abbasid (garnisun kota)",
+       "arah": "dalam kota timur",
+       "sisi_tigris": "timur",
+       "catatan": "di dalam kota timur, tembok timur",
+       "pos_frac": [
+        [
+         0.539,
+         0.505
+        ],
+        [
+         0.581,
+         0.421
+        ]
+       ],
+       "pos_catatan": "[BELUM VERIFIED] schematic: arah sektor terverifikasi, titik persis penyeberangan/kemah/katapel belum verified, tidak dikarang"
+      }
+     ],
+     "jembatan_ponton": [
+      {
+       "posisi_relatif": "hulu",
+       "titik_persis": "[BELUM VERIFIED] schematic"
+      },
+      {
+       "posisi_relatif": "hilir",
+       "titik_persis": "[BELUM VERIFIED] schematic"
+      }
+     ],
+     "catatan": "Arah sektor hasil verifikasi sumber (Lane F 2026-12-23); titik persis penyeberangan/kemah/katapel [BELUM VERIFIED] schematic, tidak dikarang koordinatnya. Blok titik digambar code dari sektor arah di atas base generatif (tidak tergeoreferensi), kiri-vs-kanan tegak lurus kamera."
+    },
+    "formasi": "blok grid kecil cincin sektor, bukan single blok",
+    "landscape": "pohon+gunung war",
+    "site_px_frac": [
+     0.469,
+     0.463
+    ],
+    "map_labels": [
+     {
+      "text": "Baghdad",
+      "year": "1258",
+      "kind": "event",
+      "x_frac": 0.475,
+      "y_frac": 0.384,
+      "size": 42
+     },
+     {
+      "text": "Baqubah",
+      "kind": "kota",
+      "x_frac": 0.599,
+      "y_frac": 0.19
+     },
+     {
+      "text": "Samarra",
+      "kind": "kota",
+      "x_frac": 0.375,
+      "y_frac": 0.196,
+      "anchor": "rm"
+     },
+     {
+      "text": "Hillah",
+      "kind": "kota",
+      "x_frac": 0.388,
+      "y_frac": 0.875
+     },
+     {
+      "text": "Wasit",
+      "kind": "kota",
+      "x_frac": 0.682,
+      "y_frac": 0.838
+     },
+     {
+      "text": "Tigris R.",
+      "kind": "sungai",
+      "x_frac": 0.612,
+      "y_frac": 0.727,
+      "angle": 38,
+      "size": 34
+     },
+     {
+      "text": "Euphrates R.",
+      "kind": "sungai",
+      "x_frac": 0.172,
+      "y_frac": 0.519,
+      "angle": 72,
+      "size": 32
+     },
+     {
+      "text": "ZAGROS FOOTHILLS",
+      "kind": "wilayah",
+      "x_frac": 0.88,
+      "y_frac": 0.398,
+      "size": 25
+     }
+    ]
+   },
+   "base_war_style": "generatif-terrain-landscape-gaya-micro-cannae-sepia-rumput-hatch-pohon-wash-lembut",
+   "moving_objects": "code-bulat-kecil-warna-wash",
+   "furniture_war": "kompas-inset-parchment-sepia-bukan-putih; inset=tactical-asli"
+  },
+  {
+   "kode": "B4-06",
+   "mode_rencana": "war",
+   "level": "war",
+   "cam": [
+    44.36,
+    33.31,
+    3.76217
+   ],
+   "act": [
+    "Mongol Empire",
+    "Armenian Kingdom of Cilicia"
+   ],
+   "visual_utama": "peta",
+   "aksi": "Dua kontingen Georgia/Armenia dibedakan warna faksi+label; blok lain diam, action label/pop berpindah",
+   "panel_kata_kunci": "Georgian",
+   "panel_start_dtk": null,
+   "panel_kata_kunci_dtk": null,
+   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan": null,
+   "catatan_warna_pin": {
+    "Baghdad": "warna wash Abbasid frame terkunci (info.pal)"
+   },
+   "pins": [
+    [
+     "Baghdad",
+     44.36,
+     33.31,
+     [
+      146,
+      204,
+      190
+     ],
+     "r"
+    ]
+   ],
+   "pin_tanpa_koordinat": [
+    {
+     "nama": "Georgian contingent",
+     "jenis": "pasukan",
+     "warna_rgb": [
+      164,
+      40,
+      64
+     ],
+     "schematic": true,
+     "catatan": "[BELUM VERIFIED] Georgia tanpa polygon di snapshot 1250-1259 (label vasal); warna dari palet ep1 Kingdom of Georgia, posisi schematic"
+    },
+    {
+     "nama": "Armenian contingent",
+     "jenis": "pasukan",
+     "warna_rgb": null,
+     "schematic": true,
+     "catatan": "[BELUM VERIFIED] Warna faksi Armenia [BELUM ADA DI DATASET]; polity dataset Armenian Kingdom of Cilicia, posisi schematic"
+    }
+   ],
+   "inset_keymap": {
+    "posisi": "pojok kanan atas",
+    "isi": "tactical map asli (bukan kotak zoom skematik)"
+   },
+   "war": {
+    "site": {
+     "name": "Baghdad",
+     "lon": 44.36,
+     "lat": 33.31
+    },
+    "schematic": true,
+    "blocks": [],
+    "blocks_catatan": "Arah sektor hasil verifikasi sumber (Lane F 2026-12-23); titik persis penyeberangan/kemah/katapel [BELUM VERIFIED] schematic, tidak dikarang koordinatnya. Blok titik digambar code dari sektor arah di atas base generatif (tidak tergeoreferensi), kiri-vs-kanan tegak lurus kamera.",
+    "base_style": "generatif-terrain-landscape-gaya-micro-cannae-sepia-rumput-hatch-pohon-wash-lembut",
+    "moving_objects": "code-bulat-kecil-warna-wash",
+    "banner": false,
+    "banner_catatan": "Banner HANYA region+tactical, TIDAK di war/micro/world (vonis Skipper 2026-12-23 09:26 WIB); leader shield solid tanpa banner",
+    "encirclement": {
+     "ring": "tertutup",
+     "alasan_celah": null,
+     "sektor": [
+      {
+       "pihak": "Hulagu (pasukan utama Mongol)",
+       "arah": "timur",
+       "sisi_tigris": "timur",
+       "catatan": "depan Menara Ajami; serangan utama ke tembok timur",
+       "pos_frac": [
+        [
+         0.693,
+         0.264
+        ],
+        [
+         0.648,
+         0.347
+        ],
+        [
+         0.729,
+         0.481
+        ],
+        [
+         0.682,
+         0.648
+        ]
+       ],
+       "pos_catatan": "[BELUM VERIFIED] schematic: arah sektor terverifikasi, titik persis penyeberangan/kemah/katapel belum verified, tidak dikarang"
+      },
+      {
+       "pihak": "Baiju",
+       "arah": "barat",
+       "sisi_tigris": "barat",
+       "catatan": "menutup tepi barat Tigris",
+       "pos_frac": [
+        [
+         0.271,
+         0.398
+        ],
+        [
+         0.318,
+         0.5
+        ],
+        [
+         0.286,
+         0.611
+        ]
+       ],
+       "pos_catatan": "[BELUM VERIFIED] schematic: arah sektor terverifikasi, titik persis penyeberangan/kemah/katapel belum verified, tidak dikarang"
+      },
+      {
+       "pihak": "Kitbuqa",
+       "arah": "selatan/tenggara",
+       "sisi_tigris": "timur",
+       "catatan": "sektor selatan/tenggara",
+       "pos_frac": [
+        [
+         0.604,
+         0.713
+        ],
+        [
+         0.661,
+         0.806
+        ],
+        [
+         0.714,
+         0.861
+        ]
+       ],
+       "pos_catatan": "[BELUM VERIFIED] schematic: arah sektor terverifikasi, titik persis penyeberangan/kemah/katapel belum verified, tidak dikarang"
+      },
+      {
+       "pihak": "Abbasid (garnisun kota)",
+       "arah": "dalam kota timur",
+       "sisi_tigris": "timur",
+       "catatan": "di dalam kota timur, tembok timur",
+       "pos_frac": [
+        [
+         0.539,
+         0.505
+        ],
+        [
+         0.581,
+         0.421
+        ]
+       ],
+       "pos_catatan": "[BELUM VERIFIED] schematic: arah sektor terverifikasi, titik persis penyeberangan/kemah/katapel belum verified, tidak dikarang"
+      }
+     ],
+     "jembatan_ponton": [
+      {
+       "posisi_relatif": "hulu",
+       "titik_persis": "[BELUM VERIFIED] schematic"
+      },
+      {
+       "posisi_relatif": "hilir",
+       "titik_persis": "[BELUM VERIFIED] schematic"
+      }
+     ],
+     "catatan": "Arah sektor hasil verifikasi sumber (Lane F 2026-12-23); titik persis penyeberangan/kemah/katapel [BELUM VERIFIED] schematic, tidak dikarang koordinatnya. Blok titik digambar code dari sektor arah di atas base generatif (tidak tergeoreferensi), kiri-vs-kanan tegak lurus kamera."
+    },
+    "kontingen": [
+     {
+      "pihak": "Georgian contingent",
+      "sektor": "[BELUM VERIFIED] schematic",
+      "warna_rgb": [
+       164,
+       40,
+       64
+      ]
+     },
+     {
+      "pihak": "Armenian contingent",
+      "sektor": "[BELUM VERIFIED] schematic",
+      "warna_rgb": null,
+      "catatan": "warna Armenia [BELUM ADA], terbuka"
+     }
+    ],
+    "site_px_frac": [
+     0.469,
+     0.463
+    ],
+    "map_labels": [
+     {
+      "text": "Baghdad",
+      "year": "1258",
+      "kind": "event",
+      "x_frac": 0.475,
+      "y_frac": 0.384,
+      "size": 42
+     },
+     {
+      "text": "Baqubah",
+      "kind": "kota",
+      "x_frac": 0.599,
+      "y_frac": 0.19
+     },
+     {
+      "text": "Samarra",
+      "kind": "kota",
+      "x_frac": 0.375,
+      "y_frac": 0.196,
+      "anchor": "rm"
+     },
+     {
+      "text": "Hillah",
+      "kind": "kota",
+      "x_frac": 0.388,
+      "y_frac": 0.875
+     },
+     {
+      "text": "Wasit",
+      "kind": "kota",
+      "x_frac": 0.682,
+      "y_frac": 0.838
+     },
+     {
+      "text": "Tigris R.",
+      "kind": "sungai",
+      "x_frac": 0.612,
+      "y_frac": 0.727,
+      "angle": 38,
+      "size": 34
+     },
+     {
+      "text": "Euphrates R.",
+      "kind": "sungai",
+      "x_frac": 0.172,
+      "y_frac": 0.519,
+      "angle": 72,
+      "size": 32
+     },
+     {
+      "text": "ZAGROS FOOTHILLS",
+      "kind": "wilayah",
+      "x_frac": 0.88,
+      "y_frac": 0.398,
+      "size": 25
+     }
+    ]
+   },
+   "base_war_style": "generatif-terrain-landscape-gaya-micro-cannae-sepia-rumput-hatch-pohon-wash-lembut",
+   "moving_objects": "code-bulat-kecil-warna-wash",
+   "furniture_war": "kompas-inset-parchment-sepia-bukan-putih; inset=tactical-asli",
+   "alasan_peta_diam": "Blok lain diam disengaja agar label kontingen terbaca; action tetap label/pop"
+  },
+  {
+   "kode": "B4-07",
+   "mode_rencana": "tactical",
+   "level": "tactical",
+   "cam": [
+    44.36,
+    33.31,
+    10.749058
+   ],
+   "act": [
+    "Mongol Empire",
+    "Armenian Kingdom of Cilicia"
+   ],
+   "visual_utama": "peta",
+   "aksi": "Cut bersih war->tactical; garis asal Georgia/Armenia -> Baghdad; tahun chip mundur dinyatakan (submitted years earlier)",
+   "panel_kata_kunci": "submitted",
+   "panel_start_dtk": null,
+   "panel_kata_kunci_dtk": null,
+   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan": null,
+   "catatan_warna_pin": {
+    "Ani": "warna [BELUM ADA] (Armenia terbuka); abu netral placeholder, bukan palet faksi",
+    "Baghdad": "warna wash Abbasid frame terkunci (info.pal)"
+   },
+   "pins": [
+    [
+     "Tbilisi",
+     44.79,
+     41.72,
+     [
+      164,
+      40,
+      64
+     ],
+     "r"
+    ],
+    [
+     "Ani",
+     43.57,
+     40.51,
+     [
+      128,
+      128,
+      128
+     ],
+     "r"
+    ],
+    [
+     "Baghdad",
+     44.36,
+     33.31,
+     [
+      146,
+      204,
+      190
+     ],
+     "r"
+    ]
+   ],
+   "inset_keymap": {
+    "posisi": "pojok kanan atas",
+    "isi": "region, penanda area tactical"
+   },
+   "routes": [
+    [
+     "asal-kontingen",
+     [
+      [
+       44.79,
+       41.72
+      ],
+      [
+       44.36,
+       33.31
+      ]
+     ]
+    ],
+    [
+     "asal-kontingen",
+     [
+      [
+       43.57,
+       40.51
+      ],
+      [
+       44.36,
+       33.31
+      ]
+     ]
+    ]
+   ],
+   "routes_catatan": "garis asal kontingen schematic; asal persis kontingen Armenia (Ani) [BELUM VERIFIED]"
+  },
+  {
+   "kode": "B4-08",
+   "mode_rencana": "still",
+   "level": "region",
+   "cam": [
+    44.36,
+    33.31,
+    21.498116
+   ],
+   "act": [
+    "Abbasid Caliphate"
+   ],
+   "visual_utama": "still 80-95%",
+   "aksi": "Still fullscreen/panel besar pedagang-ulama-keluarga non-grafis; peta keymap kecil; [NAPAS] sesudahnya",
+   "panel_kata_kunci": "merchants",
+   "panel_start_dtk": null,
+   "panel_kata_kunci_dtk": null,
+   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan": null,
+   "panel": "still",
+   "panel_rencana": "still-fullscreen-80-95",
+   "pins": []
+  },
+  {
+   "kode": "B4-09",
+   "mode_rencana": "micro",
+   "level": "micro",
+   "cam": [
+    44.36,
+    33.31,
+    0.214982
+   ],
+   "act": [
+    "Mongol Empire",
+    "Abbasid Caliphate"
+   ],
+   "visual_utama": "peta",
+   "aksi": "Cut bersih war->micro 20 sungai Cannae khusus micro; blok grid bergerak kaku sepanjang panah; morph grid->organik hanya saat kontak banjir/kamp; air satu pop; schematic/[BELUM VERIFIED]",
+   "panel_kata_kunci": "flooded",
+   "panel_start_dtk": null,
+   "panel_kata_kunci_dtk": null,
+   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan": null,
+   "catatan_warna_pin": {
+    "Baghdad": "warna wash Abbasid frame terkunci (info.pal)"
+   },
+   "pins": [
+    [
+     "Baghdad",
+     44.36,
+     33.31,
+     [
+      146,
+      204,
+      190
+     ],
+     "r"
+    ]
+   ],
+   "pin_tanpa_koordinat": [
+    {
+     "nama": "canal dikes / field army camp",
+     "jenis": "event",
+     "warna_rgb": null,
+     "schematic": true,
+     "catatan": "[BELUM VERIFIED] Lokasi tanggul/kamp [BELUM ADA DI DATASET]/[BELUM VERIFIED]; jangan klaim persis"
+    }
+   ],
+   "inset_keymap": {
+    "posisi": "pojok kanan atas",
+    "isi": "war, penanda area micro"
+   },
+   "war": {
+    "site": {
+     "name": "Baghdad",
+     "lon": 44.36,
+     "lat": 33.31
+    },
+    "schematic": true,
+    "blocks": [],
+    "blocks_catatan": "Arah sektor hasil verifikasi sumber (Lane F 2026-12-23); titik persis penyeberangan/kemah/katapel [BELUM VERIFIED] schematic, tidak dikarang koordinatnya. Blok titik digambar code dari sektor arah di atas base generatif (tidak tergeoreferensi), kiri-vs-kanan tegak lurus kamera.",
+    "base_style": "generatif-terrain-landscape-gaya-cannae-sepia-rumput-hatch-pohon-wash-lembut",
+    "moving_objects": "code-bulat-kecil-warna-wash",
+    "banner": false,
+    "banner_catatan": "Banner HANYA region+tactical, TIDAK di war/micro/world (vonis Skipper 2026-12-23 09:26 WIB); leader shield solid tanpa banner",
+    "encirclement": {
+     "ring": "celah",
+     "alasan_celah": "sebelum pengepungan: banjir kamp pasukan lapangan 17 Jan 1258, ring kepung belum tertutup (pengepungan mulai 29/30 Jan)",
+     "sektor": [
+      {
+       "pihak": "Hulagu (pasukan utama Mongol)",
+       "arah": "timur",
+       "sisi_tigris": "timur",
+       "catatan": "depan Menara Ajami; serangan utama ke tembok timur",
+       "pos_frac": [
+        [
+         0.74,
+         0.5
+        ],
+        [
+         0.74,
+         0.648
+        ]
+       ],
+       "pos_catatan": "[BELUM VERIFIED] schematic: arah sektor terverifikasi, titik persis belum verified; komposisi micro 20 km 2026-12-23 (scene geser barat, Baiju rapat tepi barat Tigris, Hulagu timur, Kitbuqa selatan/tenggara)"
+      },
+      {
+       "pihak": "Baiju",
+       "arah": "barat",
+       "sisi_tigris": "barat",
+       "catatan": "menutup tepi barat Tigris",
+       "pos_frac": [
+        [
+         0.17,
+         0.444
+        ],
+        [
+         0.17,
+         0.611
+        ],
+        [
+         0.19,
+         0.759
+        ]
+       ],
+       "pos_catatan": "[BELUM VERIFIED] schematic: arah sektor terverifikasi, titik persis belum verified; komposisi micro 20 km 2026-12-23 (scene geser barat, Baiju rapat tepi barat Tigris, Hulagu timur, Kitbuqa selatan/tenggara)"
+      },
+      {
+       "pihak": "Kitbuqa",
+       "arah": "selatan/tenggara",
+       "sisi_tigris": "timur",
+       "catatan": "sektor selatan/tenggara",
+       "pos_frac": [
+        [
+         0.62,
+         0.852
+        ],
+        [
+         0.7,
+         0.852
+        ]
+       ],
+       "pos_catatan": "[BELUM VERIFIED] schematic: arah sektor terverifikasi, titik persis belum verified; komposisi micro 20 km 2026-12-23 (scene geser barat, Baiju rapat tepi barat Tigris, Hulagu timur, Kitbuqa selatan/tenggara)"
+      },
+      {
+       "pihak": "Abbasid (garnisun kota)",
+       "arah": "dalam kota timur",
+       "sisi_tigris": "timur",
+       "catatan": "garnisun di tembok timur, rapat dinding dalam; BUKAN blok di tengah kota (koreksi Skipper 2026-12-23 11:19 hitam-hitam di tengah kota)",
+       "pos_frac": [
+        [
+         0.56,
+         0.556
+        ],
+        [
+         0.555,
+         0.685
+        ]
+       ],
+       "pos_catatan": "[BELUM VERIFIED] schematic: arah sektor terverifikasi, titik persis belum verified; komposisi micro 20 km 2026-12-23 (scene geser barat, Baiju rapat tepi barat Tigris, Hulagu timur, Kitbuqa selatan/tenggara)"
+      }
+     ],
+     "catatan": "Arah sektor hasil verifikasi sumber (Lane F 2026-12-23); titik persis penyeberangan/kemah/katapel [BELUM VERIFIED] schematic, tidak dikarang koordinatnya. Blok titik digambar code dari sektor arah di atas base generatif (tidak tergeoreferensi), kiri-vs-kanan tegak lurus kamera."
+    },
+    "event": {
+     "nama": "canal dikes / field army camp",
+     "titik": null,
+     "catatan": "lokasi tanggul/kamp [BELUM VERIFIED]; jangan klaim persis, risiko di luar bingkai micro 20 km belum tercek ke sumber"
+    },
+    "formasi": "grid -> organik saat kontak",
+    "site_px_frac": [
+     0.442,
+     0.569
+    ],
+    "map_labels": [
+     {
+      "text": "Baghdad",
+      "year": "1258",
+      "kind": "event",
+      "x_frac": 0.497,
+      "y_frac": 0.425,
+      "size": 46,
+      "anchor_frac": [
+       0.497,
+       0.465
+      ],
+      "maks_jarak_anchor_px": 72,
+      "catatan_anchor": "Skipper 2026-12-23 11:00 label kota micro dekat kota: tengah label di atas dinding utara denah, anchor tepi utara kota, jarak rect-ke-anchor <=72px/1920"
+     },
+     {
+      "text": "Tigris R.",
+      "kind": "sungai",
+      "x_frac": 0.365,
+      "y_frac": 0.72,
+      "angle": 72,
+      "size": 40
+     }
+    ],
+    "base_asset": "aset-generatif/base-micro-20-denah-baghdad.webp",
+    "denah_crop": {
+     "crop": [
+      220,
+      0
+     ],
+     "skala": 1.0,
+     "catatan": "base denah 20 km digeser barat 220px (komposisi: kota/sungai ke tengah-barat, plain barat tidak separuh frame; strip timur diisi tekstur parchment plain feather) + denah castle code datar skala 1; zoom micro TERKUNCI 20 km Skipper 2026-12-23 10:33 menggantikan 10 km; blok pasukan skala 0,70 (10:34); posisi schematic BELUM VERIFIED"
+    }
+   },
+   "base_micro_style": "generatif-terrain-landscape-gaya-cannae-sepia-rumput-hatch-pohon-wash-lembut",
+   "moving_objects": "code-bulat-kecil-warna-wash",
+   "castle_style": "denah-datar-tampak-atas-footprint-dinding-menara-persegi-gerbang-blok-atap-jalan",
+   "zoom_micro": 20
+  },
+  {
+   "kode": "B4-10",
+   "mode_rencana": "micro->war",
+   "level": "micro",
+   "cam": [
+    44.36,
+    33.31,
+    0.214982
+   ],
+   "act": [
+    "Mongol Empire",
+    "Abbasid Caliphate"
+   ],
+   "visual_utama": "peta",
+   "aksi": "Hold hasil micro: cincin diam, leader shield Abbasid hilang, event kota satu label merah+tahun (Baghdad 1258); cut bersih kembali war",
+   "panel_kata_kunci": "surrendered",
+   "panel_start_dtk": null,
+   "panel_kata_kunci_dtk": null,
+   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan": null,
+   "catatan_warna_pin": {
+    "Baghdad": "warna wash Abbasid frame terkunci (info.pal)"
+   },
+   "pins": [
+    [
+     "Baghdad",
+     44.36,
+     33.31,
+     [
+      146,
+      204,
+      190
+     ],
+     "r"
+    ]
+   ],
+   "inset_keymap": {
+    "posisi": "pojok kanan atas",
+    "isi": "war saat micro; tactical saat war"
+   },
+   "war": {
+    "site": {
+     "name": "Baghdad",
+     "lon": 44.36,
+     "lat": 33.31
+    },
+    "schematic": true,
+    "blocks": [],
+    "blocks_catatan": "Arah sektor hasil verifikasi sumber (Lane F 2026-12-23); titik persis penyeberangan/kemah/katapel [BELUM VERIFIED] schematic, tidak dikarang koordinatnya. Blok titik digambar code dari sektor arah di atas base generatif (tidak tergeoreferensi), kiri-vs-kanan tegak lurus kamera.",
+    "base_style": "generatif-terrain-landscape-gaya-cannae-sepia-rumput-hatch-pohon-wash-lembut",
+    "moving_objects": "code-bulat-kecil-warna-wash",
+    "banner": false,
+    "banner_catatan": "Banner HANYA region+tactical, TIDAK di war/micro/world (vonis Skipper 2026-12-23 09:26 WIB); leader shield solid tanpa banner",
+    "encirclement": {
+     "ring": "tertutup",
+     "alasan_celah": null,
+     "sektor": [
+      {
+       "pihak": "Hulagu (pasukan utama Mongol)",
+       "arah": "timur",
+       "sisi_tigris": "timur",
+       "catatan": "depan Menara Ajami; serangan utama ke tembok timur",
+       "pos_frac": [
+        [
+         0.74,
+         0.5
+        ],
+        [
+         0.74,
+         0.648
+        ]
+       ],
+       "pos_catatan": "[BELUM VERIFIED] schematic: arah sektor terverifikasi, titik persis belum verified; komposisi micro 20 km 2026-12-23 (scene geser barat, Baiju rapat tepi barat Tigris, Hulagu timur, Kitbuqa selatan/tenggara)"
+      },
+      {
+       "pihak": "Baiju",
+       "arah": "barat",
+       "sisi_tigris": "barat",
+       "catatan": "menutup tepi barat Tigris",
+       "pos_frac": [
+        [
+         0.17,
+         0.444
+        ],
+        [
+         0.17,
+         0.611
+        ],
+        [
+         0.19,
+         0.759
+        ]
+       ],
+       "pos_catatan": "[BELUM VERIFIED] schematic: arah sektor terverifikasi, titik persis belum verified; komposisi micro 20 km 2026-12-23 (scene geser barat, Baiju rapat tepi barat Tigris, Hulagu timur, Kitbuqa selatan/tenggara)"
+      },
+      {
+       "pihak": "Kitbuqa",
+       "arah": "selatan/tenggara",
+       "sisi_tigris": "timur",
+       "catatan": "sektor selatan/tenggara",
+       "pos_frac": [
+        [
+         0.62,
+         0.852
+        ],
+        [
+         0.7,
+         0.852
+        ]
+       ],
+       "pos_catatan": "[BELUM VERIFIED] schematic: arah sektor terverifikasi, titik persis belum verified; komposisi micro 20 km 2026-12-23 (scene geser barat, Baiju rapat tepi barat Tigris, Hulagu timur, Kitbuqa selatan/tenggara)"
+      },
+      {
+       "pihak": "Abbasid (garnisun kota)",
+       "arah": "dalam kota timur",
+       "sisi_tigris": "timur",
+       "catatan": "garnisun di tembok timur, rapat dinding dalam; BUKAN blok di tengah kota (koreksi Skipper 2026-12-23 11:19 hitam-hitam di tengah kota)",
+       "pos_frac": [
+        [
+         0.56,
+         0.556
+        ],
+        [
+         0.555,
+         0.685
+        ]
+       ],
+       "pos_catatan": "[BELUM VERIFIED] schematic: arah sektor terverifikasi, titik persis belum verified; komposisi micro 20 km 2026-12-23 (scene geser barat, Baiju rapat tepi barat Tigris, Hulagu timur, Kitbuqa selatan/tenggara)"
+      }
+     ],
+     "jembatan_ponton": [
+      {
+       "posisi_relatif": "hulu",
+       "titik_persis": "[BELUM VERIFIED] schematic"
+      },
+      {
+       "posisi_relatif": "hilir",
+       "titik_persis": "[BELUM VERIFIED] schematic"
+      }
+     ],
+     "catatan": "Arah sektor hasil verifikasi sumber (Lane F 2026-12-23); titik persis penyeberangan/kemah/katapel [BELUM VERIFIED] schematic, tidak dikarang koordinatnya. Blok titik digambar code dari sektor arah di atas base generatif (tidak tergeoreferensi), kiri-vs-kanan tegak lurus kamera."
+    },
+    "site_px_frac": [
+     0.442,
+     0.569
+    ],
+    "map_labels": [
+     {
+      "text": "Baghdad",
+      "year": "1258",
+      "kind": "event",
+      "x_frac": 0.497,
+      "y_frac": 0.425,
+      "size": 46,
+      "anchor_frac": [
+       0.497,
+       0.465
+      ],
+      "maks_jarak_anchor_px": 72,
+      "catatan_anchor": "Skipper 2026-12-23 11:00 label kota micro dekat kota: tengah label di atas dinding utara denah, anchor tepi utara kota, jarak rect-ke-anchor <=72px/1920"
+     },
+     {
+      "text": "Tigris R.",
+      "kind": "sungai",
+      "x_frac": 0.365,
+      "y_frac": 0.72,
+      "angle": 72,
+      "size": 40
+     }
+    ],
+    "base_asset": "aset-generatif/base-micro-20-denah-baghdad.webp",
+    "denah_crop": {
+     "crop": [
+      220,
+      0
+     ],
+     "skala": 1.0,
+     "catatan": "base denah 20 km digeser barat 220px (komposisi: kota/sungai ke tengah-barat, plain barat tidak separuh frame; strip timur diisi tekstur parchment plain feather) + denah castle code datar skala 1; zoom micro TERKUNCI 20 km Skipper 2026-12-23 10:33 menggantikan 10 km; blok pasukan skala 0,70 (10:34); posisi schematic BELUM VERIFIED"
+    }
+   },
+   "base_micro_style": "generatif-terrain-landscape-gaya-cannae-sepia-rumput-hatch-pohon-wash-lembut",
+   "moving_objects": "code-bulat-kecil-warna-wash",
+   "castle_style": "denah-datar-tampak-atas-footprint-dinding-menara-persegi-gerbang-blok-atap-jalan",
+   "zoom_micro": 20,
+   "aksi_cerita": "perjanjian-menyerah"
+  },
+  {
+   "kode": "B4-11",
+   "mode_rencana": "war",
+   "level": "war",
+   "cam": [
+    44.36,
+    33.31,
+    3.76217
+   ],
+   "act": [
+    "Mongol Empire"
+   ],
+   "visual_utama": "still panel di atas war",
+   "aksi": "Still akibat non-grafis panel; war diam; tanpa darah",
+   "panel_kata_kunci": "looting",
+   "panel_start_dtk": null,
+   "panel_kata_kunci_dtk": null,
+   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan": null,
+   "panel": "still",
+   "panel_rencana": "still-panel",
+   "catatan_warna_pin": {
+    "Baghdad": "warna wash Abbasid frame terkunci (info.pal)"
+   },
+   "pins": [
+    [
+     "Baghdad",
+     44.36,
+     33.31,
+     [
+      146,
+      204,
+      190
+     ],
+     "r"
+    ]
+   ],
+   "inset_keymap": {
+    "posisi": "pojok kanan atas",
+    "isi": "tactical map asli (bukan kotak zoom skematik)"
+   },
+   "war": {
+    "site": {
+     "name": "Baghdad",
+     "lon": 44.36,
+     "lat": 33.31
+    },
+    "schematic": true,
+    "blocks": [],
+    "blocks_catatan": "Arah sektor hasil verifikasi sumber (Lane F 2026-12-23); titik persis penyeberangan/kemah/katapel [BELUM VERIFIED] schematic, tidak dikarang koordinatnya. Blok titik digambar code dari sektor arah di atas base generatif (tidak tergeoreferensi), kiri-vs-kanan tegak lurus kamera.",
+    "base_style": "generatif-terrain-landscape-gaya-micro-cannae-sepia-rumput-hatch-pohon-wash-lembut",
+    "moving_objects": "code-bulat-kecil-warna-wash",
+    "banner": false,
+    "banner_catatan": "Banner HANYA region+tactical, TIDAK di war/micro/world (vonis Skipper 2026-12-23 09:26 WIB); leader shield solid tanpa banner",
+    "encirclement": {
+     "ring": "tertutup",
+     "alasan_celah": null,
+     "sektor": [
+      {
+       "pihak": "Hulagu (pasukan utama Mongol)",
+       "arah": "timur",
+       "sisi_tigris": "timur",
+       "catatan": "depan Menara Ajami; serangan utama ke tembok timur",
+       "pos_frac": [
+        [
+         0.693,
+         0.264
+        ],
+        [
+         0.648,
+         0.347
+        ],
+        [
+         0.729,
+         0.481
+        ],
+        [
+         0.682,
+         0.648
+        ]
+       ],
+       "pos_catatan": "[BELUM VERIFIED] schematic: arah sektor terverifikasi, titik persis penyeberangan/kemah/katapel belum verified, tidak dikarang"
+      },
+      {
+       "pihak": "Baiju",
+       "arah": "barat",
+       "sisi_tigris": "barat",
+       "catatan": "menutup tepi barat Tigris",
+       "pos_frac": [
+        [
+         0.271,
+         0.398
+        ],
+        [
+         0.318,
+         0.5
+        ],
+        [
+         0.286,
+         0.611
+        ]
+       ],
+       "pos_catatan": "[BELUM VERIFIED] schematic: arah sektor terverifikasi, titik persis penyeberangan/kemah/katapel belum verified, tidak dikarang"
+      },
+      {
+       "pihak": "Kitbuqa",
+       "arah": "selatan/tenggara",
+       "sisi_tigris": "timur",
+       "catatan": "sektor selatan/tenggara",
+       "pos_frac": [
+        [
+         0.604,
+         0.713
+        ],
+        [
+         0.661,
+         0.806
+        ],
+        [
+         0.714,
+         0.861
+        ]
+       ],
+       "pos_catatan": "[BELUM VERIFIED] schematic: arah sektor terverifikasi, titik persis penyeberangan/kemah/katapel belum verified, tidak dikarang"
+      },
+      {
+       "pihak": "Abbasid (garnisun kota)",
+       "arah": "dalam kota timur",
+       "sisi_tigris": "timur",
+       "catatan": "di dalam kota timur, tembok timur",
+       "pos_frac": [
+        [
+         0.539,
+         0.505
+        ],
+        [
+         0.581,
+         0.421
+        ]
+       ],
+       "pos_catatan": "[BELUM VERIFIED] schematic: arah sektor terverifikasi, titik persis penyeberangan/kemah/katapel belum verified, tidak dikarang"
+      }
+     ],
+     "jembatan_ponton": [
+      {
+       "posisi_relatif": "hulu",
+       "titik_persis": "[BELUM VERIFIED] schematic"
+      },
+      {
+       "posisi_relatif": "hilir",
+       "titik_persis": "[BELUM VERIFIED] schematic"
+      }
+     ],
+     "catatan": "Arah sektor hasil verifikasi sumber (Lane F 2026-12-23); titik persis penyeberangan/kemah/katapel [BELUM VERIFIED] schematic, tidak dikarang koordinatnya. Blok titik digambar code dari sektor arah di atas base generatif (tidak tergeoreferensi), kiri-vs-kanan tegak lurus kamera."
+    },
+    "site_px_frac": [
+     0.469,
+     0.463
+    ],
+    "map_labels": [
+     {
+      "text": "Baghdad",
+      "year": "1258",
+      "kind": "event",
+      "x_frac": 0.475,
+      "y_frac": 0.384,
+      "size": 42
+     },
+     {
+      "text": "Baqubah",
+      "kind": "kota",
+      "x_frac": 0.599,
+      "y_frac": 0.19
+     },
+     {
+      "text": "Samarra",
+      "kind": "kota",
+      "x_frac": 0.375,
+      "y_frac": 0.196,
+      "anchor": "rm"
+     },
+     {
+      "text": "Hillah",
+      "kind": "kota",
+      "x_frac": 0.388,
+      "y_frac": 0.875
+     },
+     {
+      "text": "Wasit",
+      "kind": "kota",
+      "x_frac": 0.682,
+      "y_frac": 0.838
+     },
+     {
+      "text": "Tigris R.",
+      "kind": "sungai",
+      "x_frac": 0.612,
+      "y_frac": 0.727,
+      "angle": 38,
+      "size": 34
+     },
+     {
+      "text": "Euphrates R.",
+      "kind": "sungai",
+      "x_frac": 0.172,
+      "y_frac": 0.519,
+      "angle": 72,
+      "size": 32
+     },
+     {
+      "text": "ZAGROS FOOTHILLS",
+      "kind": "wilayah",
+      "x_frac": 0.88,
+      "y_frac": 0.398,
+      "size": 25
+     }
+    ]
+   },
+   "base_war_style": "generatif-terrain-landscape-gaya-micro-cannae-sepia-rumput-hatch-pohon-wash-lembut",
+   "moving_objects": "code-bulat-kecil-warna-wash",
+   "furniture_war": "kompas-inset-parchment-sepia-bukan-putih; inset=tactical-asli",
+   "aksi_cerita": "kota-jatuh",
+   "alasan_peta_diam": "War diam disengaja >6 dtk bila perlu: akibat ditanggung still, peta tidak berpura-pura bergerak"
+  },
+  {
+   "kode": "B4-12",
+   "mode_rencana": "region",
+   "level": "region",
+   "cam": [
+    44.36,
+    33.31,
+    21.498116
+   ],
+   "act": [
+    "Abbasid Caliphate"
+   ],
+   "visual_utama": "still/keymap angka",
+   "aksi": "Dua angka tampil bergantian muted tanpa pop; atribusi di layar sesuai VO; hedge terlihat",
+   "panel_kata_kunci": "200,000",
+   "panel_start_dtk": null,
+   "panel_kata_kunci_dtk": null,
+   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan": null,
+   "catatan_warna_pin": {
+    "Baghdad": "warna wash Abbasid frame terkunci (info.pal)"
+   },
+   "pins": [
+    [
+     "Baghdad",
+     44.36,
+     33.31,
+     [
+      146,
+      204,
+      190
+     ],
+     "r"
+    ]
+   ],
+   "angka_korban": {
+    "tampil": "muted, bergantian, tanpa pop",
+    "klaim": [
+     {
+      "angka": "200,000",
+      "atribusi_layar": "Hulagu himself later claimed"
+     },
+     {
+      "angka": "over 800,000",
+      "atribusi_layar": "a near-contemporary chronicle says it was said to be"
+     }
+    ],
+    "hedge": "Kedua angka klaim ber-atribusi, bukan fakta pasti; B4-13 menyatakan tak tercek"
+   }
+  },
+  {
+   "kode": "B4-13",
+   "mode_rencana": "region",
+   "level": "region",
+   "cam": [
+    44.36,
+    33.31,
+    21.498116
+   ],
+   "act": [
+    "Abbasid Caliphate"
+   ],
+   "visual_utama": "peta",
+   "aksi": "Wash Baghdad memudar, label tetap; kamera diam beralasan",
+   "panel_kata_kunci": "emptied",
+   "panel_start_dtk": null,
+   "panel_kata_kunci_dtk": null,
+   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan": "Recolor/wash sesudah Feb 1258 = mask koreksi manual; snapshot 1250-1259 masih memuat Abbasid, jangan ganti snapshot",
+   "catatan_warna_pin": {
+    "Baghdad": "warna wash Abbasid frame terkunci (info.pal)"
+   },
+   "pins": [
+    [
+     "Baghdad",
+     44.36,
+     33.31,
+     [
+      146,
+      204,
+      190
+     ],
+     "r"
+    ]
+   ],
+   "alasan_peta_diam": "Kamera diam disengaja: wash memudar adalah action-nya (kota kosong)"
+  },
+  {
+   "kode": "B4-14",
+   "mode_rencana": "still",
+   "level": "region",
+   "cam": [
+    44.36,
+    33.31,
+    21.498116
+   ],
+   "act": [
+    "Abbasid Caliphate"
+   ],
+   "visual_utama": "still panel",
+   "aksi": "Still panel jauh/siluet; tanpa detail cara mati (akun tak sepakat); tokoh bernama dari belakang/jauh/siluet",
+   "panel_kata_kunci": "executed",
+   "panel_start_dtk": null,
+   "panel_kata_kunci_dtk": null,
+   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan": null,
+   "panel": "still",
+   "panel_rencana": "still-panel",
+   "pins": [],
+   "aksi_cerita": "pemimpin-tewas-tertangkap",
+   "larangan": "Tanpa detail cara mati, tanpa darah/grafis"
+  },
+  {
+   "kode": "B4-15",
+   "mode_rencana": "region",
+   "level": "region",
+   "cam": [
+    44.36,
+    33.31,
+    21.498116
+   ],
+   "act": [],
+   "visual_utama": "peta",
+   "aksi": "Shield Abbasiyah hilang dari Baghdad; kota lain tetap",
+   "panel_kata_kunci": "successor",
+   "panel_start_dtk": null,
+   "panel_kata_kunci_dtk": null,
+   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan": "Abbasid Caliphate berakhir Feb 1258; label anakronis Ilkhanate/Yuan/Golden Horde dilarang untuk 1258",
+   "catatan_warna_pin": {
+    "Baghdad": "warna wash Abbasid frame terkunci (info.pal)"
+   },
+   "pins": [
+    [
+     "Baghdad",
+     44.36,
+     33.31,
+     [
+      146,
+      204,
+      190
+     ],
+     "r"
+    ]
+   ]
+  },
+  {
+   "kode": "B4-17",
+   "mode_rencana": "still",
+   "level": "region",
+   "cam": [
+    44.36,
+    33.31,
+    21.498116
+   ],
+   "act": [],
+   "visual_utama": "still 80-95%",
+   "aksi": "Still fullscreen jalan kosong non-grafis; BGM mundur",
+   "panel_kata_kunci": "survivors",
+   "panel_start_dtk": null,
+   "panel_kata_kunci_dtk": null,
+   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan": null,
+   "panel": "still",
+   "panel_rencana": "still-fullscreen-80-95",
+   "pins": []
+  },
+  {
+   "kode": "JN4",
+   "mode_rencana": "selingan",
+   "level": "region",
+   "cam": [
+    44.36,
+    33.31,
+    21.498116
+   ],
+   "act": [],
+   "visual_utama": "still/judul babak",
+   "aksi": "Ringkasan VO diucapkan -> hening judul babak; tanpa quote",
+   "panel_kata_kunci": null,
+   "panel_start_dtk": null,
+   "panel_kata_kunci_dtk": null,
+   "catatan_timing": null,
+   "catatan": null,
+   "panel": "still",
+   "panel_rencana": "selingan",
+   "pins": [],
+   "judul_babak": "BABAK II — 1258–1259 · THE BILL ARRIVES (judul babak berjalan; vonis tampilan Skipper)",
+   "alasan_tanpa_quote": "Quote batas JN4 belum terverifikasi; Sa'di JANGAN TAMPILKAN sampai terjemahan/edisi terverifikasi dibuka (naskah terkunci v1.0). Hanya quote Juwayni yang terverifikasi, dan itu di JN3, bukan batas ini.",
+   "jeda_napas_dtk": 3
+  }
+ ],
+ "belum_bisa_diisi_dari_dataset": [
+  "Warna wash/pin/shield Abbasid Caliphate + Armenian Kingdom of Cilicia ep2 [BELUM ADA DI DATASET] (palet ep2 belum dibuat; palet ep1 hanya Mongol/Georgia)",
+  "Polygon/wash Georgia: tidak ada di snapshot 1250-1259 (Tbilisi di dalam Mongol Empire) — hanya label vasal/pin",
+  "Posisi pasukan Hulagu, posisi blok ring, lokasi tanggul/kamp B4-09, asal persis kontingen: schematic/[BELUM VERIFIED], titik belum ada",
+  "panel_start_dtk/panel_kata_kunci_dtk/kontak_selesai_dtk: VO belum diproduksi",
+  "snapshot_year config blok04 masih null (template); mask koreksi recolor Baghdad Feb 1258 belum dibuat",
+  "teks_selingan pembuka blok: menunggu shot_plan/VO (jeda_napas_dtk JN4 terkunci 3 dtk 2026-12-22)",
+  "Banner micro: tidak ada (unit terkunci 13:45); pohon/gunung micro: bagian base generatif terkunci 20:25, bukan glyph code; renderer blok titik micro + integrasi base generatif ke render produksi belum selesai"
+ ],
+ "terbuka": [
+  "banner war wajib/opsional/tidak: belum divonis Skipper, banner=true apa adanya",
+  "wash region dosis +1 gradasi (koreksi Skipper 2026-12-23 11:09)",
+  "warna Armenia: belum ada, pin Ani abu placeholder",
+  "titik persis penyeberangan ponton/kemah/katapel/tanggul: [BELUM VERIFIED] schematic",
+  "still 0/8, timing panel null (VO belum diproduksi), mask recolor Baghdad Feb 1258 belum dibuat"
+ ]
+}

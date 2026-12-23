@@ -135,7 +135,7 @@ def render_base(view, seeds, washes=None, gain=0.30, sigma=1.4, palette='sage', 
     mott = 1 + (feel['mott'] if feel else 0.10) * noise(35 * S / 2, 11)   # feel L2: kertas bersih
     col = base.copy()
     if grade_base_level:  # GRADE_BASE resep Opus: paper+terrain saja,
-        # sebelum sea wash/wash H3/label/furniture; war/micro acuan
+        # sebelum sea wash/wash dosis +1/label/furniture; war/micro acuan
         col = grade_base_array(col, grade_base_level)
     _ws = sorted(washes or [], key=lambda w: w['dens'])
     _ext = None

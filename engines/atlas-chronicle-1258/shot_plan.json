@@ -1,0 +1,1086 @@
+{
+ "_status": "SEMENTARA Tahap 0 Lane C 2026-12-23: Blok 4 saja, durasi estimasi beat map (314 kata, +-146 dtk incl. jeda napas JN4 3 dtk), BUKAN durasi VO nyata. Diganti Tahap 4 sesudah VO diproduksi. Kata VO terkunci v1.0 apa adanya.",
+ "proyek": "The World When Baghdad Fell (1251-1264)",
+ "format": "map-timeline-regional",
+ "versi_rencana": "blok04-sementara-beatmap-20261223",
+ "sumber": {
+  "data_shot_rencana": "data-shot/blok04.json",
+  "beat_map": "data-shot/beat-map-blok04.json",
+  "naskah": "naskah terkunci v1.0 2026-12-21"
+ },
+ "total_durasi_dtk": 145.73,
+ "total_shot": 17,
+ "blok": [
+  {
+   "blok_nomor": 4,
+   "blok": "Blok 4 — Baghdad I: kepung, menyerah, jarah (1258)",
+   "babak": 2,
+   "render_terpisah": true,
+   "offset_global_dtk": 0.0,
+   "durasi_blok_dtk": 145.73,
+   "jumlah_shot": 17,
+   "shots": [
+    {
+     "urutan_blok": 1,
+     "kode": "B4-01",
+     "episode": 2,
+     "babak": 2,
+     "blok": 4,
+     "teks": "By 1257, Baghdad was old, rich, and certain of its own importance. Its ruler, al-Musta'sim, was caliph of Islam.",
+     "tahun_layar": "1257",
+     "offset_lokal_dtk": 0.0,
+     "offset_global_dtk": 0.0,
+     "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
+     "vo": {
+      "file": null,
+      "durasi_dtk": 8.64,
+      "status": "estimasi-beat-map-sementara",
+      "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+     },
+     "jeda_sesudah_dtk": 0,
+     "visual_utama": "peta+panel still",
+     "mode_rencana": "region",
+     "still": {
+      "file": null,
+      "jenis": "panel",
+      "status": "belum-ada"
+     },
+     "subtitle": {
+      "tampil": true,
+      "tahun_layar": "1257"
+     }
+    },
+    {
+     "urutan_blok": 2,
+     "kode": "B4-02",
+     "episode": 2,
+     "babak": 2,
+     "blok": 4,
+     "teks": "The caliph's armies were small. His authority was religious: Muslims far beyond Iraq looked to Baghdad as the seat of their faith.",
+     "tahun_layar": "1257",
+     "offset_lokal_dtk": 8.64,
+     "offset_global_dtk": 8.64,
+     "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
+     "vo": {
+      "file": null,
+      "durasi_dtk": 10.0,
+      "status": "estimasi-beat-map-sementara",
+      "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+     },
+     "jeda_sesudah_dtk": 0,
+     "visual_utama": "still/keymap",
+     "mode_rencana": "region",
+     "still": {
+      "file": null,
+      "jenis": "panel",
+      "status": "belum-ada"
+     },
+     "subtitle": {
+      "tampil": true,
+      "tahun_layar": "1257"
+     }
+    },
+    {
+     "urutan_blok": 3,
+     "kode": "B4-03",
+     "episode": 2,
+     "babak": 2,
+     "blok": 4,
+     "teks": "Hulagu demanded what he had demanded in the mountains: submission to the khan, and troops for his campaign.",
+     "tahun_layar": "1258",
+     "offset_lokal_dtk": 18.64,
+     "offset_global_dtk": 18.64,
+     "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
+     "vo": {
+      "file": null,
+      "durasi_dtk": 8.18,
+      "status": "estimasi-beat-map-sementara",
+      "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+     },
+     "jeda_sesudah_dtk": 0,
+     "visual_utama": "peta",
+     "mode_rencana": "tactical",
+     "still": {
+      "file": null,
+      "jenis": "tidak-ada",
+      "status": "tanpa-panel"
+     },
+     "subtitle": {
+      "tampil": true,
+      "tahun_layar": "1258"
+     },
+     "aksi_peta": "Zoom saja 0,8 dtk region->tactical tanpa blend/pan, Baghdad jangkar titik layar sama (TERKUNCI Skipper 2026-12-22 memilih C klip uji 1); panah tuntutan dari arah Hulagu digambar dulu; banner hanya region/tactical (menggantikan tactical/war)"
+    },
+    {
+     "urutan_blok": 4,
+     "kode": "B4-04",
+     "episode": 2,
+     "babak": 2,
+     "blok": 4,
+     "teks": "Al-Musta'sim refused. The accounts argue about why; the refusal stands.",
+     "tahun_layar": "1258",
+     "offset_lokal_dtk": 26.82,
+     "offset_global_dtk": 26.82,
+     "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
+     "vo": {
+      "file": null,
+      "durasi_dtk": 4.55,
+      "status": "estimasi-beat-map-sementara",
+      "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+     },
+     "jeda_sesudah_dtk": 0,
+     "visual_utama": "still panel",
+     "mode_rencana": "tactical",
+     "still": {
+      "file": null,
+      "jenis": "panel",
+      "status": "belum-ada"
+     },
+     "subtitle": {
+      "tampil": true,
+      "tahun_layar": "1258"
+     }
+    },
+    {
+     "urutan_blok": 5,
+     "kode": "B4-05",
+     "episode": 2,
+     "babak": 2,
+     "blok": 4,
+     "teks": "So in January 1258, Hulagu's army surrounded Baghdad, on both banks of the Tigris.",
+     "tahun_layar": "1258",
+     "offset_lokal_dtk": 31.36,
+     "offset_global_dtk": 31.36,
+     "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
+     "vo": {
+      "file": null,
+      "durasi_dtk": 6.36,
+      "status": "estimasi-beat-map-sementara",
+      "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+     },
+     "jeda_sesudah_dtk": 0,
+     "visual_utama": "peta",
+     "mode_rencana": "war",
+     "still": {
+      "file": null,
+      "jenis": "tidak-ada",
+      "status": "tanpa-panel"
+     },
+     "subtitle": {
+      "tampil": true,
+      "tahun_layar": "1258"
+     },
+     "aksi_peta": "Blok grid kecil formasi cincin sektor menutup bertahap dua tepi Tigris; tanpa banner (banner hanya region+tactical, vonis 2026-12-23 09:26); pohon/gunung war; landscape selalu ada"
+    },
+    {
+     "urutan_blok": 6,
+     "kode": "B4-06",
+     "episode": 2,
+     "babak": 2,
+     "blok": 4,
+     "teks": "This was not a Mongol army alone. Georgian and Armenian contingents marched with Hulagu — Christian vassals helping besiege the caliph's city.",
+     "tahun_layar": "1258",
+     "offset_lokal_dtk": 37.73,
+     "offset_global_dtk": 37.73,
+     "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
+     "vo": {
+      "file": null,
+      "durasi_dtk": 9.55,
+      "status": "estimasi-beat-map-sementara",
+      "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+     },
+     "jeda_sesudah_dtk": 0,
+     "visual_utama": "peta",
+     "mode_rencana": "war",
+     "still": {
+      "file": null,
+      "jenis": "tidak-ada",
+      "status": "tanpa-panel"
+     },
+     "subtitle": {
+      "tampil": true,
+      "tahun_layar": "1258"
+     },
+     "aksi_peta": "Dua kontingen Georgia/Armenia dibedakan warna faksi+label; blok lain diam, action label/pop berpindah",
+     "alasan_peta_diam": "Blok lain diam disengaja agar label kontingen terbaca; action tetap label/pop"
+    },
+    {
+     "urutan_blok": 7,
+     "kode": "B4-07",
+     "episode": 2,
+     "babak": 2,
+     "blok": 4,
+     "teks": "Their kings had submitted years earlier, and submission had a price: soldiers, whenever the khan's family demanded them.",
+     "tahun_layar": "1258",
+     "offset_lokal_dtk": 47.27,
+     "offset_global_dtk": 47.27,
+     "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
+     "vo": {
+      "file": null,
+      "durasi_dtk": 8.18,
+      "status": "estimasi-beat-map-sementara",
+      "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+     },
+     "jeda_sesudah_dtk": 0,
+     "visual_utama": "peta",
+     "mode_rencana": "tactical",
+     "still": {
+      "file": null,
+      "jenis": "tidak-ada",
+      "status": "tanpa-panel"
+     },
+     "subtitle": {
+      "tampil": true,
+      "tahun_layar": "1258"
+     },
+     "aksi_peta": "Cut bersih war->tactical; garis asal Georgia/Armenia -> Baghdad; tahun chip mundur dinyatakan (submitted years earlier)"
+    },
+    {
+     "urutan_blok": 8,
+     "kode": "B4-08",
+     "episode": 2,
+     "babak": 2,
+     "blok": 4,
+     "teks": "Inside the walls were merchants, scholars, craftsmen, boatmen, and families who had never chosen this quarrel and could not leave it.",
+     "tahun_layar": "1258",
+     "offset_lokal_dtk": 55.45,
+     "offset_global_dtk": 55.45,
+     "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
+     "vo": {
+      "file": null,
+      "durasi_dtk": 9.55,
+      "status": "estimasi-beat-map-sementara",
+      "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+     },
+     "jeda_sesudah_dtk": 0,
+     "visual_utama": "still 80-95%",
+     "mode_rencana": "still",
+     "still": {
+      "file": null,
+      "jenis": "panel",
+      "status": "belum-ada"
+     },
+     "subtitle": {
+      "tampil": true,
+      "tahun_layar": "1258"
+     }
+    },
+    {
+     "urutan_blok": 9,
+     "kode": "B4-09",
+     "episode": 2,
+     "babak": 2,
+     "blok": 4,
+     "teks": "Before the siege, Mongol troops broke the canal dikes and flooded the caliph's field army in its camp. The siege itself then lasted less than two weeks.",
+     "tahun_layar": "1258",
+     "offset_lokal_dtk": 65.0,
+     "offset_global_dtk": 65.0,
+     "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
+     "vo": {
+      "file": null,
+      "durasi_dtk": 12.27,
+      "status": "estimasi-beat-map-sementara",
+      "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+     },
+     "jeda_sesudah_dtk": 0,
+     "visual_utama": "peta",
+     "mode_rencana": "micro",
+     "still": {
+      "file": null,
+      "jenis": "tidak-ada",
+      "status": "tanpa-panel"
+     },
+     "subtitle": {
+      "tampil": true,
+      "tahun_layar": "1258"
+     },
+     "aksi_peta": "Cut bersih war->micro 20 sungai Cannae khusus micro; blok grid bergerak kaku sepanjang panah; morph grid->organik hanya saat kontak banjir/kamp; air satu pop; schematic/[BELUM VERIFIED]"
+    },
+    {
+     "urutan_blok": 10,
+     "kode": "B4-10",
+     "episode": 2,
+     "babak": 2,
+     "blok": 4,
+     "teks": "On 10 February 1258, Baghdad surrendered. The caliph came out and gave up his city.",
+     "tahun_layar": "1258",
+     "offset_lokal_dtk": 77.27,
+     "offset_global_dtk": 77.27,
+     "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
+     "vo": {
+      "file": null,
+      "durasi_dtk": 6.82,
+      "status": "estimasi-beat-map-sementara",
+      "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+     },
+     "jeda_sesudah_dtk": 0,
+     "visual_utama": "peta",
+     "mode_rencana": "micro->war",
+     "still": {
+      "file": null,
+      "jenis": "tidak-ada",
+      "status": "tanpa-panel"
+     },
+     "subtitle": {
+      "tampil": true,
+      "tahun_layar": "1258"
+     },
+     "aksi_peta": "Hold hasil micro: cincin diam, leader shield Abbasid hilang, event kota satu label merah+tahun (Baghdad 1258); cut bersih kembali war",
+     "aksi_cerita": "perjanjian-menyerah"
+    },
+    {
+     "urutan_blok": 11,
+     "kode": "B4-11",
+     "episode": 2,
+     "babak": 2,
+     "blok": 4,
+     "teks": "Surrender did not save Baghdad either. The city was handed over to looting for about a week.",
+     "tahun_layar": "1258",
+     "offset_lokal_dtk": 84.09,
+     "offset_global_dtk": 84.09,
+     "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
+     "vo": {
+      "file": null,
+      "durasi_dtk": 7.73,
+      "status": "estimasi-beat-map-sementara",
+      "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+     },
+     "jeda_sesudah_dtk": 0,
+     "visual_utama": "still panel di atas war",
+     "mode_rencana": "war",
+     "still": {
+      "file": null,
+      "jenis": "panel",
+      "status": "belum-ada"
+     },
+     "subtitle": {
+      "tampil": true,
+      "tahun_layar": "1258"
+     },
+     "aksi_cerita": "kota-jatuh",
+     "alasan_peta_diam": "War diam disengaja >6 dtk bila perlu: akibat ditanggung still, peta tidak berpura-pura bergerak"
+    },
+    {
+     "urutan_blok": 12,
+     "kode": "B4-12",
+     "episode": 2,
+     "babak": 2,
+     "blok": 4,
+     "teks": "How many died? Hulagu himself later claimed 200,000. A near-contemporary chronicle says it was said to be over 800,000.",
+     "tahun_layar": "1258",
+     "offset_lokal_dtk": 91.82,
+     "offset_global_dtk": 91.82,
+     "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
+     "vo": {
+      "file": null,
+      "durasi_dtk": 8.64,
+      "status": "estimasi-beat-map-sementara",
+      "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+     },
+     "jeda_sesudah_dtk": 0,
+     "visual_utama": "still/keymap angka",
+     "mode_rencana": "region",
+     "still": {
+      "file": null,
+      "jenis": "tidak-ada",
+      "status": "tanpa-panel"
+     },
+     "subtitle": {
+      "tampil": true,
+      "tahun_layar": "1258"
+     }
+    },
+    {
+     "urutan_blok": 13,
+     "kode": "B4-13",
+     "episode": 2,
+     "babak": 2,
+     "blok": 4,
+     "teks": "Both numbers come from interested or distant pens, and neither can be checked. What is certain is that the killing was vast, and the city was emptied.",
+     "tahun_layar": "1258",
+     "offset_lokal_dtk": 100.45,
+     "offset_global_dtk": 100.45,
+     "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
+     "vo": {
+      "file": null,
+      "durasi_dtk": 12.27,
+      "status": "estimasi-beat-map-sementara",
+      "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+     },
+     "jeda_sesudah_dtk": 0,
+     "visual_utama": "peta",
+     "mode_rencana": "region",
+     "still": {
+      "file": null,
+      "jenis": "tidak-ada",
+      "status": "tanpa-panel"
+     },
+     "subtitle": {
+      "tampil": true,
+      "tahun_layar": "1258"
+     },
+     "aksi_peta": "Wash Baghdad memudar, label tetap; kamera diam beralasan",
+     "alasan_peta_diam": "Kamera diam disengaja: wash memudar adalah action-nya (kota kosong)"
+    },
+    {
+     "urutan_blok": 14,
+     "kode": "B4-14",
+     "episode": 2,
+     "babak": 2,
+     "blok": 4,
+     "teks": "On 20 February, the caliph al-Musta'sim was executed. How he died, the accounts do not agree.",
+     "tahun_layar": "1258",
+     "offset_lokal_dtk": 112.73,
+     "offset_global_dtk": 112.73,
+     "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
+     "vo": {
+      "file": null,
+      "durasi_dtk": 7.27,
+      "status": "estimasi-beat-map-sementara",
+      "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+     },
+     "jeda_sesudah_dtk": 0,
+     "visual_utama": "still panel",
+     "mode_rencana": "still",
+     "still": {
+      "file": null,
+      "jenis": "panel",
+      "status": "belum-ada"
+     },
+     "subtitle": {
+      "tampil": true,
+      "tahun_layar": "1258"
+     },
+     "aksi_cerita": "pemimpin-tewas-tertangkap"
+    },
+    {
+     "urutan_blok": 15,
+     "kode": "B4-15",
+     "episode": 2,
+     "babak": 2,
+     "blok": 4,
+     "teks": "Later stories filled in the details. A caliph was dead, and no successor stood in Baghdad.",
+     "tahun_layar": "1258",
+     "offset_lokal_dtk": 120.0,
+     "offset_global_dtk": 120.0,
+     "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
+     "vo": {
+      "file": null,
+      "durasi_dtk": 7.27,
+      "status": "estimasi-beat-map-sementara",
+      "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+     },
+     "jeda_sesudah_dtk": 0,
+     "visual_utama": "peta",
+     "mode_rencana": "region",
+     "still": {
+      "file": null,
+      "jenis": "tidak-ada",
+      "status": "tanpa-panel"
+     },
+     "subtitle": {
+      "tampil": true,
+      "tahun_layar": "1258"
+     },
+     "aksi_peta": "Shield Abbasiyah hilang dari Baghdad; kota lain tetap"
+    },
+    {
+     "urutan_blok": 16,
+     "kode": "B4-17",
+     "episode": 2,
+     "babak": 2,
+     "blok": 4,
+     "teks": "And in the emptied streets, the survivors began counting what was left: houses, children, tools, books — and neighbours who would never answer again.",
+     "tahun_layar": "1258",
+     "offset_lokal_dtk": 127.27,
+     "offset_global_dtk": 127.27,
+     "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
+     "vo": {
+      "file": null,
+      "durasi_dtk": 10.45,
+      "status": "estimasi-beat-map-sementara",
+      "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+     },
+     "jeda_sesudah_dtk": 0,
+     "visual_utama": "still 80-95%",
+     "mode_rencana": "still",
+     "still": {
+      "file": null,
+      "jenis": "panel",
+      "status": "belum-ada"
+     },
+     "subtitle": {
+      "tampil": true,
+      "tahun_layar": "1258"
+     }
+    },
+    {
+     "urutan_blok": 17,
+     "kode": "JN4",
+     "episode": 2,
+     "babak": 2,
+     "blok": 4,
+     "teks": "[JEDA NAPAS] In 1258, Baghdad surrendered, was looted, and its caliph was executed.",
+     "tahun_layar": "1258",
+     "offset_lokal_dtk": 137.73,
+     "offset_global_dtk": 137.73,
+     "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
+     "vo": {
+      "file": null,
+      "durasi_dtk": 5.0,
+      "status": "estimasi-beat-map-sementara",
+      "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+     },
+     "jeda_sesudah_dtk": 3,
+     "visual_utama": "still/judul babak",
+     "mode_rencana": "selingan",
+     "still": {
+      "file": null,
+      "jenis": "selingan",
+      "status": "belum-ada"
+     },
+     "subtitle": {
+      "tampil": true,
+      "tahun_layar": "1258"
+     },
+     "jeda_napas_dtk": 3,
+     "judul_babak": "BABAK II — 1258–1259 · THE BILL ARRIVES (judul babak berjalan; vonis tampilan Skipper)",
+     "quote": null,
+     "alasan_tanpa_quote": "Quote batas JN4 belum terverifikasi; Sa'di JANGAN TAMPILKAN sampai terjemahan/edisi terverifikasi dibuka (naskah terkunci v1.0). Hanya quote Juwayni yang terverifikasi, dan itu di JN3, bukan batas ini.",
+     "teks_selingan": "In 1258, Baghdad surrendered, was looted, and its caliph was executed."
+    }
+   ]
+  }
+ ],
+ "baris": [
+  {
+   "urutan_blok": 1,
+   "kode": "B4-01",
+   "episode": 2,
+   "babak": 2,
+   "blok": 4,
+   "teks": "By 1257, Baghdad was old, rich, and certain of its own importance. Its ruler, al-Musta'sim, was caliph of Islam.",
+   "tahun_layar": "1257",
+   "offset_lokal_dtk": 0.0,
+   "offset_global_dtk": 0.0,
+   "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
+   "vo": {
+    "file": null,
+    "durasi_dtk": 8.64,
+    "status": "estimasi-beat-map-sementara",
+    "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+   },
+   "jeda_sesudah_dtk": 0,
+   "visual_utama": "peta+panel still",
+   "mode_rencana": "region",
+   "still": {
+    "file": null,
+    "jenis": "panel",
+    "status": "belum-ada"
+   },
+   "subtitle": {
+    "tampil": true,
+    "tahun_layar": "1257"
+   }
+  },
+  {
+   "urutan_blok": 2,
+   "kode": "B4-02",
+   "episode": 2,
+   "babak": 2,
+   "blok": 4,
+   "teks": "The caliph's armies were small. His authority was religious: Muslims far beyond Iraq looked to Baghdad as the seat of their faith.",
+   "tahun_layar": "1257",
+   "offset_lokal_dtk": 8.64,
+   "offset_global_dtk": 8.64,
+   "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
+   "vo": {
+    "file": null,
+    "durasi_dtk": 10.0,
+    "status": "estimasi-beat-map-sementara",
+    "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+   },
+   "jeda_sesudah_dtk": 0,
+   "visual_utama": "still/keymap",
+   "mode_rencana": "region",
+   "still": {
+    "file": null,
+    "jenis": "panel",
+    "status": "belum-ada"
+   },
+   "subtitle": {
+    "tampil": true,
+    "tahun_layar": "1257"
+   }
+  },
+  {
+   "urutan_blok": 3,
+   "kode": "B4-03",
+   "episode": 2,
+   "babak": 2,
+   "blok": 4,
+   "teks": "Hulagu demanded what he had demanded in the mountains: submission to the khan, and troops for his campaign.",
+   "tahun_layar": "1258",
+   "offset_lokal_dtk": 18.64,
+   "offset_global_dtk": 18.64,
+   "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
+   "vo": {
+    "file": null,
+    "durasi_dtk": 8.18,
+    "status": "estimasi-beat-map-sementara",
+    "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+   },
+   "jeda_sesudah_dtk": 0,
+   "visual_utama": "peta",
+   "mode_rencana": "tactical",
+   "still": {
+    "file": null,
+    "jenis": "tidak-ada",
+    "status": "tanpa-panel"
+   },
+   "subtitle": {
+    "tampil": true,
+    "tahun_layar": "1258"
+   },
+   "aksi_peta": "Zoom saja 0,8 dtk region->tactical tanpa blend/pan, Baghdad jangkar titik layar sama (TERKUNCI Skipper 2026-12-22 memilih C klip uji 1); panah tuntutan dari arah Hulagu digambar dulu; banner hanya region/tactical (menggantikan tactical/war)"
+  },
+  {
+   "urutan_blok": 4,
+   "kode": "B4-04",
+   "episode": 2,
+   "babak": 2,
+   "blok": 4,
+   "teks": "Al-Musta'sim refused. The accounts argue about why; the refusal stands.",
+   "tahun_layar": "1258",
+   "offset_lokal_dtk": 26.82,
+   "offset_global_dtk": 26.82,
+   "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
+   "vo": {
+    "file": null,
+    "durasi_dtk": 4.55,
+    "status": "estimasi-beat-map-sementara",
+    "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+   },
+   "jeda_sesudah_dtk": 0,
+   "visual_utama": "still panel",
+   "mode_rencana": "tactical",
+   "still": {
+    "file": null,
+    "jenis": "panel",
+    "status": "belum-ada"
+   },
+   "subtitle": {
+    "tampil": true,
+    "tahun_layar": "1258"
+   }
+  },
+  {
+   "urutan_blok": 5,
+   "kode": "B4-05",
+   "episode": 2,
+   "babak": 2,
+   "blok": 4,
+   "teks": "So in January 1258, Hulagu's army surrounded Baghdad, on both banks of the Tigris.",
+   "tahun_layar": "1258",
+   "offset_lokal_dtk": 31.36,
+   "offset_global_dtk": 31.36,
+   "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
+   "vo": {
+    "file": null,
+    "durasi_dtk": 6.36,
+    "status": "estimasi-beat-map-sementara",
+    "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+   },
+   "jeda_sesudah_dtk": 0,
+   "visual_utama": "peta",
+   "mode_rencana": "war",
+   "still": {
+    "file": null,
+    "jenis": "tidak-ada",
+    "status": "tanpa-panel"
+   },
+   "subtitle": {
+    "tampil": true,
+    "tahun_layar": "1258"
+   },
+   "aksi_peta": "Blok grid kecil formasi cincin sektor menutup bertahap dua tepi Tigris; tanpa banner (banner hanya region+tactical, vonis 2026-12-23 09:26); pohon/gunung war; landscape selalu ada"
+  },
+  {
+   "urutan_blok": 6,
+   "kode": "B4-06",
+   "episode": 2,
+   "babak": 2,
+   "blok": 4,
+   "teks": "This was not a Mongol army alone. Georgian and Armenian contingents marched with Hulagu — Christian vassals helping besiege the caliph's city.",
+   "tahun_layar": "1258",
+   "offset_lokal_dtk": 37.73,
+   "offset_global_dtk": 37.73,
+   "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
+   "vo": {
+    "file": null,
+    "durasi_dtk": 9.55,
+    "status": "estimasi-beat-map-sementara",
+    "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+   },
+   "jeda_sesudah_dtk": 0,
+   "visual_utama": "peta",
+   "mode_rencana": "war",
+   "still": {
+    "file": null,
+    "jenis": "tidak-ada",
+    "status": "tanpa-panel"
+   },
+   "subtitle": {
+    "tampil": true,
+    "tahun_layar": "1258"
+   },
+   "aksi_peta": "Dua kontingen Georgia/Armenia dibedakan warna faksi+label; blok lain diam, action label/pop berpindah",
+   "alasan_peta_diam": "Blok lain diam disengaja agar label kontingen terbaca; action tetap label/pop"
+  },
+  {
+   "urutan_blok": 7,
+   "kode": "B4-07",
+   "episode": 2,
+   "babak": 2,
+   "blok": 4,
+   "teks": "Their kings had submitted years earlier, and submission had a price: soldiers, whenever the khan's family demanded them.",
+   "tahun_layar": "1258",
+   "offset_lokal_dtk": 47.27,
+   "offset_global_dtk": 47.27,
+   "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
+   "vo": {
+    "file": null,
+    "durasi_dtk": 8.18,
+    "status": "estimasi-beat-map-sementara",
+    "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+   },
+   "jeda_sesudah_dtk": 0,
+   "visual_utama": "peta",
+   "mode_rencana": "tactical",
+   "still": {
+    "file": null,
+    "jenis": "tidak-ada",
+    "status": "tanpa-panel"
+   },
+   "subtitle": {
+    "tampil": true,
+    "tahun_layar": "1258"
+   },
+   "aksi_peta": "Cut bersih war->tactical; garis asal Georgia/Armenia -> Baghdad; tahun chip mundur dinyatakan (submitted years earlier)"
+  },
+  {
+   "urutan_blok": 8,
+   "kode": "B4-08",
+   "episode": 2,
+   "babak": 2,
+   "blok": 4,
+   "teks": "Inside the walls were merchants, scholars, craftsmen, boatmen, and families who had never chosen this quarrel and could not leave it.",
+   "tahun_layar": "1258",
+   "offset_lokal_dtk": 55.45,
+   "offset_global_dtk": 55.45,
+   "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
+   "vo": {
+    "file": null,
+    "durasi_dtk": 9.55,
+    "status": "estimasi-beat-map-sementara",
+    "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+   },
+   "jeda_sesudah_dtk": 0,
+   "visual_utama": "still 80-95%",
+   "mode_rencana": "still",
+   "still": {
+    "file": null,
+    "jenis": "panel",
+    "status": "belum-ada"
+   },
+   "subtitle": {
+    "tampil": true,
+    "tahun_layar": "1258"
+   }
+  },
+  {
+   "urutan_blok": 9,
+   "kode": "B4-09",
+   "episode": 2,
+   "babak": 2,
+   "blok": 4,
+   "teks": "Before the siege, Mongol troops broke the canal dikes and flooded the caliph's field army in its camp. The siege itself then lasted less than two weeks.",
+   "tahun_layar": "1258",
+   "offset_lokal_dtk": 65.0,
+   "offset_global_dtk": 65.0,
+   "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
+   "vo": {
+    "file": null,
+    "durasi_dtk": 12.27,
+    "status": "estimasi-beat-map-sementara",
+    "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+   },
+   "jeda_sesudah_dtk": 0,
+   "visual_utama": "peta",
+   "mode_rencana": "micro",
+   "still": {
+    "file": null,
+    "jenis": "tidak-ada",
+    "status": "tanpa-panel"
+   },
+   "subtitle": {
+    "tampil": true,
+    "tahun_layar": "1258"
+   },
+   "aksi_peta": "Cut bersih war->micro 20 sungai Cannae khusus micro; blok grid bergerak kaku sepanjang panah; morph grid->organik hanya saat kontak banjir/kamp; air satu pop; schematic/[BELUM VERIFIED]"
+  },
+  {
+   "urutan_blok": 10,
+   "kode": "B4-10",
+   "episode": 2,
+   "babak": 2,
+   "blok": 4,
+   "teks": "On 10 February 1258, Baghdad surrendered. The caliph came out and gave up his city.",
+   "tahun_layar": "1258",
+   "offset_lokal_dtk": 77.27,
+   "offset_global_dtk": 77.27,
+   "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
+   "vo": {
+    "file": null,
+    "durasi_dtk": 6.82,
+    "status": "estimasi-beat-map-sementara",
+    "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+   },
+   "jeda_sesudah_dtk": 0,
+   "visual_utama": "peta",
+   "mode_rencana": "micro->war",
+   "still": {
+    "file": null,
+    "jenis": "tidak-ada",
+    "status": "tanpa-panel"
+   },
+   "subtitle": {
+    "tampil": true,
+    "tahun_layar": "1258"
+   },
+   "aksi_peta": "Hold hasil micro: cincin diam, leader shield Abbasid hilang, event kota satu label merah+tahun (Baghdad 1258); cut bersih kembali war",
+   "aksi_cerita": "perjanjian-menyerah"
+  },
+  {
+   "urutan_blok": 11,
+   "kode": "B4-11",
+   "episode": 2,
+   "babak": 2,
+   "blok": 4,
+   "teks": "Surrender did not save Baghdad either. The city was handed over to looting for about a week.",
+   "tahun_layar": "1258",
+   "offset_lokal_dtk": 84.09,
+   "offset_global_dtk": 84.09,
+   "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
+   "vo": {
+    "file": null,
+    "durasi_dtk": 7.73,
+    "status": "estimasi-beat-map-sementara",
+    "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+   },
+   "jeda_sesudah_dtk": 0,
+   "visual_utama": "still panel di atas war",
+   "mode_rencana": "war",
+   "still": {
+    "file": null,
+    "jenis": "panel",
+    "status": "belum-ada"
+   },
+   "subtitle": {
+    "tampil": true,
+    "tahun_layar": "1258"
+   },
+   "aksi_cerita": "kota-jatuh",
+   "alasan_peta_diam": "War diam disengaja >6 dtk bila perlu: akibat ditanggung still, peta tidak berpura-pura bergerak"
+  },
+  {
+   "urutan_blok": 12,
+   "kode": "B4-12",
+   "episode": 2,
+   "babak": 2,
+   "blok": 4,
+   "teks": "How many died? Hulagu himself later claimed 200,000. A near-contemporary chronicle says it was said to be over 800,000.",
+   "tahun_layar": "1258",
+   "offset_lokal_dtk": 91.82,
+   "offset_global_dtk": 91.82,
+   "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
+   "vo": {
+    "file": null,
+    "durasi_dtk": 8.64,
+    "status": "estimasi-beat-map-sementara",
+    "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+   },
+   "jeda_sesudah_dtk": 0,
+   "visual_utama": "still/keymap angka",
+   "mode_rencana": "region",
+   "still": {
+    "file": null,
+    "jenis": "tidak-ada",
+    "status": "tanpa-panel"
+   },
+   "subtitle": {
+    "tampil": true,
+    "tahun_layar": "1258"
+   }
+  },
+  {
+   "urutan_blok": 13,
+   "kode": "B4-13",
+   "episode": 2,
+   "babak": 2,
+   "blok": 4,
+   "teks": "Both numbers come from interested or distant pens, and neither can be checked. What is certain is that the killing was vast, and the city was emptied.",
+   "tahun_layar": "1258",
+   "offset_lokal_dtk": 100.45,
+   "offset_global_dtk": 100.45,
+   "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
+   "vo": {
+    "file": null,
+    "durasi_dtk": 12.27,
+    "status": "estimasi-beat-map-sementara",
+    "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+   },
+   "jeda_sesudah_dtk": 0,
+   "visual_utama": "peta",
+   "mode_rencana": "region",
+   "still": {
+    "file": null,
+    "jenis": "tidak-ada",
+    "status": "tanpa-panel"
+   },
+   "subtitle": {
+    "tampil": true,
+    "tahun_layar": "1258"
+   },
+   "aksi_peta": "Wash Baghdad memudar, label tetap; kamera diam beralasan",
+   "alasan_peta_diam": "Kamera diam disengaja: wash memudar adalah action-nya (kota kosong)"
+  },
+  {
+   "urutan_blok": 14,
+   "kode": "B4-14",
+   "episode": 2,
+   "babak": 2,
+   "blok": 4,
+   "teks": "On 20 February, the caliph al-Musta'sim was executed. How he died, the accounts do not agree.",
+   "tahun_layar": "1258",
+   "offset_lokal_dtk": 112.73,
+   "offset_global_dtk": 112.73,
+   "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
+   "vo": {
+    "file": null,
+    "durasi_dtk": 7.27,
+    "status": "estimasi-beat-map-sementara",
+    "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+   },
+   "jeda_sesudah_dtk": 0,
+   "visual_utama": "still panel",
+   "mode_rencana": "still",
+   "still": {
+    "file": null,
+    "jenis": "panel",
+    "status": "belum-ada"
+   },
+   "subtitle": {
+    "tampil": true,
+    "tahun_layar": "1258"
+   },
+   "aksi_cerita": "pemimpin-tewas-tertangkap"
+  },
+  {
+   "urutan_blok": 15,
+   "kode": "B4-15",
+   "episode": 2,
+   "babak": 2,
+   "blok": 4,
+   "teks": "Later stories filled in the details. A caliph was dead, and no successor stood in Baghdad.",
+   "tahun_layar": "1258",
+   "offset_lokal_dtk": 120.0,
+   "offset_global_dtk": 120.0,
+   "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
+   "vo": {
+    "file": null,
+    "durasi_dtk": 7.27,
+    "status": "estimasi-beat-map-sementara",
+    "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+   },
+   "jeda_sesudah_dtk": 0,
+   "visual_utama": "peta",
+   "mode_rencana": "region",
+   "still": {
+    "file": null,
+    "jenis": "tidak-ada",
+    "status": "tanpa-panel"
+   },
+   "subtitle": {
+    "tampil": true,
+    "tahun_layar": "1258"
+   },
+   "aksi_peta": "Shield Abbasiyah hilang dari Baghdad; kota lain tetap"
+  },
+  {
+   "urutan_blok": 16,
+   "kode": "B4-17",
+   "episode": 2,
+   "babak": 2,
+   "blok": 4,
+   "teks": "And in the emptied streets, the survivors began counting what was left: houses, children, tools, books — and neighbours who would never answer again.",
+   "tahun_layar": "1258",
+   "offset_lokal_dtk": 127.27,
+   "offset_global_dtk": 127.27,
+   "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
+   "vo": {
+    "file": null,
+    "durasi_dtk": 10.45,
+    "status": "estimasi-beat-map-sementara",
+    "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+   },
+   "jeda_sesudah_dtk": 0,
+   "visual_utama": "still 80-95%",
+   "mode_rencana": "still",
+   "still": {
+    "file": null,
+    "jenis": "panel",
+    "status": "belum-ada"
+   },
+   "subtitle": {
+    "tampil": true,
+    "tahun_layar": "1258"
+   }
+  },
+  {
+   "urutan_blok": 17,
+   "kode": "JN4",
+   "episode": 2,
+   "babak": 2,
+   "blok": 4,
+   "teks": "[JEDA NAPAS] In 1258, Baghdad surrendered, was looted, and its caliph was executed.",
+   "tahun_layar": "1258",
+   "offset_lokal_dtk": 137.73,
+   "offset_global_dtk": 137.73,
+   "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
+   "vo": {
+    "file": null,
+    "durasi_dtk": 5.0,
+    "status": "estimasi-beat-map-sementara",
+    "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+   },
+   "jeda_sesudah_dtk": 3,
+   "visual_utama": "still/judul babak",
+   "mode_rencana": "selingan",
+   "still": {
+    "file": null,
+    "jenis": "selingan",
+    "status": "belum-ada"
+   },
+   "subtitle": {
+    "tampil": true,
+    "tahun_layar": "1258"
+   },
+   "jeda_napas_dtk": 3,
+   "judul_babak": "BABAK II — 1258–1259 · THE BILL ARRIVES (judul babak berjalan; vonis tampilan Skipper)",
+   "quote": null,
+   "alasan_tanpa_quote": "Quote batas JN4 belum terverifikasi; Sa'di JANGAN TAMPILKAN sampai terjemahan/edisi terverifikasi dibuka (naskah terkunci v1.0). Hanya quote Juwayni yang terverifikasi, dan itu di JN3, bukan batas ini.",
+   "teks_selingan": "In 1258, Baghdad surrendered, was looted, and its caliph was executed."
+  }
+ ]
+}

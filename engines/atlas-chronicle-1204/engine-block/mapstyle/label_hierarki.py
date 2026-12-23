@@ -276,8 +276,8 @@ SHIELD_NEGARA = {
     # nama: dict(field=warna polos, charge=None|terverifikasi, sumber=...)
     "abbasid": dict(field=(24, 22, 20), charge=None,
                     sumber="hitam warna dinasti/banner Abbasiyah; polos, tanpa salib/sabit/teks"),
-    "mongol": dict(field=(246, 239, 222), charge=None,
-                   sumber="putih polos; tamga Hulagu teratestasi koin tetapi bentuk belum diverifikasi dari gambar koin, jangan dikarang"),
+    "mongol": dict(field=(252, 248, 238), charge=None,
+                   sumber="putih polos kontras (Skipper 2026-12-23 'Aku ingin kontras': isi putih lebih terang dari krem panel (246,239,222) + outline sepia gelap tebal di draw_shield_kecil; ukuran caller tidak berubah); tamga Hulagu teratestasi koin tetapi bentuk belum diverifikasi dari gambar koin, jangan dikarang"),
     "mosul": dict(field=None, charge=None,
                   sumber="polos warna wash; emblem Zengid/Lu'lu' tidak terverifikasi, elang kuning supposed tidak terkonfirmasi"),
     "zengid": dict(field=None, charge=None,
@@ -297,8 +297,19 @@ def draw_shield_kecil(d, cx, cy, w, h, col, alpha=255, charge=None):
            (cx + w / 2, cy + h * 0.1), (cx, cy + h / 2),
            (cx - w / 2, cy + h * 0.1)]
     field = tuple(col[:3])
-    d.polygon(pts, fill=field + (alpha,), outline=GOLD + (alpha,),
-              width=max(1, int(w * 0.08)))
+    # Kontras shield terang (Skipper 2026-12-23 "Aku ingin kontras"):
+    # field krem/putih (Mongol polos) di atas parchment dosis+1 +
+    # wash dosis +1 nyaris hilang dengan outline emas tipis dan tertangkap
+    # gate BLOK_KREM_PANEL sebagai blok krem panel nyasar. Field
+    # terang -> outline sepia gelap lebih tebal; field gelap/jenuh
+    # (Abbasid hitam, Mosul wash) tetap outline emas lama. Ukuran
+    # w/h caller TIDAK berubah, tanpa garis dalam/emblem baru.
+    if min(field) >= 200:
+        _outline, _ow = (92, 64, 32), max(2, int(w * 0.14))
+    else:
+        _outline, _ow = GOLD, max(1, int(w * 0.08))
+    d.polygon(pts, fill=field + (alpha,), outline=_outline + (alpha,),
+              width=_ow)
     # Ukuran w/h dari caller TIDAK berubah (koreksi Skipper 2026-12-22
     # 21:59); tanpa garis dalam baru.
     if charge == "cross":   # hanya kekuasaan Kristen terverifikasi

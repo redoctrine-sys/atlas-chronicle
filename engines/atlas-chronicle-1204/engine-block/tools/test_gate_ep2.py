@@ -75,8 +75,9 @@ def config_blok(n, style_extra=None):
                           on=True, model='B-parchment-olive-tanpa-legend',
                           legend='tidak ada di world'),
                       region_parchment_terkunci=dict(
-                          on=True, model='A-parchment-penuh-wash-hard-H3',
+                          on=True, model='A-parchment-penuh-wash-dosis1',
                           legend='tetap ada di region'),
+                      border_gradasi=dict(on=True, lebar_px=16, fill_tengah=0.15),
                       shield_river_plakat_terkunci=dict(
                           on=True,
                           model='shield-terverifikasi-polos-river-curve-legend-plakat-subtitle-tanpa-ring',
@@ -117,10 +118,11 @@ def config_blok(n, style_extra=None):
                               on=True, dosis=1.25,
                               model='touchup-d-land-olive-dalam-pantai-sepia-dosis-naik')),
                       castle_micro_terkunci=dict(
-                          on=True, model='denah-datar-tampak-atas-footprint-dinding-menara-persegi-gerbang-blok-atap-jalan', zoom_micro_km=10),
+                          on=True, model='denah-datar-tampak-atas-footprint-dinding-menara-persegi-gerbang-blok-atap-jalan', zoom_micro_km=20),
+                      war_micro_terkunci=dict(on=True, zoom_micro_km=20, blok_pasukan_micro_skala=0.7),
                       lima_level_terkunci=dict(
                           on=True, model='lima-level-terkunci-region-final-tactical-apply-region',
-                          zoom_km=dict(region=2000, tactical=1000, war=350, micro=10),
+                          zoom_km=dict(region=2000, tactical=1000, war=350, micro=20),
                           inset_parent=dict(region='world', tactical='region',
                                             war='tactical', micro='war'))),
                **(style_extra or {})},
@@ -311,7 +313,7 @@ def main():
     rc, t, out = run_preflight(
         [shot_pembuka()], [pembuka()],
         style_extra=dict(world_parchment_terkunci=dict(
-            on=True, model='A-parchment-penuh-wash-hard-H3', legend='ada')))
+            on=True, model='A-parchment-penuh-wash-dosis1', legend='ada')))
     cek('config world A/legend = ERROR world_parchment',
         rc == 2 and 'world_parchment' in gates(t), 'rc=%s %s' % (rc, gates(t)))
     rc, t, out = run_preflight(
@@ -341,14 +343,14 @@ def main():
     cek('deklarasi region_style B = ERROR region_parchment',
         rc == 2 and 'region_parchment' in gates(t), 'rc=%s %s' % (rc, gates(t)))
     rc, t, out = run_preflight(
-        [shot_pembuka(region_style='A-parchment-penuh-wash-hard-H3')], [pembuka()])
+        [shot_pembuka(region_style='A-parchment-penuh-wash-dosis1')], [pembuka()])
     cek('POSITIF region A parchment penuh = tanpa ERROR',
         rc == 0 and not gates(t), 'rc=%s %s' % (rc, gates(t)))
     from mapstyle.region_parchment import recolor_region_a as _rr, LEGEND as _rleg
     _teal = _Image.new('RGB', (64, 64), (120, 190, 185))
     _rout = _rr(_teal, size=(64, 64)).getpixel((32, 32))
-    cek('renderer region A H3: wash teal hard saturasi asli, legend tetap',
-        _rleg == 'tetap' and _rout[1] > _rout[0] and _rout[2] > _rout[0],
+    cek('renderer region A dosis+1: wash teal dilembutkan hue tetap, legend tetap',
+        _rleg == 'tetap' and _rout[1] > _rout[0] and _rout[1] >= _rout[2],
         'piksel=%s' % (_rout,))
 
     # 0a1e. shield/river/border polos/tanpa ring (21:52, floral dibatalkan 22:07)
@@ -475,10 +477,10 @@ def main():
     rc, t, out = run_preflight([shot_pembuka()], [pembuka()],
         style_extra=dict(lima_level_terkunci=dict(
             on=True, model='lima-level-terkunci-region-final-tactical-apply-region',
-            zoom_km=dict(region=2000, tactical=1000, war=350, micro=20),
+            zoom_km=dict(region=2000, tactical=1000, war=350, micro=10),
             inset_parent=dict(region='world', tactical='region',
                               war='tactical', micro='war'))))
-    cek('config micro20 sebagai terkunci = ERROR lima_level',
+    cek('config micro10 lama sebagai terkunci = ERROR lima_level (micro 20 Skipper 2026-12-23 10:33)',
         rc == 2 and 'lima_level' in gates(t), 'rc=%s %s' % (rc, gates(t)))
     rc, t, out = run_preflight([shot_pembuka()], [pembuka()],
         style_extra=dict(regrading_war_micro_terkunci=dict(
@@ -549,13 +551,13 @@ def main():
         rc == 2 and 'sea_region' in gates(t), 'rc=%s %s' % (rc, gates(t)))
     rc, t, out = run_preflight([shot_pembuka()], [pembuka()],
         style_extra=dict(castle_micro_terkunci=dict(
-            on=True, model='kastel-piktorial-3d-menara-berdiri', zoom_micro_km=10)))
+            on=True, model='kastel-piktorial-3d-menara-berdiri', zoom_micro_km=20)))
     cek('config castle piktorial = ERROR castle_micro',
         rc == 2 and 'castle_micro' in gates(t), 'rc=%s %s' % (rc, gates(t)))
     rc, t, out = run_preflight([shot_pembuka()], [pembuka()],
         style_extra=dict(castle_micro_terkunci=dict(
-            on=True, model='denah-datar-tampak-atas-footprint-dinding-menara-persegi-gerbang-blok-atap-jalan', zoom_micro_km=20)))
-    cek('config castle denah zoom 20 = ERROR castle_micro (zoom tetap 10)',
+            on=True, model='denah-datar-tampak-atas-footprint-dinding-menara-persegi-gerbang-blok-atap-jalan', zoom_micro_km=10)))
+    cek('config castle denah zoom 10 lama = ERROR castle_micro (zoom micro 20 Skipper 2026-12-23 10:33)',
         rc == 2 and 'castle_micro' in gates(t), 'rc=%s %s' % (rc, gates(t)))
     # Sea wash masking selection land mask base (Skipper 23:56 cara
     # fill paksa salah; konsul Sonnet): selection persis ~land,
@@ -873,30 +875,40 @@ def main():
         style_extra=_style_rt)
     cek('camp di region = ERROR camp_region', rc != 0 and 'camp_region' in gates(t),
         'rc=%s %s' % (rc, gates(t)))
-    # 0a5d. micro 10 TERKUNCI (Skipper 2026-12-22 20:32 zoom in lagi -> 10, menggantikan 30 B 16:05)
-    _style_micro = dict(war_micro_terkunci=dict(on=True, zoom_micro_km=10, sungai_micro_terkunci='cannae-lebar-pale-blue-grey-tepi-arsir-khusus-micro', base_micro_terkunci=dict(model='generatif-terrain-landscape-gaya-cannae-sepia-rumput-hatch-pohon-wash-lembut')), landscape=dict(sungai_micro='cannae-lebar-pale-blue-grey-tepi-arsir-khusus-micro', base_micro='generatif-terrain-landscape-gaya-cannae-sepia-rumput-hatch-pohon-wash-lembut'))
-    _deg60 = 10 / (111.32 * 0.7660444431)   # nama lama, nilai micro 10 km terkunci 20:32
+    # 0a5d. micro 20 TERKUNCI (Skipper 2026-12-23 10:33 'Micro ganti 20 km' + 10:34 blok pasukan skala 0,70, menggantikan 10 km 2026-12-22)
+    _style_micro = dict(war_micro_terkunci=dict(on=True, zoom_micro_km=20, blok_pasukan_micro_skala=0.7, sungai_micro_terkunci='cannae-lebar-pale-blue-grey-tepi-arsir-khusus-micro', base_micro_terkunci=dict(model='generatif-terrain-landscape-gaya-cannae-sepia-rumput-hatch-pohon-wash-lembut')), landscape=dict(sungai_micro='cannae-lebar-pale-blue-grey-tepi-arsir-khusus-micro', base_micro='generatif-terrain-landscape-gaya-cannae-sepia-rumput-hatch-pohon-wash-lembut'))
+    _deg60 = 20 / (111.32 * 0.7660444431)   # nama lama, nilai micro 20 km terkunci 2026-12-23 10:33
     rc, t, out = run_preflight(
         [shot_pembuka(), shot('B1-02', level='micro', cam=[30.0, 40.0, 2.0],
                               inset_keymap='war pojok kanan atas')],
         [pembuka(), baris('B1-02', 'The wings close.', offset=10)],
         style_extra=_style_micro)
-    cek('micro bukan 10 km tanpa alasan_zoom = ERROR zoom_micro',
+    cek('micro bukan 20 km tanpa alasan_zoom = ERROR zoom_micro',
         rc != 0 and 'zoom_micro' in gates(t), 'rc=%s %s' % (rc, gates(t, 'warn')))
     rc, t, out = run_preflight(
         [shot_pembuka(), shot('B1-02', level='micro', cam=[30.0, 40.0, _deg60],
                               inset_keymap='war pojok kanan atas')],
         [pembuka(), baris('B1-02', 'The wings close.', offset=10)],
         style_extra=_style_micro)
-    cek('POSITIF micro 10 km + inset war + sungai Cannae = tanpa ERROR zoom_micro/inset/sungai_micro',
+    cek('POSITIF micro 20 km + blok skala 0,70 + inset war + sungai Cannae = tanpa ERROR zoom_micro/inset/sungai_micro',
         rc == 0 and 'zoom_micro' not in gates(t, 'warn') and not gates(t),
         'rc=%s %s' % (rc, gates(t, 'warn')))
     rc, t, out = run_preflight(
-        [shot_pembuka(), shot('B1-02', level='micro', cam=[30.0, 40.0, _deg60 * 3],
+        [shot_pembuka(), shot('B1-02', level='micro', cam=[30.0, 40.0, _deg60 / 2],
                               inset_keymap='war pojok kanan atas')],
         [pembuka(), baris('B1-02', 'The wings close.', offset=10)],
         style_extra=_style_micro)
-    cek('micro 30 km lama tanpa alasan_zoom = ERROR zoom_micro (digantikan 10 km 20:32)',
+    cek('micro 10 km lama tanpa alasan_zoom = ERROR zoom_micro (digantikan 20 km 2026-12-23 10:33)',
+        rc != 0 and 'zoom_micro' in gates(t), 'rc=%s %s' % (rc, gates(t, 'warn')))
+    rc, t, out = run_preflight(
+        [shot_pembuka(), shot('B1-02', level='micro', cam=[30.0, 40.0, _deg60 / 2],
+                              inset_keymap='war pojok kanan atas')],
+        [pembuka(), baris('B1-02', 'The wings close.', offset=10)],
+        style_extra=dict(_style_micro, war_micro_terkunci=dict(
+            on=True, zoom_micro_km=10, blok_pasukan_micro_skala=1.0,
+            sungai_micro_terkunci='cannae-lebar-pale-blue-grey-tepi-arsir-khusus-micro',
+            base_micro_terkunci=dict(model='generatif-terrain-landscape-gaya-cannae-sepia-rumput-hatch-pohon-wash-lembut'))))
+    cek('config micro 10 lama + blok skala 1,0 = ERROR zoom_micro (wajib 20 + 0,70)',
         rc != 0 and 'zoom_micro' in gates(t), 'rc=%s %s' % (rc, gates(t, 'warn')))
     _style_sungai_salah = dict(_style_micro, landscape=dict(sungai_micro='garis-biru-tipis', base_micro='generatif-terrain-landscape-gaya-cannae-sepia-rumput-hatch-pohon-wash-lembut'))
     rc, t, out = run_preflight(
@@ -934,7 +946,7 @@ def main():
         rc == 0 and 'base_micro' not in gates(t, 'warn') and not gates(t),
         'rc=%s %s' % (rc, gates(t, 'warn')))
     # 0a5d1c. base war TERKUNCI generatif style micro (Skipper 2026-12-22 20:32)
-    _style_war = dict(war_micro_terkunci=dict(on=True, zoom_war_km=350, base_war_terkunci=dict(model='generatif-terrain-landscape-gaya-micro-cannae-sepia-rumput-hatch-pohon-wash-lembut')), landscape=dict(on=True, base_war='generatif-terrain-landscape-gaya-micro-cannae-sepia-rumput-hatch-pohon-wash-lembut'))
+    _style_war = dict(war_micro_terkunci=dict(on=True, zoom_war_km=350, zoom_micro_km=20, blok_pasukan_micro_skala=0.7, base_war_terkunci=dict(model='generatif-terrain-landscape-gaya-micro-cannae-sepia-rumput-hatch-pohon-wash-lembut')), landscape=dict(on=True, base_war='generatif-terrain-landscape-gaya-micro-cannae-sepia-rumput-hatch-pohon-wash-lembut'))
     _style_war_salah = dict(_style_war, landscape=dict(on=True, base_war='prosedural-code'))
     rc, t, out = run_preflight(
         [shot_pembuka(), shot('B1-02', level='war', cam=[44.36, 33.31, 4.1],
