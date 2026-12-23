@@ -278,7 +278,7 @@
   ],
   "eng": [
    {
-    "mask": "@prolog/mask-england.png",
+    "mask": "@prolog/mask-angevin.png",
     "color": "ENG",
     "alpha": 0.55,
     "hatch": false

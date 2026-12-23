@@ -20,8 +20,8 @@ dokumen ini hanya soal penyerahannya antar-agent.
       2026-12-21; backup `atlas-chronicles-backup` di-refresh
       terverifikasi); rujukan nama lama di dokumen aktif disesuaikan
       (nama lama hanya di riwayat/arsip).
-- [x] Branch tepat 3 di remote (main, muse-engine-lanjut-20261218,
-      claude/map-collage-events); tag arsip tetap sampai pilot terbit.
+- [x] Branch tepat 1 di remote (`main`, perapian vonis Skipper 2026-12-23;
+      dulu tepat 3); tag arsip tetap sampai pilot terbit.
 - [x] Basis render tercatat: Blok 1–10 `facc109`, Blok 11–21
       `285d65e`, prolog pakai ulang 1280 (alasan di dokumen Bagian 8).
 - [x] Dokumen keputusan & pertimbangan masuk repo sebagai
@@ -137,8 +137,9 @@ dokumen ini hanya soal penyerahannya antar-agent.
 
 ## G. Gate FAIL — SELESAI dikeraskan 2026-12-21 (sebelum shot plan ep2)
 
-Daftar kanonik antrean engine: `CHECKLIST-PERBAIKAN-1204.md` bagian
-akhir ("Pembersihan sampah skill + aturan still ep2"). Semua antrean
+Daftar kanonik antrean engine dulu di checklist perbaikan pilot 1204
+bagian akhir ("Pembersihan sampah skill + aturan still ep2"); checklist
+itu sudah selesai dan dihapus 2026-12-23 atas perintah Skipper. Semua antrean
 engine di bawah SELESAI 2026-12-21 sesudah rakit final ep1
 (uji tools/test_gate_ep2.py 33/33 PASS sesudah lane A penutup celah
 lolos-diam-diam, preflight ep1 legacy warn),

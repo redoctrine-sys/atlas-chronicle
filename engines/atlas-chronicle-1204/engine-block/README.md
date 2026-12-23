@@ -18,7 +18,7 @@ One layout, no symlinks: config `still_dir="still-blokNN"` is relative to the **
 copies that folder to `<assets>/still-blokNN/` when assembling the asset tree. Pack stills still
 land in `<assets>/still/`. Before this, a fresh asset tree had no `still-blok20/` and Blok 20
 stopped at once: `B20-20: still_from B20-19 but no still file in still-blok20`.
-Note: skill pengikatnya `atlas-chronicle-engine` di `skills/` branch aktif
+Note: skill pengikatnya `atlas-chronicle-engine` di `skills/` branch `main`
 (skill duplikat `atlas-chronicle-engine-muse` sudah dihapus 2026-12-21).
 
 ## Map style (correction, Ridho 2026-12-16): follow the final v18 map style, not the old Block 1 style

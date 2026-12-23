@@ -33,7 +33,7 @@ The format file v6.5 states an 830x467 panel (x24-854); the v3 prolog script nev
 | `panel_cover_crop` | still stretched 3:2 -> 16:9 | crop to the panel aspect |
 | `panel_aware_camera` | 560x315 panel would cover events on the left | rows with a still anchor the event at 68 % of the map width |
 | c | faint circle, Egypt frame | **not an engine defect**: paper stain baked into the base PNG (no pin there). Unchanged. |
-| d | England pin vs England wash | pin (-1.5, 52.5) is on base-map land; projection matches island extremes within 1-2 px. Wash alignment cannot be tested: `mask-england.png` is not in the pack. Unchanged. |
+| d | England pin vs England wash | pin (-1.5, 52.5) is on base-map land; projection matches island extremes within 1-2 px. Wash alignment cannot be tested: no England-only mask is in the pack (the England wash uses the identical-content `mask-angevin.png`; duplicate `mask-england.png` removed 2026-12-23). Unchanged. |
 
 ## QA (qa/)
 * `make_test_assets.py <engine_root> <dest> [<pack_dir>]` builds the test tree (real stills/VO/BGM from the pack; 16 prolog masks substituted/empty).

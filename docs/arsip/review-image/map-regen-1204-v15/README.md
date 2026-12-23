@@ -6,6 +6,12 @@ Peta dunia v4 tidak disentuh. Set lama `referensi-terkunci` DITOLAK Skipper 2026
 
 ## Satu pipeline, gain per level
 
+Catatan 2026-12-23: salinan `scripts/calib.json`, `calib_war.json`,
+`views.py`, `engine.py`, `symbols.py` yang identik dengan rumah
+kanoniknya (`engines/atlas-chronicle-1204/engine-block/mapstyle/` dan
+set terkunci `review-image/map-regen-1204-v17/`) dihapus atas perintah
+Skipper (duplikat); rujukan `scripts/...` di bawah adalah riwayat v15.
+
 Satu builder (`scripts/engine.py`, `kit.py`): DEM Terrarium saja, hillshade
 multi-arah, laut = kertas, wash cat-air di bawah bayangan relief, font Alegreya
 (satu keluarga untuk semua level), satu aturan wash + satu palet polity.

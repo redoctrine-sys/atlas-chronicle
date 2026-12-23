@@ -1,6 +1,6 @@
 # review-image — acuan peta terkunci
 
-Acuan visual terkunci Skipper (2026-12-16), ada di branch aktif ini
+Acuan visual terkunci Skipper (2026-12-16), ada di `main` ini
 sejak 2026-12-21:
 
 - Region + tactical: `map-regen-1204-v17/`

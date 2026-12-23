@@ -1,8 +1,9 @@
 # Riwayat update atlas-chronicle-engine (arsip, bukan aturan berlaku)
 
 Dipindah dari badan SKILL.md 2026-12-21 (audit merge skill, Skipper).
-Aturan/gate hidup dirumuskan di badan skill + CHECKLIST-PERBAIKAN-1204.md;
-bila ada perbedaan, badan skill + checklist yang menang.
+Aturan/gate hidup dirumuskan di badan skill (checklist perbaikan pilot
+1204 sudah selesai dan dihapus 2026-12-23 atas perintah Skipper);
+bila ada perbedaan, badan skill yang menang.
 
 ## Update 2026-12-18 malam (Muse ambil alih engine)
 - Contact sheet full per 6 detik dikerjakan Muse, bukan Code.

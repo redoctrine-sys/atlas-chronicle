@@ -3,6 +3,13 @@
 Animasi kolase peta untuk event sejarah (1280x720, 30 fps, ~27 s). Tidak ada aset biner di repo; semua diunduh atau disediakan di folder kerja.
 
 ## Isi
+
+Catatan 2026-12-23: salinan `paths.py`, `collage.py`, `mockup.py`,
+`rail2.py`, `../archive/anim.py`, `../archive/anim_keluarga.py`,
+`../archive/mockup3.py`, `../archive/mockup4.py` yang identik dengan
+`docs/arsip/engines-lama/segmen-01/final-v36/builder-beku/` dihapus
+atas perintah Skipper (duplikat); rumah kanoniknya builder-beku itu,
+daftar di bawah adalah riwayat isi skill arsip ini.
 - `paths.py`: satu-satunya tempat path aset (dibaca dari environment variable).
 - `collage.py`: pustaka gambar (kertas, spidol, panel, rail, dll).
 - `mockup.py`: geo Robinson + mockup still; memuat base map saat di-import.

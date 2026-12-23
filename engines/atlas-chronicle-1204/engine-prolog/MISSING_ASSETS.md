@@ -7,5 +7,5 @@ Asset root layout expected by the config: `format/v6.5.json`, `shot_plan.json`, 
 `mask-*-v4.png`, `mask-prolog-20261214/`), `still/`, `vo/`, `bgm-sfx/`, `segmen-01/final-v36/builder-beku/collage.py`.
 `qa/make_test_assets.py <engine_root> <dest> <pack_dir>` builds that tree.
 
-Open point: `mask-england.png` is identical to `mask-angevin.png` (Angevin domain incl. western France). An England-only mask is recommended
+Open point: the England wash uses `mask-angevin.png` (Angevin domain incl. western France); the former duplicate `mask-england.png` was removed 2026-12-23 as an identical file. An England-only mask is still recommended
 so the England wash does not colour western France.

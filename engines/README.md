@@ -13,7 +13,7 @@ Engine aktif seri Atlas Chronicle ada di `atlas-chronicle-1204/`:
   mask, font Alegreya), `audio-final/`.
 
 Acuan peta terkunci: region+tactical `review-image/map-regen-1204-v17/`,
-war `review-image/map-regen-1204-v18-hybrid/` (branch aktif sejak
+war `review-image/map-regen-1204-v18-hybrid/` (di `main` sejak
 2026-12-21), world v4 tanpa DEM. Skill pengikat: `map-creator`,
 `map-timeline`, `atlas-chronicle-engine`; keputusan di
 `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md`.

@@ -5,8 +5,10 @@ Diselamatkan per path dari branch `claude/map-collage-events`
 1 branch `main` (perintah Skipper 2026-12-23 07:25, "Lanjut"
 07:36; rencana Opus: branch collage tidak di-merge).
 
-- `script-forge-v2.9.1/` — salinan utuh script-forge versi collage
-  (VERSION 2.9.1). Diff 3 arah: basis bersama v2.4.0; branch aktif
+- `script-forge-v2.9.1/` — sisa delta script-forge versi collage
+  (VERSION 2.9.1); berkas yang identik dengan `skills/script-forge`
+  aktif dihapus 2026-12-23 atas perintah Skipper (duplikat), rumah
+  kanoniknya skill aktif itu. Diff 3 arah: basis bersama v2.4.0; branch aktif
   sudah v3.0.0 yang menggabungkan dan menggantikan isi ini
   (termasuk membuang aturan durasi bobot event/G0 lama). Salinan
   ini arsip saja, BUKAN aturan aktif; jangan menimpa

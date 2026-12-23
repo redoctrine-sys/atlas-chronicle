@@ -574,7 +574,8 @@ Klasifikasikan setiap temuan sebelum memutuskan; kelas menentukan tindakan.
   video sendiri dari Muse ke PC-nya. Agent menulis nama file/ukuran/
   sha256/durasi/jalur unduh di chat.
 - Repo tepat 3 branch di remote (main, muse-engine-lanjut-20261218,
-  claude/map-collage-events); 22 tag total (21 arsip + engine-prolog-v1)
+  claude/map-collage-events) [DIGANTIKAN 2026-12-23: tepat 1 branch
+  `main`, vonis Skipper]; 22 tag total (21 arsip + engine-prolog-v1)
   dipertahankan sampai pilot
   terbit; Skipper: "pertahankan yang masih dibutuhkan". Branch = garis kerja
   bergerak, tag = penanda pemulihan tetap. Merge ke main adalah keputusan
@@ -697,7 +698,8 @@ terberat jangan menit 50+, (3) hook/akhir berbentuk adegan, epilog
 dibatasi 5–6 ekor, ditutup rekap dunia + jembatan episode berikutnya.
 Rumah: script-forge `references/atlas-chronicles.md` §G (butir 1+3),
 story-and-shots §"Arsitektur napas dan blok episode 2+" (butir 2),
-checklist `CHECKLIST-PERBAIKAN-1204.md` bagian terakhir. Episode 1
+checklist perbaikan pilot 1204 bagian terakhir (sudah selesai, dihapus
+2026-12-23 atas perintah Skipper). Episode 1
 apa adanya.
 
 Sengaja dibiarkan untuk episode 2 (stop rule §1.3, jangan dibuka tanpa
@@ -715,7 +717,8 @@ perintah Skipper atau cacat fakta baru):
 
 - Agent baru: baca dokumen ini sebelum menyentuh naskah, peta, still, atau
   render episode ini. Untuk aturan teknis yang ditegakkan mesin, baca skill
-  `atlas-chronicle-engine` dan `CHECKLIST-PERBAIKAN-1204.md`; dokumen ini
+  `atlas-chronicle-engine` (checklist perbaikan pilot 1204 sudah
+  selesai dan dihapus 2026-12-23 atas perintah Skipper); dokumen ini
   adalah lapisan pertimbangannya — kenapa aturan itu ada, seberapa keras
   mengikatnya, dan apa yang terjadi bila dilanggar.
 - Bila dokumen ini bertentangan dengan kata Skipper terbaru, kata Skipper
@@ -733,7 +736,8 @@ perintah Skipper atau cacat fakta baru):
 
 Sumber dokumen ini: MEMORY.md, memory/topics/pilot-1204-detail.md,
 memory/topics/pilot-1204-history-20261208-19.md, memory/2026-12-20.md,
-skills/atlas-chronicle-engine/SKILL.md, CHECKLIST-PERBAIKAN-1204.md, dan
+skills/atlas-chronicle-engine/SKILL.md, checklist perbaikan pilot 1204
+(sudah dihapus 2026-12-23), dan
 sintesis alignment Skipper–Kowalski. Ditulis 2026-12-20.
 
 ---
@@ -1688,3 +1692,18 @@ dibawa), lalu kedua branch lain dihapus. Hasil akhir: remote
 tinggal `main`. Cadangan bundle semua branch terverifikasi lokal
 `~/workspace/cadangan/atlas-semua-20261223.bundle`. Hunk lama
 EDGE_AA tidak ikut, tetap lokal.
+
+## Vonis hapus yang selesai + duplikat — 2026-12-23 07:44 WIB
+
+Skipper memvonis "Hapus aja yang udah selesai" dan "Duplikat file
+hapus juga". `CHECKLIST-PERBAIKAN-1204.md` dan `BRANCHES.md` dihapus
+(bukan dipindah ke arsip); ringkasan 1 branch `main` ada di README.
+Salinan duplikat identik di arsip dihapus dan rumah kanoniknya
+tetap: salinan script-forge v2.9.1 yang sama dengan skill aktif,
+salinan skrip v15 yang sama dengan mapstyle/review-image terkunci,
+salinan map-collage-events yang sama dengan builder-beku, serta mask
+mongol generik dan mask-england yang isinya sama dengan mask
+kanoniknya (rujukan disatukan). Duplikat yang path-nya memang
+dirujuk masing-masing ditahan: font Alegreya dua nama/path aktif,
+set review-image v16/v17/v18 dan salinan mapstyle-nya, label JSON
+per tahap. Hunk lama EDGE_AA tidak ikut.

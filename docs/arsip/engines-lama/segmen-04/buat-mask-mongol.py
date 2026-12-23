@@ -162,7 +162,7 @@ def main():
         Image.fromarray(mask, "L").save(os.path.join(PETA, mask_name), optimize=True)
         if year == 1206:
             shutil.copyfile(os.path.join(PETA, mask_name),
-                            os.path.join(PETA, "mask-mongol-empire-v4.png"))
+                            os.path.join(PETA, "mask-mongol-empire-1206-v4.png"))
 
         # mask garis border (resep export_border_masks render script)
         allp = np.vstack([e for e, _ in px])
@@ -193,7 +193,7 @@ def main():
             "to_year": feats[0]["properties"]["ToYear"],
             "area_km2_cliopatria": feats[0]["properties"]["Area"],
             "mask": f"peta/{mask_name}",
-            "mask_kanonik_s4": "peta/mask-mongol-empire-v4.png" if year == 1206 else None,
+            "mask_kanonik_s4": "peta/mask-mongol-empire-1206-v4.png" if year == 1206 else None,
             "border": f"peta/garis-v4/{border_name}",
             "bbox_1x": {"x0": x0 // SS, "y0": y0 // SS,
                         "w": (x1 - x0) // SS, "h": (y1 - y0) // SS},

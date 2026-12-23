@@ -15,7 +15,7 @@ Camera gates currently FAIL for the prolog (baseline, by design of v3): max pan 
 * audio (prolog-final.mp4, 133.6 s): -16.2 LUFS integrated, true peak -1.8 dBTP, LRA 4.7 LU (target -16 +-0.5, TP <= -1.0).
 * camera gates: label-still window PASS; pan 84 %/s, zoom 1.71 log/s, big moves 4.9/min FAIL (v3 camera, not redesigned yet).
 * legend: format v6.5 `legenda.posisi` = bawah-timeline-bar (engine checks it; prolog has no legend).
-* England pin is inside the real mask-england (10 px deep), but that mask equals mask-angevin (also covers western France): ask Muse for an England-only mask.
+* England pin is inside the England wash mask (10 px deep), but that mask is mask-angevin (also covers western France; duplicate mask-england removed 2026-12-23): ask Muse for an England-only mask.
 
 ## Round 2 (camera redesign + still slots) — prolog
 * `fixes.stations_camera`: 3 stations (W world, M middle Eurasia 48E/40N z2.0, E world end). Moves only at row 1 (W->M) and row 11 (M->E) + intro; duration derived from limits (`cinematography.pan_max_pct_per_s`, `zoom_log_max_per_s`, x pi/2 for sine-ease peak), assert that a move fits its row. Labels appear `label_gap_s` after the move ends (`label_hold_s` when no move).

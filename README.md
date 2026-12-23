@@ -16,9 +16,9 @@ pendukung (footage-finder, diturunkan dari inti 2026-12-21). Keputusan Skipper
    (judul, thumbnail, deskripsi, Unlisted, label sintetis, publikasi).
 4. `docs/CHECKLIST-SERAH-TERIMA.md` — apa saja yang harus diserahkan ke
    agent berikutnya.
-5. `BRANCHES.md` — peta branch (tepat 3 branch di remote; merge ke `main`
-   adalah keputusan Skipper terpisah).
-6. `CHECKLIST-PERBAIKAN-1204.md` — checklist perbaikan pilot 1204.
+Repo tepat 1 branch `main` di remote sejak perapian vonis Skipper
+2026-12-23 (`BRANCHES.md` dan checklist perbaikan pilot 1204 yang
+sudah selesai dihapus pada tanggal yang sama atas perintah Skipper).
 
 ## Urutan tahap produksi episode
 
