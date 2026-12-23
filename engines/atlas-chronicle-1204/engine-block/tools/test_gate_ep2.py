@@ -62,7 +62,7 @@ def config_blok(n, style_extra=None):
         style={**dict(short={}, cities=[], landscape=dict(on=True),
                       subtitle_terkunci=dict(
                           on=True,
-                          model='A-plakat-perkamen-di-atas-timeline-scroll',
+                          model='A-plakat-perkamen-bawah-tengah',
                           font='Alegreya', font_px_1080p=24, lebar_box_faktor=1.3,
                           dasar_y_1080p=1029,
                           maks_baris=2, maks_karakter_per_baris=42),
@@ -77,7 +77,7 @@ def config_blok(n, style_extra=None):
                       region_parchment_terkunci=dict(
                           on=True, model='A-parchment-penuh-wash-hard-H3',
                           legend='tetap ada di region'),
-                      shield_river_floral_terkunci=dict(
+                      shield_river_plakat_terkunci=dict(
                           on=True,
                           model='shield-terverifikasi-polos-river-curve-legend-plakat-subtitle-tanpa-ring',
                           border_pattern='plakat-subtitle-radius8-garis-ganda-sepia',
@@ -94,7 +94,7 @@ def config_blok(n, style_extra=None):
                           on=True, model='act-arc-blok-tahun-divider-acanthus-atas-ditinggikan-garis-bawah-center-skala90-bawah-border',
                           format_nama='Act {babak}. {arc}: {blok} ({tahun})',
                           format_prolog_epilog='Prologue: {blok} ({tahun}) / Epilogue: {blok} ({tahun})',
-                          skala=0.9, y_1080p=62, tinggi_1080p=108, ornamen_tinggi_1080p=58),
+                          skala=0.9, y_1080p=62, tinggi_1080p=108, tinggi_px_1080p=108, ornamen_tinggi_1080p=58),
                       font_legend_inset_terkunci=dict(
                           on=True, model='alegreya-sama-subtitle-size-disesuaikan',
                           font_family='Alegreya'),
@@ -111,7 +111,7 @@ def config_blok(n, style_extra=None):
                       sea_region_terkunci=dict(
                           on=True, model='sea-wash-masking-selection-land-mask-base',
                           warna_sea_region=[172, 199, 217], opacity_wash=0.75,
-                          level=['region', 'tactical'], level_world=['world'], warna_sea_world=[248, 219, 170],
+                          level=['region', 'tactical'], level_world=['world'], warna_sea_world=[248, 219, 170], target_sea_world=[242, 215, 167], inset_world_kebiruan=False, inset_region_kebiruan=True,
                           world_border_oval='tidak-ada-laut-menyatu-satu-sampai-tepi-frame',
                           touchup_land_sea_world=dict(
                               on=True, dosis=1.25,
@@ -223,7 +223,7 @@ def main():
         'rc=%s %s' % (rc, gates(t)))
     rc, t, out = run_preflight(
         [shot_pembuka(
-            subtitle_style='A-plakat-perkamen-di-atas-timeline-scroll')],
+            subtitle_style='A-plakat-perkamen-bawah-tengah')],
         [pembuka()])
     cek('POSITIF subtitle A plakat perkamen = tanpa ERROR subtitle_plakat',
         rc == 0 and 'subtitle_plakat' not in gates(t, 'warn') and not gates(t),
@@ -231,7 +231,7 @@ def main():
     rc, t, out = run_preflight(
         [shot_pembuka()], [pembuka()],
         style_extra=dict(subtitle_terkunci=dict(
-            on=True, model='A-plakat-perkamen-di-atas-timeline-scroll',
+            on=True, model='A-plakat-perkamen-bawah-tengah',
             font='Alegreya', font_px_1080p=40,
             maks_baris=2, maks_karakter_per_baris=42)))
     cek('config subtitle font lama 40px = ERROR subtitle_plakat',
@@ -240,7 +240,7 @@ def main():
     rc, t, out = run_preflight(
         [shot_pembuka()], [pembuka()],
         style_extra=dict(subtitle_terkunci=dict(
-            on=True, model='A-plakat-perkamen-di-atas-timeline-scroll',
+            on=True, model='A-plakat-perkamen-bawah-tengah',
             font='Alegreya', font_px_1080p=24, lebar_box_faktor=1.0,
             maks_baris=2, maks_karakter_per_baris=42)))
     cek('config subtitle box lama 396px = ERROR subtitle_plakat',
@@ -249,7 +249,7 @@ def main():
     rc, t, out = run_preflight(
         [shot_pembuka()], [pembuka()],
         style_extra=dict(subtitle_terkunci=dict(
-            on=True, model='A-plakat-perkamen-di-atas-timeline-scroll',
+            on=True, model='A-plakat-perkamen-bawah-tengah',
             font='Alegreya', font_px_1080p=24, lebar_box_faktor=1.3,
             dasar_y_1080p=1032,
             maks_baris=2, maks_karakter_per_baris=42)))
@@ -354,7 +354,7 @@ def main():
     # 0a1e. shield/river/border polos/tanpa ring (21:52, floral dibatalkan 22:07)
     rc, t, out = run_preflight(
         [shot_pembuka()], [pembuka()],
-        style_extra=dict(shield_river_floral_terkunci=dict(
+        style_extra=dict(shield_river_plakat_terkunci=dict(
             on=True, model='shield-salib-default')))
     cek('config shield salib default = ERROR shield_river_floral',
         rc == 2 and 'shield_river_floral' in gates(t), 'rc=%s %s' % (rc, gates(t)))

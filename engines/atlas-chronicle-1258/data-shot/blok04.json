@@ -7,7 +7,7 @@
   "blok": "The Fall of Baghdad",
   "tahun": 1258,
   "teks": "Act 2. Baghdad: The Fall of Baghdad (1258)",
-  "aturan": "TERKUNCI Skipper 2026-12-22 22:41 format Act {babak}. {arc}: {blok}, diubah 22:49-22:53 tambah tahun + border ornamental referensi di center atas; tahun Baghdad 1258 (perintah menyebut 1293, tidak dipakai karena tanggal ditulis jujur)"
+  "aturan": "TERKUNCI Skipper 2026-12-22 22:41 format Act {babak}. {arc}: {blok}, diubah 22:49-22:53 tambah tahun + divider acanthus ornamen atas + garis bawah di center atas; tahun Baghdad 1258 (perintah menyebut 1293, tidak dipakai karena tanggal ditulis jujur)"
  },
  "sumber": {
   "shot_plan": "~/workspace/your_files/shot-plan-blok4-baghdad-20261222.md",
@@ -580,7 +580,7 @@
     }
    ],
    "visual_utama": "peta",
-   "aksi": "Hold hasil micro: cincin diam, banner khalifah turun, event kota satu label merah+tahun (Baghdad 1258); cut bersih kembali war",
+   "aksi": "Hold hasil micro: cincin diam, leader shield Abbasid hilang, event kota satu label merah+tahun (Baghdad 1258); cut bersih kembali war",
    "panel": null,
    "panel_kata_kunci": "surrendered",
    "panel_start_dtk": null,
@@ -590,7 +590,7 @@
    "zoom_micro": 10,
    "inset_keymap": {
     "posisi": "pojok kanan atas",
-    "isi": "war saat micro; region saat war"
+    "isi": "war saat micro; tactical saat war"
    },
    "war": {
     "encirclement": {
@@ -880,7 +880,7 @@
    "war": "tactical",
    "micro": "war"
   },
-  "acuan": "contact-sheet-lima-level-terkunci-20261222.png",
+  "acuan": "contact-sheet-lima-level-final-dosis1-20261223.png",
   "catatan": "tactical apply semua paket region; micro20 denah bukan terkunci; posisi schematic BELUM VERIFIED"
  }
 }

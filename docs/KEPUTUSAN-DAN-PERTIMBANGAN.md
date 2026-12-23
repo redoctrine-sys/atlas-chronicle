@@ -1397,7 +1397,7 @@ Skipper: "Buat aturan shield negara juga. Riset dengan sungguh sungguh. Jangan s
 - River semua level curve mulus (Chaikin pada centerline sumber di landscape), bukan poligon/garis patah tajam; jalur tidak dipindah dari data sumber.
 - Border legend: SAMA SEPERTI BOX SUBTITLE (Skipper 2026-12-22 22:08 "Buat bordernya mirip subtitle border", 22:10 "sama seperti box subtitle?") — plakat perkamen sudut membulat radius 8, garis luar sepia (116,84,50) 2px, garis dalam inset 4px radius 6 alpha 140, gradasi krem (250,242,222)->(232,214,178), bayangan lembut; bukan floral (dibatalkan 22:07), bukan polos persegi tajam. Lebar legend tetap persis inset 272. Inset tidak diubah: polos persegi tajam 3px (62,44,28) parchment (237,208,159).
 - Kota penting logo kastel cakram merah saja; ring dihapus seluruhnya.
-- Gate `shield_river_floral` ERROR ep2+; config `style.shield_river_floral_terkunci` 24 blok + episode yaml.
+- Gate `shield_river_floral` ERROR ep2+; config `style.shield_river_plakat_terkunci` 24 blok + episode yaml.
 
 ## Floral legend mirip border map tanpa sobek + subtitle naik 3 px — 2026-12-22 22:02 WIB
 
@@ -1574,7 +1574,7 @@ baru yang terpisah dari vonis. Override Mosul disambungkan ke 24
 config episode 2 (`polity_override_file: data/polity-override.json`).
 Acuan: `~/workspace/proactivity/region2000-mosul-fix-20261223.png` +
 `~/workspace/proactivity/crop-mosul-sebelum-sesudah-20261223.png`.
-Commit atas perintah Skipper; push menunggu perintah eksplisitnya.
+Commit atas perintah Skipper; push paket kunci atas perintah Skipper 2026-12-23 07:22 (HEAD 2fbdc84).
 
 ## Vonis world tanpa border oval — 2026-12-23 06:13 WIB
 
@@ -1595,7 +1595,7 @@ Config 24 blok + episode yaml
 `sea_region` menolak deklarasi border oval ep2+. Inset WORLD di
 region tidak membawa border oval (equirect), tidak diubah.
 Label/wash world masih data ep1 1204; produksi ep2 redraw 1258.
-Commit atas vonis ini; push menunggu perintah eksplisit Skipper.
+Commit atas vonis ini; push paket kunci atas perintah Skipper 2026-12-23 07:22 (HEAD 2fbdc84).
 
 ## Vonis sea world D — 2026-12-23 07:04 WIB
 
@@ -1609,9 +1609,8 @@ di region/tactical ikut parent world sea D. Acuan:
 `~/workspace/your_files/world-sea-landmicro-d-20261223.png`.
 Land region/tactical dosis coklat1 (region 240,208,145;
 tactical 241,209,145) adalah rekomendasi terakhir dan BELUM
-divonis eksplisit Skipper — dicatat sebagai kandidat menunggu
-vonis, tidak dikunci atas namanya. Commit atas vonis D ini;
-push menunggu perintah eksplisit Skipper.
+divonis eksplisit Skipper — ditolak vonis dosis +1 2026-12-23 07:10, bukan kandidat lagi, tidak dikunci atas namanya. Commit atas vonis D ini;
+push paket kunci atas perintah Skipper 2026-12-23 07:22 (HEAD 2fbdc84).
 
 ## Vonis land region/tactical dosis +1 — 2026-12-23 07:10 WIB
 
@@ -1625,7 +1624,7 @@ dan kandidat land micro TIDAK dipilih. Sea region/tactical tetap
 kebiruan lembut, wash H3 utuh, sea world D utuh. Model:
 grading-base-dosis1-land-region-tactical-land-micro-20261223.
 Acuan: contact-sheet-lima-level-final-dosis1-20261223.png.
-Commit atas vonis ini; push menunggu perintah eksplisit Skipper.
+Commit atas vonis ini; push paket kunci atas perintah Skipper 2026-12-23 07:22 (HEAD 2fbdc84).
 
 ### Range coklat RGB terkunci — 2026-12-23 07:10 WIB
 
@@ -1660,7 +1659,7 @@ land-sea 36,8; metode subset pembanding land (209,193,139) jarak
 di region dirender ulang ikut world final ini. Acuan:
 world-touchup-d-naik-final-20261223.png +
 crop-pantai-world-touchup-d-naik-20261223.png. Commit atas vonis
-ini; push menunggu perintah eksplisit Skipper.
+ini; push paket kunci atas perintah Skipper 2026-12-23 07:22 (HEAD 2fbdc84).
 
 ## Vonis push paket kunci grading/touchup — 2026-12-23 07:22 WIB
 

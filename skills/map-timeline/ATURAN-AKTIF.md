@@ -1,7 +1,7 @@
 # ATURAN AKTIF — map-timeline (indeks, bukan sumber aturan baru)
 
 Dibuat 2026-12-23 untuk mencegah agent menghidupkan lapisan basi di
-`SKILL.md` (276 KB, 1.785 baris; aturan terbaru menumpuk kronologis di
+`SKILL.md` (aturan terbaru menumpuk kronologis di aturan terbaru menumpuk kronologis di
 ekor file, lapisan lama tetap terbaca di depan). Berkas ini hanya
 **indeks ringkas aturan aktif episode 2+** dengan penunjuk ke seksi
 `SKILL.md`, config, dan gate. Ia tidak membuat aturan baru dan tidak
@@ -36,10 +36,10 @@ menolak deklarasi yang menyimpang dari config itu (ERROR, bukan warn).
 | World | **B parchment olive** (daratan olive-sage), **tanpa legend**; laut world **tonality persis LAND micro kandidat D, TIDAK kebiruan** (Skipper 2026-12-23 07:04 "D"; koreksi 06:58 acuan land micro bukan sungai micro; acuan land micro 245,217,169, hasil sea 242,215,167, pigmen wash 248,219,170 opacity 0,75); **tanpa border oval globe Robinson, warna laut menyatu satu sampai tepi frame** (selection sea wash `~land` seluruh frame, bukan `OCEAN_ONLY` terpotong globe; meridian tepi lon ±180 tidak digambar; Skipper 2026-12-23 06:02); **touchup land-sea opsi D dosis naik 1,25 terkunci** (Skipper 07:17 "D. Tapi dosisnya dinaikan sedikit": renderer `render(touchup_land_sea=1.25)` land olive diperdalam gain kanal 0,925/0,950/0,925 di selection LAND_MASK + garis pantai sepia 84,64,42 alpha 219 lebar UW+1, sea D tidak disentuh tetap dalam range coklat; terukur sea 243,215,168 land interior 217,201,146; inset WORLD region ikut world final ini) | SKILL §"World B parchment olive tanpa legend" (~1649) + §"Empat perbaikan Opus" butir 1; config `world_parchment_terkunci` + `sea_region_terkunci.level_world`, gate `world_parchment`/`sea_region` |
 | Region/tactical coloring | Region **A parchment penuh, wash HARD H3** (fill+border); tactical menerapkan paket region. Laut region+tactical **kebiruan lembut wash** (pigmen 172,199,217, **opacity rata-rata 0,75**, bukan solid), digambar sebagai layer dasar lewat **masking selection `~land` dari land mask asli base** di `render_base` sebelum pantai/tekstur/label/furniture | SKILL §"Region A parchment penuh wash HARD H3" (~1674) + §"Judul skala 90% + sea kebiruan" update wash + koreksi masking (~1770–1782); config `region_parchment_terkunci` + `sea_region_terkunci`, gate `region_parchment`/`sea_region` |
 | Regrading | War/micro **acuan warna**, tidak digrade ulang; world/region/tactical `grade_base` SEKALI di layer base (paper+terrain) sebelum sea wash/wash H3/label/furniture, target bersama dosis per level resep Opus 2026-12-23; **land region/tactical DOSIS +1 terkunci** (Skipper 07:10, gain region 1,190/0,980/0,820 tactical 1,190/0,975/0,800 sat 1,18 kontras 1,05 knee 0,97; region land 243,218,170 dE1,2 tactical 242,219,171 dE2,1 ke land micro 245,217,169; coklat1/2/3 + kandidat land micro tidak dipilih); **range coklat RGB terkunci** target median sea world 242,215,167 / land region 241,220,163 / land tactical 241,221,162 / land war 242,215,167 / land micro 245,218,170, median diizinkan ±(8,8,10), p25–p75 di `RANGE_COKLAT` modul+config, gate menolak deklarasi di luar range; inset parent dari output final level asal tergrade; sidecar `.grade.json` wajib; `grade_frame` lama diagnostik saja | SKILL §"Regrading warna map acuan war/micro" (~1762); config `regrading_war_micro_terkunci`, gate `regrading_war_micro` |
-| Shield negara | Charge hanya bila **terverifikasi entitas+tanggal**, sumber di registry `SHIELD_NEGARA`; ragu = **shield polos** warna dinasti terdokumentasi/wash. **Salib bukan default**; **crescent generik dilarang** (bukan penanda Muslim generik abad 12–13); elang Saladin/Zengid tidak digambar. Ukuran lama dipertahankan (contoh region 2000: **50×61**/1080p) | SKILL §"Shield negara, river curve…" (~1703); config `shield_river_floral_terkunci`, gate `shield_river_floral` |
+| Shield negara | Charge hanya bila **terverifikasi entitas+tanggal**, sumber di registry `SHIELD_NEGARA`; ragu = **shield polos** warna dinasti terdokumentasi/wash. **Salib bukan default**; **crescent generik dilarang** (bukan penanda Muslim generik abad 12–13); elang Saladin/Zengid tidak digambar. Ukuran lama dipertahankan (contoh region 2000: **50×61**/1080p) | SKILL §"Shield negara, river curve…" (~1703); config `shield_river_plakat_terkunci`, gate `shield_river_plakat` |
 | Sungai | **River curve** mulus (Chaikin pada centerline sumber) semua level, jalur tidak dipindah; label format **"Nama R."**, anchor tengah busur cara lama (presisi dua sisi sudah di-revert); label tanpa garis terlihat tidak ditampilkan | SKILL §"Shield negara…" + §"Revert river, sea presisi disimpan" (~1726); config `label_sea_presisi_terkunci`, gate `label_sea_presisi` |
 | Label laut | Presisi disimpan: footprint teks+ombak wajib di air bila mask ada, jarak pantai dimaksimalkan, area aman, bebas tabrakan | SKILL §"Font river/sea presisi" bagian laut (~1717) + §"Revert river…"; config `label_sea_presisi_terkunci`, gate `label_sea_presisi` |
-| Kota penting | Logo kastel **cakram (disc) saja, tanpa ring** | SKILL §"Shield negara…"; config `shield_river_floral_terkunci.kota_penting`, gate `shield_river_floral` |
+| Kota penting | Logo kastel **cakram (disc) saja, tanpa ring** | SKILL §"Shield negara…"; config `shield_river_plakat_terkunci.kota_penting`, gate `shield_river_plakat` |
 | Banner/pasukan | **Banner hanya di tactical dan war**; region tanpa banner, micro tanpa banner. Unit war/micro: **blok bulat kecil warna wash** bergerak code, **logo unit outline** (infanteri tanpa), **leader shield solid** menggantikan logo unit di posisinya | SKILL §"Ikon pasukan banner TERKUNCI" (~973) + §"War/micro, editing taste, Three.js" (~1303); config `region_tactical_terkunci.banner_hanya` + `war_micro_terkunci.unit_micro_terkunci` |
 | Panah | **Gradasi A** (alpha ekor transparan → kepala pekat), **lima tipe**: serang gradasi padat, flank gradasi melengkung tipis, mundur putus-putus+gradasi, rout berongga gradasi terbalik, tembakan titik membesar+pekat | SKILL §"War/micro, editing taste, Three.js"; config `war_micro_terkunci.panah_micro_terkunci`, gate `panah_micro` |
 | Base war/micro | **Generatif hanya terrain/landscape** base kosong beracuan base map kita/map lain/source lain di titik+saat kejadian (representatif, terrain penentu event dijaga; rumput hatch, pohon massa wash lembut); **moving object/pasukan tetap code** | SKILL §"War/micro, editing taste, Three.js"; config `war_micro_terkunci.base_war_terkunci`/`base_micro_terkunci`, gate `base_war`/`base_micro` |
@@ -67,7 +67,7 @@ menolak deklarasi yang menyimpang dari config itu (ERROR, bukan warn).
 | Sea **fill paksa di atas frame jadi** (polygon pantai kira-kira + heuristik warna piksel + recolor; fungsi recolor dihapus) | Masking selection `~land` land mask asli base di `render_base` sebelum pantai/tekstur/label/furniture |
 | Patch clone persegi + `harmoniskan_patch` sesudah furniture; builder membuka PNG frame contoh | Render dari base/data; tidak ada patch/harmonisasi sesudah furniture; diff dengan/tanpa furniture = 0 di luar rect furniture+12 px |
 | Border oval globe Robinson di world (laut dua nada: wash di dalam oval, kertas terang di luarnya) | Tanpa border oval; laut menyatu satu sampai tepi frame (06:02) |
-| **World kebiruan** (sea world ikut wash kebiruan 23:40–23:52) | Laut world grading tan-abu seperti sungai micro (00:01); kebiruan hanya region+tactical |
+| **World kebiruan** (sea world ikut wash kebiruan 23:40–23:52) | Sea world D tonality land micro (bukan sungai micro) (00:01); kebiruan hanya region+tactical |
 | Sea region = warna sungai war (212,197,164, 23:24); sea krem terang lama | Wash kebiruan lembut region+tactical (pigmen 172,199,217, opacity 0,75) |
 | Judul atas-kiri plakat polos tanpa tahun (22:41) | Center divider acanthus + tahun (22:49–23:02) |
 | Panel ornamental/persegi/pita untuk judul; ornamen cermin di bawah teks | Ornamen atas saja, bawah garis saja, tanpa border samping/panel |
@@ -81,28 +81,7 @@ menolak deklarasi yang menyimpang dari config itu (ERROR, bukan warn).
 
 ## String basi di config — jangan ditafsirkan sebagai aturan hidup
 
-Angka field config di atas sudah cocok dengan tabel aturan aktif,
-tetapi beberapa **string/komentar lama di dalam config** belum
-dibersihkan dan tidak boleh diikuti:
-
-- `subtitle_terkunci.model` masih berbunyi
-  `A-plakat-perkamen-di-atas-timeline-scroll` — nama model lama;
-  posisinya sendiri menyatakan tanpa timeline bar, dasar y1029.
-- `panel_still.rel_timeline_px: 160` + `area_peta_px: [1120, 623]` —
-  warisan layout episode 1, bukan furniture ep2+.
-- `judul_atas_region_terkunci.posisi` sudah dibersihkan 2026-12-23
-  menjadi tinggi108px; field `tinggi_1080p: 108` +
-  `ornamen_tinggi_1080p: 58` yang menang.
-- `war_micro_terkunci.sungai_micro_terkunci` masih menyebut "micro
-  zoom 30 km (menggantikan 60 km)" di dalam string — field
-  `zoom_micro_km: 10` yang menang; yang tetap dari string itu hanya
-  gaya sungai Cannae khusus micro.
-- `world_parchment_terkunci.coloring` dan
-  `region_parchment_terkunci.coloring` sejak 2026-12-23 menandai laut
-  dasar krem hangat digantikan sea wash di atas; `base_feel: aquilan-l2` dan
-  komentar wash laut lama adalah lapisan sebelum kunci 21:33–23:52.
-- `label_hierarki`/`label_event_kota` masih menyebut "kastil
-  lingkaran merah"/"cincin peristiwa kastil" — ring sudah dihapus.
+String basi config dibersihkan 2026-12-23 (rereview Opus): model subtitle `A-plakat-perkamen-bawah-tengah`, key `shield_river_plakat_terkunci`, `rail` ep1 dan `panel_still.rel_timeline_px`/`area_peta_px` dihapus dari ep2, judul `tinggi_px_1080p: 108`, inset kebiruan dipecah `inset_world_kebiruan: false` + `inset_region_kebiruan: true`, acuan visual lima level = frame final 20261223. Alias nama lama hanya diterima gate masa transisi, bukan aturan.
 
 ## Batas jujur indeks ini
 

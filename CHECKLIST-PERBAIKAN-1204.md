@@ -180,15 +180,15 @@ Perbaikan Sonnet saja, jangan Opus. Tes contact sheet sebelum render video.
 - [ ] Terapkan ke episode 2 sebelum kunci naskah: audit draft/kerangka ep2 terhadap §G script-forge (pemeran utama per blok, tokoh sekali lewat jadi peran, callback satu kalimat, ejaan VO=label, 60 dtk pertama Blok 1 taruhan adegan, epilog maks 5–6 ekor + rekap dunia + jembatan ep3) dan arsitektur napas/blok story-and-shots (jeda napas summary peta dunia tiap pergantian babak, blok terberat tidak di menit 50+); penyimpangan beralasan dicatat di kerangka.
 
 ## Shield/river/border polos semula/tanpa ring 2026-12-22 21:52 WIB, floral dibatalkan 22:07 WIB
-- [x] Shield negara terverifikasi/polos (Abbasid hitam, Mongol putih, Mosul polos wash), legend tanpa Shield, river curve Chaikin, border legend+inset polos semula tanpa floral (22:07), ring kota penting dihapus; engine label_hierarki/landscape/frame_furniture, config 24 blok + episode yaml, gate shield_river_floral, skill map-timeline/story-and-shots/atlas-chronicle-engine/video-qa, keputusan.
+- [x] Shield negara terverifikasi/polos (Abbasid hitam, Mongol putih, Mosul polos wash), legend tanpa Shield, river curve Chaikin, border legend+inset plakat subtitle radius8 (22:08/22:10, menggantikan polos semula 22:07), ring kota penting dihapus; engine label_hierarki/landscape/frame_furniture, config 24 blok + episode yaml, gate shield_river_plakat, skill map-timeline/story-and-shots/atlas-chronicle-engine/video-qa, keputusan.
 - [x] Koreksi 21:59: ukuran shield dikembalikan persis lama (frame region contoh 50×61 px/1080p, posisi lama, tanpa garis dalam baru); engine w/h caller tidak berubah.
-- [ ] Label ZENGID frame 1257 salah entitas (Mosul di bawah Lu'lu' 1234–1259): perbaiki data/label peta produksi, jangan hanya shield.
+- [x] Label ZENGID frame 1257 salah entitas — SELESAI vonis MOSUL 2026-12-23 06:02: (Mosul di bawah Lu'lu' 1234–1259): perbaiki data/label peta produksi, jangan hanya shield.
 - [ ] Tamga Hulagu: verifikasi bentuk dari gambar koin/seal sebelum dipakai; sampai itu Mongol putih polos.
 
 ## Regrading warna map acuan war/micro 2026-12-22 23:19 WIB
 - [x] World/region/tactical digrade tan-sepia acuan war350+micro10 (war/micro tidak digrade ulang), isi inset parent ikut digrade, plakat furniture dilindungi, luar plat putih tetap; renderer mapstyle/regrading_war_micro.py, config 24 blok + episode yaml, gate regrading_war_micro ERROR ep2+, skill map-timeline/story-and-shots/video-qa/atlas-chronicle-engine, keputusan; acuan contact-sheet-lima-level-regrading-20261222.png.
 - [ ] Integrasi grade ke jalur render produksi (block_engine masih layout ep1) sebelum produksi ep2 dirender dari engine.
-- [ ] Label ZENGID frame 1257 salah entitas (Mosul di bawah Lu'lu' 1234–1259) tetap terbuka, tidak beres oleh regrading.
+- [x] Label ZENGID frame 1257 salah entitas — SELESAI vonis MOSUL 2026-12-23 06:02: (Mosul di bawah Lu'lu' 1234–1259) tetap terbuka, tidak beres oleh regrading.
 
 ## Sea region = warna sungai war 2026-12-22 23:24 WIB
 - [x] Sea region (Mediterania/Persian Gulf/Dead Sea) direcolor ke warna sungai war (212,197,164) skala luminansi; label/garis pantai/wash pink/furniture/inset world utuh; median sea inti (246,224,182)->(213,198,165), diff luar polygon sea 0 (frame contoh polygon+terang, produksi land mask asli).
@@ -198,7 +198,7 @@ Perbaikan Sonnet saja, jangan Opus. Tes contact sheet sebelum render video.
 - [x] Judul divider skala 0,90 menyeluruh (font31 tinggi92 padding81 ornamen43) digeser y8->y62 di bawah tepi dalam border floral atas (~y56), rect Act 2 x585-1335 y62-154 center x960 kanan maks x1528; format Act {babak}. {arc}: {blok} ({tahun}) tetap + Prologue/Epilogue: {blok} ({tahun}); label keep-out Maragheh/Kirkuk digeser ke bawah garis judul.
 - [x] Sea kebiruan (172,196,201) pale blue-grey region+tactical menggantikan sungai war (212,197,164); inset parent ikut bila sea tampak (inset world region, inset region tactical); median sea region (246,224,182)->(175,197,201), inset world ->(173,197,200), inset tactical ->(184,203,203), B>R; map utama tactical contoh daratan sea tidak tampak dicatat jujur; label PERSIAN GULF terbaca, tekstur sea dipertahankan.
 - [x] Propagasi: frame_furniture.py + sea_region.py + config 24 blok + episode yaml + gate judul_atas_region/sea_region ERROR ep2+ (model lama ditolak) + tes + 4 skill + keputusan.
-- [ ] Label ZENGID frame 1257 salah entitas (Mosul di bawah Lu'lu' 1234-1259) tetap terbuka, tidak beres oleh judul/sea ini.
+- [x] Label ZENGID frame 1257 salah entitas — SELESAI vonis MOSUL 2026-12-23 06:02: (Mosul di bawah Lu'lu' 1234-1259) tetap terbuka, tidak beres oleh judul/sea ini.
 
 ## Micro denah castle 2026-12-22 23:33 WIB
 - [x] Castle/building micro = denah datar tampak atas (dinding keliling, menara persegi, gerbang, blok atap/footprint, jalan, jembatan datar), bukan kastel piktorial; bentuk terkunci semua zoom micro, zoom micro tetap 10 km terkunci (frame contoh 20 km bukan vonis zoom).
@@ -221,22 +221,22 @@ Perbaikan Sonnet saja, jangan Opus. Tes contact sheet sebelum render video.
 ## Vonis MOSUL 2026-12-23 06:02 WIB (Skipper: "MOSUL oke, warna wash lama dipertahankan. Commit perubahan lokalnya.")
 - [x] Label MOSUL (pengganti ZENGID salah entitas 1257, shield polos) divonis oke; warna wash lama dipertahankan sesuai vonis, bukan kunci warna baru terpisah.
 - [x] Override Mosul disambungkan ke 24 config episode 2 (`polity_override_file: data/polity-override.json`); acuan region2000-mosul-fix-20261223.png + crop-mosul-sebelum-sesudah-20261223.png.
-- [ ] Push commit vonis ini menunggu perintah eksplisit Skipper.
+- [x] Push paket kunci atas perintah Skipper 2026-12-23 07:22, HEAD 2fbdc84 terverifikasi remote.
 
 ## Vonis world tanpa border oval 2026-12-23 06:13 WIB (Skipper: "Oke")
 - [x] Border oval globe world dihilangkan, warna laut menyatu satu sampai tepi frame (selection sea wash `~land` seluruh frame dari land mask asli, meridian tepi tidak digambar; bukan masking PNG jadi); acuan world-tanpa-border-oval-20261223.png.
 - [x] Propagasi: sea_region.py + renderer world + config 24 blok + episode yaml + gate sea_region menolak border oval ep2+ + skill map-timeline/ATURAN-AKTIF.
-- [ ] Push commit vonis ini menunggu perintah eksplisit Skipper.
+- [x] Push paket kunci atas perintah Skipper 2026-12-23 07:22, HEAD 2fbdc84 terverifikasi remote.
 - [ ] Label/wash world masih data ep1 1204; produksi ep2 redraw dari data 1258.
 
 ## Vonis sea world D 2026-12-23 07:04 WIB (Skipper: "D")
 - [x] Sea world = kandidat D tonality land micro (acuan 245,217,169; hasil 242,215,167; pigmen wash 248,219,170 opacity 0,75 layer land-mask; tidak kebiruan, menyatu sampai tepi frame, tanpa border oval); acuan world-sea-landmicro-d-20261223.png.
 - [x] Propagasi: sea_region.py + config 24 blok + episode yaml + gate sea_region menolak pigmen lama + skill map-timeline/ATURAN-AKTIF; inset WORLD region/tactical ikut parent world sea D.
 - [x] Land region/tactical DOSIS +1 terkunci vonis Skipper 2026-12-23 07:10 "Dosis + 1" (paling dekat land micro 245,217,169: region 243,218,170 dE1,2; tactical 242,219,171 dE2,1); coklat1/2/3 + kandidat land micro tidak dipilih.
-- [ ] Push commit dosis +1 menunggu perintah eksplisit Skipper.
-- [ ] Push commit vonis ini menunggu perintah eksplisit Skipper.
+- [x] Push paket kunci atas perintah Skipper 2026-12-23 07:22, HEAD 2fbdc84 terverifikasi remote.
+- [x] Push paket kunci atas perintah Skipper 2026-12-23 07:22, HEAD 2fbdc84 terverifikasi remote.
 - [x] Touchup land-sea world opsi D dosis naik 1,25 terkunci vonis Skipper 2026-12-23 07:17 (renderer render(touchup_land_sea=1.25): land olive gain 0,925/0,950/0,925 selection LAND_MASK + pantai sepia 84,64,42 alpha 219 UW+1; sea D utuh 243,215,168, land interior 217,201,146); inset WORLD region ikut world final; acuan world-touchup-d-naik-final-20261223.png.
-- [ ] Push commit touchup D dosis naik menunggu perintah eksplisit Skipper.
+- [x] Push paket kunci atas perintah Skipper 2026-12-23 07:22, HEAD 2fbdc84 terverifikasi remote.
 
 ## Vonis push paket kunci 2026-12-23 07:22 WIB (Skipper: "Oke push ini kunci")
 - [x] Push branch muse-engine-lanjut-20261218 atas perintah eksplisit Skipper: eb5c186 MOSUL + 9150ea0 border oval + aa60f88 sea world D + 0513796 dosis +1/range coklat RGB + f3092d5 touchup D dosis naik (di bawahnya 4d32ae4).
