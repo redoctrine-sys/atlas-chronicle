@@ -712,15 +712,33 @@ def m2_overlay_2x(ev):
 
 # ---------------- render ----------------
 def render(base1, mode, labels=True, borders=False, m1=False, m2=False, borderless=False,
-           tanpa_border_oval=False):
+           tanpa_border_oval=False, touchup_land_sea=0.0):
     # tanpa_border_oval (Skipper 2026-12-23 06:02, ep2+): border oval
     # globe Robinson dihilangkan — meridian tepi lon +-180 tidak
     # digambar, dan sea wash pemanggil wajib selection ~land seluruh
     # frame (bukan OCEAN_ONLY yang terpotong GLOBE_MASK) supaya warna
     # laut menyatu satu sampai tepi frame, tanpa dua nada.
+    # touchup_land_sea (Skipper 2026-12-23 07:17, ep2+): opsi D dosis
+    # dinaikkan sedikit — land olive diperdalam (gain per kanal di
+    # selection LAND_MASK asli, sebelum graticule/pantai/label) +
+    # garis pantai sepia lebih tegas (warna/alpha/lebar naik menurut
+    # dosis), supaya land vs sea world lebih terbedakan. Sea TIDAK
+    # disentuh: tetap tonality land micro D terkunci. Dosis 1,0 =
+    # opsi D contact sheet 07:14 (jarak land-sea 48,5); dosis
+    # terkunci 1,25 (jarak target antara D dan B penuh 57,3).
+    # Default 0,0 = perilaku ep1 persis, tanpa perubahan.
     ev = (mode == "event")
     img = Image.fromarray(np.clip(base1, 0, 255).astype(np.uint8), "RGB") \
                .resize((CW, CH), Image.BICUBIC).convert("RGBA")
+    _td = float(touchup_land_sea or 0.0)
+    if _td > 0:
+        _arr = np.asarray(img.convert("RGB")).astype(np.float32)
+        _land = np.asarray(LAND_MASK, np.float32) / 255.0
+        _gain = np.array([1 - 0.060 * _td, 1 - 0.040 * _td,
+                          1 - 0.060 * _td], np.float32)
+        _arr = _arr * (1 - _land[..., None] * (1 - _gain[None, None, :]))
+        img = Image.fromarray(np.clip(_arr, 0, 255).astype(np.uint8),
+                              "RGB").convert("RGBA")
     # borderless (Skipper 2026-12-14): tanpa graticule oval + tanpa garis pantai,
     # supaya zoom in ke center tidak kelihatan berborder; wash+relief tetap.
     # graticule: 90 di kertas, 40 di darat
@@ -755,10 +773,20 @@ def render(base1, mode, labels=True, borders=False, m1=False, m2=False, borderle
     oc = Image.new("RGBA", (CW, CH), (0, 0, 0, 0))
     ocd = ImageDraw.Draw(oc)
     if not borderless:
+        # touchup D: pantai sepia lebih tegas menurut dosis
+        _coast = COAST
+        _alpha, _width = 150, UW
+        if _td > 0:
+            _sepia = (84, 64, 42)
+            _f = min(_td, 1.5) / 1.5
+            _coast = tuple(int(round(c + (s - c) * _f))
+                           for c, s in zip(COAST, _sepia))
+            _alpha = min(235, int(round(150 + 55 * _td)))
+            _width = UW + (1 if _td >= 1.0 else 0)
         for e, hs in land_px:
-            ring_line(ocd, e, COAST + (150,), UW)
+            ring_line(ocd, e, _coast + (_alpha,), _width)
             for h in hs:
-                ring_line(ocd, h, COAST + (150,), UW)
+                ring_line(ocd, h, _coast + (_alpha,), _width)
     oc.putalpha(ImageChops.multiply(oc.getchannel("A"), GLOBE_MASK))
     if borders:
         ov = Image.new("RGBA", (CW, CH), (0, 0, 0, 0))

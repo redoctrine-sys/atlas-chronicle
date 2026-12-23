@@ -613,7 +613,8 @@
    "acuan_world": "laut world TIDAK kebiruan, tonality persis LAND micro kandidat D (Skipper 2026-12-23 07:04 D; koreksi 06:58 acuan land micro bukan sungai micro): acuan land micro (245,217,169), target hasil sea (242,215,167), pigmen wash (248,219,170) opacity 0,75; inset WORLD ikut parent world sea D",
    "inset_parent_asli": true,
    "world_border_oval": "tidak-ada-laut-menyatu-satu-sampai-tepi-frame",
-   "acuan_world_border_oval": "Skipper 2026-12-23 06:02 border oval world dihilangkan, warna laut menyatu satu sampai tepi frame; selection sea wash world ~land seluruh frame bukan OCEAN_ONLY terpotong globe, renderer render(tanpa_border_oval=True) meridian tepi lon +-180 tidak digambar"
+   "acuan_world_border_oval": "Skipper 2026-12-23 06:02 border oval world dihilangkan, warna laut menyatu satu sampai tepi frame; selection sea wash world ~land seluruh frame bukan OCEAN_ONLY terpotong globe, renderer render(tanpa_border_oval=True) meridian tepi lon +-180 tidak digambar",
+   "touchup_land_sea_world": {"on": true, "model": "touchup-d-land-olive-dalam-pantai-sepia-dosis-naik", "dosis": 1.25, "cara": "renderer world render(touchup_land_sea=1.25): land olive diperdalam gain kanal (0.925,0.950,0.925) di selection LAND_MASK asli sebelum graticule/pantai/label + garis pantai sepia (84,64,42) alpha 219 lebar UW+1; sea TIDAK disentuh, tetap D tonality land micro 242,215,167 dalam range coklat terkunci", "terukur": "sea 243,215,168; land interior 217,201,146 jarak land-sea 36,8; land subset pembanding 209,193,139 jarak 49,8 (baseline 26,4, D kemarin 38,4, B penuh 53,7)", "acuan": "Skipper 2026-12-23 07:17 opsi D dosis dinaikkan sedikit; world-touchup-d-naik-final-20261223.png; inset WORLD region ikut world final ini"}
   },
   "castle_micro_terkunci": {
    "on": true,

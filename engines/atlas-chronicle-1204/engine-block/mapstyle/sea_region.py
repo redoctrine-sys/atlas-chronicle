@@ -58,13 +58,23 @@ INSET_IKUT_KEBIRUAN = True  # inset region/tactical; inset world ikut world
 # memang tidak beroval; aturan sama bila inset digambar Robinson.
 WORLD_BORDER_OVAL = 'tidak-ada-laut-menyatu-satu-sampai-tepi-frame'
 WORLD_SEA_SELECTION = '~land-seluruh-frame-bukan-ocean-only-globe'
+# Touchup land-sea world opsi D dosis naik (Skipper 2026-12-23
+# 07:17 "D. Tapi dosisnya dinaikan sedikit"): renderer world
+# render(touchup_land_sea=1.25) — land olive diperdalam gain
+# kanal di selection LAND_MASK + garis pantai sepia tegas; sea
+# D di atas TIDAK disentuh. Inset WORLD region ikut world final.
+TOUCHUP_LAND_SEA_WORLD = dict(
+    model='touchup-d-land-olive-dalam-pantai-sepia-dosis-naik',
+    dosis=1.25, gain_land=(0.925, 0.950, 0.925),
+    pantai_sepia=(84, 64, 42), pantai_alpha=219,
+    terukur_sea=(243, 215, 168), terukur_land_interior=(217, 201, 146))
 
 __all__ = ['MODEL', 'MODEL_LAMA_FILL_PAKSA', 'OPACITY_WASH_SEA',
            'WARNA_SEA_KEBIRUAN', 'WARNA_SEA_REGION',
            'WARNA_SEA_TACTICAL', 'LEVEL_SEA_KEBIRUAN',
            'INSET_IKUT_KEBIRUAN', 'SEA_WASH_EP2', 'SEA_WORLD_MICRO',
            'LEVEL_SEA_WORLD_MICRO', 'WORLD_BORDER_OVAL',
-           'WORLD_SEA_SELECTION',
+           'WORLD_SEA_SELECTION', 'TOUCHUP_LAND_SEA_WORLD',
            'sea_wash_cfg', 'sea_wash_layer']
 
 

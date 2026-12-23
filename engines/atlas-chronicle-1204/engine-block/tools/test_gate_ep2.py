@@ -112,7 +112,10 @@ def config_blok(n, style_extra=None):
                           on=True, model='sea-wash-masking-selection-land-mask-base',
                           warna_sea_region=[172, 199, 217], opacity_wash=0.75,
                           level=['region', 'tactical'], level_world=['world'], warna_sea_world=[248, 219, 170],
-                          world_border_oval='tidak-ada-laut-menyatu-satu-sampai-tepi-frame'),
+                          world_border_oval='tidak-ada-laut-menyatu-satu-sampai-tepi-frame',
+                          touchup_land_sea_world=dict(
+                              on=True, dosis=1.25,
+                              model='touchup-d-land-olive-dalam-pantai-sepia-dosis-naik')),
                       castle_micro_terkunci=dict(
                           on=True, model='denah-datar-tampak-atas-footprint-dinding-menara-persegi-gerbang-blok-atap-jalan', zoom_micro_km=10),
                       lima_level_terkunci=dict(
@@ -539,6 +542,10 @@ def main():
             level=['region', 'tactical'], level_world=['world'],
             warna_sea_world=[248, 219, 170])))
     cek('config sea tanpa world_border_oval = ERROR sea_region',
+        rc == 2 and 'sea_region' in gates(t), 'rc=%s %s' % (rc, gates(t)))
+    rc, t, out = run_preflight(
+        [shot_pembuka(touchup_land_sea=1.0)], [pembuka()])
+    cek('deklarasi touchup dosis lama 1.0 = ERROR sea_region (Skipper 07:17 dosis naik 1.25)',
         rc == 2 and 'sea_region' in gates(t), 'rc=%s %s' % (rc, gates(t)))
     rc, t, out = run_preflight([shot_pembuka()], [pembuka()],
         style_extra=dict(castle_micro_terkunci=dict(

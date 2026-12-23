@@ -1642,3 +1642,22 @@ coklat_rgb di luar median target +-(8,8,10).
 | Land tactical | 241,221,162 | 231,212,156 – 250,227,168 | 22 | 59 | 220 | target ±(8,8,10) |
 | Land war | 242,215,167 | 233,203,154 – 247,223,176 | 26 | 48 | 218 | target ±(8,8,10) |
 | Land micro | 245,218,170 | 239,210,162 – 250,224,176 | 27 | 48 | 221 | target ±(8,8,10) |
+
+## Vonis touchup land-sea world D dosis naik — 2026-12-23 07:17 WIB
+
+Skipper bertanya 07:14 bagaimana touchup world agar land dan sea
+lebih berbeda, lalu memvonis "D. Tapi dosisnya dinaikan sedikit"
+(opsi D = garis pantai sepia + land olive diperdalam ringan).
+Implementasi di layer renderer world sebenarnya
+(`render(touchup_land_sea=1.25)`), bukan mask frame final:
+land olive gain kanal (0,925,0,950,0,925) di selection LAND_MASK
+asli sebelum graticule/pantai/label; garis pantai sepia
+(84,64,42) alpha 219 lebar UW+1. Sea tidak disentuh, tetap D
+tonality land micro dalam range coklat terkunci. Terukur frame
+final: sea (243,215,168), land interior (217,201,146), jarak
+land-sea 36,8; metode subset pembanding land (209,193,139) jarak
+49,8 (baseline 26,4; D kemarin 38,4; B penuh 53,7). Inset WORLD
+di region dirender ulang ikut world final ini. Acuan:
+world-touchup-d-naik-final-20261223.png +
+crop-pantai-world-touchup-d-naik-20261223.png. Commit atas vonis
+ini; push menunggu perintah eksplisit Skipper.

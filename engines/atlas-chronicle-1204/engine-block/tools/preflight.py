@@ -394,9 +394,13 @@ def run_block(assets, n, deny, over, plan):
                 and list(_sr.get('warna_sea_world') or []) == [248, 219, 170]
                 and _sr.get('level_world') == ['world']
                 and _sr.get('world_border_oval')
-                    == 'tidak-ada-laut-menyatu-satu-sampai-tepi-frame'):
+                    == 'tidak-ada-laut-menyatu-satu-sampai-tepi-frame'
+                and (_sr.get('touchup_land_sea_world') or {}).get('model')
+                    == 'touchup-d-land-olive-dalam-pantai-sepia-dosis-naik'
+                and (_sr.get('touchup_land_sea_world') or {}).get('dosis')
+                    == 1.25):
             add('blok%02d' % n, 'sea_region', 'error',
-                'style.sea_region_terkunci %r: wajib sea-wash-masking-selection-land-mask-base warna_sea_region [172, 199, 217] opacity_wash 0.75 level [region, tactical] + world tonality land micro D warna_sea_world [248,219,170] target hasil [242,215,167] acuan land micro [245,217,169] level_world [world] tidak kebiruan + world_border_oval tidak-ada-laut-menyatu-satu-sampai-tepi-frame (TERKUNCI Skipper 2026-12-23 07:04 "D" sea world persis tonality land micro bukan sungai micro + 06:02 border oval world dihilangkan warna laut menyatu satu sampai tepi frame selection ~land seluruh frame bukan OCEAN_ONLY globe + 23:50 wash bukan solid; model fill paksa/solid penuh lama, sungai-war 23:24, krem lama, border oval world ditolak)' % (_sr,))
+                'style.sea_region_terkunci %r: wajib sea-wash-masking-selection-land-mask-base warna_sea_region [172, 199, 217] opacity_wash 0.75 level [region, tactical] + world tonality land micro D warna_sea_world [248,219,170] target hasil [242,215,167] acuan land micro [245,217,169] level_world [world] tidak kebiruan + world_border_oval tidak-ada-laut-menyatu-satu-sampai-tepi-frame (TERKUNCI Skipper 2026-12-23 07:04 "D" sea world persis tonality land micro bukan sungai micro + 06:02 border oval world dihilangkan warna laut menyatu satu sampai tepi frame selection ~land seluruh frame bukan OCEAN_ONLY globe + 23:50 wash bukan solid; model fill paksa/solid penuh lama, sungai-war 23:24, krem lama, border oval world ditolak; touchup land-sea world wajib opsi D dosis naik 1.25 land olive diperdalam + pantai sepia tegas sea D utuh, Skipper 2026-12-23 07:17)' % (_sr,))
         # castle micro denah datar, zoom tetap 10 (Skipper 23:33)
         _cm = cfg.get('style', {}).get('castle_micro_terkunci') or {}
         if not (_cm.get('on') is True
@@ -559,6 +563,11 @@ def run_block(assets, n, deny, over, plan):
                 if _dek_ov and _dek_ov != 'tidak-ada-laut-menyatu-satu-sampai-tepi-frame':
                     add(k, 'sea_region', 'error',
                         '%s %r: world TANPA border oval, warna laut menyatu satu sampai tepi frame (TERKUNCI Skipper 2026-12-23 06:02; border oval globe Robinson ditolak)' % (_fld_ov, _dek_ov))
+            for _fld_tu in ('touchup_land_sea', 'touchup_world_style'):
+                _dek_tu = s.get(_fld_tu) or (r_ or {}).get(_fld_tu)
+                if _dek_tu and _dek_tu not in (1.25, 'touchup-d-land-olive-dalam-pantai-sepia-dosis-naik'):
+                    add(k, 'sea_region', 'error',
+                        '%s %r: touchup land-sea world wajib opsi D dosis naik 1.25 (TERKUNCI Skipper 2026-12-23 07:17; dosis/model lain ditolak)' % (_fld_tu, _dek_tu))
             if (s.get('level') == 'world' or s.get('world')) and (s.get('legend') or (r_ or {}).get('legend')):
                 add(k, 'world_parchment', 'error',
                     'legend di world: world TANPA legend TERKUNCI Skipper 2026-12-22 21:33 (legend level lain tetap)')

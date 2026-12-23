@@ -235,3 +235,5 @@ Perbaikan Sonnet saja, jangan Opus. Tes contact sheet sebelum render video.
 - [x] Land region/tactical DOSIS +1 terkunci vonis Skipper 2026-12-23 07:10 "Dosis + 1" (paling dekat land micro 245,217,169: region 243,218,170 dE1,2; tactical 242,219,171 dE2,1); coklat1/2/3 + kandidat land micro tidak dipilih.
 - [ ] Push commit dosis +1 menunggu perintah eksplisit Skipper.
 - [ ] Push commit vonis ini menunggu perintah eksplisit Skipper.
+- [x] Touchup land-sea world opsi D dosis naik 1,25 terkunci vonis Skipper 2026-12-23 07:17 (renderer render(touchup_land_sea=1.25): land olive gain 0,925/0,950/0,925 selection LAND_MASK + pantai sepia 84,64,42 alpha 219 UW+1; sea D utuh 243,215,168, land interior 217,201,146); inset WORLD region ikut world final; acuan world-touchup-d-naik-final-20261223.png.
+- [ ] Push commit touchup D dosis naik menunggu perintah eksplisit Skipper.
