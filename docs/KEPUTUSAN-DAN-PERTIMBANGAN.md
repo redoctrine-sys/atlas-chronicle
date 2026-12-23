@@ -1671,3 +1671,20 @@ terkunci, f3092d5 touchup land-sea world D dosis naik 1,25
 (di bawahnya 4d32ae4 fix base kita). Hunk lama EDGE_AA di
 block_engine.py tidak ikut, tetap perubahan lokal belum
 ter-commit. Tidak ada merge dan tidak ada penghapusan branch.
+
+## Vonis rapikan repo 1 branch — 2026-12-23 07:25/07:36 WIB
+
+Skipper memvonis repo atlas-chronicle dirapikan menjadi 1 branch
+saja, merge-nya dengan panduan Opus ("Nanyi minta opus juga yang
+merge repo. Jadikan 1 branches aja"), dan "Lanjut" 07:36 untuk
+mengeksekusi meski pemeriksaan risiko sistem gagal di langkah
+verifikasi. Rencana Opus: fast-forward `main` ke branch aktif
+`muse-engine-lanjut-20261218` (main ancestor, 438 commit di
+belakang), branch `claude/map-collage-events` TIDAK di-merge —
+isi perlu diselamatkan per path (script-forge v2.9.1 ke arsip
+tanpa menimpa v3.0.0, `profil-zaman-1204.yaml`, data-sheet
+perang, engine-compare-1204 ke arsip; mp4 uji collage tidak
+dibawa), lalu kedua branch lain dihapus. Hasil akhir: remote
+tinggal `main`. Cadangan bundle semua branch terverifikasi lokal
+`~/workspace/cadangan/atlas-semua-20261223.bundle`. Hunk lama
+EDGE_AA tidak ikut, tetap lokal.

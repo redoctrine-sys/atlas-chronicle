@@ -1,0 +1,36 @@
+# Profil zaman episode 1204 (data episode; aturan universalnya ada di skill nano-banana-artwork,
+# bagian "Aturan still: ketepatan zaman dan QC"). Berlaku untuk still dan lembar acuan visual Atlas Chronicle 1204.
+# CATATAN SUMBER: kolom `sumber` = titik awal rujukan yang sezaman/dekat-zaman; tiap still tetap wajib menulis lembar acuan
+# visual per shot dengan objek/naskah KONKRET dan memverifikasinya (butir tanpa sumber terverifikasi tidak dimasukkan ke prompt).
+episode: atlas-chronicle-1204
+rentang: {dari: 1198, sampai: 1205, wilayah: "Eropa Barat, Mediterania, Levant, Bizantium; Asia Timur/Tengah sebagai latar"}
+umum:
+  - "Bila ragu, sederhanakan; hindari detail yang tak bisa diverifikasi."
+  - "Tidak ada benda/bangunan/gaya sesudah batas akhir rentang."
+  - "Heraldik hanya yang tercatat dipakai pihak itu pada periode ini, atau polos; konsisten dengan emblem v18 di peta (lis, singa, salib, balok)."
+pihak:
+  eropa_barat_latin:
+    pakaian_sipil: {boleh: ["tunik dan mantel panjang", "gaun panjang berlengan sempit, kerudung/wimple"], dilarang: ["doublet, hose ketat, topi berbulu abad lanjut", "kerah ruff"]}
+    rohaniwan: {boleh: ["paus dan uskup dengan vestimentum dan mitra rendah bentuk awal (tanduk menghadap depan-belakang, rendah)", "biarawan berjubah dan skapulir"], dilarang: ["mitra tinggi bergaya modern", "tiara bertingkat bergaya akhir"]}
+    zirah_senjata: {boleh: ["hauberk, coif, chausses rantai", "surcoat polos atau berlambang sederhana", "helm nasal / helm atas datar awal", "pedang lurus bersilang", "perisai layang-layang/heater awal"], dilarang: ["zirah pelat", "bascinet, armet, sallet", "senjata api", "perisai bundar buckler sebagai perisai ksatria utama"]}
+    berkuda: {boleh: ["tombak dijepit di ketiak, kuda tanpa zirah pelat", "caparison berlambang jarang dan sederhana"], dilarang: ["barding pelat", "caparison penuh bertingkat gaya turnamen akhir"]}
+    sumber: ["Pietro da Eboli, Liber ad honorem Augusti (c.1196)", "Bayeux Tapestry (sebagai latar tradisi, lebih tua)", "objek museum: helm dan rantai abad 12-13"]
+  venesia_armada:
+    armada: {boleh: ["galai Venesia", "kapal layar bundar (nave)", "kapal angkut kuda (usciere)"], dilarang: ["karak, karavel, galleon", "meriam kapal", "layar segiempat bertingkat tiga tiang gaya akhir"]}
+    sumber: ["Liber ad honorem Augusti (galai, c.1196)", "kajian Arsenale/galai abad 12-13"]
+  bizantium:
+    bangunan: {boleh: ["Tembok Theodosian dan menara persegi", "Hagia Sophia dengan kubah, tanpa menara masjid"], dilarang: ["minaret", "atap kerucut gaya abad 15+"]}
+    pakaian_zirah: {boleh: ["jubah panjang bersulam, mahkota/loros kekaisaran", "zirah lamelar/rantai pasukan Bizantium dan Varangian dengan kapak"], dilarang: ["busana Orientalis abad 19", "sorban Utsmani"]}
+    sumber: ["mosaik dan naskah Bizantium sezaman", "kajian Tembok Theodosian"]
+  ayyubiyah_turki:
+    pakaian_zirah: {boleh: ["zirah lamelar dan rantai", "pemanah berkuda", "sorban dan jubah khas Levant abad pertengahan"], dilarang: ["sorban/busana Utsmani", "busana Maroko/Aljazair abad 19"]}
+    sumber: ["naskah Maqamat al-Hariri (Wasiti, 1237, dekat-zaman)", "objek museum logam Ayyubiyah"]
+  kastil_kota_eropa:
+    bangunan: {boleh: ["donjon batu, tembok tirai, menara bundar/persegi", "Chateau Gaillard (1196-98) sebagai contoh termodern", "Romanesque dan Gotik awal"], dilarang: ["benteng bintang, bastion", "atap kerucut gaya abad 15+", "jendela kaca besar gaya akhir"]}
+    sumber: ["denah dan sisa Chateau Gaillard", "katedral Gotik awal: Chartres, Notre-Dame (pembangunan)"]
+  asia_timur_tengah:
+    pihak: ["Song Selatan", "Jin", "Xia Barat", "Mongol di bawah Temujin sebelum 1206 (belum Kekaisaran)"]
+    boleh: ["zirah lamelar", "kapal junk Song", "pagoda kayu/bata", "pemanah berkuda berpakaian deel (Mongol)"]
+    dilarang: ["gaya Ming/Qing", "kuncir, topi Qing", "porselen biru-putih"]
+    sumber: ["lukisan Song (mis. gulungan kota sungai, dekat-zaman)", "Secret History of the Mongols (1228, dekat-zaman)"]
+checklist_qc: [zaman_per_kategori_per_pihak, heraldik, tokoh_bernama_tanpa_wajah, tanda_khas_ai, gaya_konsisten, label_ai_generated]
