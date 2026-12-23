@@ -354,11 +354,21 @@
     "world"
    ],
    "warna_sea_world": [
-    201,
-    185,
-    157
+    248,
+    219,
+    170
    ],
-   "acuan_world": "laut world TIDAK kebiruan, berwarna+grading micro: inti sungai micro terukur (212,195,163), pigmen wash (201,185,157) opacity 0,75 di atas paper; inset WORLD ikut parent world (Skipper 2026-12-23 00:01, konsul Opus)",
+   "target_sea_world": [
+    242,
+    215,
+    167
+   ],
+   "acuan_land_micro": [
+    245,
+    217,
+    169
+   ],
+   "acuan_world": "laut world TIDAK kebiruan, tonality persis LAND micro kandidat D (Skipper 2026-12-23 07:04 D; koreksi 06:58 acuan land micro bukan sungai micro): acuan land micro (245,217,169), target hasil sea (242,215,167), pigmen wash (248,219,170) opacity 0,75; inset WORLD ikut parent world sea D",
    "inset_parent_asli": true,
    "world_border_oval": "tidak-ada-laut-menyatu-satu-sampai-tepi-frame",
    "acuan_world_border_oval": "Skipper 2026-12-23 06:02 border oval world dihilangkan, warna laut menyatu satu sampai tepi frame; selection sea wash world ~land seluruh frame bukan OCEAN_ONLY terpotong globe, renderer render(tanpa_border_oval=True) meridian tepi lon +-180 tidak digambar"

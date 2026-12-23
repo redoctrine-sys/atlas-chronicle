@@ -105,7 +105,7 @@ def config_blok(n, style_extra=None):
                       sea_region_terkunci=dict(
                           on=True, model='sea-wash-masking-selection-land-mask-base',
                           warna_sea_region=[172, 199, 217], opacity_wash=0.75,
-                          level=['region', 'tactical'], level_world=['world'], warna_sea_world=[201, 185, 157],
+                          level=['region', 'tactical'], level_world=['world'], warna_sea_world=[248, 219, 170],
                           world_border_oval='tidak-ada-laut-menyatu-satu-sampai-tepi-frame'),
                       castle_micro_terkunci=dict(
                           on=True, model='denah-datar-tampak-atas-footprint-dinding-menara-persegi-gerbang-blok-atap-jalan', zoom_micro_km=10),
@@ -526,7 +526,7 @@ def main():
             on=True, model='sea-wash-masking-selection-land-mask-base',
             warna_sea_region=[172, 199, 217], opacity_wash=0.75,
             level=['region', 'tactical'], level_world=['world'],
-            warna_sea_world=[201, 185, 157])))
+            warna_sea_world=[248, 219, 170])))
     cek('config sea tanpa world_border_oval = ERROR sea_region',
         rc == 2 and 'sea_region' in gates(t), 'rc=%s %s' % (rc, gates(t)))
     rc, t, out = run_preflight([shot_pembuka()], [pembuka()],
@@ -579,9 +579,9 @@ def main():
     from mapstyle.sea_region import sea_wash_cfg as _swc, SEA_WORLD_MICRO as _swm
     _wimg, _walpha, _wmask = _swl(_land, _swc(True, level='world'))
     _wmed = _np.median(_wimg[_wmask], axis=0)
-    cek('sea world grading micro tidak kebiruan: median ~(212,195,163) B<R',
-        _swm['pigmen'] == (201, 185, 157) and _wmed[2] < _wmed[0] - 30
-        and all(abs(float(_wmed[c]) - (212, 195, 163)[c]) <= 6 for c in range(3)),
+    cek('sea world tonality land micro D tidak kebiruan: median ~(245,217,169) B<R',
+        _swm['pigmen'] == (248, 219, 170) and _wmed[2] < _wmed[0] - 30
+        and all(abs(float(_wmed[c]) - (245, 217, 169)[c]) <= 6 for c in range(3)),
         'median=%s' % (_wmed,))
     from mapstyle.frame_furniture import (judul_atas_region as _jar,
         judul_atas_prolog_epilog as _jpe,

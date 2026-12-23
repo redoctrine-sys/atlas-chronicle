@@ -228,3 +228,9 @@ Perbaikan Sonnet saja, jangan Opus. Tes contact sheet sebelum render video.
 - [x] Propagasi: sea_region.py + renderer world + config 24 blok + episode yaml + gate sea_region menolak border oval ep2+ + skill map-timeline/ATURAN-AKTIF.
 - [ ] Push commit vonis ini menunggu perintah eksplisit Skipper.
 - [ ] Label/wash world masih data ep1 1204; produksi ep2 redraw dari data 1258.
+
+## Vonis sea world D 2026-12-23 07:04 WIB (Skipper: "D")
+- [x] Sea world = kandidat D tonality land micro (acuan 245,217,169; hasil 242,215,167; pigmen wash 248,219,170 opacity 0,75 layer land-mask; tidak kebiruan, menyatu sampai tepi frame, tanpa border oval); acuan world-sea-landmicro-d-20261223.png.
+- [x] Propagasi: sea_region.py + config 24 blok + episode yaml + gate sea_region menolak pigmen lama + skill map-timeline/ATURAN-AKTIF; inset WORLD region/tactical ikut parent world sea D.
+- [ ] Land region/tactical dosis coklat1 (region 240,208,145; tactical 241,209,145) kandidat menunggu vonis Skipper — belum dikunci.
+- [ ] Push commit vonis ini menunggu perintah eksplisit Skipper.

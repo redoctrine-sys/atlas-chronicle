@@ -1596,3 +1596,19 @@ Config 24 blok + episode yaml
 region tidak membawa border oval (equirect), tidak diubah.
 Label/wash world masih data ep1 1204; produksi ep2 redraw 1258.
 Commit atas vonis ini; push menunggu perintah eksplisit Skipper.
+
+## Vonis sea world D — 2026-12-23 07:04 WIB
+
+Skipper memilih "D": sea world persis tonality land micro.
+Koreksinya 06:58 WIB: "Acuannya bykan sungai micro. Tapi land
+micro." Acuan land micro terukur (245,217,169), hasil sea D
+terukur (242,215,167), pigmen wash (248,219,170) opacity 0,75
+di layer sea wash dari land mask asli, tetap tidak kebiruan,
+menyatu satu sampai tepi frame, tanpa border oval. Inset WORLD
+di region/tactical ikut parent world sea D. Acuan:
+`~/workspace/your_files/world-sea-landmicro-d-20261223.png`.
+Land region/tactical dosis coklat1 (region 240,208,145;
+tactical 241,209,145) adalah rekomendasi terakhir dan BELUM
+divonis eksplisit Skipper — dicatat sebagai kandidat menunggu
+vonis, tidak dikunci atas namanya. Commit atas vonis D ini;
+push menunggu perintah eksplisit Skipper.

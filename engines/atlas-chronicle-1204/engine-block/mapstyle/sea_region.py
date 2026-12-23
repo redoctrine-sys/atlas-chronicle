@@ -17,14 +17,13 @@ Target visual region+tactical: pigmen (172,199,217), opacity
 rata-rata 0,75, variasi frekuensi rendah, pooling dekat pantai,
 tekstur parchment tembus, hasil kebiruan lembut B>R.
 
-WORLD BEDA (Skipper 2026-12-23 00:01, konsul Opus): laut world
-TIDAK kebiruan; berwarna + grading seperti micro map. Inti sungai
-micro terukur (212,195,163) tan-abu hangat (hampir sama sungai
-war 212,197,164), jadi pigmen world (201,185,157) supaya wash
-opacity 0,75 di atas paper (246,224,182) menghasilkan
-~(212,195,163). Inset WORLD di region = render parent world
-asli, ikut grading micro ini (bukan dipaksa biru). War/micro
-acuan dan ep1 tidak berubah.
+WORLD BEDA: laut world TIDAK kebiruan. Tonality TERKUNCI
+Skipper 2026-12-23 07:04 memilih kandidat D: persis LAND micro
+(bukan sungai micro — koreksi Skipper 06:58), acuan land micro
+terukur (245,217,169), hasil sea terukur (242,215,167), pigmen
+wash (248,219,170) opacity 0,75 di atas paper target perkamen
+world (234,210,166). Inset WORLD di region/tactical = render
+parent world asli, ikut sea D ini. War/micro acuan, ep1 tetap.
 """
 SEA_WASH_EP2 = dict(
     model='sea-wash-masking-selection-land-mask-base',
@@ -39,13 +38,14 @@ WARNA_SEA_KEBIRUAN = SEA_WASH_EP2['pigmen']
 WARNA_SEA_REGION = WARNA_SEA_KEBIRUAN
 WARNA_SEA_TACTICAL = WARNA_SEA_KEBIRUAN
 LEVEL_SEA_KEBIRUAN = ['region', 'tactical']  # world BUKAN kebiruan (00:01)
-# World: grading micro terukur, bukan biru (Skipper 2026-12-23 00:01)
+# World: tonality LAND micro kandidat D (Skipper 2026-12-23 07:04)
 SEA_WORLD_MICRO = dict(
-    model='sea-world-grading-micro-tidak-kebiruan',
-    pigmen=(201, 185, 157), paper=(246, 224, 182),
+    model='sea-world-tonality-land-micro-d-tidak-kebiruan',
+    pigmen=(248, 219, 170), paper=(234, 210, 166),
     opacity=0.75, variasi=0.10, variasi_px=90.0,
     pooling=0.10, pooling_px=36.0, floor=0.55, ceil=0.92,
-    target_hasil=(212, 195, 163))  # inti sungai micro terukur
+    target_hasil=(242, 215, 167),  # kandidat D terukur
+    acuan_land_micro=(245, 217, 169))
 LEVEL_SEA_WORLD_MICRO = ['world']
 INSET_IKUT_KEBIRUAN = True  # inset region/tactical; inset world ikut world
 # World TANPA border oval (Skipper 2026-12-23 06:02): garis tepi oval
