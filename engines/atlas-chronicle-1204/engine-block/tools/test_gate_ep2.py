@@ -99,9 +99,15 @@ def config_blok(n, style_extra=None):
                           on=True, model='alegreya-sama-subtitle-size-disesuaikan',
                           font_family='Alegreya'),
                       regrading_war_micro_terkunci=dict(
-                          on=True, model='regrading-acuan-war-micro-tan-sepia',
+                          on=True, model='grading-base-dosis1-land-region-tactical-land-micro-20261223',
                           acuan=['war', 'micro'],
-                          level_digrade=['world', 'region', 'tactical']),
+                          level_digrade=['world', 'region', 'tactical'],
+                          parameter=dict(range_coklat={
+                              'sea_world': dict(target=[242, 215, 167]),
+                              'land_region': dict(target=[241, 220, 163]),
+                              'land_tactical': dict(target=[241, 221, 162]),
+                              'land_war': dict(target=[242, 215, 167]),
+                              'land_micro': dict(target=[245, 218, 170])})),
                       sea_region_terkunci=dict(
                           on=True, model='sea-wash-masking-selection-land-mask-base',
                           warna_sea_region=[172, 199, 217], opacity_wash=0.75,
@@ -482,12 +488,17 @@ def main():
         [shot_pembuka(map_grade_style='abu-beige-pucat-lama')], [pembuka()])
     cek('deklarasi map_grade_style lama = ERROR regrading_war_micro',
         rc == 2 and 'regrading_war_micro' in gates(t), 'rc=%s %s' % (rc, gates(t)))
+    rc, t, out = run_preflight(
+        [shot_pembuka(coklat_rgb=dict(land_region=[242, 208, 145]))],
+        [pembuka()])
+    cek('deklarasi coklat_rgb coklat1 di luar range = ERROR regrading',
+        rc == 2 and 'regrading_war_micro' in gates(t), 'rc=%s %s' % (rc, gates(t)))
     from mapstyle.regrading_war_micro import (MODEL as _rgm, ACUAN as _rga,
         LEVEL_DIGRADE as _rgl, grade_map_image as _gmi)
     from PIL import Image as _Im
     _px = _Im.new('RGB', (4, 4), (228, 217, 189))
     cek('renderer regrading acuan war/micro tidak digrade ulang',
-        _rgm == 'regrading-acuan-war-micro-tan-sepia'
+        _rgm == 'grading-base-dosis1-land-region-tactical-land-micro-20261223'
         and _rga == ['war', 'micro']
         and _rgl == ['world', 'region', 'tactical']
         and _gmi(_px, 'war').getpixel((0, 0)) == (228, 217, 189)

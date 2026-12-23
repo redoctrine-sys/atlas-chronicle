@@ -1612,3 +1612,33 @@ tactical 241,209,145) adalah rekomendasi terakhir dan BELUM
 divonis eksplisit Skipper — dicatat sebagai kandidat menunggu
 vonis, tidak dikunci atas namanya. Commit atas vonis D ini;
 push menunggu perintah eksplisit Skipper.
+
+## Vonis land region/tactical dosis +1 — 2026-12-23 07:10 WIB
+
+Skipper memilih "Dosis + 1" untuk land region/tactical. Alasan
+terukur: paling dekat ke land micro (245,217,169) — region land
+(243,218,170) dE 1,2; tactical land (242,219,171) dE 2,1.
+Parameter terkunci di layer base: gain region (1,190,0,980,0,820),
+tactical (1,190,0,975,0,800), saturasi 1,18, kontras 1,05,
+soft-knee 0,97. Coklat1/2/3 (dE 9,0-15,5, terlalu gelap-kuning)
+dan kandidat land micro TIDAK dipilih. Sea region/tactical tetap
+kebiruan lembut, wash H3 utuh, sea world D utuh. Model:
+grading-base-dosis1-land-region-tactical-land-micro-20261223.
+Acuan: contact-sheet-lima-level-final-dosis1-20261223.png.
+Commit atas vonis ini; push menunggu perintah eksplisit Skipper.
+
+### Range coklat RGB terkunci — 2026-12-23 07:10 WIB
+
+Skipper: "Lalu simpan range coklat rgb code untuk world sea,
+lalu land tactical, region, war, dan micro sebagai aturan".
+Diukur dari frame final (median perkamen terang sat<0,45 B<=R
+crop body; sea world seleksi coklat tan). Gate menolak deklarasi
+coklat_rgb di luar median target +-(8,8,10).
+
+| Bagian | Target median | p25–p75 | R−G | G−B | Lum | Median diizinkan |
+|---|---|---|---|---|---|---|
+| Sea world | 242,215,167 | 237,211,163 – 246,218,170 | 27 | 48 | 218 | target ±(8,8,10) |
+| Land region | 241,220,163 | 230,210,154 – 250,227,169 | 23 | 59 | 219 | target ±(8,8,10) |
+| Land tactical | 241,221,162 | 231,212,156 – 250,227,168 | 22 | 59 | 220 | target ±(8,8,10) |
+| Land war | 242,215,167 | 233,203,154 – 247,223,176 | 26 | 48 | 218 | target ±(8,8,10) |
+| Land micro | 245,218,170 | 239,210,162 – 250,224,176 | 27 | 48 | 221 | target ±(8,8,10) |

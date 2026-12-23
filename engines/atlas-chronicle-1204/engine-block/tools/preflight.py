@@ -44,7 +44,7 @@ Gate:
   label_sea_presisi ERROR ep2+: letak font SEA PRESISI (Skipper 2026-12-22 22:12; river DIBATALKAN 22:24 "Revert untuk river. Untuk sea simpan" -- label sungai kembali anchor tengah busur lama); laut footprint teks+ombak wajib di air bila mask darat ada dan jauh dari pantai, anchor/sumbu data-shot digeser secukupnya, seluruh footprint di area aman border; ukuran font tidak berubah; config style.label_sea_presisi_terkunci wajib model presisi-footprint-di-air-river-anchor-tengah-busur, deklarasi river_label_style selain anchor-tengah-busur / sea_label_style selain presisi-footprint-di-air = ERROR
   judul_atas_region ERROR ep2+: judul atas region TERKUNCI (Skipper 2026-12-22 22:41, diubah 22:49 tambah tahun + 23:02 border divider acanthus referensi atas seperti semula bawah hanya garis di CENTER atas, diubah 23:29-23:30 scale lebih kecil 10% dan diletakkan mengikuti border agar tidak bertumbukan dengan border peta); format Act {babak}. {arc}: {blok} ({tahun}), prolog/epilog Prologue: {blok} ({tahun}) / Epilogue: {blok} ({tahun}), tahun dari data tanggal jujur, skala 0,90 menyeluruh font31 tinggi92 padding81/1080p y62 di bawah tepi dalam border floral atas (~y56) center x960 tepi kanan maks x1528, border divider acanthus simetris sepia-emas di atas seperti semula + bawah hanya garis lurus tanpa border samping/panel persegi, aset sekali generate rakit code, zona judul keep-out label; config style.judul_atas_region_terkunci wajib model act-arc-blok-tahun-divider-acanthus-atas-ditinggikan-garis-bawah-center-skala90-bawah-border skala 0.9 y_1080p 62, deklarasi judul_atas tanpa tahun/teks menyimpang/model skala lama y8 = ERROR
   lima_level ERROR ep2+: lima level TERKUNCI (Skipper 2026-12-22 23:09 kunci region, tactical apply semua paket region, update world/region/tactical/war/micro); config style.lima_level_terkunci wajib model lima-level-terkunci-region-final-tactical-apply-region zoom region2000 tactical1000 war350 micro10 inset parent region=world tactical=region war=tactical micro=war; micro20 denah bukan terkunci
-  regrading_war_micro ERROR ep2+: regrading warna map acuan war+micro TERKUNCI (Skipper 2026-12-22 23:19 "Regrading warna mapnya. Acuannya adalah war map dan micro map"); world/region/tactical digrade ke tan-sepia hangat war350/micro10 (B turun kuat, G sedang, saturasi+kontras lembut, hue wash pembeda dipertahankan dalam keluarga sepia, sungai/teal biru-dominan dilindungi sebagian, plakat furniture dilindungi, luar plat putih tetap), war/micro acuan TIDAK digrade ulang, isi inset parent ikut digrade (inset tactical di war juga); config style.regrading_war_micro_terkunci wajib model regrading-acuan-war-micro-tan-sepia acuan [war, micro] level_digrade [world, region, tactical], deklarasi map_grade_style menyimpang/model lama tanpa regrading = ERROR; hanya dimensi warna map, kunci lain tetap
+  regrading_war_micro ERROR ep2+: resep Opus 2026-12-23 grade_base per level target war+micro (Skipper 06:15 "Grading kok beda beda.. Minta opus fix"; acuan war/micro terkunci 2026-12-22 23:19); world/region/tactical digrade SEKALI di layer base sebelum sea wash/wash H3/label/furniture, war/micro acuan TIDAK digrade ulang, inset parent dari output final tergrade, sidecar .grade.json wajib; config style.regrading_war_micro_terkunci wajib model grading-base-dosis1-land-region-tactical-land-micro-20261223 acuan [war, micro] level_digrade [world, region, tactical], model lama grade_frame = ERROR; range coklat RGB terkunci (Skipper 07:10) target median sea_world 242,215,167 land_region 241,220,163 land_tactical 241,221,162 land_war 242,215,167 land_micro 245,218,170, median diizinkan +-(8,8,10), deklarasi coklat_rgb di luar range = ERROR
   sea_region ERROR ep2+: sea WASH MASKING SELECTION land mask asli base map opacity 0,75 world+region+tactical TERKUNCI (Skipper 23:50 wash bukan solid + 23:52-23:56 cara fill paksa frame jadi salah, konsul Sonnet: selection ~land di render_base sebelum garis pantai/paper_texture/label; polygon pantai kira-kira/heuristik warna/recolor frame jadi DILARANG) (Skipper 2026-12-22 23:26 "Di tactical juga. Kunci." + 23:29-23:30 "Sea kebiruan.", menggantikan 23:24 sea region = warna sungai war (212,197,164)); sea region+tactical (Mediterania/Persian Gulf/Dead Sea bila tampak) = pigmen wash (172,199,217) opacity rata-rata 0,75 hasil median ~(189,205,209) B>R (23:40 lembut+penuh; 23:43 world ikut; 23:50 wash bukan solid), label sea biru tetap terbaca, tekstur parchment tembus lewat paper_texture sesudah wash; inset parent ikut kebiruan bila sea tampak (inset world di region, inset region di tactical); label sea/garis pantai/wash pink/furniture tidak berubah; config style.sea_region_terkunci wajib model sea-wash-masking-selection-land-mask-base warna_sea_region [172,199,217] opacity_wash 0.75 level [world, region, tactical], deklarasi sea_region_style/sea_style/sea_tactical_style menyimpang/model sungai-war lama = ERROR; hanya dimensi warna sea, kunci lain tetap
   castle_micro ERROR ep2+: castle/building micro = DENAH datar tampak atas TERKUNCI bentuk (Skipper 2026-12-22 23:33 'Micro denah castle', meneruskan 20:38 building seperti denah); footprint dinding keliling+menara persegi+gerbang+blok atap/footprint bangunan+jalan+jembatan datar, BUKAN kastel piktorial 3D/menara berdiri; berlaku di zoom micro berapa pun, kunci zoom micro tetap 10 km (frame contoh denah 20 km bukan vonis zoom); config style.castle_micro_terkunci wajib model denah-datar-tampak-atas-footprint-dinding-menara-persegi-gerbang-blok-atap-jalan zoom_micro_km 10, deklarasi castle_style/building_style micro menyimpang/piktorial = ERROR
   font_legend_inset ERROR ep2+: font legend + inset SAMA Alegreya seperti subtitle, size disesuaikan (Skipper 2026-12-22 22:53); subtitle Regular 24, legend judul Bold 19 label Medium 18, tab inset Bold 15; config style.font_legend_inset_terkunci wajib model alegreya-sama-subtitle-size-disesuaikan, deklarasi legend_font/inset_font bukan Alegreya = ERROR
@@ -370,11 +370,19 @@ def run_block(assets, n, deny, over, plan):
         # regrading warna map acuan war+micro (Skipper 23:19)
         _rg = cfg.get('style', {}).get('regrading_war_micro_terkunci') or {}
         if not (_rg.get('on') is True
-                and _rg.get('model') == 'regrading-acuan-war-micro-tan-sepia'
+                and _rg.get('model') == 'grading-base-dosis1-land-region-tactical-land-micro-20261223'
                 and _rg.get('acuan') == ['war', 'micro']
-                and _rg.get('level_digrade') == ['world', 'region', 'tactical']):
+                and _rg.get('level_digrade') == ['world', 'region', 'tactical']
+                and {k: (v or {}).get('target') for k, v in
+                     ((_rg.get('parameter') or {}).get('range_coklat')
+                      or {}).items()} == {
+                        'sea_world': [242, 215, 167],
+                        'land_region': [241, 220, 163],
+                        'land_tactical': [241, 221, 162],
+                        'land_war': [242, 215, 167],
+                        'land_micro': [245, 218, 170]}):
             add('blok%02d' % n, 'regrading_war_micro', 'error',
-                'style.regrading_war_micro_terkunci %r: wajib regrading-acuan-war-micro-tan-sepia acuan [war, micro] level_digrade [world, region, tactical] (TERKUNCI Skipper 2026-12-22 23:19 regrading warna map acuan war map dan micro map; war/micro tidak digrade ulang, model lama tanpa regrading ditolak)' % (_rg,))
+                'style.regrading_war_micro_terkunci %r: wajib grading-base-dosis1-land-region-tactical-land-micro-20261223 acuan [war, micro] level_digrade [world, region, tactical] (TERKUNCI Skipper 2026-12-22 23:19 regrading warna map acuan war map dan micro map; war/micro tidak digrade ulang, model lama tanpa regrading ditolak)' % (_rg,))
         # sea kebiruan region+tactical (Skipper 23:26 + 23:29-23:30,
         # menggantikan sea = warna sungai war 23:24)
         _sr = cfg.get('style', {}).get('sea_region_terkunci') or {}
@@ -522,9 +530,23 @@ def run_block(assets, n, deny, over, plan):
                 add(k, 'world_parchment', 'error',
                     'world_style %r: wajib B-parchment-olive-tanpa-legend (TERKUNCI Skipper 2026-12-22 21:33/21:34)' % (_dek_wp,))
             _dek_rg = s.get('map_grade_style') or (r_ or {}).get('map_grade_style')
-            if _dek_rg and _dek_rg != 'regrading-acuan-war-micro-tan-sepia':
+            if _dek_rg and _dek_rg != 'grading-base-dosis1-land-region-tactical-land-micro-20261223':
                 add(k, 'regrading_war_micro', 'error',
-                    'map_grade_style %r: wajib regrading-acuan-war-micro-tan-sepia (TERKUNCI Skipper 2026-12-22 23:19 acuan war+micro; warna map lama tanpa regrading ditolak)' % (_dek_rg,))
+                    'map_grade_style %r: wajib grading-base-dosis1-land-region-tactical-land-micro-20261223 (resep Opus 2026-12-23 grade base per level; TERKUNCI Skipper 2026-12-22 23:19 acuan war+micro; warna map lama tanpa regrading ditolak)' % (_dek_rg,))
+            _dek_cok = s.get('coklat_rgb') or (r_ or {}).get('coklat_rgb')
+            if _dek_cok:
+                _range_cok = {'sea_world': [242, 215, 167],
+                              'land_region': [241, 220, 163],
+                              'land_tactical': [241, 221, 162],
+                              'land_war': [242, 215, 167],
+                              'land_micro': [245, 218, 170]}
+                for _bagian, _rgb in _dek_cok.items():
+                    _t = _range_cok.get(_bagian)
+                    if not _t or not _rgb or len(_rgb) != 3 or not all(
+                            _t[i] - (8, 8, 10)[i] <= _rgb[i]
+                            <= _t[i] + (8, 8, 10)[i] for i in range(3)):
+                        add(k, 'regrading_war_micro', 'error',
+                            'coklat_rgb %s %r di luar range coklat terkunci target %r +-(8,8,10) (Skipper 2026-12-23 07:10 simpan range coklat RGB sebagai aturan)' % (_bagian, _rgb, _t))
             for _fld_sr in ('sea_region_style', 'sea_style',
                             'sea_tactical_style'):
                 _dek_sr = s.get(_fld_sr) or (r_ or {}).get(_fld_sr)

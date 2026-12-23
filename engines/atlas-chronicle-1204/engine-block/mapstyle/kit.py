@@ -94,8 +94,10 @@ def feel_cfg(cfg):
 # label, dan furniture. Konsul Sonnet 23:56 mengonfirmasi urutan ini.
 try:
     from mapstyle.sea_region import SEA_WASH_EP2, sea_wash_cfg, sea_wash_layer
+    from mapstyle.regrading_war_micro import grade_base_array, TARGET_PERKAMEN
 except ImportError:  # kit dimuat top-level (info.py: from kit import *)
     from sea_region import SEA_WASH_EP2, sea_wash_cfg, sea_wash_layer
+    from regrading_war_micro import grade_base_array, TARGET_PERKAMEN
 
 def gradasi_cfg(cfg):
     """style.border_gradasi episode -> dict gradasi atau None (ep1/lama).
@@ -110,7 +112,7 @@ def gradasi_cfg(cfg):
     return None
 
 def render_base(view, seeds, washes=None, gain=0.30, sigma=1.4, palette='sage', dL=0.0, cs=1.0, carve=None,
-                tint=1.0, flat=None, contour=None, contour_alpha=0.3, coast_alpha=0.75, wash_k=1.0, sea=None, gradasi=None, feel=None, sea_wash=None, diag=None):
+                tint=1.0, flat=None, contour=None, contour_alpha=0.3, coast_alpha=0.75, wash_k=1.0, sea=None, gradasi=None, feel=None, sea_wash=None, diag=None, grade_base_level=None):
     """ONE pipeline for region/tactical/war. Per-level: gain (relief) and palette (sage region / beige taktis+war).
     washes = information layer. Returns (img, land, relief_metric, fac)."""
     land = view.land_mask(seeds, carve)
@@ -132,6 +134,9 @@ def render_base(view, seeds, washes=None, gain=0.30, sigma=1.4, palette='sage', 
     rel = measure_relief(fac, land)
     mott = 1 + (feel['mott'] if feel else 0.10) * noise(35 * S / 2, 11)   # feel L2: kertas bersih
     col = base.copy()
+    if grade_base_level:  # GRADE_BASE resep Opus: paper+terrain saja,
+        # sebelum sea wash/wash H3/label/furniture; war/micro acuan
+        col = grade_base_array(col, grade_base_level)
     _ws = sorted(washes or [], key=lambda w: w['dens'])
     _ext = None
     if gradasi and _ws:   # GAP B: celah antarpoligon dibagi ke wilayah terdekat (Voronoi)
@@ -176,6 +181,8 @@ def render_base(view, seeds, washes=None, gain=0.30, sigma=1.4, palette='sage', 
     # lalu garis pantai + paper_texture di bawah menimpa sea+land
     # bersama sehingga tekstur tembus tanpa trik luminansi.
     if sea_wash:
+        if grade_base_level in TARGET_PERKAMEN:
+            sea_wash = dict(sea_wash, paper=TARGET_PERKAMEN[grade_base_level])
         sea_img, sea_alpha, sea_mask = sea_wash_layer(land, sea_wash, scale=S)
         if diag is not None:
             diag['sea_alpha'] = sea_alpha

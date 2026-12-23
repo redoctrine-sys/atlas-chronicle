@@ -305,7 +305,7 @@
   },
   "regrading_war_micro_terkunci": {
    "on": true,
-   "model": "regrading-acuan-war-micro-tan-sepia",
+   "model": "grading-base-dosis1-land-region-tactical-land-micro-20261223",
    "acuan": [
     "war",
     "micro"
@@ -316,19 +316,261 @@
     "tactical"
    ],
    "parameter": {
-    "gain_r": 0.985,
-    "gain_g": 0.94,
-    "gain_b": 0.855,
-    "gain_b_biru": 0.93,
-    "biru_skala": 0.18,
-    "sat_boost": 0.18,
-    "kontras": 1.06,
-    "kontras_pivot": 0.65
+    "titik_grade": "layer base sebelum sea wash/wash H3/label/furniture",
+    "gain_world": [
+     1.14,
+     1.08,
+     1.1
+    ],
+    "sat_world": 1.0,
+    "kontras_world": 1.0,
+    "knee_world": 0.94,
+    "gain_region": [
+     1.19,
+     0.98,
+     0.82
+    ],
+    "gain_tactical": [
+     1.19,
+     0.975,
+     0.8
+    ],
+    "sat_region_tactical": 1.18,
+    "kontras_region_tactical": 1.05,
+    "knee_region_tactical": 0.97,
+    "dosis_land_region_tactical": "+1 terkunci Skipper 2026-12-23 07:10",
+    "acuan_land_micro": [
+     245,
+     217,
+     169
+    ],
+    "land_region_terukur": [
+     243,
+     218,
+     170
+    ],
+    "land_tactical_terukur": [
+     242,
+     219,
+     171
+    ],
+    "range_coklat": {
+     "sea_world": {
+      "target": [
+       242,
+       215,
+       167
+      ],
+      "p25": [
+       237,
+       211,
+       163
+      ],
+      "p75": [
+       246,
+       218,
+       170
+      ],
+      "median_min": [
+       234,
+       207,
+       157
+      ],
+      "median_max": [
+       250,
+       223,
+       177
+      ],
+      "r_g": [
+       27,
+       25,
+       28
+      ],
+      "g_b": [
+       48,
+       47,
+       49
+      ],
+      "lum": [
+       218,
+       213,
+       221
+      ]
+     },
+     "land_region": {
+      "target": [
+       241,
+       220,
+       163
+      ],
+      "p25": [
+       230,
+       210,
+       154
+      ],
+      "p75": [
+       250,
+       227,
+       169
+      ],
+      "median_min": [
+       233,
+       212,
+       153
+      ],
+      "median_max": [
+       249,
+       228,
+       173
+      ],
+      "r_g": [
+       23,
+       17,
+       27
+      ],
+      "g_b": [
+       59,
+       54,
+       62
+      ],
+      "lum": [
+       219,
+       210,
+       227
+      ]
+     },
+     "land_tactical": {
+      "target": [
+       241,
+       221,
+       162
+      ],
+      "p25": [
+       231,
+       212,
+       156
+      ],
+      "p75": [
+       250,
+       227,
+       168
+      ],
+      "median_min": [
+       233,
+       213,
+       152
+      ],
+      "median_max": [
+       249,
+       229,
+       172
+      ],
+      "r_g": [
+       22,
+       14,
+       27
+      ],
+      "g_b": [
+       59,
+       55,
+       63
+      ],
+      "lum": [
+       220,
+       212,
+       227
+      ]
+     },
+     "land_war": {
+      "target": [
+       242,
+       215,
+       167
+      ],
+      "p25": [
+       233,
+       203,
+       154
+      ],
+      "p75": [
+       247,
+       223,
+       176
+      ],
+      "median_min": [
+       234,
+       207,
+       157
+      ],
+      "median_max": [
+       250,
+       223,
+       177
+      ],
+      "r_g": [
+       26,
+       23,
+       30
+      ],
+      "g_b": [
+       48,
+       46,
+       51
+      ],
+      "lum": [
+       218,
+       206,
+       225
+      ]
+     },
+     "land_micro": {
+      "target": [
+       245,
+       218,
+       170
+      ],
+      "p25": [
+       239,
+       210,
+       162
+      ],
+      "p75": [
+       250,
+       224,
+       176
+      ],
+      "median_min": [
+       237,
+       210,
+       160
+      ],
+      "median_max": [
+       253,
+       226,
+       180
+      ],
+      "r_g": [
+       27,
+       24,
+       30
+      ],
+      "g_b": [
+       48,
+       46,
+       50
+      ],
+      "lum": [
+       221,
+       213,
+       226
+      ]
+     }
+    }
    },
-   "coloring": "world/region/tactical digrade ke tan-sepia hangat acuan war350+micro10: B turun kuat G sedang saturasi+kontras lembut, hue wash pembeda dipertahankan dalam keluarga sepia (teal Abbasid hijau-dominan, pink Zengid merah-dominan, olive world terbedakan), sungai/teal biru-dominan dilindungi sebagian, tinta/titik merah terbaca, plakat subtitle/legend/border+tab inset dilindungi, luar plat putih tetap; war/micro acuan TIDAK digrade ulang; isi inset parent ikut digrade (inset world di region, region di tactical, tactical di war; inset war di micro sudah acuan)",
-   "renderer": "mapstyle/regrading_war_micro.py grade_map_image()/grade_frame()",
-   "acuan_visual": "~/workspace/your_files/contact-sheet-lima-level-regrading-20261222.png",
-   "vonis": "Skipper 2026-12-22 23:19 WIB 'Regrading warna mapnya. Acuannya adalah war map dan micro map' membalas contact sheet lima level terkunci; hanya dimensi warna map berubah, kunci lain tetap"
+   "coloring": "grade_base SEKALI di layer base sebelum sea wash/wash politik H3/sungai/label/shield/titik merah/inset/furniture; land region/tactical DOSIS +1 terkunci (paling dekat land micro 245,217,169: region 243,218,170 dE1,2 tactical 242,219,171 dE2,1); coklat1/2/3 + kandidat land micro tidak dipilih; sea region/tactical tetap kebiruan lembut, wash H3 utuh, sea world D utuh; war/micro acuan tanpa grade; inset parent output final tergrade; sidecar .grade.json wajib",
+   "renderer": "mapstyle/regrading_war_micro.py grade_base()/grade_base_array() via kit.render_base(grade_base_level=) + builder world grade_base()",
+   "acuan_visual": "~/workspace/your_files/contact-sheet-lima-level-final-dosis1-20261223.png",
+   "vonis": "Skipper 2026-12-22 23:19 acuan war+micro + 2026-12-23 06:15 opus fix + 06:28 grading masih kurang + 07:10 WIB 'Dosis + 1' land region/tactical terkunci"
   },
   "sea_region_terkunci": {
    "on": true,
