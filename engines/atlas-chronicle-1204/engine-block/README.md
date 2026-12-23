@@ -1,6 +1,6 @@
 # engine-block — config-driven block renderer (Atlas Chronicle 1204)
 
-Renderer blok config-driven episode 1204 (riwayat refactor di `docs/arsip/`). Logic in `block_engine.py`; everything episode/block-specific is data:
+Renderer blok config-driven episode 1204 (riwayat refactor di `arsip/docs/`). Logic in `block_engine.py`; everything episode/block-specific is data:
 * `configs/blokNN.json` — block number, snapshot year, style (polity colours, short names, vasals, cities, hash palette), rail texts, cinematography limits, fixes.
 * `../data-shot/blokNN.json` — per-shot data (cam, act/grey polities, pins, shields, routes, hatch, card, legend, still caption). Blocks 2-21 + prolog written by Muse; `blok01.json` exported from the v5 `SHOTS`.
 
@@ -22,7 +22,7 @@ Note: skill pengikatnya `atlas-chronicle-engine` di `skills/` branch `main`
 (skill duplikat `atlas-chronicle-engine-muse` sudah dihapus 2026-12-21).
 
 ## Map style (correction, Ridho 2026-12-16): follow the final v18 map style, not the old Block 1 style
-Reference: `review-image/map-regen-1204-v18-hybrid/` (+ `map-regen-1204-v17/`; `map-regen-1204-v16/` for method/attribution only), on the active branch since 2026-12-21 (copied from `claude/map-collage-events`; commits v17 `6371119`, v18-hybrid `42c79e1`).
+Reference: `review-image/map-regen-1204-v18-hybrid/` (+ `map-regen-1204-v17/`; `arsip/review-image-v16/` for method/attribution only), on the active branch since 2026-12-21 (copied from `claude/map-collage-events`; commits v17 `6371119`, v18-hybrid `42c79e1`).
 * **tactical + war**: terrain symbols (trees, hills, mountains, ...) drawn by reusing the SAME symbol modules as v18 (`scripts/sym16.py`, `symbols.py`, `kit.py`, placement from DEM elevation/slope; v18-hybrid = raster base + SVG vector layer for war). No separate/new placement code in the engine.
 * **region**: follow v18 as-is (v17 removed all terrain symbols in region; softer border, wash 0.20/0.55). Decided (Ridho 2026-12-16): region has NO terrain symbols (as v17/v18).
 * **world**: locked v4 asset, no DEM, no symbols.

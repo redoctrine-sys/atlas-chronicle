@@ -20,7 +20,7 @@
    "kind": "polity",
    "not_after": 1197,
    "status": "terverifikasi",
-   "note": "Jayachandra kalah di Chandawar 1194, sisa sampai 1197 (Wikipedia Gahadavala); sumber: Muse 2026-12-18 (docs/PARALEL-MUSE-20261218.md)"
+   "note": "Jayachandra kalah di Chandawar 1194, sisa sampai 1197 (Wikipedia Gahadavala); sumber: Muse 2026-12-18 (arsip/docs/PARALEL-MUSE-20261218.md)"
   },
   {
    "match": "Byzantine Empire",
@@ -34,28 +34,28 @@
    "kind": "polity",
    "not_before": 1204.35,
    "status": "terverifikasi",
-   "note": "Baldwin dipilih 9 Mei 1204, dimahkotai 16 Mei 1204; engine hanya tahun (label muncul 1204 penuh) -> bulan Jan-Apr 1204 perlu pemotongan per-shot; sumber: Muse 2026-12-18 (docs/PARALEL-MUSE-20261218.md)"
+   "note": "Baldwin dipilih 9 Mei 1204, dimahkotai 16 Mei 1204; engine hanya tahun (label muncul 1204 penuh) -> bulan Jan-Apr 1204 perlu pemotongan per-shot; sumber: Muse 2026-12-18 (arsip/docs/PARALEL-MUSE-20261218.md)"
   },
   {
    "match": "Nicaean Empire",
    "kind": "polity",
    "not_before": 1205.25,
    "status": "terverifikasi",
-   "note": "Theodore Laskaris kaisar musim semi 1205; sumber: Muse 2026-12-18 (docs/PARALEL-MUSE-20261218.md)"
+   "note": "Theodore Laskaris kaisar musim semi 1205; sumber: Muse 2026-12-18 (arsip/docs/PARALEL-MUSE-20261218.md)"
   },
   {
    "match": "Mongol Empire",
    "kind": "polity",
    "not_before": 1206,
    "status": "terverifikasi",
-   "note": "Temujin Genghis Khan kurultai 1206 (worldhistory.org); sumber: Muse 2026-12-18 (docs/PARALEL-MUSE-20261218.md)"
+   "note": "Temujin Genghis Khan kurultai 1206 (worldhistory.org); sumber: Muse 2026-12-18 (arsip/docs/PARALEL-MUSE-20261218.md)"
   },
   {
    "match": "Mamluk Dynasty",
    "kind": "polity",
    "not_before": 1206.3,
    "status": "terverifikasi",
-   "note": "Mamluk Delhi 1206-1290 (Britannica); sumber: Muse 2026-12-18 (docs/PARALEL-MUSE-20261218.md); label_box jalur sisa-wash 2026-12-19: label Mamluk hanya di India utara (Delhi), bukan Ghazni (B18-02/03)",
+   "note": "Mamluk Delhi 1206-1290 (Britannica); sumber: Muse 2026-12-18 (arsip/docs/PARALEL-MUSE-20261218.md); label_box jalur sisa-wash 2026-12-19: label Mamluk hanya di India utara (Delhi), bukan Ghazni (B18-02/03)",
    "label_box": [
     72,
     20,
@@ -68,7 +68,7 @@
    "kind": "polity",
    "not_after": 1171,
    "status": "terverifikasi",
-   "note": "Dinasti Kashmir berakhir c.1171; sumber: Muse 2026-12-18 (docs/PARALEL-MUSE-20261218.md)"
+   "note": "Dinasti Kashmir berakhir c.1171; sumber: Muse 2026-12-18 (arsip/docs/PARALEL-MUSE-20261218.md)"
   },
   {
    "match": "Zengid Dynasty",

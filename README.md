@@ -6,6 +6,27 @@ pendukung (footage-finder, diturunkan dari inti 2026-12-21). Keputusan Skipper
 2026-12-20: repo lama `redoctrine-video-skills` di-rename menjadi
 `atlas-chronicle`; skill umum non-Atlas dipindah ke custom-skills Muse.
 
+## Mulai dari sini — mana yang hidup, arsip, di luar repo
+
+Pemisahan vonis Skipper 2026-12-23 (rencana Opus): permukaan aktif hanya
+yang dipakai produksi episode berjalan; arsip satu rumah; bahan episode 1
+keluar repo. Pengguna berikutnya: baca tabel ini dulu.
+
+| Keadaan | Isi |
+|---|---|
+| **HIDUP** | `skills/` (10 inti + footage-finder), `tools/`, `engines/atlas-chronicle-1258/` (episode berjalan Baghdad), engine bersama di `engines/atlas-chronicle-1204/engine-block/` (nama 1204 warisan, dipakai ep2 — lihat `engines/atlas-chronicle-1204/ENGINE-HIDUP-BUKAN-EP1.md`), `engines/thumbnail-engine/`, `engines/ship-v4-terkunci/`, `peta/` basis, `review-image/` acuan terkunci v17/v18/ep2, `docs/` dokumen aktif |
+| **ARSIP** | `arsip/` satu rumah: `arsip/docs/` (dokumen lama + PARALEL-MUSE), `arsip/review-image-v16/`, `arsip/collage-20261223/`, `arsip/kode-1204/` (kode legacy ep1). Hanya untuk dibaca; config/gate aktif tidak boleh merujuk ke sini |
+| **DI LUAR REPO** | Bahan episode 1 (still, config blok02–21, naskah, data-medan-war, ikon, frame acuan Windows) di cadangan `~/workspace/cadangan/cadangan-ep1-1204-20261223/` dengan `MANIFEST.sha256`, dipindah dari `main` `ffe5280` |
+
+Blok 1 ep1 yang tetap di repo (`configs/blok01.json`, `shot_plan.json`,
+`data-shot/`, manifest pack, `engine-block/acuan-regresi/ref-block01/`)
+adalah **fixture regresi engine saja**, bukan bahan episode 2. Render
+episode 2 selalu `--assets <root ep2>`; root aset default folder 1204
+tidak boleh dipakai untuk ep2. Urutan baca: README ini →
+`skills/atlas-chronicle-engine/SKILL.md` →
+`docs/KEPUTUSAN-DAN-PERTIMBANGAN.md` →
+`engines/atlas-chronicle-1258/episode-1258.yaml`.
+
 **Mulai dari sini:**
 1. `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md` — keputusan, alasan, vonis Skipper,
    cara merender ulang identik, dan celah serah terima.
@@ -56,7 +77,7 @@ detail render/QC di skill atlas-chronicle-engine.
 | [footage-finder](skills/footage-finder/) | Penjaga lisensi + cek masa gambar asli/footage. Footage tidak wajib di format Atlas dan pencarian footage jarang (episode 1 hampir semua still generatif), jadi bukan inti; naik lagi jadi inti bila episode memakai footage/still asli sebagai bahan utama. Tetap di repo, rumah kanonik sama, symlink custom-skills sama. |
 
 `map-collage-events` diarsipkan 2026-12-21 ke
-[docs/arsip/map-collage-events/](docs/arsip/map-collage-events/) sesudah
+[arsip/docs/map-collage-events/](arsip/docs/map-collage-events/) sesudah
 aturan hidupnya diangkat ke story-and-shots; bukan skill inti aktif.
 
 Skill umum yang keluar dari repo 2026-12-21 (hidup di custom-skills Muse):

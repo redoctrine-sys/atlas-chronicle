@@ -31,10 +31,10 @@ war `review-image/map-regen-1204-v18-hybrid/` (di `main` sejak
 
 Renderer/builder/gate lama 10–17 Des 2026 (`segmen-*`, `uji-*`,
 `perakitan-akhir`, `buat-set-v*`, `scripts/`, `qc.py`, laporan lama,
-dan sejenisnya) diarsipkan 2026-12-21 ke `docs/arsip/engines-lama/`.
+dan sejenisnya) diarsipkan 2026-12-21 ke `arsip/docs/engines-lama/`.
 Jangan dipakai untuk produksi; sebagian menunjuk path lokal yang tidak
 ada di repo ini. `map-collage-events` diarsip di
-`docs/arsip/map-collage-events/`.
+`arsip/docs/map-collage-events/`.
 
 Repo ini publik: mp4 episode yang belum rilis tidak boleh di-push.
 

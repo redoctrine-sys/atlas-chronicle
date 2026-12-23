@@ -8,10 +8,10 @@ sejak 2026-12-21:
 - War: `map-regen-1204-v18-hybrid/` (`war_hybrid_still.png`)
 - World: v4 tanpa DEM (aset di `engines/atlas-chronicle-1204/peta/`)
 
-`map-regen-1204-v16/` dipertahankan untuk metode/atribusi/modul simbol;
+`arsip/review-image-v16/` dipertahankan (dipindah dari review-image 2026-12-23) untuk metode/atribusi/modul simbol;
 **bukan acuan terkunci**. Set lama v11–v15 dan set bernama
 "referensi-terkunci" yang **DITOLAK Skipper 2026-12-16** ada di
-`docs/arsip/review-image/` — jangan dipakai sebagai acuan.
+`arsip/docs/review-image/` — jangan dipakai sebagai acuan.
 
 - Region 2000 + tactical 1000 episode 2+ TERKUNCI (vonis
   Skipper 2026-12-21 22:13 WIB "Kunci"):

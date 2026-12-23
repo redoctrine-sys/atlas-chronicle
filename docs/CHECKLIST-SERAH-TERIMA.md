@@ -35,7 +35,7 @@ dokumen ini hanya soal penyerahannya antar-agent.
       redoctrine-video, render-video, video-creator, video-analyzer,
       video-prompt-craft; duplikat atlas-chronicle-engine-muse
       dihapus), map-collage-events diarsipkan ke
-      docs/arsip/map-collage-events/ (2026-12-21, aturan hidupnya
+      arsip/docs/map-collage-events/ (2026-12-21, aturan hidupnya
       diangkat ke story-and-shots), rujukan basi dibersihkan, README
       ditulis ulang (keputusan Skipper 2026-12-20).
 - [x] Temuan PYTHONHASHSEED dibereskan: uji 2026-12-21 Blok 10
@@ -83,7 +83,7 @@ dokumen ini hanya soal penyerahannya antar-agent.
       (footage-finder) di repo; 6 skill keluar
       (5 skill umum di custom-skills, sudah disinkronkan 2026-12-20,
       + duplikat atlas-chronicle-engine-muse dihapus);
-      map-collage-events di docs/arsip/map-collage-events/.
+      map-collage-events di arsip/docs/map-collage-events/.
 - [ ] Angka ekonomi/metode lengkap (Metode v2, target, ambang
       pilot) ikut atau dinyatakan tidak diserahkan.
 

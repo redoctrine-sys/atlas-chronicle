@@ -1,6 +1,6 @@
 # v18-hybrid — uji render gabungan (war map saja)
 
-Uji, bukan pengganti v17. Region dan taktis tidak diubah. v17/v16/v15 dan world v4 tidak disentuh; set lama `referensi-terkunci` DITOLAK Skipper 2026-12-16, diarsip di `docs/arsip/review-image/referensi-v12-ditolak/`.
+Uji, bukan pengganti v17. Region dan taktis tidak diubah. v17/v16/v15 dan world v4 tidak disentuh; set lama `referensi-terkunci` DITOLAK Skipper 2026-12-16, diarsip di `arsip/docs/review-image/referensi-v12-ditolak/`.
 
 ## Pipeline
 1. `scripts/build_war18.py` (Python, builder v17 yang sama, seed sama): menulis **dasar raster** `war_hyb_base_map.png` (2240×1244: kertas, relief DEM, sungai, hachure, kastil, banner, legenda, bingkai) dan `war_hyb_vec.json` (posisi/warna semua objek vektor). Pohon, bukit, gunung, label, border Normandia, panah, pleton, X, bendera HQ **tidak** ada di PNG dasar.

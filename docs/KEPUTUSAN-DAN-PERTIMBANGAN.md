@@ -290,7 +290,7 @@ Klasifikasikan setiap temuan sebelum memutuskan; kelas menentukan tindakan.
   `review-image/map-regen-1204-v18-hybrid/`, world v4 tanpa DEM (di branch
   aktif sejak 2026-12-21, disalin dari `claude/map-collage-events`). Set lama
   bernama "referensi-terkunci" kini diarsip di
-  `docs/arsip/review-image/referensi-v12-ditolak/`
+  `arsip/docs/review-image/referensi-v12-ditolak/`
   (region Blok 1 v3 / Seine / Gaillard) **bukan** yang terkunci — Skipper
   menolaknya 2026-12-16 ("Bukan ini").
 - Pertimbangan: folder bernama terkunci bukan bukti kunci. Agent wajib

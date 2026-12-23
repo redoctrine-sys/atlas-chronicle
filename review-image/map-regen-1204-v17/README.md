@@ -1,7 +1,7 @@
 # Set review peta 1204 — v17 (revisi atas v16)
 
-Isi sama dengan v16 (lihat `../map-regen-1204-v16/README.md` untuk metode, batas data, atribusi dan cara menjalankan ulang).
-v16, v15, Set lama `referensi-terkunci` DITOLAK Skipper 2026-12-16, diarsip di `docs/arsip/review-image/referensi-v12-ditolak/`; peta dunia v4 tidak disentuh.
+Isi sama dengan v16 (lihat `../../arsip/review-image-v16/README.md` untuk metode, batas data, atribusi dan cara menjalankan ulang).
+v16, v15, Set lama `referensi-terkunci` DITOLAK Skipper 2026-12-16, diarsip di `arsip/docs/review-image/referensi-v12-ditolak/`; peta dunia v4 tidak disentuh.
 
 ## Perubahan v17
 - Region: semua simbol medan (pohon, bukit, gunung) dihapus. Border setengah lebar v16; opacity 0,7 (aktif) dan 0,35 (non-aktif). Wash tetap 0,20/0,55.

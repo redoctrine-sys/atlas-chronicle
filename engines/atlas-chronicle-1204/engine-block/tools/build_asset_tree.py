@@ -27,8 +27,8 @@ os.makedirs(dest, exist_ok=True); missing = []
 def cp(rel):
     s = os.path.join(ROOT, rel); d = os.path.join(dest, rel)
     if not os.path.exists(s) and rel == 'segmen-01/final-v36/builder-beku':
-        # builder-beku diarsip 2026-12-21; sumber hidupnya di docs/arsip, tujuan aset tetap path lama yang dicari engine
-        s = os.path.normpath(os.path.join(EP1_ROOT, '..', '..', 'docs', 'arsip', 'engines-lama', rel))
+        # builder-beku diarsip 2026-12-21; sumber hidupnya di arsip/docs, tujuan aset tetap path lama yang dicari engine
+        s = os.path.normpath(os.path.join(EP1_ROOT, '..', '..', 'arsip', 'docs', 'engines-lama', rel))
     if not os.path.exists(s) and rel in SHARED and os.path.exists(os.path.join(EP1_ROOT, rel)):
         s = os.path.join(EP1_ROOT, rel); print('shared dari ep1:', rel)
     if not os.path.exists(s): missing.append('repo: ' + rel); return
