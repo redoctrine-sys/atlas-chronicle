@@ -36,6 +36,7 @@ skrip sampel. Kunci Skipper yang dijaga di sini:
 Semua koordinat di modul ini px kanvas pemanggil; konversi
 lon/lat -> px urusan block_engine (view proj).
 """
+import colorsys
 import math
 import random
 
@@ -47,6 +48,35 @@ SKALA_LOGO_MICRO = 0.85   # logo tidak ikut 0,70 penuh: terbaca
 CREAM = (246, 239, 222)
 INK = (62, 44, 28)
 EMAS = (212, 175, 55)
+# Warna titik pasukan kanonik war/micro. Biru lama (72,102,140)
+# masih terbaca titik hitam/abu di ukuran war pada layar kecil
+# (Skipper 2026-12-24 07:07 "Di map war. Kok masih ada titik titik
+# pasukan berwarna hitam?"): saturasi intinya sesudah wash di atas
+# parchment hanya ~28, kalah dari merah Mongol ~110. Biru baru
+# (45,105,185) saturasi inti ~79, tetap biru wash, bukan neon.
+MERAH_MONGOL = (168, 52, 42)
+BIRU_ABBASID = (45, 105, 185)
+
+
+def warna_titik_terbaca(color):
+    """Jaga titik pasukan tidak pernah hitam/nyaris hitam.
+
+    Hue pihak dipertahankan; saturasi diangkat ke >=0,55 dan value
+    ke >=175 supaya titik kecil (war r~2,8 px) tetap terbaca warna
+    pihaknya sesudah wash, blur, kompresi, dan downscale layar.
+    Warna akromatik gelap (hitam/abu nyaris hitam) DITOLAK: tidak
+    ada hue pihak yang bisa diselamatkan, mengarang warna = salah.
+    """
+    r, g, b = (max(0, min(255, int(v))) for v in tuple(color)[:3])
+    if max(r, g, b) - min(r, g, b) < 40 and (r + g + b) / 3 < 110:
+        raise ValueError(
+            "warna titik pasukan nyaris hitam %r ditolak: titik "
+            "war/micro wajib terbaca warna pihaknya, bukan hitam "
+            "(Skipper 2026-12-24 07:07)" % ((r, g, b),))
+    h, sv, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
+    sv = max(sv, 0.55)
+    v = max(v, 175 / 255)
+    return tuple(round(c * 255) for c in colorsys.hsv_to_rgb(h, sv, v))
 
 # arah relatif wajib terhadap site (lon, lat): +1 timur/utara, -1 barat/selatan
 ARAH_PASUKAN = {
@@ -84,7 +114,7 @@ def wash_dot(layer, x, y, r, color, rng):
     gr = r * rng.uniform(0.45, 0.7)
     d.ellipse([(gx - gr) * SS, (gy - gr * 0.8) * SS,
                (gx + gr) * SS, (gy + gr * 0.8) * SS],
-              fill=shade(color, 0.85) + (28,))
+              fill=shade(color, 0.92) + (24,))
     fx = x + rng.uniform(-r * 0.5, r * 0.5)
     fy = y + rng.uniform(-r * 0.5, r * 0.1)
     fr = r * rng.uniform(0.18, 0.32)
@@ -92,9 +122,11 @@ def wash_dot(layer, x, y, r, color, rng):
                (fx + fr) * SS, (fy + fr) * SS],
               fill=shade(color, 1.12, 10) + (18,))
     start = rng.uniform(0, 360)
+    # pooling tepi 0,88/55 (dulu 0,72/75): cincin gelap pada titik
+    # kecil war terbaca hitam (Skipper 2026-12-24 07:07)
     d.arc([(x - r) * SS, (y - r) * SS, (x + r) * SS, (y + r) * SS],
           start=start, end=start + rng.uniform(200, 320),
-          fill=shade(color, 0.72) + (75,), width=max(1, int(0.6 * SS)))
+          fill=shade(color, 0.88) + (55,), width=max(1, int(0.6 * SS)))
     layer.alpha_composite(ov)
 
 
@@ -117,7 +149,7 @@ def badge(d, x0, y0, bw, color, unit=None, leader=False, skala=1.0):
     if leader:
         pts = [(bx - 13, by - 15), (bx + 13, by - 15), (bx + 13, by + 4),
                (bx, by + 17), (bx - 13, by + 4)]
-        d.polygon(pts, fill=tuple(color) + (255,),
+        d.polygon(pts, fill=warna_titik_terbaca(color) + (255,),
                   outline=CREAM + (255,), width=2)
         d.ellipse([bx - 4, by - 7, bx + 4, by + 1], fill=EMAS + (255,))
         d.line([bx, by + 1, bx, by + 9], fill=EMAS + (255,), width=3)
@@ -144,6 +176,7 @@ def wash_dot_block(img, cx, cy, color, unit=None, leader=False,
     """Blok titik wash tegak memanjang atas-bawah di (cx, cy) px.
     Grid 5x13 sama blok terkunci sampel; bw/bh diskalakan
     pemanggil mengikuti kanvas. Mengembalikan kotak blok."""
+    color = warna_titik_terbaca(color)
     cx, cy, bw, bh = int(round(cx)), int(round(cy)), int(round(bw)), int(round(bh))
     rng = random.Random(seed * 104729 + cx * 31 + cy)
     pad = 8

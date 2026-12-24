@@ -1,0 +1,646 @@
+{
+ "style": {
+  "pasukan": "banner-shield",
+  "label_hierarki": "terkunci-ep2",
+  "label_event_kota": "font-event-tahun-kecil",
+  "landscape": {
+   "on": true,
+   "glyphs": "sketch",
+   "pohon": "miniatur-olive-pudar",
+   "kerapatan_gunung": "rapat-ep2",
+   "gunung": "single-085-outline20",
+   "gunung_layer": "atas-wash",
+   "sungai_route": "utuh-km-ep2",
+   "gunung_level": "war-saja",
+   "sungai_region_redup": 0.62,
+   "pohon_level": "war-saja",
+   "sungai_micro": "cannae-lebar-pale-blue-grey-tepi-arsir-khusus-micro",
+   "base_micro": "generatif-terrain-landscape-gaya-cannae-sepia-rumput-hatch-pohon-wash-lembut",
+   "base_war": "generatif-terrain-landscape-gaya-micro-cannae-sepia-rumput-hatch-pohon-wash-lembut"
+  },
+  "perf_layers": {
+   "on": true
+  },
+  "base_feel": "aquilan-l2",
+  "kota_tambah": {
+   "level": 2
+  },
+  "tactical_dari_region": {
+   "on": true,
+   "zoom_km": 1000
+  },
+  "border_gradasi": {
+   "on": true,
+   "lebar_px": 16,
+   "fill_tengah": 0.24,
+   "peak": {
+    "act": 0.8,
+    "bg": 0.55,
+    "vas": 0.65,
+    "grey": 0.44
+   },
+   "vonis": "Wash dosis +1 (koreksi Skipper 2026-12-23 11:09 WIB \"Dibilang ga pakai hard h3. Pakai dosis +1\"): wash wilayah gradasi tepi 16 px fill tengah 0,24 peak act 0,80/bg 0,55/vas 0,65/grey 0,44 di atas land dosis +1, BUKAN wash HARD H3 pekat; wash kuat TERKUNCI Skipper 2026-12-23 20:55 Oke kunci (uji 20:15 model gradasi sama render ulang base bukan patch); ATURAN: wash region+tactical jangan menyerupai parchment, tidak sewarna/menyatu parchment base, wajib terbaca beda dari parchment; menggantikan fill 0,15/peak lama dan pembersihan border_gradasi 09:28"
+  },
+  "region_tactical_terkunci": {
+   "on": true,
+   "zoom_region_km": 2000,
+   "zoom_tactical_km": 1000,
+   "banner_hanya": [
+    "region",
+    "tactical"
+   ],
+   "inset_tactical": "pojok kanan atas",
+   "camp_event_kecil_hanya": [
+    "tactical",
+    "war"
+   ],
+   "label_negara_vassal": "anchor di poligon sendiri; hierarki negara aktif>vassal aktif>negara tetangga>vassal tetangga; maks 3 region/2 tactical",
+   "kota_region": "tersebar semua wilayah frame",
+   "kota_tactical": "penuh semua screen",
+   "transisi_region_tactical": "zoom-saja",
+   "transisi_region_tactical_dtk": 0.8,
+   "vonis_transisi_region_tactical": "Skipper 2026-12-22 13:07 WIB memilih C klip uji 1 Blok 4: zoom saja tanpa blend/pan, jangkar titik layar sama; hanya region->tactical dalam arc"
+  },
+  "war_micro_terkunci": {
+   "on": true,
+   "zoom_micro_km": 20,
+   "blok_pasukan_micro_skala": 0.7,
+   "formasi": "grid-ke-organik-saat-kontak",
+   "transisi_war_micro": "cut-bersih",
+   "inset_micro": "war pojok kanan atas",
+   "vonis": "Skipper setuju rekomendasi A Case 5 2026-12-22 12:41 WIB (grid ke organik, cut bersih); war 350 saat itu kandidat (TERKUNCI generatif 20:32), skala laut war belum terkunci; Skipper 2026-12-22 13:29 WIB micro resmi, level micro resmi masuk engine+skill; unit micro TERKUNCI Skipper 2026-12-22 13:45 (blok titik memanjang atas-bawah tegak 0, satu logo unit pojok kanan atas infanteri tanpa, leader shield emblem power posisi logo unit, tanpa banner, kiri-kanan map rotate utara menyesuaikan); pohon/gunung micro tetap terbuka; panah micro TERKUNCI gradasi A alpha Skipper 2026-12-22 13:50 'Kunci' (ekor transparan -> kepala pekat, 5 tipe, rout terbalik; gate panah_micro); Skipper 2026-12-22 16:05 WIB memilih B atas sheet peta asli zoom sungai Cannae: sungai Cannae khusus micro (zoom micro 10 km terkunci 20:32, DIGANTIKAN 20 km Skipper 2026-12-23 10:33 WIB 'Micro ganti 20 km' + 10:34 'ukuran blok pasukannya kecilkan 30%') + sungai gaya Cannae lebar pale blue-grey berlapis tepi arsir, KHUSUS micro map saja (region/tactical/war/world tidak berubah); Skipper 2026-12-22 20:25 WIB 'Oke kunci. Sekarang aturan untuk micro map adalah map generatif dengan style begitu' atas frame Baghdad bulat kecil warna wash; arah Skipper 16:36 terrain/landscape generatif seperti referensi, moving object code; 16:38 flow cek base map kita/map lain/source lain di titik kejadian pada saat kejadian sebagai acuan generatif; 16:39 gunung/kontur umumnya sama, hutan/sungai bisa bergeser, tidak harus presisi asal representatif apalagi bila event dipengaruhi terrain itu; 16:44 rumput jadi hatch, pohon seperti referensi; 20:11 area pepohonan terlalu arsir ditolak; 20:22 blok bukan massa wash: bulat-bulat kecil tetap, warnanya wash; Skipper 2026-12-22 20:28 WIB 'Coba deh' war generatif juga; 20:30 'Aku suka untuk war map ini. Cuma warna kompasnya jangan putih base colournya. Begitupun inset mapnya'; 20:32 inset map pakai yang benar = tactical map di situ; 20:32 'Oke kunci untuk war map ini' atas frame war Baghdad 350 km generatif style micro kompas/inset parchment",
+   "level_resmi": "micro",
+   "engine": "level micro dikenal engine (sungai ambang 8km, landscape/terrarium micro, dispatch war bila spec war); banner micro tidak ada (unit terkunci 13:45); base micro TERKUNCI generatif terrain/landscape gaya Cannae sepia (20:25), pohon/gunung/kontur micro tampil sebagai bagian base generatif representatif itu, bukan glyph code lepas; renderer blok titik micro + integrasi base generatif ke render produksi belum selesai",
+   "unit_micro_terkunci": {
+    "blok": "titik-kecil-tertata-kotak-memanjang-atas-bawah",
+    "orientasi": "tegak-lurus-kamera-0-derajat-tidak-miring-ikut-formasi",
+    "kerapatan": "sama-semua-jenis-unit",
+    "logo_unit": "satu-logo-OUTLINE-pojok-kanan-atas; infanteri-tanpa-logo",
+    "leader": "shield-emblem-power-SOLID-bukan-outline-di-posisi-logo-unit-menggantikan-logo-unit; satu-leader-per-pihak",
+    "banner_micro": "tidak-ada",
+    "view": "kiri-vs-kanan-selalu; map-dirotasi; utara-menyesuaikan",
+    "vonis": "Skipper 2026-12-22 13:45 WIB 'Oke nice. Lock unit' atas contact-sheet leader shield posisi logo unit; rangkaian vonis 13:30-13:44 blok bulat kecil kotak Cannae, logo jenis unit kerapatan sama, logo pojok atas bukan tengah, tegak lurus kamera, leader tanpa banner diganti shield emblem power posisi logo unit, blok memanjang atas-bawah, satu logo per blok, view kanan-kiri map rotate utara menyesuaikan; revisi Skipper 2026-12-22 13:47 logo unit outline, shield leader bukan outline (emblem solid); vonis final Skipper 2026-12-22 13:49 WIB 'Oke kunci' atas sheet logo unit outline + shield leader solid — yang dikunci logo outline ini, BUKAN tipe panah",
+    "warna_blok": "bulat-kecil-warna-wash: tiap bulat cat air tembus cahaya, nada bervariasi antar bulat, tepi lembut sedikit tidak beraturan, pooling pigmen lebih gelap di sebagian tepi, halo bleed samar; BUKAN massa wash dan BUKAN solid digital (Skipper 20:22 'Bukan. Bulat bulat kecil. Tapi warnanya wash'; terkunci 20:25)"
+   },
+   "panah_micro_terkunci": {
+    "model": "gradasi-A-alpha: ekor transparan -> kepala pekat",
+    "tipe": [
+     "serang gradasi padat",
+     "flank gradasi melengkung lebih tipis",
+     "mundur teratur putus-putus + gradasi (blok utuh)",
+     "rout berongga + gradasi terbalik makin hilang (blok pecah organik)",
+     "tembakan lengkung titik makin besar+pekat ke sasaran"
+    ],
+    "komposisi_bukan_tipe_baru": "serangan balik/kepung/mundur palsu/pengejaran",
+    "animasi": "gradasi ikut tumbuh ekor dulu kepala pekat terakhir; blok bergerak sepanjang panah; panah memudar saat kontak",
+    "deklarasi_data_shot": "war.blocks[].arrow_tipe (serang|flank|mundur|rout|tembakan) + arrow_style=gradasi-alpha-A; gate panah_micro ERROR ep2+",
+    "renderer": "war_anim menggambar gradasi alpha per segmen bila gaya dideklarasikan; tanpa deklarasi jalur lama war/ep1 tidak berubah; renderer blok titik micro tetap belum selesai",
+    "vonis": "Skipper 2026-12-22 13:50 WIB 'Kunci' atas sheet panah gradasi (rekomendasi A alpha; B warna dan C taper+alpha tidak dipilih)"
+   },
+   "sungai_micro_terkunci": "cannae-lebar-pale-blue-grey-tepi-arsir-khusus-micro",
+   "base_micro_terkunci": {
+    "model": "generatif-terrain-landscape-gaya-cannae-sepia-rumput-hatch-pohon-wash-lembut",
+    "scope": "khusus-micro-map; region/tactical/war/world tidak berubah",
+    "generatif_hanya": "terrain/landscape base kosong: parchment sepia, gunung/kontur, sungai Cannae, rumput, pohon/hutan, marsh, ladang, jalan/jembatan, jejak kota/bangunan sebagai landscape",
+    "acuan_geografi": "cek base map kita, map lain, atau source lain di titik kejadian pada saat kejadian; itu acuan generatif, referensi Cannae hanya acuan gaya",
+    "presisi": "representatif, tidak harus presisi; gunung/kontur umumnya sama, hutan/sungai bisa bergeser; terrain yang mempengaruhi event wajib dijaga terbaca (jalur/tikungan sungai penghalang, sisi kota, penyeberangan/jembatan, marsh/kurma penentu manuver)",
+    "vegetasi_skala": "rumput = hatch halus jarang berkelompok di dataran terbuka, tanpa tuft satuan; pohon = massa wash tan-olive lembut, interior hampir kosong variasi nada cat air, outline scalloped tipis, BUKAN arsir/stipple padat dan BUKAN pohon satuan pengabur skala",
+    "komposisi": "terrain massa di tepi/sudut dan sepanjang sungai, arena tengah bersih untuk pasukan; satu tinta sepia, pasukan satu-satunya yang jenuh",
+    "moving_object": "semua code di atas base generatif: blok bulat kecil warna wash, logo unit outline, leader shield solid, panah gradasi A, label, inset, kompas; pasukan/panah/teks/inset/kompas TIDAK ikut digeneratif",
+    "deklarasi_data_shot": "base_micro_style=generatif-* + moving_objects=code-bulat-kecil-warna-wash; gate base_micro ERROR ep2+",
+    "acuan_visual": "~/workspace/your_files/micro-grading-fix-20261223.png",
+    "vonis": "Skipper 2026-12-22 20:25 WIB 'Oke kunci. Sekarang aturan untuk micro map adalah map generatif dengan style begitu' atas frame Baghdad bulat kecil warna wash; arah Skipper 16:36 terrain/landscape generatif seperti referensi, moving object code; 16:38 flow cek base map kita/map lain/source lain di titik kejadian pada saat kejadian sebagai acuan generatif; 16:39 gunung/kontur umumnya sama, hutan/sungai bisa bergeser, tidak harus presisi asal representatif apalagi bila event dipengaruhi terrain itu; 16:44 rumput jadi hatch, pohon seperti referensi; 20:11 area pepohonan terlalu arsir ditolak; 20:22 blok bukan massa wash: bulat-bulat kecil tetap, warnanya wash"
+   },
+   "base_war_terkunci": {
+    "model": "generatif-terrain-landscape-gaya-micro-cannae-sepia-rumput-hatch-pohon-wash-lembut",
+    "zoom_war_km": 350,
+    "scope": "khusus-war-map; region/tactical/world tidak berubah; micro tetap kunci generatif 20:25",
+    "generatif_hanya": "terrain/landscape base kosong gaya micro terkunci: parchment sepia, sungai pale blue-grey berlapis, rumput hatch halus, pohon massa wash tan-olive lembut bukan arsir, gunung/kontur hanya tepi, marsh/kurma/ladang/jalan/jembatan/jejak kota sebagai landscape",
+    "acuan_geografi": "cek base map kita, map lain, atau source lain di titik kejadian pada saat kejadian (panel war map asli); referensi Cannae/micro hanya acuan gaya",
+    "presisi": "representatif, tidak harus presisi; terrain yang mempengaruhi event wajib dijaga terbaca (sungai penghalang/sumbu pendekatan, sisi kota, penyeberangan, kaki gunung, marsh/kurma penentu manuver)",
+    "komposisi": "teater perang + sumbu pendekatan terbaca; massa terrain tepi/sudut + sepanjang sungai, arena tengah bersih; satu tinta sepia, pasukan satu-satunya yang jenuh",
+    "moving_object": "semua code di atas base generatif: blok bulat-bulat kecil warna wash beberapa kelompok per sumbu (bukan single blok, bukan massa wash/solid), logo unit outline pojok kanan atas infanteri tanpa logo, leader shield solid tanpa banner pada frame acuan, panah gradasi A, label kota/sungai; pasukan/panah/teks tidak ikut digeneratif; banner hanya region/tactical, war tanpa banner (vonis Skipper 2026-12-23 09:26-09:28)",
+    "furniture": "kompas + inset base colour parchment sepia bertekstur, BUKAN putih/cream polos (Skipper 20:30); inset war = tactical map asli yang benar di pojok (Skipper 20:32), bukan kotak zoom skematik; scale bar code",
+    "deklarasi_data_shot": "base_war_style=generatif-* + moving_objects=code-bulat-kecil-warna-wash + inset_keymap tactical; gate base_war ERROR ep2+",
+    "acuan_visual": "~/workspace/your_files/war350-grading-fix-20261223.png",
+    "vonis": "Skipper 2026-12-22 20:28 WIB 'Coba deh' war generatif juga; 20:30 'Aku suka untuk war map ini. Cuma warna kompasnya jangan putih base colournya. Begitupun inset mapnya'; 20:32 inset map pakai yang benar = tactical map di situ; 20:32 'Oke kunci untuk war map ini' atas frame war Baghdad 350 km generatif style micro kompas/inset parchment"
+   },
+   "zoom_war_km": 350
+  },
+  "jeda_napas_terkunci": {
+   "on": true,
+   "hening_dtk": 3,
+   "vonis": "Skipper 2026-12-22 13:28 WIB memilih A klip uji 2 JN4: hening 3 dtk (B 5 dtk ditolak); takaran visual tanpa VO/BGM, dikonfirmasi lagi saat VO/BGM ada; urutan pass B belum divonis"
+  },
+  "subtitle_terkunci": {
+   "on": true,
+   "model": "A-plakat-perkamen-bawah-tengah",
+   "scope": "episode-2-plus-semua-level-map-dan-still; episode-1-apa-adanya-tidak-dirender-ulang",
+   "posisi": "bawah-tengah, dasar plakat y=1029/1080p, tanpa timeline bar (dihapus Skipper 21:19; dinaikkan 3px dari y=1032 atas perintah Skipper 22:02)",
+   "font": "Alegreya",
+   "font_px_1080p": 24,
+   "lebar_box_faktor": 1.3,
+   "maks_baris": 2,
+   "maks_karakter_per_baris": 42,
+   "teks": "tinta sepia gelap (58,40,24), rata tengah",
+   "plakat": "parchment semi-opaque gradasi (250,242,222)->(232,214,178) alpha238, garis ganda sepia (116,84,50), radius8px, garis dalam inset4px alpha140 radius6px, padding dasar26x9px, line_gap5px, bayangan lembut; box acuan cue 2 baris 515x71px/1080p (font+box dikecilkan dari 40px/662x120 atas perintah 21:34 sekitar 30%, font 24 21:35, lalu box A total lebar +30% dari 396px dipilih 21:43; B tiap sisi +30%/634px tidak dipilih)",
+   "lebar": "A total lebar +30%: (cue terpanjang + padding dasar) x1.30 simetris kanan-kiri, font24 dan tinggi71 tetap; bukan lebar tetap 515 untuk semua cue",
+   "renderer": "mapstyle/subtitle_plakat.py draw_subtitle_plakat() font24 lebar_box_faktor1.30 dasar y=1029; integrasi frame final belum selesai",
+   "deklarasi_data_shot": "subtitle_style=A-plakat-perkamen-bawah-tengah bila dideklarasikan; gate subtitle_plakat ERROR ep2+",
+   "acuan_visual": "~/workspace/your_files/world-b-subtitle-box-lebar-a-total30-20261222.png",
+   "vonis": "Skipper 2026-12-22 21:17 WIB 'a ini bagus' atas contact sheet subtitle (A plakat perkamen, B klasik krem outline, C tinta halo); B/C tidak dipilih. Border sobekan plat buku + timeline scroll pada frame acuan belum dikunci oleh vonis ini; Skipper 2026-12-22 21:34 'font subtitle dan ukuran box subtitlenya kecilkan sekitar 30%', 21:35 'Font buat 24', lalu '24 px' — font 24px + box proporsional TERKUNCI ep2+ semua level map+still menggantikan 40px; 21:42 'Box subtitle besarkan kanan kiri masing masing 30%', dosis A total+30% 515px vs B tiap sisi+30% 634px ditampilkan, 21:43 Skipper 'A'; 22:02 Skipper 'Posisi box subtitle naikan sedikit kira kira 3 px' — dasar plakat y=1032 -> y=1029/1080p, font/box tidak berubah",
+   "dasar_y_1080p": 1029
+  },
+  "frame_furniture_terkunci": {
+   "on": true,
+   "model": "sobekan-plat-buku-A-inset272-legend-sama-tanpa-timeline",
+   "border": "A plat buku ikut tersobek: garis ganda ramping + motif simpul satu baris + ornamen sudut kecil dicetak di tepi frame di atas map fullscreen lalu seluruh lembar dipotong siluet sobekan (border termakan sobekan di sudut/tepi); fill luar sobekan putih murni (255,255,255) karena YouTube tidak support alpha/transparan; outline edge sobekan gradasi lembut 8px ke dalam + 5px ke luar, peak alpha 0.52, tinta (116,84,50), tanpa line sepia dalam terpisah dan tanpa wash/noda band tepi; semua level map ep2+",
+   "inset": {
+    "posisi": "pojok kanan atas, jarak 32px dari tepi dalam border kanan dan atas (tidak menempel/menimpa border)",
+    "lebar_px_1080p": 272,
+    "tinggi_px_1080p": 154,
+    "skala": "80% dari 340x192, satu faktor skala lebar+tinggi menjaga rasio",
+    "isi": "parent map asli (region=world, tactical=region, war=tactical asli, micro=war), parchment sepia bukan putih",
+    "border": "SAMA SEPERTI BOX SUBTITLE plakat perkamen sudut membulat radius 8, garis luar sepia (116,84,50) 2px, garis dalam inset 4 radius 6 alpha140, gradasi krem, bayangan lembut (Skipper 22:08/22:10 legend, 22:24 inset region); bukan floral, bukan polos persegi tajam"
+   },
+   "legend": {
+    "model": "B ringkas kontekstual (judul per level: IN THIS REGION / IN THIS MARCH / IN THIS BATTLE), hanya simbol yang benar-benar dipakai di shot itu",
+    "posisi": "tepat di bawah inset, jarak 20px dari dasar inset",
+    "lebar": "persis lebar inset 272px/1080p kedua tepi sejajar inset semua level termasuk region (koreksi Skipper 22:34 'Ke bawahnya. Bukan sampingnya': lebar 304px samping dibatalkan, tinggi region 100->112px ke bawah supaya logo baris bawah tidak terlalu nempel border bawah)",
+    "border": "SAMA SEPERTI BOX SUBTITLE plakat perkamen sudut membulat radius 8, garis luar sepia (116,84,50) 2px, garis dalam inset 4 radius 6 alpha140, gradasi krem, bayangan lembut (Skipper 22:08/22:10 legend, 22:24 inset region); bukan floral, bukan polos persegi tajam",
+    "parchment_base": "persis inset solid (237,208,159)",
+    "tinggi_acuan_px_1080p": 173,
+    "tinggi_status": "belum-terkunci",
+    "pengecualian_world": "world TANPA legend (Skipper 21:33); region legend di bawah inset world (22:24), tactical/war/micro legend B tetap"
+   },
+   "timeline_bar": "tidak ada — dihapus atas perintah Skipper 2026-12-22 21:19 'Pertama. Timeline bar hapus dulu'; scroll paper tidak dipakai",
+   "subtitle_posisi": "A plakat perkamen font24 bawah-tengah, dasar plakat y=1029/1080p, tanpa timeline",
+   "vonis": "Skipper 2026-12-22 21:26 'Oke lock' atas inset 272 (rekomendasi Kowalski dari dosis 300/272/240) sesudah rangkaian: border sobekan plat buku A, timeline dihapus 21:19, inset dijauhkan dari tepi border 21:20, legend di bawah inset 21:21, lebar/border/parchment legend disamakan inset 21:22, inset diperkecil satu faktor skala + legend mengikuti 21:25"
+  },
+  "world_parchment_terkunci": {
+   "on": true,
+   "model": "B-parchment-olive-tanpa-legend",
+   "coloring": "B parchment olive: daratan olive-sage perkamen (hue target 58, land_sat_keep 0.62), laut dasar krem hangat (hue42) digantikan sea wash grading micro tan-abu tidak kebiruan (sea_region_terkunci), wash politik watercolor muted hue dipertahankan (wash_sat_keep 0.60, campur parchment 0.18), tekstur kertas dipertahankan + grain/vignette sepia tipis; A parchment penuh tan/sepia tidak dipilih; hijau modern lama digantikan khusus world",
+   "legend": "tidak ada di world; slot kanan atas kosong (legend level lain tetap)",
+   "renderer": "mapstyle/world_parchment.py recolor_world_b(); label/wash produksi ep2 digambar ulang dari data 1258, coloring B yang dipakai — acuan masih label/wash ep1 1204-an",
+   "acuan_visual": "~/workspace/your_files/world-touchup-d-naik-final-20261223.png",
+   "vonis": "Skipper 2026-12-22 21:30 tanya world parchment, 21:33 'B. Tapi tanpa legend', 21:34 'Oke' — world B parchment olive tanpa legend TERKUNCI ep2+; region/tactical coloring tidak diubah vonis ini"
+  },
+  "region_parchment_terkunci": {
+   "on": true,
+   "model": "A-parchment-penuh-wash-dosis1",
+   "coloring": "A parchment penuh: terrain tan/sepia perkamen (hue target 36, shift 0.65, terrain_sat_keep 0.82), laut dasar krem hangat (hue42 sat0.07) digantikan sea wash kebiruan lembut opacity 0,75 masking selection (sea_region_terkunci), wash politik dosis +1 wash kuat terkunci 2026-12-23 20:55: gradasi tepi 16 px fill tengah 0,24 peak act 0,80/bg 0,55/vas 0,65/grey 0,44 (style.border_gradasi), wash jangan menyerupai parchment wajib terbaca beda dari parchment base, hue dipertahankan dilembutkan ke parchment (wash_sat_keep 0.45, campur parchment 0.28), land dosis +1 target war (242,215,167), kertas/desert netral hangat tipis, tekstur terrain dipertahankan + grain halus; B parchment olive tidak dipilih untuk region; label tinta/titik kota merah/garis sungai jenuh dilindungi",
+   "legend": "tetap ada di region (B ringkas kontekstual lebar 272 persis inset tinggi 112 kanan atas di bawah inset world, ikon Territory tan parchment); penghapusan legend hanya world",
+   "renderer": "mapstyle/region_parchment.py recolor_region_a(); geografi/label/titik kota dari map region asli, coloring A yang dipakai",
+   "acuan_visual": "~/workspace/your_files/region2000-final-dosis1-20261223.png",
+   "vonis": "Skipper 2026-12-22 21:36 'Jika coloring dibuat parchment style juga gimana?' lalu 21:38 'A' atas contact sheet region parchment A penuh vs B olive — region 2000 A parchment penuh TERKUNCI ep2+, lalu 21:39 'Wash area dibuat lebih hard. Baik fill atau bordernya' dan 21:40 'H3' atas dosis A lembut/H1/H2/H3 — wash HARD H3 fill+border saturasi asli 1.00/0.00 TERKUNCI; tactical coloring tidak diubah vonis ini (pertanyaan tactical belum dijawab), shield salib Abbasid/Mongol/Mosul data emblem lama tetap perlu diganti sebelum produksi KOREKSI Skipper 2026-12-23 11:09 WIB: \"Dibilang ga pakai hard h3. Pakai dosis +1\" — wash HARD H3 TIDAK dipakai, wash = dosis +1 gradasi; aturan HARD H3 2026-12-22/09:28 digantikan."
+  },
+  "shield_river_plakat_terkunci": {
+   "on": true,
+   "model": "shield-terverifikasi-polos-river-curve-legend-plakat-subtitle-tanpa-ring",
+   "shield_negara": "bentuk shield token UI peta, bukan klaim coat of arms; charge/emblem hanya bila terverifikasi untuk entitas+tanggal itu dan sumber tercatat di registry SHIELD_NEGARA label_hierarki; ragu/tidak ada bukti = polos warna dinasti terdokumentasi atau warna wash; salib bukan default dan hanya kekuasaan Kristen terverifikasi; bulan sabit bukan penanda Muslim generik abad 12-13; elang Saladin/Zengid tidak terkonfirmasi jangan digambar; teks syahadat bukan glyph shield; Abbasid hitam polos, Mongol putih polos (tamga Hulagu bentuk belum diverifikasi dari koin), Mosul polos wash (1257 Lu'lu' bukan Zengid, emblem tidak terverifikasi)",
+   "legend": "tanpa entri Shield (shield terbaca dari nama negara); ikon event city cakram kastel tanpa ring; ikon river kurva mulus",
+   "river": "curve mulus Chaikin pada centerline sumber semua level, bukan poligon/garis patah tajam; jalur tidak dipindah dari data sumber",
+   "border_legend_inset": "legend + inset SAMA SEPERTI BOX SUBTITLE plakat perkamen sudut membulat radius 8, garis luar sepia (116,84,50) 2px, garis dalam inset 4 radius 6 alpha140, gradasi krem, bayangan lembut (Skipper 22:08/22:10 legend, 22:24 inset region); bukan floral, bukan polos persegi tajam",
+   "kota_penting": "logo kastel cakram merah saja, ring dihapus seluruhnya",
+   "vonis": "Skipper 2026-12-22 21:52 shield riset sungguh-sungguh jangan salah, Abbasid shield + padahal Muslim, legend shield tidak perlu, river curve bukan poligon tajam, border legend+inset floral (dibatalkan 22:07), ring kota penting dihapus; 22:02 Skipper 'Floral pattern legend itu mirip border map kita. Tapi tanpa efek sobek' — pattern itu DIBATALKAN 22:07 Skipper 'Tidak jadi. Legend seperti semula. Tanpa floral border' — border legend/inset kembali polos; 22:08 Skipper 'Buat bordernya mirip subtitle border' 22:10 'sama seperti box subtitle?' — border legend plakat subtitle radius8 garis ganda sepia, inset tetap polos; 22:24 Skipper inset region=world border sama legend/subtitle — inset tidak polos lagi",
+   "border_pattern": "plakat-subtitle-radius8-garis-ganda-sepia",
+   "inset_border_pattern": "plakat-subtitle-radius8-garis-ganda-sepia"
+  },
+  "label_sea_presisi_terkunci": {
+   "on": true,
+   "model": "presisi-footprint-di-air-river-anchor-tengah-busur",
+   "river": "REVERT Skipper 2026-12-22 22:24: anchor tengah panjang busur lama, sudut jendela busur +-70px, offset tegak lurus 0.55 tinggi layer, kandidat fraksi 0.5/0.42/0.58/0.35/0.65/0.28/0.72 bebas tabrakan kota/label; presisi segmen lurus dua sisi DIBATALKAN; format Nama R. tetap",
+   "sea": "footprint teks + dua garis ombak satu kesatuan; wajib di air bila mask darat tersedia, jarak pantai dimaksimalkan; anchor/sumbu data-shot digeser secukupnya bila menyentuh darat; di area aman dan bebas tabrakan",
+   "font": "ukuran font river/sea tidak berubah",
+   "renderer": "mapstyle/label_hierarki.py draw_label_sungai (lama) / tempat_label_laut+draw_label_laut (presisi); region/tactical memasok land mask + hindari + aman untuk laut",
+   "acuan_visual": "~/workspace/your_files/region2000-river-revert-sea-presisi-20261222.png",
+   "vonis": "Skipper 2026-12-22 22:12 sea presisi; 22:24 'Revert untuk river. Untuk sea simpan'"
+  },
+  "region_inset_world_terkunci": {
+   "on": true,
+   "model": "region-inset-world-border-plakat-subtitle",
+   "parent": "world",
+   "posisi": "pojok kanan atas 272x154px/1080p, jarak 32px dari tepi dalam border kanan+atas (x1560..1832 y80..234 acuan 1080p)",
+   "isi": "world map coloring terkunci B parchment olive, kotak merah wilayah region + titik pusat, tab WORLD; label/wash produksi ep2 digambar ulang dari data 1258",
+   "border": "SAMA SEPERTI BOX SUBTITLE plakat perkamen sudut membulat radius 8, garis luar sepia (116,84,50) 2px, garis dalam inset 4 radius 6 alpha140, gradasi krem, bayangan lembut (Skipper 22:08/22:10 legend, 22:24 inset region); bukan floral, bukan polos persegi tajam",
+   "border_pattern": "plakat-subtitle-radius8-garis-ganda-sepia",
+   "legend": "legend region tepat di bawah inset jarak 20px, lebar tetap 272px persis inset kedua tepi sejajar (koreksi Skipper 22:34 bukan sampingnya, 304px dibatalkan), border sama plakat subtitle; tinggi 100->112px ke bawah (title32 baris30 padding bawah lebih lega) supaya logo baris bawah tidak nempel border bawah dan stack tidak menutup shield/label di bawahnya",
+   "inset_lain": "border inset tactical/war/micro disamakan plakat subtitle juga (satu bahasa furniture legend/subtitle/inset); parent tactical=region, war=tactical asli, micro=war",
+   "renderer": "mapstyle/frame_furniture.py draw_inset_panel/draw_inset_border + INSET_PARENT",
+   "acuan_visual": "~/workspace/your_files/region2000-final-dosis1-20261223.png",
+   "vonis": "Skipper 2026-12-22 22:24 'Di map region berikan inset map world. Bordernya sama dengan border legend dan subtitle'; 22:31 Skipper legend region dilebarkan sedikit agar bagian bawah tidak terlalu nempel logo-logo; 22:34 koreksi 'Ke bawahnya. Bukan sampingnya' — lebar tetap 272px, tinggi 100->112px",
+   "legend_lebar_px_1080p": 272,
+   "legend_tinggi_px_1080p": 112
+  },
+  "judul_atas_region_terkunci": {
+   "on": true,
+   "model": "act-arc-blok-tahun-divider-acanthus-atas-ditinggikan-garis-bawah-center-skala90-bawah-border",
+   "format_nama": "Act {babak}. {arc}: {blok} ({tahun})",
+   "aturan_nama": "babak = nomor babak angka Arab; arc = benang/keluarga cerita blok itu; blok = nama gerakan/peristiwa spesifik blok itu; tahun = tahun peristiwa blok itu dari data, tanggal ditulis jujur (contoh Baghdad 1258); tanpa nomor blok, tanpa rentang tahun, tanpa judul babak puitis di judul atas (judul babak tetap di selingan jeda napas); kapitalisasi nama tampil apa adanya dari data, jangan title-case otomatis; contoh Act 2. Baghdad: The Fall of Baghdad (1258)",
+   "posisi": "CENTER atas, pusat x960/1080p y62 tinggi108px ornamen atas 58px aspek aset dijaga (ditinggikan Skipper 2026-12-23 00:01, tidak gepeng scale ke bawah) skala 0,90 di bawah tepi dalam border atas (~y56 terukur) agar ornamen+teks+garis utuh di dalam area peta tidak bertumbukan border, lebar mengikuti teks + padding81px tiap sisi, tepi kanan maks x1528 sebelum inset; zona judul keep-out label peta (label digeser ke bawah garis judul)",
+   "font": "AlegreyaSC-Bold 31px/1080p (34 x skala 0,90), menyusut hanya sampai 22px bila nama panjang; lebih panjang = nama dipendekkan di data",
+   "border": "divider acanthus referensi Skipper 23:02: ornamen simetris sepia-emas di atas teks seperti semula, bagian bawah hanya garis lurus divider (tanpa ornamen/cermin bawah), tanpa border samping/panel persegi; aset ornamen sekali generate original (mapstyle/assets/divider-acanthus-sepia.png, bukan salinan gambar referensi), teks+posisi rakit code",
+   "scope": "semua level map ep2+ (region dikunci, tactical apply semua Skipper 23:09; world/war/micro paket furniture sama)",
+   "renderer": "mapstyle/frame_furniture.py judul_atas_region()/draw_judul_atas_region()/draw_divider_title_panel()",
+   "deklarasi_data_shot": "judul_atas {babak, arc, blok, tahun, teks} dengan teks persis format; gate judul_atas_region ERROR ep2+",
+   "acuan_visual": "~/workspace/your_files/world-touchup-d-naik-final-20261223.png",
+   "vonis": "Skipper 2026-12-22 22:41 judul atas dikunci; 22:49 tambah tahun; 22:51 border ornamental center; 23:02 border diganti divider acanthus referensi atas-bawah (Pakai ini saja), opsi pita/scroll sudut sebelumnya tidak dipakai; 23:06 bawah hanya garis atas seperti semula; 23:29-23:30 scale lebih kecil 10% dan letakkan judul mengikuti border agar tidak bertumbukan dengan border peta (skala 0,90, y62 di bawah border atas), prolog/epilog Prologue: {blok} ({tahun}) / Epilogue: {blok} ({tahun})",
+   "format_prolog_epilog": "Prologue: {blok} ({tahun}) / Epilogue: {blok} ({tahun})",
+   "skala": 0.9,
+   "y_1080p": 62,
+   "tinggi_px_1080p": 108,
+   "font_px_1080p": 31,
+   "padding_x_px_1080p": 81,
+   "tinggi_1080p": 108,
+   "ornamen_tinggi_1080p": 58,
+   "tampil_awal_dtk_uji": 3.0,
+   "fade_dtk_uji": 0.5,
+   "tahun_pojok": "kiri atas, tetap tampil sesudah judul fade (war/micro kanan kompas)",
+   "aturan_fade": "Skipper 2026-12-23 21:06 atas klip Blok 4: title hanya muncul beberapa detik di awal blok lalu fade, menyisakan tahun di pojokan. Angka tampil 3,0 dtk + fade 0,5 dtk = UJI belum kunci (Skipper tidak menyebut angka), menunggu vonis mata; renderer ep2_frame.judul_alpha/draw_tahun_pojok, block_engine t_blok=t"
+  },
+  "font_legend_inset_terkunci": {
+   "on": true,
+   "model": "alegreya-sama-subtitle-size-disesuaikan",
+   "font_family": "Alegreya",
+   "subtitle": "Alegreya Regular 24px/1080p (tidak berubah)",
+   "legend_title": "Alegreya Bold 19px/1080p",
+   "legend_label": "Alegreya Medium 18px/1080p",
+   "inset_tab": "Alegreya Bold 15px/1080p",
+   "aturan": "font legend dan inset SAMA keluarga Alegreya dengan subtitle, ukuran/weight disesuaikan konteks furniture (bukan Alegreya Sans, bukan 24px semua); renderer frame_furniture furniture_font() + konstanta LEGEND_TITLE_FONT_PX/LEGEND_LABEL_FONT_PX/INSET_TAB_FONT_PX; gate font_legend_inset ERROR ep2+",
+   "vonis": "Skipper 2026-12-22 22:53: font dari legend dan inset samakan dengan font subtitle, sizenya sesuaikan"
+  },
+  "lima_level_terkunci": {
+   "on": true,
+   "model": "lima-level-terkunci-region-final-tactical-apply-region",
+   "vonis": "Skipper 2026-12-22 23:09 'Setelah ini kunci region map. Tactical map apply ini semua juga. Setelah itu update semua repo berkaitan dengan world map terkunci, region map terkunci, tactical map terkunci, war map, dan micro map'",
+   "paket_furniture": "satu bahasa furniture semua level: border sobekan plat buku A fill luar putih, judul atas divider acanthus ornamen atas+garis bawah saja center Act {babak}. {arc}: {blok} ({tahun}) skala 0,90 AlegreyaSC-Bold31 y62 di bawah border atas, subtitle A plakat perkamen Alegreya24 dasar y1029 box faktor1.30, inset parent asli 272x154 kanan atas border plakat subtitle, legend B ringkas 272 di bawah inset gap20 border plakat subtitle font Alegreya tanpa entri Shield, tanpa timeline bar",
+   "world": "B parchment olive tanpa legend/inset; judul+subtitle+border paket terkunci; acuan world-touchup-d-naik-final-20261223.png",
+   "region": "2000 A parchment penuh wash dosis +1 gradasi, inset WORLD, legend 272x112, shield polos terverifikasi ukuran lama 50x61, river revert anchor tengah, sea presisi, kota penting tanpa ring; acuan region2000-final-dosis1-20261223.png",
+   "tactical": "1000 APPLY SEMUA paket region: parchment A wash dosis +1 gradasi (bukan HARD H3, koreksi Skipper 2026-12-23 11:09), border sobekan, judul divider center, inset REGION, legend di bawah inset tanpa Shield, font furniture Alegreya, subtitle A24 y1029, shield polos terverifikasi, kota penting tanpa ring; banner hanya region+tactical (vonis 2026-12-23 09:26); camp/event kecil hanya tactical+war, kota penuh; acuan tactical1000-apply-region-terkunci-20261222.png",
+   "war": "350 base generatif gaya micro Cannae sepia + moving code wash dot groups, inset TACTICAL, legend battle, judul/subtitle/border paket terkunci; acuan war350-terkunci-final-20261222.png",
+   "micro": "20 km base generatif Cannae sepia rumput hatch pohon wash + moving code, inset WAR kanan atas, legend battle, judul/subtitle/border paket terkunci; micro 20 km TERKUNCI Skipper 2026-12-23 10:33 WIB 'Micro ganti 20 km' + 10:34 'ukuran blok pasukannya kecilkan 30%' menggantikan micro 10 km 2026-12-22; blok titik pasukan micro skala 0,70 (54x132 -> 37,8x92,4 px/1920, logo unit skala 0,85 agar terbaca); acuan blok4-micro-20km-final-20261223.png",
+   "acuan_visual": "tools/acuan-terkunci.json",
+   "belum_selesai": "integrasi renderer produksi base generatif war/micro, dot-block micro, border sobekan, inset parent geografi asli; posisi pasukan/jalan schematic BELUM VERIFIED; kompas/scale bar belum seragam final; timing legend belum divonis",
+   "zoom_km": {
+    "region": 2000,
+    "tactical": 1000,
+    "war": 350,
+    "micro": 20
+   },
+   "inset_parent": {
+    "region": "world",
+    "tactical": "region",
+    "war": "tactical",
+    "micro": "war"
+   }
+  },
+  "regrading_war_micro_terkunci": {
+   "on": true,
+   "model": "grading-base-dosis1-region-tactical-target-war-20261223",
+   "acuan": [
+    "war",
+    "micro"
+   ],
+   "level_digrade": [
+    "world",
+    "region",
+    "tactical"
+   ],
+   "parameter": {
+    "titik_grade": "layer base sebelum sea wash/wash dosis +1/label/furniture",
+    "gain_world": [
+     1.14,
+     1.08,
+     1.1
+    ],
+    "sat_world": 1.0,
+    "kontras_world": 1.0,
+    "knee_world": 0.94,
+    "gain_region": [
+     1.18,
+     0.95,
+     0.835
+    ],
+    "gain_tactical": [
+     1.17,
+     0.935,
+     0.81
+    ],
+    "sat_region_tactical": 1.18,
+    "kontras_region_tactical": 1.05,
+    "knee_region_tactical": 0.97,
+    "dosis_land_region_tactical": "+1 terkunci Skipper 2026-12-23 07:10",
+    "acuan_land_micro": [
+     245,
+     217,
+     169
+    ],
+    "land_region_terukur": [
+     243,
+     218,
+     170
+    ],
+    "land_tactical_terukur": [
+     242,
+     219,
+     171
+    ],
+    "range_coklat": {
+     "sea_world": {
+      "target": [
+       242,
+       215,
+       167
+      ],
+      "p25": [
+       237,
+       211,
+       163
+      ],
+      "p75": [
+       246,
+       218,
+       170
+      ],
+      "median_min": [
+       234,
+       207,
+       157
+      ],
+      "median_max": [
+       250,
+       223,
+       177
+      ],
+      "r_g": [
+       27,
+       25,
+       28
+      ],
+      "g_b": [
+       48,
+       47,
+       49
+      ],
+      "lum": [
+       218,
+       213,
+       221
+      ]
+     },
+     "land_region": {
+      "target": [
+       242,
+       215,
+       167
+      ],
+      "p25": [
+       233,
+       203,
+       154
+      ],
+      "p75": [
+       247,
+       223,
+       176
+      ],
+      "median_min": [
+       234,
+       207,
+       157
+      ],
+      "median_max": [
+       250,
+       223,
+       177
+      ],
+      "r_g": [
+       26,
+       23,
+       30
+      ],
+      "g_b": [
+       48,
+       46,
+       51
+      ],
+      "lum": [
+       218,
+       206,
+       225
+      ]
+     },
+     "land_tactical": {
+      "target": [
+       242,
+       215,
+       167
+      ],
+      "p25": [
+       233,
+       203,
+       154
+      ],
+      "p75": [
+       247,
+       223,
+       176
+      ],
+      "median_min": [
+       234,
+       207,
+       157
+      ],
+      "median_max": [
+       250,
+       223,
+       177
+      ],
+      "r_g": [
+       26,
+       23,
+       30
+      ],
+      "g_b": [
+       48,
+       46,
+       51
+      ],
+      "lum": [
+       218,
+       206,
+       225
+      ]
+     },
+     "land_war": {
+      "target": [
+       242,
+       215,
+       167
+      ],
+      "p25": [
+       233,
+       203,
+       154
+      ],
+      "p75": [
+       247,
+       223,
+       176
+      ],
+      "median_min": [
+       234,
+       207,
+       157
+      ],
+      "median_max": [
+       250,
+       223,
+       177
+      ],
+      "r_g": [
+       26,
+       23,
+       30
+      ],
+      "g_b": [
+       48,
+       46,
+       51
+      ],
+      "lum": [
+       218,
+       206,
+       225
+      ]
+     },
+     "land_micro": {
+      "target": [
+       245,
+       218,
+       170
+      ],
+      "p25": [
+       239,
+       210,
+       162
+      ],
+      "p75": [
+       250,
+       224,
+       176
+      ],
+      "median_min": [
+       237,
+       210,
+       160
+      ],
+      "median_max": [
+       253,
+       226,
+       180
+      ],
+      "r_g": [
+       27,
+       24,
+       30
+      ],
+      "g_b": [
+       48,
+       46,
+       50
+      ],
+      "lum": [
+       221,
+       213,
+       226
+      ]
+     }
+    },
+    "target_land_region_tactical": [
+     242,
+     215,
+     167
+    ]
+   },
+   "coloring": "grade_base SEKALI di layer base sebelum sea wash/wash politik dosis +1/sungai/label/shield/titik merah/inset/furniture; land region/tactical DOSIS +1, target RGB = war 242,215,167 (Skipper 2026-12-23 19:48 kurang coklat, menggantikan target region 241,220,163/tactical 241,221,162; gain G turun B naik di layer base, bukan patch); coklat1/2/3 + kandidat land micro tidak dipilih; sea region/tactical tetap kebiruan lembut, wash dosis +1 gradasi utuh, sea world D utuh; war/micro acuan tanpa grade; inset parent output final tergrade; sidecar .grade.json wajib",
+   "renderer": "mapstyle/regrading_war_micro.py grade_base()/grade_base_array() via kit.render_base(grade_base_level=) + builder world grade_base()",
+   "acuan_visual": "tools/acuan-terkunci.json",
+   "vonis": "Skipper 2026-12-22 23:19 acuan war+micro + 2026-12-23 06:15 opus fix + 06:28 grading masih kurang + 07:10 WIB 'Dosis + 1' land region/tactical terkunci + 19:48 \"Terpakan\" target region/tactical = war 242,215,167"
+  },
+  "sea_region_terkunci": {
+   "on": true,
+   "model": "sea-wash-masking-selection-land-mask-base",
+   "warna_sea_region": [
+    172,
+    199,
+    217
+   ],
+   "acuan": "target kebiruan pucat sekeluarga parchment (172,196,201) pale blue-grey, B>R; menggantikan warna sungai war (212,197,164) 23:24",
+   "coloring": "sea WASH kebiruan lembut region+tactical kebiruan; world grading micro tidak kebiruan lewat MASKING SELECTION land mask asli base map (~land DEM+carve), layer render_base sebelum garis pantai/paper_texture/label/furniture (koreksi Skipper 23:56 fill paksa frame jadi salah; konsul Sonnet): pigmen (172,199,217) opacity rata-rata 0,75 variasi +-0,10 frekuensi rendah + pooling distance-transform pantai asli, tekstur parchment tembus, hasil kebiruan lembut B>R; DILARANG polygon pantai kira-kira/heuristik warna piksel/recolor frame jadi; inset parent ikut karena render parent asli",
+   "renderer": "mapstyle/kit.py render_base(sea_wash=sea_wash_cfg(style.sea_region_terkunci)) + sea_wash_layer(land_mask); konstanta mapstyle/sea_region.py",
+   "acuan_visual": "tools/acuan-terkunci.json",
+   "vonis": "Skipper 2026-12-22 23:26 WIB 'Di tactical juga. Kunci.' + 23:29-23:30 WIB 'Sea kebiruan.' menggantikan 23:24 sea region = warna sungai war; hanya dimensi warna sea region+tactical berubah, kunci lain tetap + Skipper 2026-12-22 23:50 WIB 'Iya lembut tapi opacitynya kurangin dikit dan dibuat wash fill bukan solid fill' + 23:52 cek fill laut + Skipper 2026-12-22 23:52-23:56 WIB cara fill paksa salah, konsul Sonnet, fix masking selection land mask base map",
+   "level": [
+    "region",
+    "tactical"
+   ],
+   "inset_world_kebiruan": false,
+   "inset_region_kebiruan": true,
+   "opacity_wash": 0.75,
+   "fill": "wash-cat-air-bukan-solid",
+   "level_world": [
+    "world"
+   ],
+   "warna_sea_world": [
+    248,
+    219,
+    170
+   ],
+   "target_sea_world": [
+    242,
+    215,
+    167
+   ],
+   "acuan_land_micro": [
+    245,
+    217,
+    169
+   ],
+   "acuan_world": "laut world TIDAK kebiruan, tonality persis LAND micro kandidat D (Skipper 2026-12-23 07:04 D; koreksi 06:58 acuan land micro bukan sungai micro): acuan land micro (245,217,169), target hasil sea (242,215,167), pigmen wash (248,219,170) opacity 0,75; inset WORLD ikut parent world sea D",
+   "inset_parent_asli": true,
+   "world_border_oval": "tidak-ada-laut-menyatu-satu-sampai-tepi-frame",
+   "acuan_world_border_oval": "Skipper 2026-12-23 06:02 border oval world dihilangkan, warna laut menyatu satu sampai tepi frame; selection sea wash world ~land seluruh frame bukan OCEAN_ONLY terpotong globe, renderer render(tanpa_border_oval=True) meridian tepi lon +-180 tidak digambar",
+   "touchup_land_sea_world": {
+    "on": true,
+    "model": "touchup-d-land-olive-dalam-pantai-sepia-dosis-naik",
+    "dosis": 1.25,
+    "cara": "renderer world render(touchup_land_sea=1.25): land olive diperdalam gain kanal (0.925,0.950,0.925) di selection LAND_MASK asli sebelum graticule/pantai/label + garis pantai sepia (84,64,42) alpha 219 lebar UW+1; sea TIDAK disentuh, tetap D tonality land micro 242,215,167 dalam range coklat terkunci; fill olive diperkuat render(touchup_fill_olive=0.35) hanya gain land total 1,60, outline pantai sepia alpha/lebar/warna tetap dosis 1,25, label tidak diubah (Skipper 2026-12-23 19:50)",
+    "terukur": "sea 243,215,168; land interior 217,201,146 jarak land-sea 36,8; land subset pembanding 209,193,139 jarak 49,8 (baseline 26,4, D kemarin 38,4, B penuh 53,7)",
+    "acuan": "Skipper 2026-12-23 07:17 opsi D dosis dinaikkan sedikit; world-touchup-d-naik-final-20261223.png; inset WORLD region ikut world final ini; 19:50 label tidak diperbaiki, outline sepia sudah benar, feel olive fill diperkuat",
+    "fill_olive_dosis_tambahan": 0.35,
+    "fill_olive_gain_land": [
+     0.904,
+     0.936,
+     0.904
+    ]
+   }
+  },
+  "castle_micro_terkunci": {
+   "on": true,
+   "model": "denah-datar-tampak-atas-footprint-dinding-menara-persegi-gerbang-blok-atap-jalan",
+   "zoom_micro_km": 20,
+   "bentuk": "castle/building micro = DENAH datar tampak atas: footprint dinding keliling + menara persegi + gerbang + blok atap/footprint bangunan + jalan + jembatan datar; BUKAN kastel piktorial 3D/menara berdiri/atap oranye berdiri",
+   "berlaku": "bentuk denah terkunci untuk micro di zoom berapa pun; kunci zoom micro 20 km (Skipper 2026-12-23 10:33 WIB 'Micro ganti 20 km' + 10:34 'ukuran blok pasukannya kecilkan 30%', menggantikan 10 km e49cefa); frame contoh Baghdad base denah 20 km kini sama dengan kunci zoom",
+   "acuan_visual": "~/workspace/your_files/micro-baghdad-denah-castle-20261222.png + contact-sheet-micro-denah-castle-20261222.png (sebelum kastel piktorial micro10 vs sesudah denah frame 20km)",
+   "vonis": "Skipper 2026-12-22 23:33 WIB 'Micro denah castle', meneruskan 20:38 '20km. Tapi castle jangan berbentuk seperti itu. Building ada seperti denah'; yang dikunci BENTUK denah castle micro, zoom micro 20 terkunci Skipper 2026-12-23 10:33 WIB 'Micro ganti 20 km' + 10:34 'ukuran blok pasukannya kecilkan 30%'; posisi pasukan schematic BELUM VERIFIED"
+  }
+ },
+ "panel": {
+  "pan_margin": 0
+ },
+ "fixes": {
+  "terrarium": true
+ }
+}

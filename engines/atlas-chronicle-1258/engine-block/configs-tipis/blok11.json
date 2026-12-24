@@ -1,0 +1,9 @@
+{
+ "nomor": 11,
+ "pengecualian": {
+  "_hapus": [
+   "panel.pan_margin",
+   "fixes.terrarium"
+  ]
+ }
+}

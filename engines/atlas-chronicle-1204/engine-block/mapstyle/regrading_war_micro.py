@@ -33,7 +33,7 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 MODEL_LAMA = "regrading-acuan-war-micro-tan-sepia"  # diagnostik saja
-MODEL = "grading-base-dosis1-land-region-tactical-land-micro-20261223"
+MODEL = "grading-base-dosis1-region-tactical-target-war-20261223"
 ACUAN = ["war", "micro"]               # acuan, TIDAK digrade ulang
 LEVEL_DIGRADE = ["world", "region", "tactical"]
 # parameter grade terkunci (kalibrasi median frame final 2026-12-22)
@@ -158,26 +158,26 @@ def median_warna(im):
 # disentuh grade. War/micro acuan, tanpa grade. Inset parent diambil
 # dari output final level asal yang sudah tergrade, bukan render
 # mentah dan bukan di-grade khusus. grade_frame lama = diagnostik.
-MODEL_OPUS = "grading-base-dosis1-land-region-tactical-land-micro-20261223"  # nama lama: resep Opus + dosis+1 terkunci
+MODEL_OPUS = "grading-base-dosis1-region-tactical-target-war-20261223"  # resep Opus + dosis+1; target region/tactical = war (Skipper 2026-12-23 19:48)
 TARGET_PERKAMEN = {          # median perkamen terang sat<0,30 B<=R
     "world": (234, 210, 166),      # ~8 poin lebih gelap dari region
-    "region": (243, 217, 169),     # rata-rata perkamen war+micro
-    "tactical": (243, 217, 169),
+    "region": (242, 215, 167),     # = war (Skipper 2026-12-23 19:48)
+    "tactical": (242, 215, 167),   # = war (Skipper 2026-12-23 19:48)
     "war": (241, 216, 169),        # acuan terukur, tanpa grade
     "micro": (245, 218, 170),      # acuan terukur, tanpa grade
 }
 # Vonis Skipper 2026-12-23 07:10 "Dosis + 1": land region/tactical
-# dosis +1 (gain diperdalam + saturasi 1,18 + kontras 1,05 + knee
-# 0,97) karena paling dekat land micro (245,217,169): region land
-# (243,218,170) dE 1,2; tactical (242,219,171) dE 2,1. Coklat1/2/3
-# (dE 9,0-15,5, terlalu gelap-kuning) dan kandidat land micro
-# TIDAK dipilih. World tetap dosis Opus; sea world D tidak diubah.
+# dosis +1. Koreksi Skipper 2026-12-23 19:48 "Terpakan": region/
+# tactical kurang coklat, target RGB disamakan ke war (242,215,167)
+# menggantikan target lama region (241,220,163) / tactical
+# (241,221,162); gain G diturunkan + B dinaikkan di layer base
+# (bukan patch frame final). World tetap dosis Opus; sea D utuh.
 PARAM_BASE = {               # gain, saturasi, kontras, soft-knee
     "world":    {"gain": (1.140, 1.080, 1.100), "sat": 1.00,
                  "kontras": 1.00, "knee": 0.94},
-    "region":   {"gain": (1.190, 0.980, 0.820), "sat": 1.18,
+    "region":   {"gain": (1.180, 0.950, 0.835), "sat": 1.18,
                  "kontras": 1.05, "knee": 0.97},   # dosis +1 terkunci
-    "tactical": {"gain": (1.190, 0.975, 0.800), "sat": 1.18,
+    "tactical": {"gain": (1.170, 0.935, 0.810), "sat": 1.18,
                  "kontras": 1.05, "knee": 0.97},   # dosis +1 terkunci
 }
 GAIN_BASE = {k: v["gain"] for k, v in PARAM_BASE.items()}
@@ -186,12 +186,12 @@ SOFT_KNEE = 0.94             # bawaan world; region/tactical 0,97
 # --- Range coklat RGB terkunci (Skipper 2026-12-23 07:10: "simpan
 # range coklat rgb code untuk world sea, lalu land tactical,
 # region, war, dan micro sebagai aturan"). Diukur dari frame final:
-# sea world D, land region/tactical dosis+1, land war/micro acuan.
+# sea world D, land region/tactical target = war (19:48), land war/micro acuan.
 # Median perkamen terang sat<0,45 B<=R crop body (sea world:
 # seleksi coklat tan R-G 15-45 G-B 30-65). median_min/max = target
 # +-(8,8,10): longgar untuk variasi render, ketat menangkap
 # grading beda-beda (coklat1 B meleset 18, grading lama B +39).
-RANGE_COKLAT = {'sea_world': {'target': [242, 215, 167], 'p25': [237, 211, 163], 'p75': [246, 218, 170], 'median_min': [234, 207, 157], 'median_max': [250, 223, 177], 'r_g': [27, 25, 28], 'g_b': [48, 47, 49], 'lum': [218, 213, 221]}, 'land_region': {'target': [241, 220, 163], 'p25': [230, 210, 154], 'p75': [250, 227, 169], 'median_min': [233, 212, 153], 'median_max': [249, 228, 173], 'r_g': [23, 17, 27], 'g_b': [59, 54, 62], 'lum': [219, 210, 227]}, 'land_tactical': {'target': [241, 221, 162], 'p25': [231, 212, 156], 'p75': [250, 227, 168], 'median_min': [233, 213, 152], 'median_max': [249, 229, 172], 'r_g': [22, 14, 27], 'g_b': [59, 55, 63], 'lum': [220, 212, 227]}, 'land_war': {'target': [242, 215, 167], 'p25': [233, 203, 154], 'p75': [247, 223, 176], 'median_min': [234, 207, 157], 'median_max': [250, 223, 177], 'r_g': [26, 23, 30], 'g_b': [48, 46, 51], 'lum': [218, 206, 225]}, 'land_micro': {'target': [245, 218, 170], 'p25': [239, 210, 162], 'p75': [250, 224, 176], 'median_min': [237, 210, 160], 'median_max': [253, 226, 180], 'r_g': [27, 24, 30], 'g_b': [48, 46, 50], 'lum': [221, 213, 226]}}
+RANGE_COKLAT = {'sea_world': {'target': [242, 215, 167], 'p25': [237, 211, 163], 'p75': [246, 218, 170], 'median_min': [234, 207, 157], 'median_max': [250, 223, 177], 'r_g': [27, 25, 28], 'g_b': [48, 47, 49], 'lum': [218, 213, 221]}, 'land_region': {'target': [242, 215, 167], 'p25': [233, 203, 154], 'p75': [247, 223, 176], 'median_min': [234, 207, 157], 'median_max': [250, 223, 177], 'r_g': [26, 23, 30], 'g_b': [48, 46, 51], 'lum': [218, 206, 225]}, 'land_tactical': {'target': [242, 215, 167], 'p25': [233, 203, 154], 'p75': [247, 223, 176], 'median_min': [234, 207, 157], 'median_max': [250, 223, 177], 'r_g': [26, 23, 30], 'g_b': [48, 46, 51], 'lum': [218, 206, 225]}, 'land_war': {'target': [242, 215, 167], 'p25': [233, 203, 154], 'p75': [247, 223, 176], 'median_min': [234, 207, 157], 'median_max': [250, 223, 177], 'r_g': [26, 23, 30], 'g_b': [48, 46, 51], 'lum': [218, 206, 225]}, 'land_micro': {'target': [245, 218, 170], 'p25': [239, 210, 162], 'p75': [250, 224, 176], 'median_min': [237, 210, 160], 'median_max': [253, 226, 180], 'r_g': [27, 24, 30], 'g_b': [48, 46, 50], 'lum': [221, 213, 226]}}
 
 
 def coklat_dalam_range(bagian, rgb):

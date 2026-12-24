@@ -1,0 +1,282 @@
+{
+ "nomor": 4,
+ "tahun": 1258,
+ "kota": [
+  [
+   "BAGHDAD",
+   44.36,
+   33.31
+  ],
+  [
+   "MOSUL",
+   43.13,
+   36.34
+  ],
+  [
+   "DAMASCUS",
+   36.29,
+   33.51
+  ],
+  [
+   "BASRA",
+   47.78,
+   30.51
+  ],
+  [
+   "ISFAHAN",
+   51.68,
+   32.65
+  ],
+  [
+   "JERUSALEM",
+   35.21,
+   31.77
+  ],
+  [
+   "ALEPPO",
+   37.16,
+   36.2
+  ],
+  [
+   "EDESSA",
+   38.79,
+   37.16
+  ],
+  [
+   "MARAGHEH",
+   46.24,
+   37.39
+  ],
+  [
+   "KERMANSHAH",
+   47.07,
+   34.31
+  ],
+  [
+   "SHIRAZ",
+   52.53,
+   29.59
+  ],
+  [
+   "KUT",
+   45.82,
+   32.51
+  ],
+  [
+   "KIRKUK",
+   44.39,
+   35.47
+  ],
+  [
+   "TIKRIT",
+   43.68,
+   34.6
+  ],
+  [
+   "SAMARRA",
+   43.87,
+   34.2
+  ],
+  [
+   "ILAM",
+   46.42,
+   33.64
+  ],
+  [
+   "WASIT",
+   46.3,
+   32.19
+  ],
+  [
+   "KUFA",
+   44.4,
+   32.03
+  ],
+  [
+   "HILLAH",
+   44.43,
+   32.47
+  ],
+  [
+   "KARBALA",
+   44.02,
+   32.62
+  ],
+  [
+   "NAJAF",
+   44.34,
+   31.99
+  ],
+  [
+   "AMARAH",
+   47.14,
+   31.84
+  ],
+  [
+   "AHVAZ",
+   48.67,
+   31.32
+  ],
+  [
+   "SHUSHTAR",
+   48.86,
+   32.05
+  ],
+  [
+   "DEZFUL",
+   48.42,
+   32.38
+  ],
+  [
+   "TBILISI",
+   44.79,
+   41.72
+  ],
+  [
+   "ANI",
+   43.57,
+   40.51
+  ]
+ ],
+ "warna": {
+  "realm_palette": {
+   "abbasid": [
+    146,
+    204,
+    190
+   ],
+   "mongol": [
+    173,
+    204,
+    146
+   ],
+   "mosul": [
+    204,
+    146,
+    151
+   ],
+   "zengid": [
+    204,
+    146,
+    151
+   ]
+  },
+  "spec": {
+   "Abbasid Caliphate": [
+    146,
+    204,
+    190
+   ],
+   "Mongol Empire": [
+    173,
+    204,
+    146
+   ],
+   "Mosul": [
+    204,
+    146,
+    151
+   ]
+  }
+ },
+ "base": {
+  "war": "aset-generatif/base-war-350-baghdad.webp",
+  "micro": "aset-generatif/base-micro-20-denah-baghdad.webp"
+ },
+ "pengecualian": {
+  "_status": "Blok 4 ep2 Tahap 0 Lane C 2026-12-23: data-shot engine + shot_plan sementara (beat map) + terrarium v17; BUKAN siap render final: still 0/8, VO/timing panel belum ada, warna Armenia [BELUM ADA] terbuka, titik persis pasukan/ponton/kemah/katapel [BELUM VERIFIED] schematic (arah sektor terverifikasi sumber Lane F), banner hanya region+tactical + wash dosis +1 gradasi (koreksi Skipper 2026-12-23 11:09, bukan HARD H3), world_map menunggu hasil Lane D di root aset ep2. Gate fail dilaporkan apa adanya, bukan warisan warn ep1.",
+  "block": {
+   "expected_shots": 17,
+   "tail_s": 0.0,
+   "_catatan": "expected_shots 17 = 16 shot B4 (B4-01..B4-15 + B4-17, tidak ada B4-16) + JN4 jeda napas; snapshot 1258 = irisan Cliopatria 1250-1259; tail_s 0,0 (2026-12-23 sore, review Opus P0-4): tail 3,0 lama = hening JN4 di akhir blok dari urutan ringkasan->hening [DIGANTIKAN 11:48: hening 3 dtk sudah di jeda_sesudah_dtk B4-17 sebelum JN4] dan pra-hard-cut antarblok [DIGANTIKAN Rel Fullscreen 13:57-14:18]; sesudah VO JN4 blok langsung masuk transisi Rel Fullscreen Blok 4 -> 5 yang membawa hening napas 3 dtk di jeda level rel (selingan JN4 vs jeda rel TERTUNDA vonis Skipper, lihat data-shot JN4 transisi_keluar)"
+  },
+  "inputs": {
+   "data_shot": "data-shot/blok04.engine.json",
+   "world_map": "peta/peta-dunia-1258.png",
+   "_catatan_world_map": "hasil Lane D (render_peta_dunia_1258.py) di root aset ep2; nama file disepakati peta/peta-dunia-1258.png, belum ada sampai Lane D selesai",
+   "world_map_base": "peta/world-base-sebelum-furniture-sementara.png"
+  },
+  "style": {
+   "short": {
+    "Abbasid Caliphate": "ABBASID",
+    "Mongol Empire": "MONGOL EMPIRE",
+    "Zengid Dynasty": null,
+    "Mosul": "MOSUL",
+    "Armenian Kingdom of Cilicia": "ARMENIA",
+    "Sultanate of Rum": "RUM",
+    "Mamluk Sultanate": "MAMLUK",
+    "Mamluk Dynasty": "DELHI SULTANATE",
+    "Southern Song": "SONG",
+    "Nicaean Empire": "NICAEA",
+    "Latin Empire": "LATIN EMPIRE",
+    "Empire of Trebizond": "TREBIZOND",
+    "Despotate of Epirus": "EPIRUS",
+    "Second Bulgarian Empire": "BULGARIA",
+    "Kingdom of Hungary": "HUNGARY",
+    "_catatan": "label frame terkunci MOSUL/ABBASID/MONGOL EMPIRE; Zengid Dynasty null = label ditolak 1258 (Mosul Lu'lu', deny-list ep2); sisanya nama pendek polity snapshot 1250-1259"
+   },
+   "region_tactical_terkunci": {
+    "vonis_banner_wash_20261223": "Vonis Skipper 2026-12-23 09:26 WIB: banner HANYA region+tactical. Koreksi 11:09 WIB: wash BUKAN HARD H3, wash dosis +1 gradasi wash kuat terkunci 2026-12-23 20:55 (border_gradasi lebar 16 px fill tengah 0,24 peak act 0,80/bg 0,55/vas 0,65/grey 0,44; wash jangan menyerupai parchment); pembersihan gradasi 09:28 dibatalkan."
+   },
+   "war_micro_terkunci": {
+    "base_war_style": "generatif-terrain-landscape-gaya-micro-cannae-sepia-rumput-hatch-pohon-wash-lembut",
+    "base_micro_style": "generatif-terrain-landscape-gaya-cannae-sepia-rumput-hatch-pohon-wash-lembut",
+    "base_asset_catatan": "root aset ep2 (MANIFEST-ASET-EP2.json base_generatif, sha256 war 77f38c28352c17961e40897d05fa080479e3116ef2ee484427ede353eb19d274 micro 5b4ef4ac6167a96d231914cf1a7b585f20b2304b0fd4731bd607b8467a7b7c1e); satu base Baghdad war dipakai B4-05/06/11 kamera sama, terbuka"
+   },
+   "frame_furniture_terkunci": {
+    "border_assets": {
+     "sobek": "aset-border/border-b1-sobek-halus-20261222.png",
+     "plat": "aset-border/border-tipis-map-generatif-20261222.png",
+     "_sumber": "skrip sampel buat_border_sobekan_plat_buku.py (BORDER_SOBEK/BORDER_PLAT), dipakai buat_region_tactical_base_kita_fix.frame_final varian A; disalin ke root aset ep2 2026-12-23 lane integrasi, sha256 sobek 753a873eeb3da15e5997141ce1b345b3d0155e37575433433bc2be0fbe6543af plat a7b281fb161d5c735dce038f7e5c6637ef9f365525a75498e2e814cd05978a59"
+    }
+   },
+   "terrarium_style": "v17",
+   "city_priority": {
+    "penting": [
+     "Baghdad"
+    ],
+    "cerita": [
+     "Mosul",
+     "Damascus",
+     "Basra",
+     "Isfahan",
+     "Kut",
+     "Kirkuk",
+     "Tikrit",
+     "Samarra",
+     "Kufa",
+     "Hillah",
+     "Najaf"
+    ],
+    "_catatan": "dari kota-kecil-region.json mesopotamia (penting/cerita); kota tambahan level 2 kota_tambah"
+   },
+   "realm_palette_note": "Warna wash frame terkunci dosis1: skrip sampel tidak mengisi info.PAL kecuali mosul=zengid, jadi wash tergambar = info.pal() hash; nilai hash dibekukan di sini supaya render produksi sama dengan frame terkunci, bukan palet karangan baru dan bukan palet ep1 (abbasid tan/mongol merah ep1 TIDAK dipakai frame). Warna Armenia/Cilicia [BELUM ADA] TERBUKA: sengaja tidak diisi hash/palet ep1, wash-nya jatuh ke hash engine sampai divonis.",
+   "venice": [
+    128,
+    128,
+    128
+   ],
+   "zara": [
+    44.36,
+    33.31
+   ],
+   "venice_xy": [
+    44.36,
+    33.31
+   ],
+   "spec_venice_zara_catatan": "NETRAL anti-crash saja (block_engine membaca style.spec/venice/zara/venice_xy tanpa syarat, warisan ep1 Venesia/Zara): abu netral + titik Baghdad, BUKAN warna/posisi Venesia-Zara dan tidak boleh tampil sebagai label/simbol ep2; Lane A men-guard jalur ep1",
+   "near_year_tol": 0,
+   "near_year_tol_label": 0,
+   "near_year_catatan": "snapshot 1258 irisan 1250-1259 apa adanya; toleransi tahun dekat dimatikan supaya polity di luar irisan tidak ikut tergambar (mask koreksi Mamluk-Suriah/Dali urusan Lane D world + data mask, belum dibuat)"
+  },
+  "panel": {
+   "_pan_margin_catatan": "ep2 fullscreen 1920x1080 tanpa rail/panel_slots: pan_margin 0,2 warisan ep1 membuat TW=5376x3024 dan render OOM 6GB (2026-12-23 lane integrasi); 0 = TW=3840x2160 sama R.W, peta tidak dipan (choose_slot/panel_slots mati di ep2)"
+  },
+  "fixes": {
+   "_catatan": "fixes lain ep1 (panel_slots/legend_in_rail/compass/still_pan/label_collision/font_unify/auto_legend) TIDAK dinyalakan: frame ep2 lima level terkunci tanpa rail/timeline, legend furniture ep2; Lane A menyambungkan ep2_frame"
+  },
+  "_hapus": [
+   "style.lima_level_terkunci.zoom_km.world"
+  ]
+ }
+}

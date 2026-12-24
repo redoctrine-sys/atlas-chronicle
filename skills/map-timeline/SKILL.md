@@ -526,8 +526,12 @@ Gaya terkunci episode 2+:
   2026-12-23 11:09 WIB "Dibilang ga pakai hard h3. Pakai
   dosis +1": wash HARD H3 pekat TIDAK dipakai, menggantikan
   vonis HARD H3 09:26-09:28 dan pembersihan gradasi;
-  `style.border_gradasi` lebar 16 px fill tengah 0,15
-  dikembalikan ke config ep2 di atas land dosis +1). **Bukan outline tebal berpendar**
+  `style.border_gradasi` lebar 16 px fill tengah 0,24
+  peak act 0,80/bg 0,55/vas 0,65/grey 0,44 — wash kuat
+  TERKUNCI Skipper 2026-12-23 20:55 "Oke kunci";
+  **wash region+tactical jangan menyerupai parchment:
+  tidak sewarna/menyatu parchment base, wajib terbaca
+  beda dari parchment**). **Bukan outline tebal berpendar**
   (terasa modern/game) dan **bukan outline mentah** garis keras.
 - **Label wilayah huruf renggang mengikuti bentuk wilayah**
   (letter-spaced mengikuti bentangan polity), bukan label padat
@@ -565,7 +569,9 @@ di luar momen itu gaya halus B berlaku penuh. Penegasan ini
 menggantikan cara ep1 "wilayah dibahas menyala penuh" untuk
 episode 2+; sebutan sambil lalu tetap cukup label + gradasi biasa.
 
-### Border gradasi wash dosis +1 (vonis Skipper 2026-12-21 sore; AKTIF LAGI koreksi 2026-12-23 11:09 "ga pakai hard h3. Pakai dosis +1")
+### Border gradasi wash dosis +1 wash kuat TERKUNCI (2026-12-21 sore; koreksi 2026-12-23 11:09 "ga pakai hard h3"; wash kuat dikunci Skipper 2026-12-23 20:55 "Oke kunci")
+
+**Wash kuat terkunci 20:55:** model gradasi sama, peak act 0,80 bg 0,55 vas 0,65 grey 0,44, fill tengah 0,24, lebar gradasi 16 px; render ulang base, bukan patch. **Aturan baru 20:55: wash region+tactical JANGAN menyerupai parchment: wash tidak boleh sewarna/menyatu dengan parchment base, wajib terbaca beda dari parchment (Skipper 2026-12-23 20:55).** Gate preflight menolak peak/fill menyimpang (pengaman terukur); beda wash-vs-parchment per frame cek mata wajib, ambang piksel belum terverifikasi dan tidak dikarang. Acuan: `region-wash-kuat-terkunci-20261223.png`, `tactical-wash-kuat-terkunci-20261223.png` (manifest acuan; frame region-map/tactical-target-war lama ditarik). Angka fill 0,15/peak lama di bawah adalah riwayat yang digantikan.
 
 Kata Skipper persis: 16:24 WIB "bagian border itu bukan outline
 mentah gitu, tapi dia gradasi gitu ini aku ga cocok semua" —
@@ -594,7 +600,7 @@ Yang terkunci:
   uji itu; skala 1080p diturunkan proporsional dari lebar area
   peta dan diverifikasi contact sheet Baghdad sebelum render
   episode.
-- **Fill tengah lantai opasitas +0,15**: interior jauh dari
+- **Fill tengah lantai opasitas +0,24** [0,15 digantikan wash kuat terkunci 2026-12-23 20:55]: interior jauh dari
   batas naik ke lantai 0,15, bukan bidang warna penuh. Rumus
   engine `a = max(dens*grad, fill*ext) * mott` — di tepi
   gradasi di atas lantai fill, jadi **border gradasi lebar
@@ -620,11 +626,11 @@ Yang terkunci:
   di semua varian fill). **World tidak diubah** (Skipper
   15:30 WIB: "World menurutku dah oke").
 - Engine: konfigurasi gaya episode `style.border_gradasi`
-  (`{on, lebar_px, fill_tengah}`; template ep2 1258 menyala
-  16/0,15), diteruskan `block_engine.py` ke
+  (`{on, lebar_px, fill_tengah, peak}`; template ep2 1258 menyala
+  16/0,24), diteruskan `block_engine.py` ke
   `render_region`/`render_tactical` → `kit.render_base`
-  (`GRADASI_EP2`, dens = peak di garis batas: aktif 0,62,
-  latar 0,42, vasal 0,50, grey 0,34; warna dilembutkan ke
+  (`GRADASI_EP2`, dens = peak di garis batas: aktif 0,80,
+  latar 0,55, vasal 0,65, grey 0,44 terkunci 20:55; warna dilembutkan ke
   kertas). Tanpa konfigurasi itu jalur ep1 tidak berubah;
   konfigurasi masuk hash cache shot.
 - Acuan visual: `~/workspace/your_files/contact-sheet-fill-wash-naik-20261221.png`
@@ -1386,6 +1392,20 @@ ribbon lebar khusus `level == 'micro'` (micro ber-spec war).
   tembus, nada bervariasi, tepi lembut pooling; bukan massa
   wash, bukan solid digital), logo unit outline, leader
   shield solid, panah gradasi A, label/inset/kompas.
+  **Warna titik pasukan tidak hitam (Skipper 2026-12-24 07:07
+  "Di map war. Kok masih ada titik titik pasukan berwarna
+  hitam?"):** titik war/micro wajib terbaca warna pihaknya di
+  ukuran war maupun downscale layar — Mongol merah
+  (168,52,42), Abbasid biru **(45,105,185)** kanonik
+  `micro_dot.MERAH_MONGOL/BIRU_ABBASID` (biru lama
+  (72,102,140) [DIGANTIKAN]: saturasi inti sesudah wash hanya
+  ~28 sehingga terbaca hitam/abu). Warna data hanya untuk
+  pihak di luar Mongol/Abbasid dan tetap diangkat
+  `micro_dot.warna_titik_terbaca` (saturasi >=0,55, value
+  >=175, hue tetap); warna akromatik gelap ditolak engine +
+  gate preflight `warna_titik_pasukan`. Pooling tepi titik
+  0,88/alpha55, bukan cincin gelap 0,72/75.
+  **ATURAN TERKUNCI pasukan beraksi (Skipper 2026-12-24 07:39 "Jadikan ini aturan"):** 1) blok pasukan war/micro hanya tampil bila pasukan itu beraksi/bergerak di shot tersebut; garnisun diam dan tidak melakukan kontak tidak digambar sebagai blok titik di war map ("Garnisun diam dan tidak melakukan kontak"; "Kalau pasukan abbasid tidak keluar. Maka ya tidak perlu ada pasukan disitu") — syarat gabungan: kalau garnisun melakukan kontak (sortie, bertahan di tembok saat kontak, keluar menyerah), barulah tampil. 2) Kontingen vassal yang disebut VO wajib blok sendiri berlabel asal, beda warna dari pasukan utama. 3) Shot kontak naskah wajib menampilkan kontaknya; frame pengepungan sebelum kontak tidak menampilkan pasukan bertahan diam seolah pertempuran. 4) Keluar castle hanya bila naskah menyebut keluar/menyerah/sortie; tidak dikarang. 5) Legend hanya memuat pihak yang bloknya benar-benar tampil di frame itu. Kontingen masuk bergerak bersama pengepung (rute schematic ditandai; shield token polos bila registry shield tidak ada, emblem tidak dikarang). Contoh kontak: banjir tanggul jebol = air `gerak.banjir` + kontak morph + rout pasukan lapangan. Gate preflight `pasukan_beraksi`; data contoh Blok 4 B4-05 (tanpa Abbasid), B4-06 (Georgian magenta 190,45,85 + Armenian amber 214,138,28 berlabel), B4-09 (kontak banjir+rout, biru Abbasid 45,105,185), B4-10 (khalifah keluar gerbang). Asal Armenia + titik kamp/tanggul/gerbang tetap [BELUM VERIFIED] schematic. Banjir/air war/micro wajib wash kebiruan tak beraturan mengikuti terrain/kanal, mengalir dari sumber tanggul/kanal jebol menutupi kamp, tepi gradasi seperti sea wash; lingkaran/oval geometris DILARANG (Skipper 2026-12-24 08:02 lingkaran biru B4-09 terbaca geometri, bukan air membanjiri kamp). Data `gerak.banjir`: bentuk wash-tak-beraturan + sumber_frac + kamp_frac + poligon_frac >=8 titik simpangan radius >=0,12; pusat_frac/radius_frac ditolak gate preflight `banjir_bentuk` + movement.periksa. Kamp yang dibanjiri berada di dalam area air, label kanal/tanggul + kamp terbaca tidak menutupi subjek, legend Flood; titik kamp/tanggul schematic [BELUM VERIFIED].
   Pasukan/panah/teks/inset/kompas tidak ikut digeneratif.
   Config `war_micro_terkunci.base_micro_terkunci` +
   `landscape.base_micro: generatif-*` template + 24 blok;
@@ -1526,8 +1546,11 @@ micro/war/world tanpa banner.
   (banner varian 3, castle lingkaran merah, shield, pohon model 4,
   gunung tunggal, ship v4); aset gambar-ulang Opus mentah ditolak
   Skipper, bukan acuan produksi.
-- **Editing taste [usulan uji, BUKAN aturan] (repo terpisah
-  `beegnyc-editing-taste`):** metode postingan beegnyc bukan
+- **Editing taste [usulan uji, BUKAN aturan] (repo lama
+  `beegnyc-editing-taste` — tidak berlaku ep2 bila bertentangan;
+  acuan ep2 = `beegnyc-editing-taste-baru`, lihat ATURAN-AKTIF
+  baris Editing taste; angka beat 2–3 dtk dan fade ≤0,15 dtk di
+  bawah gugur untuk ep2):** metode postingan beegnyc bukan
   tutorial Three.js — 22 tutorial editing ditengok, tiap cut
   dijawab "what breaks if removed" + dua sisi cut, disimpan
   sebagai skill + tahapan uji draft→assembly→render→signoff [usulan uji, bukan gate].
@@ -1563,6 +1586,89 @@ micro/war/world tanpa banner.
   Migrasi per shot/layer dengan vonis mata Skipper, bukan migrasi
   engine karena terlihat modern.
 
+## Movement pasukan war/micro — episode 2+ (Skipper 2026-12-23 21:35)
+
+Perintah Skipper 2026-12-23 21:35-21:36: integrasikan movement dan
+animasi saja dari loop Ain Jalut acuan Cannae ke engine produksi.
+**Aset terkunci tidak berubah** (blok titik wash, logo, shield, panah
+gradasi A, peta, furniture). Model gerak = Motion v3 (seksi di atas).
+
+- Mesin: `mapstyle/movement.py`, dipanggil `block_engine.map_crop`.
+  Shot tanpa `war.gerak` tetap statis seperti sebelumnya.
+- Data `war.gerak` di data-shot: `grup[]` (`pihak` = nama di
+  `encirclement.sektor`, `rute_frac`, `mulai`, `tiba`, `panah_tipe`,
+  `sumber` atau `catatan` "[BELUM VERIFIED] schematic"), opsional
+  `panah_sektor`, `kontak` (`titik_frac`, `mulai`, `selesai`, `pihak`),
+  `pecah[]` (`pihak`, `rute_frac`, `mulai`, `selesai`).
+- Waktu = detik sejak awal shot atau `{"kata": "surrounded",
+  "geser": 0.5}`. Kata memakai `kata_ts` VO; tanpa itu PERKIRAAN
+  proporsi huruf dan wajib disebut perkiraan.
+- Titik akhir tidak ditulis di rute: blok berhenti di `pos_frac`.
+- Rute jangan lewat di bawah inset/legend; blok yang masuk dari tepi
+  muncul bertahap, tidak berdiri di atas ornamen border.
+- Kontak/pecah hanya bila titik dan pihaknya ada di data; jangan
+  mengarang blok atau lokasi demi animasi.
+- Gate preflight `gerak` menolak rute tanpa sumber/tanda schematic,
+  arah masuk terbalik, waktu tidak sah, dan pecah tanpa kontak.
+
+### Rig anti-kaku — [UJI, BELUM KUNCI] (perintah Skipper 2026-12-23 21:38)
+
+Terpasang di `mapstyle/movement.py`, **default mati**: tanpa `rig`
+gerak lama persis sama. Jangan isi di data produksi sebelum Skipper
+memvonis klip `klip-bukti-rigging-movement-20261223.mp4`; motion v3
+tetap acuan emas.
+
+- `war.gerak.rig` (bisa ditimpa `grup[].rig`): `easing`
+  (`halus|barisan|kavaleri|berat`), `ancang_px`+`ancang` (mundur
+  sedikit sebelum jalan), `lepas_px`+`lepas` (lewat slot lalu mapan),
+  `tunda` (blok berangkat bergiliran), `rentang` (kolom meregang saat
+  laju), `busur` (lengkung menuju slot). px pada lebar 1920.
+- `grup[].pisah {mulai, gabung, lebar_frac}`: kolom pecah dua lajur
+  lalu regroup. `kontak.desak_px/desak_pihak`: ancang, dorong, pantul.
+  `kontak.gelombang`: blok terdekat titik kontak morph dulu.
+  `kontak.regroup {pihak, mulai, selesai}`: titik kembali ke grid.
+  `pecah[].tunda/gentar`: blok pecah bergiliran, goyah lebih dulu.
+- Nilai uji klip: barisan, ancang 9 px/0,40 dtk, lepas 8 px/0,55 dtk,
+  tunda 0,12, rentang 0,25, busur 0,14.
+- Blok tetap kaku dan tegak sebelum kontak: squash hanya pada jarak
+  antar blok, tidak pernah pada bentuk unit. Kepala grup tetap mulai
+  dan blok terakhir tetap tiba pada kata VO; posisi akhir = `pos_frac`.
+- Desak, gelombang, regroup, pisah = klaim cerita: hanya bila VO/sumber
+  menyebutnya. Gate `gerak` menolak kunci tak dikenal dan nilai di luar
+  batas.
+
+## Rigging per model perang — UJI, BELUM KUNCI (Skipper 2026-12-23 21:38-21:42)
+
+Satu skill per model perang, bukan satu generik. Pilih dulu modelnya,
+baru tulis datanya:
+
+| `model_perang` | Skill | Level |
+|---|---|---|
+| `open_plain` | `rigging-open-plain` (acuan klip Ain Jalut Skipper) | war |
+| `open_plain_terrain` + `terrain` A-D | `rigging-open-plain-terrain` | war |
+| `naval` | `rigging-naval` (ship v4 terkunci) | war, micro |
+| `castle` | `rigging-castle-war` | war, micro |
+| `micro` | `rigging-micro` | micro |
+
+- Mesin `mapstyle/rigging.py` di atas `movement.py`. Aktif hanya bila
+  `war.gerak.model_perang` diisi; tanpa itu seksi Movement di atas
+  berlaku apa adanya (`grup`/`pecah`). Keduanya tidak dicampur.
+- Data: `regu[]` (`id`, `pihak`, `blok` = indeks `pos_frac`,
+  `asal_frac`, `muncul`), `fase[]` (`regu`, `aksi`, `rute_frac`,
+  `mulai`, `selesai`, opsional `formasi`, `panah`, `hadap`, `target`,
+  `sasaran_frac`), `kontak[]` (`titik_frac`, `regu`, `mulai`,
+  `selesai`, `terdesak`), `medan[]` (`jenis`, `frac` kotak), `angin`,
+  `panah_sektor`. Wajib `sumber` atau `catatan` "[BELUM VERIFIED]
+  schematic". Waktu = detik atau `{"kata", "geser"}`.
+- `rute_frac` = titik antara + tujuan, disambung dari akhir fase
+  sebelumnya. Fase gerak terakhir selalu pulang ke `pos_frac`, kecuali
+  `rout` dan `boarding`.
+- Tambahan `encirclement.sektor[]` (opsional): `warna`, `grup` (satu
+  leader per grup), `panah: false`, `kapal`, `hadap`.
+- Gate preflight `gerak` menolak model/aksi/level salah, naval tanpa
+  ship v4, dinding ditembus, rute terlalu cepat, fase tumpang tindih,
+  rout tanpa kontak, dan lebih dari 2 panah per pihak.
+- Contoh sah tiap model: `skills/rigging-*/contoh-data-shot.json`.
 
 ## Subtitle A plakat perkamen font 24 — TERKUNCI episode 2+ (vonis Skipper 2026-12-22 21:17 + 21:35 WIB)
 
@@ -1688,7 +1794,7 @@ vs B parchment olive ditampilkan, 21:33 **"B. Tapi tanpa legend"**,
   bukan HARD H3.
 - **A parchment penuh:** terrain tan/sepia perkamen (hue target 36,
   shift 0,65, terrain_sat_keep 0,82), laut krem hangat (hue 42),
-  wash politik dosis +1 gradasi tepi 16 px fill tengah 0,15:
+  wash politik dosis +1 wash kuat terkunci 2026-12-23 20:55 gradasi tepi 16 px fill tengah 0,24 peak act 0,80/bg 0,55/vas 0,65/grey 0,44; wash jangan menyerupai parchment, wajib terbaca beda dari parchment base:
   saturasi wash dilembutkan hue dipertahankan
   (wash_sat_keep 0,45, campur parchment 0,28), kertas/desert
   netral hangat tipis, tekstur terrain dipertahankan + grain
@@ -1702,8 +1808,8 @@ vs B parchment olive ditampilkan, 21:33 **"B. Tapi tanpa legend"**,
   + episode yaml; renderer `mapstyle/region_parchment.py`
   `recolor_region_a()`; gate `region_parchment` ERROR ep2+ bila
   config/deklarasi `region_style` menyimpang dari
-  `A-parchment-penuh-wash-dosis1`. Acuan
-  `~/workspace/your_files/region2000-final-dosis1-20261223.png`.
+  `A-parchment-penuh-wash-dosis1`. Acuan manifest
+  `region-wash-kuat-terkunci-20261223.png` + `tactical-wash-kuat-terkunci-20261223.png`.
 
 ## Shield negara, river curve, border legend plakat subtitle, kota tanpa ring — TERKUNCI 2026-12-22 21:52 WIB, floral DIBATALKAN 22:07, legend sama box subtitle 22:08/22:10 WIB
 
@@ -1762,7 +1868,7 @@ Skipper: "Tambahkan tahun fall of baghdad (1293)" (22:49) + border judul style r
 
 ## Lima level map terkunci — tactical apply region (Skipper 2026-12-22 23:09)
 
-Region map dikunci; tactical apply semua paket region; world/region/tactical/war/micro satu bahasa furniture: border sobekan plat buku A, judul divider center `Act {babak}. {arc}: {blok} ({tahun})`, subtitle A Alegreya 24 y1029, inset parent asli 272x154 kanan atas, legend 272 di bawah inset font Alegreya tanpa Shield, tanpa timeline. World B olive tanpa legend/inset; region 2000 A parchment wash dosis +1 gradasi inset WORLD legend 272x112; tactical 1000 parchment/wash/judul/inset REGION/legend/font/subtitle/shield polos/tanpa ring sama region; war 350 generatif inset TACTICAL; micro 20 km generatif inset WAR, blok pasukan skala 0,70 (terkunci 2026-12-23 10:33/10:34, menggantikan 10 km). Config `style.lima_level_terkunci`, gate `lima_level` ERROR ep2+, acuan contact-sheet-lima-level-final-dosis1-20261223.png. Integrasi renderer produksi generatif/dot-block/border/inset asli belum selesai — jangan klaim beres.
+Region map dikunci; tactical apply semua paket region; world/region/tactical/war/micro satu bahasa furniture: border sobekan plat buku A, judul divider center `Act {babak}. {arc}: {blok} ({tahun})`, subtitle A Alegreya 24 y1029, inset parent asli 272x154 kanan atas, legend 272 di bawah inset font Alegreya tanpa Shield, tanpa timeline. World B olive tanpa legend/inset; region 2000 A parchment wash dosis +1 gradasi wash kuat terkunci 20:55 (wash jangan menyerupai parchment) inset WORLD legend 272x112; tactical 1000 parchment/wash/judul/inset REGION/legend/font/subtitle/shield polos/tanpa ring sama region; war 350 generatif inset TACTICAL; micro 20 km generatif inset WAR, blok pasukan skala 0,70 (terkunci 2026-12-23 10:33/10:34, menggantikan 10 km). Config `style.lima_level_terkunci`, gate `lima_level` ERROR ep2+, acuan manifest tools/acuan-terkunci.json (sheet lima level DITARIK 2026-12-23 19:25). Integrasi renderer produksi generatif/dot-block/border/inset asli belum selesai — jangan klaim beres.
 
 ## Regrading warna map acuan war/micro (Skipper 2026-12-22 23:19)
 
@@ -1770,11 +1876,11 @@ Region map dikunci; tactical apply semua paket region; world/region/tactical/war
 
 
 Skipper membalas contact sheet lima level terkunci: "Regrading warna mapnya. Acuannya adalah war map dan micro map". War 350 + micro adalah ACUAN warna (saat itu micro 10 km; zoom micro kini 20 km 2026-12-23 10:33, acuan warna tidak berubah) dan tidak digrade ulang. World/region/tactical digrade ke keluarga tan-sepia hangat war/micro: kanal B turun kuat, G turun sedang, saturasi + kontras naik lembut (parameter terkunci gain R 0,985 G 0,94 B 0,855, biru-dominan B 0,93, sat boost 0,18, kontras 1,06 pivot 0,65). Hue pembeda wash politik dipertahankan di dalam keluarga sepia (teal Abbasid tetap hijau-dominan, pink Zengid tetap merah-dominan, olive world tetap terbedakan); sungai/teal biru-dominan dilindungi sebagian; tinta label + titik merah kota tetap terbaca; plakat subtitle/legend/border+tab inset dilindungi tidak ikut digrade kasar; luar plat putih tetap. Isi inset parent ikut digrade (inset world di region, region di tactical, tactical di war; inset war di micro sudah acuan). Hanya dimensi WARNA MAP yang berubah — zoom, inset parent, legend, subtitle, shield polos terverifikasi, river curve, kota penting tanpa ring, sea presisi, border sobekan plat buku semua tetap terkunci seperti sebelumnya. Renderer `mapstyle/regrading_war_micro.py` (`grade_map_image`/`grade_frame`), config `style.regrading_war_micro_terkunci` model `regrading-acuan-war-micro-tan-sepia` acuan [war, micro] level_digrade [world, region, tactical] di 24 blok + episode yaml, gate `regrading_war_micro` ERROR ep2+ menolak deklarasi tanpa regrading/model lama. Acuan contact-sheet-lima-level-regrading-20261222.png + contact-sheet-sebelum-sesudah-regrading-20261222.png. Integrasi render produksi block_engine masih layout ep1 — fungsi grade + gate tersedia, jangan klaim jalur render produksi sudah memakai grade ini. Label ZENGID di Mosul masih salah entitas 1257 (Lu'lu'), tercatat produksi, bukan beres oleh regrading ini.
-**Pembaruan sea world D (Skipper 2026-12-23 06:58 koreksi acuan + 07:04 "D"):** tonality sea world mengikuti **land micro** (245,217,169), BUKAN sungai micro; kandidat D terukur (242,215,167), pigmen wash (248,219,170) opacity 0,75 layer sea wash land-mask, tetap tidak kebiruan, menyatu satu sampai tepi frame, tanpa border oval. Inset WORLD region/tactical ikut parent world sea D. Config `sea_region_terkunci.warna_sea_world=[248,219,170] target_sea_world=[242,215,167] acuan_land_micro=[245,217,169]`, gate `sea_region` menolak pigmen lama. Land region/tactical **DOSIS +1 terkunci** (Skipper 2026-12-23 07:10 "Dosis + 1"): gain region 1,190/0,980/0,820, tactical 1,190/0,975/0,800, saturasi 1,18, kontras 1,05, soft-knee 0,97 di layer base; terukur region land (243,218,170) dE 1,2 dan tactical (242,219,171) dE 2,1 ke land micro (245,217,169), paling dekat dibanding coklat1/2/3 (dE 9,0–15,5) dan kandidat land micro yang tidak dipilih. Model `grading-base-dosis1-land-region-tactical-land-micro-20261223`. **Range coklat RGB terkunci** (Skipper 07:10, diukur frame final, median perkamen terang sat<0,45): sea world target 242,215,167 (p25–p75 237,211,163–246,218,170; R−G 27 G−B 48 lum 218); land region 241,220,163 (230,210,154–250,227,169; 23/59/219); land tactical 241,221,162 (231,212,156–250,227,168; 22/59/220); land war 242,215,167 (233,203,154–247,223,176; 26/48/218); land micro 245,218,170 (239,210,162–250,224,176; 27/48/221). Median diizinkan target ±(8,8,10); gate menolak deklarasi `coklat_rgb` di luar range; angka penuh `RANGE_COKLAT` di modul + config.
+**Pembaruan sea world D (Skipper 2026-12-23 06:58 koreksi acuan + 07:04 "D"):** tonality sea world mengikuti **land micro** (245,217,169), BUKAN sungai micro; kandidat D terukur (242,215,167), pigmen wash (248,219,170) opacity 0,75 layer sea wash land-mask, tetap tidak kebiruan, menyatu satu sampai tepi frame, tanpa border oval. Inset WORLD region/tactical ikut parent world sea D. Config `sea_region_terkunci.warna_sea_world=[248,219,170] target_sea_world=[242,215,167] acuan_land_micro=[245,217,169]`, gate `sea_region` menolak pigmen lama. Land region/tactical **DOSIS +1 terkunci** (Skipper 2026-12-23 07:10 "Dosis + 1"): gain region 1,190/0,980/0,820, tactical 1,190/0,975/0,800, saturasi 1,18, kontras 1,05, soft-knee 0,97 di layer base; terukur region land (243,218,170) dE 1,2 dan tactical (242,219,171) dE 2,1 ke land micro (245,217,169), paling dekat dibanding coklat1/2/3 (dE 9,0–15,5) dan kandidat land micro yang tidak dipilih. Model `grading-base-dosis1-region-tactical-target-war-20261223` (target region/tactical = war 242,215,167, Skipper 2026-12-23 19:48; gain region 1,180/0,950/0,835 tactical 1,170/0,935/0,810; region map = nama baru panel variasi, acuan `region-map-20261223.png`). **Range coklat RGB terkunci** (Skipper 07:10, diukur frame final, median perkamen terang sat<0,45): sea world target 242,215,167 (p25–p75 237,211,163–246,218,170; R−G 27 G−B 48 lum 218); land region 242,215,167 (=war 19:48, menggantikan 241,220,163); land tactical 242,215,167 (=war, menggantikan 241,221,162); land war 242,215,167 (233,203,154–247,223,176; 26/48/218); land micro 245,218,170 (239,210,162–250,224,176; 27/48/221). Median diizinkan target ±(8,8,10); gate menolak deklarasi `coklat_rgb` di luar range; angka penuh `RANGE_COKLAT` di modul + config.
 
-**Touchup land-sea world opsi D dosis naik (Skipper 2026-12-23 07:14 tanya touchup, 07:17 "D. Tapi dosisnya dinaikan sedikit"):** land vs sea world diperbedakan di layer renderer world (`render_peta_dunia_1204_v4.py:render(..., touchup_land_sea=1.25)`), BUKAN mask frame final: land olive diperdalam gain kanal (0,925,0,950,0,925) pada selection LAND_MASK asli sebelum graticule/pantai/label, garis pantai sepia (84,64,42) alpha 219 lebar UW+1. Sea tidak disentuh: tetap D tonality land micro, terukur sea (243,215,168) dalam range coklat terkunci; land interior (217,201,146), jarak land-sea 36,8 (metode subset pembanding: land 209,193,139 jarak 49,8 vs baseline 26,4, D kemarin 38,4, B penuh 53,7 — di antara D dan B, land tidak terlalu hijau). Dosis 1,0 = opsi D contact sheet, dosis terkunci 1,25; default renderer 0,0 = ep1 persis. Inset WORLD region ikut world final touchup ini. Config `sea_region_terkunci.touchup_land_sea_world` model `touchup-d-land-olive-dalam-pantai-sepia-dosis-naik`, gate `sea_region` menolak dosis/model lain. Acuan `world-touchup-d-naik-final-20261223.png` + `crop-pantai-world-touchup-d-naik-20261223.png`.
+**Touchup land-sea world opsi D dosis naik (Skipper 2026-12-23 07:14 tanya touchup, 07:17 "D. Tapi dosisnya dinaikan sedikit"):** land vs sea world diperbedakan di layer renderer world (`render_peta_dunia_1204_v4.py:render(..., touchup_land_sea=1.25)`), BUKAN mask frame final: land olive diperdalam gain kanal (0,925,0,950,0,925) pada selection LAND_MASK asli sebelum graticule/pantai/label, garis pantai sepia (84,64,42) alpha 219 lebar UW+1. Sea tidak disentuh: tetap D tonality land micro, terukur sea (243,215,168) dalam range coklat terkunci; land interior (217,201,146), jarak land-sea 36,8 (metode subset pembanding: land 209,193,139 jarak 49,8 vs baseline 26,4, D kemarin 38,4, B penuh 53,7 — di antara D dan B, land tidak terlalu hijau). Dosis 1,0 = opsi D contact sheet, dosis terkunci 1,25; default renderer 0,0 = ep1 persis. Inset WORLD region ikut world final touchup ini. Config `sea_region_terkunci.touchup_land_sea_world` model `touchup-d-land-olive-dalam-pantai-sepia-dosis-naik`, gate `sea_region` menolak dosis/model lain. Acuan `world-olive-fill-kuat-20261223.png` (fill olive diperkuat Skipper 19:50 `touchup_fill_olive=0,35` hanya gain land total 1,60, outline sepia/label tidak diubah, land interior 212,198,143, render ulang layer base bukan patch) + `crop-pantai-world-touchup-d-naik-20261223.png`.
 
-## Sea region = warna sungai war (Skipper 2026-12-22 23:24)
+## Sea region lama — DIGANTIKAN (riwayat kunci 2026-12-22 23:24, bukan aturan aktif)
 
 > DIGANTIKAN sebagian: baca ATURAN-AKTIF + pembaruan sea world D/dosis +1/touchup di atas; seksi ini riwayat, bukan aturan aktif.
 
@@ -1800,8 +1906,161 @@ Skipper: "Micro denah castle", meneruskan 20:38 "20km. Tapi castle jangan berben
 
 > DIGANTIKAN sebagian: baca ATURAN-AKTIF + pembaruan sea world D/dosis +1/touchup di atas; seksi ini riwayat, bukan aturan aktif.
 
-Skipper: world laut tidak kebiruan tapi berwarna+grading seperti micro; cara fill sea region/tactical salah; warna berbeda dekat box subtitle/legend salah masking lagi; border judul atas ditinggikan karena seperti di-scale ke bawah. Konsul Opus (brief+jawaban `produksi-1258/loop-micro-war/brief-opus-empat-perbaikan-20261223.md` + `opus-empat-perbaikan-20261223.md`): (1) World sea grading micro — inti sungai micro terukur Kowalski (212,195,163), pigmen wash world (201,185,157) opacity 0,75, `sea_wash_cfg(level='world')`, level kebiruan hanya region+tactical, inset WORLD ikut parent world asli. (2) Sea region/tactical jalur Sonnet benar: masking selection ~land land-mask asli di `render_base` sebelum pantai/tekstur/label/furniture; fill paksa frame jadi/polygon kira-kira/heuristik warna dilarang. (3) Bercak dekat subtitle/legend = tambalan clone + `harmoniskan_patch` di frame final (selection warna mengenai plakat krem); produksi wajib render dari base/data, builder tidak boleh membuka PNG frame contoh, tidak ada patch/harmonisasi sesudah furniture; bukti diff dengan/tanpa furniture = 0 di luar rect furniture+12px. Frame contoh rantai lama yang bercaknya terbakar tidak diklaim bersih — dibersihkan hanya dengan render ulang dari data (integrasi render produksi masih terbuka). (4) Judul atas ditinggikan: ornamen 43->58px aspek aset 1200x137 dijaga (resize non-uniform lama penyebab gepeng), rect tinggi 92->108 y62-170, pusat teks dy79, garis dy102,4, font31/padding81/skala horizontal 0,90/y62 tetap, keep-out label y62-182. Config 24 blok + episode yaml, gate `sea_region` menolak world kebiruan lama, gate `judul_atas_region` menolak model/tinggi gepeng lama.
+Skipper: world laut tidak kebiruan tapi berwarna+grading seperti micro; cara fill sea region/tactical salah; warna berbeda dekat box subtitle/legend salah masking lagi; border judul atas ditinggikan karena seperti di-scale ke bawah. Konsul Opus (brief+jawaban `produksi-1258/loop-micro-war/brief-opus-empat-perbaikan-20261223.md` + `opus-empat-perbaikan-20261223.md`): (1) [DIGANTIKAN sea world D tonality land micro 2026-12-23] World sea grading micro lama — inti sungai micro terukur Kowalski (212,195,163), pigmen wash world (201,185,157) opacity 0,75, `sea_wash_cfg(level='world')`, level kebiruan hanya region+tactical, inset WORLD ikut parent world asli. (2) Sea region/tactical jalur Sonnet benar: masking selection ~land land-mask asli di `render_base` sebelum pantai/tekstur/label/furniture; fill paksa frame jadi/polygon kira-kira/heuristik warna dilarang. (3) Bercak dekat subtitle/legend = tambalan clone + `harmoniskan_patch` di frame final (selection warna mengenai plakat krem); produksi wajib render dari base/data, builder tidak boleh membuka PNG frame contoh, tidak ada patch/harmonisasi sesudah furniture; bukti diff dengan/tanpa furniture = 0 di luar rect furniture+12px. Frame contoh rantai lama yang bercaknya terbakar tidak diklaim bersih — dibersihkan hanya dengan render ulang dari data (integrasi render produksi masih terbuka). (4) Judul atas ditinggikan: ornamen 43->58px aspek aset 1200x137 dijaga (resize non-uniform lama penyebab gepeng), rect tinggi 92->108 y62-170, pusat teks dy79, garis dy102,4, font31/padding81/skala horizontal 0,90/y62 tetap, keep-out label y62-182. Config 24 blok + episode yaml, gate `sea_region` menolak world kebiruan lama, gate `judul_atas_region` menolak model/tinggi gepeng lama.
 
 ### World tanpa border oval — laut menyatu satu (Skipper 2026-12-23 06:02)
 
 Skipper menunjuk frame world-base-kita-fix: "Peta dunia ada border oval. Hilangkan border ovalnya dan jadikan border dan sisa warnanya menjadi satu". Border oval = tepi globe Robinson: sea wash lama hanya di dalam oval (selection `OCEAN_ONLY` = `~land` terpotong `GLOBE_MASK`) sehingga di luar oval kertas lebih terang (dua nada) dan meridian tepi lon +-180 terbaca sebagai garis oval. Aturan ep2+: world **tanpa border oval**, warna laut **menyatu satu sampai tepi frame**. Perbaikan di layer renderer/base, bukan masking/fill di atas PNG jadi: selection sea wash world = `~land` **seluruh frame** dari land mask asli (`mapstyle/sea_region.py` `WORLD_BORDER_OVAL`/`WORLD_SEA_SELECTION`, `sea_wash_cfg(level='world')`), renderer world dipanggil `render(..., tanpa_border_oval=True)` (meridian tepi tidak digambar, graticule laut tidak terpotong globe mask). Inset WORLD equirect memang tidak beroval; bila inset digambar Robinson aturan sama berlaku. Config `style.sea_region_terkunci.world_border_oval = tidak-ada-laut-menyatu-satu-sampai-tepi-frame` di 24 blok + episode yaml, gate `sea_region` ERROR ep2+ menolak config tanpa field itu dan deklarasi shot `world_border_oval`/`border_oval`/`globe_border` menyimpang. Kunci world lain tetap: B parchment olive tanpa legend, sea D tonality land micro tidak kebiruan, judul divider, subtitle plakat 24, border sobekan plat buku fill putih.
+
+## Aturan CUT/SCENE — ATURAN UJI Blok 4, penunjuk (vonis Skipper 2026-12-23 11:48 "Ikuti saran opus")
+
+**Satu sumber:** `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md` §"Aturan
+CUT/SCENE — ATURAN UJI Blok 4" (R1–R21, matriks transisi lengkap,
+22+12 keputusan Opus). Seksi ini hanya penunjuk, tidak menyalin
+aturan supaya tidak basi sendiri (anti-revert 11:22-11:23).
+Status: **aturan uji klip Blok 4 bersuara, bukan kunci final,
+bukan gate** — kunci final menunggu klip bersuara sesudah ASR
+divonis Skipper. Inti yang mengikat pekerjaan map-timeline
+selama uji: tactical→war cut bersih jangkar kota sama,
+war→region lewat panel penyangga, panel lintas cut bukan zoom,
+antarblok hard cut gambar + teks kartu fade **[DIGANTIKAN 2026-12-23 Rel Fullscreen]**, beat terikat kata
+VO onset 0–300 ms maks 1 dtk, jam peta diam hanya direset beat
+kata VO, peta kosong/diam >3 dtk peringatan, >6 dtk wajib alasan tertulis/ganti visual (batas Skipper; aturan uji lama maks 8 dtk DICABUT 2026-12-24), label tactical yang
+diucapkan dipin + kontras (label lain tidak disembunyikan),
+judul/legend sembunyi saat fullscreen masih uji. Skill editor
+yang dirujuk = `beegnyc-editing-taste-baru`; bagian repo lama
+`beegnyc-editing-taste` yang bertentangan tidak berlaku ep2.
+Indeks: `ATURAN-AKTIF.md` baris "Cut/scene".
+
+## Pengaman aset basi anti-revert (vonis Skipper 2026-12-23 13:56)
+
+Penunjuk, satu sumber di `ATURAN-AKTIF.md` §"Aturan proses
+anti-revert" butir 5: aset produksi wajib tercatat asal-usulnya
+(`MANIFEST-ASAL-USUL.json`), registry kunci bertanggal
+`tools/kunci-aturan.json`, gate `tools/cek_aset_basi.py cek`
+menolak aset basi/tidak tercatat masuk render/prototipe/contact
+sheet (placeholder tidak terkecuali), dan checklist diff pra-tampil
+`tools/cek_aset_basi.py checklist` wajib dilampirkan sebelum hasil
+ditunjukkan ke Skipper.
+
+## Rel Fullscreen Engine (vonis Skipper 2026-12-23 13:57–14:18)
+
+Penunjuk, satu sumber di `ATURAN-AKTIF.md` baris "Rel Fullscreen":
+transisi tiap perpindahan blok memakai `engines/rel-fullscreen-engine/`
+(background parchment satu lembar utuh TERKUNCI 2026-12-23 14:28, generate ulang utuh per episode judul di dalam generate, dilarang tumpuk/patch judul code, dan dilarang patch elemen hingga background asli terhapus/tertutup (Skipper 15:13; menyatu = generate ulang utuh) + rel image
+code per arc warna sendiri berhimpit rapat di tengah, font arc sangat
+kecil, node kecil, tanpa angka tahun di rel (tahun di caption bawah
+still + small description script; aturan lama tahun di rel DIGANTIKAN
+14:41–14:55), still kecil beragam tegak acak atas-bawah leader line,
+rel di atas fullscreen, zoom out → jeda rel → zoom still → peta).
+Model rel TERKUNCI Skipper 2026-12-23 14:55 (model penataan/proporsi/
+posisi rel tengah, bukan background image acuan):
+`engines/rel-fullscreen-engine/contoh/rel-model-terkunci-20261223.webp`
++ `contoh/ATURAN-REL.md`; parameter engine `MODEL_REL`/`model_rel`.
+Engine wajib checklist 5 masukan (Skipper 2026-12-23 14:24):
+1 Background, 2 Rel timeline, 3 Script, 4 Gambar still asli
+(placeholder hanya --pratinjau, tidak lolos final), 5 Peta — render
+final menolak bila satu saja gagal.
+Background TERKUNCI (Skipper 2026-12-23 14:28 "Oke. Kunci"): background acuan disepakati, hanya teks judul diganti judul episode, style font/penataan/hierarki sama persis acuan (judul besar serif kiri atas, subjudul italic, ornamen kompas, baris kecil caps), sistem generate ulang utuh per episode — judul code Alegreya/patch DIGANTIKAN. Contoh acuan terkunci + aturan membuat background:
+`engines/rel-fullscreen-engine/contoh/background-baghdad-judul-episode.png` + `contoh/ATURAN-BACKGROUND.md`.
+Antarblok hard cut aturan uji DIGANTIKAN Rel Fullscreen.
+Pengaman anti final palsu (review Opus 2026-12-23 sore, perintah
+Skipper 15:57) + gerak tanpa crossfade + daftar TERTUNDA vonis:
+satu sumber `engines/rel-fullscreen-engine/README.md` §"Pengaman anti
+final palsu" dan §"TERTUNDA vonis Skipper". Ringkas: small description
+wajib dari script utuh (tidak terpotong), still unik milik bloknya,
+daftar blok config = heading naskah, pratinjau/mockup bertanda di
+piksel dan ditolak gate, atestasi aset hanya vonis Skipper bertanggal.
+
+## Judul fade + tahun pojok (Skipper 2026-12-23 21:06)
+
+Atas klip uji Blok 4 Skipper: title hanya muncul beberapa detik di
+awal blok lalu fade, menyisakan tahun di pojokan. Judul atas
+`Act {babak}. {Arc}: {Blok} ({tahun})` karena itu **bukan furniture
+permanen**: tampil di awal blok, fade keluar, sesudahnya hanya
+**tahun di pojok kiri atas** yang tetap tampil (war/micro digeser ke
+kanan kompas agar tidak menumpuk). Tahun pojok digambar juga selama
+judul tampil supaya tidak muncul mendadak saat fade selesai.
+
+Angka detik **tidak disebut Skipper**: tampil 3,0 dtk + fade 0,5 dtk
+adalah **nilai UJI belum kunci**, menunggu vonis mata atas klip
+berikutnya; jangan dikutip sebagai vonis Skipper. Sumber angka:
+config `style.judul_atas_region_terkunci.tampil_awal_dtk_uji` /
+`fade_dtk_uji` (24 config blok + yaml), default engine
+`ep2_frame.JUDUL_TAMPIL_AWAL_DTK_UJI`/`JUDUL_FADE_DTK_UJI`, alpha
+`ep2_frame.judul_alpha(t_blok, cfg)`, tahun
+`ep2_frame.draw_tahun_pojok`, `block_engine` meneruskan `t_blok=t`
+(waktu sejak awal blok). Frame diam/acuan (`t_blok=None`) tetap
+berjudul penuh. Gate preflight `judul_atas_region` menolak config
+tanpa field fade/tahun pojok atau angka menyimpang dari nilai uji
+yang tercatat.
+
+## Beat informasi + peran peta — DISETUJUI Skipper 2026-12-24, uji Blok 4 + Blok 6
+
+Status: **disetujui Skipper 2026-12-24 08:05** ("Boleh ini aku
+sepakat saran opus"); uji pertama Blok 4 + Blok 6. Satu sumber redaksi di
+`ATURAN-AKTIF.md` butir "Beat informasi + peran peta"; seksi ini
+penunjuk. Inti: unit keputusan visual = beat informasi VO; peta
+fullscreen/orientasi singkat ±2–3 dtk/latar-keymap sementara/tidak
+tampil (inset hanya di data sheet, still bersih didahului zoom lokasi: ATURAN-AKTIF [G24-INSET]); uji empat pertanyaan (relasi, terlihat, baru, uji hilang);
+satu visual utama per beat; persen audit bukan kuota. Bahan uji:
+`~/workspace/your_files/uji-beat-informasi-blok4-blok6-20261224.md`.
+
+## Revisi frame-by-frame — vonis Skipper 2026-12-24 08:52, aturan uji frame diam
+
+Penunjuk saja. Redaksi penuh: `ATURAN-AKTIF.md` seksi
+"Revisi frame-by-frame" (inset hanya data sheet, still bersih + zoom lokasi, manusia vs ruang,
+level = informasi, world di-zoom, prolog api terkumpul, enam ★
+B1/S1/S2/V1/V2/V3, Salé). Ambang area aman **70% = aturan uji**; V1
+**2 dtk = aturan uji**, khusus still. Motif koin/tagihan **DITUNDA**.
+Disetujui 08:52 ("oke lakukan"); registry `revisi-frame-by-frame-*`.
+**Isi bergiliran + transisi lambat (vonis Skipper 2026-12-24 12:01,
+aturan uji prolog):** api titik kode dibesarkan + label nama saat
+beat-nya, lain redup; isi bergiliran api → still bersih → zoom in →
+zoom out; peta sama dua beat berturut ditolak WARN `beat_peta_sama`;
+zoom/geser pelan satu gerak per transisi, durasi ±3 dtk usulan uji
+belum kunci. Redaksi ATURAN-AKTIF butir 8 seksi revisi.
+**Still penanda tempat (catatan Skipper 2026-12-24 12:05, aturan
+uji belum kunci final):** still fullscreen yang menandakan tempat
+wajib didahului zoom-in peta ke lokasinya pada beat sebelumnya;
+still bersih tanpa inset (inset hanya data sheet). WARN
+`beat_still_tanpa_zoom_lokasi` + `beat_inset`. Redaksi
+ATURAN-AKTIF butir 8 gabungan.
+
+## Aturan uji prolog — Vox versi klasik (2026-12-24)
+
+Status: **ATURAN UJI PROLOG, belum kunci final sampai klip bersuara divonis mata/telinga Skipper**.
+Redaksi penuh hanya di `ATURAN-AKTIF.md` seksi bernama sama. Urutan
+kerja saat merencanakan beat prolog maupun blok lain:
+
+1. Tandai kata tempat dan kata kejadian. Zoom berjalan di kata tempat,
+   still masuk di kata kejadian [UP-URUT]; still bersih [UP-STILL].
+2. Pilih alat dari isi kalimat: peta, still, dan data sheet sejajar
+   [UP-PETA]; isi bergiliran, peta tidak sama dua beat berurutan
+   [UP-GANTI].
+3. Api yang disebut besar dan berlabel nama VO, yang lewat redup
+   [UP-API].
+4. Satu gerak kamera pelan per transisi [UP-GERAK]; world yang di-zoom
+   memakai base 3840 [UP-TAJAM] (`peta/base_zoom_1258.py`,
+   `peta/kamera_world.py`).
+5. Data sheet menurut jumlah informasi [UP-SHEET]; insetnya potongan
+   wilayah, terbaca di ponsel [UP-INSET].
+6. Jalankan preflight dan `siapkan_prolog.py --cek`. WARN dijawab, bukan
+   dibungkam.
+
+## Keputusan 24 Des, gelombang 1 — penunjuk
+
+Redaksi penuh: `ATURAN-AKTIF.md` seksi "Gelombang 1 ep2". Saat
+merencanakan peta baca: [G24-PETA] peran peta ikut beat VO;
+[G24-INSET] inset anchor (aturan uji, belum kunci); [G24-X] X1–X3
+(aturan uji WARN, belum vonis resmi); [G24-HARDCUT] (kecuali Rel
+Fullscreen dan zoom 0,8 dtk); [G24-V] V1 hanya still; [G24-S1],
+[G24-S2]; [G24-SHEET] flow sheet → klip → blok; [G24-ASET] empat status;
+[G24-ZOOM] zoom 0,8 dtk **belum tergambar**; [G24-GATE] gate wajib tiap
+kali.
+
+**Data sheet fullscreen (catatan Skipper 2026-12-24 12:10, aturan
+uji belum kunci final):** data sheet boleh fullscreen, acuan jumlah
+informasi — detail banyak fullscreen, detail sedikit panel di atas
+peta/still. WARN `beat_data_sheet_kecil`. Redaksi ATURAN-AKTIF
+butir 8 gabungan, [UP-SHEET], katalog PANEL-DATA-SHEET.

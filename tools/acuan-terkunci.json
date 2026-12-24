@@ -1,0 +1,138 @@
+{
+ "_status": "SATU manifest acuan terkunci per level (preventif vonis Skipper 2026-12-23 19:25 'Preventif', sesudah sheet lima level dan frame pucat salah ditunjuk sebagai terkunci). Sheet/frame/config TIDAK lagi jadi acuan sendiri-sendiri: acuan hanya entri di sini (file+sha256+ciri). Gate tools/cek_aset_basi.py menolak frame peta yang ukuran/median tan/outline-nya tidak cocok ciri levelnya dan menolak file ditarik. Mengganti acuan = vonis Skipper baru + update manifest ini + ATURAN-AKTIF + skill + checklist + registry pada saat yang sama.",
+ "ukuran_frame": [
+  1920,
+  1080
+ ],
+ "toleransi_median_tan": [
+  8,
+  8,
+  10
+ ],
+ "level": {
+  "world": {
+   "file": "world-olive-fill-kuat-20261223.png",
+   "vonis": "Skipper 2026-12-23 07:04 sea D + 07:17 touchup D dosis 1,25 + 19:50 label tidak diperbaiki, outline pantai sepia sudah benar, feel olive fill diperkuat (touchup_fill_olive=0,35 hanya gain land, render ulang layer base bukan patch)",
+   "lingkup": "ACUAN WARNA/GRADING SAJA. Negara, label, dan judul di gambar ini (isi peta 1204, subtitle Blok 4) bukan acuan isi.",
+   "ciri": [
+    "outline pantai sepia (84,64,42) alpha 219 lebar UW+1 terpisah dari fill, TIDAK diubah 19:50",
+    "fill darat olive diperkuat gain total 0,904/0,936/0,904 (dosis fill 1,60), land interior terukur 212,198,143",
+    "sea D tonality land micro tidak kebiruan, menyatu sampai tepi frame, tanpa border oval, sea median 243,215,168",
+    "tanpa legend/inset; label tidak diperbaiki (Skipper 19:50)"
+   ],
+   "target_median_tan": [
+    242,
+    215,
+    167
+   ],
+   "sepia_outline_frac_min": 0.003,
+   "path": "~/workspace/your_files/world-olive-fill-kuat-20261223.png",
+   "sha256": "331eceb88ae12a66c7332b7fda1d436d4b9a26a0e565dd7fdf9f05c34b0855e9"
+  },
+  "region": {
+   "file": "region-wash-kuat-terkunci-20261223.png",
+   "vonis": "Skipper 2026-12-23 20:55 'Oke kunci' wash kuat region (uji 20:15 model gradasi sama render ulang base bukan patch) + aturan wash region+tactical jangan menyerupai parchment, wajib terbaca beda dari parchment base; target land war 242,215,167",
+   "ciri": [
+    "wash kuat terkunci: peak act 0,80 bg 0,55 vas 0,65 grey 0,44, fill tengah 0,24, lebar gradasi 16 px",
+    "wash terbaca beda dari parchment base, tidak sewarna/menyatu parchment (aturan 20:55; cek mata, parameter peak/fill terkunci pengaman terukur)",
+    "land non-wash terukur 240,213,165 dalam toleransi target war 242,215,167",
+    "inset parent asli 272x154, legend 272 tanpa Shield, banner hanya region+tactical",
+    "catatan frame acuan wash: panel shot B4-01 tidak tampil dan subtitle terpotong adalah isi shot, bukan ciri wash"
+   ],
+   "target_median_tan": [
+    242,
+    215,
+    167
+   ],
+   "path": "~/workspace/your_files/region-wash-kuat-terkunci-20261223.png",
+   "sha256": "a6cf18f65f5ef65fe1d9e93d1b7b1979528f06f3c3b528af64fd56f4935f1e2b"
+  },
+  "tactical": {
+   "file": "tactical-wash-kuat-terkunci-20261223.png",
+   "vonis": "Skipper 2026-12-23 20:55 'Oke kunci' wash kuat tactical (uji 20:15 model gradasi sama render ulang base bukan patch) + aturan wash region+tactical jangan menyerupai parchment, wajib terbaca beda dari parchment base; target land war 242,215,167",
+   "ciri": [
+    "wash kuat terkunci: peak act 0,80 bg 0,55 vas 0,65 grey 0,44, fill tengah 0,24, lebar gradasi 16 px",
+    "wash terbaca beda dari parchment base, tidak sewarna/menyatu parchment (aturan 20:55; cek mata, parameter peak/fill terkunci pengaman terukur)",
+    "land non-wash terukur 243,215,169 dalam toleransi target war 242,215,167",
+    "inset parent asli 272x154, legend 272 tanpa Shield, banner hanya region+tactical"
+   ],
+   "target_median_tan": [
+    242,
+    215,
+    167
+   ],
+   "path": "~/workspace/your_files/tactical-wash-kuat-terkunci-20261223.png",
+   "sha256": "918fe26b961fd544b6b7ded6e79496113bc3c67a4d3956470a918e75510bea4e"
+  },
+  "war": {
+   "file": "war350-grading-fix-20261223.png",
+   "vonis": "acuan warna war/micro Skipper 2026-12-22 23:19; banner war dilarang 2026-12-23 09:26 (frame acuan warna, bukan bukti banner)",
+   "ciri": [
+    "terrain generatif Cannae sepia, moving object code",
+    "tanpa banner",
+    "inset TACTICAL asli"
+   ],
+   "target_median_tan": [
+    242,
+    215,
+    167
+   ],
+   "path": "~/workspace/your_files/war350-grading-fix-20261223.png",
+   "sha256": "4c578f8bcb7e3e9a5652ce85bad83f9d5a0af3e1442fe88a203f6f5e43e69edc"
+  },
+  "micro": {
+   "file": "blok4-micro-20km-garnisun-dinding-20261223.png",
+   "vonis": "Skipper 2026-12-23 10:33 micro 20km, 11:35 garnisun dinding 'Oke kunci'",
+   "lingkup": "ACUAN DENAH + GRADING SAJA. Garnisun diam di gambar ini tidak ditiru: garnisun diam dan tidak melakukan kontak tidak digambar (Skipper 2026-12-24 07:39).",
+   "ciri": [
+    "denah datar tampak atas 20 km",
+    "tengah kota bersih; blok garnisun di gambar ini memakai biru lama yang DIGANTIKAN (45,105,185) sejak 2026-12-24 07:07, bukan ciri warna",
+    "tanpa banner, inset WAR"
+   ],
+   "target_median_tan": [
+    245,
+    218,
+    170
+   ],
+   "path": "~/workspace/your_files/blok4-micro-20km-garnisun-dinding-20261223.png",
+   "sha256": "e0cb443037c26ff6553443fc02cf373475e94bf3e1878f17bc481b5d8a95a1e0"
+  }
+ },
+ "ditarik": [
+  {
+   "file": "contact-sheet-lima-level-final-dosis1-20261223.png",
+   "sha256": "6907b93d94fed579aee9624553eda81b1f39de05d8aea2297febd9519157d37d",
+   "alasan": "DITARIK 2026-12-23 19:25: komposit pra-kunci (world=world-sea-d-final sebelum touchup outline+fill D 07:17, war/micro sebelum banner 09:26/micro20/garnisun) dan bukan frame 1920x1080; jangan ditunjuk/dipakai sebagai acuan terkunci"
+  },
+  {
+   "file": "world-sea-d-final-20261223.png",
+   "sha256": "2697e20492873c87f96b173d0ec546a4b049aeb17add8a6adbe20562903c5eb2",
+   "alasan": "DIGANTIKAN sebagai acuan world oleh world-touchup-d-naik-final (outline pantai sepia + fill olive diperdalam, Skipper 07:17); inset WORLD produksi wajib dari acuan world manifest, bukan file ini"
+  },
+  {
+   "file": "world-touchup-d-naik-final-20261223.png",
+   "sha256": "41d20fcb26de9a294f44a4c1f0b9a99a6618932456e75aa25891f54b4a476185",
+   "alasan": "DIGANTIKAN sebagai acuan world 2026-12-23 19:50 oleh world-olive-fill-kuat (fill olive diperkuat, outline sepia+label tetap)"
+  },
+  {
+   "file": "panel-t3-dosis1-card-terkunci-20261223.png",
+   "sha256": "b5056c9eb7750b0ba11739708f773ca38dd2522e835a82bfd62bff187f79ad09",
+   "alasan": "DIGANTI NAMA jadi region-map-20261223.png (Skipper 2026-12-23 19:48) lalu dirender ulang target war; nama panel variasi untuk region tidak dipakai lagi"
+  },
+  {
+   "file": "tactical1000-final-dosis1-20261223.png",
+   "sha256": "1145467d38071a64613d00743b88d139c4f773d385bcf989a40b38387630ae4e",
+   "alasan": "DIGANTIKAN sebagai acuan tactical 2026-12-23 19:48 oleh tactical-target-war (target RGB = war, kurang coklat)"
+  },
+  {
+   "file": "region-map-20261223.png",
+   "sha256": "8f6b0cf6a3738d4e3b8977a53a7def8994cb005429a129632a2cfa08cb8af00f",
+   "alasan": "DIGANTIKAN sebagai acuan region 2026-12-23 20:55 oleh region-wash-kuat-terkunci-20261223.png (wash kuat terkunci Skipper 'Oke kunci'; wash jangan menyerupai parchment)"
+  },
+  {
+   "file": "tactical-target-war-20261223.png",
+   "sha256": "bd33164cb1bb8d0eaa121faca384ab4e65ed7be39608cda134ffccb7444e7f35",
+   "alasan": "DIGANTIKAN sebagai acuan tactical 2026-12-23 20:55 oleh tactical-wash-kuat-terkunci-20261223.png (wash kuat terkunci Skipper 'Oke kunci'; wash jangan menyerupai parchment)"
+  }
+ ]
+}

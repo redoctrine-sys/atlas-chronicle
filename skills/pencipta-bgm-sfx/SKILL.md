@@ -307,12 +307,25 @@ Dokumenter Juliane versi panjang adalah antrean nyata pertama skill ini:
 
 Butir-butir ini **menggantikan aturan clipper di atas** bila produksi memakai skill `map-timeline` (sumber: `map-timeline` §0 L1, §3.9, §4; `script-forge/references/standar-lintas-skill.md` §1).
 
+> **Aturan audio ep1 = EP1 SAJA (P0-1, 2026-12-23):** lima hening
+> besar 4 dtk, lonceng Innocent, slap panel pertama tiap blok,
+> jeda pindah 1,2 dtk / [NAPAS] 2,5 dtk, dan susunan musik per
+> babak pilot 1204 di bawah hanya episode 1 apa adanya. Ep2:
+> hening jeda napas **3 dtk** hanya di batas babak + pukulan
+> terberat, sesudah JN yang diucapkan di atas gerak Rel (vonis
+> Skipper 2026-12-23 17:40; urutan lama uji Blok 4 [DIGANTIKAN 2026-12-23 17:40]: hening dulu baru ringkasan);
+> transisi biasa tanpa hening, bed BGM/ambience jalan terus di bawah JN; dan **BGM/SFX pakai ulang ep1** (vonis Skipper
+> 2026-12-23 10:11 "Pakai ulang"; The Pyre terpasang di klip uji
+> Blok 4) — baris Audio di `skills/map-timeline/ATURAN-AKTIF.md`
+> + `_status` di `episode_audio_1258.json`. Butir ep2+ eksplisit
+> (BGM/SFX dramatis) tetap berlaku ep2+.
+
 - **Loudness: satu pemilik angka di `assembly-and-delivery`** (−16 LUFS
   ±0,5, TP ≤ −1,0 dBTP final; target pra-encode TP −1,5). Skill ini
   tidak menetapkan angka sendiri dan tidak meminjam angka format lain
   (−14 platform, −18 stickman/clipper, TP −1,5 clipper K9).
 - **Musik: bebas royalti saja — JANGAN Hans Zimmer / musik berhak cipta (Content ID).** Sumber hanya dari §3.1 — tabel utama (Pixabay/Mixkit, tanpa atribusi) atau tier ber-atribusi di paragraf bawah tabel (mis. Incompetech CC BY 4.0 — sah dengan atribusi persis di kartu kredit penutup + deskripsi video, §5.1). Trek Pixabay tetap wajib cek penanda Content ID (§4.2). Musik berhak cipta apa pun, termasuk trek trailer film, tidak dicari dan tidak dipakai — gerbang lisensi §1.2 tetap berlaku, dan klaim Content ID atas trek berhak cipta adalah kegagalan, bukan risiko yang diterima.
-- **Musik (Opus 5–9 #5, disetujui Skipper 2026-12-09):** arah/penempatan musik per babak di bawah (L25): yang berlaku: bed 18–22 LU di bawah VO; **tanpa ducking** (aturan ducking video-creator A6 tidak berlaku untuk format ini); kuota pencarian 12 musik + 15 SFX.
+- **Musik (Opus 5–9 #5, disetujui Skipper 2026-12-09):** arah/penempatan musik per babak di bawah (L25): yang berlaku: **perlindungan VO tetap — bed dijaga 18–22 LU di bawah VO** saat VO bicara (tanpa ducking otomatis video-creator A6; yang wajib hasil akhirnya: bed di bawah VO, bukan mekanisme ducking-nya); kuota pencarian 12 musik + 15 SFX.
 - **SFX wajib untuk episode ini (map-timeline §3.9, §4):**
   1. **SFX kolase per kemunculan, tunduk batas ≤6/menit + ≤1 per 5 dtk [T] (v1.1.3)** (map-collage-events K6 + §6): slap tempel kertas untuk tiap kartu, panel, atau potongan yang masuk **[diamandemen L25: bunyi "slap" cukup untuk panel pertama tiap blok, bukan tiap panel]**; ketik setiap 2 huruf, spidol, ketuk rel, dan peel hanya bila total SFX tetap ≤6/menit; whoosh hanya gerak jauh; label/legenda tanpa SFX. Level awal di map-collage-events §6. Placeholder sintetis di `map-collage-events/scripts/sfx/` WAJIB diganti trek berlisensi dari skill ini. Jumlah cue dibaca dari shot plan terkunci. SFX identik berjarak < 3 frame digabung (A6, map-collage-events §6). — **pelan, tidak menutupi narasi** (puncak di bawah VO). Aturan §2.2 "pop/ding 1 per klip, di kartu akhir saja" **MATI** untuk format ini. Kata kunci pencarian: `paper slap`, `paper tear`, `typewriter key`, `marker scribble`, `soft whoosh`, `wooden tick` (§3.2).
   2. **SFX sapuan tahun** — 1 per sapuan tahun antarjendela (mesin progresi 10–20 dtk).
@@ -340,8 +353,9 @@ Butir-butir ini **menggantikan aturan clipper di atas** bila produksi memakai sk
   bisa ditunjuk di beat (§2) — mis. kontak perang, gerbang
   runtuh, lonceng, pasar — bukan bunyi tempelan di tiap shot.
   Batas yang tidak berubah: hierarki VO dominan tetap (gate
-  keras VO–BGM di kepala skill; ducking/perlindungan VO tetap —
-  saat VO bicara BGM/SFX dijaga di bawah VO dan tidak menutupi
+  keras VO–BGM di kepala skill; perlindungan VO tetap —
+  saat VO bicara BGM/SFX dijaga di bawah VO (bed 18–22 LU di
+  bawah VO, tanpa ducking otomatis A6) dan tidak menutupi
   narasi), batas kepadatan SFX [T] di atas tetap, dan gerbang
   lisensi tetap (§3.1/§5.1: efek dramatis tidak membenarkan trek
   berhak cipta atau sumber belum terverifikasi). Angka level
@@ -363,7 +377,7 @@ Butir-butir ini **menggantikan aturan clipper di atas** bila produksi memakai sk
 
 **Status: [usulan uji], BUKAN aturan** (vonis Skipper
 2026-12-22: "Jangan jadi aturan dulu"). Dari ekstraksi 22
-tutorial (`beegnyc-editing-taste`, status verifikasi bertingkat;
+tutorial (repo lama `beegnyc-editing-taste` — **tidak berlaku ep2 bila bertentangan**; acuan editor ep2 = `beegnyc-editing-taste-baru` + registry `status-sumber.md` di repo itu, tingkat bukti jangan disalin ke sini;
 08/17–22 belum live, bukan dasar aturan): whoosh = gerak/pan,
 riser = tegangan naik, dalam usulan taste ini disertai pelepasan [usulan uji, bukan wajib], impact hanya
 peristiwa nyata, click = penanda kecil; SFX se-key BGM, bus per

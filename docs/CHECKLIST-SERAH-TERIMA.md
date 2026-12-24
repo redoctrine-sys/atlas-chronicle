@@ -113,6 +113,12 @@ dokumen ini hanya soal penyerahannya antar-agent.
 - [ ] Naskah terkunci tidak diubah tanpa izin Skipper.
 - [ ] Vonis mata/telinga Skipper mengalahkan gate; stop rule
       perbaikan berlaku (hanya cacat fakta/terlihat normal).
+- [ ] Acuan terkunci hanya dari manifest `tools/acuan-terkunci.json`
+      (file+hash+ciri per level); `cek_aset_basi.py acuan
+      --verifikasi-manifest` lolos; sheet ditarik tidak ditunjuk.
+      Region map (nama baru panel variasi 19:48) + tactical target
+      RGB = war 242,215,167; world fill olive diperkuat 19:50,
+      outline sepia/label tetap.
 - [ ] Perbaikan wajib masuk engine/data + skill + checklist,
       bukan hanya gambar.
 - [ ] Sonnet memperbaiki, Opus review saja; Code review-only
@@ -202,4 +208,54 @@ sengaja melanggar harus FAIL, kasus sah harus lolos).
 - [x] Border judul divider acanthus 23:02 (Skipper "Pakai ini saja"): ornamen simetris sepia-emas di atas teks seperti semula + bawah hanya garis lurus divider, tanpa border samping/panel persegi, CENTER atas y8 tinggi102px/1080p; aset ornamen sekali generate original `mapstyle/assets/divider-acanthus-sepia.png` (bukan salinan gambar referensi), renderer `draw_divider_title_panel`, model config `act-arc-blok-tahun-divider-acanthus-atas-garis-bawah-center`, gate judul_atas_region menolak model panel ornamental lama dan model divider atas-bawah lama; acuan border-judul-divider-atas-garis-bawah-20261222.png (judul saja, tanpa peta).
 - [x] Lima level terkunci + tactical apply region (Skipper 2026-12-22 23:09): satu paket furniture world/region2000/tactical1000/war350/micro20 (micro 20 + blok pasukan skala 0,70, Skipper 2026-12-23 10:33/10:34 menggantikan micro10), world tanpa legend/inset, inset parent region=world tactical=region war=tactical micro=war, micro20 denah bukan terkunci; config lima_level_terkunci 24 blok + yaml, gate lima_level ERROR ep2+, acuan contact-sheet-lima-level-terkunci-20261222.png. Integrasi renderer produksi generatif/dot-block/border/inset asli belum selesai.
 - [x] Koreksi sea wash masking selection (Skipper 2026-12-22 23:52-23:56, konsul Sonnet): fill paksa frame jadi/polygon pantai kira-kira/heuristik warna DILARANG produksi; sea wash world+region+tactical = layer `render_base` selection `~land` land mask asli sebelum garis pantai/paper_texture/label, pigmen (172,199,217) opacity 0,75 pooling pantai asli alpha darat 0; model `sea-wash-masking-selection-land-mask-base` config 24 blok+yaml, gate sea_region menolak model fill paksa lama, recolor dihapus. Aset world ep2 masih TODO dibangun dari land mask asli.
+- [x] Wash kuat region+tactical TERKUNCI (Skipper 2026-12-23 20:55 "Oke kunci"): gradasi 16 px peak act 0,80/bg 0,55/vas 0,65/grey 0,44 fill tengah 0,24; aturan wash region+tactical jangan menyerupai parchment, wajib terbaca beda dari parchment base (cek mata per frame, gate preflight menolak peak/fill menyimpang, ambang piksel tidak dikarang); acuan manifest region/tactical wash-kuat-terkunci, frame lama ditarik.
 - [ ] Empat perbaikan Opus 2026-12-23 00:01: world sea grading micro (212,195,163) tidak kebiruan; sea region/tactical masking selection land mask; bercak subtitle/legend = patch+harmonisasi frame final dilarang, render dari data + diff furniture 0; judul ornamen 58px aspek dijaga rect108. Integrasi render produksi dari data + frame contoh bersih masih terbuka.
+- [x] Judul fade + tahun pojok (Skipper 2026-12-23 21:06 atas klip Blok 4): title hanya beberapa detik di awal blok lalu fade, tahun pojok kiri atas tetap tampil (war/micro kanan kompas). Angka tampil 3,0 dtk + fade 0,5 dtk = UJI belum kunci, bukan vonis Skipper. Propagasi: ATURAN-AKTIF baris Judul atas, SKILL §"Judul fade + tahun pojok", config 24 blok + yaml `tampil_awal_dtk_uji`/`fade_dtk_uji`/`tahun_pojok`, engine `ep2_frame.judul_alpha`/`draw_tahun_pojok` + `block_engine t_blok=t`, gate preflight `judul_atas_region`, registry `judul-fade-tahun-pojok`. Belum render produksi; vonis angka menunggu klip berikutnya.
+- [x] Pop-up still tokoh penting (Skipper 2026-12-23 21:09-21:10, aturan/skill 21:19): kalimat aktif tokoh penting di shot peta = pop-up panel di atas peta, bukan fullscreen (fullscreen hanya Rel antarblok + selingan terkunci); tidak tutup subjek keras; QC review_kontinuitas saat generate. Propagasi ATURAN-AKTIF + story-and-shots §Aturan still episode 2+ + registry pop-up-still-tokoh-penting. Render produksi pop-up per blok menyusul paket render.
+- [x] Movement war/micro terintegrasi (perintah Skipper 2026-12-23 21:35-21:36): `mapstyle/movement.py` + data `war.gerak` + gate `gerak` + `tools/test_movement.py`; aset terkunci tidak berubah, peta statis identik piksel.
+- [ ] Movement Blok 4: vonis mata Skipper atas rute/ketukan B4-05/B4-06/B4-09/B4-10 (rute schematic, detik kata PERKIRAAN sampai `kata_ts` ada).
+- [ ] Pra-tampil war/micro (aturan terkunci Skipper 2026-12-24 07:39): garnisun diam dan tidak melakukan kontak tidak ada bloknya; kontingen vassal disebut VO tampil beda warna berlabel asal; shot kontak menampilkan kontak; keluar castle hanya bila naskah menyebut keluar/menyerah/sortie; legend hanya pihak yang tampil. Gate `pasukan_beraksi` bersih sebelum frame ditunjukkan. Banjir/air: wash tak beraturan dari tanggul jebol menutupi kamp, bukan lingkaran/oval geometris; kamp di dalam air, label tanggul+kamp terbaca; gate `banjir_bentuk` bersih (Skipper 2026-12-24 08:02).
+- [x] Pasukan hanya tampil bila beraksi (Skipper 2026-12-24 07:23-07:24): B4-05/B4-06 garnisun Abbasid diam dan tidak melakukan kontak dihapus + legend tanpa Abbasids; B4-06 kontingen Georgian/Armenian beda warna berlabel asal masuk bergerak; B4-09 kontak banjir (air+morph+rout pasukan lapangan); B4-10 rombongan khalifah keluar gerbang (bukan sortie). Gate preflight `pasukan_beraksi`, skill/ATURAN-AKTIF/registry `pasukan-beraksi-saja`. Asal Armenia + titik kamp/tanggul/gerbang [BELUM VERIFIED].
+- [x] Rigging per model perang terpasang sebagai UJI (perintah Skipper 2026-12-23 21:38-21:42): 5 skill `skills/rigging-*`, `mapstyle/rigging.py`, kait `block_engine` + gate `gerak`, `tools/test_rigging.py`; aset terkunci tidak berubah.
+- [ ] Rigging per model perang: vonis mata Skipper atas rasa gerak tiap model, nama terrain A-D, dan olak kapal (elemen baru). Belum ada shot Blok 4 yang memakainya; base laut generatif untuk naval belum ada; symlink custom-skills + daftar INTI `cek_skill_kanonik` menunggu kunci.
+- [ ] Rig anti-kaku movement [UJI, BELUM KUNCI] (perintah Skipper 2026-12-23 21:38): terpasang di `mapstyle/movement.py` (`war.gerak.rig`, `pisah`, `desak`, `gelombang`, `regroup`, `gentar`), default mati dan identik gerak lama; data Blok 4 belum memakainya. Menunggu vonis mata Skipper atas `klip-bukti-rigging-movement-20261223.mp4`.
+- [ ] Revisi frame-by-frame aturan uji (vonis Skipper 2026-12-24 08:52
+      "oke lakukan"): redaksi di `skills/map-timeline/ATURAN-AKTIF.md`
+      seksi "Revisi frame-by-frame"; registry `revisi-frame-by-frame-*`.
+      70% dan 2 dtk = aturan uji; motif koin/tagihan DITUNDA. Belum lolos
+      sebelum frame diam prolog divonis mata Skipper.
+- [ ] Keputusan 24 Des gelombang 1 (ATURAN-AKTIF seksi "Gelombang 1 ep2",
+      [G24-*]): X1–X3, hard cut bawaan, flow sheet = aturan uji belum
+      vonis resmi (WARN); [G24-GATE] dijalankan sebelum tiap sheet/blok
+      ditunjukkan; zoom 0,8 dtk belum tergambar. Status dan yang
+      tertunda: `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md` §"Keputusan 24 Des
+      2026".
+
+- [ ] Aturan uji gabungan sejak contact sheet prolog (Skipper
+      2026-12-24 12:01–12:10, digabung 12:11; ATURAN-AKTIF butir 8
+      gabungan, belum kunci final): (satu) isi bergiliran
+      api–still–zoom in–zoom out, peta sama berturut WARN
+      `beat_peta_sama`; 2 transisi pelan satu gerak kamera, durasi
+      zoom ±3 dtk usulan belum kunci; 3 api titik dibesarkan berlabel,
+      lain redup; 4 inset di atas still kurang oke, still bersih,
+      inset hanya data sheet, WARN `beat_inset`; 5 still fullscreen
+      penanda tempat didahului zoom lokasi, WARN
+      `beat_still_tanpa_zoom_lokasi`; 6 data sheet boleh fullscreen
+      ikut jumlah informasi, WARN `beat_data_sheet_kecil`.
+      Redaksi terpakai sekarang: butir berikut.
+- [ ] Aturan uji prolog Vox versi klasik (ATURAN UJI PROLOG, belum kunci final sampai klip bersuara divonis mata/telinga Skipper;
+      ATURAN-AKTIF seksi "Aturan uji prolog"). Per beat, sebelum sheet
+      atau klip ditunjukkan:
+      - zoom di kata tempat, still di kata kejadian [UP-URUT];
+      - still bersih [UP-STILL]; inset hanya data sheet dan terbaca di
+        versi ponsel [UP-INSET];
+      - api berlabel nama VO, lainnya redup [UP-API];
+      - isi bergiliran, peta tidak sama dua beat berurutan [UP-GANTI];
+      - satu gerak kamera, bingkai menyambung, base 3840 [UP-GERAK],
+        [UP-TAJAM];
+      - data sheet menurut jumlah informasi [UP-SHEET]; peta hanya bila
+        beat berisi informasi ruang [UP-PETA];
+      - tiap WARN preflight `beat_*` dan `siapkan_prolog.py --cek`
+        diperbaiki atau diberi alasan tertulis;
+      - aset tercatat asal-usulnya; tidak ada waktu yang ditebak.
+      Sheet v5 22 beat sudah dibuat, vonis mata belum ada.

@@ -14,7 +14,7 @@ Kunci world dipertahankan persis pipeline touchup-D:
   recolor_world_b -> grade_base('world') -> sea wash D pigmen
   (248,219,170) opacity 0,75 selection ~land seluruh frame dari
   LAND_MASK asli (tanpa border oval) -> render(tanpa_border_oval=True,
-  touchup_land_sea=1.25) -> furniture border sobekan plat buku A +
+  touchup_land_sea=1.25, touchup_fill_olive=0.35) -> furniture border sobekan plat buku A +
   judul Act 2 + subtitle plakat Alegreya 24 y1029. Tanpa legend/inset.
 
 Entitas 1258 (rencana Opus bagian C + Tahap 3):
@@ -50,6 +50,16 @@ Jalankan venv engine (shapely tidak perlu; numpy/PIL/scipy perlu):
 Output: OUT_WORLD (default your_files/world-1258-final-20261223.png)
 + salinan OUT_WORLD_ASSET (default produksi-1258/assets-ep2-20261223/
 peta/peta-dunia-1258.png), masing-masing + sidecar .grade.json.
+
+Opsi polos (flag --polos, atau main(polos=True)): tanpa judul, tanpa
+subtitle Blok 4, tanpa label negara (event + manual, termasuk dot/garis).
+Wash, grading, label samudra, dan kredit tetap. Keluaran sendiri
+(tidak menimpa keluaran mode lama, tidak menyalin ke aset):
+OUT_WORLD_POLOS (berborder), OUT_WORLD_POLOS_DASAR (tanpa border, induk
+inset), OUT_WORLD_POLOS_DARAT (mask darat renderer, untuk land check).
+Bawaan ketiganya di aset ep2 peta/ (tahan restart, ditemukan frame_beat/
+api_world/inset_anchor lewat OUT_POLOS* modul ini); env menimpa. Folder
+kerja perantara mengikuti TMPDIR (default /tmp).
 """
 import importlib.util
 import os
@@ -80,7 +90,14 @@ BORDER_SCRIPT = os.environ.get(
     f"{HOME}/workspace/produksi-1258/loop-micro-war/"
     "buat_border_sobekan_plat_buku.py")
 MOSUL_GEOM = (f"{ENGINE_BLOCK}/data/override-geom/mosul-1250.json")
-TMP = "/tmp/world-1258"
+TMP = os.path.join(os.environ.get("TMPDIR") or "/tmp", "world-1258")
+PETA_ASSET = (f"{HOME}/workspace/produksi-1258/assets-ep2-20261223/peta")
+OUT_POLOS = os.environ.get("OUT_WORLD_POLOS",
+                           f"{PETA_ASSET}/world-1258-polos.png")
+OUT_POLOS_DASAR = os.environ.get("OUT_WORLD_POLOS_DASAR",
+                                 f"{PETA_ASSET}/world-1258-polos-dasar.png")
+OUT_POLOS_DARAT = os.environ.get("OUT_WORLD_POLOS_DARAT",
+                                 f"{PETA_ASSET}/world-1258-polos-darat.png")
 os.makedirs(TMP, exist_ok=True)
 YEAR = 1258
 
@@ -262,7 +279,7 @@ def patch_renderer(src):
     return src
 
 
-def main():
+def main(polos=False):
     for name, src_path in [
             ("cliopatria.geojson", f"{PETA_PROD}/cliopatria.geojson"),
             ("ne_110m_land.geojson", f"{PETA_REPO}/ne_110m_land.geojson"),
@@ -339,8 +356,9 @@ def main():
     assert (sel == sea_mask).all()
     arr[sea_mask] = sea_img[sea_mask]
 
-    world = ns["render"](arr, "event", labels=True,
-                         tanpa_border_oval=True, touchup_land_sea=1.25)
+    world = ns["render"](arr, "event", labels=not polos,
+                         tanpa_border_oval=True, touchup_land_sea=1.25,
+                         touchup_fill_olive=0.35)
     assert world.size == (1920, 1080)
 
     # --- label manual negara kecil + marker Latin (dot + garis) ---
@@ -351,7 +369,7 @@ def main():
     except Exception:
         pass
     ink, halo = (52, 40, 28), (244, 236, 216)
-    for teks, (llon, llat), (dlon, dlat) in LABEL_MANUAL:
+    for teks, (llon, llat), (dlon, dlat) in ([] if polos else LABEL_MANUAL):
         lx, ly = [v / ns["SS"] for v in ns["proj1"](llon, llat)]
         dx, dy = [v / ns["SS"] for v in ns["proj1"](dlon, dlat)]
         d.line([(lx, ly), (dx, dy)], fill=ink, width=1)
@@ -364,13 +382,21 @@ def main():
         [t for t, _, _ in LABEL_MANUAL] + \
         ["ATLANTIC", "PACIFIC", "INDIAN", "SOUTHERN", CREDIT_1258,
          f"Act {JUDUL[0]}. {JUDUL[1]}: {JUDUL[2]} ({JUDUL[3]})"] + SUBTITLE
+    if polos:
+        label_tampil = ["ATLANTIC", "PACIFIC", "INDIAN", "SOUTHERN",
+                        CREDIT_1258]
     print("label tampil:", label_tampil)
     langgar = [(deny, lab) for lab in label_tampil for deny in DENY_LABEL
                if deny.lower() in lab.lower()]
     print(f"deny-list label: {len(langgar)} pelanggaran {langgar}")
     assert not langgar
 
-    base_path = f"{TMP}/world-1258-sebelum-furniture.png"
+    base_path = (OUT_POLOS_DASAR if polos
+                 else f"{TMP}/world-1258-sebelum-furniture.png")
+    if polos:
+        for path in (OUT_POLOS, OUT_POLOS_DASAR, OUT_POLOS_DARAT):
+            os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
+        Image.fromarray(land.astype(np.uint8) * 255).save(OUT_POLOS_DARAT)
     world.save(base_path)
 
     # --- furniture: border sobekan plat buku A + subtitle + judul ---
@@ -379,19 +405,28 @@ def main():
     border = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(border)
     berborder = border.varian_a(base_path)
-    frame, sub_rect = draw_subtitle_plakat(
-        berborder, SUBTITLE, f"{PETA_PROD}/fonts/Alegreya.ttf")
-    judul_rect = draw_judul_atas_region(frame, *JUDUL)
-    print("judul rect:", judul_rect, "subtitle rect:", sub_rect)
+    if polos:
+        frame, rects = berborder, []
+        frame.save(OUT_POLOS)
+        print("sidecar:", tulis_sidecar(OUT_POLOS, "world"))
+        print("tersimpan polos:", OUT_POLOS, frame.size)
+        print("dasar tanpa border:", OUT_POLOS_DASAR)
+        print("mask darat:", OUT_POLOS_DARAT)
+    else:
+        frame, sub_rect = draw_subtitle_plakat(
+            berborder, SUBTITLE, f"{PETA_PROD}/fonts/Alegreya.ttf")
+        judul_rect = draw_judul_atas_region(frame, *JUDUL)
+        print("judul rect:", judul_rect, "subtitle rect:", sub_rect)
 
-    for out in (OUT, OUT_ASSET):
-        os.makedirs(os.path.dirname(out), exist_ok=True)
-    frame.save(OUT)
-    shutil.copyfile(OUT, OUT_ASSET)
-    print("sidecar:", tulis_sidecar(OUT, "world"))
-    print("sidecar asset:", tulis_sidecar(OUT_ASSET, "world"))
-    print("tersimpan:", OUT, frame.size)
-    print("salinan aset:", OUT_ASSET)
+        for out in (OUT, OUT_ASSET):
+            os.makedirs(os.path.dirname(out), exist_ok=True)
+        frame.save(OUT)
+        shutil.copyfile(OUT, OUT_ASSET)
+        print("sidecar:", tulis_sidecar(OUT, "world"))
+        print("sidecar asset:", tulis_sidecar(OUT_ASSET, "world"))
+        print("tersimpan:", OUT, frame.size)
+        print("salinan aset:", OUT_ASSET)
+        rects = [judul_rect, sub_rect]
 
     # --- verifikasi sea RANGE_COKLAT + laut satu nada (frame final) ---
     b = np.asarray(frame).astype(int)
@@ -399,7 +434,7 @@ def main():
     edge_dist = np.minimum(np.minimum(xx, W - 1 - xx),
                            np.minimum(yy, H - 1 - yy))
     allowed = np.zeros((H, W), bool)
-    for (x0, y0, x1, y1) in (judul_rect, sub_rect):
+    for (x0, y0, x1, y1) in rects:
         allowed[max(0, y0 - 16):y1 + 17, max(0, x0 - 16):x1 + 17] = True
     dist_sea = ndimage.distance_transform_edt(sea_mask)
     interior = sea_mask & (dist_sea > 12) & (edge_dist > 60) & ~allowed
@@ -421,4 +456,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(polos="--polos" in sys.argv[1:])

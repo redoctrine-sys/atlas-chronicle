@@ -1,0 +1,362 @@
+{
+ "_status": "CONTOH UJI rig, BELUM KUNCI, BUKAN DATA EPISODE. Posisi, rute, dan VO karangan uji; dipakai tools/test_rigging.py.",
+ "contoh": [
+  {
+   "nama": "umpan-kepung-rout (acuan Ain Jalut)",
+   "level": "war",
+   "teks": "Baybars rode out with the vanguard, struck, and then fell back. The Mongols chased him into the valley. The hidden wings closed around them, and the line broke. What was left of it ran east for the river.",
+   "durasi_dtk": 13.0,
+   "war": {
+    "schematic": true,
+    "banner": false,
+    "blocks": [],
+    "encirclement": {
+     "ring": "celah",
+     "alasan_celah": "contoh uji",
+     "sektor": [
+      {
+       "pihak": "Mamluk",
+       "arah": "barat",
+       "pos_frac": [
+        [
+         0.17,
+         0.34
+        ],
+        [
+         0.17,
+         0.47
+        ],
+        [
+         0.17,
+         0.6
+        ],
+        [
+         0.24,
+         0.36
+        ],
+        [
+         0.24,
+         0.47
+        ],
+        [
+         0.24,
+         0.58
+        ],
+        [
+         0.38,
+         0.26
+        ],
+        [
+         0.44,
+         0.25
+        ],
+        [
+         0.5,
+         0.3
+        ],
+        [
+         0.38,
+         0.79
+        ],
+        [
+         0.44,
+         0.8
+        ],
+        [
+         0.5,
+         0.75
+        ]
+       ],
+       "pos_catatan": "[BELUM VERIFIED] schematic: contoh uji rig, bukan data episode",
+       "warna": [
+        24,
+        104,
+        96
+       ],
+       "grup": "mamluk",
+       "panah": false
+      },
+      {
+       "pihak": "Mongol",
+       "arah": "timur",
+       "pos_frac": [
+        [
+         0.4,
+         0.42
+        ],
+        [
+         0.4,
+         0.53
+        ],
+        [
+         0.4,
+         0.64
+        ],
+        [
+         0.44,
+         0.475
+        ],
+        [
+         0.44,
+         0.585
+        ],
+        [
+         0.48,
+         0.53
+        ]
+       ],
+       "pos_catatan": "[BELUM VERIFIED] schematic: contoh uji rig, bukan data episode",
+       "panah": false
+      }
+     ]
+    },
+    "gerak": {
+     "model_perang": "open_plain",
+     "catatan": "[BELUM VERIFIED] schematic: contoh uji rig, bukan data episode",
+     "regu": [
+      {
+       "id": "utama",
+       "pihak": "Mamluk",
+       "blok": [
+        0,
+        1,
+        2
+       ]
+      },
+      {
+       "id": "umpan",
+       "pihak": "Mamluk",
+       "blok": [
+        3,
+        4,
+        5
+       ]
+      },
+      {
+       "id": "sayap_utara",
+       "pihak": "Mamluk",
+       "blok": [
+        6,
+        7,
+        8
+       ],
+       "asal_frac": [
+        0.26,
+        0.19
+       ],
+       "muncul": {
+        "kata": "hidden",
+        "geser": -0.5
+       }
+      },
+      {
+       "id": "sayap_selatan",
+       "pihak": "Mamluk",
+       "blok": [
+        9,
+        10,
+        11
+       ],
+       "asal_frac": [
+        0.25,
+        0.8
+       ],
+       "muncul": {
+        "kata": "hidden",
+        "geser": -0.4
+       }
+      },
+      {
+       "id": "mongol",
+       "pihak": "Mongol",
+       "asal_frac": [
+        0.79,
+        0.57
+       ]
+      }
+     ],
+     "fase": [
+      {
+       "regu": "umpan",
+       "aksi": "serbu",
+       "rute_frac": [
+        [
+         0.4,
+         0.48
+        ],
+        [
+         0.535,
+         0.52
+        ]
+       ],
+       "mulai": 0.8,
+       "selesai": {
+        "kata": "struck",
+        "geser": 0.1
+       }
+      },
+      {
+       "regu": "mongol",
+       "aksi": "maju",
+       "rute_frac": [
+        [
+         0.655,
+         0.54
+        ]
+       ],
+       "formasi": "slot",
+       "mulai": 0.8,
+       "selesai": {
+        "kata": "struck",
+        "geser": 0.1
+       }
+      },
+      {
+       "regu": "umpan",
+       "aksi": "mundur",
+       "rute_frac": [
+        [
+         0.4,
+         0.47
+        ]
+       ],
+       "mulai": {
+        "kata": "fell back",
+        "geser": 0.2
+       },
+       "selesai": {
+        "kata": "chased",
+        "geser": 1.4
+       }
+      },
+      {
+       "regu": "mongol",
+       "aksi": "kejar",
+       "rute_frac": [
+        [
+         0.54,
+         0.545
+        ],
+        [
+         0.427,
+         0.53
+        ]
+       ],
+       "formasi": "slot",
+       "mulai": {
+        "kata": "chased",
+        "geser": -0.3
+       },
+       "selesai": {
+        "kata": "hidden",
+        "geser": 0.3
+       }
+      },
+      {
+       "regu": "sayap_utara",
+       "aksi": "flank",
+       "rute_frac": [
+        [
+         0.36,
+         0.14
+        ]
+       ],
+       "mulai": {
+        "kata": "hidden",
+        "geser": 0.4
+       },
+       "selesai": {
+        "kata": "around them",
+        "geser": 0.3
+       }
+      },
+      {
+       "regu": "sayap_selatan",
+       "aksi": "flank",
+       "rute_frac": [
+        [
+         0.36,
+         0.86
+        ]
+       ],
+       "mulai": {
+        "kata": "hidden",
+        "geser": 0.6
+       },
+       "selesai": {
+        "kata": "around them",
+        "geser": 0.5
+       },
+       "panah": true
+      },
+      {
+       "regu": "mongol",
+       "aksi": "rout",
+       "rute_frac": [
+        [
+         0.58,
+         0.56
+        ],
+        [
+         0.75,
+         0.58
+        ],
+        [
+         0.93,
+         0.6
+        ]
+       ],
+       "mulai": {
+        "kata": "broke",
+        "geser": 0
+       },
+       "selesai": 12.9
+      }
+     ],
+     "kontak": [
+      {
+       "titik_frac": [
+        0.58,
+        0.525
+       ],
+       "regu": [
+        "umpan",
+        "mongol"
+       ],
+       "mulai": {
+        "kata": "struck",
+        "geser": 0.1
+       },
+       "selesai": {
+        "kata": "fell back",
+        "geser": 0.1
+       }
+      },
+      {
+       "titik_frac": [
+        0.43,
+        0.52
+       ],
+       "regu": [
+        "sayap_utara",
+        "sayap_selatan",
+        "mongol"
+       ],
+       "mulai": {
+        "kata": "around them",
+        "geser": 0.3
+       },
+       "selesai": {
+        "kata": "broke",
+        "geser": 0.9
+       },
+       "terdesak": [
+        "mongol"
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

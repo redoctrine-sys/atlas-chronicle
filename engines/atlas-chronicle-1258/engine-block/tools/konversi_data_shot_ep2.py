@@ -32,18 +32,32 @@ berkoordinat memakai abu netral placeholder bertanda, bukan palet Armenia.
 Shield Abbasid hitam polos dari registry SHIELD_NEGARA label_hierarki
 (field (24,22,20), charge None).
 
-Dua keputusan Skipper masih TERBUKA dan dikerjakan keadaan sekarang:
-  - banner war wajib/opsional/tidak: data rencana banner=true dipertahankan
-    apa adanya, ditandai terbuka di tiap spec war.
-  - wash region dosis +1 gradasi (koreksi Skipper 2026-12-23 11:09),
-    tidak diubah tool ini.
+Banner SUDAH DIVONIS (Skipper 2026-12-23 09:26 WIB): banner hanya
+region+tactical; war/micro/world TANPA banner. Tool ini memaksa
+war.banner=false apa pun isi data rencana lama, dan meneruskan
+banner_pasukan hanya untuk shot region/tactical. Wash region dosis +1
+gradasi (koreksi Skipper 2026-12-23 11:09) tidak diubah tool ini.
 
-Shot plan: shot_plan.json episode (Blok 4 saja) dari beat-map-blok04.json,
-SEMENTARA: offset/durasi estimasi kata/2,20 kata/dtk, diganti durasi VO
-nyata sesudah VO diproduksi (Tahap 4). JN4: VO ringkasan 5,0 dtk lalu
-hening jeda napas terkunci 3 dtk (jeda_sesudah_dtk).
+Shot plan: shot_plan.json episode (Blok 4 saja).
+  - Dengan --vo-manifest <vo-manifest.json>: durasi/offset dari VO
+    NYATA manifest (unit per id_baris), status vo-nyata-manifest.
+  - Tanpa manifest: SEMENTARA dari beat-map-blok04.json, estimasi
+    kata/2,20 kata/dtk.
+JN4 (aturan uji Blok 4, vonis Skipper 2026-12-23 11:48 WIB "Ikuti
+saran opus"): hening jeda napas terkunci 3 dtk DULU (jeda_sesudah_dtk
+shot sebelum JN4), baru kartu judul + ringkasan VO JN4;
+jeda_sesudah_dtk JN4 = 0.
+
+ANTI-REVERT (2026-12-23): menjalankan ulang tool ini TIDAK BOLEH
+menimpa perbaikan lane di blok04.engine.json/shot_plan.json (cam
+sampel terkunci, label/banner region+tactical, durasi VO nyata,
+urutan JN4). Bila berkas keluaran sudah ada dan isinya berbeda dari
+hasil generate, tool MENOLAK menulis apa pun (keluar 2) dan menyebut
+beda-nya; menimpa hanya dengan flag eksplisit --paksa-timpa sesudah
+beda itu dibaca manusia. Keluaran yang identik tidak ditulis ulang.
 
 Pakai: python konversi_data_shot_ep2.py [--episode-dir <folder 1258>]
+       [--vo-manifest <path vo-manifest.json>] [--paksa-timpa]
 """
 import argparse
 import colorsys
@@ -130,12 +144,12 @@ def spec_war(shot, level):
         "blocks_catatan": CATATAN_ARAH,
         "base_style": shot.get("base_war_style") or shot.get("base_micro_style"),
         "moving_objects": shot.get("moving_objects"),
-        "banner": bool(war_rencana.get("banner")) if level == "war" else False,
-        "banner_catatan": ("[TERBUKA] banner war wajib/opsional/tidak belum "
-                           "divonis Skipper; keadaan sekarang apa adanya dari "
-                           "data rencana (banner=true di B4-05)"
-                           if level == "war" else
-                           "micro tanpa banner (unit terkunci 2026-12-22 13:45)"),
+        # vonis Skipper 2026-12-23 09:26: banner hanya region+tactical;
+        # war/micro/world tanpa banner, apa pun data rencana lama.
+        "banner": False,
+        "banner_catatan": ("Banner HANYA region+tactical, TIDAK di "
+                           "war/micro/world (vonis Skipper 2026-12-23 "
+                           "09:26 WIB); leader shield solid tanpa banner"),
     }
     if kode in ("B4-05", "B4-06", "B4-10", "B4-11"):
         spec["encirclement"] = {
@@ -172,6 +186,8 @@ def spec_war(shot, level):
         spec["formasi"] = war_rencana.get("formasi")
     if war_rencana.get("formasi"):
         spec["formasi"] = war_rencana["formasi"]
+    if war_rencana.get("gerak"):  # movement (Skipper 2026-12-23 21:35)
+        spec["gerak"] = war_rencana["gerak"]
     if war_rencana.get("landscape"):
         spec["landscape"] = war_rencana["landscape"]
     return spec
@@ -253,6 +269,10 @@ def konversi_shot(shot):
             out["routes_catatan"] = ("garis asal kontingen schematic; asal "
                                      "persis kontingen Armenia (Ani) "
                                      "[BELUM VERIFIED]")
+    # banner pasukan hanya region+tactical (vonis 2026-12-23 09:26);
+    # deklarasi banner di level lain dibuang, bukan diteruskan.
+    if level in ("region", "tactical") and shot.get("banner_pasukan"):
+        out["banner_pasukan"] = shot["banner_pasukan"]
     # war/micro spec
     if level in ("war", "micro"):
         out["war"] = spec_war(shot, level)
@@ -262,16 +282,35 @@ def konversi_shot(shot):
                 out[fld] = shot[fld]
     for fld in ("aksi_cerita", "alasan_peta_diam", "quote", "judul_babak",
                 "alasan_tanpa_quote", "jeda_napas_dtk", "angka_korban",
-                "larangan"):
+                "larangan", "jeda_vonis", "caption_kilas_balik",
+                "rencana_pecah_shot", "catatan_jeda", "panel_data",
+                "acuan_base_micro", "catatan_aksi_cerita",
+                "catatan_format_engine", "transisi_keluar",
+                "label_laut", "label_wilayah", "catatan_label_banner"):
         if shot.get(fld) is not None:
             out[fld] = shot[fld]
     return out
 
 
-def buat_shot_plan(rencana, beat):
-    """shot_plan.json Blok 4 saja dari beat map; SEMENTARA pra-VO."""
+def buat_shot_plan(rencana, beat, manifest=None, manifest_path=None):
+    """shot_plan.json Blok 4 saja.
+
+    manifest ada -> durasi VO NYATA per unit (id_baris); tanpa ->
+    estimasi beat map SEMENTARA. JN4: hening 3 dtk dulu (jeda sesudah
+    shot sebelumnya), baru ringkasan VO; jeda_sesudah JN4 = 0.
+    Offset dihitung kumulatif durasi+jeda supaya urutan itu konsisten.
+    """
     beat_by = {s["kode"]: s for s in beat["shots"]}
+    unit_by = {}
+    if manifest:
+        unit_by = {u["id_baris"]: u for u in manifest["unit"]}
+        hilang = [s["kode"] for s in rencana["shots"]
+                  if s["kode"] not in unit_by]
+        if hilang:
+            raise SystemExit("vo-manifest tidak memuat unit: "
+                             + ", ".join(hilang))
     rows = []
+    offset = 0.0
     for i, shot in enumerate(rencana["shots"]):
         b = beat_by[shot["kode"]]
         panel = shot.get("panel")
@@ -282,6 +321,31 @@ def buat_shot_plan(rencana, beat):
         else:
             jenis = "tidak-ada"
         tahun = "1257" if shot["kode"] in ("B4-01", "B4-02") else "1258"
+        if manifest:
+            u = unit_by[shot["kode"]]
+            durasi = u["durasi_dtk"]
+            jeda = u.get("jeda_sesudah_rancang") or 0.0
+            vo = {"file": u.get("berkas"), "durasi_dtk": durasi,
+                  "status": "vo-nyata-manifest-helio",
+                  "sumber": ("vo-manifest.json unit %s (Helio %s, take %s); "
+                             "kata_ts null, ASR per kata belum jalan"
+                             % (u.get("id_unit"),
+                                (u.get("suara") or {}).get("id"),
+                                u.get("take")))}
+        else:
+            durasi = b["durasi_vo_estimasi_dtk"]
+            jeda = 0.0
+            vo = {"file": None, "durasi_dtk": durasi,
+                  "status": "estimasi-beat-map-sementara",
+                  "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; "
+                            "diganti durasi VO nyata via --vo-manifest"}
+        # JN4: hening 3 dtk SEBELUM ringkasan = jeda sesudah shot
+        # sebelumnya; JN4 sendiri tanpa jeda sesudah.
+        if shot["kode"] == "JN4":
+            jeda = 0.0
+            if rows:
+                rows[-1]["jeda_sesudah_dtk"] = 3.0
+                offset += 3.0 - (rows[-1].get("_jeda_awal") or 0.0)
         row = {
             "urutan_blok": i + 1,
             "kode": shot["kode"],
@@ -290,15 +354,13 @@ def buat_shot_plan(rencana, beat):
             "blok": 4,
             "teks": shot["vo_teks_terkunci"],
             "tahun_layar": tahun,
-            "offset_lokal_dtk": b["offset_estimasi_dtk"],
-            "offset_global_dtk": b["offset_estimasi_dtk"],
+            "offset_lokal_dtk": round(offset, 3),
+            "offset_global_dtk": round(offset, 3),
             "offset_global_catatan": ("SEMENTARA: blok 4 saja, offset global = "
                                       "lokal sampai blok lain masuk plan"),
-            "vo": {"file": None, "durasi_dtk": b["durasi_vo_estimasi_dtk"],
-                   "status": "estimasi-beat-map-sementara",
-                   "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; "
-                             "diganti durasi VO nyata Tahap 4"},
-            "jeda_sesudah_dtk": b.get("jeda_napas_dtk") or 0,
+            "vo": vo,
+            "jeda_sesudah_dtk": jeda,
+            "_jeda_awal": jeda,
             "visual_utama": shot.get("visual_utama"),
             "mode_rencana": shot["mode"],
             "still": {"file": None, "jenis": jenis,
@@ -307,10 +369,10 @@ def buat_shot_plan(rencana, beat):
         }
         if shot.get("visual_utama") == "peta" and shot.get("aksi"):
             row["aksi_peta"] = shot["aksi"]
-        if shot.get("aksi_cerita"):
-            row["aksi_cerita"] = shot["aksi_cerita"]
-        if shot.get("alasan_peta_diam"):
-            row["alasan_peta_diam"] = shot["alasan_peta_diam"]
+        for fld in ("aksi_cerita", "alasan_peta_diam", "jeda_vonis",
+                    "caption_kilas_balik", "rencana_pecah_shot"):
+            if shot.get(fld):
+                row[fld] = shot[fld]
         if shot["kode"] == "JN4":
             row["jeda_napas_dtk"] = 3
             row["judul_babak"] = shot.get("judul_babak")
@@ -318,19 +380,48 @@ def buat_shot_plan(rencana, beat):
             row["alasan_tanpa_quote"] = shot.get("alasan_tanpa_quote")
             row["teks_selingan"] = ("In 1258, Baghdad surrendered, was looted, "
                                     "and its caliph was executed.")
+            row["urutan_jeda_napas"] = (
+                "hening 3 dtk dulu sesudah shot sebelumnya "
+                "(jeda_sesudah_dtk=3) baru kartu judul + ringkasan VO; "
+                "aturan uji Blok 4, vonis Skipper 2026-12-23 11:48 WIB "
+                "'Ikuti saran opus'")
+            # keluar blok lewat Rel Fullscreen (hard cut antarblok
+            # DIGANTIKAN 2026-12-23 13:57-14:18), data dari data-shot.
+            if shot.get("transisi_keluar") is not None:
+                row["transisi_keluar"] = shot["transisi_keluar"]
         rows.append(row)
-    total = beat["ringkasan"]["total_durasi_blok_estimasi_dtk"]
+        offset += durasi + jeda
+    for r in rows:
+        r.pop("_jeda_awal", None)
+    total = round(offset, 3)
+    if manifest:
+        status = ("Blok 4 saja, durasi VO NYATA manifest Helio "
+                  "(%s): total %s dtk incl. hening 3 dtk sebelum "
+                  "ringkasan JN4 (hening dulu, vonis Skipper 2026-12-23 "
+                  "11:48 WIB 'Ikuti saran opus'). Kata VO terkunci v1.0 "
+                  "apa adanya." % (manifest_path, total))
+        versi = "blok04-vo-nyata-manifest"
+        sumber = {"data_shot_rencana": "data-shot/blok04.json",
+                  "beat_map": "data-shot/beat-map-blok04.json",
+                  "naskah": "naskah terkunci v1.0 2026-12-21",
+                  "vo_manifest": manifest_path}
+    else:
+        status = ("SEMENTARA: Blok 4 saja, durasi estimasi beat map, "
+                  "BUKAN durasi VO nyata; total %s dtk incl. hening "
+                  "3 dtk sebelum ringkasan JN4 (hening dulu, vonis "
+                  "Skipper 2026-12-23 11:48 WIB). Pakai --vo-manifest "
+                  "untuk durasi VO nyata. Kata VO terkunci v1.0 apa "
+                  "adanya." % total)
+        versi = "blok04-sementara-beatmap"
+        sumber = {"data_shot_rencana": "data-shot/blok04.json",
+                  "beat_map": "data-shot/beat-map-blok04.json",
+                  "naskah": "naskah terkunci v1.0 2026-12-21"}
     return {
-        "_status": ("SEMENTARA Tahap 0 Lane C 2026-12-23: Blok 4 saja, durasi "
-                    "estimasi beat map (314 kata, +-146 dtk incl. jeda napas "
-                    "JN4 3 dtk), BUKAN durasi VO nyata. Diganti Tahap 4 "
-                    "sesudah VO diproduksi. Kata VO terkunci v1.0 apa adanya."),
+        "_status": status,
         "proyek": "The World When Baghdad Fell (1251-1264)",
         "format": "map-timeline-regional",
-        "versi_rencana": "blok04-sementara-beatmap-20261223",
-        "sumber": {"data_shot_rencana": "data-shot/blok04.json",
-                   "beat_map": "data-shot/beat-map-blok04.json",
-                   "naskah": "naskah terkunci v1.0 2026-12-21"},
+        "versi_rencana": versi,
+        "sumber": sumber,
         "total_durasi_dtk": total,
         "total_shot": len(rows),
         "blok": [{"blok_nomor": 4, "blok": rencana["blok"], "babak": 2,
@@ -341,27 +432,70 @@ def buat_shot_plan(rencana, beat):
     }
 
 
+def _beda_ringkas(lama, baru, label):
+    """Ringkas beda JSON lama vs hasil generate (untuk guard)."""
+    beda = []
+    if not isinstance(lama, dict) or not isinstance(baru, dict):
+        return [label + ": struktur bukan objek JSON"]
+    for k in sorted(set(lama) | set(baru)):
+        if k in ("shots", "baris", "blok"):
+            continue
+        if lama.get(k) != baru.get(k):
+            beda.append("%s.%s" % (label, k))
+    lama_shot = {s.get("kode"): s for s in
+                 lama.get("shots") or lama.get("baris") or []}
+    baru_shot = {s.get("kode"): s for s in
+                 baru.get("shots") or baru.get("baris") or []}
+    for kode in sorted(set(lama_shot) | set(baru_shot), key=str):
+        a, b = lama_shot.get(kode) or {}, baru_shot.get(kode) or {}
+        for k in sorted(set(a) | set(b)):
+            if a.get(k) != b.get(k):
+                beda.append("%s %s.%s" % (label, kode, k))
+    return beda
+
+
+def _plan_vo_nyata(plan):
+    return any("nyata" in str((r.get("vo") or {}).get("status", ""))
+               or (r.get("vo") or {}).get("file")
+               for r in plan.get("baris") or [])
+
+
 def main():
-    ap = argparse.ArgumentParser()
+    ap = argparse.ArgumentParser(
+        description="Konversi data-shot Blok 4 ep2 -> engine + shot_plan. "
+                    "Anti-revert: keluaran lama yang berbeda tidak ditimpa "
+                    "tanpa --paksa-timpa.")
     ap.add_argument("--episode-dir", default=os.path.normpath(
         os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")))
+    ap.add_argument("--vo-manifest", default=None,
+                    help="path vo-manifest.json; durasi shot_plan dari VO "
+                         "nyata manifest, bukan estimasi beat map")
+    ap.add_argument("--paksa-timpa", action="store_true",
+                    help="timpa keluaran lama yang berbeda dari hasil "
+                         "generate (termasuk shot_plan VO nyata); hanya "
+                         "sesudah beda yang dilaporkan guard dibaca")
     a = ap.parse_args()
     ep = a.episode_dir
     rencana = json.load(open(os.path.join(ep, "data-shot", "blok04.json"),
                              encoding="utf8"))
     beat = json.load(open(os.path.join(ep, "data-shot", "beat-map-blok04.json"),
                           encoding="utf8"))
+    manifest = None
+    if a.vo_manifest:
+        manifest = json.load(open(os.path.expanduser(a.vo_manifest),
+                                  encoding="utf8"))
     shots = [konversi_shot(s) for s in rencana["shots"]]
     for s in shots:
         s.pop("judul_atas", None)
     hasil = {
-        "_status": ("Format engine hasil konversi Tahap 0 Lane C 2026-12-23 "
-                    "dari data-shot/blok04.json (format rencana, tidak "
-                    "ditimpa). Pin/blok tanpa koordinat tetap kosong "
-                    "[BELUM VERIFIED]; arah sektor pasukan terverifikasi "
-                    "sumber Lane F. Banner war + wash dosis +1 (bukan HARD H3): keputusan "
-                    "Skipper TERBUKA, dikerjakan keadaan sekarang. Warna "
-                    "Armenia [BELUM ADA] terbuka."),
+        "_status": ("Format engine hasil konversi dari data-shot/blok04.json "
+                    "(format rencana, tidak ditimpa). Pin/blok tanpa "
+                    "koordinat tetap kosong [BELUM VERIFIED]; arah sektor "
+                    "pasukan terverifikasi sumber Lane F. Banner hanya "
+                    "region+tactical, war/micro/world tanpa banner (vonis "
+                    "Skipper 2026-12-23 09:26 WIB). Wash dosis +1 gradasi "
+                    "(bukan HARD H3, koreksi 11:09). Warna Armenia "
+                    "[BELUM ADA] terbuka."),
         "blok": rencana["blok"],
         "judul_atas": rencana["judul_atas"],
         "sumber": rencana["sumber"],
@@ -370,24 +504,59 @@ def main():
         "shots": shots,
         "belum_bisa_diisi_dari_dataset": rencana["belum_bisa_diisi_dari_dataset"],
         "terbuka": [
-            "banner war wajib/opsional/tidak: belum divonis Skipper, banner=true apa adanya",
             "wash region dosis +1 gradasi (koreksi Skipper 2026-12-23 11:09)",
             "warna Armenia: belum ada, pin Ani abu placeholder",
             "titik persis penyeberangan ponton/kemah/katapel/tanggul: [BELUM VERIFIED] schematic",
-            "still 0/8, timing panel null (VO belum diproduksi), mask recolor Baghdad Feb 1258 belum dibuat",
+            "still 0/8, timing panel null (kata_ts/ASR belum jalan), mask recolor Baghdad Feb 1258 belum dibuat",
         ],
     }
-    out_ds = os.path.join(ep, "data-shot", "blok04.engine.json")
-    with open(out_ds, "w", encoding="utf8") as f:
-        json.dump(hasil, f, ensure_ascii=False, indent=1)
-    plan = buat_shot_plan(rencana, beat)
-    out_plan = os.path.join(ep, "shot_plan.json")
-    with open(out_plan, "w", encoding="utf8") as f:
-        json.dump(plan, f, ensure_ascii=False, indent=1)
-    print("tulis", out_ds, len(shots), "shot")
-    print("tulis", out_plan, plan["total_shot"], "shot,",
-          plan["total_durasi_dtk"], "dtk sementara")
-
+    plan = buat_shot_plan(rencana, beat, manifest, a.vo_manifest)
+    keluaran = [
+        (os.path.join(ep, "data-shot", "blok04.engine.json"), hasil,
+         "blok04.engine.json"),
+        (os.path.join(ep, "shot_plan.json"), plan, "shot_plan.json"),
+    ]
+    # Guard anti-revert: periksa SEMUA keluaran sebelum menulis apa pun.
+    penolakan = []
+    tulis = []
+    for path, data, label in keluaran:
+        if not os.path.exists(path):
+            tulis.append((path, data, label))
+            continue
+        lama = json.load(open(path, encoding="utf8"))
+        if lama == data:
+            print("identik, tidak ditulis ulang:", path)
+            continue
+        beda = _beda_ringkas(lama, data, label)
+        if label == "shot_plan.json" and _plan_vo_nyata(lama) \
+                and not _plan_vo_nyata(data):
+            beda.insert(0, "shot_plan.json LAMA sudah VO NYATA, hasil "
+                           "generate estimasi beat map (pakai "
+                           "--vo-manifest)")
+        if a.paksa_timpa:
+            print("PAKSA TIMPA %s; beda yang ditimpa: %s"
+                  % (path, "; ".join(beda[:20])))
+            tulis.append((path, data, label))
+        else:
+            penolakan.append((path, beda))
+    if penolakan:
+        print("MENOLAK MENIMPA (anti-revert): keluaran lama berbeda dari "
+              "hasil generate; tidak ada berkas ditulis.")
+        for path, beda in penolakan:
+            print("-", path)
+            for b in beda[:30]:
+                print("   beda:", b)
+            if len(beda) > 30:
+                print("   ... dan %d beda lain" % (len(beda) - 30))
+        print("Baca bedanya; bila memang mau menimpa, jalankan ulang "
+              "dengan --paksa-timpa.")
+        raise SystemExit(2)
+    for path, data, label in tulis:
+        with open(path, "w", encoding="utf8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=1)
+        print("tulis", path)
+    print("shot", plan["total_shot"], "total", plan["total_durasi_dtk"],
+          "dtk", "VO nyata manifest" if manifest else "estimasi beat map")
 
 if __name__ == "__main__":
     main()

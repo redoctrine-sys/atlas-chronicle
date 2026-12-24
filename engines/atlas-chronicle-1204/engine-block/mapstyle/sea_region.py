@@ -67,7 +67,14 @@ TOUCHUP_LAND_SEA_WORLD = dict(
     model='touchup-d-land-olive-dalam-pantai-sepia-dosis-naik',
     dosis=1.25, gain_land=(0.925, 0.950, 0.925),
     pantai_sepia=(84, 64, 42), pantai_alpha=219,
-    terukur_sea=(243, 215, 168), terukur_land_interior=(217, 201, 146))
+    terukur_sea=(243, 215, 168), terukur_land_interior=(217, 201, 146),
+    # Skipper 2026-12-23 19:50: label tidak diperbaiki, outline
+    # pantai sepia sudah benar (alpha/lebar/warna di atas tetap),
+    # feel olive FILL diperkuat dosis tambahan 0,35 hanya gain
+    # land (total fill 1,60 -> gain 0,904/0,936/0,904), render
+    # ulang layer base bukan patch.
+    fill_olive_dosis_tambahan=0.35,
+    fill_olive_gain_land=(0.904, 0.936, 0.904))
 
 __all__ = ['MODEL', 'MODEL_LAMA_FILL_PAKSA', 'OPACITY_WASH_SEA',
            'WARNA_SEA_KEBIRUAN', 'WARNA_SEA_REGION',

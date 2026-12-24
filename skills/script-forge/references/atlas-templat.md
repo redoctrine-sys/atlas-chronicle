@@ -76,14 +76,14 @@ Kamu reviewer naskah Atlas Chronicles. Read-only; jangan mengubah berkas.
 Baca: <naskah>, <kerangka>, <kartu>, <keluaran cek>. Konsep terkunci: script-forge references/atlas-chronicles.md bagian C. Jangan mengusulkan konsep baru.
 Hitungan, napas, panjang baris, dan lampiran sudah dicek skrip; jangan diulang.
 
-1. Vonis satu kalimat dan skor per aspek: prolog, hidup di zaman itu, keutuhan family, ironi, signifikansi, sambungan, ruang napas, gaya bahasa, gairah menonton, penutup, total.
+1. Vonis satu kalimat dan temuan per aspek, tanpa skor angka (tidak ada skor tanpa rubrik yang dikunci Skipper): prolog subjek–objek–tragedi, keadaan dunia, keutuhan family, ironi, signifikansi, sambungan, ruang napas, gaya bahasa, penutup. Premis tunggal/kerapian paksa dan kata ganti tanpa antecedent adalah temuan WAJIB kejelasan.
 2. WAJIB — tabel: baris | masalah | pengganti | dasar. Hanya: fakta/siapa-melakukan-apa, sebab terbalik, urutan/sambungan rusak, rujukan salah alamat, ironi meleset, napas.
    Buka sumbernya untuk baris berisiko dan sebut mana yang DIBUKA, CUPLIKAN, atau TIDAK DICEK.
    Uji tiap pengganti bersama dua baris sebelum dan sesudahnya sebelum menuliskannya.
 3. SARAN — maks 10, terpisah; tidak menahan kunci.
 4. Blok tipis yang tersisa, dan blok yang jangan disentuh.
 5. Batas review: apa yang tidak diperiksa.
-Jujur; jangan menaikkan skor karena perbaikannya berasal dari saranmu. Bahasa Indonesia.
+Jujur; jangan memberi angka rasa. Bahasa Indonesia.
 ```
 
 ## 5. Brief review diff (S6)
@@ -91,10 +91,10 @@ Jujur; jangan menaikkan skor karena perbaikannya berasal dari saranmu. Bahasa In
 ```
 Read-only. Nilai HANYA baris bertanda BARU/UBAH/PINDAH dan sambungannya di paket ini: <keluaran paket>. Kartu baris itu: <…>. Daftar WAJIB putaran lalu: <…>.
 Jawab: (1) tiap WAJIB lama: tertutup atau belum; (2) WAJIB baru, bila ada, dengan pengganti yang sudah diuji bersama tetangganya; (3) "0 WAJIB, teks siap kunci" atau "belum".
-Skor total hanya bila 0 WAJIB. Jangan membuka aspek atau blok di luar paket kecuali menemukan fakta salah.
+Tanpa skor angka. Jangan membuka aspek atau blok di luar paket kecuali menemukan fakta salah.
 ```
 
 ## 6. Catatan versi — `catatan-versi-<slug>.md`
 
-| Versi | Tgl | Pemicu | Baris berubah (dari `cek --lama`) | WAJIB ditolak + alasan | Skor |
+| Versi | Tgl | Pemicu | Baris berubah (dari `cek --lama`) | WAJIB ditolak + alasan | Gerbang |
 |---|---|---|---|---|---|

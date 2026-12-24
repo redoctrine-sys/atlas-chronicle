@@ -42,8 +42,8 @@ PAPER_LAND = np.array([238, 229, 208], np.float32)
 # 18:59 atas contact sheet fill wash naik memilih nomor 3: "No 3";
 # penutup celah antarwilayah varian GAP B 17:33 "Variasi no 3"):
 # warna wilayah rembes dari tepi, paling pekat di garis batas, memudar
-# eksponensial ke interior; fill tengah = lantai opasitas interior +0.15
-# (naik dari +0.06, gradasi lebar 16 px tetap tidak diperkuat).
+# eksponensial ke interior; fill tengah = lantai opasitas interior +0.24
+# (0,06->0,15->0,24 wash kuat terkunci 2026-12-23 20:55, lebar 16 px tetap).
 # Celah antarpoligon tetangga yang tidak berhimpitan dimiliki wilayah
 # terdekat (maks 10 px skala final): gradasi merembes ke celah dan bertemu
 # tetangga di tengah celah, puncak tetap di tepi asli poligon.
@@ -51,8 +51,15 @@ PAPER_LAND = np.array([238, 229, 208], np.float32)
 # style.border_gradasi; tanpa konfigurasi itu jalur ep1 tidak berubah.
 # lebar_px dalam px skala frame final (dist/S); skala 1080p diturunkan
 # proporsional dari lebar area peta dan diverifikasi contact sheet Baghdad.
-GRADASI_EP2 = dict(lebar_px=16.0, fill_tengah=0.15,
-                   peak=dict(act=0.62, bg=0.42, vas=0.50, grey=0.34))
+# Wash kuat TERKUNCI Skipper 2026-12-23 20:55 'Oke kunci' (uji 20:15,
+# model gradasi sama, render ulang base bukan patch) + aturan baru:
+# wash region+tactical JANGAN menyerupai parchment (tidak sewarna/
+# menyatu parchment base, wajib terbaca beda dari parchment).
+# Pengaman terukur = parameter peak/fill terkunci ini (gate preflight
+# menolak menyimpang); beda-wash-vs-parchment per frame belum ada
+# ambang piksel terverifikasi, jadi cek mata wajib, ambang tidak dikarang.
+GRADASI_EP2 = dict(lebar_px=16.0, fill_tengah=0.24,
+                   peak=dict(act=0.80, bg=0.55, vas=0.65, grey=0.44))
 
 # Base feel Aquilan tingkat 2 ep2+ (panel uji gradasi/paket align yang
 # dilihat Skipper; koreksi 2026-12-21 18:22 "Base mapnua sekarang
@@ -108,6 +115,8 @@ def gradasi_cfg(cfg):
     if isinstance(cfg, dict):
         if cfg.get('on') is False: return None
         g = dict(GRADASI_EP2); g.update({k: cfg[k] for k in ('lebar_px', 'fill_tengah') if k in cfg})
+        if isinstance(cfg.get('peak'), dict):  # peak wash kuat terkunci Skipper 2026-12-23 20:55
+            g['peak'] = dict(GRADASI_EP2['peak']); g['peak'].update(cfg['peak'])
         return g
     return None
 

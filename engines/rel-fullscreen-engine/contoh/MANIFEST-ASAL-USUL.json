@@ -1,0 +1,31 @@
+{
+ "_status": "Manifest asal-usul aset (gate cek_aset_basi.py, vonis Skipper 2026-12-23 13:56). Aset tanpa entri di sini = basi, ditolak gate.",
+ "aset": {
+  "background-baghdad.png": {
+   "sha256": "042d69a623fa58d7730b636a9258716108a7ea95d314b87603856ed4abc1e512",
+   "waktu_render": "2026-12-23T14:25:22+07:00",
+   "level": "background",
+   "config_hash": null,
+   "versi_aturan": "9c3d94e31b9ddaa1",
+   "terverifikasi": "Kowalski 2026-12-23: contoh background disetujui Skipper 14:16-14:25, satu lembar parchment utuh tanpa rel/still",
+   "catatan_level": "level lainnya -> background 2026-12-23 sore (review Opus butir 12): sha/waktu render tidak berubah, hanya klasifikasi"
+  },
+  "background-baghdad-judul-episode.png": {
+   "sha256": "3e65023c0347321a227ef2c113e83fbdbc626765e5d2648d65dbed169cbf5843",
+   "waktu_render": "2026-12-23T14:28:18+07:00",
+   "level": "background",
+   "config_hash": null,
+   "versi_aturan": "0fd19f04125b1f4c",
+   "terverifikasi": "TERKUNCI Skipper 2026-12-23 14:28 WIB 'Oke. Kunci'; generate ulang utuh judul episode di dalam generate, style sama acuan, tanpa tumpuk/patch code",
+   "catatan_level": "level lainnya -> background 2026-12-23 sore (review Opus butir 12): sha/waktu render tidak berubah, hanya klasifikasi"
+  },
+  "rel-model-terkunci-20261223.webp": {
+   "sha256": "834a5595127109945c9067c3157451fd72288300f22483362610ae78d6c2cbea",
+   "waktu_render": "2026-12-23T14:53:09+07:00",
+   "level": "lainnya",
+   "config_hash": null,
+   "versi_aturan": "model-rel-terkunci-1455",
+   "terverifikasi": "MODEL REL TERKUNCI Skipper 2026-12-23 14:55 WIB 'Okelah. Kunci rel ini. Tapi backgroundnya bukan ini' — acuan model penataan still/tulisan/proporsi/posisi rel tengah saja, BUKAN background; background terkunci 14:28 acuan terpisah. Sumber: your_files/media-generation-regenerate-like-second-image-l-0-d5745654-8d33-439b-bc70-a6141e1686ba.webp"
+  }
+ }
+}

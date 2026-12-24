@@ -20,7 +20,12 @@ war_micro_20261223):
      TANPA legend; tanpa entri Shield)
   -> subtitle plakat Alegreya 24 dasar y1029 maks 2x42
   -> judul atas divider 'Act {babak}. {arc}: {blok} ({tahun})'
-     center skala 0,90 y62 (prolog/epilog tanpa Act/arc)
+     center skala 0,90 y62 (prolog/epilog tanpa Act/arc);
+     HANYA beberapa detik di awal blok lalu fade (aturan Skipper
+     2026-12-23 21:06), menyisakan tahun di pojok kiri atas yang
+     tetap tampil. Angka tampil/fade = UJI belum kunci (lihat
+     JUDUL_TAMPIL_AWAL_DTK_UJI/JUDUL_FADE_DTK_UJI), bukan vonis
+     Skipper; config style.judul_atas_region_terkunci menimpa.
 
 Aset border (sobek + plat) BUKAN digenerate di sini dan bukan
 diambil dari folder loop: path-nya dari config
@@ -244,11 +249,27 @@ def draw_legend(frame, title, entries, height=None):
                         fill=(150, 45, 38), outline=INK, width=2)
             d.ellipse([cx + 6, ey - 7, cx + 14, ey + 1],
                       fill=(246, 239, 222), outline=(212, 175, 55))
-        elif kind in ("mongol", "abbasid"):
-            colr = (168, 52, 42) if kind == "mongol" else (72, 102, 140)  # sama blok garnisun, bukan nyaris hitam (Skipper 2026-12-23 11:19)
+        elif kind in ("mongol", "abbasid", "georgian", "armenian"):
+            # Kontingen vassal beda warna + label asal (Skipper
+            # 2026-12-24 07:23); legend hanya memuat pihak yang
+            # bloknya tampil di frame itu (07:24 pasukan diam
+            # tidak digambar, legend-nya ikut tidak tampil).
+            colr = {"mongol": (168, 52, 42), "abbasid": (45, 105, 185),
+                    "georgian": (190, 45, 85),
+                    "armenian": (214, 138, 28)}[kind]  # abbasid = micro_dot.BIRU_ABBASID; biru lama (72,102,140) terbaca hitam di war (Skipper 2026-12-24 07:07)
             for yy in range(ey - 10, ey + 11, 7):
                 for xx in range(cx - 14, cx + 15, 7):
                     d.ellipse([xx - 2, yy - 2, xx + 2, yy + 2], fill=colr)
+        elif kind == "flood":
+            # ikon wash tak beraturan, bukan oval geometris
+            # (Skipper 2026-12-24 08:02)
+            d.polygon([(cx - 19, ey + 2), (cx - 12, ey - 8),
+                       (cx - 3, ey - 5), (cx + 6, ey - 11),
+                       (cx + 15, ey - 6), (cx + 19, ey + 3),
+                       (cx + 11, ey + 7), (cx + 13, ey + 11),
+                       (cx + 2, ey + 9), (cx - 6, ey + 12),
+                       (cx - 13, ey + 7)],
+                      fill=(110, 160, 200), outline=(225, 240, 248))
         elif kind == "cav":
             d.polygon([(cx - 16, ey + 8), (cx - 8, ey - 4), (cx + 2, ey - 8),
                        (cx + 10, ey - 14), (cx + 16, ey - 10), (cx + 10, ey - 2),
@@ -346,6 +367,64 @@ def draw_kompas_scale(frame, level, lebar_km=None):
 
 
 
+# Judul fade (Skipper 2026-12-23 21:06 atas klip Blok 4: "title itu
+# cuma muncul beberapa detik di awal lalu fade. Menyisakan tahun di
+# pojokan"). Angka detik TIDAK disebut Skipper: nilai di bawah UJI
+# belum kunci, menunggu vonis mata atas klip; jangan dikutip sebagai
+# vonis. Config style.judul_atas_region_terkunci
+# {tampil_awal_dtk_uji, fade_dtk_uji} menimpa default ini.
+JUDUL_TAMPIL_AWAL_DTK_UJI = 3.0
+JUDUL_FADE_DTK_UJI = 0.5
+
+
+def judul_alpha(t_blok, cfg=None):
+    """Alpha judul atas pada t_blok detik sejak awal blok: 1 selama
+    tampil_awal, turun linear ke 0 selama fade, lalu 0. t_blok None
+    (frame diam/acuan) = 1 supaya frame acuan tetap berjudul."""
+    if t_blok is None:
+        return 1.0
+    ja = ((cfg or {}).get("style") or {}).get(
+        "judul_atas_region_terkunci") or {}
+    tampil = float(ja.get("tampil_awal_dtk_uji",
+                          JUDUL_TAMPIL_AWAL_DTK_UJI))
+    fade = float(ja.get("fade_dtk_uji", JUDUL_FADE_DTK_UJI))
+    if t_blok <= tampil:
+        return 1.0
+    if fade <= 0 or t_blok >= tampil + fade:
+        return 0.0
+    return 1.0 - (t_blok - tampil) / fade
+
+
+def _tahun_judul(shot, cfg):
+    j = (shot or {}).get("judul_atas") or cfg.get("judul_atas") or {}
+    if isinstance(j, dict) and isinstance(j.get("tahun"), int):
+        return j["tahun"]
+    return None
+
+
+def draw_tahun_pojok(frame, tahun, level=None):
+    """Tahun pojok kiri atas, tetap tampil sesudah judul fade
+    (Skipper 2026-12-23 21:06). War/micro digeser ke kanan kompas
+    supaya tidak menumpuk kompas kiri atas. Kembalikan rect."""
+    if not tahun:
+        return None
+    d = ImageDraw.Draw(frame, "RGBA")
+    font = furniture_font(34, weight="Bold")
+    teks = str(tahun)
+    tw = d.textlength(teks, font=font)
+    x = 64
+    ks = KOMPAS_SCALE.get(level or "")
+    if ks:
+        x = ks["cx"] + ks["r"] + 18
+    y = 64
+    # halo krem tipis supaya terbaca di atas parchment/terrain
+    for dx, dy in ((-2, 0), (2, 0), (0, -2), (0, 2)):
+        d.text((x + dx, y + dy), teks, font=font,
+               fill=(246, 239, 222, 200))
+    d.text((x, y), teks, font=font, fill=INK + (255,))
+    return (x, y, x + tw, y + 42)
+
+
 def _judul(frame, shot, cfg):
     j = (shot or {}).get("judul_atas") or cfg.get("judul_atas") or {}
     if isinstance(j, str):
@@ -364,7 +443,7 @@ def _judul(frame, shot, cfg):
 
 def compose_ep2(frame, level, shot, cfg, parent_img=None,
                 assets_root="", subtitle_lines=None, subtitle_font="",
-                box_frac=None, parent_label=None):
+                box_frac=None, parent_label=None, t_blok=None):
     """Frame map satu level -> frame final ep2 1920x1080.
 
     frame: PIL map level ini (ukuran bebas, di-fit_cover).
@@ -378,7 +457,8 @@ def compose_ep2(frame, level, shot, cfg, parent_img=None,
     shot = shot or {}
     out = border_sobekan_plat(frame, cfg, assets_root)
     rects = {"inset": None, "legend": None,
-             "subtitle": None, "judul": None,
+             "subtitle": None, "judul": None, "tahun_pojok": None,
+             "judul_alpha": judul_alpha(t_blok, cfg),
              "kompas": None, "scale_bar": None,
              "panel_data": None, "panel_data_gate": [],
              # banner hanya region+tactical (Skipper 2026-12-23
@@ -422,5 +502,16 @@ def compose_ep2(frame, level, shot, cfg, parent_img=None,
                 "pohon aset); font tidak dikarang")
         out, rects["subtitle"] = draw_subtitle_plakat(
             out, list(lines), subtitle_font)
-    rects["judul"] = _judul(out, shot, cfg)
+    # Judul hanya awal blok lalu fade (Skipper 21:06); tahun pojok
+    # digambar selalu (juga selama judul tampil, supaya tidak muncul
+    # mendadak saat fade selesai).
+    _ja = rects["judul_alpha"]
+    if _ja >= 1.0:
+        rects["judul"] = _judul(out, shot, cfg)
+    elif _ja > 0.0:
+        _sebelum = out.copy()
+        rects["judul"] = _judul(out, shot, cfg)
+        out = Image.blend(_sebelum, out, _ja)
+    rects["tahun_pojok"] = draw_tahun_pojok(
+        out, _tahun_judul(shot, cfg), level)
     return out, rects

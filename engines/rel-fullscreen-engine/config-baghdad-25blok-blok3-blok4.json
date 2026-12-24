@@ -1,0 +1,341 @@
+{
+ "_status": "Config transisi nyata Blok3->Blok4 bahan asli 2026-12-23 sore",
+ "judul_episode": "The World When Baghdad Fell (1251–1264)",
+ "kicker_background": "A WORLD IN ONE SLICE OF TIME",
+ "background": "engines/rel-fullscreen-engine/contoh/background-baghdad-judul-episode.png",
+ "background_judul": "The World When Baghdad Fell (1251–1264)",
+ "background_prompt": "Recreate reference background, title text only change: large title 'The World When Baghdad Fell', italic subtitle '(1251–1264)', ornament compass line, small caps 'A WORLD IN ONE SLICE OF TIME'; one parchment sheet, faint world map + compass, no rails/stills/years, 16:9.",
+ "arc": [
+  {
+   "nama": "mongol-house",
+   "label": "MONGOL HOUSE",
+   "warna": [
+    110,
+    116,
+    62
+   ]
+  },
+  {
+   "nama": "islamic-world",
+   "label": "ISLAMIC WORLD",
+   "warna": [
+    150,
+    44,
+    36
+   ]
+  },
+  {
+   "nama": "latin-west",
+   "label": "LATIN WEST & MAGHREB",
+   "warna": [
+    74,
+    102,
+    140
+   ]
+  },
+  {
+   "nama": "east-south-asia",
+   "label": "EAST & SOUTH ASIA",
+   "warna": [
+    160,
+    110,
+    40
+   ]
+  },
+  {
+   "nama": "rus-baltic",
+   "label": "RUS & THE BALTIC",
+   "warna": [
+    90,
+    130,
+    150
+   ]
+  },
+  {
+   "nama": "byzantium",
+   "label": "BYZANTIUM & CAUCASUS",
+   "warna": [
+    130,
+    70,
+    120
+   ]
+  },
+  {
+   "nama": "the-world",
+   "label": "THE WORLD",
+   "warna": [
+    100,
+    100,
+    100
+   ]
+  }
+ ],
+ "blok": [
+  {
+   "kode": "blok1",
+   "label": "Berke",
+   "arc": "mongol-house",
+   "tahun": "1251–1257",
+   "deskripsi": "Nothing had broken yet.",
+   "posisi": "atas",
+   "still": "~/workspace/produksi-1258/assets-ep2-20261223/still-rel/blok01.png"
+  },
+  {
+   "kode": "blok2",
+   "label": "Dali Falls",
+   "arc": "mongol-house",
+   "tahun": "1251–1256",
+   "deskripsi": "Dali had not submitted.",
+   "posisi": "bawah",
+   "still": "~/workspace/produksi-1258/assets-ep2-20261223/still-rel/blok02.png"
+  },
+  {
+   "kode": "blok3",
+   "label": "Maymun-Diz Surrenders",
+   "arc": "islamic-world",
+   "tahun": "1256",
+   "deskripsi": "Rukn al-Din faced a choice",
+   "posisi": "atas",
+   "still": "~/workspace/produksi-1258/assets-ep2-20261223/still-rel/blok03.png"
+  },
+  {
+   "kode": "blok4",
+   "label": "The Fall of Baghdad",
+   "arc": "islamic-world",
+   "tahun": "1258",
+   "deskripsi": "Al-Musta'sim refused.",
+   "posisi": "bawah",
+   "still": "~/workspace/produksi-1258/assets-ep2-20261223/still-rel/blok04.png",
+   "peta": "~/workspace/your_files/blok4-region-produksi-20261223-sore.png",
+   "peta_level": "region"
+  },
+  {
+   "kode": "blok5",
+   "label": "Baghdad, After",
+   "arc": "islamic-world",
+   "tahun": "1258–1259",
+   "deskripsi": "The deeper wound was water.",
+   "posisi": "atas",
+   "still": "~/workspace/produksi-1258/assets-ep2-20261223/still-rel/blok05.png"
+  },
+  {
+   "kode": "blok6",
+   "label": "Debts and Crowns",
+   "arc": "latin-west",
+   "tahun": "1258",
+   "deskripsi": "Start with a debt.",
+   "posisi": "bawah",
+   "still": "~/workspace/produksi-1258/assets-ep2-20261223/still-rel/blok06.png"
+  },
+  {
+   "kode": "blok7",
+   "label": "Two Claimed Crowns",
+   "arc": "latin-west",
+   "tahun": "1257–1258",
+   "deskripsi": "Two kings, one German crown",
+   "posisi": "atas",
+   "still": "~/workspace/produksi-1258/assets-ep2-20261223/still-rel/blok07.png"
+  },
+  {
+   "kode": "blok8",
+   "label": "Thăng Long and Goryeo",
+   "arc": "east-south-asia",
+   "tahun": "1258–1259",
+   "deskripsi": "Dai Viet was a road, not the prize.",
+   "posisi": "bawah",
+   "still": "~/workspace/produksi-1258/assets-ep2-20261223/still-rel/blok08.png"
+  },
+  {
+   "kode": "blok9",
+   "label": "The Strait",
+   "arc": "east-south-asia",
+   "tahun": "1258",
+   "deskripsi": "Now their kingdom was shrinking.",
+   "posisi": "atas",
+   "still": "~/workspace/produksi-1258/assets-ep2-20261223/still-rel/blok09.png"
+  },
+  {
+   "kode": "blok10",
+   "label": "Delhi's Slave-Generals",
+   "arc": "east-south-asia",
+   "tahun": "1254–1258",
+   "deskripsi": "Balban ruled in his name",
+   "posisi": "bawah",
+   "still": "~/workspace/produksi-1258/assets-ep2-20261223/still-rel/blok10.png"
+  },
+  {
+   "kode": "blok11",
+   "label": "The Novgorod Census",
+   "arc": "rus-baltic",
+   "tahun": "1258–1259",
+   "deskripsi": "Mongol census-takers came to Novgorod",
+   "posisi": "atas",
+   "still": "~/workspace/produksi-1258/assets-ep2-20261223/still-rel/blok11.png"
+  },
+  {
+   "kode": "blok12",
+   "label": "Crowns from Rome",
+   "arc": "rus-baltic",
+   "tahun": "1253–1259",
+   "deskripsi": "Rome sent crowns, not armies",
+   "posisi": "bawah",
+   "still": "~/workspace/produksi-1258/assets-ep2-20261223/still-rel/blok12.png"
+  },
+  {
+   "kode": "blok13",
+   "label": "Möngke Dies at Diaoyu",
+   "arc": "mongol-house",
+   "tahun": "1259",
+   "deskripsi": "One death, two fronts.",
+   "posisi": "atas",
+   "still": "~/workspace/produksi-1258/assets-ep2-20261223/still-rel/blok13.png"
+  },
+  {
+   "kode": "blok14",
+   "label": "Two Khans",
+   "arc": "mongol-house",
+   "tahun": "1259–1260",
+   "deskripsi": "Ariq Böke was raising troops.",
+   "posisi": "bawah",
+   "still": "~/workspace/produksi-1258/assets-ep2-20261223/still-rel/blok14.png"
+  },
+  {
+   "kode": "blok15",
+   "label": "Aleppo and Damascus",
+   "arc": "islamic-world",
+   "tahun": "1260",
+   "deskripsi": "And Hulagu did not march alone.",
+   "posisi": "atas",
+   "still": "~/workspace/produksi-1258/assets-ep2-20261223/still-rel/blok15.png"
+  },
+  {
+   "kode": "blok16",
+   "label": "Ain Jalut",
+   "arc": "islamic-world",
+   "tahun": "1260",
+   "deskripsi": "Hulagu sent envoys to Cairo",
+   "posisi": "bawah",
+   "still": "~/workspace/produksi-1258/assets-ep2-20261223/still-rel/blok16.png"
+  },
+  {
+   "kode": "blok17",
+   "label": "Constantinople Returns",
+   "arc": "byzantium",
+   "tahun": "1261",
+   "deskripsi": "Michael needed ships.",
+   "posisi": "atas",
+   "still": "~/workspace/produksi-1258/assets-ep2-20261223/still-rel/blok17.png"
+  },
+  {
+   "kode": "blok18",
+   "label": "Who Is Caliph?",
+   "arc": "islamic-world",
+   "tahun": "1260–1262",
+   "deskripsi": "In Cairo, Baybars had an answer.",
+   "posisi": "bawah",
+   "still": "~/workspace/produksi-1258/assets-ep2-20261223/still-rel/blok18.png"
+  },
+  {
+   "kode": "blok19",
+   "label": "Alghu Keeps the Taxes",
+   "arc": "mongol-house",
+   "tahun": "1260–1264",
+   "deskripsi": "Alghu collected the taxes.",
+   "posisi": "atas",
+   "still": "~/workspace/produksi-1258/assets-ep2-20261223/still-rel/blok19.png"
+  },
+  {
+   "kode": "blok20",
+   "label": "Berke against Hulagu",
+   "arc": "mongol-house",
+   "tahun": "1261–1263",
+   "deskripsi": "In the west, two more were at war.",
+   "posisi": "bawah",
+   "still": "~/workspace/produksi-1258/assets-ep2-20261223/still-rel/blok20.png"
+  },
+  {
+   "kode": "blok21",
+   "label": "Georgia Split, Rum Divided",
+   "arc": "byzantium",
+   "tahun": "1259–1265",
+   "deskripsi": "Then came the bills",
+   "posisi": "atas",
+   "still": "~/workspace/produksi-1258/assets-ep2-20261223/still-rel/blok21.png"
+  },
+  {
+   "kode": "blok22",
+   "label": "Kings Who Should Have Fallen",
+   "arc": "latin-west",
+   "tahun": "1263–1264",
+   "deskripsi": "Neither held his crown safely.",
+   "posisi": "bawah",
+   "still": "~/workspace/produksi-1258/assets-ep2-20261223/still-rel/blok22.png"
+  },
+  {
+   "kode": "blok23",
+   "label": "Crowns That Failed",
+   "arc": "rus-baltic",
+   "tahun": "1260–1264",
+   "deskripsi": "Iceland had never had a king.",
+   "posisi": "atas",
+   "still": "~/workspace/produksi-1258/assets-ep2-20261223/still-rel/blok23.png"
+  },
+  {
+   "kode": "blok24",
+   "label": "Ariq Böke Surrenders",
+   "arc": "mongol-house",
+   "tahun": "1264",
+   "deskripsi": "It ended with a surrender.",
+   "posisi": "bawah",
+   "still": "~/workspace/produksi-1258/assets-ep2-20261223/still-rel/blok24.png"
+  },
+  {
+   "kode": "blok25",
+   "label": "Who Rose, Who Paid",
+   "arc": "the-world",
+   "tahun": "1251–1264",
+   "deskripsi": "Look at the final map one last time.",
+   "posisi": "atas",
+   "still": "~/workspace/produksi-1258/assets-ep2-20261223/still-rel/blok25.png"
+  }
+ ],
+ "script": {
+  "path": "~/workspace/your_files/naskah-draft-revisi-1258-baghdad-20261221.md",
+  "penanda": [
+   "JN3",
+   "QUOTE LAYAR",
+   "B4-01"
+  ],
+  "deskripsi_terkunci": "~/workspace/produksi-1258/assets-ep2-20261223/still-rel/deskripsi-terkunci-rel.json"
+ },
+ "model_rel": {
+  "jarak_rel": 34,
+  "tebal_rel": 5,
+  "font_arc": 24,
+  "radius_node": 7,
+  "radius_node_tujuan": 10,
+  "tebal_leader": 3,
+  "kartu_w": 300,
+  "kartu_h": 170,
+  "skala_min": 0.62,
+  "skala_maks": 1.38,
+  "gap_min": 55,
+  "gap_maks": 300,
+  "font_caption": 26,
+  "font_deskripsi": 22
+ },
+ "transisi": {
+  "blok3->blok4": {
+   "jenis": "batas_babak",
+   "judul_masuk_dtk": 1.5,
+   "durasi_jn_dtk": 10.792,
+   "judul_babak": "ACT II · 1258–1259 · THE BILL ARRIVES",
+   "quote": {
+    "teks": "\"They came, they sapped, they burnt, they slew, they plundered and they departed.\"",
+    "atribusi": "— Juwayni, on the earlier invasion, 1219–22 · not Baghdad",
+    "terverifikasi": true
+   }
+  }
+ },
+ "audio_transisi": "~/workspace/produksi-1258/assets-ep2-20261223/bgm-sfx/audio-transisi-blok3-blok4.wav"
+}

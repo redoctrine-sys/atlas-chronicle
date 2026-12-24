@@ -23,7 +23,8 @@ import json, os, subprocess, sys, tempfile
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from PIL import Image, ImageDraw
-from mapstyle.pixel_qc import qc_frame, baca_metadata, FURNITURE_DEFAULT
+from mapstyle.pixel_qc import (qc_frame, baca_metadata, FURNITURE_DEFAULT,
+                               nama_log_qc, pisah_furniture)
 
 PARCHMENT = (241, 220, 163)  # land region dosis+1 terkunci (range coklat gate); lama (228,214,182) di luar range
 CREAM = (246, 238, 218)
@@ -401,6 +402,30 @@ def main():
             cek('sidecar rusak = ValueError', False)
         except ValueError:
             cek('sidecar rusak = ValueError', True)
+
+    # 11. judul_alpha (angka float dari ep2_frame.frame_rects) bukan
+    # kotak: tidak crash, tidak temuan palsu; nilai rusak = temuan
+    jadi, tanpa = frame_bersih()
+    t = qc(jadi, tanpa, elemen=dict(ELEMEN, judul_alpha=0.5))
+    cek('judul_alpha float di elemen tidak crash/temuan palsu',
+        'FURNITURE_RECT_RUSAK' not in kode(t), str(t))
+    rect, lain, temuan = pisah_furniture(
+        dict(FURNITURE_DEFAULT, judul_alpha=1.0))
+    cek('pisah_furniture: judul_alpha masuk lain, bukan rect',
+        lain.get('judul_alpha') == 1.0 and 'judul_alpha' not in rect
+        and temuan == [], str((rect, lain, temuan)))
+    t = qc(jadi, tanpa, elemen=dict(ELEMEN, judul_alpha=7))
+    cek('judul_alpha di luar 0..1 = FURNITURE_RECT_RUSAK',
+        'FURNITURE_RECT_RUSAK' in kode(t), str(t))
+
+    # 12. nama log QC per blok, bukan tertanam blok04
+    cek('nama_log_qc per blok/prolog/fallback lama',
+        nama_log_qc(4) == 'qc-pixel-blok04.json'
+        and nama_log_qc(7) == 'qc-pixel-blok07.json'
+        and nama_log_qc(12) == 'qc-pixel-blok12.json'
+        and nama_log_qc(0) == 'qc-pixel-prolog.json'
+        and nama_log_qc('prolog') == 'qc-pixel-prolog.json'
+        and nama_log_qc(None) == 'qc-pixel-blok04.json')
 
     print()
     if gagal:

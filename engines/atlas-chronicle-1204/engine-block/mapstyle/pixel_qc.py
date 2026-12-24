@@ -55,7 +55,13 @@ dict, atau file sidecar JSON "<frame>.qc.json" untuk CLI:
                     # kunci hilang = tidak dinyatakan (ketat: ERROR)
    "banner_rects": [[x0,y0,x1,y1], ...],  # [] = dinyatakan tidak
                     # ada banner; kunci hilang = tidak dinyatakan
-   "castle_discs": [...], "shields_polos": [...]}
+   "castle_discs": [...], "shields_polos": [...],
+   "cut_scene_shots": [{shot data-shot+plan}, ...],
+   "aturan_uji_cut_scene": {angka timpaan config episode}}
+cut_scene_shots (opsional): metadata timing shot untuk gate
+aturan UJI cut/scene (mapstyle.cut_scene_uji, vonis Skipper
+2026-12-23 11:48); temuannya tingkat 'warn' saja, bukan FAIL
+keras selama ASR belum jalan.
 Status 2026-12-23: renderer baru menyediakan rect furniture
 (judul/inset/legend/subtitle dari compose_ep2), rect label baked
 tanpa nama, dan nama label wilayah/kota (RENDERED_LABELS).
@@ -82,9 +88,21 @@ menyentuh block_engine.py): satu panggilan di run_gates
         sungai=RENDERED_RIVERS,             # [{nama, titik, ujung_awal,
                                             #   ujung_akhir, lebar_px}]
         level=level, frame_id=kode_shot,
-        log_path=os.path.join(out_dir, 'qc-pixel-blok04.json'))
+        log_path=out_dir)   # folder: nama log diturunkan per blok
     gagal = [t for t in temuan if t['tingkat'] == 'error']
     # gagal -> gate render FAIL; tingkat 'warn' dicatat, tidak memblokir.
+
+NAMA LOG PER BLOK (nama_log_qc): blok bernomor N ->
+qc-pixel-blok{N:02d}.json; prolog (blok 0, kode P) ->
+qc-pixel-prolog.json. Tanpa penanda blok sama sekali = fallback
+eksplisit nama lama NAMA_LOG_LAMA (qc-pixel-blok04.json) untuk
+pemanggil lama. qc_frame(log_path=<folder>) menurunkan nama dari
+param blok, atau dari frame_id (B5-07 -> blok05, P01a -> prolog);
+log_path berupa file dipakai persis.
+
+NILAI NON-RECT: dict furniture/elemen dari compose_ep2 juga membawa
+judul_alpha (angka), panel_data_gate (list galat) dan banner_rects;
+itu dipisahkan sebelum pemeriksaan kotak (pisah_furniture).
 
 Konvensi rect: (x0, y0, x1, y1) eksklusif di x1/y1 (seperti PIL).
 Setiap temuan: dict {kode, pesan, bbox, tingkat}. Tanpa temuan
@@ -93,6 +111,7 @@ tingkat error = PASS.
 import json
 import math
 import os
+import re
 
 from PIL import Image, ImageChops, ImageDraw
 
@@ -123,7 +142,17 @@ AMAN_DEFAULT = (56, 56, 1864, 1024)
 # region final 2026-12-23: bbox 31x32, isi 73%; halo kota 27x27 isi
 # ~40% dan logo unit 25x25 tidak kena ambang ukuran+isi di bawah).
 KREM_PANEL = (246, 239, 222)
-NAMA_LOG_DEFAULT = 'qc-pixel-blok04.json'
+# Nama log pemanggil lama tanpa penanda blok (fallback eksplisit saja,
+# bukan nama untuk semua blok; lihat nama_log_qc).
+NAMA_LOG_LAMA = 'qc-pixel-blok04.json'
+NAMA_LOG_PROLOG = 'qc-pixel-prolog.json'
+RE_KODE_PROLOG = re.compile(r'^P\d{1,2}[a-z]?(?![A-Za-z0-9])')
+RE_KODE_BLOK = re.compile(r'^B(\d+)-')
+# kunci rects compose_ep2 yang bukan kotak
+KUNCI_NON_RECT = ('judul_alpha', 'panel_data_gate', 'banner_rects')
+# nama elemen yang nilainya wajib kotak (angka di sini = rect rusak)
+NAMA_ELEMEN_RECT = ('judul', 'inset', 'legend', 'subtitle', 'kompas',
+                    'scale_bar', 'panel_data', 'tahun_pojok')
 # Elemen wajib per level (vonis Opus 2026-12-23 + keputusan Skipper
 # banner hanya region+tactical). Subtitle tidak wajib: jeda napas
 # hening memang tanpa plakat; rect subtitle yang dinyatakan tetap
@@ -167,6 +196,79 @@ def _temuan(kode, pesan, bbox, tingkat='error'):
                 bbox=tuple(int(round(v)) for v in bbox) if bbox else None)
 
 
+def nama_log_qc(blok=None):
+    """Nama file log QC piksel untuk satu blok. blok: int / str angka
+    (0 = prolog), 'prolog', atau None = pemanggil lama tanpa penanda
+    blok (NAMA_LOG_LAMA). Penanda lain = ValueError, bukan diam-diam
+    jatuh ke nama blok lain."""
+    if blok is None:
+        return NAMA_LOG_LAMA
+    if str(blok).strip().lower() == 'prolog':
+        return NAMA_LOG_PROLOG
+    n = int(blok)
+    if n < 0:
+        raise ValueError('nomor blok negatif: %r' % (blok,))
+    return NAMA_LOG_PROLOG if n == 0 else 'qc-pixel-blok%02d.json' % n
+
+
+def blok_dari_kode(kode):
+    """0 untuk kode prolog (P01, P01a), N untuk B<N>-.., selain itu
+    None (tidak ditebak)."""
+    kode = str(kode or '')
+    if RE_KODE_PROLOG.match(kode):
+        return 0
+    m = RE_KODE_BLOK.match(kode)
+    return int(m.group(1)) if m else None
+
+
+def _rect_aman(r):
+    """_rect, atau None bila rusak (pemanggil yang melaporkan)."""
+    try:
+        vals = _rect(r)
+    except (TypeError, ValueError):
+        return None
+    return vals if all(math.isfinite(v) for v in vals) else None
+
+
+def pisah_furniture(furniture):
+    """Pisahkan dict rects renderer jadi (rect, lain, temuan).
+
+    rect: nama -> kotak sah, None/False (tidak digambar) atau True
+    (ada tanpa kotak). lain: nilai non-rect (judul_alpha,
+    panel_data_gate, banner_rects, angka tak dikenal). temuan:
+    FURNITURE_RECT_RUSAK untuk kotak rusak / judul_alpha bukan angka
+    0..1, PANEL_DATA_GATE untuk galat panel yang dinyatakan renderer."""
+    rect, lain, temuan = {}, {}, []
+    for nama, r in (furniture or {}).items():
+        angka = isinstance(r, (int, float)) and not isinstance(r, bool)
+        if nama == 'judul_alpha':
+            if r is None:
+                continue
+            if angka and 0.0 <= r <= 1.0:
+                lain[nama] = float(r)
+            else:
+                temuan.append(_temuan(
+                    'FURNITURE_RECT_RUSAK',
+                    'judul_alpha %r bukan angka 0..1' % (r,), None))
+        elif nama in KUNCI_NON_RECT:
+            lain[nama] = r
+            if nama == 'panel_data_gate':
+                for galat in ([r] if isinstance(r, str) else r or []):
+                    temuan.append(_temuan(
+                        'PANEL_DATA_GATE', 'panel data: %s' % galat, None))
+        elif r is None or isinstance(r, bool):
+            rect[nama] = r
+        elif angka and nama not in NAMA_ELEMEN_RECT:
+            lain[nama] = r
+        elif _rect_aman(r) is None:
+            temuan.append(_temuan(
+                'FURNITURE_RECT_RUSAK',
+                'rect %r rusak: %r' % (nama, r), None))
+        else:
+            rect[nama] = r
+    return rect, lain, temuan
+
+
 def _rect(r):
     if isinstance(r, dict):
         r = r.get('rect') or r.get('bbox')
@@ -195,10 +297,10 @@ def furniture_rects(furniture=None, level='region'):
         out['legend'] = (x0, y0, x1, y0 + 173)
     if level == 'world':
         del out['legend']
-    for nama, r in (furniture or {}).items():
-        if r is None:
+    for nama, r in pisah_furniture(furniture)[0].items():
+        if r is None or r is False:
             out.pop(nama, None)
-        else:
+        elif r is not True:     # True = ada tanpa kotak: pakai default
             out[nama] = _rect(r)
     return out
 
@@ -313,7 +415,9 @@ def cek_overlap_label(label_rects, ambang_px=4, ambang_fraksi=0.04):
         if isinstance(lab, dict):
             nama = lab.get('nama') or lab.get('text') or lab.get('name') or ''
             boleh = bool(lab.get('boleh_tumpuk') or lab.get('overlap_ok'))
-        r = _rect(lab)
+        r = _rect_aman(lab)
+        if r is None:
+            continue        # LABEL_RECT_RUSAK dari cek_label_rects
         kunci = (nama, r)
         if kunci in terlihat:
             continue
@@ -360,7 +464,9 @@ def cek_jarak_label_kota(label_rects, level='region'):
         if not anchor:
             continue
         nama = lab.get('nama') or lab.get('text') or lab.get('name') or ''
-        r = _rect(lab)
+        r = _rect_aman(lab)
+        if r is None:
+            continue
         ax, ay = float(anchor[0]), float(anchor[1])
         dx = max(r[0] - ax, 0.0, ax - r[2])
         dy = max(r[1] - ay, 0.0, ay - r[3])
@@ -443,7 +549,11 @@ def cek_shield_polos(frame, shields_polos):
     img = frame.convert('RGB')
     for sh in shields_polos or []:
         nama = sh.get('nama', '') if isinstance(sh, dict) else ''
-        r = _rect(sh)
+        r = _rect_aman(sh)
+        if r is None:
+            out.append(_temuan('FURNITURE_RECT_RUSAK',
+                               'rect shield polos %r rusak' % (nama,), None))
+            continue
         w, h = r[2] - r[0], r[3] - r[1]
         inset = max(2.0, 0.2 * min(w, h))
         box = (int(r[0] + inset), int(r[1] + inset),
@@ -465,7 +575,9 @@ def cek_shield_polos(frame, shields_polos):
 
 
 # ---- 4b. land parchment dosis+1 / range coklat terkunci ----------
-# Target median land region (241,220,163) tactical (241,221,162),
+# Target median land region+tactical = war (242,215,167)
+# (Skipper 2026-12-23 19:48, menggantikan region 241,220,163 /
+# tactical 241,221,162 yang kurang coklat),
 # range coklat RGB aturan (Skipper 2026-12-23 07:10, RANGE_COKLAT
 # mapstyle/regrading_war_micro.py). Median seluruh frame TIDAK sah
 # sesudah wash dosis +1 (bukan HARD H3) (vonis 09:26): wash fill pekat menutupi
@@ -478,9 +590,14 @@ def cek_shield_polos(frame, shields_polos):
 # frame terkunci (242,220,162)/(242,221,162) dan produksi lane A
 # (243,213,155)/(247,216,160) di dalam range: grade dosis+1
 # memang terpasang di layer base, wash dosis +1 yang menutupi median.
+# Semua level (preventif acuan tunggal Skipper 2026-12-23 19:25):
+# target = tools/acuan-terkunci.json, toleransi +-(8,8,10).
 RANGE_COKLAT_LAND = {
-    'region': ((241, 220, 163), (233, 212, 153), (249, 228, 173)),
-    'tactical': ((241, 221, 162), (233, 213, 152), (249, 229, 172)),
+    'world': ((242, 215, 167), (234, 207, 157), (250, 223, 177)),
+    'region': ((242, 215, 167), (234, 207, 157), (250, 223, 177)),
+    'tactical': ((242, 215, 167), (234, 207, 157), (250, 223, 177)),
+    'war': ((242, 215, 167), (234, 207, 157), (250, 223, 177)),
+    'micro': ((245, 218, 170), (237, 210, 160), (253, 226, 180)),
 }
 
 
@@ -509,9 +626,9 @@ def median_land_parchment(frame, crop=(80, 120, 1540, 940)):
 
 
 def cek_coklat_land(frame, level='region'):
-    """Median land parchment non-wash wajib di range coklat
-    terkunci (dosis+1 region/tactical). Level lain tidak dicek
-    (world sea/war/micro range-nya sendiri, acuan tanpa grade)."""
+    """Median tan parchment wajib di range coklat acuan terkunci
+    semua level (manifest tools/acuan-terkunci.json, preventif
+    Skipper 2026-12-23 19:25)."""
     if level not in RANGE_COKLAT_LAND:
         return []
     target, lo, hi = RANGE_COKLAT_LAND[level]
@@ -766,7 +883,7 @@ def cek_sungai_putus(frame, sungai, furniture=None, aman=AMAN_DEFAULT,
     docstring modul), dan qc_frame mencatatnya di cakupan log."""
     img = frame.convert('RGB')
     furn = list(furniture_rects(furniture, level=level).values())
-    lab = [_rect(l) for l in label_rects or []]
+    lab = [r for r in (_rect_aman(l) for l in label_rects or []) if r]
     norm = [_sungai_norm(s) for s in sungai or []]
     semua_titik = [t for _, titik, _, _, _ in norm for t in titik]
     out = []
@@ -898,7 +1015,7 @@ def _statistik_rect(frame, rect, inset_px=0):
 
 def cek_elemen_wajib(frame, level='region', furniture=None, elemen=None,
                      label_rects=None, label_nama=None, label_wajib=None,
-                     banner_rects=None, ketat=True):
+                     banner_rects=None, ketat=True, judul_alpha=None):
     """Elemen wajib level ini harus ADA dan tidak kosong/hitam.
 
     elemen: dict nama->rect|True|False|None deklarasi renderer
@@ -919,12 +1036,16 @@ def cek_elemen_wajib(frame, level='region', furniture=None, elemen=None,
     keduanya kosong = tidak dinyatakan (ketat ERROR), nama ada
     tapi label wajib tidak di antaranya = LABEL_WAJIB_HILANG."""
     tingkat_belum = 'error' if ketat else 'warn'
-    out = []
-    deklarasi = {}
-    for nama, r in (furniture or {}).items():
-        deklarasi[nama] = r
-    for nama, r in (elemen or {}).items():
-        deklarasi[nama] = r
+    f_rect, f_lain, out = pisah_furniture(furniture)
+    e_rect, e_lain, e_temuan = pisah_furniture(elemen)
+    out += e_temuan
+    deklarasi = dict(f_rect)
+    deklarasi.update(e_rect)
+    if judul_alpha is None:
+        judul_alpha = f_lain.get('judul_alpha', e_lain.get('judul_alpha'))
+    if banner_rects is None:
+        banner_rects = f_lain.get('banner_rects')
+    judul_pudar = judul_alpha is not None and judul_alpha < 1.0
     wajib = ELEMEN_WAJIB_LEVEL.get(level, ('judul', 'inset', 'legend'))
     for nama in wajib:
         if nama not in deklarasi:
@@ -962,6 +1083,19 @@ def cek_elemen_wajib(frame, level='region', furniture=None, elemen=None,
                             'default terkunci' % nama, rect_def))
             continue
         r = deklarasi[nama]
+        if nama == 'judul' and judul_pudar:
+            # judul hanya awal blok lalu fade (Skipper 2026-12-23
+            # 21:06): alpha 0 = sah tidak digambar, tahun pojok tetap;
+            # selama fade pikselnya memang pudar.
+            if judul_alpha <= 0:
+                if 'tahun_pojok' in deklarasi and not deklarasi['tahun_pojok']:
+                    out.append(_temuan(
+                        'TAHUN_POJOK_HILANG',
+                        'judul sudah fade tetapi tahun pojok tidak digambar',
+                        None, tingkat='warn'))
+                continue
+            if r:
+                continue
         if r is None or r is False:
             out.append(_temuan(
                 'ELEMEN_WAJIB_HILANG',
@@ -1029,7 +1163,7 @@ def cek_elemen_wajib(frame, level='region', furniture=None, elemen=None,
                 '%d banner digambar di level %s; banner hanya '
                 'region+tactical (Skipper 2026-12-23)'
                 % (len(banner_rects), level),
-                _rect(banner_rects[0])))
+                _rect_aman(banner_rects[0])))
     # label wajib
     if label_wajib is None:
         label_wajib = LABEL_WAJIB_LEVEL.get(level, ())
@@ -1081,7 +1215,7 @@ def baca_metadata(path):
     return data
 
 
-# ---- log JSON qc-pixel-blok04.json ----------------------------------
+# ---- log JSON QC piksel (nama per blok: nama_log_qc) ----------------
 def tulis_log_qc(log_path, frame_id, level, temuan, cakupan):
     """Tulis/perbarui log QC piksel: entri per frame_id di-upsert,
     frame lain dipertahankan. Skema {versi, frames:[{frame, level,
@@ -1124,6 +1258,22 @@ def baca_log_qc(path):
 
 
 # ---- fungsi utama ---------------------------------------------------
+def cek_cut_scene_uji_metadata(shots, cfg=None):
+    """Gate aturan UJI cut/scene dari metadata timing shot
+    (bukan piksel): beat still/panel >5 dtk, shot >9 dtk <3 beat,
+    panel di bawah durasi minimal, panel melintasi zoom,
+    tactical->war bukan cut bersih, caption kilas balik hilang,
+    alasan peta diam >6 dtk. Semua tingkat 'warn' (uji, ASR
+    belum jalan), tidak pernah memblokir PASS piksel."""
+    try:
+        from .cut_scene_uji import cek_cut_scene_uji
+    except ImportError:  # diimpor sebagai modul lepas
+        from mapstyle.cut_scene_uji import cek_cut_scene_uji
+    return [_temuan(t['gate'].upper(), '%s: %s' % (t['shot'], t['msg']),
+                    None, tingkat='warn')
+            for t in cek_cut_scene_uji(shots, cfg)]
+
+
 def qc_frame(frame, frame_tanpa_furniture=None, furniture=None,
              label_rects=None, castle_discs=(), shields_polos=(),
              sungai=None, aman=AMAN_DEFAULT, level='region',
@@ -1131,7 +1281,7 @@ def qc_frame(frame, frame_tanpa_furniture=None, furniture=None,
              ukuran_harap=UKURAN_FRAME, pakai_numpy=None,
              log_path=None, frame_id=None, elemen=None, label_nama=None,
              label_wajib=None, banner_rects=None, ketat=True,
-             metadata=None):
+             metadata=None, blok=None):
     """QC piksel satu frame jadi, siap panggil dari engine (titik
     kait di docstring modul). Mengembalikan daftar temuan
     {kode, pesan, bbox, tingkat}; tanpa tingkat error = PASS.
@@ -1153,9 +1303,10 @@ def qc_frame(frame, frame_tanpa_furniture=None, furniture=None,
         ketat=False dan preflight --final menolaknya).
         metadata: dict skema sidecar; mengisi param yang masih
         None (param eksplisit menang).
-    log_path: bila diberikan (engine: <out>/qc-pixel-blok04.json),
-        entri frame_id di-upsert ke log JSON itu. frame_id default
-        nama file frame atau 'frame'."""
+    log_path: bila diberikan, entri frame_id di-upsert ke log JSON
+        itu. Bila log_path folder, nama file = nama_log_qc(blok), blok
+        diturunkan dari frame_id bila None. frame_id default nama file
+        frame atau 'frame'."""
     if metadata:
         level = metadata.get('level') or level
         if furniture is None:
@@ -1187,6 +1338,10 @@ def qc_frame(frame, frame_tanpa_furniture=None, furniture=None,
         out.append(_temuan('UKURAN_FRAME',
                            'frame %s, harap %s'
                            % (frame.size, tuple(ukuran_harap)), None))
+    _, f_lain, f_temuan = pisah_furniture(furniture)
+    out += f_temuan
+    if banner_rects is None:
+        banner_rects = f_lain.get('banner_rects')
     if frame_tanpa_furniture is not None:
         out += cek_diff_furniture(frame, frame_tanpa_furniture, furniture,
                                   margin=margin, toleransi=toleransi_diff,
@@ -1207,6 +1362,11 @@ def qc_frame(frame, frame_tanpa_furniture=None, furniture=None,
                             elemen=elemen, label_rects=label_rects,
                             label_nama=label_nama, label_wajib=label_wajib,
                             banner_rects=banner_rects, ketat=ketat)
+    out = [t for i, t in enumerate(out) if t not in out[:i]]  # dedup
+    if metadata and metadata.get('cut_scene_shots'):
+        out += cek_cut_scene_uji_metadata(
+            metadata['cut_scene_shots'],
+            metadata.get('aturan_uji_cut_scene'))
     tingkat_belum = 'error' if ketat else 'warn'
     if label_rects is None and level != 'world':
         out.append(_temuan(
@@ -1231,12 +1391,16 @@ def qc_frame(frame, frame_tanpa_furniture=None, furniture=None,
             banner_rects=(None if banner_rects is None
                           else len(banner_rects)),
             elemen_dinyatakan=sorted(
-                set(furniture or ()) | set(elemen or ())),
+                (set(furniture or ()) | set(elemen or ()))
+                - set(KUNCI_NON_RECT)),
             ketat=bool(ketat),
             catatan=('piksel saja: overlap label, label tertutup, '
                      'dan sungai putus tidak diperiksa tanpa '
                      'deklarasi renderer'
                      if label_rects is None or sungai is None else ''))
+        if os.path.isdir(log_path):
+            log_path = os.path.join(log_path, nama_log_qc(
+                blok if blok is not None else blok_dari_kode(frame_id)))
         tulis_log_qc(log_path, frame_id, level, out, cakupan)
     return out
 
@@ -1264,10 +1428,17 @@ if __name__ == '__main__':   # uji manual PNG final + sidecar metadata
     ap.add_argument('--longgar', action='store_true',
                     help='yang tidak dinyatakan jadi warn (diagnosis '
                          'saja; log ditandai ketat=False)')
-    ap.add_argument('--log', default=NAMA_LOG_DEFAULT,
-                    help='log JSON tujuan (default %(default)s); '
-                         'kosongkan dengan --log "" untuk tanpa log')
+    ap.add_argument('--blok', default=None,
+                    help='nomor blok (0 atau "prolog" = prolog) untuk '
+                         'nama log default')
+    ap.add_argument('--log', default=None,
+                    help='log JSON tujuan; default qc-pixel-blokNN.json '
+                         '/ qc-pixel-prolog.json menurut --blok, tanpa '
+                         '--blok nama lama %s; kosongkan dengan --log "" '
+                         'untuk tanpa log' % NAMA_LOG_LAMA)
     a = ap.parse_args()
+    if a.log is None:
+        a.log = nama_log_qc(a.blok)
     gagal = 0
     for path in a.frame:
         level = _level_dari_nama(path) if a.level == 'auto' else a.level

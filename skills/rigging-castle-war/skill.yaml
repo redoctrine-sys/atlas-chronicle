@@ -1,0 +1,5 @@
+name: "rigging-castle-war"
+title: "Rigging pengepungan dan benteng"
+description: "Rig gerak pengepungan: melingkar, garnisun rapat dinding, tembakan, sortie, breach, rout keluar gerbang. Pakai saat menulis atau memeriksa war.gerak dengan model_perang castle."
+category: "Work and knowledge"
+include_in_prompt: false

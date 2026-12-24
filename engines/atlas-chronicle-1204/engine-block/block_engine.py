@@ -326,7 +326,7 @@ def _render_generatif(s, si, _v, _avoid):
     Baiju barat / Kitbuqa selatan dijaga micro_dot.cek_arah_pasukan.
     Bentuk RR sama war_v18 supaya hilir (finish/names/boxes) utuh."""
     import numpy as _np
-    from mapstyle import micro_dot as _MD
+    from mapstyle import micro_dot as _MD, rigging as _RG
     from mapstyle.ep2_frame import fit_cover as _fit
     _lvl = shot_level(s); _war = dict(s.get('war') or {})
     _asset = _generatif_style(s)
@@ -347,6 +347,14 @@ def _render_generatif(s, si, _v, _avoid):
     _img = _fit(Image.open(_path).convert('RGB'),
                 int(TW * KS), int(TH * KS)).convert('RGBA')
     _sk = _img.width / 1920.0
+    # Movement (Skipper 2026-12-23 21:35): bila shot punya data gerak,
+    # base tanpa pasukan + daftar unit/panah disimpan untuk digambar per
+    # frame oleh mapstyle/movement.py. Frame statis di sini tetap apa
+    # adanya = keadaan akhir gerak; aset/unit terkunci tidak berubah.
+    _gerak = _RG.ada_gerak(_war)
+    _base_gerak = _img.convert('RGB') if _gerak else None
+    _denah_gerak = None
+    _g_unit, _g_panah = [], []
     # panah dulu (di bawah blok): war.arrows eksplisit, atau block path+arrow
     _arrows = list(_war.get('arrows', []))
     for _b in _blocks:
@@ -363,12 +371,33 @@ def _render_generatif(s, si, _v, _avoid):
         if len(_pts) >= 2:
             _MD.draw_arrow_gradasi_a(_img, _pts, tuple(_a.get('color', (168, 52, 42))),
                                      tipe=_a.get('tipe') or _a.get('type') or 'serang')
+            _g_panah.append(dict(pts=_pts, warna=tuple(_a.get('color', (168, 52, 42))),
+                                 tipe=_a.get('tipe') or _a.get('type') or 'serang', lebar=1.0))
     # denah castle micro: code datar tampak atas di atas base
     # generatif (bukan piktorial); crop/skala dari data-shot
     if _lvl == 'micro' and _war.get('denah_crop'):
         _dc = _war['denah_crop']
         _MD.denah_castle(_img, crop=tuple(_dc.get('crop', (0, 0))),
                          skala=float(_dc.get('skala', 1.0)))
+        if _gerak:
+            _denah_gerak = _MD.denah_castle(
+                Image.new('RGBA', _img.size, (0, 0, 0, 0)),
+                crop=tuple(_dc.get('crop', (0, 0))),
+                skala=float(_dc.get('skala', 1.0)))
+    # Banjir kontak statis = keadaan akhir gerak.banjir (air penuh di
+    # kamp yang dibanjiri, B4-09; Skipper 2026-12-24 07:23 kontak
+    # wajib ada di shot kontak). Per frame air tumbuh di movement.py.
+    _bj = (_war.get('gerak') or {}).get('banjir')
+    if _bj:
+        # wash tak beraturan dari tanggul jebol ke kamp, BUKAN
+        # lingkaran/oval geometris (Skipper 2026-12-24 08:02)
+        from mapstyle.movement import gambar_banjir_wash as _gbw
+        _gbw(_img,
+             [(float(a) * _img.width, float(b) * _img.height)
+              for a, b in _bj['poligon_frac']],
+             (float(_bj['sumber_frac'][0]) * _img.width,
+              float(_bj['sumber_frac'][1]) * _img.height),
+             1.0, skala=_sk)
     _boxes = []
     # ukuran blok frame terkunci: war 36x88; micro 54x132 dikecilkan
     # 30% (Skipper 2026-12-23 10:34, bersama micro 20 km 10:33):
@@ -393,17 +422,26 @@ def _render_generatif(s, si, _v, _avoid):
         _seed = 0
         _leader_pihak = set()
         for _sek in _war['encirclement']['sektor']:
+            if _sek.get('tanpa_aksi'):
+                continue  # garnisun diam dan tidak melakukan kontak tidak digambar (Skipper 2026-12-24 07:39)
             _arah = str(_sek.get('arah', '')).lower()
             _kunci = ('dalam' if 'dalam' in _arah else
                       'timur' if _arah.startswith('timur') else
                       'barat' if _arah.startswith('barat') else
-                      'selatan' if 'selatan' in _arah else None)
+                      'selatan' if 'selatan' in _arah else
+                      'utara' if _arah.startswith('utara') else None)
             if not _kunci or not _sek.get('pos_frac'): continue
             _pihak = str(_sek.get('pihak', ''))
-            _col = (72, 102, 140) if 'abbasid' in _pihak.lower() else (168, 52, 42)  # biru garnisun terbaca, BUKAN nyaris hitam (38,48,72) yang terbaca blok hitam di tengah kota (Skipper 2026-12-23 11:19)
+            _pl = _pihak.lower()
+            if 'abbasid' in _pl:
+                _col = _MD.BIRU_ABBASID  # (45,105,185): biru lama (72,102,140) masih terbaca titik hitam di war (Skipper 2026-12-24 07:07)
+            elif 'mongol' in _pl or 'hulagu' in _pl or 'baiju' in _pl or 'kitbuqa' in _pl:
+                _col = _MD.MERAH_MONGOL
+            else:
+                _col = tuple(_sek.get('warna') or _MD.MERAH_MONGOL)  # HANYA pihak di luar Mongol/Abbasid: warna wash dari data (tetap dijaga warna_titik_terbaca, hitam ditolak)
             _pos = [(float(a) * _img.width, float(b) * _img.height)
                     for a, b in _sek['pos_frac']]
-            if _kunci != 'dalam':  # panah gradasi A sektor -> site, di bawah blok
+            if _kunci != 'dalam' and _sek.get('panah', True):  # panah gradasi A sektor -> site, di bawah blok
                 _mx = sum(q[0] for q in _pos) / len(_pos)
                 _my = sum(q[1] for q in _pos) / len(_pos)
                 _ujung = 0.45 if _lvl == 'war' else 0.72
@@ -413,14 +451,30 @@ def _render_generatif(s, si, _v, _avoid):
                             _sy + (_my - _sy) * _ujung)],
                     _col, tipe='serang',
                     lebar=(1.6 if _lvl == 'war' else 2.1))
+                _g_panah.append(dict(
+                    pts=[(_mx, _my), (_sx + (_mx - _sx) * _ujung,
+                                      _sy + (_my - _sy) * _ujung)],
+                    warna=_col, tipe='serang',
+                    lebar=(1.6 if _lvl == 'war' else 2.1)))
             for _i2, (_cx, _cy) in enumerate(_pos):
                 _seed += 1
-                _grup = 'abbasid' if _kunci == 'dalam' else 'mongol'
+                if _sek.get('kapal'):   # ship v4 terkunci, tanpa logo/shield
+                    _wk = _RG.UKURAN_KAPAL[_lvl] * _sk; _hd = _sek.get('hadap') or 'kanan'
+                    _g_unit.append(dict(cx=_cx, cy=_cy, warna=_col, unit=None, leader=False, bw=_wk, bh=_wk, seed=_seed, pihak=_pihak,
+                                        lebar_panah=1.6, skala_logo=1.0, kapal=_sek['kapal'], hadap=_hd))
+                    _boxes.append(_RG.gambar_kapal(_img, _cx, _cy, _sek['kapal'], _wk, _hd)); continue
+                _grup = _sek.get('grup') or ('abbasid' if _kunci == 'dalam' else 'mongol')
                 _leader = _grup not in _leader_pihak
                 _leader_pihak.add(_grup)
                 _unit = (None if _leader else
                          ('cav' if _i2 % 3 == 1 else
                           'arch' if _i2 % 3 == 2 else None))
+                _g_unit.append(dict(
+                    cx=_cx, cy=_cy, warna=_col, unit=_unit, leader=_leader,
+                    bw=_bw0 * _sk, bh=_bh0 * _sk, seed=_seed, pihak=_pihak,
+                    lebar_panah=(1.6 if _lvl == 'war' else 2.1),
+                    skala_logo=(_MD.SKALA_LOGO_MICRO
+                                if _lvl == 'micro' else 1.0)))
                 _boxes.append(_MD.wash_dot_block(
                     _img, _cx, _cy, _col, unit=_unit, leader=_leader,
                     bw=_bw0 * _sk, bh=_bh0 * _sk, seed=_seed,
@@ -430,6 +484,12 @@ def _render_generatif(s, si, _v, _avoid):
         _cx, _cy = [float(x) for x in _v.proj(float(_b['lon']), float(_b['lat']))]
         _bw = float(_b.get('bw_px') or _bw0) * _sk
         _bh = float(_b.get('bh_px') or _bh0) * _sk
+        _g_unit.append(dict(
+            cx=_cx, cy=_cy, warna=tuple(_b.get('color', (168, 52, 42))),
+            unit=_b.get('unit') or _b.get('tipe_unit'),
+            leader=bool(_b.get('leader')), bw=_bw, bh=_bh, seed=_i + 1,
+            pihak=_b.get('side') or _b.get('nama'), blok=_b,
+            skala_logo=(_MD.SKALA_LOGO_MICRO if _lvl == 'micro' else 1.0)))
         _boxes.append(_MD.wash_dot_block(
             _img, _cx, _cy, tuple(_b.get('color', (168, 52, 42))),
             unit=_b.get('unit') or _b.get('tipe_unit'),
@@ -506,6 +566,44 @@ def _render_generatif(s, si, _v, _avoid):
                 _nd.text((_cx0, _y), _c, font=_f,
                          fill=(96, 72, 44, 255), anchor='lm', **_halo)
                 _cx0 += _cw + _track
+        elif _kind == 'air':
+            # Label kanal/tanggul banjir (B4-09): italic biru air,
+            # tanpa shield; posisi schematic [BELUM VERIFIED].
+            _f = _italic_font(float(_l.get('size', 25)) * _sk)
+            _anc = _l.get('anchor', 'lm')
+            _nd.text((_x, _y), str(_l['text']), font=_f,
+                     fill=(38, 84, 128, 255), anchor=_anc, **_halo)
+            _tw = _nd.textlength(str(_l['text']), font=_f)
+            _x0 = _x if _anc == 'lm' else _x - _tw
+            _label_rects.append(dict(
+                nama=str(_l['text']),
+                rect=[_x0 / _sk, (_y - 16 * _sk) / _sk,
+                      (_x0 + _tw) / _sk, (_y + 16 * _sk) / _sk]))
+        elif _kind == 'pasukan':
+            # Label asal kontingen vassal (Skipper 2026-12-24 07:23:
+            # kontingen yang disebut VO tampil blok beda warna +
+            # label asal). Shield token polos warna pihak di kiri
+            # teks (registry shield_negara: tak terdaftar = polos
+            # wash, emblem tidak dikarang).
+            _f = map_font(float(_l.get('size', 27)) * _sk, True)
+            _col_l = tuple(_l.get('warna') or (62, 44, 28))
+            _anc = _l.get('anchor', 'lm')
+            _sw, _sh = 20 * _sk, 24 * _sk
+            _tw = _nd.textlength(str(_l['text']), font=_f)
+            _x0 = _x if _anc == 'lm' else _x - _sw - 8 * _sk - _tw
+            _pts = [(_x0, _y - _sh / 2), (_x0 + _sw, _y - _sh / 2),
+                    (_x0 + _sw, _y + _sh * 0.18),
+                    (_x0 + _sw / 2, _y + _sh / 2),
+                    (_x0, _y + _sh * 0.18)]
+            _nd.polygon(_pts, fill=_col_l + (255,),
+                        outline=(246, 239, 222, 255), width=max(1, int(2 * _sk)))
+            _nd.text((_x0 + _sw + 8 * _sk, _y), str(_l['text']), font=_f,
+                     fill=(62, 44, 28, 255), anchor='lm', **_halo)
+            _label_rects.append(dict(
+                nama=str(_l['text']),
+                rect=[_x0 / _sk, (_y - _sh / 2) / _sk,
+                      (_x0 + _sw + 8 * _sk + _tw) / _sk,
+                      (_y + _sh / 2) / _sk]))
         else:  # kota cerita
             _r = 7 * _sk
             _nd.ellipse([_x - _r, _y - _r, _x + _r, _y + _r],
@@ -528,7 +626,26 @@ def _render_generatif(s, si, _v, _avoid):
     return dict(img=_img, land=_np.ones((_img.height, _img.width), bool),
                 wash=[], finish=lambda L: L.convert('RGBA'), names=_names,
                 boxes=[], overlaps=[], dropped=[], block_boxes=_boxes,
-                label_rects=_label_rects)
+                label_rects=_label_rects,
+                gerak=(dict(base=_base_gerak, atas_panah=_denah_gerak,
+                            units=_g_unit, arrows=_g_panah)
+                       if _gerak else None))
+
+def _shot_gerak(s):
+    from mapstyle import rigging as _RG
+    return _generatif_style(s) is not None and _RG.ada_gerak(s.get('war'))
+GERAK_FILE = {}    # si -> awalan berkas lapis gerak (cache/spill, bukan RAM)
+def _simpan_gerak(si, RR, awalan):
+    """Lapis gerak shot ke disk: base tanpa pasukan, denah, label, unit."""
+    _g = RR.get('gerak')
+    if not _g: return
+    _g['base'].save(awalan + '.gerak-base.png', compress_level=1)
+    if _g['atas_panah'] is not None:
+        _g['atas_panah'].save(awalan + '.gerak-denah.png', compress_level=1)
+    RR['names'].save(awalan + '.gerak-names.png', compress_level=1)
+    json.dump(dict(units=_g['units'], arrows=_g['arrows']),
+              open(awalan + '.gerak.json', 'w'))   # terakhir: penanda lengkap
+    GERAK_FILE[si] = awalan
 
 def _label_skala(s):
     # Skala label/ikon per level terkunci (Skipper 2026-12-21 18:18
@@ -588,17 +705,22 @@ def shield_img(c1,c2,emblem):
 # subtitle cues <=42 kar, maks 2 baris
 CUES_CACHE={}
 def cues_for(text,dur):
-    if text in CUES_CACHE: return CUES_CACHE[text]
-    parts=[]; cur=''
+    # Baris dibangun dulu (maks 42 kar), cue = pasangan maks 2 baris:
+    # tidak ada kata terpotong wrap (cacat klip lama: part 78 kar
+    # ter-wrap 3 baris lalu [:2] membuang baris ketiga).
+    key=(text,round(dur,3))
+    if key in CUES_CACHE: return CUES_CACHE[key]
+    lines_all=[]; cur=''
     for w in text.split():
-        if len(cur)+len(w)+1>78 and cur: parts.append(cur); cur=w
+        if cur and len(cur)+1+len(w)>42: lines_all.append(cur); cur=w
         else: cur=(cur+' '+w).strip()
-    if cur: parts.append(cur)
-    out=[]; total=sum(len(p) for p in parts); t=0
-    for p in parts:
-        d=dur*len(p)/total; lines=textwrap.wrap(p,42)[:2]
+    if cur: lines_all.append(cur)
+    cues=[lines_all[i:i+2] for i in range(0,len(lines_all),2)]
+    out=[]; total=sum(len(l) for c in cues for l in c) or 1; t=0
+    for lines in cues:
+        d=dur*sum(len(l) for l in lines)/total
         out.append((t,t+d,lines)); t+=d
-    CUES_CACHE[text]=out; return out
+    CUES_CACHE[key]=out; return out
 
 def draw_teks_selingan(frame, teks, alpha=1.0):
     """Tulisan singkat/quote selingan pembuka blok (ep2+, Skipper 2026-12-21):
@@ -1127,7 +1249,7 @@ def _cache_extra():   # engine.py (land mask / sea fix), terrain layer module + 
     if CFG.get('style',{}).get('region_tactical_terkunci'):   # region 2000 + tactical 1000 TERKUNCI 22:13: konfigurasi masuk hash
         b_+=b'REGTACT2000'+json.dumps(CFG['style']['region_tactical_terkunci'],sort_keys=True,default=str).encode()
     if EP2:   # ep2_frame/micro_dot + config furniture/regrading masuk hash: edit furniture tidak memakai cache lama
-        b_+=b'EP2FRAME1'+b''.join(open(os.path.join(_d,'mapstyle',_m),'rb').read() for _m in ('ep2_frame.py','micro_dot.py','frame_furniture.py','subtitle_plakat.py'))+json.dumps({k:CFG.get('style',{}).get(k) for k in ('frame_furniture_terkunci','regrading_war_micro_terkunci','war_micro_terkunci','subtitle_terkunci','judul_atas_region_terkunci')},sort_keys=True,default=str).encode()
+        b_+=b'EP2FRAME1'+b''.join(open(os.path.join(_d,'mapstyle',_m),'rb').read() for _m in ('ep2_frame.py','micro_dot.py','movement.py','rigging.py','frame_furniture.py','subtitle_plakat.py'))+json.dumps({k:CFG.get('style',{}).get(k) for k in ('frame_furniture_terkunci','regrading_war_micro_terkunci','war_micro_terkunci','subtitle_terkunci','judul_atas_region_terkunci')},sort_keys=True,default=str).encode()
     return b_
 def _cache_key(si):   # palette/short/deny-box in key: config colour/label edits must invalidate cached maps (G4/G7)
     src = open(os.path.join(BASE, IN['regional_module'] if IN.get('regional_module') else 'peta/regional/render_peta_regional_uji90.py'), 'rb').read() if True else b''
@@ -1185,7 +1307,8 @@ for si,s in enumerate(SHOTS):
         FRAMES.append(None); variants.append(Image.new('RGB',(MW,MH))); variants_nl.append(None); gate_region.append({}); _spill_variant(si); continue
     if args.cache and not s.get('world'):
         _cp = os.path.join(args.cache, 'blok%02d_%02d_%s' % (BLK, si, _cache_key(si)))
-        if os.path.exists(_cp + '.png'):
+        if os.path.exists(_cp + '.gerak.json'): GERAK_FILE[si] = _cp
+        if os.path.exists(_cp + '.png') and (si in GERAK_FILE or not _shot_gerak(s)):   # shot bergerak tanpa lapis gerak = bangun ulang
             variants.append(_cp + '.png'); variants_nl.append(_cp + '.nl.png' if os.path.exists(_cp + '.nl.png') else None); gate_region.append(json.load(open(_cp + '.json'))); SHOT_WASHCOL[si]=[(n_,tuple(c_),tuple(p_)) for n_,c_,p_ in (gate_region[-1].get('washcol') or [])]; FRAMES.append(None); RENDERED_LABELS[si]=gate_region[-1].get('rendered_labels'); print('cache hit', rows[si]['kode'], flush=True)  # path only: map loaded lazily in map_crop (RAM flat per block)
             clon, clat, vwdeg = s['cam']; _g = gate_region[-1]; _wd = _g.get('wide'); _W0, _H0 = R.W, R.H
             if TERR:
@@ -1447,7 +1570,10 @@ for si,s in enumerate(SHOTS):
         print('auto labels',[a[0] for a in _auto],flush=True)
         print('labels dropped',rows[si]['kode'],RR.get('dropped'),flush=True)
         print('region v17',rows[si]['kode'],'lebar_km',round(width_km),'polity',len(_wash),'labels',len(_auto),'overlap',len(RR['overlaps']),'cakupan',round(cov,1),flush=True)
-        _spill_variant(si); _release_view(fr); _release_shot(); continue
+        _spill_variant(si)
+        if RR.get('gerak'):   # lapis gerak war/micro generatif: di sebelah varian peta
+            _simpan_gerak(si,RR,_cp if args.cache else os.path.join(_SPILL_DIR[0],'blok%02d_%02d'%(BLK,si)))
+        _release_view(fr); _release_shot(); continue
     if TERR:   # locked v3 region styling, but land mask + relief from the Terrarium DEM (SR_50M not used)
         land=fr.v.land_mask(TERR_SEEDS); Srel,RUG=terr_relief(fr.v,land); _vb=fr.v.bbox; bbox=(_vb[0]-1,_vb[1]-1,_vb[2]+1,_vb[3]+1)
     else:
@@ -1619,14 +1745,52 @@ def _var(si, nl=False):
     else:
         _VAR_LRU[k]=_VAR_LRU.pop(k)   # Lane E: sentuh = terbaru, eviksi yang paling lama tak dipakai
     return _VAR_LRU[k]
+_GERAK = [None, None, None]   # [si, movement.Gerak, (t, peta, peta tanpa label)]: satu shot di RAM
+def gerak_shot(si):
+    """movement.Gerak shot ini (None bila tanpa data gerak)."""
+    if si not in GERAK_FILE: return None
+    if _GERAK[0] != si:
+        from mapstyle import rigging as _RG   # model_perang = rig per model; tanpa itu movement.Gerak apa adanya
+        _aw = GERAK_FILE[si]; _g = json.load(open(_aw + '.gerak.json'))
+        def _buka(n):
+            return Image.open(_aw + n).copy() if os.path.exists(_aw + n) else None
+        _pr = None
+        if FRAMES[si] is not None: _pr = FRAMES[si].v.proj
+        _GERAK[:] = [si, _RG.buat(
+            dict(base=_buka('.gerak-base.png'), atas_panah=_buka('.gerak-denah.png'), names=_buka('.gerak-names.png')),
+            _g['units'], _g['arrows'], SHOTS[si]['war'], rows[si]['teks'], rows[si]['vo']['durasi_dtk'],
+            kata_ts=rows[si]['vo'].get('kata_ts'), proj=_pr), None]
+        print('gerak', rows[si]['kode'], json.dumps(_GERAK[1].waktu_log, ensure_ascii=False), flush=True)
+    return _GERAK[1]
+_GERAK_LUAR = [None, None]   # [si, (peta, peta tanpa label) detik terakhir]: shot yang sedang di-crossfade keluar
+def _akhir_gerak(si, nl=False):
+    """Shot keluar yang berakhir kontak/rout: tahan keadaan akhirnya.
+    Tanpa ini crossfade memakai peta statis dan pasukan yang sudah
+    pecah muncul lagi. Gerak yang berakhir di slot = None (statis)."""
+    if _GERAK_LUAR[0] != si:
+        _lama = list(_GERAK); _G = gerak_shot(si); _GERAK[:] = _lama
+        _GERAK_LUAR[:] = [si, None if _G.berakhir_statis else tuple(
+            im.resize((TW, TH), Image.LANCZOS) for im in _G.bingkai(rows[si]['vo']['durasi_dtk']))]
+    return _GERAK_LUAR[1] and _GERAK_LUAR[1][1 if nl else 0]
+def _var_gerak(si, nl=False):
+    """Varian peta shot aktif pada CUR['lt']; None = pakai varian statis
+    terkunci (shot lain, tanpa gerak, atau gerak sudah selesai)."""
+    if si not in GERAK_FILE: return None
+    if si == CUR['si'] - 1: return _akhir_gerak(si, nl)
+    if si != CUR['si']: return None
+    _G, lt = gerak_shot(si), CUR['lt']
+    if _G.selesai(lt): return None
+    if _GERAK[2] is None or _GERAK[2][0] != lt:
+        _GERAK[2] = (lt,) + tuple(im.resize((TW, TH), Image.LANCZOS) for im in _G.bingkai(lt))
+    return _GERAK[2][2 if nl else 1]
 def map_crop(si, nl_only=False):
-    v = (_var(si, nl=True) or _var(si)) if nl_only else _var(si); fr = FRAMES[si]   # nl_only: map without baked names (transition duplicate-label fix)
+    v = _var_gerak(si, nl_only) or ((_var(si, nl=True) or _var(si)) if nl_only else _var(si)); fr = FRAMES[si]   # nl_only: map without baked names (transition duplicate-label fix)
     if not getattr(fr, 'wide', None): return v.resize((MW, MH), Image.LANCZOS), si
     WW, HH, p = fr.wide; sc = v.width / (MW * (1 + 2 * p))
     lt_ = 1e9 if si != CUR['si'] else CUR['lt']; dx, dy = pan_off(si, lt_)
     box = ((p * MW - dx) * sc, (p * MH - dy) * sc, (p * MW - dx + MW) * sc, (p * MH - dy + MH) * sc)
     out = v.crop([int(round(b)) for b in box]).resize((MW, MH), Image.LANCZOS)
-    nl = _var(si, nl=True)
+    nl = _var_gerak(si, True) or _var(si, nl=True)
     if nl is not None and si == CUR['si'] and si in SLOT_REPORT and si in stills and FIX.get('panel_slots'):
         S = SLOT_REPORT[si]; a = ease_in(CUR['lt'], still_in(si), FADE_PANEL)   # names fade under the still in step with the panel fade (G1/N1)
         if a > 0:
@@ -2038,6 +2202,21 @@ def still_in(si):
 for i in _times:
     _qc_furn=None; _qc_lvl=None   # rect furniture frame ini saja (gate piksel)
     t=i/FPS; si=shot_at(t); s=SHOTS[si]; lt=t-rows[si]['offset_lokal_dtk']; CUR['si']=si; CUR['lt']=lt
+    if s.get('beats'):   # L8: shot ber-beats -> frame diam per beat (frame_beat); tanpa beats jalur lama identik, modul tidak diimpor
+        import frame_beat as _fb
+        _vd=max(rows[si]['vo']['durasi_dtk'],1e-6)
+        _beat=_fb.beat_aktif(s['beats'],lt/_vd)
+        _fr,_sidik,_hit=_fb.ambil_diam(_beat,{'assets_root':BASE,'config':CFG})
+        frame=_fr.copy() if _fr.size==(W,H) else _fr.resize((W,H))
+        if EP2 and lt<=_vd:   # subtitle ep2 tetap, sama seperti ekor loop lama
+            for a,b,lines in cues_for(rows[si]['teks'],_vd):
+                if a<=lt<b and lines:
+                    from mapstyle.subtitle_plakat import draw_subtitle_plakat as _dsp
+                    frame,_qc_sub=_dsp(frame,lines,f'{FD}/Alegreya.ttf')
+        if sel: frame.save(os.path.join(OUT,'f%05d.png'%i))
+        elif proc: proc.stdin.write(frame.tobytes())
+        if i in sheet_idx: sheet.append((sheet_idx[i],frame.resize((512,288))))
+        continue
     if FIX.get('panel_slots') and si in stills and s.get('pins'): choose_slot(si)
     cam=cam_at(si,t)
     frame=Image.new('RGB',(W,H),(43,36,29))
@@ -2122,7 +2301,7 @@ for i in _times:
             draw_route(d,pts,cam,shift,prog,col,dashed=bool(RS.get('dashed')),width=RS['width'])   # route_style kind 'flow' (money, goods, tribute): dashed, not a troop arrow
         if shot_level(s) in ('war','micro') and s.get('war'):   # army animation (Pillow, per frame): blocks with 'path' move, arrows grow, contact X, one side breaks; static war/micro shots skip this
             import mapstyle.war_anim as _WA
-            if _WA.has_anim(s):
+            if _WA.has_anim(s) and si not in GERAK_FILE:   # generatif: blok titik terkunci digerakkan mapstyle/movement.py di map_crop, bukan kotak ep1
                 if si not in WAR_ANIM: WAR_ANIM[si]=_WA.spec(s['war'],pasukan=_pasukan_cfg(s))
                 _reg=frame.crop((0,0,MW,MH)); frame.paste(_WA.draw(_reg,WAR_ANIM[si],lt,lambda lo,la: ((lambda p:(MW/2+(p[0]-MW/2)*_sc, MH/2+(p[1]-MH/2)*_sc))(screen_xy(lo,la,cam,si)))),(0,0))   # units follow the same slow drift/zoom (_sc) as the map crop; d=ImageDraw.Draw(frame,'RGBA')
         if s.get('route_label'):
@@ -2345,6 +2524,20 @@ for i in _times:
         _base=frame.copy() if fade<1 else None   # box (paper mat), image, caption and 'AI generated' fade in together as ONE layer (Ridho 2026-12-18: the box used to appear first, the picture later)
         if not (s.get('fullscreen') or _fsd): d=torn_rect(frame,px-10,py-10,pw+20,ph+20,fill=(246,239,222))  # mat kertas sobek di belakang still (not for fullscreen)
         frame.paste(crop,(px,py)); d=ImageDraw.Draw(frame,'RGBA')
+        if (s.get('fullscreen') or _fsd) and s.get('inset_anchor'):   # L8: inset anchor 272x154 di still penuh, hanya bila dideklarasikan; ikut blend fade di bawah
+            import sys as _sys
+            _peta_ep2=os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','atlas-chronicle-1258','peta'))
+            if _peta_ep2 not in _sys.path: _sys.path.insert(0,_peta_ep2)
+            import inset_anchor as _ia, api_world as _aw
+            _spec=s['inset_anchor']
+            if _spec.get('pin'):
+                _pid={'stepa-barat':'stepa','india-selatan':'india'}.get(_spec['pin'],_spec['pin'])
+                _t=[x for x in _aw.TEMPAT if x[0]==_pid][0]; _lat,_lon,_nama=_t[2],_t[3],_t[1]
+            else:
+                _lat,_lon,_nama=_spec['lat'],_spec['lon'],_spec['nama']
+            _ins=_ia.inset_anchor(_lat,_lon,_nama)
+            if W!=1920: _ins=_ins.resize((round(272*W/1920),round(154*W/1920)))
+            frame.paste(_ins,(W-_ins.width-88,80),_ins); d=ImageDraw.Draw(frame,'RGBA')
         cap=s.get('caption','')
         d.rectangle([px,py+ph-38,px+pw,py+ph],fill=(38,30,22,215))
         _cs=17
@@ -2384,7 +2577,7 @@ for i in _times:
         from mapstyle.ep2_frame import compose_ep2 as _compose_ep2
         _lvl2='world' if s.get('world') else shot_level(s)
         _par,_box=_ep2_parent(si,_lvl2)
-        frame,_rects2=_compose_ep2(frame,_lvl2,s,CFG,parent_img=_par,assets_root=BASE,box_frac=_box)
+        frame,_rects2=_compose_ep2(frame,_lvl2,s,CFG,parent_img=_par,assets_root=BASE,box_frac=_box,t_blok=t)   # judul fade sesudah awal blok, tahun pojok tetap (Skipper 2026-12-23 21:06; angka detik uji di ep2_frame/config)
         _qc_furn=dict(_rects2); _qc_lvl=_lvl2   # None dipertahankan: elemen tidak digambar harus dinyatakan gate, bukan hilang diam-diam (anti lulus palsu Opus 2026-12-23)
         d=ImageDraw.Draw(frame,'RGBA')
     if not EP2 and FIX.get('compass') and not s.get('card'): draw_compass(d)
@@ -2620,7 +2813,7 @@ def run_gates():
             label_rects=_qc['label_rects'],sungai=_qc.get('sungai'),level=_qc['level'],
             elemen=_qc.get('elemen'),label_nama=_qc.get('label_nama'),
             label_wajib=_qc.get('label_wajib'),banner_rects=_qc.get('banner_rects'),
-            frame_id=_kode,log_path=os.path.join(OUT,'qc-pixel-blok04.json'))
+            frame_id=_kode,log_path=os.path.join(OUT,'qc-pixel-blok%02d.json'%BLK))
         table.setdefault(_kode,{})['qc_pixel']=[dict(t,bbox=list(t['bbox']) if t['bbox'] else None) for t in _temuan]
         for _t in _temuan:
             if _t['tingkat']=='error': fails.append(f"{_kode}: qc-pixel {_t['kode']}: {_t['pesan']}")
@@ -2637,7 +2830,7 @@ elif QC_PIXEL_SAMPEL:
             label_rects=_qc['label_rects'],sungai=_qc.get('sungai'),level=_qc['level'],
             elemen=_qc.get('elemen'),label_nama=_qc.get('label_nama'),
             label_wajib=_qc.get('label_wajib'),banner_rects=_qc.get('banner_rects'),
-            frame_id=_kode,log_path=os.path.join(OUT,'qc-pixel-blok04.json'))
+            frame_id=_kode,log_path=os.path.join(OUT,'qc-pixel-blok%02d.json'%BLK))
         _err=[t for t in _temuan if t['tingkat']=='error']
         print('QC-PIXEL',_kode,_qc['level'],'FAIL' if _err else 'PASS',
               '(%d error, %d warn, label_rects %d, sungai %s)'

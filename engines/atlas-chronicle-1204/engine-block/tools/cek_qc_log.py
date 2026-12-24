@@ -7,8 +7,8 @@ hilang = ERROR dengan --final (warn tanpa --final).
 log-usage: file markdown proyek; --final ERROR bila file hilang/kosong/tidak
 ada baris entri bertanggal. Log yang hanya mencatat keberhasilan bukan log:
 tanpa --final cukup peringatan bila tidak ada catatan gagal/ulang.
-qc-pixel: log JSON gate piksel (qc-pixel-blok04.json dari
-mapstyle.pixel_qc.qc_frame); temuan tingkat error per frame = ERROR,
+qc-pixel: log JSON gate piksel per blok (qc-pixel-blokNN.json, prolog =
+qc-pixel-prolog.json; mapstyle.pixel_qc.nama_log_qc); temuan tingkat error per frame = ERROR,
 tingkat warn = warn; log hilang/rusak/tanpa frame = ERROR dengan
 --final (warn tanpa --final). Frame yang cakupannya piksel-saja
 (tanpa label_rects/sungai) = warn: overlap label dan sungai putus
@@ -16,13 +16,16 @@ belum diperiksa, PASS-nya tidak penuh.
 
 Pakai:
   python tools/cek_qc_log.py --qc-ledger ledger.json --log-usage log-usage.md
-         [--qc-pixel qc-pixel-blok04.json] [--final]
+         [--qc-pixel <file log> | --blok 4,prolog [--qc-dir D]] [--final]
+--qc-pixel eksplisit menang atas --blok. --blok menurunkan nama log per
+blok di --qc-dir (default folder kerja). Tanpa keduanya log piksel tidak
+diperiksa (perilaku lama).
 Exit 2 bila ada ERROR.
 """
 import argparse, json, os, re, sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-from mapstyle.pixel_qc import baca_log_qc
+from mapstyle.pixel_qc import baca_log_qc, nama_log_qc
 
 QC_FIELDS = ('qc_glif', 'qc_wajah_bernama', 'qc_anakronisme')
 
@@ -97,12 +100,24 @@ def main():
     ap.add_argument('--qc-ledger', default='')
     ap.add_argument('--log-usage', default='')
     ap.add_argument('--qc-pixel', default='',
-                    help='log JSON gate piksel (qc-pixel-blok04.json)')
+                    help='log JSON gate piksel; menang atas --blok')
+    ap.add_argument('--blok', default='',
+                    help='nomor blok dipisah koma (0/prolog = prolog): '
+                         'periksa qc-pixel-blokNN.json / '
+                         'qc-pixel-prolog.json di --qc-dir')
+    ap.add_argument('--qc-dir', default='.')
     ap.add_argument('--final', action='store_true')
     a = ap.parse_args()
     errs, warns = [], []
-    for fn, p in ((cek_qc, a.qc_ledger), (cek_log, a.log_usage),
-                  (cek_qc_pixel, a.qc_pixel)):
+    logs = [a.qc_pixel]
+    if not a.qc_pixel and a.blok.strip():
+        try:
+            logs = [os.path.join(a.qc_dir, nama_log_qc(b.strip()))
+                    for b in a.blok.split(',') if b.strip()]
+        except ValueError as e:
+            ap.error('--blok tidak sah: %s' % e)
+    for fn, p in [(cek_qc, a.qc_ledger), (cek_log, a.log_usage)] + [
+            (cek_qc_pixel, q) for q in logs]:
         e, w = fn(p, a.final)
         errs += e; warns += w
     for w in warns:

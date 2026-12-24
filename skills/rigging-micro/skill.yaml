@@ -1,0 +1,5 @@
+name: "rigging-micro"
+title: "Rigging micro 20 km"
+description: "Rig gerak pasukan di skala micro 20 km dengan blok 0,70 dan denah datar: jarak pendek, stagger terasa, kontak dekat. Pakai saat menulis atau memeriksa war.gerak dengan model_perang micro."
+category: "Work and knowledge"
+include_in_prompt: false

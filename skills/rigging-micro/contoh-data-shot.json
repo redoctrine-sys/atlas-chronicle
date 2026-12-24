@@ -1,0 +1,259 @@
+{
+ "_status": "CONTOH UJI rig, BELUM KUNCI, BUKAN DATA EPISODE. Posisi, rute, dan VO karangan uji; dipakai tools/test_rigging.py.",
+ "contoh": [
+  {
+   "nama": "lapangan dekat kota, 20 km blok 0,70",
+   "level": "micro",
+   "teks": "The caliph's army came out to meet them. The Mongols gave ground, turned, and hit both flanks. By dawn the army was gone.",
+   "durasi_dtk": 10.0,
+   "war": {
+    "schematic": true,
+    "banner": false,
+    "blocks": [],
+    "encirclement": {
+     "ring": "celah",
+     "alasan_celah": "contoh uji",
+     "sektor": [
+      {
+       "pihak": "Abbasid",
+       "arah": "barat",
+       "pos_frac": [
+        [
+         0.2,
+         0.36
+        ],
+        [
+         0.2,
+         0.46
+        ],
+        [
+         0.2,
+         0.56
+        ]
+       ],
+       "pos_catatan": "[BELUM VERIFIED] schematic: contoh uji rig, bukan data episode",
+       "warna": [
+        72,
+        102,
+        140
+       ],
+       "grup": "abbasid",
+       "panah": false
+      },
+      {
+       "pihak": "Mongol",
+       "arah": "barat",
+       "pos_frac": [
+        [
+         0.12,
+         0.46
+        ],
+        [
+         0.12,
+         0.57
+        ],
+        [
+         0.17,
+         0.24
+        ],
+        [
+         0.23,
+         0.22
+        ],
+        [
+         0.17,
+         0.7
+        ],
+        [
+         0.23,
+         0.72
+        ]
+       ],
+       "pos_catatan": "[BELUM VERIFIED] schematic: contoh uji rig, bukan data episode",
+       "panah": false
+      }
+     ]
+    },
+    "gerak": {
+     "model_perang": "micro",
+     "catatan": "[BELUM VERIFIED] schematic: contoh uji rig, bukan data episode",
+     "regu": [
+      {
+       "id": "abbasid",
+       "pihak": "Abbasid",
+       "asal_frac": [
+        0.3,
+        0.46
+       ]
+      },
+      {
+       "id": "umpan",
+       "pihak": "Mongol",
+       "blok": [
+        0,
+        1
+       ],
+       "asal_frac": [
+        0.2,
+        0.47
+       ]
+      },
+      {
+       "id": "kiri",
+       "pihak": "Mongol",
+       "blok": [
+        2,
+        3
+       ],
+       "asal_frac": [
+        0.1,
+        0.22
+       ]
+      },
+      {
+       "id": "kanan",
+       "pihak": "Mongol",
+       "blok": [
+        4,
+        5
+       ],
+       "asal_frac": [
+        0.1,
+        0.75
+       ]
+      }
+     ],
+     "fase": [
+      {
+       "regu": "abbasid",
+       "aksi": "maju",
+       "rute_frac": [
+        [
+         0.255,
+         0.46
+        ]
+       ],
+       "mulai": 0.9,
+       "selesai": {
+        "kata": "Mongols",
+        "geser": 0.2
+       }
+      },
+      {
+       "regu": "umpan",
+       "aksi": "mundur",
+       "mulai": {
+        "kata": "Mongols",
+        "geser": 0.3
+       },
+       "selesai": {
+        "kata": "turned",
+        "geser": 0.2
+       }
+      },
+      {
+       "regu": "abbasid",
+       "aksi": "kejar",
+       "rute_frac": [
+        [
+         0.2,
+         0.46
+        ]
+       ],
+       "mulai": {
+        "kata": "Mongols",
+        "geser": 0.6
+       },
+       "selesai": {
+        "kata": "turned",
+        "geser": 0.6
+       },
+       "panah": false
+      },
+      {
+       "regu": "kiri",
+       "aksi": "flank",
+       "rute_frac": [
+        [
+         0.14,
+         0.19
+        ]
+       ],
+       "mulai": {
+        "kata": "turned",
+        "geser": 0.2
+       },
+       "selesai": {
+        "kata": "flanks",
+        "geser": 0.4
+       }
+      },
+      {
+       "regu": "kanan",
+       "aksi": "flank",
+       "rute_frac": [
+        [
+         0.14,
+         0.77
+        ]
+       ],
+       "mulai": {
+        "kata": "turned",
+        "geser": 0.3
+       },
+       "selesai": {
+        "kata": "flanks",
+        "geser": 0.5
+       },
+       "panah": false
+      },
+      {
+       "regu": "abbasid",
+       "aksi": "rout",
+       "rute_frac": [
+        [
+         0.27,
+         0.52
+        ],
+        [
+         0.37,
+         0.59
+        ]
+       ],
+       "mulai": {
+        "kata": "dawn",
+        "geser": 0
+       },
+       "selesai": 9.9
+      }
+     ],
+     "kontak": [
+      {
+       "titik_frac": [
+        0.2,
+        0.46
+       ],
+       "regu": [
+        "abbasid",
+        "umpan",
+        "kiri",
+        "kanan"
+       ],
+       "mulai": {
+        "kata": "flanks",
+        "geser": 0.5
+       },
+       "selesai": {
+        "kata": "gone",
+        "geser": 0
+       },
+       "terdesak": [
+        "abbasid"
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

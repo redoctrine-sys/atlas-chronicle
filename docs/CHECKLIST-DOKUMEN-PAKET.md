@@ -189,3 +189,5 @@ Aturan proses yang mengikat di semua tahap:
 - [ ] Three.js bila dipakai: case-by-case tercatat, label/base
   Pillow, seek(t) deterministik + seed, satu lane 1080p,
   vonis mata Skipper untuk layer 3D baru.
+
+- [ ] Naskah ep2 v1.1 (2026-12-24): shot/sheet Blok 9 & 16 sinkron; caption Rel Blok 9 diganti; atribusi Ain Jalut Versi A [BELUM VERIFIED] ber-hedge di VO/label.

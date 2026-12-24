@@ -1,0 +1,299 @@
+{
+ "_status": "CONTOH UJI rig, BELUM KUNCI, BUKAN DATA EPISODE. Posisi, rute, dan VO karangan uji; dipakai tools/test_rigging.py.",
+ "contoh": [
+  {
+   "nama": "sortie, breach, rout keluar gerbang",
+   "level": "micro",
+   "teks": "The garrison rode out through the gate, struck the siege line, and was driven back. Then the wall gave way. The attackers poured in, and the last defenders fled by the river gate.",
+   "durasi_dtk": 14.0,
+   "war": {
+    "schematic": true,
+    "banner": false,
+    "blocks": [],
+    "encirclement": {
+     "ring": "celah",
+     "alasan_celah": "contoh uji",
+     "sektor": [
+      {
+       "pihak": "Mongol",
+       "arah": "timur",
+       "pos_frac": [
+        [
+         0.7,
+         0.5
+        ],
+        [
+         0.7,
+         0.61
+        ],
+        [
+         0.75,
+         0.555
+        ],
+        [
+         0.495,
+         0.57
+        ],
+        [
+         0.495,
+         0.68
+        ]
+       ],
+       "pos_catatan": "[BELUM VERIFIED] schematic: contoh uji rig, bukan data episode",
+       "panah": false
+      },
+      {
+       "pihak": "Garnisun",
+       "arah": "dalam kota",
+       "pos_frac": [
+        [
+         0.555,
+         0.62
+        ],
+        [
+         0.45,
+         0.57
+        ],
+        [
+         0.45,
+         0.68
+        ]
+       ],
+       "pos_catatan": "[BELUM VERIFIED] schematic: contoh uji rig, bukan data episode",
+       "warna": [
+        72,
+        102,
+        140
+       ],
+       "grup": "garnisun"
+      }
+     ]
+    },
+    "gerak": {
+     "model_perang": "castle",
+     "catatan": "[BELUM VERIFIED] schematic: contoh uji rig, bukan data episode",
+     "medan": [
+      {
+       "jenis": "gerbang",
+       "frac": [
+        0.572,
+        0.6,
+        0.605,
+        0.66
+       ]
+      },
+      {
+       "jenis": "breach",
+       "frac": [
+        0.572,
+        0.62,
+        0.605,
+        0.7
+       ]
+      },
+      {
+       "jenis": "gerbang",
+       "frac": [
+        0.36,
+        0.55,
+        0.425,
+        0.62
+       ]
+      }
+     ],
+     "regu": [
+      {
+       "id": "sortie",
+       "pihak": "Garnisun",
+       "blok": [
+        0
+       ]
+      },
+      {
+       "id": "sisa",
+       "pihak": "Garnisun",
+       "blok": [
+        1,
+        2
+       ]
+      },
+      {
+       "id": "lingkar",
+       "pihak": "Mongol",
+       "blok": [
+        0,
+        1,
+        2
+       ],
+       "asal_frac": [
+        0.88,
+        0.62
+       ]
+      },
+      {
+       "id": "penyerbu",
+       "pihak": "Mongol",
+       "blok": [
+        3,
+        4
+       ],
+       "asal_frac": [
+        0.8,
+        0.8
+       ]
+      }
+     ],
+     "fase": [
+      {
+       "regu": "lingkar",
+       "aksi": "kepung",
+       "mulai": 0.4,
+       "selesai": 2.0,
+       "panah": false
+      },
+      {
+       "regu": "sortie",
+       "aksi": "sortie",
+       "rute_frac": [
+        [
+         0.6,
+         0.63
+        ],
+        [
+         0.655,
+         0.6
+        ]
+       ],
+       "mulai": 1.6,
+       "selesai": {
+        "kata": "struck",
+        "geser": 0.2
+       }
+      },
+      {
+       "regu": "sortie",
+       "aksi": "mundur",
+       "rute_frac": [
+        [
+         0.6,
+         0.63
+        ]
+       ],
+       "mulai": {
+        "kata": "driven",
+        "geser": 0
+       },
+       "selesai": {
+        "kata": "driven",
+        "geser": 1.7
+       }
+      },
+      {
+       "regu": "lingkar",
+       "aksi": "tembak",
+       "sasaran_frac": [
+        0.6,
+        0.66
+       ],
+       "mulai": {
+        "kata": "Then",
+        "geser": 0.1
+       },
+       "selesai": {
+        "kata": "gave way",
+        "geser": 0.9
+       }
+      },
+      {
+       "regu": "penyerbu",
+       "aksi": "breach",
+       "rute_frac": [
+        [
+         0.72,
+         0.76
+        ],
+        [
+         0.63,
+         0.68
+        ],
+        [
+         0.585,
+         0.66
+        ]
+       ],
+       "mulai": {
+        "kata": "attackers",
+        "geser": -0.4
+       },
+       "selesai": {
+        "kata": "poured",
+        "geser": 2.0
+       }
+      },
+      {
+       "regu": "sisa",
+       "aksi": "rout",
+       "rute_frac": [
+        [
+         0.42,
+         0.59
+        ],
+        [
+         0.36,
+         0.57
+        ],
+        [
+         0.22,
+         0.55
+        ]
+       ],
+       "mulai": {
+        "kata": "fled",
+        "geser": -0.2
+       },
+       "selesai": 13.9
+      }
+     ],
+     "kontak": [
+      {
+       "titik_frac": [
+        0.678,
+        0.585
+       ],
+       "regu": [
+        "sortie",
+        "lingkar"
+       ],
+       "mulai": {
+        "kata": "struck",
+        "geser": 0.2
+       },
+       "selesai": {
+        "kata": "driven",
+        "geser": 0
+       }
+      },
+      {
+       "titik_frac": [
+        0.472,
+        0.63
+       ],
+       "regu": [
+        "penyerbu",
+        "sisa"
+       ],
+       "mulai": {
+        "kata": "poured",
+        "geser": 2.0
+       },
+       "selesai": 13.0,
+       "terdesak": [
+        "sisa"
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

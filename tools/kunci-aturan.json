@@ -1,0 +1,375 @@
+{
+ "_status": "Registry kunci aturan bertanggal untuk gate aset basi (vonis Skipper 2026-12-23 13:56 'Pasang pengaman aset ini sekarang', sesudah frame war 09:23 berbanner dipakai lagi padahal banner hanya region+tactical dikunci 09:26). Setiap vonis kunci baru WAJIB ditambah di sini pada saat yang sama dengan ATURAN-AKTIF/config/gate/skill; aset yang dirender sebelum kunci relevan terakhir = basi dan ditolak tools/cek_aset_basi.py. Waktu Asia/Jakarta (WIB). level: level peta yang terkena kunci; '*' = semua aset visual ep2+. Level 'background' (aset background generatif) dan 'transisi' (keluaran Rel Fullscreen) dipisah 2026-12-23 sore (review Opus butir 12): kunci model rel 14:55 dan larangan patch 15:13 mengatur keluaran komposit transisi, bukan aset background generate utuh 14:28; kunci background 14:18-14:28 mengatur keduanya. Belum ada kunci aset level still bertanggal.",
+ "kunci": [
+  {
+   "aturan": "Sea world D tonality land micro, tidak kebiruan",
+   "id": "sea-world-d",
+   "level": [
+    "world",
+    "region"
+   ],
+   "waktu": "2026-12-23T07:04:00+07:00"
+  },
+  {
+   "aturan": "Land region/tactical dosis +1, range coklat terkunci",
+   "id": "land-dosis1",
+   "level": [
+    "region",
+    "tactical"
+   ],
+   "waktu": "2026-12-23T07:10:00+07:00"
+  },
+  {
+   "aturan": "World touchup D dosis 1,25",
+   "id": "world-touchup-d",
+   "level": [
+    "world",
+    "region"
+   ],
+   "waktu": "2026-12-23T07:17:00+07:00"
+  },
+  {
+   "aturan": "Banner hanya region+tactical; war/micro/world tanpa banner (menggantikan tactical/war)",
+   "id": "banner-region-tactical",
+   "level": [
+    "war",
+    "micro",
+    "world",
+    "region",
+    "tactical"
+   ],
+   "waktu": "2026-12-23T09:26:00+07:00"
+  },
+  {
+   "aturan": "Micro 20 km (menggantikan 10 km)",
+   "id": "micro-20km",
+   "level": [
+    "micro"
+   ],
+   "waktu": "2026-12-23T10:33:00+07:00"
+  },
+  {
+   "aturan": "Blok pasukan micro skala 0,70, logo unit 0,85",
+   "id": "blok-pasukan-micro-070",
+   "level": [
+    "micro"
+   ],
+   "waktu": "2026-12-23T10:34:00+07:00"
+  },
+  {
+   "aturan": "Label nama kota micro dekat anchor, maks 72px/1920",
+   "id": "label-kota-micro-dekat",
+   "level": [
+    "micro"
+   ],
+   "waktu": "2026-12-23T11:00:00+07:00"
+  },
+  {
+   "aturan": "Panel variasi 3 terkunci: T3 B1 krem kepala utuh nama merah, P3, A3 hedge-first berdampingan, chip C3c",
+   "id": "panel-variasi3",
+   "level": [
+    "panel"
+   ],
+   "waktu": "2026-12-23T11:01:00+07:00"
+  },
+  {
+   "aturan": "Wash dosis +1 gradasi tepi 16px fill tengah 0,15, BUKAN HARD H3",
+   "id": "wash-dosis1-bukan-hard-h3",
+   "level": [
+    "region",
+    "tactical"
+   ],
+   "waktu": "2026-12-23T11:09:00+07:00"
+  },
+  {
+   "aturan": "Card tokoh 1 terkunci, card lama dilarang",
+   "id": "card-tokoh-terkunci",
+   "level": [
+    "panel"
+   ],
+   "waktu": "2026-12-23T11:22:00+07:00"
+  },
+  {
+   "aturan": "Garnisun rapat dinding timur dalam kota, biru terbaca (45,105,185) [menggantikan 72,102,140 yang masih terbaca titik hitam di war, Skipper 2026-12-24 07:07], tengah kota bersih",
+   "id": "garnisun-dinding-biru",
+   "level": [
+    "micro",
+    "war"
+   ],
+   "waktu": "2026-12-23T11:35:00+07:00"
+  },
+  {
+   "aturan": "Rel Fullscreen tiap perpindahan blok: background parchment satu lembar utuh judul episode di dalam generate ulang utuh (terkunci 14:28) + rel image code per arc warna sendiri, angka tahun sewarna arc [DIGANTIKAN 2026-12-23 14:41-14:55: tahun hanya caption bawah still, rel tanpa angka tahun], still kecil leader line, rel di atas fullscreen, zoom out->jeda rel->zoom still->peta; antarblok hard cut aturan uji DIGANTIKAN",
+   "id": "rel-fullscreen-engine",
+   "level": [
+    "background",
+    "transisi",
+    "lainnya"
+   ],
+   "waktu": "2026-12-23T14:18:00+07:00"
+  },
+  {
+   "aturan": "ATURAN background Rel Fullscreen: background acuan disepakati, hanya teks judul diganti judul episode dari data; style/penataan/posisi kiri atas/hierarki sama persis image acuan (judul besar serif, subjudul italic, ornamen kompas, baris kecil caps); checklist butir 1 memeriksa kepatuhan",
+   "id": "rel-fullscreen-background-judul",
+   "level": [
+    "background",
+    "transisi",
+    "lainnya"
+   ],
+   "waktu": "2026-12-23T14:25:00+07:00"
+  },
+  {
+   "aturan": "Sistem background Rel Fullscreen generate ulang utuh per episode: judul episode di dalam generate prompt acuan, style font/penataan sama acuan; DILARANG tumpuk/patch judul code di atas image generatif, font code judul background dicabut (Skipper 2026-12-23 14:27)",
+   "id": "rel-fullscreen-background-generate-ulang",
+   "level": [
+    "background",
+    "transisi",
+    "lainnya"
+   ],
+   "waktu": "2026-12-23T14:27:00+07:00"
+  },
+  {
+   "aturan": "Background Rel Fullscreen TERKUNCI (Skipper 2026-12-23 14:28 'Oke. Kunci' atas background-rel-fullscreen-judul-episode-baghdad-20261223.png): satu lembar parchment utuh, generate ulang utuh per episode judul episode di dalam generate, style font/penataan sama persis acuan; DILARANG tumpuk/patch judul code, judul code Alegreya DIGANTIKAN",
+   "id": "rel-fullscreen-background-terkunci",
+   "level": [
+    "background",
+    "transisi",
+    "lainnya"
+   ],
+   "waktu": "2026-12-23T14:28:00+07:00"
+  },
+  {
+   "aturan": "MODEL REL Rel Fullscreen TERKUNCI (Skipper 2026-12-23 14:55 'Okelah. Kunci rel ini. Tapi backgroundnya bukan ini' atas rel-model-terkunci-20261223.webp; model penataan/proporsi/posisi rel tengah, BUKAN background image itu, background 14:28 terpisah): rel berwarna per arc berhimpit rapat tengah, garis tipis-sedang, font arc sangat kecil, node leader line kecil, TANPA angka tahun di rel (tahun hanya caption bawah still + small description script; aturan lama tahun di rel sewarna arc DIGANTIKAN), still kecil +-30 semua kelihatan, beragam acak tegak tidak dirotate, acak atas-bawah sebaran vertikal sedang, jarak rapat-sedang, leader line tipis, rel tidak terpotong still; parameter MODEL_REL/model_rel engine",
+   "id": "rel-fullscreen-model-rel-terkunci",
+   "level": [
+    "transisi",
+    "lainnya"
+   ],
+   "waktu": "2026-12-23T14:55:00+07:00"
+  },
+  {
+   "aturan": "DILARANG menumpuk/patch elemen di atas background/image generatif hingga background asli terhapus/tertutup (Skipper 2026-12-23 15:13 'Aturan jangan menumpuk (patch) hingga background terhapus juga dicatat ya'): background terkunci tidak ditimpa patch judul/elemen code; bila judul/elemen harus menyatu, generate ulang utuh",
+   "id": "rel-fullscreen-tanpa-patch-background",
+   "level": [
+    "transisi",
+    "lainnya"
+   ],
+   "waktu": "2026-12-23T15:13:00+07:00"
+  },
+  {
+   "aturan": "Vonis Skipper 2026-12-23 17:40 'kenikmatan menonton' (script Baghdad): ringkasan JN diucapkan di atas GERAK Rel (zoom out + geser menyusuri rel), bukan di still blok asal yang diam; hening 3 dtk + jeda diam hanya di batas babak + pukulan terberat (Baghdad B3-14, B4-17, B13-08, B17-16), transisi biasa tanpa hening dan tanpa tahan napas per blok; quote terverifikasi hanya batas babak, hening dulu lalu quote ditahan 7 dtk terpisah dari caption (T03 Juwayni); masuk peta <=1,4 dtk sesudah still penuh; caption penanam taruhan 23 blok dipertahankan; 'Go back' tidak diubah (tunggu VO), kata VO naskah v1.0 tidak diubah. Menggantikan urutan 11:48 hening dulu baru ringkasan untuk transisi Rel dan fase tetap 12,8 dtk ber-jeda 3 dtk",
+   "id": "rel-fullscreen-fase-1740",
+   "level": [
+    "transisi",
+    "lainnya"
+   ],
+   "waktu": "2026-12-23T17:40:00+07:00"
+  },
+  {
+   "aturan": "Preventif acuan terkunci TUNGGAL per level di tools/acuan-terkunci.json (file+sha256+ciri; world=world-touchup-d-naik-final outline pantai sepia+fill olive dosis 1,25, region/tactical final dosis +1, war grading-fix acuan warna, micro 20km garnisun dinding); sheet contact-sheet-lima-level-final-dosis1 DITARIK (komposit pra-kunci) dan world-sea-d-final digantikan sebagai acuan world; gate cek_aset_basi acuan + pixel_qc menolak frame peta ukuran/median tan/outline tidak cocok acuan (Skipper 2026-12-23 19:25 'Preventif')",
+   "id": "acuan-terkunci-tunggal",
+   "level": [
+    "world",
+    "region",
+    "tactical",
+    "war",
+    "micro"
+   ],
+   "waktu": "2026-12-23T19:25:00+07:00"
+  },
+  {
+   "aturan": "Region map = nama baru panel variasi (Skipper 2026-12-23 19:48 'Panel variasi ganti jadi region map namanya. Lalu warna region map ini dan tactical kurang coklat. Coba cek aturan rgbnya' + 'Terpakan'): file acuan region-map-20261223.png, target RGB land region+tactical disamakan ke war 242,215,167 menggantikan region 241,220,163/tactical 241,221,162, gain base region 1,180/0,950/0,835 tactical 1,170/0,935/0,810, render ulang layer base bukan patch; terukur region 243,216,170 tactical 247,216,168 dalam toleransi +-(8,8,10)",
+   "id": "region-map-target-war",
+   "level": [
+    "region",
+    "tactical"
+   ],
+   "waktu": "2026-12-23T19:48:00+07:00"
+  },
+  {
+   "aturan": "World fill olive diperkuat (Skipper 2026-12-23 19:50 label tidak usah diperbaiki, outline pantai sepia sudah benar, feel olive fill diperkuat): touchup_fill_olive=0,35 hanya gain land total 1,60 (0,904/0,936/0,904), outline sepia alpha 219/lebar/warna dosis 1,25 tetap, label tidak diubah, sea D tetap 243,215,168, land interior 212,198,143, render ulang layer base bukan patch; acuan world-olive-fill-kuat-20261223.png",
+   "id": "world-fill-olive-kuat",
+   "level": [
+    "world"
+   ],
+   "waktu": "2026-12-23T19:50:00+07:00"
+  },
+  {
+   "id": "wash-kuat-anti-parchment",
+   "waktu": "2026-12-23T20:55:00+07:00",
+   "level": [
+    "region",
+    "tactical"
+   ],
+   "aturan": "Wash kuat region+tactical TERKUNCI (Skipper 2026-12-23 20:55 'Oke kunci' atas uji 20:15, model gradasi sama render ulang base bukan patch): peak act 0,80 bg 0,55 vas 0,65 grey 0,44, fill tengah 0,24, lebar gradasi 16 px, menggantikan fill 0,15/peak act0,62/bg0,42/vas0,50/grey0,34. ATURAN BARU: wash region+tactical JANGAN menyerupai parchment: wash tidak boleh sewarna/menyatu dengan parchment base, wajib terbaca beda dari parchment (Skipper 2026-12-23 20:55). Gate preflight menolak peak/fill menyimpang; beda per frame cek mata, ambang piksel tidak dikarang. Acuan region-wash-kuat-terkunci-20261223.png + tactical-wash-kuat-terkunci-20261223.png, frame lama ditarik di manifest."
+  },
+  {
+   "id": "judul-fade-tahun-pojok",
+   "waktu": "2026-12-23T21:06:00+07:00",
+   "level": [
+    "world",
+    "region",
+    "tactical",
+    "war",
+    "micro"
+   ],
+   "aturan": "Judul atas hanya muncul beberapa detik di awal blok lalu fade, menyisakan tahun di pojok kiri atas yang tetap tampil (aturan Skipper 2026-12-23 21:06 atas klip Blok 4; war/micro tahun kanan kompas). Angka tampil 3,0 dtk + fade 0,5 dtk = UJI belum kunci, Skipper tidak menyebut angka, menunggu vonis mata. Config style.judul_atas_region_terkunci tampil_awal_dtk_uji/fade_dtk_uji/tahun_pojok 24 blok + yaml, engine ep2_frame.judul_alpha/draw_tahun_pojok + block_engine t_blok=t, gate preflight judul_atas_region menolak config tanpa field itu."
+  },
+  {
+   "id": "pop-up-still-tokoh-penting",
+   "waktu": "2026-12-23T21:19:00+07:00",
+   "level": [
+    "panel",
+    "still"
+   ],
+   "aturan": "Pop-up still kalimat aktif tokoh penting = aturan produksi ep2+ (Skipper 2026-12-23 21:09-21:10, ditegaskan jadikan aturan/skill 21:19): kalimat aktif tokoh penting (tokoh bernama bertindak/berbicara/memutuskan) yang shot-nya peta mendapat tambahan still sebagai POP-UP panel di atas peta, BUKAN fullscreen; fullscreen tetap hanya Rel Fullscreen antarblok + selingan terkunci. Ukuran/posisi ikut panel yang ada, tidak menutup subjek keras, beat terikat kata nama/kata kerja VO, still Delacroix tokoh bernama belakang/jauh/siluet non-grafis, QC wajib skill review_kontinuitas saat generate."
+  },
+  {
+   "id": "movement-war-micro-terintegrasi",
+   "waktu": "2026-12-23T21:35:00+07:00",
+   "level": [],
+   "aturan": "Movement dan animasi loop Ain Jalut acuan Cannae terintegrasi ke engine war 350/micro 20 (Skipper 2026-12-23 21:35-21:36): mapstyle/movement.py, rute dan waktu dari data war.gerak, gate preflight gerak. ASET TIDAK BERUBAH; level sengaja kosong supaya aset war/micro terkunci tidak dianggap basi karena entri ini."
+  },
+  {
+   "id": "rig-anti-kaku-movement-uji",
+   "waktu": "2026-12-23T21:38:00+07:00",
+   "level": [],
+   "aturan": "[UJI, BELUM KUNCI] Rig anti-kaku movement war/micro (perintah Skipper 2026-12-23 21:38): war.gerak.rig + pisah/desak/gelombang/regroup/gentar di mapstyle/movement.py, default mati dan identik gerak lama. Tidak dipakai data produksi sebelum vonis mata Skipper. ASET TIDAK BERUBAH; level sengaja kosong."
+  },
+  {
+   "id": "rigging-per-model-perang",
+   "waktu": "2026-12-23T21:41:00+07:00",
+   "level": [],
+   "aturan": "UJI, BELUM KUNCI: rigging per model perang (naval, open_plain, open_plain_terrain A-D, castle, micro) lewat war.gerak.model_perang; mapstyle/rigging.py + skills/rigging-*. ASET TIDAK BERUBAH; level sengaja kosong supaya aset terkunci tidak dianggap basi karena entri ini. Menunggu vonis Skipper."
+  },
+  {
+   "aturan": "Titik pasukan war/micro wajib terbaca warna pihaknya, tidak ada titik hitam/nyaris hitam: Mongol merah (168,52,42), Abbasid biru (45,105,185); warna data pihak lain diangkat saturasi/value hue tetap, akromatik gelap ditolak (gate warna_titik_pasukan)",
+   "id": "titik-pasukan-tidak-hitam",
+   "level": [
+    "war",
+    "micro"
+   ],
+   "waktu": "2026-12-24T07:07:00+07:00"
+  },
+  {
+   "id": "pasukan-beraksi-saja",
+   "waktu": "2026-12-24T07:39:00+07:00",
+   "level": [
+    "war",
+    "micro"
+   ],
+   "aturan": "ATURAN TERKUNCI (Skipper 2026-12-24 07:39 'Jadikan ini aturan'): 1) Blok pasukan hanya tampil bila beraksi/bergerak di shot itu; Garnisun diam dan tidak melakukan kontak tidak digambar (Skipper 2026-12-24 07:39 \"Garnisun diam dan tidak melakukan kontak\"; syarat gabungan: kalau garnisun melakukan kontak — sortie, bertahan di tembok saat kontak, keluar menyerah — barulah tampil). 2) Kontingen vassal yang disebut VO wajib blok sendiri berlabel asal, beda warna dari pasukan utama. 3) Shot kontak naskah wajib menampilkan kontaknya (mis. banjir+rout); frame pengepungan sebelum kontak tidak menampilkan pasukan bertahan diam seolah pertempuran. 4) Keluar castle hanya bila naskah menyebut keluar/menyerah/sortie; tidak dikarang. 5) Legend hanya memuat pihak yang bloknya benar-benar tampil di frame itu. Gate pasukan_beraksi."
+  },
+  {
+   "id": "banjir-wash-tak-beraturan",
+   "waktu": "2026-12-24T08:02:00+07:00",
+   "level": [
+    "war",
+    "micro"
+   ],
+   "aturan": "Banjir/air war/micro wajib wash kebiruan tak beraturan mengikuti terrain/kanal, mengalir dari sumber tanggul/kanal jebol menutupi kamp, tepi gradasi seperti sea wash; lingkaran/oval geometris DILARANG (Skipper 2026-12-24 08:02 'Perbaikannya juga lanjutkan tidak apa' atas lingkaran biru B4-09). Data gerak.banjir bentuk wash-tak-beraturan + sumber_frac + kamp_frac + poligon_frac>=8 simpangan radius>=0,12; pusat/radius ditolak gate banjir_bentuk. Kamp di dalam air, label tanggul+kamp terbaca, legend Flood, titik schematic [BELUM VERIFIED]."
+  },
+  {
+   "id": "revisi-frame-by-frame-inset-ditahan-uji",
+   "waktu": "2026-12-24T08:52:00+07:00",
+   "level": [],
+   "aturan": "ATURAN UJI frame diam (vonis Skipper 2026-12-24 08:52 'oke lakukan', sintesis dua Opus vonis 1 YA): inset anchor 272x154 ditahan tampil selama still dan data sheet (satu pin + satu nama; inset world bila baru lompat wilayah, region bila wilayah sama; pin bergerak hanya saat cerita pindah tempat terikat kata tempat VO); inset hilang HANYA pada pukulan emosi, pohon keluarga, dan quote. Peta besar tampil = inset parent terkunci, world tanpa inset. Keterbacaan ponsel dibuktikan di contact sheet prolog. Level kosong disengaja: aturan uji, aset terkunci tidak jadi basi karenanya. [Bagian inset di atas still DIGANTIKAN 2026-12-24 12:05: still bersih, inset hanya data sheet; lihat aturan-uji-prolog-vox-klasik-20261224.]"
+  },
+  {
+   "id": "revisi-frame-by-frame-kejadian-manusia-ruang-uji",
+   "waktu": "2026-12-24T08:52:00+07:00",
+   "level": [],
+   "aturan": "ATURAN UJI frame diam (vonis 2 YA, 2026-12-24 08:52): kejadian manusia (penobatan, eksekusi, keputusan, klaim) = still + inset anchor, peta besar tidak dipanggil hanya untuk orientasi; hanya kejadian di ruang (kepung, kontak, banjir, keluar gerbang) yang mengecilkan cakupan peta. Peta kembali wajib membawa perubahan, keluar saat informasi ruang selesai; laporan detik/rentetan/kemunculan alat baca bukan kuota. Menambah beat informasi 08:05, tidak menduplikasi. Level kosong disengaja. [Bagian inset di atas still DIGANTIKAN 2026-12-24 12:05: still bersih, inset hanya data sheet; lihat aturan-uji-prolog-vox-klasik-20261224.]"
+  },
+  {
+   "id": "revisi-frame-by-frame-area-aman-70-uji",
+   "waktu": "2026-12-24T08:52:00+07:00",
+   "level": [],
+   "aturan": "ATURAN UJI berlabel USULAN, BUKAN KUNCI (vonis 3 YA, 2026-12-24 08:52): level=informasi (world serentak/jarak antarbenua, region 2000 km relasi kuasa, tactical 1000 km jalur mendekati sasaran, war 350 km kepungan/arah, micro 20 km satu mekanisme); ambang area aman 70% frame = level terkecil yang memuat semua ujung VO di dalam 70% frame. Angka 70% usulan Opus, bukan vonis angka Skipper; jarak hitungan tangan dicek di renderer. Level kosong disengaja."
+  },
+  {
+   "id": "revisi-frame-by-frame-world-zoom-region-uji",
+   "waktu": "2026-12-24T08:52:00+07:00",
+   "level": [],
+   "aturan": "ATURAN UJI (vonis 4 YA, 2026-12-24 08:52): jarak di antara region dan world memakai world yang di-zoom, bukan level keenam; ketajaman world di-zoom wajib diuji di frame diam sebelum produksi. Level kosong disengaja."
+  },
+  {
+   "id": "revisi-frame-by-frame-prolog-api-terkumpul-uji",
+   "waktu": "2026-12-24T08:52:00+07:00",
+   "level": [],
+   "aturan": "ATURAN UJI (vonis 5 YA, 2026-12-24 08:52): prolog ep2 tetap level world api terkumpul; tiap tempat satu api, api terkumpul terlihat di inset selama still/data sheet, P12 semua menyala bersama, pin Baghdad sama besar bukan pusat dunia. P01a/P08 diganti hanya bila gagal uji frame diam dan divonis baru; P08 paling lemah. Tabel beat final tabel-beat-prolog-final-20261224.md 20 beat P01a-P13 kata VO persis naskah terkunci. Level kosong disengaja. [Bagian inset di atas still DIGANTIKAN 2026-12-24 12:05: still bersih, inset hanya data sheet; lihat aturan-uji-prolog-vox-klasik-20261224.]"
+  },
+  {
+   "id": "revisi-frame-by-frame-enam-bintang-uji",
+   "waktu": "2026-12-24T08:52:00+07:00",
+   "level": [],
+   "aturan": "ATURAN UJI frame diam (vonis 6 YA, 2026-12-24 08:52): enam bintang B1 rantai pertanyaan (tiap beat menjawab/membuka satu pertanyaan, dua beat kosong berurutan digabung visual, kolom kosong boleh napas), S1 still rel membawa masalah blok (orientasi peta 2-3 dtk sesudahnya tetap), S2 buku janji (janji dibayar benda/komposisi sama berubah keadaan), V1 uji 2 detik tanpa teks (angka 2 detik ATURAN UJI dari explainer BUKAN KUNCI; V1 BUKAN gerbang peta/pohon keluarga/data sheet, ketiganya alat baca cukup ditanya ke mana mata pergi, V1 penuh hanya still), V2 gambar hanya cocok momen ini (still orang biasa wajib tempat+benda+tindakan khas, detail tanpa sumber tetap [BELUM VERIFIED]), V3 satu titik menyala (yang diucapkan paling terang, lama redup, hanya terang api/pin dimainkan, wash/grading terkunci tidak disentuh). Level kosong disengaja."
+  },
+  {
+   "id": "revisi-frame-by-frame-buku-janji-sale-uji",
+   "waktu": "2026-12-24T08:52:00+07:00",
+   "level": [],
+   "aturan": "ATURAN UJI (vonis 8 YA, 2026-12-24 08:52): buku janji S2 uji pertama pasangan Salé B7-17 ke B18-11, dua frame diam cukup; janji dibayar benda/komposisi sama dalam keadaan berubah. Maks 3 benang = USULAN UJI bukan kunci. Level kosong disengaja."
+  },
+  {
+   "id": "revisi-frame-by-frame-motif-koin-tagihan-tertunda",
+   "waktu": "2026-12-24T08:52:00+07:00",
+   "level": [],
+   "aturan": "TERTUNDA (vonis 7, Skipper 2026-12-24 08:52): motif koin/tagihan V4 sebagai motif utama JANGAN dikerjakan sekarang; ditunda sampai prolog lolos mata Skipper, sesudah itu pun hanya saat naskah menyentuh utang/bayaran/akibat bukan tempelan. Koin still P01b isi beat itu, bukan penetapan motif seri. Level kosong disengaja."
+  },
+  {
+   "id": "revisi-frame-by-frame-x1-alasan-transisi-uji",
+   "waktu": "2026-12-24T09:51:24+07:00",
+   "level": [],
+   "aturan": "ATURAN UJI X1: tiap transisi di dalam blok punya alasan cerita satu kalimat; tanpa alasan = hard cut. Rel Fullscreen antarblok dan zoom region-ke-tactical 0,8 dtk tidak tersentuh. Severity WARN. Vonis Skipper atas X1-X3 belum ditemukan; dipasang sebagai uji atas perintah menjadikan enam file checklist, naik hanya atas vonis. Level kosong disengaja."
+  },
+  {
+   "id": "revisi-frame-by-frame-x2-cut-masuk-gerak-uji",
+   "waktu": "2026-12-24T09:51:24+07:00",
+   "level": [],
+   "aturan": "ATURAN UJI X2: cut boleh masuk ke awal gerak yang membawa informasi baru; waktu mulai gerak = titik cut. Bukti gerak menunggu render. Severity WARN. Vonis Skipper atas X1-X3 belum ditemukan; dipasang sebagai uji atas perintah menjadikan enam file checklist, naik hanya atas vonis. Level kosong disengaja."
+  },
+  {
+   "id": "revisi-frame-by-frame-x3-wadah-kosong-uji",
+   "waktu": "2026-12-24T09:51:24+07:00",
+   "level": [],
+   "aturan": "ATURAN UJI X3: wadah jawaban tampil kosong dulu lalu terisi saat katanya diucapkan; grammar panel terkunci menang bila tidak muat. Severity WARN. Vonis Skipper atas X1-X3 belum ditemukan; dipasang sebagai uji atas perintah menjadikan enam file checklist, naik hanya atas vonis. Level kosong disengaja."
+  },
+  {
+   "id": "prolog-isi-bergantian-transisi-lambat-uji",
+   "waktu": "2026-12-24T12:01:00+07:00",
+   "level": [],
+   "aturan": "ATURAN UJI prolog (vonis Skipper 2026-12-24 12:01): api titik kode boleh bukan generatif, api beat dibesarkan + label nama tempat, titik lain redup; isi bergantian api menyala, still bersih, zoom in wilayah, zoom out world; peta tidak tampil sama dua beat berturut (preflight WARN beat_peta_sama); transisi lambat tidak memusingkan, satu gerak kamera per transisi, hard cut hanya tanpa alasan; durasi zoom sekitar 3 detik usulan uji belum kunci. Bagian still inset anchor digantikan entri still-penanda-tempat-zoom-lokasi-uji 12:05. Level kosong disengaja."
+  },
+  {
+   "id": "still-penanda-tempat-zoom-lokasi-uji",
+   "waktu": "2026-12-24T12:05:00+07:00",
+   "level": [],
+   "aturan": "ATURAN UJI (catatan Skipper 2026-12-24 12:05, belum kunci final, menunggu sheet v3 divonis): still fullscreen yang menandakan tempat wajib didahului zoom-in peta ke lokasinya pada beat sebelumnya, baru masuk still; still bersih tanpa inset (inset di atas still kurang oke, vonis 12:04), inset hanya di data sheet. Anti-revert preflight WARN beat_still_tanpa_zoom_lokasi dan beat_inset. Menggantikan bagian inset-di-still aturan inset anchor 08:52 dan isi bergantian 12:01. Level kosong disengaja."
+  },
+  {
+   "id": "data-sheet-fullscreen-jumlah-informasi-uji",
+   "waktu": "2026-12-24T12:10:00+07:00",
+   "level": [],
+   "aturan": "ATURAN UJI (catatan Skipper 2026-12-24 12:10, belum kunci final): data sheet boleh fullscreen, acuan jumlah informasi; detail banyak fullscreen, detail sedikit panel di atas peta/still; informasi memilih gambar sama seperti peran peta. Anti-revert preflight WARN beat_data_sheet_kecil untuk detail banyak dipaksa panel kecil; ambang 4 butir usulan uji pengkodean bukan angka Skipper. Level kosong disengaja."
+  },
+  {
+   "id": "aturan-uji-gabungan-contact-sheet-prolog",
+   "waktu": "2026-12-24T12:11:00+07:00",
+   "level": [],
+   "aturan": "ATURAN UJI GABUNGAN sejak contact sheet prolog (Skipper 2026-12-24 12:01-12:10, digabung 12:11 Catat gabung sama ini; belum kunci final), ATURAN-AKTIF butir 8 gabungan: 1 isi bergantian api-still-zoom in-zoom out, peta tidak sama dua beat berturut; 2 transisi pelan tidak memusingkan satu gerak kamera; 3 api titik boleh dibesarkan berlabel lain redup; 4 inset di atas still kurang oke, still bersih, inset hanya data sheet; 5 still fullscreen penanda tempat didahului zoom lokasi; 6 data sheet boleh fullscreen acuan jumlah informasi. Merujuk entri lama prolog-isi-bergantian-transisi-lambat-uji, still-penanda-tempat-zoom-lokasi-uji, data-sheet-fullscreen-jumlah-informasi-uji. Level kosong disengaja."
+  },
+  {
+   "id": "data-sheet-vox-style-versi-klasik-atlas-uji-terpilih",
+   "waktu": "2026-12-24T16:02:00+07:00",
+   "level": [],
+   "aturan": "ATURAN UJI TERPILIH (Skipper 2026-12-24 16:02 'Oke. Sekarang data sheet', penajaman 'Kita buat vox style tapi versi klasik'; belum kunci final sampai sheet prolog v3 divonis mata Skipper): model data sheet tipe baru bernama persis Vox style versi klasik Atlas — teknik Vox (sorot satu frasa, wadah kosong tampil lalu terisi saat katanya diucapkan, grafik dibangun mengikuti klaim, penghitung berjalan) dalam grammar klasik Atlas (parchment, wash, Alegreya, vignette generatif ala Delacroix sepertiga panel di sisi judul dengan teks data dua pertiga, garis tipis sepia tanpa robek, sorot frasa merah, fullscreen menurut jumlah informasi, dua kolom untuk detail banyak). Cakupan: dua klaim berhadapan, garis waktu, rantai utang, sebelum ke sesudah. Model terkunci lama T3/P3/A3/C3c tetap berlaku dan tidak digantikan; border sobekan peta terkunci tidak berubah. Riwayat contoh: Vox-palette-Atlas 13:33, tanpa-robek 14:02, vignette 14:55, detail di PANEL-DATA-SHEET.md seksi Model terpilih. Merujuk entri lama terkait revisi-frame-by-frame-x3-wadah-kosong-uji, data-sheet-fullscreen-jumlah-informasi-uji, aturan-uji-gabungan-contact-sheet-prolog. Level kosong disengaja: aturan uji, aset terkunci tidak jadi basi karenanya."
+  },
+  {
+   "id": "aturan-uji-prolog-vox-klasik-20261224",
+   "waktu": "2026-12-24T16:52:37+07:00",
+   "level": [],
+   "aturan": "ATURAN UJI PROLOG, belum kunci final sampai klip bersuara divonis mata/telinga Skipper. Redaksi penuh ATURAN-AKTIF seksi \"Aturan uji prolog\": [UP-URUT] zoom di kata tempat, still di kata kejadian; [UP-STILL] still bersih; [UP-INSET] inset hanya data sheet, potongan wilayah yang terbaca; [UP-API] api berlabel nama VO, lain redup; [UP-GANTI] isi bergantian, peta tidak sama dua beat berurutan; [UP-GERAK] satu gerak kamera pelan; [UP-TAJAM] base zoom 3840; [UP-SHEET] data sheet menurut jumlah informasi, Vox style versi klasik Atlas, T3/P3/A3/C3c tetap terkunci; [UP-PETA] peta sejajar still dan data sheet. Anti-revert: preflight WARN beat_still_tanpa_zoom_lokasi, beat_inset, beat_inset_kecil, beat_api_label, beat_peta_sama, beat_kamera_ganda, beat_kamera_lompat, beat_base_zoom, beat_data_sheet_kecil; cek_aturan_aktif pola uji-prolog-ditulis-kunci, inset-mini-data-sheet, still-tanpa-zoom, status-sheet-v3. Angka 586x330, 44 px, 3,0x, 2-3 dtk = usulan uji. waktu = saat entri ditulis, bukan jam vonis Skipper. Merujuk aturan-uji-gabungan-contact-sheet-prolog dan data-sheet-vox-style-versi-klasik-atlas-uji-terpilih. Level kosong disengaja."
+  }
+ ]
+}

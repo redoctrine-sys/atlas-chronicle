@@ -1,5 +1,5 @@
 {
- "_status": "MASUK REPO 2026-12-22 sesudah vonis Skipper 'Shot plan oke' 13:04 WIB — data-shot Blok 4 dari shot plan yang divonis; BUKAN siap render: scaffold/dataset belum lengkap (warna Abbasid/Armenia belum ada, Georgia tanpa polygon, posisi schematic BELUM VERIFIED, timing panel null karena VO belum diproduksi, still belum ada, war 350 TERKUNCI generatif style micro 20:32). Kata VO terkunci v1.0 tidak diubah.",
+ "_status": "[DIGANTIKAN 2026-12-23 17:40 vonis Skipper: urutan hening dulu baru ringkasan dicabut untuk transisi Rel; JN4 diucapkan di atas gerak Rel, hening 3 dtk sesudah B4-17 (pukulan terberat) di jeda level rel; data ini belum dikonversi ulang — riwayat] MASUK REPO 2026-12-22 sesudah vonis Skipper 'Shot plan oke' 13:04 WIB — data-shot Blok 4 dari shot plan yang divonis; BUKAN siap render: scaffold/dataset belum lengkap (warna Abbasid/Armenia belum ada, Georgia tanpa polygon, posisi schematic BELUM VERIFIED, timing panel null karena kata_ts/ASR belum jalan (VO nyata Helio sudah diproduksi 2026-12-23, durasi/offset manifest di shot_plan), still belum ada, war 350 TERKUNCI generatif style micro 20:32). Kata VO terkunci v1.0 tidak diubah. Data basi diperbaiki vonis Skipper 2026-12-23 11:48 WIB 'Ikuti saran opus' (usulan-aturan-cut-scene-opus-blok4-20261223.md): B4-05 war.banner=false, B4-11 alasan_peta_diam dicabut, B4-12 A3 berdampingan hedge-first, panel_kata_kunci B4-01 al-Musta'sim (+baris T3 Surrendered/Executed dibuang), B4-08 walls, B4-17 emptied, caption kilas balik B4-07/B4-09, rencana pecah B4-09 war-micro-war (struktur 1 shot=1 baris VO, belum shot terpisah), urutan JN4 hening 3 dtk dulu baru ringkasan, jeda vonis refused 0,6/napas B4-08 1,2/hold B4-13 0,9 sebagai data jeda_vonis.",
  "blok": "Blok 4 — Baghdad I: kepung, menyerah, jarah (1258)",
  "judul_atas": {
   "babak": 2,
@@ -73,10 +73,10 @@
    "visual_utama": "peta+panel still",
    "aksi": "Baghdad pop; shield Abbasiyah di atas nama negara; label lain apa adanya terkunci; region tanpa banner",
    "panel": "still-panel",
-   "panel_kata_kunci": "Baghdad",
+   "panel_kata_kunci": "al-Musta'sim",
    "panel_start_dtk": null,
    "panel_kata_kunci_dtk": null,
-   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan_timing": "VO nyata sudah diproduksi (manifest Helio 2026-12-23, durasi/offset di shot_plan); panel_start_dtk/panel_kata_kunci_dtk tetap null: kata_ts null, ASR/forced-alignment belum jalan, detik kata PERKIRAAN; gate |selisih|<=1 dtk",
    "catatan": "Shot pembuka blok: still.jenis selingan + teks_selingan/jeda_napas_dtk di shot_plan (gate ep2+), belum diisi di draf data-shot ini.",
    "shields": [
     {
@@ -98,14 +98,6 @@
      [
       "Dynasty",
       "Abbasid"
-     ],
-     [
-      "Surrendered",
-      "10 Feb 1258"
-     ],
-     [
-      "Executed",
-      "20 Feb 1258"
      ]
     ],
     "portrait": "panel/portrait-t3-b1-krem.png",
@@ -114,7 +106,8 @@
      30,
      22
     ],
-    "_terkunci": "variasi 3, vonis Skipper 2026-12-23 11:01 'Nice. Kunci ini'"
+    "_terkunci": "variasi 3, vonis Skipper 2026-12-23 11:01 'Nice. Kunci ini'",
+    "_catatan_baris": "Baris Surrendered/Executed dibuang: membocorkan B4-10/B4-14 sebelum diceritakan (R11 Opus, vonis Skipper 2026-12-23 11:48 WIB 'Ikuti saran opus' (usulan-aturan-cut-scene-opus-blok4-20261223.md)); tersisa Reigned + Dynasty. Panel T3 masuk di kata 'al-Musta'sim', bukan 'Baghdad'"
    }
   },
   {
@@ -151,7 +144,7 @@
    "panel_kata_kunci": "religious",
    "panel_start_dtk": null,
    "panel_kata_kunci_dtk": null,
-   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan_timing": "VO nyata sudah diproduksi (manifest Helio 2026-12-23, durasi/offset di shot_plan); panel_start_dtk/panel_kata_kunci_dtk tetap null: kata_ts null, ASR/forced-alignment belum jalan, detik kata PERKIRAAN; gate |selisih|<=1 dtk",
    "catatan": "alasan_peta_diam: peta keymap diam disengaja, still yang bergerak/membesar (taruhan agama)."
   },
   {
@@ -201,7 +194,7 @@
    "panel_kata_kunci": "submission",
    "panel_start_dtk": null,
    "panel_kata_kunci_dtk": null,
-   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan_timing": "VO nyata sudah diproduksi (manifest Helio 2026-12-23, durasi/offset di shot_plan); panel_start_dtk/panel_kata_kunci_dtk tetap null: kata_ts null, ASR/forced-alignment belum jalan, detik kata PERKIRAAN; gate |selisih|<=1 dtk",
    "catatan": null,
    "inset_keymap": {
     "posisi": "pojok kanan atas",
@@ -250,11 +243,16 @@
    "panel_kata_kunci": "refused",
    "panel_start_dtk": null,
    "panel_kata_kunci_dtk": null,
-   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan_timing": "VO nyata sudah diproduksi (manifest Helio 2026-12-23, durasi/offset di shot_plan); panel_start_dtk/panel_kata_kunci_dtk tetap null: kata_ts null, ASR/forced-alignment belum jalan, detik kata PERKIRAAN; gate |selisih|<=1 dtk",
    "catatan": null,
    "inset_keymap": {
     "posisi": "pojok kanan atas",
     "isi": "region, penanda area tactical"
+   },
+   "jeda_vonis": {
+    "durasi_dtk": 0.6,
+    "posisi": "sesudah kata 'refused.' di dalam shot (hold sesudah kata aksen)",
+    "status": "vonis Skipper 2026-12-23 11:48 WIB 'Ikuti saran opus' (usulan-aturan-cut-scene-opus-blok4-20261223.md); data jeda, belum masuk offset/total shot_plan 149,993, diterapkan saat assembly"
    }
   },
   {
@@ -295,12 +293,12 @@
     }
    ],
    "visual_utama": "peta",
-   "aksi": "Blok grid kecil formasi cincin sektor menutup bertahap dua tepi Tigris; tanpa banner (banner hanya region+tactical, vonis 2026-12-23 09:26); pohon/gunung war; landscape selalu ada",
+   "aksi": "Blok grid kecil formasi cincin sektor menutup bertahap dua tepi Tigris; pohon/gunung war; landscape selalu ada",
    "panel": null,
    "panel_kata_kunci": "surrounded",
    "panel_start_dtk": null,
    "panel_kata_kunci_dtk": null,
-   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan_timing": "VO nyata sudah diproduksi (manifest Helio 2026-12-23, durasi/offset di shot_plan); panel_start_dtk/panel_kata_kunci_dtk tetap null: kata_ts null, ASR/forced-alignment belum jalan, detik kata PERKIRAAN; gate |selisih|<=1 dtk",
    "catatan": null,
    "inset_keymap": {
     "posisi": "pojok kanan atas",
@@ -314,13 +312,124 @@
      "catatan": "Blok >=3 sektor dua tepi Tigris; posisi blok schematic/[BELUM VERIFIED], celah sungai bila ada wajib alasan_celah tertulis"
     },
     "formasi": "blok grid kecil cincin sektor, bukan single blok",
-    "banner": true,
-    "landscape": "pohon+gunung war"
+    "banner": false,
+    "landscape": "pohon+gunung war",
+    "gerak": {
+     "_status": "Movement terintegrasi (perintah Skipper 2026-12-23 21:35); rute dan ketukan = usulan uji menunggu vonis mata Skipper. Detik kata PERKIRAAN sampai kata_ts VO ada. Posisi akhir = encirclement.sektor[].pos_frac, tidak diubah.",
+     "grup": [
+      {
+       "pihak": "Hulagu (pasukan utama Mongol)",
+       "rute_frac": [
+        [
+         0.96,
+         0.53
+        ],
+        [
+         0.84,
+         0.47
+        ]
+       ],
+       "mulai": {
+        "kata": "Hulagu's",
+        "geser": 0.0
+       },
+       "tiba": {
+        "kata": "on both",
+        "geser": 0.0
+       },
+       "panah_tipe": "serang",
+       "catatan": "[BELUM VERIFIED] schematic: arah datang mengikuti arah sektor terverifikasi (Lane F); lekuk dan titik awal rute penyajian, bukan klaim jalur historis"
+      },
+      {
+       "pihak": "Baiju",
+       "rute_frac": [
+        [
+         0.07,
+         0.28
+        ],
+        [
+         0.17,
+         0.4
+        ]
+       ],
+       "mulai": {
+        "kata": "army",
+        "geser": 0.0
+       },
+       "tiba": {
+        "kata": "banks",
+        "geser": 0.0
+       },
+       "panah_tipe": "serang",
+       "catatan": "[BELUM VERIFIED] schematic: arah datang mengikuti arah sektor terverifikasi (Lane F); lekuk dan titik awal rute penyajian, bukan klaim jalur historis"
+      },
+      {
+       "pihak": "Kitbuqa",
+       "rute_frac": [
+        [
+         0.8,
+         0.97
+        ],
+        [
+         0.72,
+         0.9
+        ]
+       ],
+       "mulai": {
+        "kata": "surrounded",
+        "geser": 0.0
+       },
+       "tiba": {
+        "kata": "of the Tigris",
+        "geser": 0.0
+       },
+       "panah_tipe": "serang",
+       "catatan": "[BELUM VERIFIED] schematic: arah datang mengikuti arah sektor terverifikasi (Lane F); lekuk dan titik awal rute penyajian, bukan klaim jalur historis"
+      }
+     ],
+     "panah_sektor": {
+      "mulai": {
+       "kata": "of the Tigris",
+       "geser": 0.0
+      },
+      "selesai": {
+       "kata": "Tigris",
+       "geser": 0.4
+      }
+     }
+    },
+    "pasukan_tampil_catatan": "Blok pasukan hanya tampil bila beraksi di shot ini; garnisun Abbasid diam di dalam kota TIDAK digambar (Skipper 2026-12-24 07:24 'Kalau pasukan abbasid tidak keluar. Maka ya tidak perlu ada pasukan disitu.')",
+    "kontak_catatan": "Frame pengepungan SEBELUM kontak: ring menutup dua tepi Tigris, belum pertempuran; kontak nyata di B4-09 banjir kamp (Skipper 2026-12-24 07:23)."
    },
    "level": "war",
    "base_war_style": "generatif-terrain-landscape-gaya-micro-cannae-sepia-rumput-hatch-pohon-wash-lembut",
    "moving_objects": "code-bulat-kecil-warna-wash",
-   "furniture_war": "kompas-inset-parchment-sepia-bukan-putih; inset=tactical-asli"
+   "furniture_war": "kompas-inset-parchment-sepia-bukan-putih; inset=tactical-asli",
+   "legend_ep2": {
+    "title": "IN THIS BATTLE",
+    "entries": [
+     [
+      "mongol",
+      "Mongols"
+     ],
+     [
+      "cav",
+      "Cavalry"
+     ],
+     [
+      "arch",
+      "Archers"
+     ],
+     [
+      "leader",
+      "Leader"
+     ],
+     [
+      "attack",
+      "Attack"
+     ]
+    ]
+   }
   },
   {
    "kode": "B4-06",
@@ -372,12 +481,12 @@
     }
    ],
    "visual_utama": "peta",
-   "aksi": "Dua kontingen Georgia/Armenia dibedakan warna faksi+label; blok lain diam, action label/pop berpindah",
+   "aksi": "Kontingen Georgian (magenta) + Armenian (amber) berlabel asal masuk bergerak bersama pengepung Mongol; garnisun Abbasid diam tidak digambar; tanpa banner war",
    "panel": null,
    "panel_kata_kunci": "Georgian",
    "panel_start_dtk": null,
    "panel_kata_kunci_dtk": null,
-   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan_timing": "VO nyata sudah diproduksi (manifest Helio 2026-12-23, durasi/offset di shot_plan); panel_start_dtk/panel_kata_kunci_dtk tetap null: kata_ts null, ASR/forced-alignment belum jalan, detik kata PERKIRAAN; gate |selisih|<=1 dtk",
    "catatan": null,
    "inset_keymap": {
     "posisi": "pojok kanan atas",
@@ -389,13 +498,125 @@
      "alasan_celah": null,
      "catatan": "Ring B4-05 dipertahankan; kontingen di dalam ring schematic"
     },
-    "catatan_polity": "Georgia [BELUM ADA DI DATASET] sebagai polygon (di dalam Mongol Empire snapshot); jangan karang polygon/wash Georgia"
+    "catatan_polity": "Georgia [BELUM ADA DI DATASET] sebagai polygon (di dalam Mongol Empire snapshot); jangan karang polygon/wash Georgia",
+    "pasukan_tampil_catatan": "Blok pasukan hanya tampil bila beraksi di shot ini; garnisun Abbasid diam di dalam kota TIDAK digambar (Skipper 2026-12-24 07:24 'Kalau pasukan abbasid tidak keluar. Maka ya tidak perlu ada pasukan disitu.')",
+    "gerak": {
+     "_status": "Kontingen vassal masuk bergerak bersama pengepung (Skipper 2026-12-24 07:23); rute schematic, detik kata PERKIRAAN sampai kata_ts ada.",
+     "grup": [
+      {
+       "pihak": "Georgian contingent",
+       "rute_frac": [
+        [
+         0.97,
+         0.16
+        ],
+        [
+         0.88,
+         0.24
+        ]
+       ],
+       "mulai": {
+        "kata": "Georgian"
+       },
+       "tiba": {
+        "kata": "Christian vassals"
+       },
+       "panah_tipe": "serang",
+       "catatan": "[BELUM VERIFIED] schematic: arah masuk penyajian dari timur laut, bukan klaim jalur historis"
+      },
+      {
+       "pihak": "Armenian contingent",
+       "rute_frac": [
+        [
+         0.98,
+         0.72
+        ],
+        [
+         0.88,
+         0.64
+        ]
+       ],
+       "mulai": {
+        "kata": "Armenian"
+       },
+       "tiba": {
+        "kata": "besiege"
+       },
+       "panah_tipe": "serang",
+       "catatan": "[BELUM VERIFIED] schematic: arah masuk penyajian dari timur; asal Armenia belum verified"
+      }
+     ],
+     "panah_sektor": {
+      "mulai": {
+       "kata": "Georgian"
+      },
+      "selesai": {
+       "kata": "Armenian"
+      }
+     }
+    },
+    "kontingen": [
+     {
+      "pihak": "Georgian contingent",
+      "sektor": "[BELUM VERIFIED] schematic",
+      "warna_rgb": [
+       190,
+       45,
+       85
+      ],
+      "label_asal": "Georgian contingent"
+     },
+     {
+      "pihak": "Armenian contingent",
+      "sektor": "[BELUM VERIFIED] schematic",
+      "warna_rgb": [
+       214,
+       138,
+       28
+      ],
+      "label_asal": "Armenian contingent",
+      "catatan": "asal Armenia [BELUM VERIFIED] schematic"
+     }
+    ]
    },
    "alasan_peta_diam": "Blok lain diam disengaja agar label kontingen terbaca; action tetap label/pop",
    "level": "war",
    "base_war_style": "generatif-terrain-landscape-gaya-micro-cannae-sepia-rumput-hatch-pohon-wash-lembut",
    "moving_objects": "code-bulat-kecil-warna-wash",
-   "furniture_war": "kompas-inset-parchment-sepia-bukan-putih; inset=tactical-asli"
+   "furniture_war": "kompas-inset-parchment-sepia-bukan-putih; inset=tactical-asli",
+   "legend_ep2": {
+    "title": "IN THIS BATTLE",
+    "entries": [
+     [
+      "mongol",
+      "Mongols"
+     ],
+     [
+      "georgian",
+      "Georgian"
+     ],
+     [
+      "armenian",
+      "Armenian"
+     ],
+     [
+      "cav",
+      "Cavalry"
+     ],
+     [
+      "arch",
+      "Archers"
+     ],
+     [
+      "leader",
+      "Leader"
+     ],
+     [
+      "attack",
+      "Attack"
+     ]
+    ]
+   }
   },
   {
    "kode": "B4-07",
@@ -453,12 +674,12 @@
     }
    ],
    "visual_utama": "peta",
-   "aksi": "Cut bersih war->tactical; garis asal Georgia/Armenia -> Baghdad; tahun chip mundur dinyatakan (submitted years earlier)",
+   "aksi": "Cut bersih war->tactical jangkar Baghdad; caption kilas balik 'earlier' di 'years earlier' (tanpa tahun, belum terverifikasi); garis asal Georgia/Armenia masuk dari tepi atas (Tbilisi/Ani di luar bingkai tactical) -> Baghdad",
    "panel": null,
    "panel_kata_kunci": "submitted",
    "panel_start_dtk": null,
    "panel_kata_kunci_dtk": null,
-   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan_timing": "VO nyata sudah diproduksi (manifest Helio 2026-12-23, durasi/offset di shot_plan); panel_start_dtk/panel_kata_kunci_dtk tetap null: kata_ts null, ASR/forced-alignment belum jalan, detik kata PERKIRAAN; gate |selisih|<=1 dtk",
    "catatan": null,
    "inset_keymap": {
     "posisi": "pojok kanan atas",
@@ -477,7 +698,12 @@
      "dari": "Ani",
      "ke": "Baghdad"
     }
-   ]
+   ],
+   "caption_kilas_balik": {
+    "teks": "earlier",
+    "kata_penanda": "years earlier",
+    "catatan": "Caption kilas balik wajib (R20 Opus, vonis Skipper 2026-12-23 11:48 WIB 'Ikuti saran opus' (usulan-aturan-cut-scene-opus-blok4-20261223.md)): warna sepia redup, beda dari chip merah peristiwa; TANPA tahun (tahun kilas balik belum terverifikasi); hilang saat cerita kembali ke kini"
+   }
   },
   {
    "kode": "B4-08",
@@ -498,11 +724,16 @@
    "visual_utama": "still 80-95%",
    "aksi": "Still fullscreen/panel besar pedagang-ulama-keluarga non-grafis; peta keymap kecil; [NAPAS] sesudahnya",
    "panel": "still-fullscreen-80-95",
-   "panel_kata_kunci": "merchants",
+   "panel_kata_kunci": "walls",
    "panel_start_dtk": null,
    "panel_kata_kunci_dtk": null,
-   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
-   "catatan": null
+   "catatan_timing": "VO nyata sudah diproduksi (manifest Helio 2026-12-23, durasi/offset di shot_plan); panel_start_dtk/panel_kata_kunci_dtk tetap null: kata_ts null, ASR/forced-alignment belum jalan, detik kata PERKIRAAN; gate |selisih|<=1 dtk",
+   "catatan": null,
+   "jeda_vonis": {
+    "durasi_dtk": 1.2,
+    "posisi": "sesudah shot B4-08 (napas)",
+    "status": "vonis Skipper 2026-12-23 11:48 WIB 'Ikuti saran opus' (usulan-aturan-cut-scene-opus-blok4-20261223.md); data jeda, belum masuk offset/total shot_plan 149,993, diterapkan saat assembly"
+   }
   },
   {
    "kode": "B4-09",
@@ -549,12 +780,12 @@
     }
    ],
    "visual_utama": "peta",
-   "aksi": "Cut bersih war->micro 20 sungai Cannae khusus micro; blok grid bergerak kaku sepanjang panah; morph grid->organik hanya saat kontak banjir/kamp; air satu pop; schematic/[BELUM VERIFIED]",
+   "aksi": "Kontak banjir: Mongol jebol tanggul kanal, air wash biru menutupi kamp pasukan lapangan Abbasid (biru 45,105,185), blok morph organik lalu rout ke tenggara; garnisun kota diam dan tidak melakukan kontak tidak digambar; schematic/[BELUM VERIFIED]",
    "panel": null,
    "panel_kata_kunci": "flooded",
    "panel_start_dtk": null,
    "panel_kata_kunci_dtk": null,
-   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan_timing": "VO nyata sudah diproduksi (manifest Helio 2026-12-23, durasi/offset di shot_plan); panel_start_dtk/panel_kata_kunci_dtk tetap null: kata_ts null, ASR/forced-alignment belum jalan, detik kata PERKIRAAN; gate |selisih|<=1 dtk",
    "catatan": null,
    "zoom_micro": 20,
    "inset_keymap": {
@@ -564,14 +795,299 @@
    "war": {
     "formasi": "grid -> organik saat kontak",
     "transisi": "cut bersih",
-    "schematic": true
+    "schematic": true,
+    "gerak": {
+     "_status": "Kontak banjir B4-09 (Skipper 2026-12-24 07:23; visual banjir diperbaiki 08:02): wash air tak beraturan dari tanggul kanal jebol menutupi kamp pasukan lapangan Abbasid (bukan lingkaran biru), blok morph organik lalu rout; titik kamp/tanggul [BELUM VERIFIED] schematic, detik kata PERKIRAAN.",
+     "grup": [
+      {
+       "pihak": "Baiju",
+       "rute_frac": [
+        [
+         0.03,
+         0.3
+        ],
+        [
+         0.09,
+         0.5
+        ]
+       ],
+       "mulai": {
+        "kata": "Mongol troops",
+        "geser": 0.0
+       },
+       "tiba": {
+        "kata": "canal dikes",
+        "geser": 0.6
+       },
+       "panah_tipe": "serang",
+       "catatan": "[BELUM VERIFIED] schematic: arah datang mengikuti arah sektor terverifikasi (Lane F); lekuk dan titik awal rute penyajian, bukan klaim jalur historis"
+      },
+      {
+       "pihak": "Hulagu (pasukan utama Mongol)",
+       "rute_frac": [
+        [
+         0.97,
+         0.62
+        ],
+        [
+         0.86,
+         0.6
+        ]
+       ],
+       "mulai": {
+        "kata": "field army",
+        "geser": 0.0
+       },
+       "tiba": {
+        "kata": "siege itself",
+        "geser": 0.5
+       },
+       "panah_tipe": "serang",
+       "catatan": "[BELUM VERIFIED] schematic: arah datang mengikuti arah sektor terverifikasi (Lane F); lekuk dan titik awal rute penyajian, bukan klaim jalur historis"
+      },
+      {
+       "pihak": "Kitbuqa",
+       "rute_frac": [
+        [
+         0.985,
+         0.8
+        ],
+        [
+         0.85,
+         0.84
+        ]
+       ],
+       "mulai": {
+        "kata": "camp",
+        "geser": 0.0
+       },
+       "tiba": {
+        "kata": "lasted",
+        "geser": 0.5
+       },
+       "panah_tipe": "serang",
+       "catatan": "[BELUM VERIFIED] schematic: arah datang mengikuti arah sektor terverifikasi (Lane F); lekuk dan titik awal rute penyajian, bukan klaim jalur historis"
+      }
+     ],
+     "panah_sektor": {
+      "mulai": {
+       "kata": "lasted",
+       "geser": 0.5
+      },
+      "selesai": {
+       "kata": "less than",
+       "geser": 0.6
+      }
+     },
+     "kontak": {
+      "titik_frac": [
+       0.675,
+       0.46
+      ],
+      "mulai": {
+       "kata": "flooded"
+      },
+      "selesai": {
+       "kata": "in its camp"
+      },
+      "pihak": [
+       "Abbasid (pasukan lapangan)"
+      ]
+     },
+     "banjir": {
+      "bentuk": "wash-tak-beraturan",
+      "sumber_frac": [
+       0.755,
+       0.295
+      ],
+      "kamp_frac": [
+       0.675,
+       0.46
+      ],
+      "poligon_frac": [
+       [
+        0.745,
+        0.29
+       ],
+       [
+        0.785,
+        0.33
+       ],
+       [
+        0.76,
+        0.39
+       ],
+       [
+        0.8,
+        0.455
+       ],
+       [
+        0.75,
+        0.52
+       ],
+       [
+        0.775,
+        0.6
+       ],
+       [
+        0.72,
+        0.665
+       ],
+       [
+        0.675,
+        0.62
+       ],
+       [
+        0.63,
+        0.685
+       ],
+       [
+        0.595,
+        0.6
+       ],
+       [
+        0.625,
+        0.525
+       ],
+       [
+        0.565,
+        0.475
+       ],
+       [
+        0.605,
+        0.41
+       ],
+       [
+        0.565,
+        0.36
+       ],
+       [
+        0.635,
+        0.335
+       ],
+       [
+        0.69,
+        0.365
+       ]
+      ],
+      "mulai": {
+       "kata": "broke the canal dikes"
+      },
+      "selesai": {
+       "kata": "in its camp"
+      },
+      "catatan": "[BELUM VERIFIED] schematic: wash tak beraturan mengikuti terrain/kanal dari tanggul jebol (timur laut) menutupi kamp pasukan lapangan; lingkaran/oval geometris dilarang (Skipper 2026-12-24 08:02); titik kamp/tanggul/luas air penyajian, lokasi persis belum verified"
+     },
+     "pecah": [
+      {
+       "pihak": "Abbasid (pasukan lapangan)",
+       "rute_frac": [
+        [
+         0.78,
+         0.62
+        ],
+        [
+         0.88,
+         0.78
+        ]
+       ],
+       "mulai": {
+        "kata": "in its camp"
+       },
+       "selesai": {
+        "kata": "siege itself"
+       },
+       "tunda": 0.15,
+       "gentar": 0.5
+      }
+     ]
+    },
+    "pasukan_tampil_catatan": "Blok pasukan hanya tampil bila beraksi di shot ini; garnisun Abbasid diam di dalam kota TIDAK digambar (Skipper 2026-12-24 07:24 'Kalau pasukan abbasid tidak keluar. Maka ya tidak perlu ada pasukan disitu.')"
    },
    "aksi_cerita": null,
    "catatan_aksi_cerita": "Banjir kamp bukan enum aksi_cerita war; kontak_selesai_dtk diisi saat klip uji",
    "base_micro_style": "generatif-terrain-landscape-gaya-cannae-sepia-rumput-hatch-pohon-wash-lembut",
    "moving_objects": "code-bulat-kecil-warna-wash",
    "acuan_base_micro": "base map kita/map lain/source lain di titik Baghdad pada 1258; representatif tidak presisi, terrain penentu event dijaga (Tigris penghalang, Baghdad tepi timur, penyeberangan, marsh/kurma); posisi pasukan schematic [BELUM VERIFIED]",
-   "castle_style": "denah-datar-tampak-atas-footprint-dinding-menara-persegi-gerbang-blok-atap-jalan"
+   "castle_style": "denah-datar-tampak-atas-footprint-dinding-menara-persegi-gerbang-blok-atap-jalan",
+   "caption_kilas_balik": {
+    "teks": "before the siege",
+    "kata_penanda": "Before the siege",
+    "catatan": "Caption kilas balik wajib (R20 Opus, vonis Skipper 2026-12-23 11:48 WIB 'Ikuti saran opus' (usulan-aturan-cut-scene-opus-blok4-20261223.md)): warna sepia redup, beda dari chip merah peristiwa; teks VO tanpa tahun; hilang di segmen war penutup saat cerita kembali ke kini"
+   },
+   "rencana_pecah_shot": {
+    "status": "rencana shot terstruktur, BELUM dipecah jadi shot terpisah: struktur data 1 shot = 1 baris VO (manifest 1 unit B4-09, shot_plan total_shot 17) tidak mendukung pecah tanpa mengubah kode/offset; pecah dilakukan saat assembly/engine mendukung sub-shot. vonis Skipper 2026-12-23 11:48 WIB 'Ikuti saran opus' (usulan-aturan-cut-scene-opus-blok4-20261223.md)",
+    "segmen": [
+     {
+      "urutan": 1,
+      "level": "war",
+      "rentang_perkiraan_dtk": [
+       0.0,
+       1.2
+      ],
+      "kata_penanda": "Before the siege",
+      "aksi": "Sisi war wajib ada sebelum micro: caption kilas balik 'before the siege' + kotak extent kamp muncul ±0,6 sebagai aba-aba jangkar micro"
+     },
+     {
+      "urutan": 2,
+      "level": "micro",
+      "rentang_perkiraan_dtk": [
+       1.2,
+       6.6
+      ],
+      "kata_penanda": "Mongol troops",
+      "aksi": "Cut bersih war->micro di 'Mongol troops' ±1,2; pasukan bergerak ke tanggul berhenti di 'dikes' ±3,0; air satu pop di 'flooded' ±3,9; kontak kamp di 'camp' ±5,8; hold 0,8; jangkar micro = kamp [BELUM VERIFIED] schematic"
+     },
+     {
+      "urutan": 3,
+      "level": "war",
+      "rentang_perkiraan_dtk": [
+       6.6,
+       10.532
+      ],
+      "kata_penanda": "The siege itself",
+      "aksi": "Cut bersih micro->war di 'The siege itself' ±6,6; caption kilas balik hilang; chip '< 2 weeks' (tanggal hanya bila terverifikasi); cincin merapat satu langkah"
+     }
+    ],
+    "catatan_detik": "rentang segmen PERKIRAAN proporsional (kata_ts null, ASR belum jalan); durasi shot total terukur manifest 10,532 dtk"
+   },
+   "legend_ep2": {
+    "title": "IN THIS BATTLE",
+    "entries": [
+     [
+      "mongol",
+      "Mongols"
+     ],
+     [
+      "abbasid",
+      "Abbasids"
+     ],
+     [
+      "flood",
+      "Flood"
+     ],
+     [
+      "cav",
+      "Cavalry"
+     ],
+     [
+      "arch",
+      "Archers"
+     ],
+     [
+      "leader",
+      "Leader"
+     ],
+     [
+      "attack",
+      "Attack"
+     ],
+     [
+      "missile",
+      "Missile fire"
+     ]
+    ]
+   }
   },
   {
    "kode": "B4-10",
@@ -611,12 +1127,12 @@
     }
    ],
    "visual_utama": "peta",
-   "aksi": "Hold hasil micro: cincin diam, leader shield Abbasid hilang, event kota satu label merah+tahun (Baghdad 1258); cut bersih kembali war",
+   "aksi": "Rombongan khalifah keluar gerbang timur menuju pengepung Mongol menyerah (animasi keluar castle sesuai VO); garnisun diam dan tidak melakukan kontak tidak digambar, sortie tidak dikarang; schematic",
    "panel": null,
    "panel_kata_kunci": "surrendered",
    "panel_start_dtk": null,
    "panel_kata_kunci_dtk": null,
-   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan_timing": "VO nyata sudah diproduksi (manifest Helio 2026-12-23, durasi/offset di shot_plan); panel_start_dtk/panel_kata_kunci_dtk tetap null: kata_ts null, ASR/forced-alignment belum jalan, detik kata PERKIRAAN; gate |selisih|<=1 dtk",
    "catatan": null,
    "zoom_micro": 20,
    "inset_keymap": {
@@ -629,7 +1145,46 @@
      "alasan_celah": null
     },
     "hold_hasil": true,
-    "label_event_kota": "satu label merah + tahun kecil, tidak double"
+    "label_event_kota": "satu label merah + tahun kecil, tidak double",
+    "pasukan_tampil_catatan": "Blok pasukan hanya tampil bila beraksi di shot ini; garnisun Abbasid diam di dalam kota TIDAK digambar (Skipper 2026-12-24 07:24 'Kalau pasukan abbasid tidak keluar. Maka ya tidak perlu ada pasukan disitu.')",
+    "gerak": {
+     "_status": "Keluar gerbang B4-10 (Skipper 2026-12-24 07:23): rombongan khalifah keluar menuju pengepung menyerah; BUKAN sortie (sortie tidak ada di naskah, tidak dikarang); rute schematic, detik kata PERKIRAAN.",
+     "grup": [
+      {
+       "pihak": "Abbasid (rombongan khalifah)",
+       "rute_frac": [
+        [
+         0.535,
+         0.6
+        ],
+        [
+         0.585,
+         0.6
+        ],
+        [
+         0.615,
+         0.605
+        ]
+       ],
+       "mulai": {
+        "kata": "came out"
+       },
+       "tiba": {
+        "kata": "gave up his city"
+       },
+       "panah_tipe": "serang",
+       "catatan": "[BELUM VERIFIED] schematic: gerbang/rute persis penyajian schematic"
+      }
+     ],
+     "panah_sektor": {
+      "mulai": {
+       "kata": "surrendered"
+      },
+      "selesai": {
+       "kata": "came out"
+      }
+     }
+    }
    },
    "aksi_cerita": "perjanjian-menyerah",
    "base_micro_style": "generatif-terrain-landscape-gaya-cannae-sepia-rumput-hatch-pohon-wash-lembut",
@@ -666,23 +1221,52 @@
     }
    ],
    "visual_utama": "still panel di atas war",
-   "aksi": "Still akibat non-grafis panel; war diam; tanpa darah",
+   "aksi": "Cut micro->war; blok Mongol masuk gerbang di 'did not save' (akibat sesudah kontak, non-grafis tanpa darah); panel jarah masuk di 'handed over', dibawa melewati cut ke B4-12 sampai 'How many died?'",
    "panel": "still-panel",
    "panel_kata_kunci": "looting",
    "panel_start_dtk": null,
    "panel_kata_kunci_dtk": null,
-   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan_timing": "VO nyata sudah diproduksi (manifest Helio 2026-12-23, durasi/offset di shot_plan); panel_start_dtk/panel_kata_kunci_dtk tetap null: kata_ts null, ASR/forced-alignment belum jalan, detik kata PERKIRAAN; gate |selisih|<=1 dtk",
    "catatan": null,
    "inset_keymap": {
     "posisi": "pojok kanan atas",
     "isi": "tactical map asli (bukan kotak zoom skematik)"
    },
-   "alasan_peta_diam": "War diam disengaja >6 dtk bila perlu: akibat ditanggung still, peta tidak berpura-pura bergerak",
+   "alasan_peta_diam": "Tidak diam: blok Mongol masuk gerbang di 'did not save' (akibat sesudah kontak) lalu panel jarah masuk di 'handed over' dan dibawa melewati cut ke B4-12; alasan lama 'war diam >6 dtk bila perlu' dicabut (vonis Skipper 2026-12-23 11:48 WIB 'Ikuti saran opus' (usulan-aturan-cut-scene-opus-blok4-20261223.md))",
    "aksi_cerita": "kota-jatuh",
    "level": "war",
    "base_war_style": "generatif-terrain-landscape-gaya-micro-cannae-sepia-rumput-hatch-pohon-wash-lembut",
    "moving_objects": "code-bulat-kecil-warna-wash",
-   "furniture_war": "kompas-inset-parchment-sepia-bukan-putih; inset=tactical-asli"
+   "furniture_war": "kompas-inset-parchment-sepia-bukan-putih; inset=tactical-asli",
+   "war": {
+    "encirclement": {},
+    "pasukan_tampil_catatan": "Garnisun Abbasid diam dan tidak melakukan kontak tidak digambar (Skipper 2026-12-24 07:24); shot jarah sesudah menyerah, yang beraksi pengepung Mongol."
+   },
+   "legend_ep2": {
+    "title": "IN THIS BATTLE",
+    "entries": [
+     [
+      "mongol",
+      "Mongols"
+     ],
+     [
+      "cav",
+      "Cavalry"
+     ],
+     [
+      "arch",
+      "Archers"
+     ],
+     [
+      "leader",
+      "Leader"
+     ],
+     [
+      "attack",
+      "Attack"
+     ]
+    ]
+   }
   },
   {
    "kode": "B4-12",
@@ -713,15 +1297,15 @@
     }
    ],
    "visual_utama": "still/keymap angka",
-   "aksi": "Dua angka tampil bergantian muted tanpa pop; atribusi di layar sesuai VO; hedge terlihat",
+   "aksi": "Panel A3 dua angka BERDAMPINGAN hedge-first muted tanpa pop/counter: atribusi tampil dulu lalu angka (atribusi 'claimed' -> 200,000; atribusi kedua -> over 800,000); hedge terlihat; A3 dibawa ke B4-13",
    "panel": "grafik-angka",
    "panel_kata_kunci": "200,000",
    "panel_start_dtk": null,
    "panel_kata_kunci_dtk": null,
-   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan_timing": "VO nyata sudah diproduksi (manifest Helio 2026-12-23, durasi/offset di shot_plan); panel_start_dtk/panel_kata_kunci_dtk tetap null: kata_ts null, ASR/forced-alignment belum jalan, detik kata PERKIRAAN; gate |selisih|<=1 dtk",
    "catatan": null,
    "angka_korban": {
-    "tampil": "muted, bergantian, tanpa pop",
+    "tampil": "berdampingan, hedge-first (atribusi dulu lalu angka), muted, tanpa pop, tanpa counter",
     "klaim": [
      {
       "angka": "200,000",
@@ -732,7 +1316,8 @@
       "atribusi_layar": "a near-contemporary chronicle says it was said to be"
      }
     ],
-    "hedge": "Kedua angka klaim ber-atribusi, bukan fakta pasti; B4-13 menyatakan tak tercek"
+    "hedge": "Kedua angka klaim ber-atribusi, bukan fakta pasti; B4-13 menyatakan tak tercek",
+    "model": "A3"
    }
   },
   {
@@ -769,9 +1354,14 @@
    "panel_kata_kunci": "emptied",
    "panel_start_dtk": null,
    "panel_kata_kunci_dtk": null,
-   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan_timing": "VO nyata sudah diproduksi (manifest Helio 2026-12-23, durasi/offset di shot_plan); panel_start_dtk/panel_kata_kunci_dtk tetap null: kata_ts null, ASR/forced-alignment belum jalan, detik kata PERKIRAAN; gate |selisih|<=1 dtk",
    "catatan": "Recolor/wash sesudah Feb 1258 = mask koreksi manual; snapshot 1250-1259 masih memuat Abbasid, jangan ganti snapshot",
-   "alasan_peta_diam": "Kamera diam disengaja: wash memudar adalah action-nya (kota kosong)"
+   "alasan_peta_diam": "Kamera diam disengaja: wash memudar adalah action-nya (kota kosong)",
+   "jeda_vonis": {
+    "durasi_dtk": 0.9,
+    "posisi": "sesudah shot B4-13 (hold sesudah 'emptied')",
+    "status": "vonis Skipper 2026-12-23 11:48 WIB 'Ikuti saran opus' (usulan-aturan-cut-scene-opus-blok4-20261223.md); data jeda, belum masuk offset/total shot_plan 149,993, diterapkan saat assembly"
+   }
   },
   {
    "kode": "B4-14",
@@ -795,7 +1385,7 @@
    "panel_kata_kunci": "executed",
    "panel_start_dtk": null,
    "panel_kata_kunci_dtk": null,
-   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan_timing": "VO nyata sudah diproduksi (manifest Helio 2026-12-23, durasi/offset di shot_plan); panel_start_dtk/panel_kata_kunci_dtk tetap null: kata_ts null, ASR/forced-alignment belum jalan, detik kata PERKIRAAN; gate |selisih|<=1 dtk",
    "catatan": null,
    "aksi_cerita": "pemimpin-tewas-tertangkap",
    "larangan": "Tanpa detail cara mati, tanpa darah/grafis"
@@ -832,7 +1422,7 @@
    "panel_kata_kunci": "successor",
    "panel_start_dtk": null,
    "panel_kata_kunci_dtk": null,
-   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan_timing": "VO nyata sudah diproduksi (manifest Helio 2026-12-23, durasi/offset di shot_plan); panel_start_dtk/panel_kata_kunci_dtk tetap null: kata_ts null, ASR/forced-alignment belum jalan, detik kata PERKIRAAN; gate |selisih|<=1 dtk",
    "catatan": "Abbasid Caliphate berakhir Feb 1258; label anakronis Ilkhanate/Yuan/Golden Horde dilarang untuk 1258",
    "shields": []
   },
@@ -853,10 +1443,10 @@
    "visual_utama": "still 80-95%",
    "aksi": "Still fullscreen jalan kosong non-grafis; BGM mundur",
    "panel": "still-fullscreen-80-95",
-   "panel_kata_kunci": "survivors",
+   "panel_kata_kunci": "emptied",
    "panel_start_dtk": null,
    "panel_kata_kunci_dtk": null,
-   "catatan_timing": "VO belum diproduksi; panel_start_dtk/panel_kata_kunci_dtk diisi dari VO final, gate |selisih|<=1 dtk",
+   "catatan_timing": "VO nyata sudah diproduksi (manifest Helio 2026-12-23, durasi/offset di shot_plan); panel_start_dtk/panel_kata_kunci_dtk tetap null: kata_ts null, ASR/forced-alignment belum jalan, detik kata PERKIRAAN; gate |selisih|<=1 dtk",
    "catatan": null
   },
   {
@@ -874,7 +1464,7 @@
    "act": [],
    "pins": [],
    "visual_utama": "still/judul babak",
-   "aksi": "Ringkasan VO diucapkan -> hening judul babak; tanpa quote",
+   "aksi": "Hening 3 dtk DULU sesudah B4-17 (still jalan kosong + room tone, BGM keluar) -> kartu judul babak + ringkasan VO diucapkan; tanpa quote; keluar blok lewat transisi Rel Fullscreen Blok 4 -> Blok 5 (hard cut antarblok DIGANTIKAN 2026-12-23 13:57-14:18)",
    "panel": "selingan",
    "panel_kata_kunci": null,
    "panel_start_dtk": null,
@@ -885,14 +1475,29 @@
    "judul_babak": "BABAK II — 1258–1259 · THE BILL ARRIVES (judul babak berjalan; vonis tampilan Skipper)",
    "alasan_tanpa_quote": "Quote batas JN4 belum terverifikasi; Sa'di JANGAN TAMPILKAN sampai terjemahan/edisi terverifikasi dibuka (naskah terkunci v1.0). Hanya quote Juwayni yang terverifikasi, dan itu di JN3, bukan batas ini.",
    "jeda_napas_dtk": 3,
-   "catatan_jeda": "TERKUNCI 3 dtk: Skipper memilih A klip uji 2 JN4 2026-12-22 13:28 WIB (B 5 dtk ditolak); takaran visual tanpa VO/BGM, konfirmasi saat VO/BGM ada"
+   "catatan_jeda": "[DIGANTIKAN 2026-12-23 17:40 vonis Skipper: urutan hening dulu baru ringkasan dicabut untuk transisi Rel; JN4 diucapkan di atas gerak Rel, hening 3 dtk sesudah B4-17 (pukulan terberat) di jeda level rel; data ini belum dikonversi ulang — riwayat] TERKUNCI 3 dtk: Skipper memilih A klip uji 2 JN4 2026-12-22 13:28 WIB (B 5 dtk ditolak); takaran visual tanpa VO/BGM, konfirmasi saat VO/BGM ada; URUTAN DIVONIS vonis Skipper 2026-12-23 11:48 WIB 'Ikuti saran opus' (usulan-aturan-cut-scene-opus-blok4-20261223.md): hening 3 dtk dulu baru ringkasan (mengikuti manifest, menggantikan urutan lama ringkasan->hening)",
+   "transisi_keluar": {
+    "jenis": "rel-fullscreen",
+    "dari": "blok4",
+    "ke": "blok5",
+    "engine": "engines/rel-fullscreen-engine/rel_fullscreen_engine.py",
+    "urutan_1507": "zoom out semua still+rel -> geser menyusuri rel + zoom in, jeda level rel (hening napas 3 dtk) -> zoom still Blok 5 fullscreen, rel di atasnya -> masuk peta Blok 5 (tanpa crossfade)",
+    "config": null,
+    "status": "BELUM BISA RENDER FINAL: config Rel Fullscreen ep2 (25 blok = heading naskah v1.0) belum ada — still asli tiap blok, small description final dari script, pembagian arc dan audio transisi belum ada; tidak dikarang. Hanya --pratinjau bertanda.",
+    "quote": null,
+    "alasan_tanpa_quote": "Batas Blok 4 -> 5 bukan salah satu dari 4 batas quote naskah v1.0 Lampiran F (sesudah Blok 3, 5, 13, 18).",
+    "tertunda_vonis_skipper": [
+     "Selingan JN4 (hening 3 dtk sesudah B4-17 lalu kartu judul babak + ringkasan VO, vonis 11:48) di akhir Blok 4 vs judul babak + hening napas 3 dtk di jeda level rel (urutan 15:07): selingan tetap di blok atau pindah ke jeda rel, dan letak ringkasan VO JN4 terhadap hening.",
+     "Quote layar di tiap transisi rel vs hanya di 4 batas naskah."
+    ]
+   }
   }
  ],
  "belum_bisa_diisi_dari_dataset": [
   "Warna wash/pin/shield Abbasid Caliphate + Armenian Kingdom of Cilicia ep2 [BELUM ADA DI DATASET] (palet ep2 belum dibuat; palet ep1 hanya Mongol/Georgia)",
   "Polygon/wash Georgia: tidak ada di snapshot 1250-1259 (Tbilisi di dalam Mongol Empire) — hanya label vasal/pin",
   "Posisi pasukan Hulagu, posisi blok ring, lokasi tanggul/kamp B4-09, asal persis kontingen: schematic/[BELUM VERIFIED], titik belum ada",
-  "panel_start_dtk/panel_kata_kunci_dtk/kontak_selesai_dtk: VO belum diproduksi",
+  "panel_start_dtk/panel_kata_kunci_dtk/kontak_selesai_dtk: VO nyata ada (manifest Helio 2026-12-23), kata_ts/ASR per kata belum jalan",
   "snapshot_year config blok04 masih null (template); mask koreksi recolor Baghdad Feb 1258 belum dibuat",
   "teks_selingan pembuka blok: menunggu shot_plan/VO (jeda_napas_dtk JN4 terkunci 3 dtk 2026-12-22)",
   "Banner micro: tidak ada (unit terkunci 13:45); pohon/gunung micro: bagian base generatif terkunci 20:25, bukan glyph code; renderer blok titik micro + integrasi base generatif ke render produksi belum selesai"
@@ -911,7 +1516,7 @@
    "war": "tactical",
    "micro": "war"
   },
-  "acuan": "contact-sheet-lima-level-final-dosis1-20261223.png",
+  "acuan": "tools/acuan-terkunci.json",
   "catatan": "tactical apply semua paket region; micro20 denah bukan terkunci; posisi schematic BELUM VERIFIED"
  }
 }

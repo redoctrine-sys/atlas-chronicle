@@ -1,0 +1,5 @@
+name: "rigging-open-plain-terrain"
+title: "Rigging dataran dengan terrain A-D"
+description: "Rig gerak pasukan saat terrain mengubah gerak: dataran kering, sungai atau jembatan, bukit atau lereng, hutan atau rawa. Pakai saat menulis atau memeriksa war.gerak dengan model_perang open_plain_terrain."
+category: "Work and knowledge"
+include_in_prompt: false

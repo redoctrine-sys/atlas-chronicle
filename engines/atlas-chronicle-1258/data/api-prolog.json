@@ -1,0 +1,160 @@
+{
+ "catatan": "11 api; status mati/redup/nyala DIHITUNG dari urutan beat (beat.status_api), tidak ditulis di sini. lonlat repo = ada sumber repo; kandidat = titik api_world.py/renderer belum diverifikasi ke sumber (termasuk stepa-barat wakil Sarai).",
+ "api": [
+  {
+   "id": "stepa-barat",
+   "urutan": 1,
+   "nama": "stepa barat",
+   "beat_pertama": "P02",
+   "lonlat": [
+    47.5,
+    47.2
+   ],
+   "lonlat_status": "kandidat",
+   "lonlat_sumber": "titik uji Sarai di render_peta_dunia_1258.py, wakil stepa barat",
+   "ukuran": 1,
+   "label_layar": "Western Steppe"
+  },
+  {
+   "id": "dali",
+   "urutan": 2,
+   "nama": "Dali",
+   "beat_pertama": "P03a",
+   "lonlat": [
+    100.27,
+    25.69
+   ],
+   "lonlat_status": "repo",
+   "lonlat_sumber": "render_peta_dunia_1258.py",
+   "ukuran": 1,
+   "label_layar": "Dali",
+   "label_alasan": "VO tidak menyebut namanya (hanya letaknya); Dali tempat yang dimaksud"
+  },
+  {
+   "id": "persia",
+   "urutan": 3,
+   "nama": "pegunungan Persia",
+   "beat_pertama": "P04a",
+   "lonlat": [
+    50.59,
+    36.44
+   ],
+   "lonlat_status": "kandidat",
+   "lonlat_sumber": "api_world.py TEMPAT Alamut (pengetahuan umum pelaksana, belum diverifikasi ke sumber)",
+   "ukuran": 1,
+   "label_layar": "Persia"
+  },
+  {
+   "id": "oxford",
+   "urutan": 4,
+   "nama": "Oxford",
+   "beat_pertama": "P05a",
+   "lonlat": [
+    -1.26,
+    51.75
+   ],
+   "lonlat_status": "repo",
+   "lonlat_sumber": "atlas-chronicle-1204/data-shot/blok10.json",
+   "ukuran": 1,
+   "label_layar": "England"
+  },
+  {
+   "id": "tunis",
+   "urutan": 5,
+   "nama": "Tunis",
+   "beat_pertama": "P06a",
+   "lonlat": [
+    10.18,
+    36.81
+   ],
+   "lonlat_status": "kandidat",
+   "lonlat_sumber": "api_world.py TEMPAT Tunis (pengetahuan umum pelaksana, belum diverifikasi ke sumber)",
+   "ukuran": 1,
+   "label_layar": "Tunis"
+  },
+  {
+   "id": "castile",
+   "urutan": 6,
+   "nama": "Castile",
+   "beat_pertama": "P06b",
+   "lonlat": [
+    -4.02,
+    39.86
+   ],
+   "lonlat_status": "kandidat",
+   "lonlat_sumber": "api_world.py TEMPAT Toledo (pengetahuan umum pelaksana, belum diverifikasi ke sumber)",
+   "ukuran": 1,
+   "label_layar": "Castile"
+  },
+  {
+   "id": "india-selatan",
+   "urutan": 7,
+   "nama": "India selatan",
+   "beat_pertama": "P07a",
+   "lonlat": [
+    78.12,
+    9.93
+   ],
+   "lonlat_status": "kandidat",
+   "lonlat_sumber": "api_world.py TEMPAT Madurai (pengetahuan umum pelaksana, belum diverifikasi ke sumber)",
+   "ukuran": 1,
+   "label_layar": "Southern India"
+  },
+  {
+   "id": "delhi",
+   "urutan": 8,
+   "nama": "Delhi",
+   "beat_pertama": "P08a",
+   "lonlat": [
+    77.21,
+    28.61
+   ],
+   "lonlat_status": "repo",
+   "lonlat_sumber": "render_peta_dunia_1258.py",
+   "ukuran": 1,
+   "label_layar": "Delhi"
+  },
+  {
+   "id": "novgorod",
+   "urutan": 9,
+   "nama": "Novgorod",
+   "beat_pertama": "P08b",
+   "lonlat": [
+    31.27,
+    58.52
+   ],
+   "lonlat_status": "kandidat",
+   "lonlat_sumber": "api_world.py TEMPAT Novgorod (pengetahuan umum pelaksana, belum diverifikasi ke sumber)",
+   "ukuran": 1,
+   "label_layar": "Novgorod"
+  },
+  {
+   "id": "diaoyu",
+   "urutan": 10,
+   "nama": "Diaoyu",
+   "beat_pertama": "P09a",
+   "lonlat": [
+    106.31,
+    30.0
+   ],
+   "lonlat_status": "kandidat",
+   "lonlat_sumber": "api_world.py TEMPAT Diaoyu (pengetahuan umum pelaksana, belum diverifikasi ke sumber)",
+   "ukuran": 1,
+   "label_layar": "China"
+  },
+  {
+   "id": "baghdad",
+   "urutan": 11,
+   "nama": "Baghdad",
+   "beat_pertama": "P10a",
+   "lonlat": [
+    44.37,
+    33.31
+   ],
+   "lonlat_status": "repo",
+   "lonlat_sumber": "render_peta_dunia_1258.py",
+   "ukuran": 1,
+   "label_layar": "Baghdad"
+  }
+ ]
+}

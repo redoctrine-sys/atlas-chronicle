@@ -712,7 +712,8 @@ def m2_overlay_2x(ev):
 
 # ---------------- render ----------------
 def render(base1, mode, labels=True, borders=False, m1=False, m2=False, borderless=False,
-           tanpa_border_oval=False, touchup_land_sea=0.0):
+           tanpa_border_oval=False, touchup_land_sea=0.0,
+           touchup_fill_olive=0.0):
     # tanpa_border_oval (Skipper 2026-12-23 06:02, ep2+): border oval
     # globe Robinson dihilangkan — meridian tepi lon +-180 tidak
     # digambar, dan sea wash pemanggil wajib selection ~land seluruh
@@ -726,7 +727,11 @@ def render(base1, mode, labels=True, borders=False, m1=False, m2=False, borderle
     # disentuh: tetap tonality land micro D terkunci. Dosis 1,0 =
     # opsi D contact sheet 07:14 (jarak land-sea 48,5); dosis
     # terkunci 1,25 (jarak target antara D dan B penuh 57,3).
-    # Default 0,0 = perilaku ep1 persis, tanpa perubahan.
+    # touchup_fill_olive (Skipper 2026-12-23 19:50): feel olive
+    # fill diperkuat, outline pantai sepia sudah benar dan TIDAK
+    # diubah — dosis tambahan ini hanya gain land di LAND_MASK,
+    # alpha/lebar/warna pantai tetap dari touchup_land_sea=1,25.
+    # Label tidak diubah. Default 0,0 = perilaku ep1 persis.
     ev = (mode == "event")
     img = Image.fromarray(np.clip(base1, 0, 255).astype(np.uint8), "RGB") \
                .resize((CW, CH), Image.BICUBIC).convert("RGBA")
@@ -734,8 +739,9 @@ def render(base1, mode, labels=True, borders=False, m1=False, m2=False, borderle
     if _td > 0:
         _arr = np.asarray(img.convert("RGB")).astype(np.float32)
         _land = np.asarray(LAND_MASK, np.float32) / 255.0
-        _gain = np.array([1 - 0.060 * _td, 1 - 0.040 * _td,
-                          1 - 0.060 * _td], np.float32)
+        _fd = _td + float(touchup_fill_olive or 0.0)
+        _gain = np.array([1 - 0.060 * _fd, 1 - 0.040 * _fd,
+                          1 - 0.060 * _fd], np.float32)
         _arr = _arr * (1 - _land[..., None] * (1 - _gain[None, None, :]))
         img = Image.fromarray(np.clip(_arr, 0, 255).astype(np.uint8),
                               "RGB").convert("RGBA")

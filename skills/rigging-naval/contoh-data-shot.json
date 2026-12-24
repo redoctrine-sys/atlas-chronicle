@@ -1,0 +1,238 @@
+{
+ "_status": "CONTOH UJI rig, BELUM KUNCI, BUKAN DATA EPISODE. Posisi, rute, dan VO karangan uji; dipakai tools/test_rigging.py.",
+ "contoh": [
+  {
+   "nama": "skuadron pecah, boarding, lari ke pelabuhan",
+   "level": "war",
+   "teks": "The Genoese fleet stood in line off Acre. The Venetians split in two, turned the flank, and boarded. The surviving Genoese ships ran for Tyre.",
+   "durasi_dtk": 12.0,
+   "war": {
+    "schematic": true,
+    "banner": false,
+    "blocks": [],
+    "encirclement": {
+     "ring": "celah",
+     "alasan_celah": "contoh uji",
+     "sektor": [
+      {
+       "pihak": "Genoa",
+       "arah": "timur",
+       "pos_frac": [
+        [
+         0.62,
+         0.36
+        ],
+        [
+         0.62,
+         0.47
+        ],
+        [
+         0.62,
+         0.58
+        ],
+        [
+         0.68,
+         0.3
+        ],
+        [
+         0.68,
+         0.41
+        ]
+       ],
+       "pos_catatan": "[BELUM VERIFIED] schematic: contoh uji rig, bukan data episode",
+       "kapal": "genoa",
+       "hadap": "kiri",
+       "warna": [
+        150,
+        30,
+        70
+       ],
+       "panah": false
+      },
+      {
+       "pihak": "Venesia",
+       "arah": "barat",
+       "pos_frac": [
+        [
+         0.36,
+         0.38
+        ],
+        [
+         0.36,
+         0.49
+        ],
+        [
+         0.36,
+         0.6
+        ],
+        [
+         0.6,
+         0.17
+        ],
+        [
+         0.66,
+         0.15
+        ],
+        [
+         0.72,
+         0.17
+        ]
+       ],
+       "pos_catatan": "[BELUM VERIFIED] schematic: contoh uji rig, bukan data episode",
+       "kapal": "venesia",
+       "hadap": "kanan",
+       "warna": [
+        40,
+        84,
+        150
+       ],
+       "panah": false
+      }
+     ]
+    },
+    "gerak": {
+     "model_perang": "naval",
+     "catatan": "[BELUM VERIFIED] schematic: contoh uji rig, bukan data episode",
+     "angin": {
+      "arah": [
+       1,
+       0.2
+      ],
+      "catatan": "[BELUM VERIFIED] schematic: contoh uji rig, bukan data episode"
+     },
+     "regu": [
+      {
+       "id": "genoa_garis",
+       "pihak": "Genoa",
+       "blok": [
+        0,
+        1,
+        2
+       ]
+      },
+      {
+       "id": "genoa_lari",
+       "pihak": "Genoa",
+       "blok": [
+        3,
+        4
+       ]
+      },
+      {
+       "id": "ven_tengah",
+       "pihak": "Venesia",
+       "blok": [
+        0,
+        1,
+        2
+       ],
+       "asal_frac": [
+        0.14,
+        0.52
+       ]
+      },
+      {
+       "id": "ven_sayap",
+       "pihak": "Venesia",
+       "blok": [
+        3,
+        4,
+        5
+       ],
+       "asal_frac": [
+        0.16,
+        0.3
+       ]
+      }
+     ],
+     "fase": [
+      {
+       "regu": "ven_tengah",
+       "aksi": "maju",
+       "rute_frac": [
+        [
+         0.36,
+         0.49
+        ]
+       ],
+       "mulai": 1.0,
+       "selesai": {
+        "kata": "split",
+        "geser": 0.3
+       }
+      },
+      {
+       "regu": "ven_sayap",
+       "aksi": "flank",
+       "rute_frac": [
+        [
+         0.38,
+         0.24
+        ]
+       ],
+       "mulai": {
+        "kata": "Venetians",
+        "geser": 0.1
+       },
+       "selesai": {
+        "kata": "boarded",
+        "geser": 0.2
+       }
+      },
+      {
+       "regu": "ven_tengah",
+       "aksi": "boarding",
+       "target": "genoa_garis",
+       "mulai": {
+        "kata": "turned",
+        "geser": 0
+       },
+       "selesai": {
+        "kata": "boarded",
+        "geser": 0.5
+       }
+      },
+      {
+       "regu": "genoa_lari",
+       "aksi": "rout",
+       "rute_frac": [
+        [
+         0.74,
+         0.55
+        ],
+        [
+         0.82,
+         0.8
+        ]
+       ],
+       "mulai": {
+        "kata": "surviving",
+        "geser": 0.2
+       },
+       "selesai": 11.9
+      }
+     ],
+     "kontak": [
+      {
+       "titik_frac": [
+        0.608,
+        0.47
+       ],
+       "regu": [
+        "ven_tengah",
+        "genoa_garis"
+       ],
+       "mulai": {
+        "kata": "boarded",
+        "geser": 0.5
+       },
+       "terdesak": [
+        "genoa_garis"
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

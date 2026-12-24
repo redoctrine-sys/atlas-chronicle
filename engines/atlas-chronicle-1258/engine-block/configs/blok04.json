@@ -4,8 +4,8 @@
   "number": 4,
   "expected_shots": 17,
   "snapshot_year": 1258,
-  "tail_s": 3.0,
-  "_catatan": "expected_shots 17 = 16 shot B4 (B4-01..B4-15 + B4-17, tidak ada B4-16) + JN4 jeda napas; snapshot 1258 = irisan Cliopatria 1250-1259; tail_s 3,0 = hening jeda napas JN4 terkunci di akhir blok"
+  "tail_s": 0.0,
+  "_catatan": "expected_shots 17 = 16 shot B4 (B4-01..B4-15 + B4-17, tidak ada B4-16) + JN4 jeda napas; snapshot 1258 = irisan Cliopatria 1250-1259; tail_s 0,0 (2026-12-23 sore, review Opus P0-4): tail 3,0 lama = hening JN4 di akhir blok dari urutan ringkasan->hening [DIGANTIKAN 11:48: hening 3 dtk sudah di jeda_sesudah_dtk B4-17 sebelum JN4] dan pra-hard-cut antarblok [DIGANTIKAN Rel Fullscreen 13:57-14:18]; sesudah VO JN4 blok langsung masuk transisi Rel Fullscreen Blok 4 -> 5 yang membawa hening napas 3 dtk di jeda level rel (selingan JN4 vs jeda rel TERTUNDA vonis Skipper, lihat data-shot JN4 transisi_keluar)"
  },
  "inputs": {
   "format": "format/v6.5.json",
@@ -208,8 +208,9 @@
   "border_gradasi": {
    "on": true,
    "lebar_px": 16,
-   "fill_tengah": 0.15,
-   "vonis": "Wash dosis +1 (koreksi Skipper 2026-12-23 11:09 WIB \"Dibilang ga pakai hard h3. Pakai dosis +1\"): wash wilayah gradasi tepi 16 px fill tengah 0,15 di atas land dosis +1, BUKAN wash HARD H3 pekat; menggantikan pembersihan border_gradasi 09:28"
+   "fill_tengah": 0.24,
+   "peak": {"act": 0.8, "bg": 0.55, "vas": 0.65, "grey": 0.44},
+   "vonis": "Wash dosis +1 (koreksi Skipper 2026-12-23 11:09 WIB \"Dibilang ga pakai hard h3. Pakai dosis +1\"): wash wilayah gradasi tepi 16 px fill tengah 0,24 peak act 0,80/bg 0,55/vas 0,65/grey 0,44 di atas land dosis +1, BUKAN wash HARD H3 pekat; wash kuat TERKUNCI Skipper 2026-12-23 20:55 Oke kunci (uji 20:15 model gradasi sama render ulang base bukan patch); ATURAN: wash region+tactical jangan menyerupai parchment, tidak sewarna/menyatu parchment base, wajib terbaca beda dari parchment; menggantikan fill 0,15/peak lama dan pembersihan border_gradasi 09:28"
   },
   "region_tactical_terkunci": {
    "on": true,
@@ -230,7 +231,7 @@
    "transisi_region_tactical": "zoom-saja",
    "transisi_region_tactical_dtk": 0.8,
    "vonis_transisi_region_tactical": "Skipper 2026-12-22 13:07 WIB memilih C klip uji 1 Blok 4: zoom saja tanpa blend/pan, jangkar titik layar sama; hanya region->tactical dalam arc",
-   "vonis_banner_wash_20261223": "Vonis Skipper 2026-12-23 09:26 WIB: banner HANYA region+tactical. Koreksi 11:09 WIB: wash BUKAN HARD H3, wash dosis +1 gradasi (border_gradasi lebar 16 px fill tengah 0,15 dikembalikan); pembersihan gradasi 09:28 dibatalkan."
+   "vonis_banner_wash_20261223": "Vonis Skipper 2026-12-23 09:26 WIB: banner HANYA region+tactical. Koreksi 11:09 WIB: wash BUKAN HARD H3, wash dosis +1 gradasi wash kuat terkunci 2026-12-23 20:55 (border_gradasi lebar 16 px fill tengah 0,24 peak act 0,80/bg 0,55/vas 0,65/grey 0,44; wash jangan menyerupai parchment); pembersihan gradasi 09:28 dibatalkan."
   },
   "war_micro_terkunci": {
    "on": true,
@@ -370,7 +371,7 @@
   "region_parchment_terkunci": {
    "on": true,
    "model": "A-parchment-penuh-wash-dosis1",
-   "coloring": "A parchment penuh: terrain tan/sepia perkamen (hue target 36, shift 0.65, terrain_sat_keep 0.82), laut dasar krem hangat (hue42 sat0.07) digantikan sea wash kebiruan lembut opacity 0,75 masking selection (sea_region_terkunci), wash politik dosis +1: gradasi tepi 16 px fill tengah 0,15 (style.border_gradasi), hue dipertahankan dilembutkan ke parchment (wash_sat_keep 0.45, campur parchment 0.28), land dosis +1 (241,220,163), kertas/desert netral hangat tipis, tekstur terrain dipertahankan + grain halus; B parchment olive tidak dipilih untuk region; label tinta/titik kota merah/garis sungai jenuh dilindungi",
+   "coloring": "A parchment penuh: terrain tan/sepia perkamen (hue target 36, shift 0.65, terrain_sat_keep 0.82), laut dasar krem hangat (hue42 sat0.07) digantikan sea wash kebiruan lembut opacity 0,75 masking selection (sea_region_terkunci), wash politik dosis +1 wash kuat terkunci 2026-12-23 20:55: gradasi tepi 16 px fill tengah 0,24 peak act 0,80/bg 0,55/vas 0,65/grey 0,44 (style.border_gradasi), wash jangan menyerupai parchment wajib terbaca beda dari parchment base, hue dipertahankan dilembutkan ke parchment (wash_sat_keep 0.45, campur parchment 0.28), land dosis +1 target war (242,215,167), kertas/desert netral hangat tipis, tekstur terrain dipertahankan + grain halus; B parchment olive tidak dipilih untuk region; label tinta/titik kota merah/garis sungai jenuh dilindungi",
    "legend": "tetap ada di region (B ringkas kontekstual lebar 272 persis inset tinggi 112 kanan atas di bawah inset world, ikon Territory tan parchment); penghapusan legend hanya world",
    "renderer": "mapstyle/region_parchment.py recolor_region_a(); geografi/label/titik kota dari map region asli, coloring A yang dipakai",
    "acuan_visual": "~/workspace/your_files/region2000-final-dosis1-20261223.png",
@@ -434,7 +435,11 @@
    "font_px_1080p": 31,
    "padding_x_px_1080p": 81,
    "tinggi_1080p": 108,
-   "ornamen_tinggi_1080p": 58
+   "ornamen_tinggi_1080p": 58,
+   "tampil_awal_dtk_uji": 3.0,
+   "fade_dtk_uji": 0.5,
+   "tahun_pojok": "kiri atas, tetap tampil sesudah judul fade (war/micro kanan kompas)",
+   "aturan_fade": "Skipper 2026-12-23 21:06 atas klip Blok 4: title hanya muncul beberapa detik di awal blok lalu fade, menyisakan tahun di pojokan. Angka tampil 3,0 dtk + fade 0,5 dtk = UJI belum kunci (Skipper tidak menyebut angka), menunggu vonis mata; renderer ep2_frame.judul_alpha/draw_tahun_pojok, block_engine t_blok=t"
   },
   "font_legend_inset_terkunci": {
    "on": true,
@@ -457,7 +462,7 @@
    "tactical": "1000 APPLY SEMUA paket region: parchment A wash dosis +1 gradasi (bukan HARD H3, koreksi Skipper 2026-12-23 11:09), border sobekan, judul divider center, inset REGION, legend di bawah inset tanpa Shield, font furniture Alegreya, subtitle A24 y1029, shield polos terverifikasi, kota penting tanpa ring; banner hanya region+tactical (vonis 2026-12-23 09:26); camp/event kecil hanya tactical+war, kota penuh; acuan tactical1000-apply-region-terkunci-20261222.png",
    "war": "350 base generatif gaya micro Cannae sepia + moving code wash dot groups, inset TACTICAL, legend battle, judul/subtitle/border paket terkunci; acuan war350-terkunci-final-20261222.png",
    "micro": "20 km base generatif Cannae sepia rumput hatch pohon wash + moving code, inset WAR kanan atas, legend battle, judul/subtitle/border paket terkunci; micro 20 km TERKUNCI Skipper 2026-12-23 10:33 WIB 'Micro ganti 20 km' + 10:34 'ukuran blok pasukannya kecilkan 30%' menggantikan micro 10 km 2026-12-22; blok titik pasukan micro skala 0,70 (54x132 -> 37,8x92,4 px/1920, logo unit skala 0,85 agar terbaca); acuan blok4-micro-20km-final-20261223.png",
-   "acuan_visual": "~/workspace/your_files/contact-sheet-lima-level-final-dosis1-20261223.png",
+   "acuan_visual": "tools/acuan-terkunci.json",
    "belum_selesai": "integrasi renderer produksi base generatif war/micro, dot-block micro, border sobekan, inset parent geografi asli; posisi pasukan/jalan schematic BELUM VERIFIED; kompas/scale bar belum seragam final; timing legend belum divonis",
    "zoom_km": {
     "region": 2000,
@@ -474,7 +479,7 @@
   },
   "regrading_war_micro_terkunci": {
    "on": true,
-   "model": "grading-base-dosis1-land-region-tactical-land-micro-20261223",
+   "model": "grading-base-dosis1-region-tactical-target-war-20261223",
    "acuan": [
     "war",
     "micro"
@@ -495,14 +500,14 @@
     "kontras_world": 1.0,
     "knee_world": 0.94,
     "gain_region": [
-     1.19,
-     0.98,
-     0.82
+     1.18,
+     0.95,
+     0.835
     ],
     "gain_tactical": [
-     1.19,
-     0.975,
-     0.8
+     1.17,
+     0.935,
+     0.81
     ],
     "sat_region_tactical": 1.18,
     "kontras_region_tactical": 1.05,
@@ -568,86 +573,86 @@
      },
      "land_region": {
       "target": [
-       241,
-       220,
-       163
+       242,
+       215,
+       167
       ],
       "p25": [
-       230,
-       210,
+       233,
+       203,
        154
       ],
       "p75": [
-       250,
-       227,
-       169
+       247,
+       223,
+       176
       ],
       "median_min": [
-       233,
-       212,
-       153
+       234,
+       207,
+       157
       ],
       "median_max": [
-       249,
-       228,
-       173
+       250,
+       223,
+       177
       ],
       "r_g": [
+       26,
        23,
-       17,
-       27
+       30
       ],
       "g_b": [
-       59,
-       54,
-       62
+       48,
+       46,
+       51
       ],
       "lum": [
-       219,
-       210,
-       227
+       218,
+       206,
+       225
       ]
      },
      "land_tactical": {
       "target": [
-       241,
-       221,
-       162
+       242,
+       215,
+       167
       ],
       "p25": [
-       231,
-       212,
-       156
+       233,
+       203,
+       154
       ],
       "p75": [
-       250,
-       227,
-       168
+       247,
+       223,
+       176
       ],
       "median_min": [
-       233,
-       213,
-       152
+       234,
+       207,
+       157
       ],
       "median_max": [
-       249,
-       229,
-       172
+       250,
+       223,
+       177
       ],
       "r_g": [
-       22,
-       14,
-       27
+       26,
+       23,
+       30
       ],
       "g_b": [
-       59,
-       55,
-       63
+       48,
+       46,
+       51
       ],
       "lum": [
-       220,
-       212,
-       227
+       218,
+       206,
+       225
       ]
      },
      "land_war": {
@@ -734,12 +739,17 @@
        226
       ]
      }
-    }
+    },
+    "target_land_region_tactical": [
+     242,
+     215,
+     167
+    ]
    },
-   "coloring": "grade_base SEKALI di layer base sebelum sea wash/wash politik dosis +1/sungai/label/shield/titik merah/inset/furniture; land region/tactical DOSIS +1 terkunci (paling dekat land micro 245,217,169: region 243,218,170 dE1,2 tactical 242,219,171 dE2,1); coklat1/2/3 + kandidat land micro tidak dipilih; sea region/tactical tetap kebiruan lembut, wash dosis +1 gradasi utuh, sea world D utuh; war/micro acuan tanpa grade; inset parent output final tergrade; sidecar .grade.json wajib",
+   "coloring": "grade_base SEKALI di layer base sebelum sea wash/wash politik dosis +1/sungai/label/shield/titik merah/inset/furniture; land region/tactical DOSIS +1, target RGB = war 242,215,167 (Skipper 2026-12-23 19:48 kurang coklat, menggantikan target region 241,220,163/tactical 241,221,162; gain G turun B naik di layer base, bukan patch); coklat1/2/3 + kandidat land micro tidak dipilih; sea region/tactical tetap kebiruan lembut, wash dosis +1 gradasi utuh, sea world D utuh; war/micro acuan tanpa grade; inset parent output final tergrade; sidecar .grade.json wajib",
    "renderer": "mapstyle/regrading_war_micro.py grade_base()/grade_base_array() via kit.render_base(grade_base_level=) + builder world grade_base()",
-   "acuan_visual": "~/workspace/your_files/contact-sheet-lima-level-final-dosis1-20261223.png",
-   "vonis": "Skipper 2026-12-22 23:19 acuan war+micro + 2026-12-23 06:15 opus fix + 06:28 grading masih kurang + 07:10 WIB 'Dosis + 1' land region/tactical terkunci"
+   "acuan_visual": "tools/acuan-terkunci.json",
+   "vonis": "Skipper 2026-12-22 23:19 acuan war+micro + 2026-12-23 06:15 opus fix + 06:28 grading masih kurang + 07:10 WIB 'Dosis + 1' land region/tactical terkunci + 19:48 \"Terpakan\" target region/tactical = war 242,215,167"
   },
   "sea_region_terkunci": {
    "on": true,
@@ -752,7 +762,7 @@
    "acuan": "target kebiruan pucat sekeluarga parchment (172,196,201) pale blue-grey, B>R; menggantikan warna sungai war (212,197,164) 23:24",
    "coloring": "sea WASH kebiruan lembut region+tactical kebiruan; world grading micro tidak kebiruan lewat MASKING SELECTION land mask asli base map (~land DEM+carve), layer render_base sebelum garis pantai/paper_texture/label/furniture (koreksi Skipper 23:56 fill paksa frame jadi salah; konsul Sonnet): pigmen (172,199,217) opacity rata-rata 0,75 variasi +-0,10 frekuensi rendah + pooling distance-transform pantai asli, tekstur parchment tembus, hasil kebiruan lembut B>R; DILARANG polygon pantai kira-kira/heuristik warna piksel/recolor frame jadi; inset parent ikut karena render parent asli",
    "renderer": "mapstyle/kit.py render_base(sea_wash=sea_wash_cfg(style.sea_region_terkunci)) + sea_wash_layer(land_mask); konstanta mapstyle/sea_region.py",
-   "acuan_visual": "~/workspace/your_files/contact-sheet-lima-level-final-dosis1-20261223.png",
+   "acuan_visual": "tools/acuan-terkunci.json",
    "vonis": "Skipper 2026-12-22 23:26 WIB 'Di tactical juga. Kunci.' + 23:29-23:30 WIB 'Sea kebiruan.' menggantikan 23:24 sea region = warna sungai war; hanya dimensi warna sea region+tactical berubah, kunci lain tetap + Skipper 2026-12-22 23:50 WIB 'Iya lembut tapi opacitynya kurangin dikit dan dibuat wash fill bukan solid fill' + 23:52 cek fill laut + Skipper 2026-12-22 23:52-23:56 WIB cara fill paksa salah, konsul Sonnet, fix masking selection land mask base map",
    "level": [
     "region",
@@ -788,9 +798,15 @@
     "on": true,
     "model": "touchup-d-land-olive-dalam-pantai-sepia-dosis-naik",
     "dosis": 1.25,
-    "cara": "renderer world render(touchup_land_sea=1.25): land olive diperdalam gain kanal (0.925,0.950,0.925) di selection LAND_MASK asli sebelum graticule/pantai/label + garis pantai sepia (84,64,42) alpha 219 lebar UW+1; sea TIDAK disentuh, tetap D tonality land micro 242,215,167 dalam range coklat terkunci",
+    "cara": "renderer world render(touchup_land_sea=1.25): land olive diperdalam gain kanal (0.925,0.950,0.925) di selection LAND_MASK asli sebelum graticule/pantai/label + garis pantai sepia (84,64,42) alpha 219 lebar UW+1; sea TIDAK disentuh, tetap D tonality land micro 242,215,167 dalam range coklat terkunci; fill olive diperkuat render(touchup_fill_olive=0.35) hanya gain land total 1,60, outline pantai sepia alpha/lebar/warna tetap dosis 1,25, label tidak diubah (Skipper 2026-12-23 19:50)",
     "terukur": "sea 243,215,168; land interior 217,201,146 jarak land-sea 36,8; land subset pembanding 209,193,139 jarak 49,8 (baseline 26,4, D kemarin 38,4, B penuh 53,7)",
-    "acuan": "Skipper 2026-12-23 07:17 opsi D dosis dinaikkan sedikit; world-touchup-d-naik-final-20261223.png; inset WORLD region ikut world final ini"
+    "acuan": "Skipper 2026-12-23 07:17 opsi D dosis dinaikkan sedikit; world-touchup-d-naik-final-20261223.png; inset WORLD region ikut world final ini; 19:50 label tidak diperbaiki, outline sepia sudah benar, feel olive fill diperkuat",
+    "fill_olive_dosis_tambahan": 0.35,
+    "fill_olive_gain_land": [
+     0.904,
+     0.936,
+     0.904
+    ]
    }
   },
   "castle_micro_terkunci": {

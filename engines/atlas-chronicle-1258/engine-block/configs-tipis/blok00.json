@@ -1,0 +1,17 @@
+{
+ "nomor": 0,
+ "judul": "Prolog",
+ "pengecualian": {
+  "_status": "Prolog (blok 0, kode P) ep2 2026-12-24: config configs/blok00.json = gabungan config tipis ini (gaya-terkunci + episode + pengecualian blok00), dibaca preflight; data beat 13 baris/20 beat di data-shot/prolog.json (repo episode, kata VO tidak di repo), data-shot engine (cam/level per shot) belum ada; snapshot_year null dan judul tahun 1251-1264 BELUM divonis Skipper (jangan putuskan di sini); world polos peta/world-1258-polos.png; aset beat kandidat/belum-ada/kosong belum terkunci; belum dirender.",
+  "block": {
+   "expected_shots": 13
+  },
+  "inputs": {
+   "data_shot": "data-shot/prolog.json",
+   "world_map": "peta/world-1258-polos.png"
+  },
+  "_hapus": [
+   "style.lima_level_terkunci.zoom_km.world"
+  ]
+ }
+}

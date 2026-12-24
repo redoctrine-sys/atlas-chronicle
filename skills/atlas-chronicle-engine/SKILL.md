@@ -74,6 +74,37 @@ Keadaan gate sekarang (2026-12-21, sesudah lane A): gate ep2+ keras — ERROR/ex
 - **Gaya glyph landscape**: `style.landscape.glyphs = "sketch"` memakai glyph tinta buatan sendiri (`landscape_sketch.py`) HANYA untuk gunung (puncak + rantai) dan rumpun pohon (pinus berundak, daun lebat bergelombang), sesuai pilihan Skipper; bukit dan rumput stepa tetap glyph default. Keadaan kini: `glyphs="sketch"` adalah default saat landscape menyala (`landscape.py`), render final ep1 menyalakan landscape lewat `LANDSCAPE=1`; config ep2 scaffold menyalakannya di config.
 - **Alur uji**: setiap perbaikan diuji dengan contact sheet per pola (`ONLY_SHOTS=<shot> block_engine.py ... --no-video --sheet-frames`) dan file contact sheet dikirim ke Skipper sebelum render video. Preflight (`tools/preflight.py`) berjalan tanpa render.
 
+## Ep2+: keputusan 24 Des (penunjuk)
+
+Redaksi penuh di `skills/map-timeline/ATURAN-AKTIF.md` seksi "Gelombang
+1 ep2". Butir contact sheet per pola/per 6 dtk di atas adalah alur uji
+perbaikan engine; vonis blok ep2+ memakai sheet per beat [G24-SHEET]
+(aturan uji, belum vonis resmi).
+
+- **Sebelum sheet/blok ditunjukkan atau dipakai, wajib tiap kali**
+  [G24-GATE] (dari root repo):
+  `python3 tools/cek_aturan_aktif.py`;
+  `python3 tools/cek_aset_basi.py acuan --verifikasi-manifest`;
+  `python3 tools/cek_aset_basi.py cek <aset...>`; preflight dengan
+  `--assets`.
+- Frame sheet digambar engine produksi, bukan skrip tata letak
+  terpisah. Aset dirujuk ID + hash, empat status [G24-ASET].
+- Peran peta [G24-PETA], inset anchor [G24-INSET], X1–X3 [G24-X]
+  (WARN, jangan dijadikan ERROR), hard cut [G24-HARDCUT] kecuali Rel
+  Fullscreen dan zoom 0,8 dtk, V1 hanya still [G24-V].
+- **Zoom 0,8 dtk belum tergambar** di jalur render ep2 [G24-ZOOM].
+- **Aturan uji prolog `[UP-…]`** (redaksi ATURAN-AKTIF; status:
+  ATURAN UJI PROLOG, belum kunci final sampai klip bersuara divonis mata/telinga Skipper). Tersedia untuk **frame diam**: `frame_beat.py`,
+  `sheet_beat.py`, `mapstyle/beat.py`, `mapstyle/lembar_klaim.py`,
+  `atlas-chronicle-1258/peta/{base_zoom_1258,kamera_world,api_world}.py`.
+  Gate WARN: `beat_still_tanpa_zoom_lokasi`, `beat_inset`,
+  `beat_inset_kecil`, `beat_api_label`, `beat_peta_sama`,
+  `beat_kamera_ganda`, `beat_kamera_lompat`, `beat_base_zoom`,
+  `beat_data_sheet_kecil`. Belum ada: gerak kamera beat di
+  `block_engine.py` dan `prolog.engine.json`; jangan anggap prolog
+  sudah bisa dirender. Cache peta/furniture dan segmen
+  inkremental belum dibangun.
+
 ## Belum tercakup (jangan diklaim selesai)
 - Tahap video/audio sudah tervalidasi di ep1: episode penuh terakit final 1280×720 (59:52, −16,1 LUFS, QA PASS 2026-12-21; Blok 3+16 dirender ulang atas cacat fakta lalu dirakit ulang). Yang belum = vonis mata/telinga Skipper + publikasi, bukan validasi encode/audio.
 - Resolusi final ep2+ = 1920×1080 (Skipper 2026-12-21 "720p kurang tajam" / "Oke boleh kunci"); tes/QC 960×540; ep1 1280×720 apa adanya. Rumah aturan assembly-and-delivery; antrean engine: skala layout 1080, contact sheet 1080, ukur waktu blok tes.
@@ -237,17 +268,16 @@ Region map dikunci; tactical apply semua paket region; world/region/tactical/war
 ## Regrading warna map acuan war/micro (Skipper 2026-12-22 23:19)
 
 Skipper membalas contact sheet lima level terkunci: "Regrading warna mapnya. Acuannya adalah war map dan micro map". War 350 + micro adalah ACUAN warna (saat itu micro 10 km; zoom micro kini 20 km 2026-12-23 10:33, acuan warna tidak berubah) dan tidak digrade ulang. World/region/tactical digrade ke keluarga tan-sepia hangat war/micro: kanal B turun kuat, G turun sedang, saturasi + kontras naik lembut (parameter terkunci gain R 0,985 G 0,94 B 0,855, biru-dominan B 0,93, sat boost 0,18, kontras 1,06 pivot 0,65). Hue pembeda wash politik dipertahankan di dalam keluarga sepia (teal Abbasid tetap hijau-dominan, pink Zengid tetap merah-dominan, olive world tetap terbedakan); sungai/teal biru-dominan dilindungi sebagian; tinta label + titik merah kota tetap terbaca; plakat subtitle/legend/border+tab inset dilindungi tidak ikut digrade kasar; luar plat putih tetap. Isi inset parent ikut digrade (inset world di region, region di tactical, tactical di war; inset war di micro sudah acuan). Hanya dimensi WARNA MAP yang berubah — zoom, inset parent, legend, subtitle, shield polos terverifikasi, river curve, kota penting tanpa ring, sea presisi, border sobekan plat buku semua tetap terkunci seperti sebelumnya. Renderer `mapstyle/regrading_war_micro.py` (`grade_map_image`/`grade_frame`), config `style.regrading_war_micro_terkunci` model `regrading-acuan-war-micro-tan-sepia` acuan [war, micro] level_digrade [world, region, tactical] di 24 blok + episode yaml, gate `regrading_war_micro` ERROR ep2+ menolak deklarasi tanpa regrading/model lama. Acuan contact-sheet-lima-level-regrading-20261222.png + contact-sheet-sebelum-sesudah-regrading-20261222.png. Integrasi render produksi block_engine masih layout ep1 — fungsi grade + gate tersedia, jangan klaim jalur render produksi sudah memakai grade ini. Label ZENGID di Mosul masih salah entitas 1257 (Lu'lu'), tercatat produksi, bukan beres oleh regrading ini.
-## Sea region = warna sungai war (Skipper 2026-12-22 23:24)
+## Sea/judul skala — DIGANTIKAN, penunjuk sumber aktif (P0-2, 2026-12-23)
 
-Skipper membalas contact sheet lima level regrading: "Bagian sea di region samakan warnanya dengan sungai di war map". Sea di region (Mediterania, Persian Gulf, strip Dead Sea) = (212,197,164) abu-tan pucat, median ribbon sungai Tigris frame war350 terkunci regrading (band x765-815 y120-380), menggantikan krem terang lama ~(240,220,178). Recolor diskalakan rasio luminansi piksel terhadap median sea supaya tekstur/kontur sea tetap; label sea biru (PERSIAN GULF), garis pantai/kontur gelap, wash pink pesisir, furniture/border/subtitle/legend/inset tidak berubah; inset world tidak diubah (perintah hanya sea region). Mask dari pemanggil: produksi land mask asli dataset, frame contoh polygon pantai kira-kira + kriteria terang sea (bukan mask produksi, jangan diklaim presisi pantai). Renderer `mapstyle/sea_region.py` (`recolor_sea_region`), config `style.sea_region_terkunci` model `sea-region-warna-sungai-war` warna [212,197,164] di 24 blok + episode yaml, gate `sea_region` ERROR ep2+ menolak model/warna sea menyimpang. Acuan region2000-sea-sungai-war-20261222.png + contact-sheet-sea-region-sungai-war-20261222.png (median sea inti (246,224,182)->(213,198,165), diff di luar polygon sea 0). Hanya dimensi warna sea region yang berubah; kunci lain tetap.
-
-## Judul skala 90% di bawah border + sea kebiruan region/tactical (Skipper 2026-12-22 23:26 + 23:29-23:30)
-
-Skipper: "Di tactical juga. Kunci." (23:26) lalu judul scale lebih kecil 10% dan letakkan judul mengikuti border agar tidak bertumbukan dengan border peta + "Sea kebiruan." (23:29-23:30). **Judul:** skala 0,90 menyeluruh dari judul divider sebelumnya — font AlegreyaSC-Bold 34->31 px, tinggi rect 102->92 px, padding 90->81 px, ornamen 48->43 px, pusat teks/garis diskala (63/86,4 px dari tepi rect) — dan digeser dari y8 (ornamen bertumbukan border floral atas di frame region2000-sea-sungai-war) ke **y62/1080p, di bawah tepi dalam border floral atas (~y56 terukur)**: ornamen y62-105, pusat teks y~126, garis bawah y~148, rect contoh Act 2 terukur x585-1335 y62-154, center tetap x960, tepi kanan maks x1528 sebelum inset x1560. Ornamen+teks+garis utuh di dalam area peta, tidak menyentuh border. Format tetap `Act {babak}. {arc}: {blok} ({tahun})`; prolog/epilog tanpa Act/arc: `Prologue: {blok} ({tahun})` / `Epilogue: {blok} ({tahun})`. Zona judul keep-out label: label kota/sungai di rect judul digeser ke bawah garis (contoh Maragheh region + Kirkuk tactical ke y172), bukan ditimpa judul. Renderer `mapstyle/frame_furniture.py` (`draw_judul_atas_region`/`draw_judul_atas_prolog_epilog`, konstanta `JUDUL_ATAS_REGION_SKALA/Y/TINGGI/FONT_PX/PADDING_X`), config `style.judul_atas_region_terkunci` model `act-arc-blok-tahun-divider-acanthus-atas-garis-bawah-center-skala90-bawah-border` skala 0.9 y_1080p 62 di 24 blok + episode yaml, gate `judul_atas_region` ERROR ep2+ menolak model skala lama y8 dan deklarasi teks menyimpang (Act maupun Prologue/Epilogue diterima persis format).
-**Sea kebiruan:** menggantikan sea region = warna sungai war (212,197,164) 23:24. Sea **region DAN tactical** = **(172,196,201) pale blue-grey** sekeluarga parchment (B>R jelas), label sea biru (PERSIAN GULF) tetap terbaca, tekstur/kontur sea dipertahankan lewat recolor skala luminansi; label sea, garis pantai/kontur gelap, wash pink pesisir, furniture/border/subtitle/legend tidak berubah. **Inset parent ikut kebiruan bila sea-nya tampak** (inset adalah peta parent asli: inset world di region, inset region di tactical; tab inset utuh). Frame contoh tactical Baghdad map utama daratan semua — sea tidak tampak di map utama, sea-nya hanya di inset region, dicatat jujur bukan diklaim ada sea tactical utama. World/war/micro frame tidak diubah perintah ini. Mask dari pemanggil: produksi land mask asli, frame contoh polygon pantai kira-kira + kriteria terang sea (inset: mask laut sumber world / polygon region diskala ke inset), bukan mask produksi. Renderer `mapstyle/sea_region.py` (`recolor_sea_kebiruan`, bobot mode region/inset), config `style.sea_region_terkunci` model `sea-kebiruan-pale-blue-grey-region-tactical` warna [172,196,201] level [region, tactical] di 24 blok + episode yaml, gate `sea_region` ERROR ep2+ menolak model sungai-war lama/krem lama dan deklarasi sea_region_style/sea_style/sea_tactical_style menyimpang. Acuan region2000-judul-skala90-sea-kebiruan-20261222.png + tactical1000-judul-skala90-sea-kebiruan-20261222.png + contact-sheet-judul-skala90-sea-kebiruan-20261222.png (median sea inti region (246,224,182)->(175,197,201), inset world (243,214,159)->(173,197,200), inset region di tactical (232,228,209)->(184,203,203); frame 1920x1080 sudut luar putih). Hanya dimensi skala/posisi judul + warna sea yang berubah; kunci lain tetap. Label ZENGID Mosul masih salah entitas 1257 (Lu'lu'), tetap catatan terbuka, tidak beres oleh perubahan ini.
-**Update sea lembut penuh + world parchment (Skipper 2026-12-22 23:40-23:43):** bercak keputihan tidak rata dekat subtitle/legend adalah patch clone persegi rantai frame contoh lama -- cacat, wajib bersih; produksi redraw dari data, patch persegi tidak boleh terbaca. Sea fill dilembutkan dikit (172,196,201)->**(188,206,209)** dan dibuat **penuh** di dalam mask (lubang krem/putih tekstur ikut terisi, hanya tinta gelap label sea + garis pantai/kontur dipertahankan, tekstur dikompresi rata), model `sea-kebiruan-lembut-penuh-region-tactical`, level **[world, region, tactical]** -- world parchment B olive sea-nya ikut kebiruan lembut penuh konsisten inset world di region. Median sea region (246,224,181)->(188,206,209), lubang krem dalam mask 113260->3693 dari 128799; world (245,216,160)->(188,206,209); inset world (188,206,209), inset tactical (192,208,209). Acuan region2000-sea-lembut-penuh-20261222.png + tactical1000-sea-lembut-penuh-20261222.png + world-parchment-sea-lembut-penuh-20261222.png + contact-sheet-sea-lembut-penuh-20261222.png. Gate `sea_region` menolak model/warna lama.
-
-**Update sea wash opacity (Skipper 2026-12-22 23:50-23:52):** "Iya lembut tapi opacitynya kurangin dikit dan dibuat wash fill bukan solid fill" + cek fill laut. Sea world+region+tactical kini **wash cat air, bukan solid**: pigmen (172,199,217), opacity rata-rata **0,75** (variasi frekuensi rendah deterministik +-0,10 + pooling pigmen dekat pantai), tekstur parchment tembus (std luminansi inti sea region 6,15 solid -> 11,57 wash), hasil median region **(189,205,209)** B>R, inset world (190,203,202), inset tactical (190,207,215), world (191,204,203). Cek fill: cakupan tetap penuh di dalam mask -- 93,8% piksel terang sea B>=R, sisa krem 4,46% adalah highlight tekstur/tepi pantai (Dead Sea polygon contoh memuat tepi darat 15,9%, produksi land mask asli), label PERSIAN GULF terbaca. Model `sea-kebiruan-lembut-wash-opacity-region-tactical`, gate `sea_region` menolak model solid penuh lama. Acuan region2000-sea-wash-opacity-20261222.png + tactical1000-sea-wash-opacity-20261222.png + world-parchment-sea-wash-opacity-20261222.png + contact-sheet-sea-wash-opacity-20261222.png.
+Salinan kunci sea lama di skill ini DIGANTIKAN dan dihapus: frasa
+"sea region = warna sungai war" dan acuan "inti sungai micro"
+(201,185,157) untuk laut world DIGANTIKAN — jangan dipakai.
+Aturan sea/judul aktif episode 2+ satu sumber di
+`skills/map-timeline/ATURAN-AKTIF.md` baris World, Region/tactical
+coloring, dan Judul atas (+ config episode + gate `sea_region`).
+Riwayat lengkapnya di `skills/map-timeline/SKILL.md` seksi sea/judul
+skala (ditandai DIGANTIKAN sebagian) dan `docs/KEPUTUSAN-DAN-PERTIMBANGAN.md`.
 
 ## Micro denah castle — bentuk TERKUNCI (Skipper 2026-12-22 23:33)
 
@@ -255,11 +285,14 @@ Skipper: "Micro denah castle", meneruskan 20:38 "20km. Tapi castle jangan berben
 
 **Koreksi cara sea wash — masking selection land mask base (Skipper 2026-12-22 23:52-23:56, konsul Sonnet):** cara fill paksa di atas frame contoh jadi (polygon pantai kira-kira + heuristik warna piksel terang + recolor) SALAH dan dilarang sebagai jalur produksi; fungsi recolor dihapus. Sea wash world+region+tactical adalah layer dasar code map: masking selection persis `~land` dari land mask asli base map (DEM + carve selat), digambar di `mapstyle/kit.py:render_base(sea_wash=...)` sebelum garis pantai, `paper_texture`, label, dan furniture; builder base world ep2+ memakai `mapstyle/sea_region.py:sea_wash_layer(land_mask)` dari raster land mask asli sebelum label. Pigmen (172,199,217), opacity laut terbuka rata-rata 0,75, variasi frekuensi rendah, pooling dari jarak ke pantai asli, alpha darat wajib 0. Model `sea-wash-masking-selection-land-mask-base`; gate `sea_region` menolak model fill paksa lama. Frame contoh sea-wash-opacity hanya acuan target visual, bukan metode produksi.
 
-### Empat perbaikan Opus (Skipper 2026-12-23 00:01, konsul Opus)
+### Empat perbaikan Opus — DIGANTIKAN sebagian, penunjuk (P0-2, 2026-12-23)
 
-Skipper: world laut tidak kebiruan tapi berwarna+grading seperti micro; cara fill sea region/tactical salah; warna berbeda dekat box subtitle/legend salah masking lagi; border judul atas ditinggikan karena seperti di-scale ke bawah. Konsul Opus (brief+jawaban `produksi-1258/loop-micro-war/brief-opus-empat-perbaikan-20261223.md` + `opus-empat-perbaikan-20261223.md`): (1) World sea grading micro — inti sungai micro terukur Kowalski (212,195,163), pigmen wash world (201,185,157) opacity 0,75, `sea_wash_cfg(level='world')`, level kebiruan hanya region+tactical, inset WORLD ikut parent world asli. (2) Sea region/tactical jalur Sonnet benar: masking selection ~land land-mask asli di `render_base` sebelum pantai/tekstur/label/furniture; fill paksa frame jadi/polygon kira-kira/heuristik warna dilarang. (3) Bercak dekat subtitle/legend = tambalan clone + `harmoniskan_patch` di frame final (selection warna mengenai plakat krem); produksi wajib render dari base/data, builder tidak boleh membuka PNG frame contoh, tidak ada patch/harmonisasi sesudah furniture; bukti diff dengan/tanpa furniture = 0 di luar rect furniture+12px. Frame contoh rantai lama yang bercaknya terbakar tidak diklaim bersih — dibersihkan hanya dengan render ulang dari data (integrasi render produksi masih terbuka). (4) Judul atas ditinggikan: ornamen 43->58px aspek aset 1200x137 dijaga (resize non-uniform lama penyebab gepeng), rect tinggi 92->108 y62-170, pusat teks dy79, garis dy102,4, font31/padding81/skala horizontal 0,90/y62 tetap, keep-out label y62-182. Config 24 blok + episode yaml, gate `sea_region` menolak world kebiruan lama, gate `judul_atas_region` menolak model/tinggi gepeng lama.
-
-
+Butir (1) laut world dari "inti sungai micro" (201,185,157) DIGANTIKAN
+sea world D tonality land micro; butir (2)–(4) yang
+masih berlaku (masking selection land mask asli, render dari
+base/data tanpa patch sesudah furniture, judul atas tidak gepeng)
+satu sumber di `skills/map-timeline/ATURAN-AKTIF.md` baris World,
+Region/tactical coloring, dan Judul atas. Jangan salin ulang ke sini.
 ## Perbaikan repo sesudah review skill editor (2026-12-23)
 
 Skipper: "Oke perbaiki repo punya kita" sesudah review atlas dengan skill

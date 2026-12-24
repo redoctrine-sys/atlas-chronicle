@@ -1,14 +1,15 @@
 {
- "_status": "SEMENTARA Tahap 0 Lane C 2026-12-23: Blok 4 saja, durasi estimasi beat map (314 kata, +-146 dtk incl. jeda napas JN4 3 dtk), BUKAN durasi VO nyata. Diganti Tahap 4 sesudah VO diproduksi. Kata VO terkunci v1.0 apa adanya.",
+ "_status": "Blok 4 saja, durasi VO NYATA manifest Helio 2026-12-23 (~/workspace/produksi-1258/assets-ep2-20261223/vo/vo-manifest.json): total 149,993 dtk incl. hening 3 dtk sesudah B4-17 sebelum ringkasan JN4 (urutan hening dulu, vonis Skipper 2026-12-23 11:48 WIB 'Ikuti saran opus' (usulan-aturan-cut-scene-opus-blok4-20261223.md)). Tiga jeda vonis (refused 0,6; napas B4-08 1,2; hold B4-13 0,9) tercatat sebagai jeda_vonis, BELUM masuk offset/total, diterapkan saat assembly. Kata VO terkunci v1.0 apa adanya.",
  "proyek": "The World When Baghdad Fell (1251-1264)",
  "format": "map-timeline-regional",
- "versi_rencana": "blok04-sementara-beatmap-20261223",
+ "versi_rencana": "blok04-vo-nyata-manifest-20261223",
  "sumber": {
   "data_shot_rencana": "data-shot/blok04.json",
   "beat_map": "data-shot/beat-map-blok04.json",
-  "naskah": "naskah terkunci v1.0 2026-12-21"
+  "naskah": "naskah terkunci v1.0 2026-12-21",
+  "vo_manifest": "~/workspace/produksi-1258/assets-ep2-20261223/vo/vo-manifest.json (17 unit Helio, 146,993 dtk bicara + hening 3 dtk)"
  },
- "total_durasi_dtk": 145.73,
+ "total_durasi_dtk": 149.993,
  "total_shot": 17,
  "blok": [
   {
@@ -17,7 +18,7 @@
    "babak": 2,
    "render_terpisah": true,
    "offset_global_dtk": 0.0,
-   "durasi_blok_dtk": 145.73,
+   "durasi_blok_dtk": 149.993,
    "jumlah_shot": 17,
    "shots": [
     {
@@ -32,12 +33,12 @@
      "offset_global_dtk": 0.0,
      "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
      "vo": {
-      "file": null,
-      "durasi_dtk": 8.64,
-      "status": "estimasi-beat-map-sementara",
-      "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+      "file": "B4-01.wav",
+      "durasi_dtk": 10.184,
+      "status": "vo-nyata-manifest-helio",
+      "sumber": "vo-manifest.json unit u001 (Helio avocado_v2:MAI_03, take 1); kata_ts null, ASR per kata belum jalan"
      },
-     "jeda_sesudah_dtk": 0,
+     "jeda_sesudah_dtk": 0.0,
      "visual_utama": "peta+panel still",
      "mode_rencana": "region",
      "still": {
@@ -58,16 +59,16 @@
      "blok": 4,
      "teks": "The caliph's armies were small. His authority was religious: Muslims far beyond Iraq looked to Baghdad as the seat of their faith.",
      "tahun_layar": "1257",
-     "offset_lokal_dtk": 8.64,
-     "offset_global_dtk": 8.64,
+     "offset_lokal_dtk": 10.184,
+     "offset_global_dtk": 10.184,
      "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
      "vo": {
-      "file": null,
-      "durasi_dtk": 10.0,
-      "status": "estimasi-beat-map-sementara",
-      "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+      "file": "B4-02.wav",
+      "durasi_dtk": 9.314,
+      "status": "vo-nyata-manifest-helio",
+      "sumber": "vo-manifest.json unit u002 (Helio avocado_v2:MAI_03, take 1); kata_ts null, ASR per kata belum jalan"
      },
-     "jeda_sesudah_dtk": 0,
+     "jeda_sesudah_dtk": 0.0,
      "visual_utama": "still/keymap",
      "mode_rencana": "region",
      "still": {
@@ -88,16 +89,16 @@
      "blok": 4,
      "teks": "Hulagu demanded what he had demanded in the mountains: submission to the khan, and troops for his campaign.",
      "tahun_layar": "1258",
-     "offset_lokal_dtk": 18.64,
-     "offset_global_dtk": 18.64,
+     "offset_lokal_dtk": 19.498,
+     "offset_global_dtk": 19.498,
      "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
      "vo": {
-      "file": null,
-      "durasi_dtk": 8.18,
-      "status": "estimasi-beat-map-sementara",
-      "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+      "file": "B4-03.wav",
+      "durasi_dtk": 7.705,
+      "status": "vo-nyata-manifest-helio",
+      "sumber": "vo-manifest.json unit u003 (Helio avocado_v2:MAI_03, take 1); kata_ts null, ASR per kata belum jalan"
      },
-     "jeda_sesudah_dtk": 0,
+     "jeda_sesudah_dtk": 0.0,
      "visual_utama": "peta",
      "mode_rencana": "tactical",
      "still": {
@@ -119,16 +120,16 @@
      "blok": 4,
      "teks": "Al-Musta'sim refused. The accounts argue about why; the refusal stands.",
      "tahun_layar": "1258",
-     "offset_lokal_dtk": 26.82,
-     "offset_global_dtk": 26.82,
+     "offset_lokal_dtk": 27.203,
+     "offset_global_dtk": 27.203,
      "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
      "vo": {
-      "file": null,
-      "durasi_dtk": 4.55,
-      "status": "estimasi-beat-map-sementara",
-      "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+      "file": "B4-04.wav",
+      "durasi_dtk": 5.966,
+      "status": "vo-nyata-manifest-helio",
+      "sumber": "vo-manifest.json unit u004 (Helio avocado_v2:MAI_03, take 1); kata_ts null, ASR per kata belum jalan"
      },
-     "jeda_sesudah_dtk": 0,
+     "jeda_sesudah_dtk": 0.0,
      "visual_utama": "still panel",
      "mode_rencana": "tactical",
      "still": {
@@ -139,6 +140,11 @@
      "subtitle": {
       "tampil": true,
       "tahun_layar": "1258"
+     },
+     "jeda_vonis": {
+      "durasi_dtk": 0.6,
+      "posisi": "sesudah kata 'refused.' di dalam shot (hold sesudah kata aksen)",
+      "status": "vonis Skipper 2026-12-23 11:48 WIB 'Ikuti saran opus' (usulan-aturan-cut-scene-opus-blok4-20261223.md); data jeda, belum masuk offset/total shot_plan 149,993, diterapkan saat assembly"
      }
     },
     {
@@ -149,16 +155,16 @@
      "blok": 4,
      "teks": "So in January 1258, Hulagu's army surrounded Baghdad, on both banks of the Tigris.",
      "tahun_layar": "1258",
-     "offset_lokal_dtk": 31.36,
-     "offset_global_dtk": 31.36,
+     "offset_lokal_dtk": 33.169,
+     "offset_global_dtk": 33.169,
      "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
      "vo": {
-      "file": null,
-      "durasi_dtk": 6.36,
-      "status": "estimasi-beat-map-sementara",
-      "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+      "file": "B4-05.wav",
+      "durasi_dtk": 7.705,
+      "status": "vo-nyata-manifest-helio",
+      "sumber": "vo-manifest.json unit u005 (Helio avocado_v2:MAI_03, take 1); kata_ts null, ASR per kata belum jalan"
      },
-     "jeda_sesudah_dtk": 0,
+     "jeda_sesudah_dtk": 0.0,
      "visual_utama": "peta",
      "mode_rencana": "war",
      "still": {
@@ -180,16 +186,16 @@
      "blok": 4,
      "teks": "This was not a Mongol army alone. Georgian and Armenian contingents marched with Hulagu — Christian vassals helping besiege the caliph's city.",
      "tahun_layar": "1258",
-     "offset_lokal_dtk": 37.73,
-     "offset_global_dtk": 37.73,
+     "offset_lokal_dtk": 40.874,
+     "offset_global_dtk": 40.874,
      "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
      "vo": {
-      "file": null,
-      "durasi_dtk": 9.55,
-      "status": "estimasi-beat-map-sementara",
-      "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+      "file": "B4-06.wav",
+      "durasi_dtk": 10.184,
+      "status": "vo-nyata-manifest-helio",
+      "sumber": "vo-manifest.json unit u006 (Helio avocado_v2:MAI_03, take 1); kata_ts null, ASR per kata belum jalan"
      },
-     "jeda_sesudah_dtk": 0,
+     "jeda_sesudah_dtk": 0.0,
      "visual_utama": "peta",
      "mode_rencana": "war",
      "still": {
@@ -212,16 +218,16 @@
      "blok": 4,
      "teks": "Their kings had submitted years earlier, and submission had a price: soldiers, whenever the khan's family demanded them.",
      "tahun_layar": "1258",
-     "offset_lokal_dtk": 47.27,
-     "offset_global_dtk": 47.27,
+     "offset_lokal_dtk": 51.058,
+     "offset_global_dtk": 51.058,
      "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
      "vo": {
-      "file": null,
-      "durasi_dtk": 8.18,
-      "status": "estimasi-beat-map-sementara",
-      "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+      "file": "B4-07.wav",
+      "durasi_dtk": 8.401,
+      "status": "vo-nyata-manifest-helio",
+      "sumber": "vo-manifest.json unit u007 (Helio avocado_v2:MAI_03, take 1); kata_ts null, ASR per kata belum jalan"
      },
-     "jeda_sesudah_dtk": 0,
+     "jeda_sesudah_dtk": 0.0,
      "visual_utama": "peta",
      "mode_rencana": "tactical",
      "still": {
@@ -233,7 +239,12 @@
       "tampil": true,
       "tahun_layar": "1258"
      },
-     "aksi_peta": "Cut bersih war->tactical; garis asal Georgia/Armenia -> Baghdad; tahun chip mundur dinyatakan (submitted years earlier)"
+     "aksi_peta": "Cut bersih war->tactical; garis asal Georgia/Armenia -> Baghdad; tahun chip mundur dinyatakan (submitted years earlier)",
+     "caption_kilas_balik": {
+      "teks": "earlier",
+      "kata_penanda": "years earlier",
+      "catatan": "Caption kilas balik wajib (R20 Opus, vonis Skipper 2026-12-23 11:48 WIB 'Ikuti saran opus' (usulan-aturan-cut-scene-opus-blok4-20261223.md)): warna sepia redup, beda dari chip merah peristiwa; TANPA tahun (tahun kilas balik belum terverifikasi); hilang saat cerita kembali ke kini"
+     }
     },
     {
      "urutan_blok": 8,
@@ -243,16 +254,16 @@
      "blok": 4,
      "teks": "Inside the walls were merchants, scholars, craftsmen, boatmen, and families who had never chosen this quarrel and could not leave it.",
      "tahun_layar": "1258",
-     "offset_lokal_dtk": 55.45,
-     "offset_global_dtk": 55.45,
+     "offset_lokal_dtk": 59.459,
+     "offset_global_dtk": 59.459,
      "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
      "vo": {
-      "file": null,
-      "durasi_dtk": 9.55,
-      "status": "estimasi-beat-map-sementara",
-      "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+      "file": "B4-08.wav",
+      "durasi_dtk": 9.836,
+      "status": "vo-nyata-manifest-helio",
+      "sumber": "vo-manifest.json unit u008 (Helio avocado_v2:MAI_03, take 1); kata_ts null, ASR per kata belum jalan"
      },
-     "jeda_sesudah_dtk": 0,
+     "jeda_sesudah_dtk": 0.0,
      "visual_utama": "still 80-95%",
      "mode_rencana": "still",
      "still": {
@@ -263,6 +274,11 @@
      "subtitle": {
       "tampil": true,
       "tahun_layar": "1258"
+     },
+     "jeda_vonis": {
+      "durasi_dtk": 1.2,
+      "posisi": "sesudah shot B4-08 (napas)",
+      "status": "vonis Skipper 2026-12-23 11:48 WIB 'Ikuti saran opus' (usulan-aturan-cut-scene-opus-blok4-20261223.md); data jeda, belum masuk offset/total shot_plan 149,993, diterapkan saat assembly"
      }
     },
     {
@@ -273,16 +289,16 @@
      "blok": 4,
      "teks": "Before the siege, Mongol troops broke the canal dikes and flooded the caliph's field army in its camp. The siege itself then lasted less than two weeks.",
      "tahun_layar": "1258",
-     "offset_lokal_dtk": 65.0,
-     "offset_global_dtk": 65.0,
+     "offset_lokal_dtk": 69.295,
+     "offset_global_dtk": 69.295,
      "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
      "vo": {
-      "file": null,
-      "durasi_dtk": 12.27,
-      "status": "estimasi-beat-map-sementara",
-      "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+      "file": "B4-09.wav",
+      "durasi_dtk": 10.532,
+      "status": "vo-nyata-manifest-helio",
+      "sumber": "vo-manifest.json unit u009 (Helio avocado_v2:MAI_03, take 1); kata_ts null, ASR per kata belum jalan"
      },
-     "jeda_sesudah_dtk": 0,
+     "jeda_sesudah_dtk": 0.0,
      "visual_utama": "peta",
      "mode_rencana": "micro",
      "still": {
@@ -294,7 +310,48 @@
       "tampil": true,
       "tahun_layar": "1258"
      },
-     "aksi_peta": "Cut bersih war->micro 20 sungai Cannae khusus micro; blok grid bergerak kaku sepanjang panah; morph grid->organik hanya saat kontak banjir/kamp; air satu pop; schematic/[BELUM VERIFIED]"
+     "aksi_peta": "Cut bersih war->micro 20 sungai Cannae khusus micro; blok grid bergerak kaku sepanjang panah; morph grid->organik hanya saat kontak banjir/kamp; air satu pop; schematic/[BELUM VERIFIED]",
+     "caption_kilas_balik": {
+      "teks": "before the siege",
+      "kata_penanda": "Before the siege",
+      "catatan": "Caption kilas balik wajib (R20 Opus, vonis Skipper 2026-12-23 11:48 WIB 'Ikuti saran opus' (usulan-aturan-cut-scene-opus-blok4-20261223.md)): warna sepia redup, beda dari chip merah peristiwa; teks VO tanpa tahun; hilang di segmen war penutup saat cerita kembali ke kini"
+     },
+     "rencana_pecah_shot": {
+      "status": "rencana shot terstruktur, BELUM dipecah jadi shot terpisah: struktur data 1 shot = 1 baris VO (manifest 1 unit B4-09, shot_plan total_shot 17) tidak mendukung pecah tanpa mengubah kode/offset; pecah dilakukan saat assembly/engine mendukung sub-shot. vonis Skipper 2026-12-23 11:48 WIB 'Ikuti saran opus' (usulan-aturan-cut-scene-opus-blok4-20261223.md)",
+      "segmen": [
+       {
+        "urutan": 1,
+        "level": "war",
+        "rentang_perkiraan_dtk": [
+         0.0,
+         1.2
+        ],
+        "kata_penanda": "Before the siege",
+        "aksi": "Sisi war wajib ada sebelum micro: caption kilas balik 'before the siege' + kotak extent kamp muncul ±0,6 sebagai aba-aba jangkar micro"
+       },
+       {
+        "urutan": 2,
+        "level": "micro",
+        "rentang_perkiraan_dtk": [
+         1.2,
+         6.6
+        ],
+        "kata_penanda": "Mongol troops",
+        "aksi": "Cut bersih war->micro di 'Mongol troops' ±1,2; pasukan bergerak ke tanggul berhenti di 'dikes' ±3,0; air satu pop di 'flooded' ±3,9; kontak kamp di 'camp' ±5,8; hold 0,8; jangkar micro = kamp [BELUM VERIFIED] schematic"
+       },
+       {
+        "urutan": 3,
+        "level": "war",
+        "rentang_perkiraan_dtk": [
+         6.6,
+         10.532
+        ],
+        "kata_penanda": "The siege itself",
+        "aksi": "Cut bersih micro->war di 'The siege itself' ±6,6; caption kilas balik hilang; chip '< 2 weeks' (tanggal hanya bila terverifikasi); cincin merapat satu langkah"
+       }
+      ],
+      "catatan_detik": "rentang segmen PERKIRAAN proporsional (kata_ts null, ASR belum jalan); durasi shot total terukur manifest 10,532 dtk"
+     }
     },
     {
      "urutan_blok": 10,
@@ -304,16 +361,16 @@
      "blok": 4,
      "teks": "On 10 February 1258, Baghdad surrendered. The caliph came out and gave up his city.",
      "tahun_layar": "1258",
-     "offset_lokal_dtk": 77.27,
-     "offset_global_dtk": 77.27,
+     "offset_lokal_dtk": 79.827,
+     "offset_global_dtk": 79.827,
      "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
      "vo": {
-      "file": null,
-      "durasi_dtk": 6.82,
-      "status": "estimasi-beat-map-sementara",
-      "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+      "file": "B4-10.wav",
+      "durasi_dtk": 7.619,
+      "status": "vo-nyata-manifest-helio",
+      "sumber": "vo-manifest.json unit u010 (Helio avocado_v2:MAI_03, take 1); kata_ts null, ASR per kata belum jalan"
      },
-     "jeda_sesudah_dtk": 0,
+     "jeda_sesudah_dtk": 0.0,
      "visual_utama": "peta",
      "mode_rencana": "micro->war",
      "still": {
@@ -336,16 +393,16 @@
      "blok": 4,
      "teks": "Surrender did not save Baghdad either. The city was handed over to looting for about a week.",
      "tahun_layar": "1258",
-     "offset_lokal_dtk": 84.09,
-     "offset_global_dtk": 84.09,
+     "offset_lokal_dtk": 87.446,
+     "offset_global_dtk": 87.446,
      "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
      "vo": {
-      "file": null,
-      "durasi_dtk": 7.73,
-      "status": "estimasi-beat-map-sementara",
-      "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+      "file": "B4-11.wav",
+      "durasi_dtk": 6.532,
+      "status": "vo-nyata-manifest-helio",
+      "sumber": "vo-manifest.json unit u011 (Helio avocado_v2:MAI_03, take 1); kata_ts null, ASR per kata belum jalan"
      },
-     "jeda_sesudah_dtk": 0,
+     "jeda_sesudah_dtk": 0.0,
      "visual_utama": "still panel di atas war",
      "mode_rencana": "war",
      "still": {
@@ -358,7 +415,7 @@
       "tahun_layar": "1258"
      },
      "aksi_cerita": "kota-jatuh",
-     "alasan_peta_diam": "War diam disengaja >6 dtk bila perlu: akibat ditanggung still, peta tidak berpura-pura bergerak"
+     "alasan_peta_diam": "Tidak diam: blok Mongol masuk gerbang di 'did not save' (akibat sesudah kontak) lalu panel jarah masuk di 'handed over' dan dibawa melewati cut ke B4-12; alasan lama 'war diam >6 dtk bila perlu' dicabut (vonis Skipper 2026-12-23 11:48 WIB 'Ikuti saran opus' (usulan-aturan-cut-scene-opus-blok4-20261223.md))"
     },
     {
      "urutan_blok": 12,
@@ -368,16 +425,16 @@
      "blok": 4,
      "teks": "How many died? Hulagu himself later claimed 200,000. A near-contemporary chronicle says it was said to be over 800,000.",
      "tahun_layar": "1258",
-     "offset_lokal_dtk": 91.82,
-     "offset_global_dtk": 91.82,
+     "offset_lokal_dtk": 93.978,
+     "offset_global_dtk": 93.978,
      "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
      "vo": {
-      "file": null,
-      "durasi_dtk": 8.64,
-      "status": "estimasi-beat-map-sementara",
-      "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+      "file": "B4-12.wav",
+      "durasi_dtk": 9.662,
+      "status": "vo-nyata-manifest-helio",
+      "sumber": "vo-manifest.json unit u012 (Helio avocado_v2:MAI_03, take 1); kata_ts null, ASR per kata belum jalan"
      },
-     "jeda_sesudah_dtk": 0,
+     "jeda_sesudah_dtk": 0.0,
      "visual_utama": "still/keymap angka",
      "mode_rencana": "region",
      "still": {
@@ -398,16 +455,16 @@
      "blok": 4,
      "teks": "Both numbers come from interested or distant pens, and neither can be checked. What is certain is that the killing was vast, and the city was emptied.",
      "tahun_layar": "1258",
-     "offset_lokal_dtk": 100.45,
-     "offset_global_dtk": 100.45,
+     "offset_lokal_dtk": 103.64,
+     "offset_global_dtk": 103.64,
      "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
      "vo": {
-      "file": null,
-      "durasi_dtk": 12.27,
-      "status": "estimasi-beat-map-sementara",
-      "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+      "file": "B4-13.wav",
+      "durasi_dtk": 10.488,
+      "status": "vo-nyata-manifest-helio",
+      "sumber": "vo-manifest.json unit u013 (Helio avocado_v2:MAI_03, take 1); kata_ts null, ASR per kata belum jalan"
      },
-     "jeda_sesudah_dtk": 0,
+     "jeda_sesudah_dtk": 0.0,
      "visual_utama": "peta",
      "mode_rencana": "region",
      "still": {
@@ -420,7 +477,12 @@
       "tahun_layar": "1258"
      },
      "aksi_peta": "Wash Baghdad memudar, label tetap; kamera diam beralasan",
-     "alasan_peta_diam": "Kamera diam disengaja: wash memudar adalah action-nya (kota kosong)"
+     "alasan_peta_diam": "Kamera diam disengaja: wash memudar adalah action-nya (kota kosong)",
+     "jeda_vonis": {
+      "durasi_dtk": 0.9,
+      "posisi": "sesudah shot B4-13 (hold sesudah 'emptied')",
+      "status": "vonis Skipper 2026-12-23 11:48 WIB 'Ikuti saran opus' (usulan-aturan-cut-scene-opus-blok4-20261223.md); data jeda, belum masuk offset/total shot_plan 149,993, diterapkan saat assembly"
+     }
     },
     {
      "urutan_blok": 14,
@@ -430,16 +492,16 @@
      "blok": 4,
      "teks": "On 20 February, the caliph al-Musta'sim was executed. How he died, the accounts do not agree.",
      "tahun_layar": "1258",
-     "offset_lokal_dtk": 112.73,
-     "offset_global_dtk": 112.73,
+     "offset_lokal_dtk": 114.128,
+     "offset_global_dtk": 114.128,
      "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
      "vo": {
-      "file": null,
-      "durasi_dtk": 7.27,
-      "status": "estimasi-beat-map-sementara",
-      "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+      "file": "B4-14.wav",
+      "durasi_dtk": 8.14,
+      "status": "vo-nyata-manifest-helio",
+      "sumber": "vo-manifest.json unit u014 (Helio avocado_v2:MAI_03, take 1); kata_ts null, ASR per kata belum jalan"
      },
-     "jeda_sesudah_dtk": 0,
+     "jeda_sesudah_dtk": 0.0,
      "visual_utama": "still panel",
      "mode_rencana": "still",
      "still": {
@@ -461,16 +523,16 @@
      "blok": 4,
      "teks": "Later stories filled in the details. A caliph was dead, and no successor stood in Baghdad.",
      "tahun_layar": "1258",
-     "offset_lokal_dtk": 120.0,
-     "offset_global_dtk": 120.0,
+     "offset_lokal_dtk": 122.268,
+     "offset_global_dtk": 122.268,
      "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
      "vo": {
-      "file": null,
-      "durasi_dtk": 7.27,
-      "status": "estimasi-beat-map-sementara",
-      "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+      "file": "B4-15.wav",
+      "durasi_dtk": 6.705,
+      "status": "vo-nyata-manifest-helio",
+      "sumber": "vo-manifest.json unit u015 (Helio avocado_v2:MAI_03, take 1); kata_ts null, ASR per kata belum jalan"
      },
-     "jeda_sesudah_dtk": 0,
+     "jeda_sesudah_dtk": 0.0,
      "visual_utama": "peta",
      "mode_rencana": "region",
      "still": {
@@ -492,16 +554,16 @@
      "blok": 4,
      "teks": "And in the emptied streets, the survivors began counting what was left: houses, children, tools, books — and neighbours who would never answer again.",
      "tahun_layar": "1258",
-     "offset_lokal_dtk": 127.27,
-     "offset_global_dtk": 127.27,
+     "offset_lokal_dtk": 128.973,
+     "offset_global_dtk": 128.973,
      "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
      "vo": {
-      "file": null,
-      "durasi_dtk": 10.45,
-      "status": "estimasi-beat-map-sementara",
-      "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+      "file": "B4-17.wav",
+      "durasi_dtk": 11.271,
+      "status": "vo-nyata-manifest-helio",
+      "sumber": "vo-manifest.json unit u016 (Helio avocado_v2:MAI_03, take 1); kata_ts null, ASR per kata belum jalan"
      },
-     "jeda_sesudah_dtk": 0,
+     "jeda_sesudah_dtk": 3.0,
      "visual_utama": "still 80-95%",
      "mode_rencana": "still",
      "still": {
@@ -522,16 +584,16 @@
      "blok": 4,
      "teks": "[JEDA NAPAS] In 1258, Baghdad surrendered, was looted, and its caliph was executed.",
      "tahun_layar": "1258",
-     "offset_lokal_dtk": 137.73,
-     "offset_global_dtk": 137.73,
+     "offset_lokal_dtk": 143.244,
+     "offset_global_dtk": 143.244,
      "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
      "vo": {
-      "file": null,
-      "durasi_dtk": 5.0,
-      "status": "estimasi-beat-map-sementara",
-      "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+      "file": "JN4.wav",
+      "durasi_dtk": 6.749,
+      "status": "vo-nyata-manifest-helio",
+      "sumber": "vo-manifest.json unit u017 (Helio avocado_v2:MAI_03, take 1); kata_ts null, ASR per kata belum jalan"
      },
-     "jeda_sesudah_dtk": 3,
+     "jeda_sesudah_dtk": 0.0,
      "visual_utama": "still/judul babak",
      "mode_rencana": "selingan",
      "still": {
@@ -547,7 +609,23 @@
      "judul_babak": "BABAK II — 1258–1259 · THE BILL ARRIVES (judul babak berjalan; vonis tampilan Skipper)",
      "quote": null,
      "alasan_tanpa_quote": "Quote batas JN4 belum terverifikasi; Sa'di JANGAN TAMPILKAN sampai terjemahan/edisi terverifikasi dibuka (naskah terkunci v1.0). Hanya quote Juwayni yang terverifikasi, dan itu di JN3, bukan batas ini.",
-     "teks_selingan": "In 1258, Baghdad surrendered, was looted, and its caliph was executed."
+     "teks_selingan": "In 1258, Baghdad surrendered, was looted, and its caliph was executed.",
+     "urutan_jeda_napas": "[DIGANTIKAN 2026-12-23 17:40 vonis Skipper: urutan hening dulu baru ringkasan dicabut untuk transisi Rel; JN4 diucapkan di atas gerak Rel, hening 3 dtk sesudah B4-17 (pukulan terberat) di jeda level rel; data ini belum dikonversi ulang — riwayat] hening 3 dtk dulu sesudah B4-17 (jeda_sesudah_dtk B4-17=3, offset JN4 143,244) baru ringkasan VO + kartu judul babak; vonis Skipper 2026-12-23 11:48 WIB 'Ikuti saran opus' (usulan-aturan-cut-scene-opus-blok4-20261223.md)",
+     "transisi_keluar": {
+      "jenis": "rel-fullscreen",
+      "dari": "blok4",
+      "ke": "blok5",
+      "engine": "engines/rel-fullscreen-engine/rel_fullscreen_engine.py",
+      "urutan_1507": "zoom out semua still+rel -> geser menyusuri rel + zoom in, jeda level rel (hening napas 3 dtk) -> zoom still Blok 5 fullscreen, rel di atasnya -> masuk peta Blok 5 (tanpa crossfade)",
+      "config": null,
+      "status": "BELUM BISA RENDER FINAL: config Rel Fullscreen ep2 (25 blok = heading naskah v1.0) belum ada — still asli tiap blok, small description final dari script, pembagian arc dan audio transisi belum ada; tidak dikarang. Hanya --pratinjau bertanda.",
+      "quote": null,
+      "alasan_tanpa_quote": "Batas Blok 4 -> 5 bukan salah satu dari 4 batas quote naskah v1.0 Lampiran F (sesudah Blok 3, 5, 13, 18).",
+      "tertunda_vonis_skipper": [
+       "Selingan JN4 (hening 3 dtk sesudah B4-17 lalu kartu judul babak + ringkasan VO, vonis 11:48) di akhir Blok 4 vs judul babak + hening napas 3 dtk di jeda level rel (urutan 15:07): selingan tetap di blok atau pindah ke jeda rel, dan letak ringkasan VO JN4 terhadap hening.",
+       "Quote layar di tiap transisi rel vs hanya di 4 batas naskah."
+      ]
+     }
     }
    ]
   }
@@ -565,12 +643,12 @@
    "offset_global_dtk": 0.0,
    "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
    "vo": {
-    "file": null,
-    "durasi_dtk": 8.64,
-    "status": "estimasi-beat-map-sementara",
-    "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+    "file": "B4-01.wav",
+    "durasi_dtk": 10.184,
+    "status": "vo-nyata-manifest-helio",
+    "sumber": "vo-manifest.json unit u001 (Helio avocado_v2:MAI_03, take 1); kata_ts null, ASR per kata belum jalan"
    },
-   "jeda_sesudah_dtk": 0,
+   "jeda_sesudah_dtk": 0.0,
    "visual_utama": "peta+panel still",
    "mode_rencana": "region",
    "still": {
@@ -591,16 +669,16 @@
    "blok": 4,
    "teks": "The caliph's armies were small. His authority was religious: Muslims far beyond Iraq looked to Baghdad as the seat of their faith.",
    "tahun_layar": "1257",
-   "offset_lokal_dtk": 8.64,
-   "offset_global_dtk": 8.64,
+   "offset_lokal_dtk": 10.184,
+   "offset_global_dtk": 10.184,
    "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
    "vo": {
-    "file": null,
-    "durasi_dtk": 10.0,
-    "status": "estimasi-beat-map-sementara",
-    "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+    "file": "B4-02.wav",
+    "durasi_dtk": 9.314,
+    "status": "vo-nyata-manifest-helio",
+    "sumber": "vo-manifest.json unit u002 (Helio avocado_v2:MAI_03, take 1); kata_ts null, ASR per kata belum jalan"
    },
-   "jeda_sesudah_dtk": 0,
+   "jeda_sesudah_dtk": 0.0,
    "visual_utama": "still/keymap",
    "mode_rencana": "region",
    "still": {
@@ -621,16 +699,16 @@
    "blok": 4,
    "teks": "Hulagu demanded what he had demanded in the mountains: submission to the khan, and troops for his campaign.",
    "tahun_layar": "1258",
-   "offset_lokal_dtk": 18.64,
-   "offset_global_dtk": 18.64,
+   "offset_lokal_dtk": 19.498,
+   "offset_global_dtk": 19.498,
    "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
    "vo": {
-    "file": null,
-    "durasi_dtk": 8.18,
-    "status": "estimasi-beat-map-sementara",
-    "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+    "file": "B4-03.wav",
+    "durasi_dtk": 7.705,
+    "status": "vo-nyata-manifest-helio",
+    "sumber": "vo-manifest.json unit u003 (Helio avocado_v2:MAI_03, take 1); kata_ts null, ASR per kata belum jalan"
    },
-   "jeda_sesudah_dtk": 0,
+   "jeda_sesudah_dtk": 0.0,
    "visual_utama": "peta",
    "mode_rencana": "tactical",
    "still": {
@@ -652,16 +730,16 @@
    "blok": 4,
    "teks": "Al-Musta'sim refused. The accounts argue about why; the refusal stands.",
    "tahun_layar": "1258",
-   "offset_lokal_dtk": 26.82,
-   "offset_global_dtk": 26.82,
+   "offset_lokal_dtk": 27.203,
+   "offset_global_dtk": 27.203,
    "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
    "vo": {
-    "file": null,
-    "durasi_dtk": 4.55,
-    "status": "estimasi-beat-map-sementara",
-    "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+    "file": "B4-04.wav",
+    "durasi_dtk": 5.966,
+    "status": "vo-nyata-manifest-helio",
+    "sumber": "vo-manifest.json unit u004 (Helio avocado_v2:MAI_03, take 1); kata_ts null, ASR per kata belum jalan"
    },
-   "jeda_sesudah_dtk": 0,
+   "jeda_sesudah_dtk": 0.0,
    "visual_utama": "still panel",
    "mode_rencana": "tactical",
    "still": {
@@ -672,6 +750,11 @@
    "subtitle": {
     "tampil": true,
     "tahun_layar": "1258"
+   },
+   "jeda_vonis": {
+    "durasi_dtk": 0.6,
+    "posisi": "sesudah kata 'refused.' di dalam shot (hold sesudah kata aksen)",
+    "status": "vonis Skipper 2026-12-23 11:48 WIB 'Ikuti saran opus' (usulan-aturan-cut-scene-opus-blok4-20261223.md); data jeda, belum masuk offset/total shot_plan 149,993, diterapkan saat assembly"
    }
   },
   {
@@ -682,16 +765,16 @@
    "blok": 4,
    "teks": "So in January 1258, Hulagu's army surrounded Baghdad, on both banks of the Tigris.",
    "tahun_layar": "1258",
-   "offset_lokal_dtk": 31.36,
-   "offset_global_dtk": 31.36,
+   "offset_lokal_dtk": 33.169,
+   "offset_global_dtk": 33.169,
    "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
    "vo": {
-    "file": null,
-    "durasi_dtk": 6.36,
-    "status": "estimasi-beat-map-sementara",
-    "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+    "file": "B4-05.wav",
+    "durasi_dtk": 7.705,
+    "status": "vo-nyata-manifest-helio",
+    "sumber": "vo-manifest.json unit u005 (Helio avocado_v2:MAI_03, take 1); kata_ts null, ASR per kata belum jalan"
    },
-   "jeda_sesudah_dtk": 0,
+   "jeda_sesudah_dtk": 0.0,
    "visual_utama": "peta",
    "mode_rencana": "war",
    "still": {
@@ -713,16 +796,16 @@
    "blok": 4,
    "teks": "This was not a Mongol army alone. Georgian and Armenian contingents marched with Hulagu — Christian vassals helping besiege the caliph's city.",
    "tahun_layar": "1258",
-   "offset_lokal_dtk": 37.73,
-   "offset_global_dtk": 37.73,
+   "offset_lokal_dtk": 40.874,
+   "offset_global_dtk": 40.874,
    "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
    "vo": {
-    "file": null,
-    "durasi_dtk": 9.55,
-    "status": "estimasi-beat-map-sementara",
-    "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+    "file": "B4-06.wav",
+    "durasi_dtk": 10.184,
+    "status": "vo-nyata-manifest-helio",
+    "sumber": "vo-manifest.json unit u006 (Helio avocado_v2:MAI_03, take 1); kata_ts null, ASR per kata belum jalan"
    },
-   "jeda_sesudah_dtk": 0,
+   "jeda_sesudah_dtk": 0.0,
    "visual_utama": "peta",
    "mode_rencana": "war",
    "still": {
@@ -745,16 +828,16 @@
    "blok": 4,
    "teks": "Their kings had submitted years earlier, and submission had a price: soldiers, whenever the khan's family demanded them.",
    "tahun_layar": "1258",
-   "offset_lokal_dtk": 47.27,
-   "offset_global_dtk": 47.27,
+   "offset_lokal_dtk": 51.058,
+   "offset_global_dtk": 51.058,
    "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
    "vo": {
-    "file": null,
-    "durasi_dtk": 8.18,
-    "status": "estimasi-beat-map-sementara",
-    "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+    "file": "B4-07.wav",
+    "durasi_dtk": 8.401,
+    "status": "vo-nyata-manifest-helio",
+    "sumber": "vo-manifest.json unit u007 (Helio avocado_v2:MAI_03, take 1); kata_ts null, ASR per kata belum jalan"
    },
-   "jeda_sesudah_dtk": 0,
+   "jeda_sesudah_dtk": 0.0,
    "visual_utama": "peta",
    "mode_rencana": "tactical",
    "still": {
@@ -766,7 +849,12 @@
     "tampil": true,
     "tahun_layar": "1258"
    },
-   "aksi_peta": "Cut bersih war->tactical; garis asal Georgia/Armenia -> Baghdad; tahun chip mundur dinyatakan (submitted years earlier)"
+   "aksi_peta": "Cut bersih war->tactical; garis asal Georgia/Armenia -> Baghdad; tahun chip mundur dinyatakan (submitted years earlier)",
+   "caption_kilas_balik": {
+    "teks": "earlier",
+    "kata_penanda": "years earlier",
+    "catatan": "Caption kilas balik wajib (R20 Opus, vonis Skipper 2026-12-23 11:48 WIB 'Ikuti saran opus' (usulan-aturan-cut-scene-opus-blok4-20261223.md)): warna sepia redup, beda dari chip merah peristiwa; TANPA tahun (tahun kilas balik belum terverifikasi); hilang saat cerita kembali ke kini"
+   }
   },
   {
    "urutan_blok": 8,
@@ -776,16 +864,16 @@
    "blok": 4,
    "teks": "Inside the walls were merchants, scholars, craftsmen, boatmen, and families who had never chosen this quarrel and could not leave it.",
    "tahun_layar": "1258",
-   "offset_lokal_dtk": 55.45,
-   "offset_global_dtk": 55.45,
+   "offset_lokal_dtk": 59.459,
+   "offset_global_dtk": 59.459,
    "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
    "vo": {
-    "file": null,
-    "durasi_dtk": 9.55,
-    "status": "estimasi-beat-map-sementara",
-    "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+    "file": "B4-08.wav",
+    "durasi_dtk": 9.836,
+    "status": "vo-nyata-manifest-helio",
+    "sumber": "vo-manifest.json unit u008 (Helio avocado_v2:MAI_03, take 1); kata_ts null, ASR per kata belum jalan"
    },
-   "jeda_sesudah_dtk": 0,
+   "jeda_sesudah_dtk": 0.0,
    "visual_utama": "still 80-95%",
    "mode_rencana": "still",
    "still": {
@@ -796,6 +884,11 @@
    "subtitle": {
     "tampil": true,
     "tahun_layar": "1258"
+   },
+   "jeda_vonis": {
+    "durasi_dtk": 1.2,
+    "posisi": "sesudah shot B4-08 (napas)",
+    "status": "vonis Skipper 2026-12-23 11:48 WIB 'Ikuti saran opus' (usulan-aturan-cut-scene-opus-blok4-20261223.md); data jeda, belum masuk offset/total shot_plan 149,993, diterapkan saat assembly"
    }
   },
   {
@@ -806,16 +899,16 @@
    "blok": 4,
    "teks": "Before the siege, Mongol troops broke the canal dikes and flooded the caliph's field army in its camp. The siege itself then lasted less than two weeks.",
    "tahun_layar": "1258",
-   "offset_lokal_dtk": 65.0,
-   "offset_global_dtk": 65.0,
+   "offset_lokal_dtk": 69.295,
+   "offset_global_dtk": 69.295,
    "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
    "vo": {
-    "file": null,
-    "durasi_dtk": 12.27,
-    "status": "estimasi-beat-map-sementara",
-    "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+    "file": "B4-09.wav",
+    "durasi_dtk": 10.532,
+    "status": "vo-nyata-manifest-helio",
+    "sumber": "vo-manifest.json unit u009 (Helio avocado_v2:MAI_03, take 1); kata_ts null, ASR per kata belum jalan"
    },
-   "jeda_sesudah_dtk": 0,
+   "jeda_sesudah_dtk": 0.0,
    "visual_utama": "peta",
    "mode_rencana": "micro",
    "still": {
@@ -827,7 +920,48 @@
     "tampil": true,
     "tahun_layar": "1258"
    },
-   "aksi_peta": "Cut bersih war->micro 20 sungai Cannae khusus micro; blok grid bergerak kaku sepanjang panah; morph grid->organik hanya saat kontak banjir/kamp; air satu pop; schematic/[BELUM VERIFIED]"
+   "aksi_peta": "Cut bersih war->micro 20 sungai Cannae khusus micro; blok grid bergerak kaku sepanjang panah; morph grid->organik hanya saat kontak banjir/kamp; air satu pop; schematic/[BELUM VERIFIED]",
+   "caption_kilas_balik": {
+    "teks": "before the siege",
+    "kata_penanda": "Before the siege",
+    "catatan": "Caption kilas balik wajib (R20 Opus, vonis Skipper 2026-12-23 11:48 WIB 'Ikuti saran opus' (usulan-aturan-cut-scene-opus-blok4-20261223.md)): warna sepia redup, beda dari chip merah peristiwa; teks VO tanpa tahun; hilang di segmen war penutup saat cerita kembali ke kini"
+   },
+   "rencana_pecah_shot": {
+    "status": "rencana shot terstruktur, BELUM dipecah jadi shot terpisah: struktur data 1 shot = 1 baris VO (manifest 1 unit B4-09, shot_plan total_shot 17) tidak mendukung pecah tanpa mengubah kode/offset; pecah dilakukan saat assembly/engine mendukung sub-shot. vonis Skipper 2026-12-23 11:48 WIB 'Ikuti saran opus' (usulan-aturan-cut-scene-opus-blok4-20261223.md)",
+    "segmen": [
+     {
+      "urutan": 1,
+      "level": "war",
+      "rentang_perkiraan_dtk": [
+       0.0,
+       1.2
+      ],
+      "kata_penanda": "Before the siege",
+      "aksi": "Sisi war wajib ada sebelum micro: caption kilas balik 'before the siege' + kotak extent kamp muncul ±0,6 sebagai aba-aba jangkar micro"
+     },
+     {
+      "urutan": 2,
+      "level": "micro",
+      "rentang_perkiraan_dtk": [
+       1.2,
+       6.6
+      ],
+      "kata_penanda": "Mongol troops",
+      "aksi": "Cut bersih war->micro di 'Mongol troops' ±1,2; pasukan bergerak ke tanggul berhenti di 'dikes' ±3,0; air satu pop di 'flooded' ±3,9; kontak kamp di 'camp' ±5,8; hold 0,8; jangkar micro = kamp [BELUM VERIFIED] schematic"
+     },
+     {
+      "urutan": 3,
+      "level": "war",
+      "rentang_perkiraan_dtk": [
+       6.6,
+       10.532
+      ],
+      "kata_penanda": "The siege itself",
+      "aksi": "Cut bersih micro->war di 'The siege itself' ±6,6; caption kilas balik hilang; chip '< 2 weeks' (tanggal hanya bila terverifikasi); cincin merapat satu langkah"
+     }
+    ],
+    "catatan_detik": "rentang segmen PERKIRAAN proporsional (kata_ts null, ASR belum jalan); durasi shot total terukur manifest 10,532 dtk"
+   }
   },
   {
    "urutan_blok": 10,
@@ -837,16 +971,16 @@
    "blok": 4,
    "teks": "On 10 February 1258, Baghdad surrendered. The caliph came out and gave up his city.",
    "tahun_layar": "1258",
-   "offset_lokal_dtk": 77.27,
-   "offset_global_dtk": 77.27,
+   "offset_lokal_dtk": 79.827,
+   "offset_global_dtk": 79.827,
    "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
    "vo": {
-    "file": null,
-    "durasi_dtk": 6.82,
-    "status": "estimasi-beat-map-sementara",
-    "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+    "file": "B4-10.wav",
+    "durasi_dtk": 7.619,
+    "status": "vo-nyata-manifest-helio",
+    "sumber": "vo-manifest.json unit u010 (Helio avocado_v2:MAI_03, take 1); kata_ts null, ASR per kata belum jalan"
    },
-   "jeda_sesudah_dtk": 0,
+   "jeda_sesudah_dtk": 0.0,
    "visual_utama": "peta",
    "mode_rencana": "micro->war",
    "still": {
@@ -869,16 +1003,16 @@
    "blok": 4,
    "teks": "Surrender did not save Baghdad either. The city was handed over to looting for about a week.",
    "tahun_layar": "1258",
-   "offset_lokal_dtk": 84.09,
-   "offset_global_dtk": 84.09,
+   "offset_lokal_dtk": 87.446,
+   "offset_global_dtk": 87.446,
    "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
    "vo": {
-    "file": null,
-    "durasi_dtk": 7.73,
-    "status": "estimasi-beat-map-sementara",
-    "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+    "file": "B4-11.wav",
+    "durasi_dtk": 6.532,
+    "status": "vo-nyata-manifest-helio",
+    "sumber": "vo-manifest.json unit u011 (Helio avocado_v2:MAI_03, take 1); kata_ts null, ASR per kata belum jalan"
    },
-   "jeda_sesudah_dtk": 0,
+   "jeda_sesudah_dtk": 0.0,
    "visual_utama": "still panel di atas war",
    "mode_rencana": "war",
    "still": {
@@ -891,7 +1025,7 @@
     "tahun_layar": "1258"
    },
    "aksi_cerita": "kota-jatuh",
-   "alasan_peta_diam": "War diam disengaja >6 dtk bila perlu: akibat ditanggung still, peta tidak berpura-pura bergerak"
+   "alasan_peta_diam": "Tidak diam: blok Mongol masuk gerbang di 'did not save' (akibat sesudah kontak) lalu panel jarah masuk di 'handed over' dan dibawa melewati cut ke B4-12; alasan lama 'war diam >6 dtk bila perlu' dicabut (vonis Skipper 2026-12-23 11:48 WIB 'Ikuti saran opus' (usulan-aturan-cut-scene-opus-blok4-20261223.md))"
   },
   {
    "urutan_blok": 12,
@@ -901,16 +1035,16 @@
    "blok": 4,
    "teks": "How many died? Hulagu himself later claimed 200,000. A near-contemporary chronicle says it was said to be over 800,000.",
    "tahun_layar": "1258",
-   "offset_lokal_dtk": 91.82,
-   "offset_global_dtk": 91.82,
+   "offset_lokal_dtk": 93.978,
+   "offset_global_dtk": 93.978,
    "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
    "vo": {
-    "file": null,
-    "durasi_dtk": 8.64,
-    "status": "estimasi-beat-map-sementara",
-    "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+    "file": "B4-12.wav",
+    "durasi_dtk": 9.662,
+    "status": "vo-nyata-manifest-helio",
+    "sumber": "vo-manifest.json unit u012 (Helio avocado_v2:MAI_03, take 1); kata_ts null, ASR per kata belum jalan"
    },
-   "jeda_sesudah_dtk": 0,
+   "jeda_sesudah_dtk": 0.0,
    "visual_utama": "still/keymap angka",
    "mode_rencana": "region",
    "still": {
@@ -931,16 +1065,16 @@
    "blok": 4,
    "teks": "Both numbers come from interested or distant pens, and neither can be checked. What is certain is that the killing was vast, and the city was emptied.",
    "tahun_layar": "1258",
-   "offset_lokal_dtk": 100.45,
-   "offset_global_dtk": 100.45,
+   "offset_lokal_dtk": 103.64,
+   "offset_global_dtk": 103.64,
    "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
    "vo": {
-    "file": null,
-    "durasi_dtk": 12.27,
-    "status": "estimasi-beat-map-sementara",
-    "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+    "file": "B4-13.wav",
+    "durasi_dtk": 10.488,
+    "status": "vo-nyata-manifest-helio",
+    "sumber": "vo-manifest.json unit u013 (Helio avocado_v2:MAI_03, take 1); kata_ts null, ASR per kata belum jalan"
    },
-   "jeda_sesudah_dtk": 0,
+   "jeda_sesudah_dtk": 0.0,
    "visual_utama": "peta",
    "mode_rencana": "region",
    "still": {
@@ -953,7 +1087,12 @@
     "tahun_layar": "1258"
    },
    "aksi_peta": "Wash Baghdad memudar, label tetap; kamera diam beralasan",
-   "alasan_peta_diam": "Kamera diam disengaja: wash memudar adalah action-nya (kota kosong)"
+   "alasan_peta_diam": "Kamera diam disengaja: wash memudar adalah action-nya (kota kosong)",
+   "jeda_vonis": {
+    "durasi_dtk": 0.9,
+    "posisi": "sesudah shot B4-13 (hold sesudah 'emptied')",
+    "status": "vonis Skipper 2026-12-23 11:48 WIB 'Ikuti saran opus' (usulan-aturan-cut-scene-opus-blok4-20261223.md); data jeda, belum masuk offset/total shot_plan 149,993, diterapkan saat assembly"
+   }
   },
   {
    "urutan_blok": 14,
@@ -963,16 +1102,16 @@
    "blok": 4,
    "teks": "On 20 February, the caliph al-Musta'sim was executed. How he died, the accounts do not agree.",
    "tahun_layar": "1258",
-   "offset_lokal_dtk": 112.73,
-   "offset_global_dtk": 112.73,
+   "offset_lokal_dtk": 114.128,
+   "offset_global_dtk": 114.128,
    "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
    "vo": {
-    "file": null,
-    "durasi_dtk": 7.27,
-    "status": "estimasi-beat-map-sementara",
-    "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+    "file": "B4-14.wav",
+    "durasi_dtk": 8.14,
+    "status": "vo-nyata-manifest-helio",
+    "sumber": "vo-manifest.json unit u014 (Helio avocado_v2:MAI_03, take 1); kata_ts null, ASR per kata belum jalan"
    },
-   "jeda_sesudah_dtk": 0,
+   "jeda_sesudah_dtk": 0.0,
    "visual_utama": "still panel",
    "mode_rencana": "still",
    "still": {
@@ -994,16 +1133,16 @@
    "blok": 4,
    "teks": "Later stories filled in the details. A caliph was dead, and no successor stood in Baghdad.",
    "tahun_layar": "1258",
-   "offset_lokal_dtk": 120.0,
-   "offset_global_dtk": 120.0,
+   "offset_lokal_dtk": 122.268,
+   "offset_global_dtk": 122.268,
    "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
    "vo": {
-    "file": null,
-    "durasi_dtk": 7.27,
-    "status": "estimasi-beat-map-sementara",
-    "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+    "file": "B4-15.wav",
+    "durasi_dtk": 6.705,
+    "status": "vo-nyata-manifest-helio",
+    "sumber": "vo-manifest.json unit u015 (Helio avocado_v2:MAI_03, take 1); kata_ts null, ASR per kata belum jalan"
    },
-   "jeda_sesudah_dtk": 0,
+   "jeda_sesudah_dtk": 0.0,
    "visual_utama": "peta",
    "mode_rencana": "region",
    "still": {
@@ -1025,16 +1164,16 @@
    "blok": 4,
    "teks": "And in the emptied streets, the survivors began counting what was left: houses, children, tools, books — and neighbours who would never answer again.",
    "tahun_layar": "1258",
-   "offset_lokal_dtk": 127.27,
-   "offset_global_dtk": 127.27,
+   "offset_lokal_dtk": 128.973,
+   "offset_global_dtk": 128.973,
    "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
    "vo": {
-    "file": null,
-    "durasi_dtk": 10.45,
-    "status": "estimasi-beat-map-sementara",
-    "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+    "file": "B4-17.wav",
+    "durasi_dtk": 11.271,
+    "status": "vo-nyata-manifest-helio",
+    "sumber": "vo-manifest.json unit u016 (Helio avocado_v2:MAI_03, take 1); kata_ts null, ASR per kata belum jalan"
    },
-   "jeda_sesudah_dtk": 0,
+   "jeda_sesudah_dtk": 3.0,
    "visual_utama": "still 80-95%",
    "mode_rencana": "still",
    "still": {
@@ -1055,16 +1194,16 @@
    "blok": 4,
    "teks": "[JEDA NAPAS] In 1258, Baghdad surrendered, was looted, and its caliph was executed.",
    "tahun_layar": "1258",
-   "offset_lokal_dtk": 137.73,
-   "offset_global_dtk": 137.73,
+   "offset_lokal_dtk": 143.244,
+   "offset_global_dtk": 143.244,
    "offset_global_catatan": "SEMENTARA: blok 4 saja, offset global = lokal sampai blok lain masuk plan",
    "vo": {
-    "file": null,
-    "durasi_dtk": 5.0,
-    "status": "estimasi-beat-map-sementara",
-    "sumber": "beat-map-blok04.json kata/2,20 kata/dtk; diganti durasi VO nyata Tahap 4"
+    "file": "JN4.wav",
+    "durasi_dtk": 6.749,
+    "status": "vo-nyata-manifest-helio",
+    "sumber": "vo-manifest.json unit u017 (Helio avocado_v2:MAI_03, take 1); kata_ts null, ASR per kata belum jalan"
    },
-   "jeda_sesudah_dtk": 3,
+   "jeda_sesudah_dtk": 0.0,
    "visual_utama": "still/judul babak",
    "mode_rencana": "selingan",
    "still": {
@@ -1080,7 +1219,23 @@
    "judul_babak": "BABAK II — 1258–1259 · THE BILL ARRIVES (judul babak berjalan; vonis tampilan Skipper)",
    "quote": null,
    "alasan_tanpa_quote": "Quote batas JN4 belum terverifikasi; Sa'di JANGAN TAMPILKAN sampai terjemahan/edisi terverifikasi dibuka (naskah terkunci v1.0). Hanya quote Juwayni yang terverifikasi, dan itu di JN3, bukan batas ini.",
-   "teks_selingan": "In 1258, Baghdad surrendered, was looted, and its caliph was executed."
+   "teks_selingan": "In 1258, Baghdad surrendered, was looted, and its caliph was executed.",
+   "urutan_jeda_napas": "[DIGANTIKAN 2026-12-23 17:40 vonis Skipper: urutan hening dulu baru ringkasan dicabut untuk transisi Rel; JN4 diucapkan di atas gerak Rel, hening 3 dtk sesudah B4-17 (pukulan terberat) di jeda level rel; data ini belum dikonversi ulang — riwayat] hening 3 dtk dulu sesudah B4-17 (jeda_sesudah_dtk B4-17=3, offset JN4 143,244) baru ringkasan VO + kartu judul babak; vonis Skipper 2026-12-23 11:48 WIB 'Ikuti saran opus' (usulan-aturan-cut-scene-opus-blok4-20261223.md)",
+   "transisi_keluar": {
+    "jenis": "rel-fullscreen",
+    "dari": "blok4",
+    "ke": "blok5",
+    "engine": "engines/rel-fullscreen-engine/rel_fullscreen_engine.py",
+    "urutan_1507": "zoom out semua still+rel -> geser menyusuri rel + zoom in, jeda level rel (hening napas 3 dtk) -> zoom still Blok 5 fullscreen, rel di atasnya -> masuk peta Blok 5 (tanpa crossfade)",
+    "config": null,
+    "status": "BELUM BISA RENDER FINAL: config Rel Fullscreen ep2 (25 blok = heading naskah v1.0) belum ada — still asli tiap blok, small description final dari script, pembagian arc dan audio transisi belum ada; tidak dikarang. Hanya --pratinjau bertanda.",
+    "quote": null,
+    "alasan_tanpa_quote": "Batas Blok 4 -> 5 bukan salah satu dari 4 batas quote naskah v1.0 Lampiran F (sesudah Blok 3, 5, 13, 18).",
+    "tertunda_vonis_skipper": [
+     "Selingan JN4 (hening 3 dtk sesudah B4-17 lalu kartu judul babak + ringkasan VO, vonis 11:48) di akhir Blok 4 vs judul babak + hening napas 3 dtk di jeda level rel (urutan 15:07): selingan tetap di blok atau pindah ke jeda rel, dan letak ringkasan VO JN4 terhadap hening.",
+     "Quote layar di tiap transisi rel vs hanya di 4 batas naskah."
+    ]
+   }
   }
  ]
 }

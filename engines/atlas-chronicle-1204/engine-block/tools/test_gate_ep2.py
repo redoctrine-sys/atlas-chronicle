@@ -77,7 +77,7 @@ def config_blok(n, style_extra=None):
                       region_parchment_terkunci=dict(
                           on=True, model='A-parchment-penuh-wash-dosis1',
                           legend='tetap ada di region'),
-                      border_gradasi=dict(on=True, lebar_px=16, fill_tengah=0.15),
+                      border_gradasi=dict(on=True, lebar_px=16, fill_tengah=0.24, peak=dict(act=0.8, bg=0.55, vas=0.65, grey=0.44)),
                       shield_river_plakat_terkunci=dict(
                           on=True,
                           model='shield-terverifikasi-polos-river-curve-legend-plakat-subtitle-tanpa-ring',
@@ -95,18 +95,19 @@ def config_blok(n, style_extra=None):
                           on=True, model='act-arc-blok-tahun-divider-acanthus-atas-ditinggikan-garis-bawah-center-skala90-bawah-border',
                           format_nama='Act {babak}. {arc}: {blok} ({tahun})',
                           format_prolog_epilog='Prologue: {blok} ({tahun}) / Epilogue: {blok} ({tahun})',
-                          skala=0.9, y_1080p=62, tinggi_1080p=108, tinggi_px_1080p=108, ornamen_tinggi_1080p=58),
+                          skala=0.9, y_1080p=62, tinggi_1080p=108, tinggi_px_1080p=108, ornamen_tinggi_1080p=58,
+                          tampil_awal_dtk_uji=3.0, fade_dtk_uji=0.5, tahun_pojok='kiri atas'),
                       font_legend_inset_terkunci=dict(
                           on=True, model='alegreya-sama-subtitle-size-disesuaikan',
                           font_family='Alegreya'),
                       regrading_war_micro_terkunci=dict(
-                          on=True, model='grading-base-dosis1-land-region-tactical-land-micro-20261223',
+                          on=True, model='grading-base-dosis1-region-tactical-target-war-20261223',
                           acuan=['war', 'micro'],
                           level_digrade=['world', 'region', 'tactical'],
                           parameter=dict(range_coklat={
                               'sea_world': dict(target=[242, 215, 167]),
-                              'land_region': dict(target=[241, 220, 163]),
-                              'land_tactical': dict(target=[241, 221, 162]),
+                              'land_region': dict(target=[242, 215, 167]),
+                              'land_tactical': dict(target=[242, 215, 167]),
                               'land_war': dict(target=[242, 215, 167]),
                               'land_micro': dict(target=[245, 218, 170])})),
                       sea_region_terkunci=dict(
@@ -115,7 +116,7 @@ def config_blok(n, style_extra=None):
                           level=['region', 'tactical'], level_world=['world'], warna_sea_world=[248, 219, 170], target_sea_world=[242, 215, 167], inset_world_kebiruan=False, inset_region_kebiruan=True,
                           world_border_oval='tidak-ada-laut-menyatu-satu-sampai-tepi-frame',
                           touchup_land_sea_world=dict(
-                              on=True, dosis=1.25,
+                              on=True, dosis=1.25, fill_olive_dosis_tambahan=0.35,
                               model='touchup-d-land-olive-dalam-pantai-sepia-dosis-naik')),
                       castle_micro_terkunci=dict(
                           on=True, model='denah-datar-tampak-atas-footprint-dinding-menara-persegi-gerbang-blok-atap-jalan', zoom_micro_km=20),
@@ -134,7 +135,7 @@ def config_blok(n, style_extra=None):
 
 def run_preflight(shots, rows, episode=2, blocks='1', config_blocks=(1,),
                   still_files=('still/B1-01.jpg',), rusak_data_shot=False,
-                  plan_blok=None, style_extra=None):
+                  plan_blok=None, style_extra=None, prolog_doc=None):
     d = tempfile.mkdtemp(prefix='gate-ep2-')
     try:
         assets = os.path.join(d, 'assets')
@@ -146,7 +147,12 @@ def run_preflight(shots, rows, episode=2, blocks='1', config_blocks=(1,),
         # data-shot per blok dari shots
         per_blok = {}
         for s in shots:
+            if s['kode'].startswith('P'):
+                continue        # prolog: data beat via prolog_doc
             per_blok.setdefault(int(s['kode'].split('-')[0][1:]), []).append(s)
+        if prolog_doc is not None:
+            json.dump(prolog_doc, open(os.path.join(
+                assets, 'data-shot', 'prolog.json'), 'w'))
         for n, ss in per_blok.items():
             p = os.path.join(assets, 'data-shot', 'blok%02d.json' % n)
             if rusak_data_shot:
@@ -503,7 +509,7 @@ def main():
     from PIL import Image as _Im
     _px = _Im.new('RGB', (4, 4), (228, 217, 189))
     cek('renderer regrading acuan war/micro tidak digrade ulang',
-        _rgm == 'grading-base-dosis1-land-region-tactical-land-micro-20261223'
+        _rgm == 'grading-base-dosis1-region-tactical-target-war-20261223'
         and _rga == ['war', 'micro']
         and _rgl == ['world', 'region', 'tactical']
         and _gmi(_px, 'war').getpixel((0, 0)) == (228, 217, 189)
@@ -669,7 +675,10 @@ def main():
                    if _panel.getpixel((_x, 43)) != _parch)
     cek('renderer shield/legend plakat subtitle: Abbasid hitam polos, Mongol putih polos, legend tanpa shield/ring, border legend+inset sama box subtitle radius8 garis ganda sepia, subtitle y=1029',
         _sn('abbasid', (0, 150, 150)) == ((24, 22, 20), None)
-        and _sn('mongol', (90, 160, 90)) == ((246, 239, 222), None)
+        # Mongol putih polos kontras 252,248,238 (Skipper 2026-12-23
+        # "Aku ingin kontras", ATURAN-AKTIF shield negara); krem lama
+        # 246,239,222 tertangkap gate BLOK_KREM_PANEL, jangan dikunci lagi
+        and _sn('mongol', (90, 160, 90)) == ((252, 248, 238), None)
         and _lts is True and _ekr is None and _syb == 1029
         and _lb.get('pattern') == 'plakat-subtitle-radius8-garis-ganda-sepia' and _lb.get('radius_px') == 8
         and _ib.get('pattern') == 'plakat-subtitle-radius8-garis-ganda-sepia'
@@ -968,6 +977,22 @@ def main():
         style_extra=_style_war)
     cek('POSITIF base war generatif + moving code bulat wash + furniture parchment = tanpa ERROR base_war',
         'base_war' not in gates(t, 'warn'), 'rc=%s %s' % (rc, gates(t, 'warn')))
+    # 0a5d1d. movement war/micro (Skipper 2026-12-23 21:35)
+    def _shot_gerak(rute):
+        return shot('B1-02', level='war', cam=[44.36, 33.31, 4.1],
+                    inset_keymap='tactical pojok kanan atas (map asli)',
+                    war=dict(site_px_frac=[.47, .46],
+                             encirclement=dict(ring='tertutup', sektor=[dict(pihak='Baiju', arah='barat', pos_frac=[[.3, .5]])]),
+                             gerak=dict(grup=[dict(pihak='Baiju', rute_frac=rute, mulai=dict(kata='armies'), tiba=6.0,
+                                                   catatan='[BELUM VERIFIED] schematic')])))
+    rc, t, out = run_preflight([shot_pembuka(), _shot_gerak([[.9, .3]])],
+                               [pembuka(), baris('B1-02', 'The armies close.', offset=10)], style_extra=_style_war)
+    cek('gerak Baiju masuk dari timur = ERROR gerak',
+        rc != 0 and 'gerak' in gates(t), 'rc=%s %s' % (rc, gates(t, 'warn')))
+    rc, t, out = run_preflight([shot_pembuka(), _shot_gerak([[.08, .3]])],
+                               [pembuka(), baris('B1-02', 'The armies close.', offset=10)], style_extra=_style_war)
+    cek('POSITIF gerak Baiju dari barat terikat kata = tanpa ERROR gerak',
+        'gerak' not in gates(t), 'rc=%s %s' % (rc, gates(t)))
     # 0a5d2. unit micro TERKUNCI (Skipper 2026-12-22 13:45 "Oke nice. Lock unit")
     rc, t, out = run_preflight(
         [shot_pembuka(), shot('B1-02', level='micro', cam=[30.0, 40.0, _deg60],
@@ -1347,6 +1372,123 @@ def main():
         [pembuka(aksi_cerita='kota-jatuh')])
     cek('POSITIF celah beralasan exit 0', rc == 0 and not gates(t),
         'rc=%s %s' % (rc, gates(t)))
+
+    # 15b. prolog blok 0 (kontrak beat 2026-12-24): P tanpa config =
+    # ERROR config_hilang bagian prolog, laporan prolog sendiri, dan
+    # blok_nomor 0 tidak hilang karena falsy Python
+    def baris_p(kode='P01', **kw):
+        r = dict(kode=kode, teks='Baghdad, 1258.', tahun_layar='1258',
+                 offset_global_dtk=0.0, vo=dict(durasi_dtk=10.0), episode=2,
+                 babak='PROLOG', blok=0,
+                 still=dict(jenis='selingan', file='still/P01.jpg'),
+                 teks_selingan='Baghdad, 1258',
+                 quote='We came from the east.',
+                 sumber_quote='sumber terverifikasi (fixture)',
+                 judul_babak='PROLOG', jeda_napas_dtk=3.0)
+        r.update(kw)
+        return r
+
+    def beat_sah():
+        return dict(baris=[dict(
+            kode='P01', vo_ref='P01', vo_sha='fixture', n_kata=4, beats=[
+                dict(id='P02a', kata=[1, 2], visual='world',
+                     peran_peta='orientasi', inset=False,
+                     api=dict(nyala=['baghdad']),
+                     b1=dict(buka=['janji-1'], jawab=[]), pukulan=False,
+                     transisi=dict(jenis='cut', alasan=''),
+                     aset=None, status_aset=None),
+                dict(id='P02b', kata=[3, 4], visual='still',
+                     peran_peta='', inset=False, api=dict(nyala=[]),
+                     b1=dict(buka=[], jawab=['janji-1']), pukulan=False,
+                     transisi=dict(jenis='cut-ke-gerak', alasan=''),
+                     aset='still/P01.jpg', status_aset='terverifikasi')])])
+
+    rc, t, out = run_preflight(
+        [], [baris_p()], blocks='0', config_blocks=(),
+        plan_blok=[dict(blok_nomor=0, babak='PROLOG')])
+    cek('prolog P tanpa config+data beat = ERROR, laporan prolog sendiri',
+        rc == 2 and 'config_hilang' in gates(t)
+        and 'prolog_data' in gates(t)
+        and any(x.get('bagian') == 'prolog' for x in t)
+        and 'prolog (blok 0)' in out
+        and not any('tanpa baris/shot pembuka' in x['msg'] for x in t),
+        'rc=%s %s %s' % (rc, gates(t), out[-400:]))
+    rc, t, out = run_preflight(
+        [], [baris_p()], blocks='0', config_blocks=(),
+        plan_blok=[dict(blok_nomor=0, babak='PROLOG')],
+        prolog_doc=beat_sah())
+    cek('POSITIF beat prolog sah = tanpa warn beat* (config tetap ERROR)',
+        rc == 2 and 'config_hilang' in gates(t)
+        and not {g for g in gates(t, 'warn') if g.startswith('beat')},
+        'rc=%s warn=%s' % (rc, gates(t, 'warn')))
+    rusak = beat_sah()
+    b0, b1 = rusak['baris'][0]['beats']
+    b0.update(peran_peta='', api=dict(nyala=[]),
+              b1=dict(buka=['janji-x'], jawab=[]))
+    b1.update(kata=[4, 4], inset=True, aset=None, status_aset='belum-ada',
+              transisi=dict(jenis='crossfade', alasan=''),
+              b1=dict(buka=[], jawab=[]))
+    rc, t, out = run_preflight(
+        [], [baris_p()], blocks='0', config_blocks=(),
+        plan_blok=[dict(blok_nomor=0, babak='PROLOG')],
+        prolog_doc=rusak)
+    _warn_beat = {g for g in gates(t, 'warn') if g.startswith('beat')}
+    cek('beat rusak = WARN beat/peran/inset/transisi/api/b1/aset, bukan ERROR',
+        {'beat', 'beat_peran_peta', 'beat_inset', 'beat_transisi',
+         'beat_api', 'beat_b1', 'beat_aset'} <= _warn_beat
+        and not {g for g in gates(t) if g.startswith('beat')},
+        'warn=%s error=%s' % (_warn_beat, gates(t)))
+
+    # aturan uji prolog 2026-12-24: kamera, base zoom, inset, B1 rencana
+    def beat_kamera(rusak):
+        d = beat_sah()
+        b0, b1 = d['baris'][0]['beats']
+        kam = dict(gerak='zoom-in', bingkai_dari=[960, 540, 1.0],
+                   bingkai_ke=[1200, 400, 2.0], base='3840')
+        b0.update(peran_peta='fullscreen', kamera=dict(kam))
+        b1.update(visual='world', peran_peta='fullscreen', aset=None,
+                  status_aset=None, api=dict(nyala=['delhi']),
+                  transisi=dict(jenis='tanpa', alasan='peta menyambung'),
+                  kamera=dict(gerak='zoom-out', bingkai_dari=[1200, 400, 2.0],
+                              bingkai_ke=[960, 540, 1.0], base='3840'))
+        if rusak:
+            b0['kamera'].update(gerak='zoom-in lalu zoom-out')
+            b0['kamera'].pop('base')
+            b1['kamera'].update(bingkai_dari=[700, 300, 2.0])
+        return d
+
+    baru = {'beat_kamera_ganda', 'beat_kamera_lompat', 'beat_base_zoom'}
+    for rusak_, harap in ((False, set()), (True, baru)):
+        rc, t, out = run_preflight(
+            [], [baris_p()], blocks='0', config_blocks=(),
+            plan_blok=[dict(blok_nomor=0, babak='PROLOG')],
+            prolog_doc=beat_kamera(rusak_))
+        cek('kamera prolog %s' % ('rusak = 3 WARN' if rusak_ else 'sah = bersih'),
+            baru & set(gates(t, 'warn')) == harap
+            and not baru & set(gates(t)), 'warn=%s' % gates(t, 'warn'))
+    for bingkai, harap in (([985, 330, 290], False), (None, True)):
+        d = beat_sah()
+        d['baris'][0]['beats'][1].update(
+            visual='data-sheet', tampilan='fullscreen',
+            inset=dict(induk='world', pin='tunis', bingkai=bingkai))
+        rc, t, out = run_preflight(
+            [], [baris_p()], blocks='0', config_blocks=(),
+            plan_blok=[dict(blok_nomor=0, babak='PROLOG')], prolog_doc=d)
+        cek('inset data sheet bingkai=%s' % bool(bingkai),
+            ('beat_inset_kecil' in gates(t, 'warn')) == harap,
+            'warn=%s' % gates(t, 'warn'))
+    for rencana, harap in (('Blok 2', False), ('nanti', True)):
+        d = beat_sah()
+        d['baris'][0]['beats'][1]['b1'] = dict(buka=[], jawab=[])
+        d['pertanyaan'] = [dict(id='janji-1', dibuka_di='P02a',
+                                dijawab_di=None, dijawab_rencana=rencana,
+                                alasan_terbuka='dibayar nanti')]
+        rc, t, out = run_preflight(
+            [], [baris_p()], blocks='0', config_blocks=(),
+            plan_blok=[dict(blok_nomor=0, babak='PROLOG')], prolog_doc=d)
+        cek('B1 terbuka dengan rencana %s' % rencana,
+            ('beat_b1' in gates(t, 'warn')) == harap,
+            'warn=%s' % gates(t, 'warn'))
 
     # 16. cek_qc_log: GAGAL + log hilang --final = exit 2; sah = exit 0
     d = tempfile.mkdtemp(prefix='qc-log-')

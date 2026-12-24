@@ -82,7 +82,9 @@ def cek_peletakan_t3(kotak_portrait, judul_atas, baris_terakhir_bawah,
 #     tanpa emblem karangan).
 # P3: judul, kronologi [baris...], akibat.
 # A3: hedge (judul ketidakpastian), klaim [[angka, sumber] x2],
-#     redup (bool: klaim diredupkan, bukan dicoret).
+#     redup (bool: klaim diredupkan, bukan dicoret); keadaan per klaim
+#     lihat A3_KEADAAN.
+# POHON: keadaan (nama keadaan di data/pohon-mongol.json).
 # C3c: tanggal, peristiwa, jarak (keterangan jarak hari).
 # Panel di sisi kiri kosong, tidak menabrak inset/legend kanan
 # atas dan subtitle bawah tengah. Mengembalikan (rect, galat_gate).
@@ -160,6 +162,43 @@ def _portrait_pas(frame, path, kotak):
     return kepala_atas, (skala, skala)
 
 
+# X3 wadah kosong: tiap klaim A3 boleh punya keadaan. Bentuk klaim:
+# [angka, sumber] (lama = "terisi"; redup=True global = "redup") atau
+# {"angka", "sumber", "keadaan": "kosong"|"terisi"|"redup"}.
+A3_KEADAAN = ("kosong", "terisi", "redup")
+A3_LEBAR_KOLOM = 308  # jarak antar kolom; font terkunci, tidak dikecilkan
+_A3_REDUP = (150, 138, 118)
+
+
+def _a3_klaim(d, data):
+    galat = []
+    bawaan = "redup" if data.get("redup") else "terisi"
+    for i, k in enumerate(data.get("klaim", [])[:2]):
+        if isinstance(k, dict):
+            keadaan = k.get("keadaan", bawaan)
+        else:
+            keadaan = bawaan
+        if keadaan not in A3_KEADAAN:
+            galat.append("A3 klaim %d: keadaan tak dikenal %r" % (i + 1, keadaan))
+            continue
+        cx = 84 + i * A3_LEBAR_KOLOM
+        if keadaan == "kosong":
+            # wadah saja; angka/sumber tidak disentuh agar tidak bocor
+            d.rounded_rectangle([cx, 306, cx + 280, 410], radius=8,
+                                outline=_A3_REDUP, width=2)
+            continue
+        angka, sumber = ((k["angka"], k["sumber"]) if isinstance(k, dict) else k)
+        tinta = _A3_REDUP if keadaan == "redup" else _TINTA
+        for y, teks, huruf in ((306, str(angka), _font(52, weight="Bold")),
+                               (376, str(sumber), _font(26))):
+            d.text((cx, y), teks, font=huruf, fill=tinta, anchor="la")
+            lebar = huruf.getlength(teks)
+            if lebar > A3_LEBAR_KOLOM:
+                galat.append("A3 klaim %d: teks %d px > kolom %d px: %r"
+                             % (i + 1, round(lebar), A3_LEBAR_KOLOM, teks))
+    return galat
+
+
 def draw_panel_data_sheet(frame, data, assets_root=""):
     """Gambar panel data sheet terkunci di frame 1920x1080.
     Kembalikan (rect, galat_gate). Model tak dikenal = galat,
@@ -228,15 +267,7 @@ def draw_panel_data_sheet(frame, data, assets_root=""):
         d = ImageDraw.Draw(frame)
         d.text((84, 226), data["hedge"], font=_font(38, sc=True),
                fill=_MERAH, anchor="la")
-        redup = bool(data.get("redup"))
-        tinta = (150, 138, 118) if redup else _TINTA
-        for i, (angka, sumber) in enumerate(data.get("klaim", [])[:2]):
-            cx = 84 + i * 308
-            d.text((cx, 306), str(angka), font=_font(52, weight="Bold"),
-                   fill=tinta, anchor="la")
-            d.text((cx, 376), str(sumber), font=_font(26),
-                   fill=tinta, anchor="la")
-        return rect, []
+        return rect, _a3_klaim(d, data)
     if model == "C3c":
         rect = (56, 198, 520, 340)
         _plakat(frame, rect)
@@ -250,5 +281,14 @@ def draw_panel_data_sheet(frame, data, assets_root=""):
             d.text((84, 306), str(data["jarak"]), font=_font(25),
                    fill=_TINTA, anchor="la")
         return rect, []
+    if model == "POHON":
+        # fullscreen; isi dari data/pohon-mongol.json (pohon_keluarga.py)
+        try:
+            from mapstyle.pohon_keluarga import render_pohon
+        except ImportError:
+            from pohon_keluarga import render_pohon
+        gambar, galat = render_pohon(data["keadaan"], data.get("berkas"))
+        frame.paste(gambar, (0, 0))
+        return (0, 0, 1920, 1080), galat
     return None, ["model panel data sheet tidak dikenal: %r "
                   "(terkunci T3/P3/A3/C3c)" % (model,)]

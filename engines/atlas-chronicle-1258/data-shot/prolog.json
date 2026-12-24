@@ -1,0 +1,1083 @@
+{
+ "blok": "PROLOG",
+ "nomor_blok": 0,
+ "status": "data beat v5 (Vox versi klasik Atlas, Opus 2026-12-24); detik PERKIRAAN; aset kandidat, belum ada yang terkunci; ATURAN UJI PROLOG, belum kunci final sampai klip bersuara divonis mata/telinga Skipper",
+ "sumber": {
+  "naskah_berkas": "naskah-draft-revisi-1258-baghdad-20261221.md (PROLOG)",
+  "tabel_beat": "tabel-beat-prolog-final-20261224.md",
+  "script": "script-baghdad-rel-fullscreen-opus-20261223.md (SH001-SH013)"
+ },
+ "kata_per_detik": 2.24,
+ "total_n_kata": 216,
+ "pertanyaan": [
+  {
+   "id": "Q01",
+   "isi": "Dunia macam apa yang semua takhtanya diperebutkan serentak?",
+   "dibuka_di": "P01a",
+   "dijawab_di": "P12"
+  },
+  {
+   "id": "Q02",
+   "isi": "Siapa memerintah dan siapa menanggung biaya?",
+   "dibuka_di": "P01b",
+   "dijawab_di": null,
+   "dijawab_rencana": "Blok 25",
+   "alasan_terbuka": "pertanyaan seri; dibayar epilog siapa naik, siapa membayar"
+  },
+  {
+   "id": "Q04",
+   "isi": "Ada apa di barat daya Song?",
+   "dibuka_di": "P03a",
+   "dijawab_di": "P03b"
+  },
+  {
+   "id": "Q05",
+   "isi": "Siapa yang mengawasi raja itu?",
+   "dibuka_di": "P03b",
+   "dijawab_di": null,
+   "dijawab_rencana": "Blok 2",
+   "alasan_terbuka": "B2-11 pejabat Mongol mengawasi istana Dali"
+  },
+  {
+   "id": "Q06",
+   "isi": "Kenapa imam menyuruh bentengnya menyerah?",
+   "dibuka_di": "P04b",
+   "dijawab_di": null,
+   "dijawab_rencana": "Blok 3",
+   "alasan_terbuka": "B3-07 dan B3-08 pilihan imam di Maymun-Diz"
+  },
+  {
+   "id": "Q08",
+   "isi": "Siapa lagi yang mengklaim gelar jauh?",
+   "dibuka_di": "P06a",
+   "dijawab_di": "P06b"
+  },
+  {
+   "id": "Q09",
+   "isi": "Seberapa luas kekacauan ini?",
+   "dibuka_di": "P06b",
+   "dijawab_di": "P11"
+  },
+  {
+   "id": "Q10",
+   "isi": "Seberapa besar panggungnya bila ada dunia di luar Mongol?",
+   "dibuka_di": "P07a",
+   "dijawab_di": "P11"
+  },
+  {
+   "id": "Q11",
+   "isi": "Siapa lagi yang sedang menahan sesuatu?",
+   "dibuka_di": "P08a",
+   "dijawab_di": "P08b"
+  },
+  {
+   "id": "Q12",
+   "isi": "Siapa yang menolak ditundukkan?",
+   "dibuka_di": "P08b",
+   "dijawab_di": "P09b"
+  },
+  {
+   "id": "Q13",
+   "isi": "Siapa lagi yang menolak?",
+   "dibuka_di": "P09b",
+   "dijawab_di": "P10b"
+  },
+  {
+   "id": "Q14",
+   "isi": "Apa akibat penolakan di Baghdad?",
+   "dibuka_di": "P10b",
+   "dijawab_di": null,
+   "dijawab_rencana": "Blok 4",
+   "alasan_terbuka": "taruhan episode; jatuhnya Baghdad"
+  },
+  {
+   "id": "Q15",
+   "isi": "Seluas apa kekacauannya?",
+   "dibuka_di": "P11",
+   "dijawab_di": "P12"
+  },
+  {
+   "id": "Q16",
+   "isi": "Di mana keluarga Mongol retak?",
+   "dibuka_di": "P13",
+   "dijawab_di": null,
+   "dijawab_rencana": "Blok 1",
+   "alasan_terbuka": "serah terima; retakan Berke B1-12"
+  }
+ ],
+ "baris": [
+  {
+   "kode": "P01",
+   "vo_ref": "P01",
+   "vo_sha": "f89d95e4eef991d4db038195b2f18de9fb354f676a4dad17d2406939b5d7ad5d",
+   "n_kata": 21,
+   "beats": [
+    {
+     "id": "P01a",
+     "kata": [
+      0,
+      13
+     ],
+     "visual": {
+      "jenis": "world",
+      "isi": "11 titik redup tanpa nama"
+     },
+     "isi_bergantian": "api",
+     "api_nyala": [],
+     "kamera": {
+      "gerak": "diam",
+      "target": null,
+      "durasi_usulan_detik": null,
+      "status": "ATURAN UJI PROLOG 2026-12-24, angka usulan uji, belum kunci",
+      "bingkai_ke": [
+       960,
+       540,
+       1.0
+      ]
+     },
+     "transisi_masuk": {
+      "jenis": "awal",
+      "alasan": "Awal prolog; tidak ada shot sebelumnya.",
+      "alasan_sumber": "penataan-opus-v4"
+     },
+     "peran_peta": "fullscreen-simultanitas",
+     "api_redup_semua": true,
+     "wadah": {
+      "id": "P01-titik",
+      "fase": "kosong"
+     }
+    },
+    {
+     "id": "P01b",
+     "kata": [
+      14,
+      20
+     ],
+     "visual": {
+      "jenis": "still",
+      "isi": "takhta kosong, tangan warga menyerahkan koin"
+     },
+     "isi_bergantian": "still",
+     "api_nyala": [],
+     "kamera": {
+      "gerak": "diam",
+      "target": null,
+      "durasi_usulan_detik": null,
+      "status": "ATURAN UJI PROLOG 2026-12-24, angka usulan uji, belum kunci"
+     },
+     "transisi_masuk": {
+      "jenis": "crossfade",
+      "alasan": "Dari gambaran dunia ke orang yang menanggung biayanya.",
+      "alasan_sumber": "penataan-opus-v4"
+     },
+     "aset": {
+      "status": "kandidat",
+      "berkas": "prolog-frame-by-frame/still-P01b-takhta-kosong-koin.png",
+      "catatan": "baru 2026-12-24, QC review_kontinuitas LULUS, vonis mata Skipper belum"
+     }
+    }
+   ]
+  },
+  {
+   "kode": "P02",
+   "vo_ref": "P02",
+   "vo_sha": "f2e100eb9e07b41dc023e6f6b2c66e76a7eca00ca99830dca116253e189a837b",
+   "n_kata": 18,
+   "beats": [
+    {
+     "id": "P02",
+     "kata": [
+      0,
+      17
+     ],
+     "visual": {
+      "jenis": "world",
+      "isi": "stepa barat menyala; dua keterangan wash (Mongol dan wilayah Muslim), tanpa panah"
+     },
+     "isi_bergantian": "zoom-in",
+     "api_nyala": [
+      "stepa-barat"
+     ],
+     "kamera": {
+      "gerak": "zoom-in pelan world ke stepa, lalu tahan",
+      "target": "stepa-barat",
+      "durasi_usulan_detik": 3.0,
+      "status": "ATURAN UJI PROLOG 2026-12-24, angka usulan uji, belum kunci",
+      "bingkai_dari": [
+       960,
+       540,
+       1.0
+      ],
+      "bingkai_ke": [
+       1240,
+       335,
+       2.4
+      ],
+      "base": "peta/world-1258-polos-3840.png"
+     },
+     "transisi_masuk": {
+      "jenis": "crossfade",
+      "alasan": "Pertanyaan umum turun ke kasus pertama; hubungannya hubungan ruang.",
+      "alasan_sumber": "penataan-opus-v4"
+     },
+     "peran_peta": "fullscreen-simultanitas",
+     "keterangan": [
+      {
+       "label": "Mongol cousins",
+       "xy": [
+        1385,
+        262
+       ]
+      },
+      {
+       "label": "Muslim lands",
+       "xy": [
+        1125,
+        378
+       ]
+      }
+     ],
+     "b1": {
+      "buka": [
+       "Q03"
+      ],
+      "jawab": [
+       "Q03"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "kode": "P03",
+   "vo_ref": "P03",
+   "vo_sha": "87ce1a864b270c56b584993700f1a3b6e9d6fa4eef17f49a491683fe52001bf3",
+   "n_kata": 19,
+   "beats": [
+    {
+     "id": "P03a",
+     "kata": [
+      0,
+      5
+     ],
+     "visual": {
+      "jenis": "world",
+      "isi": "Song dan Dali; Dali menyala"
+     },
+     "isi_bergantian": "zoom-in",
+     "api_nyala": [
+      "dali"
+     ],
+     "kamera": {
+      "gerak": "geser sambil zoom-in pelan ke Dali (satu gerak)",
+      "target": "dali",
+      "durasi_usulan_detik": 2.7,
+      "status": "ATURAN UJI PROLOG 2026-12-24, angka usulan uji, belum kunci",
+      "bingkai_dari": [
+       1240,
+       335,
+       2.4
+      ],
+      "bingkai_ke": [
+       1402,
+       385,
+       3.0
+      ],
+      "base": "peta/world-1258-polos-3840.png"
+     },
+     "transisi_masuk": {
+      "jenis": "tanpa",
+      "alasan": "Cerita pindah ke timur di peta yang sama.",
+      "alasan_sumber": "penataan-opus-v4"
+     },
+     "peran_peta": "fullscreen-orientasi"
+    },
+    {
+     "id": "P03b",
+     "kata": [
+      6,
+      18
+     ],
+     "visual": {
+      "jenis": "still",
+      "isi": "raja di takhta, pengawas berdiri menguasai ruangan"
+     },
+     "isi_bergantian": "still",
+     "api_nyala": [],
+     "kamera": {
+      "gerak": "diam",
+      "target": null,
+      "durasi_usulan_detik": null,
+      "status": "ATURAN UJI PROLOG 2026-12-24, angka usulan uji, belum kunci"
+     },
+     "transisi_masuk": {
+      "jenis": "crossfade",
+      "alasan": "Tempat sudah ditunjukkan; still masuk di kata kejadian.",
+      "alasan_sumber": "penataan-opus-v4"
+     },
+     "aset": {
+      "status": "kandidat",
+      "berkas": "prolog-frame-by-frame/still-P03b-raja-dali-pengawas.png",
+      "catatan": "baru 2026-12-24, QC review_kontinuitas LULUS, vonis mata Skipper belum"
+     },
+     "penanda_tempat": "dali"
+    }
+   ]
+  },
+  {
+   "kode": "P04",
+   "vo_ref": "P04",
+   "vo_sha": "32124c2456c24d641dd9ada100cbebcd78c271a8f3ccb2d3f5b030ea92ec42cf",
+   "n_kata": 16,
+   "beats": [
+    {
+     "id": "P04a",
+     "kata": [
+      0,
+      4
+     ],
+     "visual": {
+      "jenis": "world",
+      "isi": "pegunungan Persia; api Persia menyala"
+     },
+     "isi_bergantian": "zoom-in",
+     "api_nyala": [
+      "persia"
+     ],
+     "kamera": {
+      "gerak": "zoom-in pelan ke Persia",
+      "target": "persia",
+      "durasi_usulan_detik": 2.2,
+      "status": "ATURAN UJI PROLOG 2026-12-24, angka usulan uji, belum kunci",
+      "bingkai_dari": [
+       1225,
+       365,
+       1.6
+      ],
+      "bingkai_ke": [
+       1212,
+       340,
+       3.0
+      ],
+      "base": "peta/world-1258-polos-3840.png"
+     },
+     "transisi_masuk": {
+      "jenis": "crossfade",
+      "alasan": "Dari istana Dali ke peta kasus berikutnya.",
+      "alasan_sumber": "penataan-opus-v4"
+     },
+     "peran_peta": "fullscreen-orientasi"
+    },
+    {
+     "id": "P04b",
+     "kata": [
+      5,
+      15
+     ],
+     "visual": {
+      "jenis": "still",
+      "isi": "imam dari belakang memberi perintah kepada pembawa gulungan; benteng di kejauhan"
+     },
+     "isi_bergantian": "still",
+     "api_nyala": [],
+     "kamera": {
+      "gerak": "diam",
+      "target": null,
+      "durasi_usulan_detik": null,
+      "status": "ATURAN UJI PROLOG 2026-12-24, angka usulan uji, belum kunci"
+     },
+     "transisi_masuk": {
+      "jenis": "crossfade",
+      "alasan": "Tempat sudah ditunjukkan; still masuk saat imam disebut.",
+      "alasan_sumber": "penataan-opus-v5"
+     },
+     "aset": {
+      "status": "kandidat",
+      "berkas": "still-tambahan-tokoh/SH050.png",
+      "catatan": "asal pop-up B3-09 (kalimat yang sama: imam menyuruh bentengnya menyerah); dipakai ulang disengaja; vonis mata Skipper belum"
+     },
+     "penanda_tempat": "persia"
+    }
+   ]
+  },
+  {
+   "kode": "P05",
+   "vo_ref": "P05",
+   "vo_sha": "de9015a74ea5651803144d0aa50866a3b908c8e87e9ee0c824f8a779e1e44b34",
+   "n_kata": 15,
+   "beats": [
+    {
+     "id": "P05a",
+     "kata": [
+      0,
+      4
+     ],
+     "visual": {
+      "jenis": "world",
+      "isi": "Inggris; api Inggris menyala"
+     },
+     "isi_bergantian": "zoom-in",
+     "api_nyala": [
+      "oxford"
+     ],
+     "kamera": {
+      "gerak": "zoom-in pelan ke Inggris",
+      "target": "oxford",
+      "durasi_usulan_detik": 2.2,
+      "status": "ATURAN UJI PROLOG 2026-12-24, angka usulan uji, belum kunci",
+      "bingkai_dari": [
+       1010,
+       290,
+       1.6
+      ],
+      "bingkai_ke": [
+       985,
+       265,
+       3.0
+      ],
+      "base": "peta/world-1258-polos-3840.png"
+     },
+     "transisi_masuk": {
+      "jenis": "crossfade",
+      "alasan": "Dari halaman benteng Persia ke peta kasus berikutnya.",
+      "alasan_sumber": "penataan-opus-v5"
+     },
+     "peran_peta": "fullscreen-orientasi"
+    },
+    {
+     "id": "P05b",
+     "kata": [
+      5,
+      14
+     ],
+     "visual": {
+      "jenis": "still",
+      "isi": "baron berbaju zirah menekan raja (dari belakang) di atas piagam kosong"
+     },
+     "isi_bergantian": "still",
+     "api_nyala": [],
+     "kamera": {
+      "gerak": "diam",
+      "target": null,
+      "durasi_usulan_detik": null,
+      "status": "ATURAN UJI PROLOG 2026-12-24, angka usulan uji, belum kunci"
+     },
+     "transisi_masuk": {
+      "jenis": "crossfade",
+      "alasan": "Still masuk saat raja yang dipaksa disebut.",
+      "alasan_sumber": "penataan-opus-v5"
+     },
+     "aset": {
+      "status": "kandidat",
+      "berkas": "still-tambahan-tokoh/SH086.png",
+      "catatan": "asal pop-up Blok 6; menggantikan SH091 yang ditolak cek aset basi; dipakai ulang disengaja; vonis mata Skipper belum"
+     },
+     "penanda_tempat": "oxford",
+     "b1": {
+      "buka": [
+       "Q07"
+      ],
+      "jawab": [
+       "Q07"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "kode": "P06",
+   "vo_ref": "P06",
+   "vo_sha": "e21fcc3a5dad54afe9ca3a0fbf1ccaa4d62dac83059ebfc1a7e0013d6522b393",
+   "n_kata": 19,
+   "beats": [
+    {
+     "id": "P06a",
+     "kata": [
+      0,
+      7
+     ],
+     "visual": {
+      "jenis": "data-sheet",
+      "isi": "dua klaim; kolom 1 terisi, kolom 2 kosong tanpa nama"
+     },
+     "api_nyala": [
+      "tunis"
+     ],
+     "aset": {
+      "status": "kandidat",
+      "berkas": "prolog-frame-by-frame/data-sheet-P06.json",
+      "catatan": "isi lembar; gambar dibuat engine (mapstyle/lembar_klaim.py); vonis mata Skipper belum"
+     },
+     "wadah": {
+      "id": "P06-kolom-2",
+      "fase": "kosong"
+     },
+     "kolom": [
+      "terisi",
+      "kosong"
+     ],
+     "transisi_masuk": {
+      "jenis": "crossfade",
+      "alasan": "Klaim gelar dibandingkan; kolom kedua sengaja ditunggu.",
+      "alasan_sumber": "dokumen"
+     },
+     "isi_bergantian": "data-sheet-fullscreen",
+     "kamera": {
+      "gerak": "diam",
+      "target": null,
+      "durasi_usulan_detik": null,
+      "status": "ATURAN UJI PROLOG 2026-12-24, angka usulan uji, belum kunci"
+     },
+     "tampilan": "fullscreen",
+     "detail": "banyak",
+     "inset": {
+      "induk": "world",
+      "pin": "tunis",
+      "ukuran": [
+       586,
+       330
+      ],
+      "bingkai": [
+       985,
+       330,
+       290
+      ],
+      "status": "ukuran dan bingkai usulan uji, belum kunci"
+     },
+     "data_sheet": {
+      "model": "vox-klasik-dua-klaim",
+      "berkas": "prolog-frame-by-frame/data-sheet-P06.json"
+     }
+    },
+    {
+     "id": "P06b",
+     "kata": [
+      8,
+      18
+     ],
+     "visual": {
+      "jenis": "data-sheet",
+      "isi": "wadah sama; kolom 2 terisi, kolom 1 redup"
+     },
+     "api_nyala": [
+      "castile"
+     ],
+     "aset": {
+      "status": "kandidat",
+      "berkas": "prolog-frame-by-frame/data-sheet-P06.json",
+      "catatan": "isi lembar; gambar dibuat engine (mapstyle/lembar_klaim.py); vonis mata Skipper belum"
+     },
+     "wadah": {
+      "id": "P06-kolom-2",
+      "fase": "terisi"
+     },
+     "kolom": [
+      "redup",
+      "terisi"
+     ],
+     "transisi_masuk": {
+      "jenis": "tanpa",
+      "alasan": "Wadah sama, hanya isinya yang berubah.",
+      "alasan_sumber": "dokumen"
+     },
+     "isi_bergantian": "data-sheet-fullscreen",
+     "kamera": {
+      "gerak": "diam",
+      "target": null,
+      "durasi_usulan_detik": null,
+      "status": "ATURAN UJI PROLOG 2026-12-24, angka usulan uji, belum kunci"
+     },
+     "tampilan": "fullscreen",
+     "detail": "banyak",
+     "inset": {
+      "induk": "world",
+      "pin": "castile",
+      "ukuran": [
+       586,
+       330
+      ],
+      "bingkai": [
+       985,
+       330,
+       290
+      ],
+      "status": "ukuran dan bingkai usulan uji, belum kunci"
+     },
+     "data_sheet": {
+      "model": "vox-klasik-dua-klaim",
+      "berkas": "prolog-frame-by-frame/data-sheet-P06.json"
+     }
+    }
+   ]
+  },
+  {
+   "kode": "P07",
+   "vo_ref": "P07",
+   "vo_sha": "b294e25cac7dd4fb40ba2e708c4f41bf22cbee8589d7f98e14bb5517db2d527e",
+   "n_kata": 13,
+   "beats": [
+    {
+     "id": "P07a",
+     "kata": [
+      0,
+      4
+     ],
+     "visual": {
+      "jenis": "world",
+      "isi": "India selatan menyala, selat terlihat, wash Mongol jauh di utara"
+     },
+     "isi_bergantian": "zoom-in",
+     "api_nyala": [
+      "india-selatan"
+     ],
+     "kamera": {
+      "gerak": "zoom-in pelan ke India selatan",
+      "target": "india-selatan",
+      "durasi_usulan_detik": 2.2,
+      "status": "ATURAN UJI PROLOG 2026-12-24, angka usulan uji, belum kunci",
+      "bingkai_dari": [
+       1340,
+       430,
+       1.6
+      ],
+      "bingkai_ke": [
+       1365,
+       455,
+       3.0
+      ],
+      "base": "peta/world-1258-polos-3840.png"
+     },
+     "transisi_masuk": {
+      "jenis": "crossfade",
+      "alasan": "Dari lembar klaim kembali ke peta, di luar jangkauan Mongol.",
+      "alasan_sumber": "penataan-opus-v4"
+     },
+     "peran_peta": "fullscreen-orientasi"
+    },
+    {
+     "id": "P07b",
+     "kata": [
+      5,
+      12
+     ],
+     "visual": {
+      "jenis": "still",
+      "isi": "pasukan India selatan menyeberangi selat dengan kapal; tokoh dari belakang"
+     },
+     "isi_bergantian": "still",
+     "api_nyala": [],
+     "kamera": {
+      "gerak": "diam",
+      "target": null,
+      "durasi_usulan_detik": null,
+      "status": "ATURAN UJI PROLOG 2026-12-24, angka usulan uji, belum kunci"
+     },
+     "transisi_masuk": {
+      "jenis": "crossfade",
+      "alasan": "Peta menunjukkan selatnya; still masuk di kata pertempuran.",
+      "alasan_sumber": "penataan-opus-v5"
+     },
+     "aset": {
+      "status": "kandidat",
+      "berkas": "prolog-frame-by-frame/still-P07-selat-india-selatan.png",
+      "catatan": "potongan SH144 (pop-up B9-13) tanpa bingkai kertasnya; menggantikan SH136 yang menunjukkan pelabuhan; dipakai ulang disengaja di Blok 9; vonis mata Skipper belum"
+     },
+     "penanda_tempat": "india-selatan"
+    }
+   ]
+  },
+  {
+   "kode": "P08",
+   "vo_ref": "P08",
+   "vo_sha": "55b59b32633bec72f76030dabe3dd0bc35577cb62b50d6f45dde7e2fd5e78c59",
+   "n_kata": 17,
+   "beats": [
+    {
+     "id": "P08a",
+     "kata": [
+      0,
+      8
+     ],
+     "visual": {
+      "jenis": "world",
+      "isi": "Delhi menyala"
+     },
+     "isi_bergantian": "api",
+     "api_nyala": [
+      "delhi"
+     ],
+     "kamera": {
+      "gerak": "diam",
+      "target": "delhi",
+      "durasi_usulan_detik": null,
+      "status": "ATURAN UJI PROLOG 2026-12-24, angka usulan uji, belum kunci",
+      "bingkai_ke": [
+       1325,
+       350,
+       2.6
+      ],
+      "base": "peta/world-1258-polos-3840.png"
+     },
+     "transisi_masuk": {
+      "jenis": "crossfade",
+      "alasan": "Dari selatan ke utara India; kamera beristirahat.",
+      "alasan_sumber": "penataan-opus-v4"
+     },
+     "peran_peta": "fullscreen-orientasi"
+    },
+    {
+     "id": "P08b",
+     "kata": [
+      9,
+      16
+     ],
+     "visual": {
+      "jenis": "world",
+      "isi": "bingkai melebar sampai Novgorod masuk; Novgorod menyala, Delhi redup"
+     },
+     "isi_bergantian": "zoom-out",
+     "api_nyala": [
+      "novgorod"
+     ],
+     "kamera": {
+      "gerak": "zoom-out pelan dari Delhi sampai Novgorod masuk",
+      "target": "novgorod",
+      "durasi_usulan_detik": 3.0,
+      "status": "ATURAN UJI PROLOG 2026-12-24, angka usulan uji, belum kunci",
+      "bingkai_dari": [
+       1325,
+       350,
+       2.6
+      ],
+      "bingkai_ke": [
+       1165,
+       362,
+       1.75
+      ],
+      "base": "peta/world-1258-polos-3840.png"
+     },
+     "transisi_masuk": {
+      "jenis": "tanpa",
+      "alasan": "Lanjut dari bingkai yang sama; jaraknya yang jadi isi.",
+      "alasan_sumber": "penataan-opus-v4"
+     },
+     "peran_peta": "fullscreen-orientasi"
+    }
+   ]
+  },
+  {
+   "kode": "P09",
+   "vo_ref": "P09",
+   "vo_sha": "13796318bb69eaa142365ceea7758bf042ec656c9b14b07d8460a2fde9739ad3",
+   "n_kata": 11,
+   "beats": [
+    {
+     "id": "P09a",
+     "kata": [
+      0,
+      4
+     ],
+     "visual": {
+      "jenis": "world",
+      "isi": "Diaoyu di China menyala"
+     },
+     "isi_bergantian": "zoom-in",
+     "api_nyala": [
+      "diaoyu"
+     ],
+     "kamera": {
+      "gerak": "zoom-in pelan ke China",
+      "target": "diaoyu",
+      "durasi_usulan_detik": 2.2,
+      "status": "ATURAN UJI PROLOG 2026-12-24, angka usulan uji, belum kunci",
+      "bingkai_dari": [
+       1165,
+       362,
+       1.75
+      ],
+      "bingkai_ke": [
+       1402,
+       375,
+       3.0
+      ],
+      "base": "peta/world-1258-polos-3840.png"
+     },
+     "transisi_masuk": {
+      "jenis": "tanpa",
+      "alasan": "Lanjut dari bingkai melebar, satu gerak ke timur.",
+      "alasan_sumber": "penataan-opus-v4"
+     },
+     "peran_peta": "fullscreen-orientasi"
+    },
+    {
+     "id": "P09b",
+     "kata": [
+      5,
+      10
+     ],
+     "visual": {
+      "jenis": "still",
+      "isi": "benteng gunung, perkemahan di bawah"
+     },
+     "isi_bergantian": "still",
+     "api_nyala": [],
+     "kamera": {
+      "gerak": "diam",
+      "target": null,
+      "durasi_usulan_detik": null,
+      "status": "ATURAN UJI PROLOG 2026-12-24, angka usulan uji, belum kunci"
+     },
+     "transisi_masuk": {
+      "jenis": "crossfade",
+      "alasan": "Still masuk di kata penolakan.",
+      "alasan_sumber": "penataan-opus-v4"
+     },
+     "aset": {
+      "status": "kandidat",
+      "berkas": "prolog-frame-by-frame/still-P09-benteng-gunung-china.png",
+      "catatan": "generate baru 2026-12-24, QC review_kontinuitas LULUS attempt 1, vonis mata Skipper belum"
+     },
+     "penanda_tempat": "diaoyu"
+    }
+   ]
+  },
+  {
+   "kode": "P10",
+   "vo_ref": "P10",
+   "vo_sha": "39893aa71900b7ff220f5b34fc15f5447c992ef5b9110544d5c061c248917c20",
+   "n_kata": 16,
+   "beats": [
+    {
+     "id": "P10a",
+     "kata": [
+      0,
+      4
+     ],
+     "visual": {
+      "jenis": "world",
+      "isi": "Baghdad menyala, pin sama besar dengan yang lain"
+     },
+     "isi_bergantian": "zoom-in",
+     "api_nyala": [
+      "baghdad"
+     ],
+     "kamera": {
+      "gerak": "zoom-in pelan ke Baghdad",
+      "target": "baghdad",
+      "durasi_usulan_detik": 2.2,
+      "status": "ATURAN UJI PROLOG 2026-12-24, angka usulan uji, belum kunci",
+      "bingkai_dari": [
+       1180,
+       365,
+       1.6
+      ],
+      "bingkai_ke": [
+       1160,
+       360,
+       3.0
+      ],
+      "base": "peta/world-1258-polos-3840.png"
+     },
+     "transisi_masuk": {
+      "jenis": "crossfade",
+      "alasan": "Pola penolakan sampai ke kota judul episode.",
+      "alasan_sumber": "penataan-opus-v4"
+     },
+     "peran_peta": "fullscreen-orientasi",
+     "label_bawah": true
+    },
+    {
+     "id": "P10b",
+     "kata": [
+      5,
+      15
+     ],
+     "visual": {
+      "jenis": "still",
+      "isi": "pasukan di luar, dilihat dari atas tembok"
+     },
+     "isi_bergantian": "still",
+     "api_nyala": [],
+     "kamera": {
+      "gerak": "diam",
+      "target": null,
+      "durasi_usulan_detik": null,
+      "status": "ATURAN UJI PROLOG 2026-12-24, angka usulan uji, belum kunci"
+     },
+     "transisi_masuk": {
+      "jenis": "crossfade",
+      "alasan": "Still masuk di kata penolakan; tembok dan pasukan dijelaskan gambar.",
+      "alasan_sumber": "penataan-opus-v4"
+     },
+     "aset": {
+      "status": "kandidat",
+      "berkas": "prolog-frame-by-frame/still-P10-baghdad-luar-tembok.png"
+     },
+     "penanda_tempat": "baghdad"
+    }
+   ]
+  },
+  {
+   "kode": "P11",
+   "vo_ref": "P11",
+   "vo_sha": "70780da5f1317491d9bb61c10e1e6bf44d9605e0bda26643f93b6c5e9d724d98",
+   "n_kata": 23,
+   "beats": [
+    {
+     "id": "P11",
+     "kata": [
+      0,
+      22
+     ],
+     "visual": {
+      "jenis": "world",
+      "isi": "menjauh dari Baghdad; api yang sudah terkumpul masuk bingkai"
+     },
+     "isi_bergantian": "zoom-out",
+     "api_nyala": [
+      "baghdad"
+     ],
+     "kamera": {
+      "gerak": "zoom-out pelan dari Baghdad ke world penuh (satu gerak panjang)",
+      "target": "baghdad",
+      "durasi_usulan_detik": 8.0,
+      "status": "ATURAN UJI PROLOG 2026-12-24, angka usulan uji, belum kunci",
+      "bingkai_dari": [
+       1160,
+       360,
+       3.0
+      ],
+      "bingkai_ke": [
+       960,
+       540,
+       1.0
+      ],
+      "bingkai_contoh": [
+       1200,
+       415,
+       1.5
+      ],
+      "base": "peta/world-1258-polos-3840.png"
+     },
+     "transisi_masuk": {
+      "jenis": "cut-ke-gerak",
+      "alasan": "Dari pandangan tembok ke dunia yang menjauh dari Baghdad.",
+      "alasan_sumber": "penataan-opus-v4"
+     },
+     "peran_peta": "fullscreen-simultanitas",
+     "gerak": {
+      "jenis": "zoom-out",
+      "mulai": "frame-cut"
+     },
+     "catatan": "Frame sheet diambil di tengah gerak. Baghdad meredup setara api lain sebelum gerak selesai.",
+     "label_bawah": true
+    }
+   ]
+  },
+  {
+   "kode": "P12",
+   "vo_ref": "P12",
+   "vo_sha": "394517f840e288baab4b136b60058d3d4288c0986acc27f025d4a35a79794f24",
+   "n_kata": 14,
+   "beats": [
+    {
+     "id": "P12",
+     "kata": [
+      0,
+      13
+     ],
+     "visual": {
+      "jenis": "world",
+      "isi": "semua api berdenyut bersama; tidak ada elemen baru sampai kalimat selesai"
+     },
+     "peran_peta": "fullscreen-simultanitas",
+     "api_nyala": "semua",
+     "wadah": {
+      "id": "P01-titik",
+      "fase": "terisi"
+     },
+     "pukulan": true,
+     "transisi_masuk": {
+      "jenis": "tanpa",
+      "alasan": "Membayar pembuka: bingkai kembali seperti awal, semua api menyala.",
+      "alasan_sumber": "dokumen"
+     },
+     "isi_bergantian": "api",
+     "kamera": {
+      "gerak": "diam",
+      "target": null,
+      "durasi_usulan_detik": null,
+      "status": "ATURAN UJI PROLOG 2026-12-24, angka usulan uji, belum kunci",
+      "bingkai_ke": [
+       960,
+       540,
+       1.0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "kode": "P13",
+   "vo_ref": "P13",
+   "vo_sha": "83cf7d9d64d84197b0a746d045d79b29e22666f9d03a6093dd27f55696060a89",
+   "n_kata": 14,
+   "beats": [
+    {
+     "id": "P13",
+     "kata": [
+      0,
+      13
+     ],
+     "visual": {
+      "jenis": "world",
+      "isi": "bergerak ke stepa, wash Mongol utuh, api lain redup"
+     },
+     "peran_peta": "fullscreen-orientasi",
+     "api_nyala": [
+      "stepa-barat"
+     ],
+     "gerak": {
+      "jenis": "geser-ke-stepa",
+      "mulai": "awal-beat"
+     },
+     "transisi_masuk": {
+      "jenis": "tanpa",
+      "alasan": "Satu gerak menuju keluarga yang dibahas Blok 1.",
+      "alasan_sumber": "dokumen"
+     },
+     "isi_bergantian": "zoom-in",
+     "kamera": {
+      "gerak": "zoom-in pelan ke stepa",
+      "target": "stepa-barat",
+      "durasi_usulan_detik": 3.0,
+      "status": "ATURAN UJI PROLOG 2026-12-24, angka usulan uji, belum kunci",
+      "bingkai_dari": [
+       960,
+       540,
+       1.0
+      ],
+      "bingkai_ke": [
+       1290,
+       262,
+       2.8
+      ],
+      "base": "peta/world-1258-polos-3840.png"
+     }
+    }
+   ]
+  }
+ ],
+ "penataan": {
+  "versi": "v5",
+  "model": "Vox style versi klasik Atlas",
+  "arsip_v3": "aset ep2 prolog-frame-by-frame/arsip-data-v3/prolog.json",
+  "arsip_v4": "aset ep2 prolog-frame-by-frame/arsip-data-v4/prolog.json",
+  "cadangan_still": {
+   "P02": "still-tambahan-tokoh/SH014.png",
+   "P05b": "still-tambahan-tokoh/SH091.png (basi, perlu vonis)",
+   "P07b": "still-tambahan-tokoh/SH136.png"
+  },
+  "ditunda": "garis Inggris-Sicily (v4 P05) tidak tampil di prolog; utang Sicily digambar di Blok 6"
+ }
+}

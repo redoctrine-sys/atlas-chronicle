@@ -1,0 +1,381 @@
+{
+ "_status": "MOCKUP contoh Rel Fullscreen Baghdad 30 still (izin Skipper 2026-12-23 15:09, image saja): placeholder tertandai, script small description + still asli belum lengkap = checklist final GAGAL butir 4, bukan hasil final.",
+ "arc": [
+  {
+   "nama": "mongol",
+   "warna": [
+    86,
+    122,
+    52
+   ],
+   "label": "MONGOLS & STEPPE"
+  },
+  {
+   "nama": "islamic",
+   "warna": [
+    165,
+    52,
+    42
+   ],
+   "label": "ISLAMIC WORLD"
+  },
+  {
+   "nama": "europe",
+   "warna": [
+    62,
+    92,
+    140
+   ],
+   "label": "EUROPE"
+  },
+  {
+   "nama": "crusades",
+   "warna": [
+    168,
+    112,
+    58
+   ],
+   "label": "CRUSADES & LEVANT"
+  },
+  {
+   "nama": "asia",
+   "warna": [
+    128,
+    84,
+    128
+   ],
+   "label": "EAST & SOUTH ASIA"
+  },
+  {
+   "nama": "trade",
+   "warna": [
+    52,
+    128,
+    128
+   ],
+   "label": "TRADE & LEARNING"
+  },
+  {
+   "nama": "britain",
+   "warna": [
+    96,
+    72,
+    150
+   ],
+   "label": "BRITAIN & WEST"
+  }
+ ],
+ "background": "engines/rel-fullscreen-engine/contoh/background-baghdad-judul-episode.png",
+ "blok": [
+  {
+   "kode": "contoh01",
+   "arc": "crusades",
+   "tahun": "1251",
+   "label": "Contoh blok 1",
+   "deskripsi": "small description contoh",
+   "posisi": "atas",
+   "still": null
+  },
+  {
+   "kode": "contoh02",
+   "arc": "britain",
+   "tahun": "1251",
+   "label": "Contoh blok 2",
+   "deskripsi": "small description contoh",
+   "posisi": "bawah",
+   "still": null
+  },
+  {
+   "kode": "contoh03",
+   "arc": "europe",
+   "tahun": "1252",
+   "label": "Contoh blok 3",
+   "deskripsi": "small description contoh",
+   "posisi": "atas",
+   "still": null
+  },
+  {
+   "kode": "contoh04",
+   "arc": "trade",
+   "tahun": "1253",
+   "label": "Contoh blok 4",
+   "deskripsi": "small description contoh",
+   "posisi": "bawah",
+   "still": null
+  },
+  {
+   "kode": "contoh05",
+   "arc": "islamic",
+   "tahun": "1253",
+   "label": "Contoh blok 5",
+   "deskripsi": "small description contoh",
+   "posisi": "atas",
+   "still": null
+  },
+  {
+   "kode": "contoh06",
+   "arc": "asia",
+   "tahun": "1254",
+   "label": "Contoh blok 6",
+   "deskripsi": "small description contoh",
+   "posisi": "bawah",
+   "still": null
+  },
+  {
+   "kode": "contoh07",
+   "arc": "mongol",
+   "tahun": "1254",
+   "label": "Contoh blok 7",
+   "deskripsi": "small description contoh",
+   "posisi": "atas",
+   "still": null
+  },
+  {
+   "kode": "contoh08",
+   "arc": "crusades",
+   "tahun": "1255",
+   "label": "Contoh blok 8",
+   "deskripsi": "small description contoh",
+   "posisi": "bawah",
+   "still": null
+  },
+  {
+   "kode": "contoh09",
+   "arc": "britain",
+   "tahun": "1255",
+   "label": "Contoh blok 9",
+   "deskripsi": "small description contoh",
+   "posisi": "atas",
+   "still": null
+  },
+  {
+   "kode": "contoh10",
+   "arc": "europe",
+   "tahun": "1256",
+   "label": "Contoh blok 10",
+   "deskripsi": "small description contoh",
+   "posisi": "bawah",
+   "still": null
+  },
+  {
+   "kode": "contoh11",
+   "arc": "trade",
+   "tahun": "1256",
+   "label": "Contoh blok 11",
+   "deskripsi": "small description contoh",
+   "posisi": "atas",
+   "still": null
+  },
+  {
+   "kode": "contoh12",
+   "arc": "islamic",
+   "tahun": "1257",
+   "label": "Contoh blok 12",
+   "deskripsi": "small description contoh",
+   "posisi": "bawah",
+   "still": null
+  },
+  {
+   "kode": "contoh13",
+   "arc": "asia",
+   "tahun": "1257",
+   "label": "Contoh blok 13",
+   "deskripsi": "small description contoh",
+   "posisi": "atas",
+   "still": null
+  },
+  {
+   "kode": "contoh14",
+   "arc": "mongol",
+   "tahun": "1258",
+   "label": "Contoh blok 14",
+   "deskripsi": "small description contoh",
+   "posisi": "bawah",
+   "still": null
+  },
+  {
+   "kode": "blok4",
+   "arc": "islamic",
+   "tahun": "1258",
+   "label": "The Fall of Baghdad",
+   "deskripsi": "Baghdad jatuh.",
+   "posisi": "atas",
+   "still": "~/workspace/produksi-1258/assets-ep2-20261223/still-blok04/B4-08-manusia-dalam-tembok-20261223.png",
+   "peta": "~/workspace/your_files/blok4-dosis1-fix-region-20261223.png",
+   "tujuan": true
+  },
+  {
+   "kode": "contoh16",
+   "arc": "britain",
+   "tahun": "1258",
+   "label": "Contoh blok 16",
+   "deskripsi": "small description contoh",
+   "posisi": "bawah",
+   "still": null
+  },
+  {
+   "kode": "contoh17",
+   "arc": "europe",
+   "tahun": "1259",
+   "label": "Contoh blok 17",
+   "deskripsi": "small description contoh",
+   "posisi": "atas",
+   "still": null
+  },
+  {
+   "kode": "contoh18",
+   "arc": "trade",
+   "tahun": "1259",
+   "label": "Contoh blok 18",
+   "deskripsi": "small description contoh",
+   "posisi": "bawah",
+   "still": null
+  },
+  {
+   "kode": "contoh19",
+   "arc": "islamic",
+   "tahun": "1260",
+   "label": "Contoh blok 19",
+   "deskripsi": "small description contoh",
+   "posisi": "atas",
+   "still": null
+  },
+  {
+   "kode": "contoh20",
+   "arc": "asia",
+   "tahun": "1260",
+   "label": "Contoh blok 20",
+   "deskripsi": "small description contoh",
+   "posisi": "bawah",
+   "still": null
+  },
+  {
+   "kode": "contoh21",
+   "arc": "mongol",
+   "tahun": "1261",
+   "label": "Contoh blok 21",
+   "deskripsi": "small description contoh",
+   "posisi": "atas",
+   "still": null
+  },
+  {
+   "kode": "contoh22",
+   "arc": "crusades",
+   "tahun": "1261",
+   "label": "Contoh blok 22",
+   "deskripsi": "small description contoh",
+   "posisi": "bawah",
+   "still": null
+  },
+  {
+   "kode": "contoh23",
+   "arc": "britain",
+   "tahun": "1262",
+   "label": "Contoh blok 23",
+   "deskripsi": "small description contoh",
+   "posisi": "atas",
+   "still": null
+  },
+  {
+   "kode": "contoh24",
+   "arc": "europe",
+   "tahun": "1262",
+   "label": "Contoh blok 24",
+   "deskripsi": "small description contoh",
+   "posisi": "bawah",
+   "still": null
+  },
+  {
+   "kode": "contoh25",
+   "arc": "trade",
+   "tahun": "1262",
+   "label": "Contoh blok 25",
+   "deskripsi": "small description contoh",
+   "posisi": "atas",
+   "still": null
+  },
+  {
+   "kode": "contoh26",
+   "arc": "islamic",
+   "tahun": "1263",
+   "label": "Contoh blok 26",
+   "deskripsi": "small description contoh",
+   "posisi": "bawah",
+   "still": null
+  },
+  {
+   "kode": "contoh27",
+   "arc": "asia",
+   "tahun": "1263",
+   "label": "Contoh blok 27",
+   "deskripsi": "small description contoh",
+   "posisi": "atas",
+   "still": null
+  },
+  {
+   "kode": "contoh28",
+   "arc": "mongol",
+   "tahun": "1264",
+   "label": "Contoh blok 28",
+   "deskripsi": "small description contoh",
+   "posisi": "bawah",
+   "still": null
+  },
+  {
+   "kode": "contoh29",
+   "arc": "crusades",
+   "tahun": "1264",
+   "label": "Contoh blok 29",
+   "deskripsi": "small description contoh",
+   "posisi": "atas",
+   "still": null
+  },
+  {
+   "kode": "contoh30",
+   "arc": "britain",
+   "tahun": "1264",
+   "label": "Contoh blok 30",
+   "deskripsi": "small description contoh",
+   "posisi": "bawah",
+   "still": null
+  }
+ ],
+ "judul_episode": "The World When Baghdad Fell (1251–1264)",
+ "kicker_background": "A WORLD IN ONE SLICE OF TIME",
+ "script": {
+  "path": "~/workspace/your_files/naskah-draft-revisi-1258-baghdad-20261221.md",
+  "penanda": [
+   "JN3",
+   "QUOTE LAYAR",
+   "B4-01"
+  ]
+ },
+ "background_judul": "The World When Baghdad Fell (1251–1264)",
+ "background_prompt": "Recreate reference background, title text only change: large title 'The World When Baghdad Fell', italic subtitle '(1251–1264)', ornament compass line, small caps 'A WORLD IN ONE SLICE OF TIME'; one parchment sheet, faint world map + compass, no rails/stills/years, 16:9.",
+ "model_rel": {
+  "jarak_rel": 34,
+  "tebal_rel": 5,
+  "font_arc": 24,
+  "radius_node": 7,
+  "radius_node_tujuan": 10,
+  "tebal_leader": 3,
+  "kartu_w": 300,
+  "kartu_h": 170,
+  "skala_min": 0.62,
+  "skala_maks": 1.38,
+  "gap_min": 55,
+  "gap_maks": 300,
+  "font_caption": 26,
+  "font_deskripsi": 22
+ },
+ "transisi": {
+  "contoh01->contoh02": {
+   "judul_babak": "ACT II · THE BILL ARRIVES",
+   "quote": {
+    "atribusi": "— Juwayni, on the earlier invasion, 1219–22 · not Baghdad",
+    "teks": "\"They came, they sapped, they burnt, they slew, they plundered and they departed.\"",
+    "terverifikasi": true
+   }
+  }
+ }
+}

@@ -1,0 +1,375 @@
+{
+ "_status": "CONTOH UJI rig, BELUM KUNCI, BUKAN DATA EPISODE. Posisi, rute, dan VO karangan uji; dipakai tools/test_rigging.py.",
+ "contoh": [
+  {
+   "nama": "terrain A dataran kering",
+   "level": "war",
+   "teks": "The army crossed the open steppe in line and halted before the enemy camp.",
+   "durasi_dtk": 8.0,
+   "war": {
+    "schematic": true,
+    "banner": false,
+    "blocks": [],
+    "encirclement": {
+     "ring": "celah",
+     "alasan_celah": "contoh uji",
+     "sektor": [
+      {
+       "pihak": "Mamluk",
+       "arah": "timur",
+       "pos_frac": [
+        [
+         0.72,
+         0.55
+        ],
+        [
+         0.72,
+         0.66
+        ],
+        [
+         0.72,
+         0.77
+        ],
+        [
+         0.77,
+         0.66
+        ]
+       ],
+       "pos_catatan": "[BELUM VERIFIED] schematic: contoh uji rig, bukan data episode",
+       "warna": [
+        24,
+        104,
+        96
+       ],
+       "grup": "mamluk",
+       "panah": false
+      }
+     ]
+    },
+    "gerak": {
+     "model_perang": "open_plain_terrain",
+     "catatan": "[BELUM VERIFIED] schematic: contoh uji rig, bukan data episode",
+     "terrain": "A",
+     "medan": [],
+     "regu": [
+      {
+       "id": "kolom",
+       "pihak": "Mamluk",
+       "asal_frac": [
+        0.4,
+        0.72
+       ]
+      }
+     ],
+     "fase": [
+      {
+       "regu": "kolom",
+       "aksi": "maju",
+       "rute_frac": [
+        [
+         0.62,
+         0.7
+        ]
+       ],
+       "mulai": {
+        "kata": "army",
+        "geser": 0.5
+       },
+       "selesai": {
+        "kata": "halted",
+        "geser": 0.4
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "nama": "terrain B sungai/arungan",
+   "level": "war",
+   "teks": "The army reached the ford, crossed in a thin column, and formed line again on the far bank.",
+   "durasi_dtk": 8.0,
+   "war": {
+    "schematic": true,
+    "banner": false,
+    "blocks": [],
+    "encirclement": {
+     "ring": "celah",
+     "alasan_celah": "contoh uji",
+     "sektor": [
+      {
+       "pihak": "Mamluk",
+       "arah": "timur",
+       "pos_frac": [
+        [
+         0.62,
+         0.22
+        ],
+        [
+         0.62,
+         0.33
+        ],
+        [
+         0.62,
+         0.44
+        ],
+        [
+         0.67,
+         0.33
+        ]
+       ],
+       "pos_catatan": "[BELUM VERIFIED] schematic: contoh uji rig, bukan data episode",
+       "warna": [
+        24,
+        104,
+        96
+       ],
+       "grup": "mamluk",
+       "panah": false
+      }
+     ]
+    },
+    "gerak": {
+     "model_perang": "open_plain_terrain",
+     "catatan": "[BELUM VERIFIED] schematic: contoh uji rig, bukan data episode",
+     "terrain": "B",
+     "medan": [
+      {
+       "jenis": "arungan",
+       "frac": [
+        0.375,
+        0.18,
+        0.45,
+        0.34
+       ]
+      }
+     ],
+     "regu": [
+      {
+       "id": "kolom",
+       "pihak": "Mamluk",
+       "asal_frac": [
+        0.17,
+        0.32
+       ]
+      }
+     ],
+     "fase": [
+      {
+       "regu": "kolom",
+       "aksi": "maju",
+       "rute_frac": [
+        [
+         0.32,
+         0.27
+        ],
+        [
+         0.41,
+         0.26
+        ],
+        [
+         0.5,
+         0.28
+        ]
+       ],
+       "mulai": {
+        "kata": "army",
+        "geser": 0.4
+       },
+       "selesai": {
+        "kata": "far bank",
+        "geser": 0.2
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "nama": "terrain C bukit/lereng",
+   "level": "war",
+   "teks": "The army climbed the ridge slowly, blown and ragged, and closed ranks at the top.",
+   "durasi_dtk": 8.0,
+   "war": {
+    "schematic": true,
+    "banner": false,
+    "blocks": [],
+    "encirclement": {
+     "ring": "celah",
+     "alasan_celah": "contoh uji",
+     "sektor": [
+      {
+       "pihak": "Mamluk",
+       "arah": "timur",
+       "pos_frac": [
+        [
+         0.72,
+         0.55
+        ],
+        [
+         0.72,
+         0.66
+        ],
+        [
+         0.72,
+         0.77
+        ],
+        [
+         0.77,
+         0.66
+        ]
+       ],
+       "pos_catatan": "[BELUM VERIFIED] schematic: contoh uji rig, bukan data episode",
+       "warna": [
+        24,
+        104,
+        96
+       ],
+       "grup": "mamluk",
+       "panah": false
+      }
+     ]
+    },
+    "gerak": {
+     "model_perang": "open_plain_terrain",
+     "catatan": "[BELUM VERIFIED] schematic: contoh uji rig, bukan data episode",
+     "terrain": "C",
+     "medan": [
+      {
+       "jenis": "lereng_naik",
+       "frac": [
+        0.5,
+        0.3,
+        0.66,
+        0.75
+       ]
+      }
+     ],
+     "regu": [
+      {
+       "id": "kolom",
+       "pihak": "Mamluk",
+       "asal_frac": [
+        0.42,
+        0.7
+       ]
+      }
+     ],
+     "fase": [
+      {
+       "regu": "kolom",
+       "aksi": "maju",
+       "rute_frac": [
+        [
+         0.6,
+         0.55
+        ]
+       ],
+       "mulai": {
+        "kata": "army",
+        "geser": 0.4
+       },
+       "selesai": {
+        "kata": "at the top",
+        "geser": 0
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "nama": "terrain D hutan/rawa",
+   "level": "war",
+   "teks": "The army waded into the marsh, lost its shape, and came out block by block.",
+   "durasi_dtk": 8.0,
+   "war": {
+    "schematic": true,
+    "banner": false,
+    "blocks": [],
+    "encirclement": {
+     "ring": "celah",
+     "alasan_celah": "contoh uji",
+     "sektor": [
+      {
+       "pihak": "Mamluk",
+       "arah": "timur",
+       "pos_frac": [
+        [
+         0.72,
+         0.55
+        ],
+        [
+         0.72,
+         0.66
+        ],
+        [
+         0.72,
+         0.77
+        ],
+        [
+         0.77,
+         0.66
+        ]
+       ],
+       "pos_catatan": "[BELUM VERIFIED] schematic: contoh uji rig, bukan data episode",
+       "warna": [
+        24,
+        104,
+        96
+       ],
+       "grup": "mamluk",
+       "panah": false
+      }
+     ]
+    },
+    "gerak": {
+     "model_perang": "open_plain_terrain",
+     "catatan": "[BELUM VERIFIED] schematic: contoh uji rig, bukan data episode",
+     "terrain": "D",
+     "medan": [
+      {
+       "jenis": "rawa",
+       "frac": [
+        0.5,
+        0.5,
+        0.66,
+        0.85
+       ]
+      }
+     ],
+     "regu": [
+      {
+       "id": "kolom",
+       "pihak": "Mamluk",
+       "asal_frac": [
+        0.4,
+        0.72
+       ]
+      }
+     ],
+     "fase": [
+      {
+       "regu": "kolom",
+       "aksi": "maju",
+       "rute_frac": [
+        [
+         0.58,
+         0.66
+        ]
+       ],
+       "mulai": {
+        "kata": "army",
+        "geser": 0.4
+       },
+       "selesai": {
+        "kata": "block by block",
+        "geser": 0.6
+       }
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

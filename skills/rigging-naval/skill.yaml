@@ -1,0 +1,5 @@
+name: "rigging-naval"
+title: "Rigging perang laut"
+description: "Rig gerak armada ship v4 terkunci: garis tempur, skuadron pecah dan bergabung, boarding, lari ke pelabuhan, olak dan angin. Pakai saat menulis atau memeriksa war.gerak dengan model_perang naval."
+category: "Work and knowledge"
+include_in_prompt: false

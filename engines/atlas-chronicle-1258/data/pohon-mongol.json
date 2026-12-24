@@ -1,0 +1,935 @@
+{
+ "_catatan": "Hanya hubungan eksplisit naskah (pohon-keluarga-mongol-alat-20261224.md §1). Tahun 'dari' = gerbang keadaan; tahun 1262/1263 untuk pajak/nikah/sekutu belum diverifikasi ke sumber. Nama tiga pangeran tidak ditulis.",
+ "header": {
+  "jochi": {
+   "teks": "HOUSE OF JOCHI",
+   "x": 300,
+   "y": 382,
+   "warna": [
+    96,
+    124,
+    84
+   ],
+   "dari": 1251
+  },
+  "saudara": {
+   "teks": "THE BROTHERS",
+   "x": 1015,
+   "y": 382,
+   "warna": [
+    154,
+    44,
+    36
+   ],
+   "dari": 1251
+  },
+  "chagatai": {
+   "teks": "CHAGATAI'S LANDS",
+   "x": 1685,
+   "y": 382,
+   "warna": [
+    112,
+    96,
+    140
+   ],
+   "dari": 1251
+  }
+ },
+ "kartu": {
+  "genghis": {
+   "x": 960,
+   "y": 262,
+   "w": 330,
+   "nama": "Genghis Khan",
+   "warna": [
+    176,
+    132,
+    62
+   ],
+   "tampil": [
+    {
+     "dari": 1206,
+     "sub": []
+    }
+   ]
+  },
+  "berke": {
+   "x": 300,
+   "y": 548,
+   "w": 250,
+   "nama": "Berke",
+   "warna": [
+    96,
+    124,
+    84
+   ],
+   "tampil": [
+    {
+     "dari": 1251,
+     "sub": [
+      "western steppe"
+     ]
+    },
+    {
+     "dari": 1257,
+     "sub": [
+      "western steppe",
+      "1257 · a Muslim"
+     ]
+    },
+    {
+     "dari": 1262,
+     "sub": [
+      "western steppe",
+      "Baybars' ally"
+     ]
+    }
+   ]
+  },
+  "mongke": {
+   "x": 625,
+   "y": 548,
+   "w": 250,
+   "nama": "Möngke",
+   "warna": [
+    176,
+    132,
+    62
+   ],
+   "tampil": [
+    {
+     "dari": 1251,
+     "sub": [
+      "Great Khan, 1251"
+     ],
+     "warna_sub": [
+      154,
+      44,
+      36
+     ]
+    },
+    {
+     "dari": 1259,
+     "sub": [
+      "Great Khan",
+      "died 1259"
+     ],
+     "redup": true
+    }
+   ]
+  },
+  "kublai": {
+   "x": 885,
+   "y": 548,
+   "w": 250,
+   "nama": "Kublai",
+   "warna": [
+    176,
+    132,
+    62
+   ],
+   "tampil": [
+    {
+     "dari": 1251,
+     "sub": [
+      "Möngke's",
+      "brother"
+     ]
+    },
+    {
+     "dari": 1253,
+     "sub": [
+      "sent southwest",
+      "toward Dali"
+     ]
+    },
+    {
+     "dari": 1260,
+     "sub": [
+      "Great Khan",
+      "Kaiping, 1260"
+     ]
+    }
+   ]
+  },
+  "hulagu": {
+   "x": 1145,
+   "y": 548,
+   "w": 250,
+   "nama": "Hulagu",
+   "warna": [
+    176,
+    132,
+    62
+   ],
+   "tampil": [
+    {
+     "dari": 1251,
+     "sub": [
+      "Möngke's",
+      "brother"
+     ]
+    },
+    {
+     "dari": 1253,
+     "sub": [
+      "sent west, to",
+      "Persia & Baghdad"
+     ]
+    },
+    {
+     "dari": 1260,
+     "sub": [
+      "Persia & Iraq,",
+      "Baghdad included"
+     ]
+    }
+   ]
+  },
+  "ariq": {
+   "x": 1405,
+   "y": 548,
+   "w": 250,
+   "nama": "Ariq Böke",
+   "warna": [
+    176,
+    132,
+    62
+   ],
+   "tampil": [
+    {
+     "dari": 1251,
+     "sub": [
+      "Kublai's younger",
+      "brother"
+     ]
+    },
+    {
+     "dari": 1260,
+     "sub": [
+      "Great Khan",
+      "Karakorum, 1260"
+     ],
+     "warna": [
+      154,
+      44,
+      36
+     ]
+    }
+   ]
+  },
+  "chagatai": {
+   "x": 1685,
+   "y": 548,
+   "w": 250,
+   "nama": "Chagatai",
+   "warna": [
+    112,
+    96,
+    140
+   ],
+   "tampil": [
+    {
+     "dari": 1251,
+     "sub": [
+      "son of Genghis",
+      "Central Asia"
+     ]
+    },
+    {
+     "dari": 1260,
+     "sub": [
+      "Central Asia"
+     ]
+    }
+   ]
+  },
+  "pangeran": {
+   "x": 250,
+   "y": 790,
+   "w": 300,
+   "nama": "His princes",
+   "warna": [
+    96,
+    124,
+    84
+   ],
+   "tampil": [
+    {
+     "dari": 1257,
+     "sub": [
+      "serve in cousins'",
+      "armies"
+     ],
+     "w": 270
+    },
+    {
+     "dari": 1261,
+     "sub": [
+      "of Berke's house",
+      "died under Hulagu"
+     ],
+     "nama": "Three princes",
+     "redup": true,
+     "w": 300
+    }
+   ]
+  },
+  "alghu": {
+   "x": 1400,
+   "y": 800,
+   "w": 235,
+   "nama": "Alghu",
+   "warna": [
+    112,
+    96,
+    140
+   ],
+   "tampil": [
+    {
+     "dari": 1260,
+     "sub": [
+      "Chagatai's",
+      "grandson"
+     ]
+    },
+    {
+     "dari": 1262,
+     "sub": [
+      "kept the taxes",
+      "turned on Ariq"
+     ]
+    }
+   ]
+  },
+  "orghana": {
+   "x": 1710,
+   "y": 800,
+   "w": 225,
+   "nama": "Orghana",
+   "warna": [
+    112,
+    96,
+    140
+   ],
+   "tampil": [
+    {
+     "dari": 1260,
+     "sub": [
+      "regent for her",
+      "small son"
+     ]
+    },
+    {
+     "dari": 1262,
+     "sub": [
+      "the displaced",
+      "regent"
+     ]
+    }
+   ]
+  },
+  "baybars": {
+   "x": 690,
+   "y": 800,
+   "w": 300,
+   "nama": "Baybars",
+   "warna": [
+    45,
+    105,
+    185
+   ],
+   "tampil": [
+    {
+     "dari": 1262,
+     "sub": [
+      "Mamluk sultan",
+      "ally, not family"
+     ]
+    }
+   ]
+  }
+ },
+ "relasi": {
+  "genghis-berke": {
+   "dari": 1206,
+   "kartu": [
+    "genghis",
+    "berke"
+   ],
+   "jalur": [
+    [
+     [
+      843,
+      321
+     ],
+     [
+      340,
+      486
+     ]
+    ]
+   ],
+   "warna": [
+    96,
+    124,
+    84
+   ],
+   "label": {
+    "teks": "grandson",
+    "x": 520,
+    "y": 392,
+    "warna": null,
+    "ukuran": 24
+   },
+   "putus": false,
+   "tebal": 4
+  },
+  "genghis-chagatai": {
+   "dari": 1206,
+   "kartu": [
+    "genghis",
+    "chagatai"
+   ],
+   "jalur": [
+    [
+     [
+      1081,
+      321
+     ],
+     [
+      1645,
+      486
+     ]
+    ]
+   ],
+   "warna": [
+    112,
+    96,
+    140
+   ],
+   "label": {
+    "teks": "son",
+    "x": 1420,
+    "y": 392,
+    "warna": null,
+    "ukuran": 24
+   },
+   "putus": false,
+   "tebal": 4
+  },
+  "saudara": {
+   "dari": 1251,
+   "kartu": [
+    "mongke",
+    "ariq"
+   ],
+   "jalur": [
+    [
+     [
+      625,
+      486
+     ],
+     [
+      625,
+      452
+     ],
+     [
+      1405,
+      452
+     ],
+     [
+      1405,
+      486
+     ]
+    ],
+    [
+     [
+      885,
+      452
+     ],
+     [
+      885,
+      486
+     ]
+    ],
+    [
+     [
+      1145,
+      452
+     ],
+     [
+      1145,
+      486
+     ]
+    ]
+   ],
+   "warna": [
+    176,
+    132,
+    62
+   ],
+   "label": {
+    "teks": "brothers",
+    "x": 1015,
+    "y": 428,
+    "warna": [
+     154,
+     44,
+     36
+    ],
+    "ukuran": 23,
+    "sampai": 1259
+   },
+   "putus": false,
+   "tebal": 4,
+   "kartu_lain": [
+    "kublai",
+    "hulagu"
+   ]
+  },
+  "sepupu-mongke": {
+   "dari": 1251,
+   "kartu": [
+    "berke",
+    "mongke"
+   ],
+   "jalur": [
+    [
+     [
+      427,
+      576
+     ],
+     [
+      498,
+      576
+     ]
+    ]
+   ],
+   "warna": [
+    154,
+    90,
+    60
+   ],
+   "label": {
+    "teks": "cousins",
+    "x": 462,
+    "y": 628,
+    "warna": [
+     154,
+     90,
+     60
+    ],
+    "ukuran": 23
+   },
+   "putus": true,
+   "tebal": 3,
+   "sampai": 1258
+  },
+  "perang-berke-hulagu": {
+   "dari": 1262,
+   "kartu": [
+    "berke",
+    "hulagu"
+   ],
+   "jalur": [
+    [
+     [
+      400,
+      608
+     ],
+     [
+      400,
+      650
+     ],
+     [
+      1100,
+      650
+     ],
+     [
+      1100,
+      608
+     ]
+    ]
+   ],
+   "warna": [
+    154,
+    44,
+    36
+   ],
+   "label": {
+    "teks": "cousins — at war, 1262",
+    "x": 800,
+    "y": 674,
+    "warna": [
+     154,
+     44,
+     36
+    ],
+    "ukuran": 25
+   },
+   "putus": true,
+   "tebal": 3,
+   "konflik": true
+  },
+  "berke-pangeran": {
+   "dari": 1257,
+   "kartu": [
+    "berke",
+    "pangeran"
+   ],
+   "jalur": [
+    [
+     [
+      250,
+      608
+     ],
+     [
+      250,
+      730
+     ]
+    ]
+   ],
+   "warna": [
+    96,
+    124,
+    84
+   ],
+   "label": null,
+   "putus": true,
+   "tebal": 3
+  },
+  "chagatai-alghu": {
+   "dari": 1260,
+   "kartu": [
+    "chagatai",
+    "alghu"
+   ],
+   "jalur": [
+    [
+     [
+      1625,
+      609
+     ],
+     [
+      1450,
+      739
+     ]
+    ]
+   ],
+   "warna": [
+    112,
+    96,
+    140
+   ],
+   "label": {
+    "teks": "grandson",
+    "x": 1622,
+    "y": 682,
+    "warna": null,
+    "ukuran": 23
+   },
+   "putus": false,
+   "tebal": 4
+  },
+  "alghu-orghana": {
+   "dari": 1263,
+   "kartu": [
+    "alghu",
+    "orghana"
+   ],
+   "jalur": [
+    [
+     [
+      1520,
+      800
+     ],
+     [
+      1596,
+      800
+     ]
+    ]
+   ],
+   "warna": [
+    154,
+    44,
+    36
+   ],
+   "label": {
+    "teks": "married",
+    "x": 1558,
+    "y": 776,
+    "warna": [
+     154,
+     44,
+     36
+    ],
+    "ukuran": 20
+   },
+   "putus": false,
+   "tebal": 3,
+   "konflik": true
+  },
+  "pajak": {
+   "dari": 1262,
+   "kartu": [
+    "alghu",
+    "ariq"
+   ],
+   "jalur": [
+    [
+     [
+      1400,
+      740
+     ],
+     [
+      1400,
+      609
+     ]
+    ]
+   ],
+   "warna": [
+    154,
+    44,
+    36
+   ],
+   "label": {
+    "teks": "kept Ariq Böke's taxes",
+    "x": 1255,
+    "y": 700,
+    "warna": [
+     154,
+     44,
+     36
+    ],
+    "ukuran": 23
+   },
+   "putus": true,
+   "tebal": 3,
+   "konflik": true
+  },
+  "sekutu-baybars": {
+   "dari": 1262,
+   "kartu": [
+    "berke",
+    "baybars"
+   ],
+   "jalur": [
+    [
+     [
+      360,
+      608
+     ],
+     [
+      360,
+      700
+     ],
+     [
+      690,
+      700
+     ],
+     [
+      690,
+      740
+     ]
+    ]
+   ],
+   "warna": [
+    122,
+    90,
+    52
+   ],
+   "label": null,
+   "putus": true,
+   "tebal": 3
+  },
+  "usurper": {
+   "dari": 1260,
+   "kartu": [
+    "kublai",
+    "ariq"
+   ],
+   "jalur": [
+    [
+     [
+      885,
+      478
+     ],
+     [
+      1405,
+      478
+     ]
+    ]
+   ],
+   "warna": [
+    154,
+    44,
+    36
+   ],
+   "label": {
+    "teks": "each called the other a usurper",
+    "x": 1145,
+    "y": 429,
+    "warna": [
+     154,
+     44,
+     36
+    ],
+    "ukuran": 24
+   },
+   "putus": true,
+   "tebal": 4,
+   "konflik": true,
+   "retak": [
+    1275,
+    446,
+    486
+   ],
+   "kartu_lain": [
+    "hulagu"
+   ]
+  }
+ },
+ "keadaan": {
+  "dasar-1257": {
+   "tahun": 1257,
+   "judul": "The Mongol Family",
+   "subjudul": "one family, one empire — 1257",
+   "kartu": [
+    "genghis",
+    "berke",
+    "mongke",
+    "kublai",
+    "hulagu",
+    "ariq",
+    "chagatai",
+    "pangeran"
+   ],
+   "relasi": [
+    "genghis-berke",
+    "genghis-chagatai",
+    "saudara",
+    "sepupu-mongke",
+    "berke-pangeran"
+   ],
+   "sorot": [],
+   "plakat": "“Berke still acknowledged Möngke. The family still called itself one empire.”",
+   "warna_rumah": true
+  },
+  "retak-1264": {
+   "tahun": 1264,
+   "judul": "The Mongol Family, Divided",
+   "subjudul": "two Great Khans · cousins at war — 1260–1264",
+   "kartu": [
+    "genghis",
+    "berke",
+    "mongke",
+    "kublai",
+    "hulagu",
+    "ariq",
+    "chagatai",
+    "pangeran",
+    "alghu",
+    "orghana",
+    "baybars"
+   ],
+   "relasi": [
+    "genghis-berke",
+    "genghis-chagatai",
+    "saudara",
+    "usurper",
+    "perang-berke-hulagu",
+    "berke-pangeran",
+    "chagatai-alghu",
+    "alghu-orghana",
+    "pajak",
+    "sekutu-baybars"
+   ],
+   "sorot": [],
+   "plakat": "“Four Mongol colours, four courts, four armies. One family, no longer one empire.”",
+   "warna_rumah": false
+  },
+  "SH015": {
+   "tahun": 1257,
+   "judul": "The Mongol Family",
+   "subjudul": "one family, one empire — 1257",
+   "kartu": [
+    "genghis",
+    "berke",
+    "mongke",
+    "kublai",
+    "hulagu",
+    "ariq",
+    "chagatai"
+   ],
+   "relasi": [
+    "genghis-berke",
+    "genghis-chagatai",
+    "saudara",
+    "sepupu-mongke"
+   ],
+   "sorot": [
+    "berke",
+    "sepupu-mongke"
+   ],
+   "plakat": null,
+   "warna_rumah": true
+  },
+  "SH022": {
+   "tahun": 1257,
+   "judul": "The Mongol Family",
+   "subjudul": "one family, one empire — 1257",
+   "kartu": [
+    "genghis",
+    "berke",
+    "mongke",
+    "kublai",
+    "hulagu",
+    "ariq",
+    "chagatai",
+    "pangeran"
+   ],
+   "relasi": [
+    "genghis-berke",
+    "genghis-chagatai",
+    "saudara",
+    "sepupu-mongke",
+    "berke-pangeran"
+   ],
+   "sorot": [
+    "pangeran",
+    "berke-pangeran"
+   ],
+   "plakat": null,
+   "warna_rumah": true
+  },
+  "SH026": {
+   "tahun": 1251,
+   "judul": "The Mongol Family",
+   "subjudul": "one family, one empire — 1251",
+   "kartu": [
+    "genghis",
+    "berke",
+    "mongke",
+    "kublai",
+    "hulagu",
+    "ariq",
+    "chagatai"
+   ],
+   "relasi": [
+    "genghis-berke",
+    "genghis-chagatai",
+    "saudara",
+    "sepupu-mongke"
+   ],
+   "sorot": [
+    "mongke",
+    "kublai",
+    "hulagu",
+    "ariq",
+    "saudara"
+   ],
+   "plakat": null,
+   "warna_rumah": true
+  }
+ }
+}

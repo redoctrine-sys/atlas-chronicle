@@ -83,6 +83,30 @@ Periksa frame hasil rakitan episode map-timeline terhadap peta v4 dan layout v6.
 - **Marker lampau dan posisi panel (DIPUTUSKAN #3/#7, disetujui Skipper 2026-12-09; diselaraskan dengan lapisan kolase L14):** aktif 22 px; lampau 14 px; titik 5 px sesudah **6** event atau ganti bab; cincin denyut sekali per event; kilasan 0,6 dtk DITOLAK. Pelanggaran = GAGAL. **Posisi panel:** panel still **posisi dinamis per shot** (ukuran panel mengikuti `story-and-shots` §"Aturan still episode 2+" (ep1 560×315 dinamis; ep2+ uji panel besar di 1080p, ukuran final menunggu vonis mata; di war boleh di bawah lantai 440 sampai lebar 320 skala ep1)), dan lokasi event dijaga tetap terlihat lewat kamera/pemilihan slot. Yang digerbang: **lokasi event tidak tertutup panel/lembar fakta selama panel tampil** = GAGAL bila tertutup; posisi tetap bukan gerbang.
 - **Wajah dan glif still AI (K1=A; story-and-shots "Tanpa glif").** Wajah tokoh BERNAMA terlihat (termasuk profil sebagian/tiga perempat) = GAGAL. Glif apa pun di still (huruf, angka, tanda tangan, tulisan di buku/gulungan) = GAGAL. **K1-B — arah hadap per peran (ditempel 2026-12-11, rework still segmen 2; Skipper 2026-12-11 08:26):** satu still GAGAL bila ada kelompok anonim dominan yang membelakangi kamera tanpa alasan narasi (menghadap subjek/altar/takhta/tawanan, atau berjalan menjauh) — kecuali kelompok itu berkerudung/berhelm penuh atau jauh-tak-berwajah. Aturan dari-belakang HANYA untuk tokoh bernama; figuran anonim BOLEH menghadap kamera (map-timeline §5, K1-B; video-prompt-craft). Kasus nyata: 4 still segmen 2 v1 (s17/s23/s24/s28) gagal karena prompt menulis "all seen from behind" untuk figuran anonim; digenerate ulang sebagai v2.
 
+## Cek still bersih + inset data sheet ep2+ (aturan uji, 24 Des)
+
+Redaksi penuh di `../map-timeline/ATURAN-AKTIF.md`; semua butir di bawah
+**aturan uji**, temuannya dicatat WARN untuk vonis mata, bukan GAGAL
+otomatis. Cek kebenaran isi, masa, wajah, dan glif di atas tetap
+berlaku penuh.
+
+- Inset anchor hanya di data sheet [G24-INSET] (belum kunci): pin dan
+  nama sesuai tempat beat itu, terbaca di lebar ponsel; isinya
+  potongan wilayah, bukan dunia utuh [UP-INSET]. Still fullscreen bersih tanpa inset; still penanda
+  tempat wajib didahului zoom-in lokasi (catatan Skipper 2026-12-24
+  12:05, [UP-URUT], [UP-STILL]). Status [UP-…]:
+  ATURAN UJI PROLOG, belum kunci final sampai klip bersuara divonis mata/telinga Skipper.
+- Isi still cocok dengan kata kejadiannya: siapa yang bertindak di VO
+  harus terbaca bertindak di gambar (kasus: pelabuhan untuk kalimat
+  tentang raja berperang, ditolak di v5).
+- Label api = nama yang diucapkan VO [UP-API].
+- V1 (2 dtk, aturan uji) hanya untuk still; jangan dipakai menilai
+  peta, pohon keluarga, atau data sheet [G24-V].
+- V2: still orang biasa punya tempat, benda, tindakan khas blok; detail
+  tanpa sumber tetap [BELUM VERIFIED] [G24-V].
+- S1: still rel memuat masalah blok [G24-S1].
+- S2: kedua shot pasangan janji ada dan berubah keadaan [G24-S2].
+
 ## Putusan dan pencatatan
 
 - Beri setiap gambar satu putusan: LULUS, PERBAIKI (sebutkan variabel tunggal yang diubah), atau GAGAL (generate ulang dengan kunci prompt yang diperketat).

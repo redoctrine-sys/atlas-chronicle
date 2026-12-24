@@ -246,8 +246,11 @@ Klasifikasikan setiap temuan sebelum memutuskan; kelas menentukan tindakan.
   di script dan boice overnya loh" — ringkasan ditulis di naskah
   dan diucapkan VO sebagai baris tersendiri di batas blok/babak,
   bukan hanya teks selingan; teks layar tetap quote+judul babak.
-  Urutan ringkasan VO → hening 3 dtk adalah urutan klip uji 2
-  pass A yang divonis durasinya; urutan pass B belum divonis. Rinci
+  Urutan klip uji 2 pass A saat itu (ringkasan VO sebelum hening
+  3 dtk) DIGANTIKAN 2026-12-23 11:48 WIB (vonis Skipper "Ikuti
+  saran opus", aturan uji Blok 4): hening 3 dtk dulu, baru kartu
+  judul + ringkasan VO — kemudian [DIGANTIKAN 2026-12-23 17:40]
+  (seksi "Vonis kenikmatan menonton" di bawah). Rinci
   satu rumah: story-and-shots §"Aturan still episode 2+".
 - Pembeda selingan jeda napas (aturan baru Skipper 2026-12-21
   14:41 WIB, ep2+): "Beda full screen antar babak, antar blok
@@ -1502,14 +1505,16 @@ Skipper: "Setelah ini kunci region map. Tactical map apply ini semua juga. Setel
 
 Skipper membalas contact sheet lima level terkunci: "Regrading warna mapnya. Acuannya adalah war map dan micro map".
 
-- **Acuan:** war 350 + micro 10, tidak digrade ulang. **Digarde:** world/region/tactical ke tan-sepia hangat war/micro — B turun kuat, G turun sedang, saturasi + kontras naik lembut. Parameter terkunci: gain R 0,985 G 0,94 B 0,855 (biru-dominan 0,93, skala biru 0,18), sat boost 0,18 berkurang pada piksel jenuh, kontras 1,06 pivot 0,65, luar plat putih dilindungi.
+- **Acuan:** war 350 + micro 10 saat itu [DIGANTIKAN: zoom micro 20 km, Skipper 2026-12-23 10:33], tidak digrade ulang. **Digarde:** world/region/tactical ke tan-sepia hangat war/micro — B turun kuat, G turun sedang, saturasi + kontras naik lembut. Parameter terkunci: gain R 0,985 G 0,94 B 0,855 (biru-dominan 0,93, skala biru 0,18), sat boost 0,18 berkurang pada piksel jenuh, kontras 1,06 pivot 0,65, luar plat putih dilindungi.
 - **Pembeda dipertahankan:** teal Abbasid tetap hijau-dominan, pink Zengid tetap merah-dominan, olive world tetap terbedakan dari laut krem; sungai/teal biru-dominan dilindungi sebagian; tinta label + titik merah kota tetap terbaca; plakat subtitle/legend/border+tab inset dilindungi; isi inset parent ikut digrade (world di region, region di tactical, tactical di war; war di micro sudah acuan).
 - **Median terukur** (eksklusi putih + teks gelap, metode sama sebelum/sesudah): world (237,222,187)->(239,211,157), region (228,217,189)->(230,206,160), tactical (230,220,194)->(232,210,165), acuan war (235,206,157), micro (236,210,163). Frame 1920x1080, sudut luar putih.
 - **Hanya warna map berubah:** zoom world/region2000/tactical1000/war350/micro10 (micro kini 20 km, Skipper 2026-12-23 10:33 — lihat seksi vonis micro 20 di akhir), inset parent, legend 272, subtitle Alegreya 24 y1029, judul divider, shield polos terverifikasi, river curve, kota tanpa ring, sea presisi, border sobekan plat buku tetap.
 - Propagasi: renderer `mapstyle/regrading_war_micro.py`, config `style.regrading_war_micro_terkunci` model `regrading-acuan-war-micro-tan-sepia` 24 blok + episode yaml, gate `regrading_war_micro` ERROR ep2+ (menolak tanpa regrading/model lama), skill map-timeline/story-and-shots/video-qa/atlas-chronicle-engine, checklist. Acuan: contact-sheet-lima-level-regrading-20261222.png + contact-sheet-sebelum-sesudah-regrading-20261222.png.
 - Belum selesai, jangan diklaim: integrasi render produksi block_engine masih layout ep1 (fungsi grade + gate tersedia, jalur render produksi belum memakai grade ini); label ZENGID Mosul masih salah entitas 1257 (Lu'lu').
 
-## Sea region = warna sungai war — TERKUNCI 2026-12-22 23:24 WIB
+## Sea region lama — DIGANTIKAN (riwayat kunci 2026-12-22 23:24 WIB, bukan aturan aktif)
+
+> DIGANTIKAN: sea aktif episode 2+ = wash kebiruan lembut region+tactical dan sea world D tonality land micro; satu sumber `skills/map-timeline/ATURAN-AKTIF.md` baris World + Region/tactical coloring. Seksi ini riwayat.
 
 Skipper membalas contact sheet lima level regrading: "Bagian sea di region samakan warnanya dengan sungai di war map".
 
@@ -1545,7 +1550,7 @@ Skipper: "Micro denah castle", meneruskan kandidat 20:38 "20km. Tapi castle jang
 
 ### Empat perbaikan Opus (Skipper 2026-12-23 00:01, konsul Opus)
 
-Skipper: world laut tidak kebiruan tapi berwarna+grading seperti micro; cara fill sea region/tactical salah; warna berbeda dekat box subtitle/legend salah masking lagi; border judul atas ditinggikan karena seperti di-scale ke bawah. Konsul Opus (brief+jawaban `produksi-1258/loop-micro-war/brief-opus-empat-perbaikan-20261223.md` + `opus-empat-perbaikan-20261223.md`): (1) World sea grading micro — inti sungai micro terukur Kowalski (212,195,163), pigmen wash world (201,185,157) opacity 0,75, `sea_wash_cfg(level='world')`, level kebiruan hanya region+tactical, inset WORLD ikut parent world asli. (2) Sea region/tactical jalur Sonnet benar: masking selection ~land land-mask asli di `render_base` sebelum pantai/tekstur/label/furniture; fill paksa frame jadi/polygon kira-kira/heuristik warna dilarang. (3) Bercak dekat subtitle/legend = tambalan clone + `harmoniskan_patch` di frame final (selection warna mengenai plakat krem); produksi wajib render dari base/data, builder tidak boleh membuka PNG frame contoh, tidak ada patch/harmonisasi sesudah furniture; bukti diff dengan/tanpa furniture = 0 di luar rect furniture+12px. Frame contoh rantai lama yang bercaknya terbakar tidak diklaim bersih — dibersihkan hanya dengan render ulang dari data (integrasi render produksi masih terbuka). (4) Judul atas ditinggikan: ornamen 43->58px aspek aset 1200x137 dijaga (resize non-uniform lama penyebab gepeng), rect tinggi 92->108 y62-170, pusat teks dy79, garis dy102,4, font31/padding81/skala horizontal 0,90/y62 tetap, keep-out label y62-182. Config 24 blok + episode yaml, gate `sea_region` menolak world kebiruan lama, gate `judul_atas_region` menolak model/tinggi gepeng lama.
+Skipper: world laut tidak kebiruan tapi berwarna+grading seperti micro; cara fill sea region/tactical salah; warna berbeda dekat box subtitle/legend salah masking lagi; border judul atas ditinggikan karena seperti di-scale ke bawah. Konsul Opus (brief+jawaban `produksi-1258/loop-micro-war/brief-opus-empat-perbaikan-20261223.md` + `opus-empat-perbaikan-20261223.md`): (1) [DIGANTIKAN sea world D tonality land micro 2026-12-23] World sea grading micro lama — inti sungai micro terukur Kowalski (212,195,163), pigmen wash world (201,185,157) opacity 0,75, `sea_wash_cfg(level='world')`, level kebiruan hanya region+tactical, inset WORLD ikut parent world asli. (2) Sea region/tactical jalur Sonnet benar: masking selection ~land land-mask asli di `render_base` sebelum pantai/tekstur/label/furniture; fill paksa frame jadi/polygon kira-kira/heuristik warna dilarang. (3) Bercak dekat subtitle/legend = tambalan clone + `harmoniskan_patch` di frame final (selection warna mengenai plakat krem); produksi wajib render dari base/data, builder tidak boleh membuka PNG frame contoh, tidak ada patch/harmonisasi sesudah furniture; bukti diff dengan/tanpa furniture = 0 di luar rect furniture+12px. Frame contoh rantai lama yang bercaknya terbakar tidak diklaim bersih — dibersihkan hanya dengan render ulang dari data (integrasi render produksi masih terbuka). (4) Judul atas ditinggikan: ornamen 43->58px aspek aset 1200x137 dijaga (resize non-uniform lama penyebab gepeng), rect tinggi 92->108 y62-170, pusat teks dy79, garis dy102,4, font31/padding81/skala horizontal 0,90/y62 tetap, keep-out label y62-182. Config 24 blok + episode yaml, gate `sea_region` menolak world kebiruan lama, gate `judul_atas_region` menolak model/tinggi gepeng lama.
 
 
 ## Perbaikan repo sesudah review skill editor — 2026-12-23
@@ -1627,7 +1632,7 @@ soft-knee 0,97. Coklat1/2/3 (dE 9,0-15,5, terlalu gelap-kuning)
 dan kandidat land micro TIDAK dipilih. Sea region/tactical tetap
 kebiruan lembut, wash dosis +1 [HARD H3 digantikan 11:09], sea world D utuh. Model:
 grading-base-dosis1-land-region-tactical-land-micro-20261223.
-Acuan: contact-sheet-lima-level-final-dosis1-20261223.png.
+Acuan: manifest tools/acuan-terkunci.json (sheet lima level DITARIK 2026-12-23 19:25).
 Commit atas vonis ini; push paket kunci atas perintah Skipper 2026-12-23 07:22 (HEAD 2fbdc84).
 
 ### Range coklat RGB terkunci — 2026-12-23 07:10 WIB
@@ -1789,3 +1794,441 @@ gate `tools/cek_aturan_aktif.py` menolak dua aturan bertentangan
 aktif (lolos sesudah pembersihan), hasil produksi wajib di-diff
 terhadap acuan terkunci sebelum ditunjukkan ke Skipper. Belum
 commit/push, menunggu vonis paket; hunk EDGE_AA tidak disentuh.
+
+## Aturan CUT/SCENE — ATURAN UJI Blok 4, belum kunci final (vonis Skipper 2026-12-23 11:48 WIB)
+
+Skipper: **"Ikuti saran opus"** atas
+`~/workspace/your_files/usulan-aturan-cut-scene-opus-blok4-20261223.md`
+(22 keputusan bagian 5 + 12 keputusan bagian 4 putaran kedua).
+Artinya: seluruh rekomendasi Opus di bawah **diadopsi sebagai
+ATURAN UJI untuk klip Blok 4 Baghdad bersuara**, bukan kunci
+final. Sesuai saran Opus keputusan 22, aturan ini baru boleh
+dikunci final sesudah klip Blok 4 bersuara (VO+BGM/SFX) divonis
+mata/telinga Skipper. Sampai vonis itu: jangan jadikan gate
+ERROR, jangan klaim terkunci, dan kunci lama Skipper yang
+bertentangan tetap menang. Seksi ini **satu-satunya sumber**
+aturan cut/scene uji; `skills/map-timeline/ATURAN-AKTIF.md`,
+`skills/map-timeline/SKILL.md`, dan `skills/story-and-shots/SKILL.md`
+hanya menunjuk ke sini (aturan anti-revert 11:22-11:23).
+
+Label sumber Opus dipertahankan: **[K]** sudah terkunci Skipper,
+**[B]** usulan baru Opus, **[T]** asal editing taste, status
+usulan uji. Batas data: durasi shot/offset terukur dari manifest
+VO Helio (Blok 4 total 149,99 dtk termasuk hening 3 dtk); detik
+kata masih **PERKIRAAN** (proporsional, ASR/forced alignment
+belum jalan) — semua angka "±" perkiraan, bukan fakta timing.
+
+### Dasar waktu
+
+- **R1 [B]** Semua timing diikat ke `kata_ts` hasil forced
+  alignment. Selama belum ada, gate timing hanya peringatan dan
+  semua detik kata berstatus PERKIRAAN.
+- **R2 [K-turunan]** Satu shot = satu baris VO. Shot berakhir di
+  akhir VO + `jeda_sesudah`. Visual tidak memperpanjang shot
+  tanpa jeda yang divonis Skipper. Tiga jeda tambahan Blok 4
+  disetujui sebagai uji (keputusan 9): sesudah "refused" 0,6 dtk
+  (B4-04), NAPAS B4-08 1,2 dtk, hold B4-13 0,9 dtk — total
+  +2,7 dtk, blok ±152,7 dtk. Batas umum uji: maks 3 jeda
+  tambahan per blok, masing-masing ≤1,5 dtk (R19).
+
+### Beat
+
+- **R3 [B] Definisi beat.** Beat = perubahan visual terikat satu
+  kata VO, onset **0–300 ms sesudah kata itu, maksimal 1 dtk**
+  (sama batas lag panel [K]). Yang dihitung: cut/zoom, pin/label
+  event pop, shield masuk/keluar, panah mulai/kepala tiba,
+  pasukan mulai/berhenti, wash berubah, panel masuk/keluar,
+  bingkai still berganti. Yang **tidak** dihitung: animasi idle,
+  label pop tanpa kata VO.
+- **R4 [B] Jarak antarbeat maksimum.** Peta mengikuti ambang
+  terkunci Skipper: >3 dtk peringatan, >6 dtk wajib alasan/ganti
+  visual [K]. **Still/panel: maksimal 5 dtk per bingkai**;
+  hold intim orang biasa boleh sampai 7 dtk bila alasan tertulis.
+  Hening selingan bebas. (Keputusan 10: disetujui sebagai uji.)
+- **R5 [B]** Sesudah cut, beat isi pertama ≤1,5 dtk. **Shot
+  >9 dtk wajib ≥3 beat.**
+- **R6 [B] Batas kepadatan.** Jarak minimal antarbeat 0,4 dtk,
+  maksimal 2 elemen baru per beat. Dua konsep disebut berbeda
+  (mis. Georgia lalu Armenia) = dua beat terpisah.
+- **R7 [B] Peta diam.** **Jam peta diam hanya direset beat yang
+  memenuhi R3** (terikat kata VO; keputusan 11). Label pop tanpa
+  kata VO tidak mereset jam. **`alasan_peta_diam` hanya sah
+  sampai 8 dtk**; di atas itu wajib ganti visual (keputusan 10).
+  **[DIGANTIKAN 2026-12-24]** batas 8 dtk dicabut: peta diam >3 dtk
+  peringatan, >6 dtk wajib alasan tertulis/ganti visual (R4).
+- Shot panjang tanpa cut sah selama beat di dalamnya berubah
+  (skill editor 05, Kuat); shot ≥12 dtk tanpa info baru
+  diselesaikan dengan selingan fullscreen yang sudah ada atau
+  satu beat baru di dalam shot, **bukan cut tambahan** sebagai
+  default uji (putaran kedua keputusan 3). Beat accent jatuh di
+  kata aksen VO, bukan di titik cut (02); impact SFX tetap
+  ≥0,15 dtk dari kata pukulan.
+
+### Matriks transisi (lengkap, uji Blok 4)
+
+| Dari→ke | Aturan uji | Catatan |
+|---|---|---|
+| region→tactical | [K] **zoom 0,8 dtk**, jangkar titik layar sama, tanpa blend/pan. [B] Zoom mulai tepat frame pertama shot; panel/chip shot sebelumnya keluar ≥0,3 dtk sebelum zoom | Panel diam di atas peta bergerak = dua gerak bertumpuk |
+| tactical→war | **[B] cut bersih, kota jangkar di titik layar yang sama**, inset berganti di frame cut (keputusan 1 + putaran kedua 5) | Base war generatif ≠ render tactical; zoom kontinu memaksa blend = transisi bertumpuk yang tidak disukai Skipper [K] |
+| war→tactical, micro→war | [B] cut bersih, jangkar sama (keputusan 2). Sebelum micro→war, hold hasil micro ≥1 dtk | Hasil kontak terbaca dulu |
+| war→micro | [K] cut bersih. [B] **Sisi war wajib ada**; kalau tidak ada, sisipkan war ≥1 dtk. Kotak extent micro muncul di war ≥0,5 dtk sebelum cut sebagai aba-aba. Jangkar micro = extent event, bukan otomatis kota | Memperbaiki pola B4-08→09; extent box = jangkar QC (07, target QC saja) |
+| war→region (lompat dua level) | [B] **lewat panel penyangga**: panel/still yang sudah tampil dibawa melewati cut, peta berganti di bawahnya (keputusan 3) | Lompatan skala tidak terlihat |
+| peta→still | [B] cut bersih di kata pertama yang menamai isi still. Panel non-fullscreen fade 0,10 dtk (angka ep1) | — |
+| still→peta | [B] cut bersih ke peta dalam state akhir terakhirnya; beat peta pertama ≤1,5 dtk | Kembali ke peta langsung terbaca "peta bekerja" |
+| antarblok | [DIGANTIKAN 2026-12-23 Rel Fullscreen — riwayat] [K] **hard cut gambar; hanya teks kartu selingan yang fade 0,2–0,3 dtk** | Mendamaikan hard cut [K] vs fade selingan diagnosis ep1 |
+| cut di dalam shot | [B] hanya di batas klausa VO (jeda ≥0,15 dtk), tidak pernah di tengah kata; segmen sesudah cut minimal 1,0 dtk | — |
+| gerak kamera | [K-turunan] satu gerak per transisi, tanpa blend dua peta; **zoom hanya region→tactical**. [T] still boleh berganti bingkai (crop) di isyarat VO | Grammar transisi tetap tiga jenis (zoom 0,8 dalam arc, cut bersih, selingan fullscreen), tanpa grammar baru (06) |
+
+### Panel
+
+- **R8 [K+B]** Lag masuk ≤1 dtk [K], target ≤300 ms [B, target
+  bukan gate]. `panel_kata_kunci` **boleh diganti ke kata pertama
+  yang menamai isi panel** (keputusan 5; mis. B4-08 "walls",
+  B4-17 "emptied", T3 B4-01 "al-Musta'sim" keputusan 16) supaya
+  still/panel hadir sejak detik 0. Ini kolom assembly, bukan
+  kata naskah — naskah terkunci v1.0 tidak berubah.
+- **R9 [B] Durasi minimal tampil panel:** **T3 3,5 dtk; P3 3,0
+  dtk; A3 4,0 dtk; chip C3c 1,5 dtk; still panel 2,5 dtk**
+  (keputusan 12).
+- **R10 [B] Panel boleh melintasi cut bersih sebagai penyangga,
+  tidak boleh melintasi zoom** (keputusan 12). Panel tidak keluar
+  bersamaan beat peta lain (jarak minimal 0,4 dtk). Maksimal satu
+  panel + satu chip sekaligus.
+- **R11 [B]** Isi panel tidak mendahului cerita: baris
+  "Surrendered/Executed" di T3 B4-01 **dibuang** (keputusan 16),
+  cukup Reigned dan Dynasty; T3 dikaitkan ke kata
+  "al-Musta'sim", bukan "Baghdad".
+- **R12 [K]** STILL-HARD: panel tidak menutupi pasukan, panah,
+  atau kontak. Still war hanya untuk enum `aksi_cerita`.
+- **Panel data T3/P3/A3 dihitung dalam porsi still** (keputusan
+  6). Chip tidak dihitung sebagai still.
+- **A3 tanpa counter** (putaran kedua keputusan 6): angka yang
+  di-hedge tidak dianimasikan counter (counter menyiratkan angka
+  pasti); reveal statis hedge-first berdampingan [K] + hold
+  1–2 dtk. A3 tidak "bergantian" — berdampingan terkunci.
+
+### Still-dominan vs fullscreen selingan
+
+- **R13 [B, uji]** Dua hal dibedakan (keputusan 4):
+  **still-dominan** = still ≥80% layar dengan **keymap kecil
+  tetap ada**, boleh sepanjang shot (≤12 dtk) asal bingkai
+  berganti mengikuti R4 (maks 5 dtk/bingkai); **fullscreen tanpa
+  keymap** = selingan **3–4 dtk saja** [K], bukan fase.
+- **R14 [K]** Tokoh bernama dari belakang/jauh/siluet; T3
+  pengecualian token. Pertempuran tidak tampil fullscreen.
+- **Target still war diturunkan mengikuti enum `aksi_cerita`**
+  (keputusan 7): enum menang, target 20–30% tidak dipaksakan
+  bila shot war ber-`aksi_cerita` tidak cukup (Blok 4 perkiraan
+  ±12%). Enum tidak diperluas lewat aturan ini.
+- **Judul atas + legend saat still fullscreen: dicatat sebagai
+  uji** (keputusan 20; Opus tidak memberi rekomendasi eksplisit,
+  hanya menandai belum tertulis). Yang diuji di Blok 4:
+  judul/legend **disembunyikan saat fullscreen tanpa keymap**,
+  tetap tampil pada still-dominan ber-keymap; vonis final
+  menunggu klip bersuara. Ini bukan kunci.
+
+### Pergerakan pasukan
+
+- **R15 [B]** Pasukan **mulai bergerak di kata kerja gerak**
+  (marched, surrounded, broke, came out), selisih ±0,3 dtk;
+  **berhenti di kata tempat/objek**, atau di koma (keputusan 13).
+- **R16 [B]** **Satu leg ≤1,5 dtk**; gerak rutin maksimal 3 dtk;
+  **ease-out** supaya berhenti terbaca. Sesudah berhenti diam
+  ≥0,6 dtk sebelum bergerak lagi. Maksimal dua kelompok bergerak
+  bersamaan; sektor menyala berurutan jarak ≥0,4 dtk.
+- **R17 [K+B]** Formasi grid→organik hanya saat kontak [K];
+  sesudah kontak formasi membeku ≥1 dtk. Panah digambar ekor→
+  kepala 0,6–1,5 dtk, kepala tiba di kata tujuan. Posisi pasukan
+  schematic [BELUM VERIFIED] tidak dianimasikan sebagai fakta
+  (25 kongruensi gerak-data); wash wilayah hanya bergerak bila
+  datanya berubah.
+- Simbol **tuntutan diplomatik + asal kontingen di tactical**
+  (keputusan 14): **garis tipis + P3**, bukan panah lima tipe
+  war/micro (panah "serang" terbaca serangan). Garis asal
+  kontingen yang titik asalnya di luar bingkai tactical masuk
+  dari tepi bingkai dengan label di tepi (kasus B4-07
+  Tbilisi/Ani di luar frame tactical 1000 km).
+
+### Label, banner, legend, inset, shield
+
+- **R18 [B]** Label geografi statis hadir sejak frame 1, tidak
+  dihitung beat. Label event pop di kata VO. Satu label event
+  merah per frame [K "tidak double"]; tahun tidak digandakan
+  chip. Banner [K region/tactical saja] masuk bersama gerak
+  pertama pasukan, hilang di cut. Legend ditetapkan per shot
+  sejak frame 1, tidak dianimasikan di tengah shot. Inset +
+  penanda areanya berganti di frame cut yang sama. Shield masuk
+  di kata nama negara/penguasa, hilang di kata akhir kekuasaan.
+- **Label tactical yang diucapkan VO dipin + diberi kontras**
+  (putaran kedua keputusan 4): label lain **tidak disembunyikan**
+  (hierarki/kepadatan label tactical ±16 kota adalah kunci
+  Skipper, mengalahkan saran "label tak diucapkan disembunyikan"
+  32/Case 05); kota yang diucapkan jadi paling kontras/terpin,
+  kamera diam N/3+1 dtk saat nama itu disebut.
+
+### Napas, hold, caption kilas balik
+
+- **R19 [T→B] Hold sesudah kata aksen** (kata penutup pembawa
+  hasil): **0,8–1,2 dtk tanpa beat baru** (keputusan 21: jadi
+  aturan uji, bukan kunci final). Hold beat besar (kota jatuh,
+  khalifah menyerah) 2–4 dtk (Case 04), tidak melampaui jeda
+  napas 3 dtk sebagai napas terpisah. Kalau VO tidak menyisakan
+  waktu, hold hanya lewat jeda yang divonis (maks 3/blok,
+  ≤1,5 dtk, lihat R2).
+- **R20 [T→B] Caption kilas balik wajib** di kata penanda mundur
+  waktu ("years earlier", "Before the siege") (keputusan 15).
+  Warna dibedakan dari chip merah peristiwa (usulan sepia
+  redup). **Tanpa tahun bila tahunnya belum terverifikasi** —
+  caption memakai teks VO saja. Caption hilang saat cerita
+  kembali ke "kini".
+- **R21 [K+B] Hening dulu, baru ringkasan** [DIGANTIKAN 2026-12-23 17:40 vonis Skipper "kenikmatan menonton": JN di atas gerak Rel, hening 3 dtk hanya batas babak + pukulan terberat — riwayat] (keputusan 8 +
+  putaran kedua 8): hening antarblok **3 dtk terkunci** [K]
+  dengan room tone (sunyi digital dilarang), **sebelum** kartu
+  judul babak + ringkasan VO — urutan manifest VO, bukan shot
+  plan lama. Isi hening divariasikan per blok (room
+  tone/ambience berbeda), durasi tetap 3 dtk (34; putaran kedua
+  keputusan 7). Quote selingan hanya yang terverifikasi [K];
+  tanpa quote bila belum terverifikasi.
+- **Lem cut = ambience/BGM bed yang tidak putus, bukan SFX**
+  (02 diubah; putaran kedua keputusan 2): label pop dan cut
+  skala tanpa SFX. Denyut padat↔napas dirancang; shot 0-info
+  sah hanya sebagai napas yang dirancang.
+
+### Keputusan per shot Blok 4 yang ikut diadopsi sebagai uji
+
+Perbaikan per shot bagian 3 usulan Opus berlaku sebagai rencana
+uji assembly Blok 4 (detik kata PERKIRAAN sampai ASR jalan),
+termasuk: **B4-09 dipecah war–micro–war** (keputusan 17: war
+0–1,2 caption + kotak extent, micro di "Mongol troops", kembali
+war di "The siege itself"); **B4-13 yang memudar titik/label
+kota, bukan wash** (keputusan 18; A3 redup bukan dicoret, wash
+tetap supaya makna tidak bentrok B4-15); **B4-14+B4-15 satu
+dasar region** (keputusan 19: chip + panel siluet dibawa
+melewati cut, tanpa bolak-balik still→peta→still); panel jarah
+B4-11 dibawa melewati cut ke B4-12; A3 B4-12 dibawa ke B4-13;
+urutan shield B4-10 diperbaiki (garnisun memudar di
+"surrendered", leader shield keluar gerbang di "came out",
+pudar di "gave up his city"). Data-shot/shot plan sendiri
+diperbarui lane data, bukan seksi ini; temuan basi yang wajib
+dibersihkan di sana: `shot_plan.json` durasi estimasi beat-map
+(145,73 dtk) diganti durasi VO terukur, `war.banner: true`
+B4-05, `alasan_peta_diam` basi B4-11, kata "bergantian" B4-12,
+urutan JN4 shot plan (ringkasan dulu) diganti hening dulu.
+
+### Skill editor yang dirujuk + repo lama tidak berlaku ep2
+
+- **"Skill editor kita" untuk atlas = `beegnyc-editing-taste-baru`**
+  (22 skill tutorial + 17 skill akar 23–39 + `tree-case-model-video`
+  19 case) (putaran kedua keputusan 1). **Tingkat bukti per skill
+  tidak disalin ke berkas ini** (salinan basi = status ganda,
+  P0-5 2026-12-23): satu sumbernya registry `status-sumber.md`
+  di repo `beegnyc-editing-taste-baru` — cek di sana sebelum
+  memakai skill mana pun. Kebijakan atlasnya tetap: hanya skill
+  bertingkat **Kuat** menurut registry itu yang boleh jadi
+  aturan; di bawah itu hanya target QC/alat review. Yang dirujuk
+  aturan uji ini: 05 beats-not-cuts, 02 only-5-secrets, 01
+  simple-editing; 24 signaling, 25 kongruensi, 32 map grammar,
+  34 silence, 35 counter, 37 taste model; 04/06/07 (alat
+  review/target QC); Case 04/05. Skill 08, 17–22 tidak boleh
+  jadi dasar aturan; 09 bukan dasar aturan; 12/14 audio di luar
+  cut/scene kecuali lem cut. (Status tiap nomor di atas: registry.)
+- **Bagian repo lama `beegnyc-editing-taste` yang bertentangan
+  ditandai TIDAK BERLAKU untuk ep2, jangan diimpor:** §2.3 banner
+  tactical/war (kunci: region+tactical); §2.2 micro 60 (kunci:
+  20 km); §2.2 transisi skala default cut bersih/fade ≤0,15
+  (kunci: region→tactical zoom 0,8); §2.3 semantik panah v3
+  chevron umpan/kepung segitiga (kunci: panah gradasi A lima
+  tipe); §2.1 beat baru maks 3,5 dtk target 2–3 (angka agent;
+  berlaku ambang peta diam 3/6 dtk + R4/R7 uji). Angka 2–3
+  dtk/beat, fade ≤0,15 semua skala, dan semantik panah/banner
+  repo lama gugur untuk ep2.
+- **Tetap target QC, tidak naik jadi aturan** (putaran kedua
+  keputusan 10): 04 empat faktor (alat review cut besar, tanpa
+  skor), 07 angka jangkar ≤2%/5% + terbaca ≥0,4 dtk (hanya
+  war→micro), 01 durasi fase seragam (target war/micro, bukan
+  memotong naskah), 35 durasi counter (tidak untuk A3 hedge).
+- **Kandidat naik jadi aturan atlas sesudah uji Blok 4**, hanya
+  bila lolos mata/telinga Skipper (putaran kedua keputusan 9):
+  (a) 05 shot tanpa cut sah bila beat berubah; (b) 02 beat
+  accent bukan beat cut; (c) 02 denyut padat↔napas; (d) 24
+  temporal contiguity (gate ≤1 dtk sudah kunci, hanya target
+  ≤300 ms yang naik); (e) 06 grammar transisi tetap tiga jenis;
+  (f) Case 04 hold 2–4 dtk sesudah beat besar.
+
+### Prosedur naik aturan + cara uji
+
+- **Prosedur naik aturan (37 + AGENTS.md)** (putaran kedua
+  keputusan 11): aturan uji hanya naik jadi aturan/kunci sesudah
+  **≥3 pasangan kontras** (versi ditolak vs diterima) di Blok 4
+  **dan** aturan muncul berulang di **≥2 segmen**; sesudah itu
+  ditempel serentak ke ATURAN-AKTIF, config, gate, dan skill
+  (anti-revert). Satu pasangan kontras atau satu segmen tidak
+  cukup, seberapa bagus kelihatannya.
+- **Uji satu tuas per pass** (37) (putaran kedua keputusan 12):
+  pass pertama hanya ritme beat/hold, pass kedua lem audio
+  (ambience), pass ketiga label/pin. Jangan mengubah tiga tuas
+  sekaligus lalu mengklaim tahu tuas mana yang bekerja.
+- Uji "apa yang rusak bila cut dibuang" [T] dijawab di shot
+  plan tiap cut besar (batas blok, war→micro, masuk/keluar
+  selingan); empat faktor 04 hanya alat review cut besar,
+  tanpa skor/jumlah gerbang.
+- Status akhir seksi ini: **ATURAN UJI Blok 4 atas vonis Skipper
+  2026-12-23 11:48 "Ikuti saran opus"** — bukan kunci final,
+  bukan gate, tidak mengubah naskah v1.0, tidak mengubah kunci
+  visual lima level/banner/panel variasi 3. Kunci final menunggu
+  klip Blok 4 bersuara sesudah ASR jalan divonis Skipper
+  (keputusan 22).
+
+## Vonis "kenikmatan menonton" — transisi Rel + jeda napas (Skipper 2026-12-23 17:40 WIB)
+
+Skipper: sepakat mengejar **kenikmatan menonton**, perbaiki script
+Baghdad (`~/workspace/your_files/script-baghdad-rel-fullscreen-opus-20261223.md`).
+Campuran yang disepakati (vonis, bukan tertunda):
+
+1. Quote Juwayni ditahan cukup terbaca **7 dtk**, khusus batas babak
+   (T03); hening dulu, lalu quote terpisah dari caption.
+2. Caption penanam taruhan (23 blok, revisi sore) dipertahankan.
+3. Ringkasan JN **tetap di gerak Rel** (zoom out + geser menyusuri
+   rel), **bukan** di still blok asal yang diam — membalikkan usulan
+   revisi sore. Gerak tidak berhenti lama; penonton merasa dibawa jalan.
+4. **Hening hanya di batas babak + pukulan terberat** (B3-14, B4-17,
+   B13-08, B17-16). Transisi antarblok biasa tanpa hening 3 dtk dan
+   tanpa tahan napas tiap blok; napas hanya pukulan terberat.
+5. Masuk peta cepat **≤1,4 dtk** sesudah still penuh.
+6. "Go back" tidak diubah, tunggu VO; kata VO naskah terkunci v1.0
+   tidak diubah satu kata pun.
+
+Yang [DIGANTIKAN 2026-12-23 17:40]: R21 / urutan 11:48 "hening dulu baru ringkasan" untuk transisi Rel.
+Yang [DIGANTIKAN 2026-12-23 17:40]: hening 3 dtk di tiap batas blok dan fase tetap engine 12,8 dtk ber-jeda 3 dtk.
+Yang [DIGANTIKAN 2026-12-23 17:40]: usulan sore "ringkasan di still bookend" + "tahan napas 1,0 dtk tiap blok".
+Durasi `jeda_napas_dtk` = 3 tetap berlaku di tempat hening masih ada.
+Propagasi: `skills/map-timeline/ATURAN-AKTIF.md` (Jeda napas, Rel
+Fullscreen, Audio, tabel digantikan), `tools/kunci-aturan.json`
+(`rel-fullscreen-fase-1740`), `tools/cek_aturan_aktif.py` (pola
+`jn4-ringkasan-dulu` dicabut, pola rel-* baru),
+`engines/rel-fullscreen-engine` (`fase_transisi`, README, ATURAN-REL,
+test), `skills/story-and-shots`, `skills/pencipta-bgm-sfx`. Data
+Blok 4 (`data-shot/blok04*.json`, `shot_plan.json`, konverter
+`konversi_data_shot_ep2.py` yang menaruh hening 3 dtk sebelum JN4)
+hanya ditandai, **belum dikonversi ulang** — wajib disesuaikan saat
+Blok 4 dirender ulang.
+
+## Region map target war + world fill olive (2026-12-23 19:48–19:50)
+
+Skipper: "Panel variasi ganti jadi region map namanya. Lalu warna
+region map ini dan tactical kurang coklat. Coba cek aturan rgbnya"
+lalu "Terpakan". Target RGB land region/tactical disamakan ke war
+242,215,167 (menggantikan region 241,220,163 / tactical
+241,221,162), gain layer base region 1,180/0,950/0,835 tactical
+1,170/0,935/0,810, render ulang dari layer base bukan patch.
+Acuan `region-map-20261223.png` terukur 243,216,170,
+`tactical-target-war-20261223.png` 247,216,168.
+
+Skipper 19:50: world label tidak usah diperbaiki, outline pantai
+sepia sudah benar, feel olive fill diperkuat.
+`touchup_fill_olive=0,35` hanya gain land (total fill 1,60),
+outline/label/sea D tidak diubah, land interior 212,198,143.
+Acuan `world-olive-fill-kuat-20261223.png`. Manifest, config 24
+blok, gate preflight/pixel_qc, registry, ATURAN-AKTIF, skill, dan
+checklist diperbarui bersamaan. Belum commit/push.
+
+## Wash kuat region+tactical terkunci + anti-parchment (2026-12-23 20:55)
+
+Skipper atas sheet wash kuat uji 20:15: "Oke kunci. Lalu juga bikin
+aturan wash region, wash tactical, itu jangan menyerupai parch[ment]".
+Wash kuat TERKUNCI: model gradasi sama lebar 16 px, peak act
+0,80/bg 0,55/vas 0,65/grey 0,44, fill tengah 0,24 (menggantikan
+fill 0,15/peak 0,62/0,42/0,50/0,34), render ulang base bukan patch.
+Aturan baru: wash region dan wash tactical jangan menyerupai
+parchment — tidak sewarna/menyatu dengan parchment base, wajib
+terbaca beda dari parchment. Pengaman terukur = parameter
+peak/fill terkunci di config/engine, gate preflight menolak
+menyimpang; beda wash-vs-parchment per frame cek mata wajib,
+ambang piksel belum terverifikasi dan tidak dikarang. Acuan
+manifest `region-wash-kuat-terkunci-20261223.png` +
+`tactical-wash-kuat-terkunci-20261223.png`; frame
+region-map/tactical-target-war lama ditarik. Propagasi
+ATURAN-AKTIF, skill map-timeline, config 24 blok + yaml, gate,
+registry `wash-kuat-anti-parchment`, manifest. Belum commit/push.
+
+## Keputusan 24 Des 2026 — enam file checklist
+
+Catatan keputusan dan status. **Redaksi aturan penuh hanya di**
+`skills/map-timeline/ATURAN-AKTIF.md` (seksi "Gelombang 1 ep2", "Revisi frame-by-frame", dan tabel
+aturan aktif); di sini hanya penunjuk. Sumber F1–F6 disebut di seksi
+"Gelombang 1 ep2". Konteks: gelombang 1 = prolog (awalnya 20 beat, sekarang 22) siap engine,
+lalu gerbang vonis mata; render video ditahan.
+
+| Keputusan | Status | Penunjuk di ATURAN-AKTIF |
+|---|---|---|
+| Pasukan beraksi, warna titik, banjir tak beraturan (07:07–08:02) | TERKUNCI | tabel "Micro denah" |
+| Beat informasi + empat peran peta (08:05) | disetujui, uji | "Beat informasi + peran peta", [G24-PETA] |
+| Pohon keluarga; gaya varian retak (08:05, 08:13) | disetujui | `PANEL-DATA-SHEET.md` |
+| Inset anchor, manusia/ruang, level, world di-zoom, prolog api, enam ★, Salé (08:52) | aturan uji, belum kunci | "Revisi frame-by-frame", [G24-INSET] |
+| Ambang area aman 70%; uji 2 dtk V1 | aturan uji (angka bukan kunci) | butir 3 dan 6 revisi, [G24-V] |
+| Motif koin/tagihan (V4) | **DITUNDA** sampai prolog lolos; jangan dihidupkan tanpa vonis baru | butir 7 revisi |
+| X1–X3; X4 ditunda | aturan uji WARN, **belum vonis resmi** | [G24-X] |
+| Hard cut bawaan shot ber-beats, kecuali Rel dan zoom 0,8 dtk | aturan uji, belum vonis resmi (pengecualiannya terkunci) | [G24-HARDCUT] |
+| S1, S2 | aturan uji | [G24-S1], [G24-S2] |
+| Flow sheet → klip → blok; pakai ulang ID+hash, empat status | aturan uji, belum vonis resmi | [G24-SHEET], [G24-ASET] |
+| Batas acuan world/micro; acuan region/tactical | dipakai; file ditarik tidak ditunjuk | [G24-ACUAN], tabel aturan aktif |
+| Gate wajib tiap kali | kerja wajib | [G24-GATE] |
+
+**Pertimbangan.** Aturan uji sengaja tidak dijadikan gerbang keras:
+menggerbang selera membuat pertanyaan B1 dikarang demi mengisi kolom
+dan V1 menghukum peta (F4). Rancangan engine (F5: config tipis, data
+beat, cache peta/furniture, segmen inkremental) adalah usulan teknis;
+yang dikerjakan gelombang 1 mengikuti lane pemiliknya, sisanya
+tertunda. Vox hanya dipinjam logika urutannya; 12 fps, kuning, kolase,
+dan frame teks raksasa ditolak (F3).
+
+**Pertentangan antar-file, yang dipakai:**
+
+1. Peta latar/keymap "tampil lalu hilang" (08:05) vs inset ditahan
+   (F2, F4): inset ditahan [DIGANTIKAN 2026-12-24 12:05]: still bersih,
+   inset hanya di data sheet ([UP-STILL], [UP-INSET]).
+2. F4/F5 menempel X1–X3 sesudah vonis; brief gelombang 1 memerintahkan
+   memasangnya sekarang sebagai uji WARN. Dipakai brief; vonis masih
+   terbuka.
+3. Pengecualian inset: F2 tiga (pukulan, pohon, quote); F3/F5 juga
+   tanpa inset di P01b. Aturan tetap tiga; P01b dicatat sebagai isi
+   data beat itu, menunggu vonis mata.
+4. Still P10: F2/F3 belum cocok, F4/F6 menyatakan sudah ada. Dipakai
+   F4/F6 (kandidat, asal-usul harus tercatat).
+5. P09: F4 belum ada, F6 mengusulkan still Rel Blok 13. Kandidat,
+   menunggu vonis dan gate aset.
+
+**Tertunda / menunggu:**
+
+- Vonis Skipper: X1–X3 resmi; hard cut bawaan; flow tiga vonis; frame
+  diam prolog; kunci still Rel 25 blok; pop-up sebagai still penuh per
+  kasus; P09 dari Blok 13; tahun/judul world prolog; kata VO di repo
+  publik (kata VO prolog jangan masuk repo); paket commit.
+- Menunggu render dibuka: gerak X2, X4, zoom 0,8 dtk (belum tergambar,
+  [G24-ZOOM]), kamera world, T00, klip, video-qa.
+- Registry `tools/kunci-aturan.json` (milik lane lain): entri
+  `revisi-frame-by-frame-x1/x2/x3-*-uji` sudah ada; belum terlihat entri
+  tersendiri untuk flow sheet/empat status; entri
+  `region-map-target-war` masih menyebut file lama sebagai riwayat
+  vonisnya.
+- Ukur 3–5 video Vox asli dan catat dua pertentangan di clip-on Vox:
+  sesudah prolog lolos (F3).
+
+## Prolog v5 dan aturan uji prolog — 24 Des 2026
+
+Status: **ATURAN UJI PROLOG, belum kunci final sampai klip bersuara divonis mata/telinga Skipper**.
+Redaksi aturan: `skills/map-timeline/ATURAN-AKTIF.md` seksi "Aturan uji
+prolog". Di sini hanya keputusan dan alasannya.
+
+| Keputusan | Alasan | Harga |
+|---|---|---|
+| P04 dan P05 dipecah jadi zoom + still (20 → 22 beat) | dari P04 sampai P07a tidak ada still | garis hubungan Inggris–Sicily hilang dari prolog; dibawa Blok 6 |
+| P02 tetap satu beat | isinya hubungan ruang; dipecah membuat pergantian terlalu rapat | P02 tanpa still |
+| SH086, bukan SH091, untuk P05b | SH091 dibuat sebelum kunci still 23 Des 21:19 | SH086 juga dipakai Blok 6 |
+| Potongan SH144, bukan SH136, untuk P07b | SH136 menunjukkan pelabuhan, kalimatnya tentang perang | gambar yang sama kembali di Blok 9 |
+| Inset P06 = potongan wilayah 586×330 (usulan uji) | dunia utuh tak terbaca di ponsel | menyimpang dari ukuran inset peta, hanya di data sheet |
+| Base world 3840, zoom terdekat 3,0× (usulan uji) | zoom 3,8× dari 1920 lunak | dua berkas ±12 MB; garis pantai tetap dari data 110m |
+| Lima pertanyaan prolog sengaja terbuka | dijawab Blok 1, 2, 3, 4, 25 (`dijawab_rencana`) | harus benar-benar dibayar di blok itu |
+
+Gate baru semuanya WARN karena aturannya masih uji. Tidak ada ambang
+angka baru: "pelan" dan "tidak memusingkan" menunggu mata Skipper.

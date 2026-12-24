@@ -1,0 +1,5 @@
+name: "rigging-open-plain"
+title: "Rigging perang dataran terbuka"
+description: "Rig gerak pasukan untuk shot war dataran terbuka (umpan mundur, sayap mengepung, kontak, rout, regroup), acuan klip Ain Jalut Skipper dan Cannae. Pakai saat menulis atau memeriksa war.gerak dengan model_perang open_plain."
+category: "Work and knowledge"
+include_in_prompt: false
